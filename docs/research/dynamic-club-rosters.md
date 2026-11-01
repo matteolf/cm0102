@@ -1,9 +1,10 @@
 # Dynamic club rosters: experimental storage, not enabled in the game
 
 The objective is to remove the 50-player limit for each club. This change only
-implements and tests the storage core. It does **not** remove the limit in CM
-01/02: Bosman Edition. There are no game hooks for this module, and its byte
-format is not yet written to or read from a game save.
+implements the storage core and a read-only diagnostic connection to the runtime.
+It does **not** remove the limit in CM 01/02: Bosman Edition. Extended membership
+does not drive the game's slots or screens, and the new byte format is not yet
+written to or read from a game save.
 
 ## Original inspected
 
@@ -31,6 +32,52 @@ The handwritten `include/database.h` declares `staff_t *squad[50]`, and
 and `COLUMNS (50 + SLOTS)`. The latter is used by the recompiled game's
 assistant picker. Changing the database header alone does not change that
 runtime or the translated slot walks.
+
+## Read-only runtime connection
+
+`win/roster_shadow.c` wraps the original join (`0x53bd10`) and leave
+(`0x53c190`) functions. Both are cdecl. The original runs exactly once,
+including its failures; the wrapper neither replaces its return value nor
+writes any guest memory. Only `RECOMP_ROSTER_SHADOW=1` enables the diagnostic
+import after each call. The import is skipped while the runtime is unwinding.
+It is a whole-table diagnostic intended for development, not an optimisation
+or an option that enables large squads. There is no public settings entry.
+
+`roster_game.c` rebuilds membership from the staff table at `[0xae23bc]`,
+count `[0xae2364]`, with `0x6e` bytes per row. It includes rows with player
+data at `+0x61`, an active club at `+0x39` and job 11, 12, 13 or 15 at `+0x3d`.
+National selection at `+0x24` is deliberately a separate relation. The club
+table is `[0xae23b4]`, count `[0xae235c]`, stride `0x245`; its final twice
+`[0xae2350]` rows are national sides and excluded. Table spans, row IDs,
+club alignment and club IDs are checked before committing a new map.
+Failed imports retain the last complete diagnostic map and report an error.
+
+The relevant original instructions have been inspected and are checked by
+`tools/recomp/roster_sites.py` during translation:
+
+- `0x53bd10` and `0x53bd8f` read the join's first and second cdecl arguments.
+- `0x53c12f..0x53c139` write the active club at staff `+0x39` and job at `+0x3d`.
+- `0x53c190` sets up the leave frame and reads its first argument;
+  `0x53c271` reads the active job and `0x53c539` clears the active club.
+
+The existing `loan_release.c` distinguishes a main contract's club from the
+active club link of a player on loan. Import must not replace the active link
+with the main contract owner. The importer does not alter or interpret the
+contract records themselves.
+
+The synthetic guest-memory tests import 3000 active players from one club,
+cover combined staff/player jobs and independent national selections, and
+re-import after moving both tables to different guest addresses. Corrupt table
+spans, mismatched IDs and unaligned club links preserve the previous map.
+Wrapper tests use original-function test doubles: each must be called exactly
+once, with unchanged resulting guest memory and CPU, including rejection and
+unwinding. These are **not** gameplay or differential tests against translated
+original functions.
+
+Rebuilding from active links demonstrates how stable IDs can survive pointer
+relocation. It does not establish that the original save/load path accepts
+players missing from its fixed slots; actual archive and gameplay tests are
+still required before changing those slots.
 
 ## Storage core
 
@@ -65,7 +112,8 @@ normal save error handling.
    main and loan contracts. Check out-on-loan and reserve sides explicitly.
 3. Route joining, leaving, loans, releases and retirements through one
    membership operation. Add checked hooks only after inspecting the original
-   instructions and calling conventions at each affected function.
+   instructions and calling conventions at each affected function. The current
+   join/leave diagnostic wrappers are read-only and do not implement this step.
 4. Convert screens, assistant selection and game-day candidate lists to the
    dynamic count. Audit signed bytes, stack buffers and array dimensions.
 5. Add a versioned save archive part, restore it transactionally, and define

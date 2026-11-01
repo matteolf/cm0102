@@ -1,5 +1,5 @@
 /* Dynamic club membership, keyed by stable staff IDs rather than guest pointers.
- * Experimental storage core: no hooks into the recompiled game yet. */
+ * Experimental storage core: diagnostic import exists, extended game slots do not. */
 #ifndef CM_ROSTER_H
 #define CM_ROSTER_H
 
