@@ -102,6 +102,10 @@ endif()
 # Test of the settings file reader of the recompiled game: ctest, or build and run options_test.
 if(NOT WIN32)
     enable_testing()
+    # Experimental dynamic membership core; game hooks are not enabled yet.
+    add_executable(roster_test tests/roster/test_roster.c src/recomp_rt/roster.c)
+    target_include_directories(roster_test PRIVATE src/recomp_rt)
+    add_test(NAME roster COMMAND roster_test)
     add_executable(options_test tests/options/test_options.c src/recomp_rt/win/options.c
         src/recomp_rt/host/posix.c)
     target_include_directories(options_test PRIVATE src/recomp_rt/win)
