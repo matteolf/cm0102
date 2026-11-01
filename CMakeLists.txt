@@ -106,6 +106,10 @@ if(NOT WIN32)
     add_executable(roster_test tests/roster/test_roster.c src/recomp_rt/roster.c)
     target_include_directories(roster_test PRIVATE src/recomp_rt)
     add_test(NAME roster COMMAND roster_test)
+    add_executable(roster_game_test tests/roster/test_roster_game.c
+        src/recomp_rt/roster.c src/recomp_rt/roster_game.c src/recomp_rt/win/roster_shadow.c)
+    target_include_directories(roster_game_test PRIVATE src/recomp_rt)
+    add_test(NAME roster_game COMMAND roster_game_test)
     add_executable(options_test tests/options/test_options.c src/recomp_rt/win/options.c
         src/recomp_rt/host/posix.c)
     target_include_directories(options_test PRIVATE src/recomp_rt/win)
@@ -424,6 +428,8 @@ if(EXISTS "${CM0102_EXE}")
     add_executable(cm0102_recomp ${RECOMP_GEN}
         src/recomp_rt/rt.c
         src/recomp_rt/heap.c
+        src/recomp_rt/roster.c
+        src/recomp_rt/roster_game.c
         ${RECOMP_HOST}
         ${RECOMP_WIN}
         src/cm3/key_comp_names.c

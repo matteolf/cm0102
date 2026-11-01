@@ -33,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.setrecursionlimit(50000)
 from analysis import Analyzer  # noqa: E402
 from pe import Image  # noqa: E402
+from roster_sites import check as check_roster_sites  # noqa: E402
 from callsites import CALL_SITES, SITES  # noqa: E402
 import callbacks  # noqa: E402
 from translate import GUARDS_SEEN, PATCHED, SITES_SEEN, FunctionWriter  # noqa: E402
@@ -141,6 +142,7 @@ def main(argv):
 
     t_start = time.time()
     image = Image(args.exe)
+    check_roster_sites(image)
     known = read_functions(args.functions) if args.functions else []
     entries = [int(x, 16) for x in args.entries.split(",") if x]
     if args.all:
