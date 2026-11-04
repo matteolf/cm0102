@@ -719,6 +719,9 @@ RT_WRAP(005315a0, database_id_pass)
 /* database_free_all_tables: the module's copy of the record array goes too. */
 RT_WRAP(00528080, database_free_all_tables)
 {
+    /* Guest editor vectors must go before their database/heap tables. Keep
+     * ID-based masks, which may already have been read from the next save. */
+    rt_training_coaches_forget();
     /* Release guest vectors while the guest heap and old tables still exist. */
     rt_club_roster_reset();
     o_00528080();

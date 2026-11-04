@@ -46,7 +46,7 @@ int main(void)
         for(uint32_t i=0;i<n;i++){
             for(unsigned j=0;j<110;j++)g_mem[FROM+i*110+j]=(uint8_t)(i*37+j*11);
             wr32(g_mem,FROM+i*110,i);wr32(g_mem,FROM+i*110+0x39,7);
-            g_mem[FROM+i*110+0x3d]=11;
+            g_mem[FROM+i*110+0x3d]=(uint8_t)(i%3==0?8:i%3==1?15:11);
         }
         unsigned before=writes;
         assert(invoke(f_0054e720,0x1234,zipped,FROM,n)==1);
@@ -57,13 +57,13 @@ int main(void)
         before=reads;
         assert(invoke(f_0054e630,0x1234,zipped,TO,ENTRY)==1);
         assert(reads==before+1 && !memcmp(g_mem+FROM,g_mem+TO,stored_size));
-        for(uint32_t i=0;i<n;i++)assert(rd32(g_mem,TO+i*110+0x39)==7 && g_mem[TO+i*110+0x3d]==11);
+        for(uint32_t i=0;i<n;i++)assert(rd32(g_mem,TO+i*110+0x39)==7 && g_mem[TO+i*110+0x3d]==(uint8_t)(i%3==0?8:i%3==1?15:11));
         short_io=1;
         assert(invoke(f_0054e720,0x1234,zipped,FROM,n)==0);
         assert(invoke(f_0054e630,0x1234,zipped,TO,ENTRY)==0);
         short_io=0;
     }
     free(g_mem);
-    puts("original staff serializer: raw and archive-call paths passed for 1/50/51/127/128/256/1000 rows; short I/O rejected");
+    puts("original staff serializer: player/coach/mixed jobs, raw and archive-call paths passed for 1/50/51/127/128/256/1000 rows; short I/O rejected");
     return 0;
 }

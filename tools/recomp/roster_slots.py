@@ -27,8 +27,9 @@ def bound(address, index, club):
 # can_add_staff 0x53b9a0: each playing job succeeds for an existing member OR
 # an empty slot. eax starts as club but becomes the current staff while walking,
 # so later bounds must reload the original club argument from the stack.
+# Reserve an empty slot here too: a completely full vector is still growable.
 for address in (0x53BB4B, 0x53BB8B, 0x53BBC3, 0x53BC20):
-    pointer(address, "edx", "eax")
+    pointer(address, "edx", "eax", 1)
 for address in (0x53BB67, 0x53BB9F, 0x53BBD7, 0x53BBE7, 0x53BC34, 0x53BC44):
     bound(address, "ecx", "R32(esp + 0x20cu)")
 

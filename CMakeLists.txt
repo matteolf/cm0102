@@ -114,7 +114,7 @@ if(NOT WIN32)
     target_include_directories(roster_rebuild_test PRIVATE src/recomp_rt)
     add_test(NAME roster_rebuild COMMAND roster_rebuild_test)
     add_executable(roster_slots_test tests/roster/test_roster_slots.c
-        src/recomp_rt/win/roster_slots.c src/recomp_rt/roster_rebuild.c)
+        src/recomp_rt/win/roster_slots.c src/recomp_rt/win/coach_slots.c src/recomp_rt/roster_rebuild.c)
     target_include_directories(roster_slots_test PRIVATE src/recomp_rt)
     add_test(NAME roster_slots COMMAND roster_slots_test)
     add_executable(roster_screen_test tests/roster/test_roster_screen.c src/recomp_rt/win/roster_screen.c)
@@ -131,6 +131,10 @@ if(NOT WIN32)
         src/recomp_rt/host/posix.c)
     target_include_directories(options_test PRIVATE src/recomp_rt/win)
     add_test(NAME options COMMAND options_test)
+    add_executable(squad_three_test tests/training/test_squad_three.c src/recomp_rt/win/squad_three.c)
+    target_include_directories(squad_three_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME squad_three COMMAND squad_three_test)
+
     add_executable(dbfolders_test tests/dbfolders/test_dbfolders.c src/recomp_rt/win/dbfolders.c
         src/recomp_rt/host/posix.c)
     target_include_directories(dbfolders_test PRIVATE src/recomp_rt/win)
@@ -301,7 +305,7 @@ if(NOT WIN32)
     set_tests_properties(season_club_editions PROPERTIES FIXTURES_REQUIRED rules_table)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
-        src/recomp_rt/win/season_change.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
+        src/recomp_rt/win/season_change.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
         src/recomp_rt/win/caps_wide.c)
     target_include_directories(season_part_test PRIVATE src/recomp_rt/win src/recomp_rt)
     add_test(NAME season_part COMMAND season_part_test)

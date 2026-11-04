@@ -23,6 +23,36 @@ extern Cpu cpu;
 extern Fpu fpu;
 extern uint8_t *g_mem;
 uint32_t rt_starter_option(uint32_t feature);
+uint32_t rt_squad_three_enabled(void);
+uint32_t rt_squad_three_build(uint32_t list, int top, int bottom);
+
+/* Extended ordinary-club coaches; original five slots remain a cache. */
+uint32_t rt_club_coach_data(uint32_t club, uint32_t need_free);
+uint32_t rt_club_coach_capacity(uint32_t club);
+uint32_t rt_club_coach_count(uint32_t club);
+void rt_club_coach_write(uint32_t club, uint32_t index, uint32_t staff);
+void rt_club_coach_remove(uint32_t club, uint32_t staff);
+void rt_club_coach_reset(void);
+void rt_club_coach_freeze(int entering);
+uint32_t rt_club_staff_list(uint32_t club, uint32_t related, uint32_t out, uint32_t room);
+uint32_t rt_club_staff_screen_build(uint32_t club);
+uint32_t rt_club_staff_screen_data(void);
+uint32_t rt_training_players_data(uint32_t object);
+uint32_t rt_training_players_count(uint32_t object);
+void rt_training_players_import(uint32_t object, uint32_t manager, uint32_t club, uint32_t related);
+void rt_training_players_reset(void);
+void rt_training_coaches_reset(void);
+void rt_training_coaches_forget(void);
+uint32_t rt_training_coach_count(uint32_t club);
+uint32_t rt_training_coach_staff(uint32_t club, uint32_t index);
+uint32_t rt_training_coach_mask(uint32_t club, uint32_t index);
+uint32_t rt_training_coach_score(uint32_t club, uint32_t index, uint32_t category);
+int rt_training_coach_toggle(uint32_t club, uint32_t index, uint32_t category);
+uint32_t rt_training_coach_part_size(void);
+void rt_training_coach_part_write(uint8_t *out);
+int rt_training_coach_part_read(const uint8_t *in, uint32_t size);
+
+
 
 /* Checked playing-club slot accesses emitted by tools/recomp/roster_slots.py. */
 uint32_t rt_club_roster_data(uint32_t club, uint32_t need_free);

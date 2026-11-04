@@ -42,6 +42,8 @@ typedef enum {
     OPT_STARTER_JANUARY_EUROPE,
     OPT_STARTER_SEASON_TICKETS,
     OPT_STARTER_YOUTH_OFFERS,
+    OPT_FULLSCREEN,            /* switch, on: use the monitor desktop resolution */
+    OPT_THREE_COLUMN_SQUADS,   /* switch, on: three adjacent player lists */
     OPT_COUNT
 } OptionId;
 

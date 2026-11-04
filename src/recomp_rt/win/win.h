@@ -101,6 +101,8 @@ void win_sound_focus(int focused);
 
 /* Window, input and screen (user32.c, ddraw.c). */
 void win_video_init(void);
+void win_fullscreen_changed(void);
+int squad_three_input(uint32_t at);
 /* Stores the window size, place and full screen state in window.txt (option remember_window). Call it at quit. */
 void win_save_window(void);
 void win_present(void);                /* show the primary surface */

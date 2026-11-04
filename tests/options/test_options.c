@@ -62,6 +62,8 @@ static void check_defaults(void)
 {
     CHECK(options_enum(OPT_DISPLAY) == DISPLAY_WIDESCREEN);
     CHECK(options_bool(OPT_SPACE_TO_CONTINUE) == 1);
+    CHECK(options_bool(OPT_FULLSCREEN) == 1);
+    CHECK(options_bool(OPT_THREE_COLUMN_SQUADS) == 1);
     CHECK(options_bool(OPT_SHORTCUTS) == 1);
     CHECK(options_bool(OPT_SHARP_PICTURE) == 1);
     CHECK(!strcmp(options_string(OPT_SAVE_FOLDER), ""));
@@ -518,6 +520,14 @@ int main(void)
         CHECK(!rt_starter_option(i));
         CHECK(has_one_line(get(), starter[i]));
     }
+
+    CHECK(options_set(OPT_FULLSCREEN, "off") == 1);
+    CHECK(options_set(OPT_THREE_COLUMN_SQUADS, "off") == 1);
+    options_load(path);
+    CHECK(!options_bool(OPT_FULLSCREEN) && !options_bool(OPT_THREE_COLUMN_SQUADS));
+    CHECK(options_set(OPT_FULLSCREEN, "on") == 1);
+    options_load(path);
+    CHECK(options_bool(OPT_FULLSCREEN) && !options_bool(OPT_THREE_COLUMN_SQUADS));
 
     host_unlink(path);
     rmdir(dir);

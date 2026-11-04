@@ -202,6 +202,7 @@ static int screen_has_800x600(SDL_DisplayMode *mode)
  * picture filled as in a window. Returns the SDL result. */
 static int full_screen_on(void)
 {
+    if (options_bool(OPT_FULLSCREEN)) return SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
     SDL_DisplayMode m;
     if (winscale_mode_change((int)rt_screen_w, (int)rt_screen_h, screen_has_800x600(&m))) {
         if (!SDL_SetWindowDisplayMode(window, &m) && !SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN)) {
@@ -213,15 +214,23 @@ static int full_screen_on(void)
     return SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
 }
 
+void win_fullscreen_changed(void)
+{
+    if (!window) return;
+    int full = options_bool(OPT_FULLSCREEN);
+    if (full ? full_screen_on() : SDL_SetWindowFullscreen(window, 0))
+        fprintf(stderr, "recomp: full screen: %s\n", SDL_GetError());
+    update_scaling();
+    win_screen_dirty = 1;
+    display_report_event(full ? "full screen on" : "full screen off");
+}
+
 static void toggle_full_screen(void)
 {
     if (!window) return;
     int full = (SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) != 0;
-    if (full ? SDL_SetWindowFullscreen(window, 0) : full_screen_on())
-        fprintf(stderr, "recomp: full screen: %s\n", SDL_GetError());
-    update_scaling();
-    win_screen_dirty = 1;
-    display_report_event(full ? "full screen off" : "full screen on");
+    options_set(OPT_FULLSCREEN, full ? "off" : "on");
+    win_fullscreen_changed();
 }
 
 /* Remember the window (option remember_window): window.txt in the user folder, beside settings.txt,
@@ -354,6 +363,7 @@ void win_video_init(void)
             else { w = FALLBACK_W; h = FALLBACK_H; }          /* off every screen: 1280x800 in the middle */
         }
     }
+    full = options_bool(OPT_FULLSCREEN);
     window = SDL_CreateWindow("CM 01/02: Bosman Edition " CM0102_VERSION, x, y, w, h,
                               SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | (remembered ? 0 : SDL_WINDOW_HIDDEN));
     if (!window) rt_fatal("SDL_CreateWindow: %s", SDL_GetError());

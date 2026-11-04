@@ -8,16 +8,16 @@
  *
  * The frame copies the club screen 0x454900 (docs/research/2026-10-15-team-views-frame-inventory.md):
  * the club's background picture, the heading with the club's name in its colours, the side bar, a tab
- * bar with Best XI and Compare players, and the Back/Next bar. The Best XI tab (best_xi.c) makes the
+ * bar with Best XI, Compare players and Coach assignments, and the Back/Next bar. The Best XI tab (best_xi.c) makes the
  * original's own pitch on its side and a card for each slot over it. Best XI holds the Squad depth tab of
  * 0.4.0 since Max's play test of 0.6.0: each card shows the best three players of its slot (mockup
  * docs/research/mockups/2026-10-20-best-xi-depth.html, option A, in the original's look).
  *
  * Node slots of the screen: 0 club, 1 team (0 = first team), 2 the chosen tactic of Best XI, 4 tab (1 Best
- * XI, 2 Compare players; 3 was Compare players until the Squad depth tab went), 5 and 6 the heading
- * colours. Only numbers, so the screen needs no leave function (inventory section 5).
+ * XI, 2 Compare players, 3 Coach assignments), 5 and 6 the heading
+ * colours, and 12 the coach page. Only numbers, so the screen needs no leave function (inventory section 5).
  *
- * The screen only reads the game. It never changes the team or any other data. */
+ * Best XI and comparisons read the game. Coach assignments change the training masks. */
 #include "win.h"
 #include "draw.h"
 #include "views.h"
@@ -54,14 +54,14 @@
 #define NO_DRAW 0xaebe0cu           /* not 0: the draw functions of the original draw nothing */
 #define DRAW_SURFACE 0xaebde4u      /* the surface that the draw functions of the original draw on */
 
-#define TAB_ID 0x61u                /* the tabs; data 1 and 2. No shared input code uses 0x61. */
+#define TAB_ID 0x61u                /* the tabs; data 1 to 3. No shared input code uses 0x61. */
 #define TAB_ENTRY 0xd4u
-#define TABS 2
+#define TABS 3
 #define REBUILD 0xfffffff5u         /* -0xb */
 
 static uint32_t scratch;            /* a block of the game's heap for the calls that write through pointers */
 #define TEXT_AT (TABS * TAB_ENTRY + 0x200u)   /* the text buffer of the Best XI tab */
-#define SCRATCH_SIZE (TEXT_AT + VIEWS_TEXT_SIZE)
+#define SCRATCH_SIZE (TEXT_AT + VIEWS_TEXT_SIZE + 16u)
 
 /* The stars of the Best XI cards (Q420): each a widget with no text; the runtime draws its stars after it. */
 #define STAR_WIDGETS 40
@@ -144,7 +144,7 @@ static void heading(uint32_t club, uint32_t team)
 /* Returns the y below the tab row. */
 static int tab_bar(int selected)
 {
-    static const char *const names[TABS] = {"Best XI", "Compare players"};
+    static const char *const names[TABS] = {"Best XI", "Compare players", "Coach assignments"};
     uint32_t e = scratch, y = scratch + TABS * TAB_ENTRY;
     for (uint32_t i = 0; i < TABS; i++) {
         uint32_t at = e + i * TAB_ENTRY;
@@ -159,6 +159,62 @@ static int tab_bar(int selected)
     uint32_t a[6] = {e, TABS, (uint32_t)selected, y, y + 4, 1};
     call(TAB_BAR, 6, a);
     return (int32_t)rd32(g_mem, y);
+}
+
+/* Extended coaching assignments use the game's own area/cell widgets. */
+#define COACH_TOGGLE_ID 0x7d70u
+#define COACH_PAGE_ID 0x7d71u
+#define COACH_PAGE_SLOT 12
+#define COACH_ROWS 12u
+static uint32_t coach_press=UINT32_MAX;
+
+static void coach_cell(int area, int column, const char *label, uint32_t id, uint32_t data)
+{
+    uint32_t text=scratch+TEXT_AT;
+    snprintf(win_str(text),VIEWS_TEXT_SIZE,"%s",label);
+    if(id) {
+        uint32_t a[11]={(uint32_t)area,(uint32_t)column,0,1,0,0xc,2,node_slot(5),text,id,data};
+        call_this(0x8040a0u,SCREENS,11,a);
+    } else {
+        uint32_t a[9]={(uint32_t)area,(uint32_t)column,0,1,0,1,1,node_slot(5),text};
+        call_this(0x804100u,SCREENS,9,a);
+    }
+}
+static int coach_area(int y, int columns)
+{
+    uint32_t weights=scratch+TEXT_AT+VIEWS_TEXT_SIZE;
+    for(int i=0;i<columns;i++)wr8(g_mem,weights+(uint32_t)i,(uint8_t)(columns==6 && i==0?3:1));
+    uint32_t a[11]={100,(uint32_t)y,790,(uint32_t)y+24,(uint32_t)columns,weights,1,0,1,0,0xffffffffu};
+    return (int16_t)call_this(AREA_CREATE,display(),11,a);
+}
+static void coach_assignments_build(uint32_t club,int top)
+{
+    uint32_t count=rt_training_coach_count(club);
+    if(rt_unwinding)return;
+    if(!count) {
+        coach_cell(coach_area(top+10,1),0,"Coach assignments are available for your managed club.",0,0);
+        return;
+    }
+    uint32_t page=node_slot(COACH_PAGE_SLOT),pages=(count+COACH_ROWS-1)/COACH_ROWS;
+    if(page>=pages){page=pages-1;set_slot(COACH_PAGE_SLOT,page);}
+    static const char *const names[]={"Coach","Fitness","Tactics","Shooting","Skills","Goalkeeping"};
+    int header=coach_area(top+4,6);
+    for(int k=0;k<6;k++)coach_cell(header,k,names[k],0,0);
+    for(uint32_t row=0;row<COACH_ROWS && page*COACH_ROWS+row<count;row++) {
+        uint32_t index=page*COACH_ROWS+row,staff=rt_training_coach_staff(club,index);
+        uint32_t mask=rt_training_coach_mask(club,index),text=scratch+TEXT_AT;
+        uint32_t args[]={staff,text,VIEWS_TEXT_SIZE,1};
+        call(0x53dba0u,4,args);
+        char name[VIEWS_TEXT_SIZE];snprintf(name,sizeof name,"%s",win_str(text));
+        int area=coach_area(top+32+(int)row*27,6);
+        coach_cell(area,0,name,0,0);
+        for(uint32_t k=0;k<5;k++)coach_cell(area,(int)k+1,(mask&(1u<<k))?"On":"Off",COACH_TOGGLE_ID,index*8+k);
+    }
+    int pager=coach_area(510,3);
+    if(page)coach_cell(pager,0,"Previous",COACH_PAGE_ID,page-1);
+    char label[80];snprintf(label,sizeof label,"%u coaches - page %u/%u",count,page+1,pages);
+    coach_cell(pager,1,label,0,0);
+    if(page+1<pages)coach_cell(pager,2,"Next",COACH_PAGE_ID,page+1);
 }
 
 /* The build of the screen: cdecl, no arguments. */
@@ -192,6 +248,8 @@ static void views_build(void)
         }
         compare_build(scratch + TEXT_AT, a, b, 100, top, 790, bottom, club, (int)node_slot(COMPARE_SLOT + 2),
                       (int)node_slot(COMPARE_SLOT + 3));
+    } else if (tab == 3) {
+        coach_assignments_build(club,top);
     } else {
         panel(100, top, 790, bottom);
     }
@@ -212,6 +270,20 @@ static void views_input(void)
     int16_t w = (int16_t)rt_arg(0);
     if (w >= 0) {
         uint32_t at = display() + WIDGETS + 8 + (uint32_t)w * WIDGET_SIZE;
+        if (node_slot(4)==3) {
+            uint32_t id=(uint16_t)rd32(g_mem,at),data=rd32(g_mem,at+0x40);
+            if(id==COACH_PAGE_ID || id==COACH_TOGGLE_ID){
+                uint32_t press=win_press_count();
+                if(coach_press==press){rt_ret_cdecl(0);return;}
+                coach_press=press;
+            }
+            if(id==COACH_PAGE_ID){set_slot(COACH_PAGE_SLOT,data);rt_ret_cdecl(REBUILD);return;}
+            if(id==COACH_TOGGLE_ID){
+                rt_training_coach_toggle(node_slot(0),data/8,data%8);
+                if(rt_unwinding)return;
+                rt_ret_cdecl(REBUILD);return;
+            }
+        }
         if (best_xi_input(rd32(g_mem, at), rd32(g_mem, at + 0x40))) {
             rt_ret_cdecl(REBUILD);
             return;

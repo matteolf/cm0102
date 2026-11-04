@@ -19,10 +19,29 @@ enum { CLUBS = 0x100000, CLUB_SIZE = 0x245, STAFF = 0x200000,
        STAFF_SIZE = 0x6e, STACK = 0x700000, DATE = 0x600000 };
 static uint32_t next = 0x800000, data[2], capacity[2];
 static int human = 1;
+static uint32_t related_club;
+uint32_t rt_callback(uint32_t target, int n, const uint32_t *args)
+{
+    assert(target == 0x540a50 && n == 3 && args[0] == CLUBS && args[1] == 0 && args[2] == 1);
+    return related_club;
+}
+
+uint32_t rt_alloc_zero(uint32_t bytes)
+{
+    uint32_t at = next;
+    next += (bytes + 15u) & ~15u;
+    assert(next < 0xf00000);
+    memset(g_mem + at, 0, bytes);
+    return at;
+}
+void rt_free(uint32_t at) { assert(at >= 0x800000 && at < next); }
+void rt_fatal(const char *format, ...) { (void)format; abort(); }
+
 
 void f_0053b9a0(void);
 void f_0053bd10(void);
 void f_0053c190(void);
+void f_00600e90(void);
 void init_original_tables(void);
 
 uint32_t rt_club_roster_data(uint32_t club, uint32_t need_free)
@@ -161,7 +180,104 @@ int main(void)
     assert(leave(national, 49) == 1 && join(national, 50, 11) == 1);
     assert(rd32(g_mem, staff(50) + 0x24) == national);
     assert(rd32(g_mem, coach_guard) == 0x12345678);
+    /* Start another database in the same guest addresses. Coach membership
+     * must grow independently of players and must be reconstructed from the
+     * canonical staff links after the five-entry club cache is serialised. */
+    rt_club_coach_reset();
+    memset(g_mem, 0, 0x1000000);
+    memset(data, 0, sizeof data);
+    memset(capacity, 0, sizeof capacity);
+    next = 0x800000;
+    human = 1;
+    init_original_tables();
+    wr32(g_mem, 0xae23b4, CLUBS);
+    wr32(g_mem, 0xae235c, 4);
+    wr32(g_mem, 0xae2350, 1);
+    wr32(g_mem, 0xae23bc, STAFF);
+    wr32(g_mem, 0xae2364, 1100);
+    for (unsigned i = 0; i < 4; i++) wr32(g_mem, CLUBS + i * CLUB_SIZE, i);
+    for (unsigned i = 0; i < 1100; i++) {
+        wr32(g_mem, staff(i), i);
+        wr32(g_mem, staff(i) + 0x61, 0x500000 + 80 * i);
+        wr16(g_mem, 0x500000 + 80 * i + 5, 100);
+    }
+    wr32(g_mem, DATE, 0x07ea0064);
+    wr32(g_mem, DATE + 4, 123);
+    /* Scouts follow the five coach pointers immediately. */
+    wr32(g_mem, CLUBS + 0x1b3, 0x12345678);
+    for (unsigned i = 0; i < 1000; i++) {
+        unsigned job = i % 2 ? 15 : 8;
+        if (!has(CLUBS, i, job)) { fprintf(stderr, "coach admission failed: id=%u job=%u count=%u cap=%u\n", i, job, rt_club_coach_count(CLUBS), rt_club_coach_capacity(CLUBS)); abort(); }
+        assert(join(CLUBS, i, job));
+        assert(rd32(g_mem, staff(i) + 0x39) == CLUBS);
+        assert(rd8(g_mem, staff(i) + 0x3d) == job);
+        assert(rd32(g_mem, staff(i) + 0x3e) == rd32(g_mem, DATE));
+        assert(rd32(g_mem, staff(i) + 0x42) == 123);
+        assert(rt_club_coach_count(CLUBS) == i + 1);
+        assert(rd32(g_mem, CLUBS + 0x1b3) == 0x12345678);
+    }
+    Cpu before = cpu;
+    rt_club_coach_reset();
+    assert(rt_club_coach_count(CLUBS) == 1000);
+    assert(!memcmp(&cpu, &before, sizeof cpu));
+    rt_club_coach_freeze(1);
+    rt_club_coach_freeze(1);
+    assert(rt_club_coach_count(CLUBS) == 5);
+    rt_club_coach_freeze(0);
+    assert(rt_club_coach_capacity(CLUBS) == 5);
+    rt_club_coach_freeze(0);
+    assert(rt_club_coach_count(CLUBS) == 1000);
+    assert(leave(CLUBS, 254) && leave(CLUBS, 255));
+    assert(!rd32(g_mem, staff(254) + 0x39) && !rd32(g_mem, staff(255) + 0x39));
+    assert(rt_club_coach_count(CLUBS) == 998);
+    assert(join(CLUBS, 1000, 8));
+    assert(join(CLUBS, 1001, 15));
+    assert(rt_club_coach_count(CLUBS) == 1000);
+    /* Fallback assistant search must consider coaches outside the cache, keep
+     * the original signed reputation comparison and honour an actual assistant. */
+    for (unsigned i = 0; i < 1100; i++) {
+        wr32(g_mem, staff(i) + 0x69, 0x400000 + 80 * i);
+        wr16(g_mem, 0x400000 + 80 * i + 0xa, 100);
+    }
+    wr16(g_mem, 0x400000 + 80 * 999 + 0xa, 9500);
+    const uint32_t fallback_args[] = {CLUBS};
+    assert(call(f_00600e90, 1, fallback_args) == staff(999));
+    wr32(g_mem, CLUBS + 0xd3, staff(1008));
+    assert(call(f_00600e90, 1, fallback_args) == staff(1008));
+    wr32(g_mem, CLUBS + 0xd3, 0);
+    wr16(g_mem, 0x400000 + 80 * 999 + 0xa, 0xffff);
+    assert(call(f_00600e90, 1, fallback_args) != staff(999));
+    /* National staff capacity and adjacent fields keep their original rules. */
+    for (unsigned i = 1002; i < 1007; i++) assert(join(national, i, 8));
+    assert(!join(national, 1007, 8));
+    assert(rt_club_coach_capacity(national) == 5);
+    assert(rd32(g_mem, CLUBS + 0x1b3) == 0x12345678);
+    /* Staff screen: include the whole coaching staff plus other jobs and an
+     * affiliated club, without overwriting the old 21-entry stack buffer. */
+    wr32(g_mem, CLUBS + 0x1b3, staff(1010));
+    wr32(g_mem, CLUBS + 0x1cf, staff(1011));
+    wr32(g_mem, CLUBS + 0xbf, staff(1008));
+    wr32(g_mem, CLUBS + 0xd3, staff(1009));
+    for (unsigned i = 1012; i < 1017; i++) assert(join(CLUBS + CLUB_SIZE, i, 8));
+    related_club = CLUBS + CLUB_SIZE;
+    assert(rt_club_staff_list(CLUBS, related_club, 0, 0) == 1009);
+    wr32(g_mem, 0x600104, 0x12345678);
+    assert(rt_club_staff_list(CLUBS, related_club, 0x600100, 1) == 1009);
+    assert(rd32(g_mem, 0x600104) == 0x12345678);
+    before = cpu;
+    assert(rt_club_staff_screen_build(CLUBS) == 1009);
+    assert(!memcmp(&cpu, &before, sizeof cpu));
+    uint32_t screen = rt_club_staff_screen_data(), seen[1100] = {0};
+    for (unsigned i = 0; i < 1009; i++) {
+        uint32_t id = rd32(g_mem, rd32(g_mem, screen + i * 4));
+        assert(id < 1100 && !seen[id]++);
+    }
+    assert(seen[999] && seen[1008] && seen[1016] && !seen[254] && !seen[255]);
+    rt_club_coach_reset();
+    assert(rt_club_coach_count(CLUBS) == 1000);
+    rt_club_coach_reset();
+
     free(g_mem);
-    puts("translated original: 1000-player join, membership, leave, role/date/link side effects and national cap passed");
+    puts("translated original: 1000-player join, membership, leave, role/date/link side effects and national cap; 1000 coaches, mixed roles, reload and freeze passed");
     return 0;
 }

@@ -23,6 +23,7 @@
  * are money and counts). The runtime answers the first four for this type, so no switch of the original
  * meets it. The news screen build calls only write_text, get_action_button and NewsItem::get_date 0x789280
  * with an item. */
+#include "training_assignments.h"
 #include "win.h"
 #include "season_comps.h"
 #include "season.h"
@@ -416,6 +417,7 @@ int season_friendly_part_read(const uint8_t *in, uint32_t n);
 
 void season_change_reset(void)
 {
+    coach_assignment_reset();
     for (int i = 0; i < news_count; i++) free(news[i].text);
     news_count = 0;
     rename_count = 0;
@@ -437,10 +439,10 @@ static int part_caps(void) { return caps_wide_form() != 0; }
 
 uint32_t season_change_part_size(void)
 {
-    uint32_t pending = season_friendly_part_size(), caps = caps_wide_part_size();
-    if (!news_count && !rename_count && season_point <= season_start_year() && !pending && !caps) return 0;
-    if (caps && !pending) pending = 4;          /* the count 0 of an empty list */
-    uint32_t n = 4 + 4 + (uint32_t)rename_count * (4 + NAME_ROOM) + 4 + pending + caps;
+    uint32_t pending = season_friendly_part_size(), caps = caps_wide_part_size(), coaches = coach_assignment_tail_size();
+    if (!news_count && !rename_count && season_point <= season_start_year() && !pending && !caps && !coaches) return 0;
+    if ((caps || coaches) && !pending) pending = 4;          /* the count 0 of an empty list */
+    uint32_t n = 4 + 4 + (uint32_t)rename_count * (4 + NAME_ROOM) + 4 + pending + caps + coaches;
     for (int i = 0; i < news_count; i++) n += 12 + news[i].len;
     return n;
 }
@@ -475,15 +477,16 @@ void season_change_part_write(uint8_t *out)
     at += 4;
     uint32_t pending = season_friendly_part_size();
     season_friendly_part_write(out + at);       /* row A18: the qualifiers that wait for the first running season */
-    if (!part_caps()) return;
-    if (!pending) {
+    uint32_t coaches = coach_assignment_tail_size();
+    if ((part_caps() || coaches) && !pending) {
         put32(out + at, 0);
         pending = 4;
     }
-    caps_wide_part_write(out + at + pending);   /* version 3 or 4 */
+    if (part_caps()) caps_wide_part_write(out + at + pending);
+    if (coaches) coach_assignment_tail_write(out + at + pending + caps_wide_part_size());
 }
 
-int season_change_part_read(const uint8_t *in, uint32_t n, uint32_t form)
+static int season_change_part_read_base(const uint8_t *in, uint32_t n, uint32_t form)
 {
     season_change_reset();
     caps_wide_reset();
@@ -539,6 +542,21 @@ int season_change_part_read(const uint8_t *in, uint32_t n, uint32_t form)
     if (!season_friendly_part_read(in + at, list)) return 0;
     if (!caps_wide_part_read(in + at + list, n - at - list, form)) {   /* the caps, and from version 4 the goals */
         season_change_reset();
+        return 0;
+    }
+    return 1;
+}
+
+/* Extra assignments are a checksummed suffix; the existing season and caps
+ * parsers keep their exact old input range and version handling. */
+int season_change_part_read(const uint8_t *in, uint32_t n, uint32_t form)
+{
+    uint32_t base;
+    if (!coach_assignment_tail_split(in,n,&base) ||
+        !season_change_part_read_base(in,base,form) ||
+        !coach_assignment_tail_read(in,n,base)) {
+        season_change_reset();
+        caps_wide_reset();
         return 0;
     }
     return 1;
