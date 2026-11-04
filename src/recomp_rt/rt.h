@@ -23,6 +23,15 @@ extern Cpu cpu;
 extern Fpu fpu;
 extern uint8_t *g_mem;
 
+/* Checked playing-club slot accesses emitted by tools/recomp/roster_slots.py. */
+uint32_t rt_club_roster_data(uint32_t club, uint32_t need_free);
+uint32_t rt_club_roster_capacity(uint32_t club);
+uint32_t rt_club_roster_count(uint32_t club);
+void rt_club_roster_write(uint32_t club, uint32_t slot, uint32_t staff);
+uint32_t rt_club_roster_limit(uint32_t club, uint32_t prospective_count);
+void rt_club_roster_reset(void);
+void rt_club_roster_freeze(int entering);
+
 #define RT_FS_BASE 0u                 /* fs:[0] holds the SEH chain; the Unicorn run uses base 0 too */
 
 typedef void (*RtFn)(void);

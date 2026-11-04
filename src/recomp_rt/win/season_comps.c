@@ -681,14 +681,22 @@ void o_00528080(void);
 void o_00601a40(void);
 void o_005339a0(void);
 void o_00544fc0(void);
+void rt_club_roster_reset(void);
+void rt_club_roster_freeze(int begin);
 
 /* database_load, cdecl (path, mode, stream): stream 0 is the files of a new game (0x524d50), 1 a save (0x524d10). */
 RT_WRAP(00528540, database_load)
 {
+    /* The loader first frees tables and then reads file IDs into them. Reused
+     * guest addresses must never retain a previous game's extended vectors. */
+    rt_club_roster_reset();
+    rt_club_roster_freeze(1);
     int was = loading_files, files = rt_arg(2) == 0;
     loading_files = files;
     grown = 0;
     o_00528540();
+    rt_club_roster_freeze(0);
+    rt_club_roster_reset();
     loading_files = was;
     /* The .lng files that the load copied, in the rows of the new game's data (season_lng.c). The names are still
      * English here: the language names read the files after the load (Config::apply_and_save 0x5d8480). */
@@ -711,6 +719,8 @@ RT_WRAP(005315a0, database_id_pass)
 /* database_free_all_tables: the module's copy of the record array goes too. */
 RT_WRAP(00528080, database_free_all_tables)
 {
+    /* Release guest vectors while the guest heap and old tables still exist. */
+    rt_club_roster_reset();
     o_00528080();
     if (rt_unwinding) return;
     if (new_block) {

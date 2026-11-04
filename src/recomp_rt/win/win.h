@@ -154,11 +154,20 @@ typedef struct {
      * each, the slot of the 11 with his highest value: the value (as score), the fit and the slot's position
      * bit with its side bits. */
     int bench;
-    uint32_t bench_staff[50];
-    int bench_fit[50];
-    int bench_score[50];
-    uint16_t bench_mask[50];
+    uint32_t *bench_staff;
+    int *bench_fit;
+    int *bench_score;
+    uint16_t *bench_mask;
 } Pick;
+/* A computed Pick owns its bench arrays. Destroy it after use and before
+ * computing into the same output again. Failed computations return an empty
+ * Pick. The output may be uninitialized on its first computation. */
+void picker_destroy(Pick *pick);
+/* Enumerates guest staff pointers, returning the full count even with less
+ * output room. NULL restores the runtime's club roster source. The source must
+ * remain stable for the count and fill calls of one computation. */
+typedef size_t (*PickerRosterSource)(uint32_t club, uint32_t *out, size_t room);
+void picker_set_roster_source(PickerRosterSource source);
 int picker_compute(uint32_t club, uint32_t team_index, int kind, Pick *out);
 int picker_compute_view(uint32_t club, uint32_t team_index, int kind, const uint16_t *formation, uint32_t viewer,
                         Pick *out);

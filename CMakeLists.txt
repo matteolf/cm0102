@@ -102,7 +102,7 @@ endif()
 # Test of the settings file reader of the recompiled game: ctest, or build and run options_test.
 if(NOT WIN32)
     enable_testing()
-    # Experimental dynamic membership core; game hooks are not enabled yet.
+    # Dynamic club roster storage and its runtime integration.
     add_executable(roster_test tests/roster/test_roster.c src/recomp_rt/roster.c)
     target_include_directories(roster_test PRIVATE src/recomp_rt)
     add_test(NAME roster COMMAND roster_test)
@@ -110,6 +110,22 @@ if(NOT WIN32)
         src/recomp_rt/roster.c src/recomp_rt/roster_game.c src/recomp_rt/win/roster_shadow.c)
     target_include_directories(roster_game_test PRIVATE src/recomp_rt)
     add_test(NAME roster_game COMMAND roster_game_test)
+    add_executable(roster_rebuild_test tests/roster/test_roster_rebuild.c src/recomp_rt/roster_rebuild.c)
+    target_include_directories(roster_rebuild_test PRIVATE src/recomp_rt)
+    add_test(NAME roster_rebuild COMMAND roster_rebuild_test)
+    add_executable(roster_slots_test tests/roster/test_roster_slots.c
+        src/recomp_rt/win/roster_slots.c src/recomp_rt/roster_rebuild.c)
+    target_include_directories(roster_slots_test PRIVATE src/recomp_rt)
+    add_test(NAME roster_slots COMMAND roster_slots_test)
+    add_executable(roster_screen_test tests/roster/test_roster_screen.c src/recomp_rt/win/roster_screen.c)
+    target_include_directories(roster_screen_test PRIVATE src/recomp_rt)
+    add_test(NAME roster_screen COMMAND roster_screen_test)
+    add_executable(roster_lifecycle_test tests/roster/test_roster_lifecycle.c src/recomp_rt/win/roster_lifecycle.c)
+    target_include_directories(roster_lifecycle_test PRIVATE src/recomp_rt)
+    add_test(NAME roster_lifecycle COMMAND roster_lifecycle_test)
+    add_executable(dynamic_picker_test tests/picker/test_dynamic_picker.c)
+    target_include_directories(dynamic_picker_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME dynamic_picker COMMAND dynamic_picker_test)
     add_executable(options_test tests/options/test_options.c src/recomp_rt/win/options.c
         src/recomp_rt/host/posix.c)
     target_include_directories(options_test PRIVATE src/recomp_rt/win)
@@ -430,6 +446,7 @@ if(EXISTS "${CM0102_EXE}")
         src/recomp_rt/heap.c
         src/recomp_rt/roster.c
         src/recomp_rt/roster_game.c
+        src/recomp_rt/roster_rebuild.c
         ${RECOMP_HOST}
         ${RECOMP_WIN}
         src/cm3/key_comp_names.c
