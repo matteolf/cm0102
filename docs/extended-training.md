@@ -40,6 +40,8 @@ The five club cache slots and ordinary club record size do not change. Full coac
 - Complete season-part regression tests, including 1,000 coach masks with forms 2/3/4, caps/goals preservation, exact size guards, round trips and checksum corruption rejection.
 - Checked translation: all 43 coach sites and 10 training/squad sites match the original 3.9.68; the affected original functions produce valid C. Settings persistence/default tests pass. The existing options test retains GCC warnings about temporary path suffix lengths.
 
+The complete recompiler pipeline with every runtime source and 128 shards also completes successfully (11,747 translated functions), including the callback byte/entry audit. The extended-training and squad modules are included in that audit.
+
 AddressSanitizer and UndefinedBehaviorSanitizer were used for the executable fixtures. **A full Windows build, visual inspection, actual full-screen/monitor switching and complete in-game save/load verification have not been performed here.** In particular, confirm manual squad selection, penalty ordering and the reported flicker in the Windows game.
 
 ## Reproduce

@@ -17,11 +17,21 @@ CALLBACK_FILES = ("picker.c", "assistant.c", "commentary.c", "holiday_next.c", "
                   "season_change.c", "season_kind_club_world.c", "season_comps.c", "season_bra_states.c",
                   "season_super_cups.c", "season_new_cups.c", "season_cup_groups.c",
                   "season_club_cups.c", "season_playoffs.c", "season_nl.c", "season_nl_euro.c", "season_nl_wc.c",
-                  "season_gold_cup.c", "season_divisions.c", "season_tur_groups.c", "screen_sweep.c")
+                  "season_gold_cup.c", "season_divisions.c", "season_tur_groups.c", "screen_sweep.c",
+                  "coach_slots.c", "coach_readers.c", "training_players.c", "training_coaches.c",
+                  "training_assignments.c", "squad_three.c")
                                 # in src/recomp_rt/win
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    # Extended training and three-column squad UI. Verified against original
+    # 3.9.68; keep these files in CALLBACK_FILES so additions fail at build time.
+    0x804100: ("8b4424048b542424", "cell label create (views.c, squad_three.c)"),
+    0x53CB80: ("8b4c240481ec0002", "assistant lookup (training_coaches.c)"),
+    0x600C90: ("81ec000200005556", "club ownership query (training_coaches.c, squad_three.c)"),
+    0x601880: ("8b44240881ec0002", "penalty selection query (squad_three.c)"),
+    0x68D2E0: ("8b410a85c074038b", "list advance (squad_three.c)"),
+    0x8972C0: ("8b44240481ec0002", "selection slot query (squad_three.c)"),
     # O288 (fixture_season_end.c, not in CALLBACK_FILES: it compares return addresses of 0x5abb10's calls): the free
     # day before a season change for a match moved for a call-up.
     0x549EF0: ("668b442404568b74", "Date::Date (day of the year, year), ret 8"),
