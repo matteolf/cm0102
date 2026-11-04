@@ -19,6 +19,20 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_STARTER_JANUARY_EUROPE] = {"starter_january_europe", KIND_SWITCH, "off", NULL,
+        "starter_january_europe = on removes Nick's Champions League January-transfer eligibility restriction; other registration rules still apply."},
+    [OPT_STARTER_SEASON_TICKETS] = {"starter_first_year_season_tickets", KIND_SWITCH, "off", NULL,
+        "starter_first_year_season_tickets = on enables season-ticket income in the first season, as Nick's Patcher."},
+    [OPT_STARTER_YOUTH_OFFERS] = {"starter_youth_offer_fix", KIND_SWITCH, "off", NULL,
+        "starter_youth_offer_fix = on removes the under-18 automatic offer rejection; players can still reject offers for other reasons."},
+    [OPT_STARTER_HIDE_BIDS] = {"starter_hide_private_bids", KIND_SWITCH, "off", NULL,
+        "starter_hide_private_bids = on hides non-public transfer bids, as Nick's Patcher."},
+    [OPT_STARTER_NO_UNPROTECTED] = {"starter_disable_unprotected_contracts", KIND_SWITCH, "off", NULL,
+        "starter_disable_unprotected_contracts = on disables unprotected contracts after restarting Bosman, as Nick's Patcher."},
+    [OPT_STARTER_LOAD_ALL] = {"starter_load_all_players", KIND_SWITCH, "off", NULL,
+        "starter_load_all_players = on applies Nick's database retention rules at a NEW game; it cannot restore players omitted from an existing save."},
+    [OPT_STARTER_NO_WORK_PERMITS] = {"starter_no_work_permits", KIND_SWITCH, "off", NULL,
+        "starter_no_work_permits = on removes the work permit requirement; competition foreign-player limits remain separate."},
     [OPT_DISPLAY] = {"display", KIND_ENUM, "widescreen", "widescreen|classic",
         "display = widescreen draws the game at 1280x800. display = classic draws it at 800x600."},
     [OPT_SPACE_TO_CONTINUE] = {"space_to_continue", KIND_SWITCH, "on", NULL,

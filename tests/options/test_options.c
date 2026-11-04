@@ -4,6 +4,9 @@
 #include "../../src/recomp_rt/host.h"
 
 #include <stdio.h>
+#include <stdint.h>
+
+uint32_t rt_starter_option(uint32_t feature);
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -489,6 +492,32 @@ int main(void)
     options_load(path);
     CHECK(options_bool(OPT_SOUND) == 0 && options_enum(OPT_DISPLAY) == DISPLAY_CLASSIC);
     CHECK(strstr(get(), "# mine\nsound = off\ndisplay = classic\n") == get() && host_stat(bak2, &st) != 0);
+
+    /* Starter Kit switches must persist independently, map to the correct
+     * runtime feature, and leave unrelated settings untouched. */
+    const OptionId starter[] = {
+        OPT_STARTER_HIDE_BIDS, OPT_STARTER_NO_UNPROTECTED, OPT_STARTER_LOAD_ALL,
+        OPT_STARTER_NO_WORK_PERMITS, OPT_STARTER_JANUARY_EUROPE,
+        OPT_STARTER_SEASON_TICKETS, OPT_STARTER_YOUTH_OFFERS
+    };
+    put("# keep my settings\nsound = off\ndisplay = classic\n");
+    options_load(path);
+    for (unsigned i = 0; i < sizeof starter / sizeof *starter; i++) {
+        CHECK(!rt_starter_option(i));
+        CHECK(options_set(starter[i], "on") == 1);
+        options_load(path);
+        for (unsigned j = 0; j < sizeof starter / sizeof *starter; j++)
+            CHECK(rt_starter_option(j) == (j <= i));
+        CHECK(options_enum(OPT_DISPLAY) == DISPLAY_CLASSIC && !options_bool(OPT_SOUND));
+        CHECK(strstr(get(), "# keep my settings\n") == get());
+    }
+    CHECK(!rt_starter_option(UINT32_MAX) && !rt_starter_option(7));
+    for (unsigned i = 0; i < sizeof starter / sizeof *starter; i++) {
+        CHECK(options_set(starter[i], "off") == 1);
+        options_load(path);
+        CHECK(!rt_starter_option(i));
+        CHECK(has_one_line(get(), starter[i]));
+    }
 
     host_unlink(path);
     rmdir(dir);

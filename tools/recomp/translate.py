@@ -156,6 +156,9 @@ class FunctionWriter:
         body = []
         self.out = body
         need_label = set(f.labels) | {f.entry}
+        for a in INSNS:
+            if a in f.insns:
+                need_label |= {int(x, 16) for x in re.findall(r"L_([0-9a-f]+)", INSNS[a][1])}
         for a in GUARDS:
             if a in f.insns:   # the exits of the crash guards
                 need_label |= {int(x, 16) for x in re.findall(r"L_([0-9a-f]+)", GUARDS[a][2])}

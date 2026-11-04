@@ -213,3 +213,7 @@ from roster_slots import INSNS as ROSTER_INSNS  # noqa: E402
 
 assert not set(ROSTER_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(ROSTER_INSNS)
+
+from starter import INSNS as STARTER_INSNS  # noqa: E402
+assert not set(STARTER_INSNS) & (set(INSNS) | set(PATCHES))
+INSNS.update(STARTER_INSNS)

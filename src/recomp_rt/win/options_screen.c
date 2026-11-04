@@ -1,7 +1,7 @@
 /* The Bosman Edition Options box (spec 2026-10-16-features-0.5.0, slice 6; #56).
  *
  * A box the size of the original's Game Settings box (build 0x823950), with every option of the settings
- * file (options.h) on two tabs, Graphics and Game, nine rows each (Graphics was Screen until 0.6.0, Max's play
+ * file (options.h) on Graphics, Game and Starter Kit tabs, at most nine rows each (Graphics was Screen until 0.6.0, Max's play
  * test). Labels and notes come from the mockup docs/research/mockups/2026-10-16-options-screen.html, variant B.
  * The version line shows the project version (CMakeLists.txt, CM0102_VERSION).
  *
@@ -133,6 +133,13 @@ static const Row rows[] = {
     {2, OPT_SAVE_BACKUPS, ROW_SWITCH, "Save backups", ""},
     {2, OPT_CHANGING_RULES, ROW_SWITCH, "Changing rules", "Default for a new game\nSetup Game sets each game"},
     {2, OPT_SAVE_FOLDER, ROW_PATH, "Save folder", "Applies at the next start\nOld saves do not move"},
+    {3, OPT_STARTER_JANUARY_EUROPE, ROW_SWITCH, "January transfers in Europe", "Other registration rules\nstill apply"},
+    {3, OPT_STARTER_SEASON_TICKETS, ROW_SWITCH, "First-year season tickets", "Enable before starting\na new game"},
+    {3, OPT_STARTER_YOUTH_OFFERS, ROW_SWITCH, "Under-18 offer fix", "Players may still reject\nfor other reasons"},
+    {3, OPT_STARTER_HIDE_BIDS, ROW_SWITCH, "Hide private bids", "Nick's Patcher"},
+    {3, OPT_STARTER_NO_UNPROTECTED, ROW_SWITCH, "No unprotected contracts", "Applies at the next start"},
+    {3, OPT_STARTER_LOAD_ALL, ROW_SWITCH, "Load all players", "New games only\nNot full player search"},
+    {3, OPT_STARTER_NO_WORK_PERMITS, ROW_SWITCH, "No work permits", "Foreign-player rules\nremain separate"},
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
 
@@ -349,7 +356,7 @@ static void options_build(void)
 {
     if (!scratch) scratch = rt_alloc_zero(TEXT_SIZE + 16);
     int tab = (int)node_slot(0);
-    if (tab != 1 && tab != 2) {
+    if (tab < 1 || tab > 3) {
         tab = 1;
         set_slot(0, 1);
     }
@@ -367,9 +374,9 @@ static void options_build(void)
     box_text(490, 115, 724, 135, 1, 0, 1, 1, light, "Changes save at once to settings.txt");
 
     /* The tabs: the open tab as a framed label, the other as a button. */
-    int t = area(165, 142, 724, 168, 2, NULL, 1, 0);
-    static const char *const tab_names[2] = {"Graphics", "Game"};
-    for (int i = 1; i <= 2; i++) {
+    int t = area(165, 142, 724, 168, 3, NULL, 1, 0);
+    static const char *const tab_names[3] = {"Graphics", "Game", "Starter Kit"};
+    for (int i = 1; i <= 3; i++) {
         if (i == tab) current(t, i - 1, tab_names[i - 1]);
         else choice(t, i - 1, tab_names[i - 1], TAB_ID, (uint32_t)i, green);
     }
@@ -466,7 +473,7 @@ static void options_input(void)
         uint32_t id = (uint16_t)rd32(g_mem, at), data = rd32(g_mem, at + 0x40);
         if (id == CLOSE_ID) {
             r = CLOSE;
-        } else if (id == TAB_ID && (data == 1 || data == 2)) {
+        } else if (id == TAB_ID && data >= 1 && data <= 3) {
             set_slot(0, data);
             r = REBUILD;
         } else if (id == VALUE_ID && data / 16 < (uint32_t)ROW_COUNT) {

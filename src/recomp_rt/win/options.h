@@ -35,6 +35,13 @@ typedef enum {
     OPT_FULL_PLAYER_SEARCH,    /* switch, off: the player search lists every player (playersearch.c) */
     OPT_CHANGING_RULES,        /* switch, on: the default of changing rules for a new game (season.c) */
     OPT_SEASON,                /* enum: 2001/02 (default) to 2025/26: the season of a new game (season_screen.c) */
+    OPT_STARTER_HIDE_BIDS,
+    OPT_STARTER_NO_UNPROTECTED,
+    OPT_STARTER_LOAD_ALL,
+    OPT_STARTER_NO_WORK_PERMITS,
+    OPT_STARTER_JANUARY_EUROPE,
+    OPT_STARTER_SEASON_TICKETS,
+    OPT_STARTER_YOUTH_OFFERS,
     OPT_COUNT
 } OptionId;
 
