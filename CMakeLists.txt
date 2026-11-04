@@ -127,6 +127,7 @@ if(NOT WIN32)
     target_include_directories(dynamic_picker_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME dynamic_picker COMMAND dynamic_picker_test)
     add_executable(options_test tests/options/test_options.c src/recomp_rt/win/options.c
+        src/recomp_rt/win/starter_settings.c
         src/recomp_rt/host/posix.c)
     target_include_directories(options_test PRIVATE src/recomp_rt/win)
     add_test(NAME options COMMAND options_test)

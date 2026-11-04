@@ -22,6 +22,7 @@ typedef struct {
 extern Cpu cpu;
 extern Fpu fpu;
 extern uint8_t *g_mem;
+uint32_t rt_starter_option(uint32_t feature);
 
 /* Checked playing-club slot accesses emitted by tools/recomp/roster_slots.py. */
 uint32_t rt_club_roster_data(uint32_t club, uint32_t need_free);
