@@ -145,6 +145,8 @@ RT_WRAP(004671f0, squad_input)
         return;
     }
     uint32_t at = display() + WIDGET_ID + (uint32_t)w * WIDGET_SIZE;
+    int page = squad_three_input(at);
+    if (page) { rt_ret_cdecl(page == 1 ? REBUILD : 0); return; }
     if ((int16_t)rd32(g_mem, at) != (int16_t)PICK_ID) {
         o_004671f0();
         return;

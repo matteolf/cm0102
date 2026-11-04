@@ -9,6 +9,7 @@
 #include <string.h>
 
 Cpu cpu;
+int rt_unwinding;
 uint8_t *g_mem;
 enum { MEMORY = 0x1000000, CLUB = 0x100000, STAFF = 0x200000, HEAP = 0xc00000 };
 static uint32_t heap = HEAP;
@@ -21,6 +22,8 @@ uint32_t rt_alloc_zero(uint32_t bytes)
     return p;
 }
 void rt_free(uint32_t p) { assert(p >= HEAP && p < heap); }
+uint32_t rt_callback(uint32_t target, int n, const uint32_t *args)
+{ (void)target; (void)n; (void)args; abort(); }
 void rt_fatal(const char *format, ...) { (void)format; abort(); }
 
 static uint32_t staff(uint32_t id) { return STAFF + id * 0x6e; }

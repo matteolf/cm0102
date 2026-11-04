@@ -19,6 +19,10 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_THREE_COLUMN_SQUADS] = {"three_column_squads", KIND_SWITCH, "on", NULL,
+        "three_column_squads = on displays three adjacent player lists on the squad tab. off restores the original detailed table."},
+    [OPT_FULLSCREEN] = {"fullscreen", KIND_SWITCH, "on", NULL,
+        "fullscreen = on starts at the monitor desktop resolution in full screen. off opens a window."},
     [OPT_STARTER_JANUARY_EUROPE] = {"starter_january_europe", KIND_SWITCH, "off", NULL,
         "starter_january_europe = on removes Nick's Champions League January-transfer eligibility restriction; other registration rules still apply."},
     [OPT_STARTER_SEASON_TICKETS] = {"starter_first_year_season_tickets", KIND_SWITCH, "off", NULL,

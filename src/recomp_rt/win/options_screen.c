@@ -133,6 +133,8 @@ static const Row rows[] = {
     {2, OPT_SAVE_BACKUPS, ROW_SWITCH, "Save backups", ""},
     {2, OPT_CHANGING_RULES, ROW_SWITCH, "Changing rules", "Default for a new game\nSetup Game sets each game"},
     {2, OPT_SAVE_FOLDER, ROW_PATH, "Save folder", "Applies at the next start\nOld saves do not move"},
+    {3, OPT_THREE_COLUMN_SQUADS, ROW_SWITCH, "Three-column squads", "When the squad screen\nopens next"},
+    {3, OPT_FULLSCREEN, ROW_SWITCH, "Full screen", "Use the monitor resolution"},
     {3, OPT_STARTER_JANUARY_EUROPE, ROW_SWITCH, "January transfers in Europe", "Other registration rules\nstill apply"},
     {3, OPT_STARTER_SEASON_TICKETS, ROW_SWITCH, "First-year season tickets", "Enable before starting\na new game"},
     {3, OPT_STARTER_YOUTH_OFFERS, ROW_SWITCH, "Under-18 offer fix", "Players may still reject\nfor other reasons"},
@@ -454,6 +456,7 @@ static void apply(const Row *r, int index, int value)
     failed_row = -1;
     fprintf(stderr, "recomp: option %s = %s (%d)\n", options_name(r->id), word, ok);
     if (r->id == OPT_SHARP_PICTURE) win_sharp_picture_changed();
+    if (r->id == OPT_FULLSCREEN) win_fullscreen_changed();
 }
 
 /* The input of the box: cdecl (s16 widget). Only the box's own widgets: the box covers the screen. */

@@ -22,7 +22,7 @@ Audit the other launcher settings (year, speed, currency, coloured attributes, s
 
 `research/starter-kit-patch-inventory.json` records every `.patch` file in the upstream MiscPatches archive. It is an inventory, not a list of supported options. Do not expose unsupported switches in the UI or treat combined patch bundles as independent compatible features.
 
-Unlimited coach admission, training participation and staff screens still need implementation. Additional youth teams, age eligibility, competitions, fixtures and persistence still need implementation. Do not present these requirements as completed.
+Coach admission, the Staff screen, expanded coach training assignments and player training beyond 50 are implemented in the follow-up described in [extended-training.md](extended-training.md). Windows gameplay verification remains pending. Additional youth teams, age eligibility, competitions, fixtures and persistence still need implementation.
 
 ## Where to configure
 

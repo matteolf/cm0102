@@ -217,3 +217,12 @@ INSNS.update(ROSTER_INSNS)
 from starter import INSNS as STARTER_INSNS  # noqa: E402
 assert not set(STARTER_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(STARTER_INSNS)
+
+# Confirmed coach club vectors; fixed training scratch arrays remain separate.
+from coach_slots import INSNS as COACH_INSNS  # noqa: E402
+assert not set(COACH_INSNS) & (set(INSNS) | set(PATCHES))
+INSNS.update(COACH_INSNS)
+
+from training_slots import INSNS as TRAINING_INSNS  # noqa: E402
+assert not set(TRAINING_INSNS) & (set(INSNS) | set(PATCHES))
+INSNS.update(TRAINING_INSNS)

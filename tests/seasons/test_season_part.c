@@ -12,8 +12,10 @@
 #include "season_rules.h"
 #include "season_change.h"
 #include "caps_wide.h"
+#include "training_assignments.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 /* The game side that the part functions never call. */
@@ -238,6 +240,32 @@ static void goals_test(void)
     caps_wide_reset();
 }
 
+static void coaches_test(void)
+{
+    for (unsigned form=2;form<=4;form++) {
+        season_change_reset();caps_wide_reset();
+        if(form>=3)for(unsigned k=0;k<25;k++)caps_wide_add(31,255);
+        if(form==4)goals_wide_add(31,255,45);
+        for(unsigned i=0;i<1000;i++)if(!coach_assignment_set(7,i,(uint8_t)(i%32)))check(0,"store coach assignment");
+        uint32_t n=season_change_part_size();
+        uint8_t *in=malloc(n+16),*out=malloc(n+16);
+        memset(in,MARK,n+16);season_change_part_write(in);
+        int guard=1;for(unsigned i=0;i<16;i++)if(in[n+i]!=MARK)guard=0;
+        check(guard,"coach suffix stays within advertised part size");
+        check(season_change_part_form()==(int)form,"coach suffix preserves existing caps/goals form");
+        check(season_change_part_read(in,n,form),"read season/caps/coaches together");
+        uint8_t mask=0;
+        check(coach_assignment_get(7,999,&mask) && mask==999%32,"last of 1000 coach masks restored");
+        check((form<3 || caps_wide_full(31,255)==280) && (form<4 || goals_wide_full(31,255)==300),"coach suffix preserves caps and goals");
+        memset(out,MARK,n+16);season_change_part_write(out);
+        check(season_change_part_size()==n && !memcmp(in,out,n),"coach masks round-trip in complete season part");
+        in[n-20]^=1;
+        check(!season_change_part_read(in,n,form),"damaged coach checksum rejected");
+        check(!coach_assignment_get(7,999,&mask),"bad suffix clears stale assignments");
+        free(in);free(out);
+    }
+}
+
 int main(void)
 {
     char text[200];
@@ -285,6 +313,7 @@ int main(void)
     }
     caps_test();
     goals_test();
+    coaches_test();
     season_change_reset();
     caps_wide_reset();
     check(season_change_part_size() == 0, "after a reset: no part");

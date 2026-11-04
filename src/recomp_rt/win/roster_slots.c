@@ -37,6 +37,7 @@ static int row_of(uint32_t club, uint32_t *row)
 
 void rt_club_roster_reset(void)
 {
+    rt_club_coach_reset();
     if (clubs) for (uint32_t i = 0; i < clubs_n; i++) if (clubs[i].data) rt_free(clubs[i].data);
     free(clubs);
     clubs = NULL;
@@ -45,6 +46,7 @@ void rt_club_roster_reset(void)
 
 void rt_club_roster_freeze(int entering)
 {
+    rt_club_coach_freeze(entering);
     if (entering) frozen++;
     else if (frozen) frozen--;
 }
