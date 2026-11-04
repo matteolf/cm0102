@@ -479,7 +479,7 @@ void o_0082a9c0(void);
 
 /* The load of a saved game, cdecl (path): nonzero when the game is loaded. The season comes from the save
  * before any code of the load runs: the load builds the league table from the game year (0x82b845). */
-RT_WRAP(0082a9c0, load_game)
+static void roster_load_game_body(void)
 {
     season_dates_forget();                      /* slice 11b: the data comes from the save */
     caps_wide_reset();                          /* 0.6.2 slice 12: the season part below gives the caps back */
@@ -533,6 +533,17 @@ RT_WRAP(0082a9c0, load_game)
         season_change_reset();
         caps_wide_reset();
     }
+}
+
+/* Contracts load after the database records. Defer rebuilding overflow loan
+ * membership until the entire load, including contract tables, has returned. */
+RT_WRAP(0082a9c0, load_game)
+{
+    rt_club_roster_reset();
+    rt_club_roster_freeze(1);
+    roster_load_game_body();
+    rt_club_roster_freeze(0);
+    rt_club_roster_reset();
 }
 
 void o_00828110(void);

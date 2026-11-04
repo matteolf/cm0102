@@ -207,3 +207,9 @@ from caps_wide import INSNS as CAPS_INSNS  # noqa: E402
 
 assert not set(CAPS_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(CAPS_INSNS)
+
+# Dynamic playing-club rosters: checked slot vectors and admission sites.
+from roster_slots import INSNS as ROSTER_INSNS  # noqa: E402
+
+assert not set(ROSTER_INSNS) & (set(INSNS) | set(PATCHES))
+INSNS.update(ROSTER_INSNS)

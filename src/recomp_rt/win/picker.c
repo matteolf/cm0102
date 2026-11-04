@@ -237,7 +237,29 @@ static int rank_of(int v) { return pick_rank(v); }
 #define W_OUT 1000000LL          /* more than 20 slots x 20 x 20 x 60 */
 #define W_LOW (W_OUT * 21)
 #define W_EMPTY (W_LOW * 21)
-#define COLUMNS (50 + SLOTS)     /* the candidates and one "empty" column per slot */
+
+static void *picker_array(size_t n, size_t size, int zero)
+{
+    if (n > SIZE_MAX / size) return NULL;
+    /* Empty squads are valid; keep a non-null workspace for their empty rows. */
+    if (!n) n = 1;
+    return zero ? calloc(n, size) : malloc(n * size);
+}
+
+void picker_destroy(Pick *pick)
+{
+    free(pick->bench_staff);
+    free(pick->bench_fit);
+    free(pick->bench_score);
+    free(pick->bench_mask);
+    memset(pick, 0, sizeof *pick);
+}
+
+static PickerRosterSource roster_source;
+
+void picker_set_roster_source(PickerRosterSource source) { roster_source = source; }
+
+size_t rt_club_roster_list(uint32_t club, uint32_t *out, size_t room);
 
 static long long weight(const Candidate *c, int first, uint16_t mask)
 {
@@ -250,10 +272,17 @@ static long long weight(const Candidate *c, int first, uint16_t mask)
 
 /* The assignment of rows (slots) to columns of the highest total weight, exactly: the Hungarian method
  * on the cost -weight (rows <= columns, O(rows^2 x columns)). col_of[r] is the column of row r. */
-static void hungarian(int rows, int cols, long long w[][COLUMNS], int *col_of)
+static int hungarian(int rows, int cols, const long long *w, int *col_of)
 {
-    long long u[SLOTS + 1] = {0}, v[COLUMNS + 1] = {0}, minv[COLUMNS + 1];
-    int p[COLUMNS + 1] = {0}, way[COLUMNS + 1] = {0}, used[COLUMNS + 1];
+    long long u[SLOTS + 1] = {0};
+    size_t size = (size_t)cols + 1;
+    long long *v = picker_array(size, sizeof *v, 1), *minv = picker_array(size, sizeof *minv, 0);
+    int *p = picker_array(size, sizeof *p, 1), *way = picker_array(size, sizeof *way, 0),
+        *used = picker_array(size, sizeof *used, 0);
+    if (!v || !minv || !p || !way || !used) {
+        free(v); free(minv); free(p); free(way); free(used);
+        return 0;
+    }
     for (int i = 1; i <= rows; i++) {
         p[0] = i;
         int j0 = 0;
@@ -264,7 +293,7 @@ static void hungarian(int rows, int cols, long long w[][COLUMNS], int *col_of)
             long long delta = LLONG_MAX;
             for (int j = 1; j <= cols; j++) {
                 if (used[j]) continue;
-                long long cur = -w[i0 - 1][j - 1] - u[i0] - v[j];
+                long long cur = -w[(size_t)(i0 - 1) * (size_t)cols + (size_t)(j - 1)] - u[i0] - v[j];
                 if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
                 if (minv[j] < delta) { delta = minv[j]; j1 = j; }
             }
@@ -277,40 +306,52 @@ static void hungarian(int rows, int cols, long long w[][COLUMNS], int *col_of)
     }
     for (int j = 1; j <= cols; j++)
         if (p[j]) col_of[p[j] - 1] = j - 1;
+    free(v); free(minv); free(p); free(way); free(used);
+    return 1;
 }
 
 /* Fills team[lo..hi) with the best assignment of the candidates not taken. */
-static void assign(const Candidate *c, int n, const int *first, const uint16_t *masks, int lo, int hi,
+static int assign(const Candidate *c, int n, const int *first, const uint16_t *masks, int lo, int hi,
                    int *taken, int *team)
 {
-    long long w[SLOTS][COLUMNS];
-    int rows = 0, row_slot[SLOTS], cols = 0, col_cand[COLUMNS], col_of[SLOTS];
+    int rows = 0, row_slot[SLOTS], cols = 0, col_of[SLOTS];
+    if (lo == hi) return 1;
+    int *col_cand = picker_array((size_t)n + SLOTS, sizeof *col_cand, 0);
+    if (!col_cand) return 0;
     for (int s = lo; s < hi; s++) row_slot[rows++] = s;
     for (int p = 0; p < n; p++)
         if (!taken[p]) col_cand[cols++] = p;
     int players = cols;
     for (int r = 0; r < rows; r++) col_cand[cols++] = -1;        /* empty */
+    if ((size_t)rows > SIZE_MAX / (size_t)cols) { free(col_cand); return 0; }
+    long long *w = picker_array((size_t)rows * (size_t)cols, sizeof *w, 0);
+    if (!w) { free(col_cand); return 0; }
     for (int r = 0; r < rows; r++)
         for (int k = 0; k < cols; k++)
-            w[r][k] = col_cand[k] < 0 ? -W_EMPTY : weight(&c[col_cand[k]], first[col_cand[k]], masks[row_slot[r]]);
-    hungarian(rows, cols, w, col_of);
+            w[(size_t)r * (size_t)cols + (size_t)k] = col_cand[k] < 0 ? -W_EMPTY : weight(&c[col_cand[k]], first[col_cand[k]], masks[row_slot[r]]);
+    if (!hungarian(rows, cols, w, col_of)) { free(w); free(col_cand); return 0; }
     for (int r = 0; r < rows; r++) {
         int k = col_of[r], s = row_slot[r];
         team[s] = -1;
-        if (k < players && w[r][k] > -W_EMPTY) {
+        if (k < players && w[(size_t)r * (size_t)cols + (size_t)k] > -W_EMPTY) {
             team[s] = col_cand[k];
             taken[col_cand[k]] = 1;
         }
     }
+    free(w); free(col_cand);
+    return 1;
 }
 
 /* The pick: the eleven first, the best assignment of all candidates (Q130). The subs then come from the
  * players left over, by the same rule. */
-static void solve(const Candidate *c, int n, const int *first, const uint16_t *masks, int slots, int *team)
+static int solve(const Candidate *c, int n, const int *first, const uint16_t *masks, int slots, int *team)
 {
-    int taken[50] = {0};
-    assign(c, n, first, masks, 0, SLOTS, taken, team);
-    assign(c, n, first, masks, SLOTS, slots, taken, team);      /* MAX_SUBS <= SLOTS */
+    int *taken = picker_array((size_t)n, sizeof *taken, 1);
+    if (!taken) return 0;
+    int ok = assign(c, n, first, masks, 0, SLOTS, taken, team) &&
+             assign(c, n, first, masks, SLOTS, slots, taken, team); /* MAX_SUBS <= SLOTS */
+    free(taken);
+    return ok;
 }
 
 /* The best of the 11 slots for a player: the slot of his highest value (score), on a tie the higher fit
@@ -335,33 +376,50 @@ static int best_slot(const Candidate *c, const uint16_t *masks, int *best_fit, u
 
 /* The bench of a pick (Pick.bench): the subs in slot order, then the other candidates by their best value,
  * then by staff address (a fixed order on every system). */
-static void bench(const Candidate *c, int n, const uint16_t *masks, int slots, const int *team, Pick *out)
+typedef struct { int index, value; uint32_t staff; } BenchRank;
+
+static int by_bench(const void *a, const void *b)
 {
-    int in_team[50] = {0}, order[50], values[50], k = 0;
+    const BenchRank *x = a, *y = b;
+    if (x->value != y->value) return x->value > y->value ? -1 : 1;
+    return x->staff < y->staff ? -1 : x->staff > y->staff;
+}
+
+static int bench(const Candidate *c, int n, const uint16_t *masks, int slots, const int *team, Pick *out)
+{
+    int *in_team = picker_array((size_t)n, sizeof *in_team, 1);
+    BenchRank *order = picker_array((size_t)n, sizeof *order, 0);
+    if (!in_team || !order) { free(in_team); free(order); return 0; }
+    int k = 0;
     for (int s = 0; s < slots; s++)
         if (team[s] >= 0) in_team[team[s]] = s < SLOTS ? 1 : 2;
-    out->bench = 0;
     for (int s = SLOTS; s < slots; s++)
-        if (team[s] >= 0) order[k++] = team[s];
+        if (team[s] >= 0) order[k++].index = team[s];
     int subs = k;
     for (int i = 0; i < n; i++)
-        if (!in_team[i]) order[k++] = i;
+        if (!in_team[i]) order[k++].index = i;
     for (int i = 0; i < k; i++) {
         int f;
         uint16_t m;
-        values[i] = rank_of(best_slot(&c[order[i]], masks, &f, &m));
+        order[i].value = rank_of(best_slot(&c[order[i].index], masks, &f, &m));
+        order[i].staff = c[order[i].index].staff;
     }
-    for (int i = subs + 1; i < k; i++)          /* insertion sort of the others */
-        for (int j = i; j > subs && (values[j] > values[j - 1] ||
-             (values[j] == values[j - 1] && c[order[j]].staff < c[order[j - 1]].staff)); j--) {
-            int t = order[j]; order[j] = order[j - 1]; order[j - 1] = t;
-            t = values[j]; values[j] = values[j - 1]; values[j - 1] = t;
-        }
+    qsort(order + subs, (size_t)(k - subs), sizeof *order, by_bench);
+    out->bench_staff = picker_array((size_t)k, sizeof *out->bench_staff, 0);
+    out->bench_fit = picker_array((size_t)k, sizeof *out->bench_fit, 0);
+    out->bench_score = picker_array((size_t)k, sizeof *out->bench_score, 0);
+    out->bench_mask = picker_array((size_t)k, sizeof *out->bench_mask, 0);
+    if (!out->bench_staff || !out->bench_fit || !out->bench_score || !out->bench_mask) {
+        free(in_team); free(order);
+        return 0;
+    }
     for (int i = 0; i < k; i++) {
-        out->bench_staff[i] = c[order[i]].staff;
-        out->bench_score[i] = best_slot(&c[order[i]], masks, &out->bench_fit[i], &out->bench_mask[i]);
+        out->bench_staff[i] = c[order[i].index].staff;
+        out->bench_score[i] = best_slot(&c[order[i].index], masks, &out->bench_fit[i], &out->bench_mask[i]);
     }
     out->bench = k;
+    free(in_team); free(order);
+    return 1;
 }
 
 /* Set by the picker check (RECOMP_PICK_CHECK): picker_compute writes its candidates and its pick here. */
@@ -414,11 +472,25 @@ static void log_hidden(uint32_t viewer, uint32_t staff, const uint8_t *attr)
 /* The candidates of a club's squad (club +0xd7) into c, returns their count. Without out, only the
  * players who can play the next match (fixture, 0 for none). With out, every player, and out[i] is 1 for
  * a player who cannot play. */
-static int load(uint32_t club, uint32_t fixture, uint32_t viewer, Candidate *c, int *out)
+static int load(uint32_t club, uint32_t fixture, uint32_t viewer, Candidate **candidates, int **unavailable)
 {
+    PickerRosterSource source = roster_source ? roster_source : rt_club_roster_list;
+    size_t count = source(club, NULL, 0);
+    if (count > (size_t)INT_MAX - SLOTS - 1) return -1;
+    uint32_t *staffs = picker_array(count, sizeof *staffs, 0);
+    Candidate *c = picker_array(count, sizeof *c, 1);
+    int *out = unavailable ? picker_array(count, sizeof *out, 0) : NULL;
+    if (!staffs || !c || (unavailable && !out)) {
+        free(staffs); free(c); free(out);
+        return -1;
+    }
+    if (source(club, staffs, count) != count) {
+        free(staffs); free(c); free(out);
+        return -1;
+    }
     int n = 0;
-    for (uint32_t i = 0; i < 50; i++) {
-        uint32_t staff = rd32(g_mem, club + SQUAD + 4 * i);
+    for (size_t i = 0; i < count; i++) {
+        uint32_t staff = staffs[i];
         if (!staff || !rd32(g_mem, staff + PLAYER_DATA)) continue;
         if (rd32(g_mem, staff) >= rd32(g_mem, STAFF_COUNT)) continue;     /* a virtual player */
         uint32_t s1[1] = {staff}, s2[2] = {staff, 1};
@@ -441,6 +513,9 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, Candidate *c, 
         if (viewer) log_hidden(viewer, staff, c[n].attr);
         n++;
     }
+    free(staffs);
+    *candidates = c;
+    if (unavailable) *unavailable = out;
     return n;
 }
 
@@ -461,11 +536,14 @@ static int compute(uint32_t club, uint32_t team_index, int kind, const uint16_t 
         masks[s] = s >= SLOTS ? sub_masks[s - SLOTS]
                  : formation ? formation[s] : (uint16_t)rd16(g_mem, tactic + 0x12d + 2 * (uint32_t)s);
 
-    Candidate c[50];
-    int n = load(club, fixture, viewer, c, NULL);
+    Candidate *c = NULL;
+    int n = load(club, fixture, viewer, &c, NULL);
+    if (n < 0) return 0;
     qsort(c, (size_t)n, sizeof *c, by_condition);
 
-    int first[50], n_first = 0, gk = 0;
+    int *first = picker_array((size_t)n, sizeof *first, 0);
+    if (!first) { free(c); return 0; }
+    int n_first = 0, gk = 0;
     for (int i = 0; i < n; i++) {
         if (kind == 1) first[i] = 1;
         else if (kind == 3) first[i] = c[i].age < 21;
@@ -478,7 +556,10 @@ static int compute(uint32_t club, uint32_t team_index, int kind, const uint16_t 
     }
 
     int team[SLOTS + MAX_SUBS];
-    solve(c, n, first, masks, slots, team);
+    if (!solve(c, n, first, masks, slots, team)) {
+        free(first); free(c);
+        return 0;
+    }
 
     out->slots = slots;
     for (int s = 0; s < slots; s++) {
@@ -487,7 +568,11 @@ static int compute(uint32_t club, uint32_t team_index, int kind, const uint16_t 
         out->fit[s] = team[s] >= 0 ? fit(&c[team[s]], masks[s]) : 0;
         out->score[s] = team[s] >= 0 ? value(&c[team[s]], masks[s]) : 0;
     }
-    bench(c, n, masks, slots, team, out);
+    if (!bench(c, n, masks, slots, team, out)) {
+        free(first); free(c);
+        picker_destroy(out);
+        return 0;
+    }
     if (dump_to) {
         fprintf(dump_to, "pick\t%d\t", kind);
         for (int s = 0; s < slots; s++) fprintf(dump_to, "%s%x", s ? " " : "", masks[s]);
@@ -512,6 +597,7 @@ static int compute(uint32_t club, uint32_t team_index, int kind, const uint16_t 
     }
     int picked = 0;
     for (int s = 0; s < slots; s++) picked += out->staff[s] != 0;
+    free(first); free(c);
     return picked;
 }
 
@@ -566,17 +652,32 @@ int picker_compute_view(uint32_t club, uint32_t team_index, int kind, const uint
  * available players; among them by their own value), so the first available players of a row are best
  * XI's players there. An unavailable player with a higher value stays above them. The others by value,
  * then fit, then staff address. Keeps the first k + 2 of a row of k slots. Returns the number of players. */
+typedef struct { int index, value, fit, key, pick; uint32_t staff; } DepthRank;
+
+static int by_depth(const void *a, const void *b)
+{
+    const DepthRank *x = a, *y = b;
+    if (x->key != y->key) return x->key > y->key ? -1 : 1;
+    if (x->pick != y->pick) return x->pick ? -1 : 1;
+    if (x->value != y->value) return x->value > y->value ? -1 : 1;
+    if (x->fit != y->fit) return x->fit > y->fit ? -1 : 1;
+    return x->staff < y->staff ? -1 : x->staff > y->staff;
+}
+
 int picker_depth(uint32_t club, uint32_t team_index, const uint16_t *formation, uint32_t viewer, const Pick *xi,
                  const int *row_of, int rows, Depth *out)
 {
     memset(out, 0, sizeof *out);
     picking = 1;
-    Candidate c[50];
-    int cannot[50];
-    int n = load(club, team_index ? 0 : next_fixture(club), viewer, c, cannot);
+    Candidate *c = NULL;
+    int *cannot = NULL;
+    int n = load(club, team_index ? 0 : next_fixture(club), viewer, &c, &cannot);
     picking = 0;
+    if (n < 0) return 0;
+    DepthRank *order = picker_array((size_t)n, sizeof *order, 0);
+    if (!order) { free(c); free(cannot); return 0; }
     for (int r = 0; r < rows && r < SLOTS; r++) {
-        int order[50], values[50], fits[50], keys[50], picks[50], k = 0, top = -1, slots = 0;
+        int k = 0, top = -1, slots = 0;
         for (int s = 0; s < SLOTS; s++) slots += row_of[s] == r;
         for (int i = 0; i < n; i++) {
             int v = -1, f = 0, pick = 0;
@@ -587,37 +688,21 @@ int picker_depth(uint32_t club, uint32_t team_index, const uint16_t *formation, 
                 pick |= !cannot[i] && xi && c[i].staff == xi->staff[s];
             }
             if (v < 0) continue;
-            order[k] = i;
-            values[k] = v;
-            fits[k] = f;
-            picks[k] = pick;
+            order[k++] = (DepthRank){i, v, f, 0, pick, c[i].staff};
             if (!cannot[i] && v > top) top = v;
-            k++;
         }
-        for (int j = 0; j < k; j++) keys[j] = picks[j] ? top : values[j];
-        for (int i = 1; i < k; i++)            /* insertion sort: key, the picks, value, fit, staff address */
-            for (int j = i; j > 0; j--) {
-                int x = j, y = j - 1;
-                int above = keys[x] != keys[y] ? keys[x] > keys[y] : picks[x] != picks[y] ? picks[x]
-                          : values[x] != values[y] ? values[x] > values[y]
-                          : fits[x] != fits[y] ? fits[x] > fits[y] : c[order[x]].staff < c[order[y]].staff;
-                if (!above) break;
-                int t;
-                t = order[x]; order[x] = order[y]; order[y] = t;
-                t = values[x]; values[x] = values[y]; values[y] = t;
-                t = fits[x]; fits[x] = fits[y]; fits[y] = t;
-                t = keys[x]; keys[x] = keys[y]; keys[y] = t;
-                t = picks[x]; picks[x] = picks[y]; picks[y] = t;
-            }
+        for (int j = 0; j < k; j++) order[j].key = order[j].pick ? top : order[j].value;
+        qsort(order, (size_t)k, sizeof *order, by_depth);
         int keep = slots + 2;
         out->n[r] = k < keep ? k : keep;
         for (int j = 0; j < out->n[r]; j++) {
-            out->staff[r][j] = c[order[j]].staff;
-            out->score[r][j] = values[j] ? values[j] - 1 : PICK_UNSCORED;
-            out->fit[r][j] = fits[j];
-            out->out[r][j] = cannot[order[j]];
+            out->staff[r][j] = c[order[j].index].staff;
+            out->score[r][j] = order[j].value ? order[j].value - 1 : PICK_UNSCORED;
+            out->fit[r][j] = order[j].fit;
+            out->out[r][j] = cannot[order[j].index];
         }
     }
+    free(order); free(cannot); free(c);
     return n;
 }
 
@@ -625,8 +710,10 @@ int picker_depth(uint32_t club, uint32_t team_index, const uint16_t *formation, 
 int picker_pick(uint32_t club, uint32_t team_index, int kind)
 {
     Pick p;
-    if (!picker_compute(club, team_index, kind, &p)) return 0;
-    return store(club, team_index, &p);
+    int computed = picker_compute(club, team_index, kind, &p);
+    int picked = computed ? store(club, team_index, &p) : 0;
+    picker_destroy(&p);
+    return picked;
 }
 
 /* The picker check (tests/smoke/picker_check.py): with RECOMP_PICK_CHECK=<file>, at the first human turn
@@ -645,7 +732,10 @@ int picker_check_turn(void)
     dump_to = fopen(path, "w");
     if (!dump_to) rt_fatal("picker check: cannot write %s", path);
     Pick p;
-    for (int kind = 1; kind <= 3; kind++) picker_compute(club, 0, kind, &p);
+    for (int kind = 1; kind <= 3; kind++) {
+        picker_compute(club, 0, kind, &p);
+        picker_destroy(&p);
+    }
     fclose(dump_to);
     dump_to = NULL;
     int n = picker_pick(club, 0, 1);

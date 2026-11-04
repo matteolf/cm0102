@@ -1,0 +1,93 @@
+#include "rt.h"
+#include "win/roster_slots.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+Cpu cpu;
+uint8_t *g_mem;
+enum { MEMORY = 0x1000000, CLUB = 0x100000, STAFF = 0x200000, HEAP = 0xc00000 };
+static uint32_t heap = HEAP;
+uint32_t rt_alloc_zero(uint32_t bytes)
+{
+    uint32_t p = heap;
+    heap += (bytes + 15) & ~15u;
+    assert(heap < MEMORY);
+    memset(g_mem + p, 0, bytes);
+    return p;
+}
+void rt_free(uint32_t p) { assert(p >= HEAP && p < heap); }
+void rt_fatal(const char *format, ...) { (void)format; abort(); }
+
+static uint32_t staff(uint32_t id) { return STAFF + id * 0x6e; }
+static void add(uint32_t id)
+{
+    uint32_t data = rt_club_roster_data(CLUB, 1), cap = rt_club_roster_capacity(CLUB), i;
+    for (i = 0; i < cap; i++) if (!rd32(g_mem, data + i * 4)) break;
+    assert(i < cap);
+    rt_club_roster_write(CLUB, i, staff(id));
+    wr32(g_mem, staff(id) + 0x39, CLUB);
+    wr8(g_mem, staff(id) + 0x3d, 11);
+}
+
+int main(void)
+{
+    g_mem = calloc(1, MEMORY);
+    assert(g_mem);
+    wr32(g_mem, 0xae23b4, CLUB);
+    wr32(g_mem, 0xae235c, 3);
+    wr32(g_mem, 0xae2350, 1);
+    wr32(g_mem, CLUB, 0);
+    wr32(g_mem, CLUB + 0x245, 1);
+    wr32(g_mem, CLUB + 2 * 0x245, 2);
+    wr32(g_mem, 0xae23bc, STAFF);
+    wr32(g_mem, 0xae2364, 1100);
+    for (uint32_t i = 0; i < 1100; i++) {
+        wr32(g_mem, staff(i), i);
+        wr32(g_mem, staff(i) + 0x61, 0x500000);
+    }
+    cpu = (Cpu){1,2,3,4,5,6,7,8,1};
+    Cpu before = cpu;
+    for (uint32_t i = 0; i < 1000; i++) {
+        add(i);
+        assert(rt_club_roster_count(CLUB) == i + 1);
+        assert(!memcmp(&cpu, &before, sizeof cpu));
+    }
+    assert(rt_club_roster_capacity(CLUB) >= 1000);
+    assert(rt_club_roster_capacity(CLUB + 0x245) == 50);
+    rt_club_roster_promote(CLUB, staff(999));
+    assert(rd32(g_mem, CLUB + 0xd7) == staff(999));
+    assert(rt_club_roster_count(CLUB) == 1000);
+    uint32_t data = rt_club_roster_data(CLUB, 0), cap = rt_club_roster_capacity(CLUB), index = cap;
+    for (uint32_t i = 0; i < cap; i++) if (rd32(g_mem, data + 4 * i) == staff(255)) index = i;
+    assert(index < cap);
+    rt_club_roster_write(CLUB, index, 0);
+    wr32(g_mem, staff(255) + 0x39, 0);
+    assert(rt_club_roster_count(CLUB) == 999);
+    add(1000);
+    assert(rt_club_roster_count(CLUB) == 1000);
+    rt_club_roster_reset();
+    assert(rt_club_roster_count(CLUB) == 1000); /* rebuild beyond the fixed cache */
+    uint32_t list[1100], seen[1100] = {0};
+    assert(rt_club_roster_list(CLUB, list, 1100) == 1000);
+    for (uint32_t i = 0; i < 1000; i++) {
+        uint32_t id = rd32(g_mem, list[i]);
+        assert(id < 1100 && !seen[id]++);
+    }
+    assert(!seen[255] && seen[999] && seen[1000]);
+    rt_club_roster_freeze(1);
+    rt_club_roster_freeze(1);
+    assert(rt_club_roster_data(CLUB, 0) == CLUB + 0xd7);
+    rt_club_roster_freeze(0);
+    assert(rt_club_roster_capacity(CLUB) == 50);
+    rt_club_roster_freeze(0);
+    assert(rt_club_roster_count(CLUB) == 1000);
+    rt_club_roster_reset();
+    free(g_mem);
+    puts("runtime roster slots: 1000 members, promotion, removal, rebuild, freeze and CPU preservation passed");
+    return 0;
+}

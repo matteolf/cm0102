@@ -1,0 +1,261 @@
+/* Exercise the actual picker, with synthetic guest records and callback results.
+ * Including the implementation also lets the assignment test use the same
+ * Hungarian solver that the public computation calls. */
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <assert.h>
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static void *test_malloc(size_t n);
+static void *test_calloc(size_t n, size_t size);
+static void test_free(void *p);
+#define malloc test_malloc
+#define calloc test_calloc
+#define free test_free
+#include "../../src/recomp_rt/win/picker.c"
+#undef malloc
+#undef calloc
+#undef free
+
+Cpu cpu;
+uint8_t *g_mem;
+static size_t allocations, outstanding, fail_at = SIZE_MAX;
+
+static void *test_malloc(size_t n)
+{
+    if (allocations++ == fail_at) return NULL;
+    void *p = malloc(n);
+    if (p) outstanding++;
+    return p;
+}
+static void *test_calloc(size_t n, size_t size)
+{
+    if (allocations++ == fail_at) return NULL;
+    void *p = calloc(n, size);
+    if (p) outstanding++;
+    return p;
+}
+static void test_free(void *p)
+{
+    if (p) { assert(outstanding); outstanding--; }
+    free(p);
+}
+
+enum { MEMORY_SIZE = 0xe10000, CLUB_AT = 0x1000, STAFF_AT = 0x10000, DATA_AT = 0x100000,
+       STAFF_ROW = 0x6e, DATA_ROW = 0x40, MAX_TEST_PLAYERS = 5000 };
+static size_t players;
+static int runtime_dynamic;
+static uint32_t injured = UINT32_MAX;
+static unsigned store_calls;
+static uint32_t selection_marker;
+
+uint32_t rt_alloc_zero(uint32_t size) { (void)size; abort(); }
+void rt_free(uint32_t p) { (void)p; abort(); }
+void o_0062c680(void) { abort(); }
+int playersearch_holds_update(uint32_t staff) { (void)staff; return 0; }
+void rt_fatal(const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    vfprintf(stderr, fmt, ap);
+    va_end(ap);
+    abort();
+}
+
+uint32_t rt_callback(uint32_t fn, int argc, const uint32_t *args)
+{
+    (void)argc;
+    switch (fn) {
+    case 0x5fbd00: return 0x3000;
+    case 0x62c400: return rd32(g_mem, args[0]) == injured ? 2 : 0;
+    case 0x7757d0: return 0;
+    case 0x62c590: return 100;
+    case 0x543280: return 1;
+    case 0x5431e0: return rd32(g_mem, args[0]) + 20 >= players ? 20 : 2;
+    case 0x45cbe0: return 1;
+    case 0x896fe0: case 0x896a90: case 0x897760:
+        store_calls++;
+        selection_marker = 0;
+        return 1;
+    case 0x6e1cf0: return 20;
+    default: fprintf(stderr, "unexpected picker callback %#x\n", fn); abort();
+    }
+}
+
+static size_t dynamic_roster(uint32_t club, uint32_t *out, size_t room)
+{
+    assert(club == CLUB_AT);
+    for (size_t i = 0; out && i < players && i < room; i++) out[i] = STAFF_AT + (uint32_t)i * STAFF_ROW;
+    return players;
+}
+
+/* Runtime test double: the production picker must consult this source without
+ * requiring a startup registration call. Its compatibility mode mimics the
+ * legacy fallback; the extended mode supplies every staff record. */
+size_t rt_club_roster_list(uint32_t club, uint32_t *out, size_t room)
+{
+    if (runtime_dynamic) return dynamic_roster(club, out, room);
+    for (size_t i = 0; out && i < 50 && i < room; i++)
+        out[i] = rd32(g_mem, club + SQUAD + 4 * (uint32_t)i);
+    return 50;
+}
+
+static size_t unstable_roster(uint32_t club, uint32_t *out, size_t room)
+{
+    dynamic_roster(club, out, room);
+    return players + (out != NULL);
+}
+
+static size_t oversized_roster(uint32_t club, uint32_t *out, size_t room)
+{
+    (void)club; (void)out; (void)room;
+    return SIZE_MAX;
+}
+
+static void fixture(size_t count)
+{
+    players = count;
+    injured = UINT32_MAX;
+    memset(g_mem, 0, MEMORY_SIZE);
+    wr32(g_mem, STAFF_COUNT, (uint32_t)count);
+    for (size_t i = 0; i < count; i++) {
+        uint32_t staff = STAFF_AT + (uint32_t)i * STAFF_ROW, data = DATA_AT + (uint32_t)i * DATA_ROW;
+        wr32(g_mem, staff, (uint32_t)i);
+        wr32(g_mem, staff + PLAYER_DATA, data);
+        wr16(g_mem, staff + AGE, i + 20 >= count ? 20 : 29);
+        wr16(g_mem, data + ABILITY, 100);
+        for (uint32_t j = 0x0f; j <= 0x19; j++) g_mem[data + j] = 15;
+        if (i < 50) wr32(g_mem, CLUB_AT + SQUAD + 4 * (uint32_t)i, staff);
+    }
+    picker_set_roster_source(dynamic_roster);
+}
+
+static const uint16_t formation[SLOTS] = {1, 0x104, 0x104, 0x804, 0x84, 0x110, 0x110, 0x810, 0x90, 0x140, 0x140};
+
+static void large_and_empty(void)
+{
+    const size_t counts[] = {0, 1, 50, 51, 256, MAX_TEST_PLAYERS};
+    for (size_t j = 0; j < sizeof counts / sizeof *counts; j++) {
+        fixture(counts[j]);
+        for (int kind = 1; kind <= 3; kind++) {
+            Pick p;
+            int got = picker_compute_view(CLUB_AT, 1, kind, formation, 0, &p);
+            assert(got == (players < 16 ? (int)players : 16));
+            assert(p.bench == (players > SLOTS ? (int)players - SLOTS : 0));
+            for (int s = 0; s < p.slots; s++) {
+                if (!p.staff[s]) continue;
+                uint32_t id = rd32(g_mem, p.staff[s]);
+                assert(id < players);
+                if (players > 50) assert(id + 20 >= players); /* best players live beyond original slots */
+                for (int q = 0; q < s; q++) assert(p.staff[q] != p.staff[s]);
+            }
+            int rows[SLOTS];
+            for (int s = 0; s < SLOTS; s++) rows[s] = s;
+            Depth d;
+            assert(picker_depth(CLUB_AT, 1, formation, 0, &p, rows, SLOTS, &d) == (int)players);
+            if (players > 50)
+                for (int s = 0; s < SLOTS; s++) {
+                    assert(d.n[s] == 3);
+                    for (int k = 0; k < d.n[s]; k++) assert(rd32(g_mem, d.staff[s][k]) + 20 >= players);
+                }
+            picker_destroy(&p);
+            assert(!p.bench_staff && !p.bench && !p.slots && !outstanding);
+        }
+    }
+    /* The runtime's compatibility mode still sees the original fifty slots. */
+    picker_set_roster_source(NULL);
+    Pick p;
+    assert(picker_compute_view(CLUB_AT, 1, 1, formation, 0, &p) == 16);
+    assert(p.bench == 39);
+    for (int s = 0; s < p.slots; s++) assert(rd32(g_mem, p.staff[s]) < 50);
+    picker_destroy(&p);
+    assert(!outstanding);
+    runtime_dynamic = 1;
+    assert(picker_compute_view(CLUB_AT, 1, 1, formation, 0, &p) == 16);
+    assert(p.bench == MAX_TEST_PLAYERS - SLOTS);
+    for (int s = 0; s < p.slots; s++) assert(rd32(g_mem, p.staff[s]) >= MAX_TEST_PLAYERS - 20);
+    picker_destroy(&p);
+    runtime_dynamic = 0;
+}
+
+static void failures(void)
+{
+    fixture(256);
+    Pick p;
+    allocations = 0;
+    assert(picker_compute_view(CLUB_AT, 1, 1, formation, 0, &p) == 16);
+    size_t total = allocations;
+    picker_destroy(&p);
+    wr32(g_mem, CLUB_AT + MANAGER, 0x2000);
+    for (int s = 0; s < SLOTS; s++) wr16(g_mem, 0x3000 + 0x12d + (uint32_t)s * 2, formation[s]);
+    for (size_t fail = 0; fail < total; fail++) {
+        allocations = 0;
+        fail_at = fail;
+        assert(picker_compute_view(CLUB_AT, 1, 1, formation, 0, &p) == 0);
+        assert(!p.slots && !p.bench && !p.bench_staff && !outstanding);
+        picker_destroy(&p);
+        allocations = 0;
+        selection_marker = 0xfeedbeefu;
+        store_calls = 0;
+        assert(picker_pick(CLUB_AT, 1, 1) == 0);
+        assert(!store_calls && selection_marker == 0xfeedbeefu && !outstanding);
+    }
+    fail_at = SIZE_MAX;
+    picker_set_roster_source(unstable_roster);
+    assert(!picker_compute_view(CLUB_AT, 1, 1, formation, 0, &p) && !outstanding);
+    picker_set_roster_source(oversized_roster);
+    assert(!picker_compute_view(CLUB_AT, 1, 1, formation, 0, &p) && !outstanding);
+}
+
+static long long brute(const long long *w, int rows, int cols, int row, unsigned used)
+{
+    if (row == rows) return 0;
+    long long best = LLONG_MIN;
+    for (int c = 0; c < cols; c++) {
+        if (used & (1u << c)) continue;
+        long long value = w[row * cols + c] + brute(w, rows, cols, row + 1, used | (1u << c));
+        if (value > best) best = value;
+    }
+    return best;
+}
+
+static void assignment(void)
+{
+    uint32_t seed = 10102;
+    for (int rows = 1; rows <= 4; rows++)
+        for (int cols = rows; cols <= 6; cols++)
+            for (int trial = 0; trial < 40; trial++) {
+                long long w[24];
+                for (int i = 0; i < rows * cols; i++) {
+                    seed = seed * 1664525u + 1013904223u;
+                    w[i] = (int)((seed >> 16) % 41) - 20;
+                }
+                int picked[4];
+                assert(hungarian(rows, cols, w, picked));
+                long long score = 0;
+                for (int r = 0; r < rows; r++) {
+                    assert(picked[r] >= 0 && picked[r] < cols);
+                    for (int q = 0; q < r; q++) assert(picked[r] != picked[q]);
+                    score += w[r * cols + picked[r]];
+                }
+                assert(score == brute(w, rows, cols, 0, 0));
+                assert(!outstanding);
+            }
+}
+
+int main(void)
+{
+    g_mem = calloc(1, MEMORY_SIZE);
+    assert(g_mem);
+    assignment();
+    large_and_empty();
+    failures();
+    free(g_mem);
+    puts("dynamic picker: 5000 candidates, depth, legacy source, allocation failures and exact assignment passed");
+    return 0;
+}

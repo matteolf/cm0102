@@ -512,6 +512,7 @@ int best_xi_build(uint32_t club, uint32_t team, uint32_t buf, int x1, int y1, in
     picker_compute_view(club, team, 1, list[chosen].masks, human_manager(), &p);
     log_draw(club, chosen, &list[chosen], &p);
     cards(buf, club, team, &list[chosen], &p, x1, y1, x2, y2);
+    picker_destroy(&p);
     return n;
 }
 
