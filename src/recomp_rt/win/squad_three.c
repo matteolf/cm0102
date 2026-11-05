@@ -40,6 +40,9 @@ uint32_t rt_squad_three_build(uint32_t list,int top,int bottom)
     if(rt_unwinding)return UINT32_MAX;
     if(club!=last_club || team!=last_team){last_club=club;last_team=team;page=0;}
     uint32_t *staff=NULL,n=0,capacity=0;
+    /* Match the original renderer at 0x45ae48..0x45ae5e: rewind the
+     * packed LLIST cursor to its head. Peek does not initialise it. */
+    wr32(g_mem,list+0xau,rd32(g_mem,list+2u));
     while(call(0x68d2e0u,list,0,NULL)) {
         if(rt_unwinding){free(staff);return UINT32_MAX;}
         uint32_t entry=call(0x68d1b0u,list,0,NULL);
