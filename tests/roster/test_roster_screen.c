@@ -2,6 +2,7 @@
  * differential tests against the original translated function. */
 #include "rt.h"
 #include "rt_host.h"
+#include "club_teams.h"
 
 #ifdef NDEBUG
 #undef NDEBUG
@@ -169,6 +170,19 @@ static void filters(void)
     run(); assert(output_count == 255); /* sparse capacity must not create a null row */
 }
 
+static void youth_membership(void)
+{
+    fixture(50);club_teams_reset();
+    assert(club_team_move(0,0,CLUB_U20,18));
+    run();assert(!original_calls && output_count==49);
+    assert(club_team_move(0,0,CLUB_FIRST,18));
+    run();assert(output_count==50);
+    assert(club_team_move(0,0,CLUB_RESERVES,18));
+    run();assert(output_count==49);
+    args_saved[1]=1;run();assert(output_count==50);
+    club_teams_reset();
+}
+
 static void failure(void)
 {
     fixture(51);
@@ -186,7 +200,7 @@ int main(void)
 {
     g_mem = calloc(1, MEMORY);
     assert(g_mem);
-    extended(); filters(); failure();
+    extended(); filters(); failure(); youth_membership();
     free(g_mem);
     puts("roster screen: extended lists, original fallback, filters, sorting and unwind passed");
     return 0;

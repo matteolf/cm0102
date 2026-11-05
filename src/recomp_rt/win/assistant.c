@@ -16,6 +16,7 @@
  * an Assistant button with Team views only, in the same cell. */
 #include "win.h"
 #include "options.h"
+#include "club_teams_ui.h"
 
 #include <stdio.h>
 
@@ -69,10 +70,10 @@ static uint32_t display(void)
 static uint32_t text(int i)
 {
     static const char *const texts[] = {"Assistant", "Pick best team", "Pick most match-fit team",
-                                        "Pick under-21 team", "Clear squad", "Undo clear", "Team views"};
-    static uint32_t at[7];
+                                        "Pick under-21 team", "Clear squad", "Undo clear", "Team views", "Club teams"};
+    static uint32_t at[8];
     if (!at[0])
-        for (int k = 0; k < 7; k++) at[k] = rt_alloc_str(texts[k]);
+        for (int k = 0; k < 8; k++) at[k] = rt_alloc_str(texts[k]);
     return at[i];
 }
 
@@ -109,11 +110,13 @@ RT_WRAP(008040a0, cell_button)
         int other = !clear_made;
         clear_made = 0;
         text(0);    /* the same heap blocks with squad_views on and off (see text) */
-        if (other && options_bool(OPT_SQUAD_VIEWS) && !(node_slot(7) & PENALTY_VIEW)) {
+        if (other && !(node_slot(7) & PENALTY_VIEW)) {
             uint32_t b[11] = {rt_arg(0), 0, 0, 0x30, rd16(g_mem, BUTTON_COLOUR), 0xc, 1, rd16(g_mem, BUTTON_TEXT),
                               text(0), 0, 0};
             uint32_t button = (uint32_t)(int32_t)(int16_t)call_this(CELL_BUTTON, SCREENS, 11, b);
-            popup_item(popup_of(button), text(6), PICK_ID, VIEWS_KIND);
+            uint32_t popup = popup_of(button);
+            if(options_bool(OPT_SQUAD_VIEWS))popup_item(popup,text(6),PICK_ID,VIEWS_KIND);
+            popup_item(popup,text(7),PICK_ID,5);
         }
         o_008040a0();
         return;
@@ -133,6 +136,7 @@ RT_WRAP(008040a0, cell_button)
     for (int i = 1; i <= 3; i++) popup_item(popup, text(i), PICK_ID, (uint32_t)i);
     popup_item(popup, text(undo ? 5 : 4), CLEAR_ID, undo);
     if (options_bool(OPT_SQUAD_VIEWS)) popup_item(popup, text(6), PICK_ID, VIEWS_KIND);
+    popup_item(popup,text(7),PICK_ID,5);
     cpu.eax = button;
 }
 
@@ -151,6 +155,7 @@ RT_WRAP(004671f0, squad_input)
     }
     int kind = (int)rd32(g_mem, at + 0x40);
     uint32_t club = node_slot(0), team = node_slot(1);
+    if(kind==5){club_teams_open(club);rt_ret_cdecl(NEW_SCREEN);return;}
     if (kind == VIEWS_KIND) {
         views_open(club, team);
         rt_ret_cdecl(NEW_SCREEN);

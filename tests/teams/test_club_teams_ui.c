@@ -1,0 +1,53 @@
+#include "win.h"
+#include "club_teams.h"
+#include "club_teams_ui.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <assert.h>
+#include <stdlib.h>
+#include <stdio.h>
+Cpu cpu;uint8_t *g_mem;int rt_unwinding;
+static uint32_t slots[16],presses,shown,popups,capacity=64;static int managed=1;
+enum {CLUB=0x20000,DATA=0x30000,PEOPLE=0x40000,WIDGET=0x70000};
+uint32_t rt_alloc_zero(uint32_t n){assert(n==144);return 0x90000;}
+uint32_t win_press_count(void){return presses;}
+uint32_t rt_club_roster_data(uint32_t c,uint32_t n){assert(c==CLUB && !n);return DATA;}
+uint32_t rt_club_roster_capacity(uint32_t c){assert(c==CLUB);return capacity;}
+uint32_t rt_club_roster_count(uint32_t c){assert(c==CLUB);return 64;}
+uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
+{
+ switch(fn){
+ case 0x7ff010:assert(n==1 && a[0]<16);return slots[a[0]];
+ case 0x7ff270:assert(n==3 && a[0]<16);slots[a[0]]=a[1];return 0;
+ case 0x600c90:return managed;
+ case 0x4cc130:return 2;
+ case 0x53dba0:assert(n==4);snprintf(win_str(a[1]),a[2],"Player %u",rd32(g_mem,a[0]));return 1;
+ case 0x55fba0:return 10;
+ case 0x804100:return 0;
+ case 0x8040a0:if(a[9]==0x7d7)shown++;return 1;
+ case 0x55f990:assert(n==18);assert(a[15]==0x7d76);popups++;return 0;
+ default:fprintf(stderr,"unexpected %x\n",fn);abort();
+ }
+}
+static int click(uint32_t id,uint32_t value)
+{wr32(g_mem,WIDGET,id);wr32(g_mem,WIDGET+0x40,value);presses++;return club_teams_ui_input(CLUB,WIDGET);}
+static void build(void){shown=popups=0;club_teams_ui_build(CLUB,100);}
+int main(void)
+{
+ g_mem=calloc(1,0x1000000);assert(g_mem);wr32(g_mem,CLUB,7);wr32(g_mem,0xae2364,1000);
+ for(unsigned i=0;i<64;i++){uint32_t s=PEOPLE+i*110;wr32(g_mem,s,i);wr16(g_mem,s+0x18,i==1?20:13);wr32(g_mem,s+0x61,0x80000);wr32(g_mem,DATA+i*4,s);}
+ build();assert(shown==12 && popups==68); /* 11 minors *6 + one adult *2 */
+ assert(click(0x7d76,CLUB_U14)==1);assert(club_team_current(7,0,0,13)==CLUB_U14);
+ wr32(g_mem,WIDGET,0x7d76);assert(club_teams_ui_input(CLUB,WIDGET)==2); /* held click */
+ assert(click(0x7d74,CLUB_U14)==1);build();assert(shown==1);
+ assert(click(0x7d76,CLUB_RESERVES)==1);assert(club_team_current(7,0,0,13)==CLUB_RESERVES);
+ assert(click(0x7d74,CLUB_FIRST)==1);build();assert(shown==12);
+ assert(click(0x7d76,CLUB_U14)==1); /* row 0 is now the 20-year-old */
+ assert(club_team_current(7,1,0,20)==CLUB_FIRST);
+ assert(click(0x7d75,1)==1);build();assert(shown==12); /* >50 roster pagination */
+ managed=0;build();assert(popups==0);assert(click(0x7d76,CLUB_U20)==1);
+ unsigned t;assert(!club_team_assigned(7,13,&t));
+ managed=1;build();wr32(g_mem,DATA+13*4,0);assert(click(0x7d76,CLUB_U20)==1);assert(!club_team_assigned(7,13,&t));
+ club_teams_reset();free(g_mem);puts("club teams UI: visible groups, move menus, age rejection, permissions, stale rows, held clicks and >50 pagination passed");
+}

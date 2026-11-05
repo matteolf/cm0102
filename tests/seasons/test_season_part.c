@@ -13,6 +13,7 @@
 #include "season_change.h"
 #include "caps_wide.h"
 #include "training_assignments.h"
+#include "club_teams.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -266,6 +267,29 @@ static void coaches_test(void)
     }
 }
 
+static void youth_test(void)
+{
+ for(unsigned form=2;form<=4;form++){
+  season_change_reset();caps_wide_reset();
+  if(form>=3)for(unsigned k=0;k<25;k++)caps_wide_add(31,255);
+  if(form>=4)goals_wide_add(31,255,45);
+  check(coach_assignment_set(7,9,31),"set coach with youth suffix");
+  for(unsigned i=0;i<1000;i++)check(club_team_move(7,i,i%6,12),"store 1000 squad assignments");
+  uint32_t n=season_change_part_size();uint8_t *in=malloc(n+16),*out=malloc(n+16);
+  memset(in,MARK,n+16);season_change_part_write(in);
+  int guard=1;for(unsigned i=0;i<16;i++)if(in[n+i]!=MARK)guard=0;
+  check(guard,"youth suffix respects season part bounds");
+  check(season_change_part_form()==(int)form,"youth suffix preserves form");
+  check(season_change_part_read(in,n,form),"read season/caps/coaches/youth together");
+  uint8_t mask=0;check(coach_assignment_get(7,9,&mask) && mask==31,"coach footer survives youth footer");
+  check(club_team_current(7,999,0,12)==999%6,"last youth assignment restored");
+  season_change_part_write(out);check(season_change_part_size()==n && !memcmp(in,out,n),"whole season with youth round-trips");
+  in[n-20]^=1;check(!season_change_part_read(in,n,form),"corrupt youth footer rejected");
+  check(!club_team_has_assignments(7),"corrupt youth footer clears stale assignments");
+  free(in);free(out);
+ }
+}
+
 int main(void)
 {
     char text[200];
@@ -314,6 +338,7 @@ int main(void)
     caps_test();
     goals_test();
     coaches_test();
+    youth_test();
     season_change_reset();
     caps_wide_reset();
     check(season_change_part_size() == 0, "after a reset: no part");

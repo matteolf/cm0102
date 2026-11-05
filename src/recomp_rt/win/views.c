@@ -8,20 +8,21 @@
  *
  * The frame copies the club screen 0x454900 (docs/research/2026-10-15-team-views-frame-inventory.md):
  * the club's background picture, the heading with the club's name in its colours, the side bar, a tab
- * bar with Best XI, Compare players and Coach assignments, and the Back/Next bar. The Best XI tab (best_xi.c) makes the
+ * bar with Best XI, Compare players, Coach assignments and Club teams, and the Back/Next bar. The Best XI tab (best_xi.c) makes the
  * original's own pitch on its side and a card for each slot over it. Best XI holds the Squad depth tab of
  * 0.4.0 since Max's play test of 0.6.0: each card shows the best three players of its slot (mockup
  * docs/research/mockups/2026-10-20-best-xi-depth.html, option A, in the original's look).
  *
  * Node slots of the screen: 0 club, 1 team (0 = first team), 2 the chosen tactic of Best XI, 4 tab (1 Best
- * XI, 2 Compare players, 3 Coach assignments), 5 and 6 the heading
- * colours, and 12 the coach page. Only numbers, so the screen needs no leave function (inventory section 5).
+ * XI, 2 Compare players, 3 Coach assignments, 4 Club teams), 5 and 6 the heading
+ * colours, 12 the coach page, 13 the club squad category and 14 its page. Only numbers, so the screen needs no leave function (inventory section 5).
  *
  * Best XI and comparisons read the game. Coach assignments change the training masks. */
 #include "win.h"
 #include "draw.h"
 #include "views.h"
 #include "options.h"
+#include "club_teams_ui.h"
 #include "season_screen.h"
 
 #include <stdio.h>
@@ -56,7 +57,7 @@
 
 #define TAB_ID 0x61u                /* the tabs; data 1 to 3. No shared input code uses 0x61. */
 #define TAB_ENTRY 0xd4u
-#define TABS 3
+#define TABS 4
 #define REBUILD 0xfffffff5u         /* -0xb */
 
 static uint32_t scratch;            /* a block of the game's heap for the calls that write through pointers */
@@ -144,7 +145,7 @@ static void heading(uint32_t club, uint32_t team)
 /* Returns the y below the tab row. */
 static int tab_bar(int selected)
 {
-    static const char *const names[TABS] = {"Best XI", "Compare players", "Coach assignments"};
+    static const char *const names[TABS] = {"Best XI", "Compare players", "Coach assignments", "Club teams"};
     uint32_t e = scratch, y = scratch + TABS * TAB_ENTRY;
     for (uint32_t i = 0; i < TABS; i++) {
         uint32_t at = e + i * TAB_ENTRY;
@@ -250,6 +251,8 @@ static void views_build(void)
                       (int)node_slot(COMPARE_SLOT + 3));
     } else if (tab == 3) {
         coach_assignments_build(club,top);
+    } else if (tab == 4) {
+        club_teams_ui_build(club, top);
     } else {
         panel(100, top, 790, bottom);
     }
@@ -270,6 +273,10 @@ static void views_input(void)
     int16_t w = (int16_t)rt_arg(0);
     if (w >= 0) {
         uint32_t at = display() + WIDGETS + 8 + (uint32_t)w * WIDGET_SIZE;
+        if (node_slot(4)==4) {
+            int handled=club_teams_ui_input(node_slot(0),at);
+            if(handled){rt_ret_cdecl(handled==1?REBUILD:0);return;}
+        }
         if (node_slot(4)==3) {
             uint32_t id=(uint16_t)rd32(g_mem,at),data=rd32(g_mem,at+0x40);
             if(id==COACH_PAGE_ID || id==COACH_TOGGLE_ID){
@@ -360,4 +367,10 @@ void views_open(uint32_t club, uint32_t team)
     set_slot(1, team);
     set_slot(4, 1);
     fprintf(stderr, "recomp: team views for club %#x team %u\n", club, team);
+}
+
+void club_teams_open(uint32_t club)
+{
+    views_open(club,0);
+    if(!rt_unwinding)set_slot(4,4);
 }
