@@ -30,7 +30,7 @@ CALLBACKS = {
     0x53CB80: ("8b4c240481ec0002", "assistant lookup (training_coaches.c)"),
     0x600C90: ("81ec000200005556", "club ownership query (training_coaches.c, squad_three.c)"),
     0x601880: ("8b44240881ec0002", "penalty selection query (squad_three.c)"),
-    0x68D2E0: ("8b410a85c074038b", "list advance (squad_three.c)"),
+    0x68D2E0: ("8b410a85c074038b", "list peek (squad_three.c)"),
     0x8972C0: ("8b44240481ec0002", "selection slot query (squad_three.c)"),
     # O288 (fixture_season_end.c, not in CALLBACK_FILES: it compares return addresses of 0x5abb10's calls): the free
     # day before a season change for a match moved for a call-up.
@@ -121,7 +121,7 @@ CALLBACKS = {
     0x62C400: ("81ec08020000568b", "injury state"),
     0x62C590: ("568b742408578bf9", "condition"),
     0x68D040: ("568bf18b460285c0", "list free"),
-    0x68D1B0: ("8b510a85d274098b", "list first"),
+    0x68D1B0: ("8b510a85d274098b", "list take current and advance"),
     0x6E1CF0: ("558bec83e4f883ec", "captain value"),
     0x7757D0: ("6aff68f0de950064", "international duty"),
     0x7FF010: ("0fbf812a38000081", "screen node slot"),
