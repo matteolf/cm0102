@@ -19,11 +19,12 @@ CALLBACK_FILES = ("picker.c", "assistant.c", "commentary.c", "holiday_next.c", "
                   "season_club_cups.c", "season_playoffs.c", "season_nl.c", "season_nl_euro.c", "season_nl_wc.c",
                   "season_gold_cup.c", "season_divisions.c", "season_tur_groups.c", "screen_sweep.c",
                   "coach_slots.c", "coach_readers.c", "training_players.c", "training_coaches.c",
-                  "training_assignments.c", "squad_three.c")
+                  "training_assignments.c", "squad_three.c", "club_teams_ui.c")
                                 # in src/recomp_rt/win
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x4CC130: ("81ec000200005355", "original club first/reserves status, thiscall (staff, club), ret 8 (club_teams_ui.c)"),
     # Extended training and three-column squad UI. Verified against original
     # 3.9.68; keep these files in CALLBACK_FILES so additions fail at build time.
     0x804100: ("8b4424048b542424", "cell label create (views.c, squad_three.c)"),

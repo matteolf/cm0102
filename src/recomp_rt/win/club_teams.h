@@ -1,0 +1,22 @@
+/* Club-owned squads share player identities/contracts with their parent club.
+ * First/reserves retain codes 0/1; youth codes never index original two-team arrays. */
+#ifndef BOSMAN_CLUB_TEAMS_H
+#define BOSMAN_CLUB_TEAMS_H
+#include <stdint.h>
+enum { CLUB_FIRST, CLUB_RESERVES, CLUB_U20, CLUB_U18, CLUB_U16, CLUB_U14, CLUB_TEAMS };
+const char *club_team_name(unsigned team);
+int club_team_age_limit(unsigned team);
+int club_team_eligible(unsigned team,int age);
+void club_teams_reset(void);
+int club_team_assigned(uint32_t club,uint32_t staff,unsigned *team);
+/* One explicit assignment per player/parent club, including main/reserves. */
+int club_team_move(uint32_t club,uint32_t staff,unsigned team,int age);
+/* Birthday promotion: next eligible older category, then reserves at age 20. */
+unsigned club_team_current(uint32_t club,uint32_t staff,unsigned legacy,int age);
+int club_team_has_assignments(uint32_t club);
+int club_team_matches(uint32_t club,uint32_t staff,unsigned team,int age);
+uint32_t club_teams_tail_size(void);
+void club_teams_tail_write(uint8_t *out);
+int club_teams_tail_split(const uint8_t *in,uint32_t size,uint32_t *base);
+int club_teams_tail_read(const uint8_t *in,uint32_t size,uint32_t base);
+#endif

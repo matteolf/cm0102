@@ -47,6 +47,7 @@
  * the pick the runtime wraps 0x62c680 and skips it, so the pick only reads what the records hold. A
  * record that no screen has updated today shows the value of its last update. */
 #include "win.h"
+#include "club_teams.h"
 #include "pick_score.h"
 
 #include <limits.h>
@@ -472,7 +473,7 @@ static void log_hidden(uint32_t viewer, uint32_t staff, const uint8_t *attr)
 /* The candidates of a club's squad (club +0xd7) into c, returns their count. Without out, only the
  * players who can play the next match (fixture, 0 for none). With out, every player, and out[i] is 1 for
  * a player who cannot play. */
-static int load(uint32_t club, uint32_t fixture, uint32_t viewer, Candidate **candidates, int **unavailable)
+static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team, Candidate **candidates, int **unavailable)
 {
     PickerRosterSource source = roster_source ? roster_source : rt_club_roster_list;
     size_t count = source(club, NULL, 0);
@@ -492,6 +493,7 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, Candidate **ca
     for (size_t i = 0; i < count; i++) {
         uint32_t staff = staffs[i];
         if (!staff || !rd32(g_mem, staff + PLAYER_DATA)) continue;
+        if(club_team_matches(rd32(g_mem,club),rd32(g_mem,staff),team,(int16_t)rd16(g_mem,staff+AGE))==0)continue;
         if (rd32(g_mem, staff) >= rd32(g_mem, STAFF_COUNT)) continue;     /* a virtual player */
         uint32_t s1[1] = {staff}, s2[2] = {staff, 1};
         /* Without a fixture 0x45cbe0 answers yes at once, so test injury and national duty here too. */
@@ -537,7 +539,7 @@ static int compute(uint32_t club, uint32_t team_index, int kind, const uint16_t 
                  : formation ? formation[s] : (uint16_t)rd16(g_mem, tactic + 0x12d + 2 * (uint32_t)s);
 
     Candidate *c = NULL;
-    int n = load(club, fixture, viewer, &c, NULL);
+    int n = load(club, fixture, viewer, 0, &c, NULL);
     if (n < 0) return 0;
     qsort(c, (size_t)n, sizeof *c, by_condition);
 
@@ -671,7 +673,7 @@ int picker_depth(uint32_t club, uint32_t team_index, const uint16_t *formation, 
     picking = 1;
     Candidate *c = NULL;
     int *cannot = NULL;
-    int n = load(club, team_index ? 0 : next_fixture(club), viewer, &c, &cannot);
+    int n = load(club, team_index ? 0 : next_fixture(club), viewer, team_index, &c, &cannot);
     picking = 0;
     if (n < 0) return 0;
     DepthRank *order = picker_array((size_t)n, sizeof *order, 0);

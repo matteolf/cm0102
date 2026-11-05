@@ -12,6 +12,7 @@
  */
 #include "../rt.h"
 #include "../rt_host.h"
+#include "club_teams.h"
 
 #include <limits.h>
 #include <stdio.h>
@@ -181,7 +182,8 @@ RT_WRAP(004841d0, dynamic_club_squad_list)
 {
     Args a = {rt_arg(0), rt_arg(1), rt_arg(2), rt_arg(3), rt_arg(4), rt_arg(5), rt_arg(6),
               rt_arg(7), rt_arg(8), rt_arg(9), rt_arg(10), rt_arg(11), rt_arg(12), rt_arg(13)};
-    if (!a.club || !a.list || a.source || rt_club_roster_count(a.club) <= 50) {
+    if (!a.club || !a.list || a.source ||
+        (rt_club_roster_count(a.club) <= 50 && !club_team_has_assignments(rd32(g_mem,a.club)))) {
         o_004841d0();
         return;
     }
@@ -199,7 +201,13 @@ RT_WRAP(004841d0, dynamic_club_squad_list)
     uint32_t vector = rt_alloc((capacity + 1) * 4), count = 0;
     for (uint32_t i = 0; i < capacity; i++) {
         uint32_t staff = rd32(g_mem, data + i * 4);
-        int keep = include(&a, staff, paired);
+        int member = staff ? club_team_matches(rd32(g_mem,a.club),rd32(g_mem,staff),a.team,(int16_t)rd16(g_mem,staff+0x18)) : -1;
+        if(member==0)continue;
+        Args filters=a;
+        /* An explicit extended assignment replaces the old binary squad test;
+         * all unrelated status/position/availability filters still execute. */
+        if(member==1)filters.filter|=0x400u;
+        int keep = include(&filters, staff, paired);
         if (keep < 0) { rt_free(vector); return; }
         if (keep) wr32(g_mem, vector + 4 * count++, staff);
     }
