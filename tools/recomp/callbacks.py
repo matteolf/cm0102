@@ -19,11 +19,24 @@ CALLBACK_FILES = ("picker.c", "assistant.c", "commentary.c", "holiday_next.c", "
                   "season_club_cups.c", "season_playoffs.c", "season_nl.c", "season_nl_euro.c", "season_nl_wc.c",
                   "season_gold_cup.c", "season_divisions.c", "season_tur_groups.c", "screen_sweep.c",
                   "coach_slots.c", "coach_readers.c", "training_players.c", "training_coaches.c",
-                  "training_assignments.c", "squad_three.c", "club_teams_ui.c")
+                  "training_assignments.c", "squad_three.c", "club_teams_ui.c", "youth_runtime.c", "youth_tactics_ui.c")
                                 # in src/recomp_rt/win
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x4CBD20: ("51538b5c24105556", "youth tactics API; original 3.9.68"),
+    0x896570: ("668b44240481ec00", "youth tactics API; original 3.9.68"),
+    0x8967D0: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
+    0x8968F0: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
+    0x896C60: ("81ec0c020000538b", "youth tactics API; original 3.9.68"),
+    0x896E90: ("81ec000200005355", "youth tactics API; original 3.9.68"),
+    0x8976A0: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
+    0x897990: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
+    0x897BB0: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
+    0x897DC0: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
+    0x897EE0: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
+    0x898040: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
+    0x898150: ("8b44240481ec0002", "youth tactics API; original 3.9.68"),
     0x4CC130: ("81ec000200005355", "original club first/reserves status, thiscall (staff, club), ret 8 (club_teams_ui.c)"),
     # Extended training and three-column squad UI. Verified against original
     # 3.9.68; keep these files in CALLBACK_FILES so additions fail at build time.

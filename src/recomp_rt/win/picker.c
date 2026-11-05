@@ -489,11 +489,14 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team,
         free(staffs); free(c); free(out);
         return -1;
     }
+    unsigned category=club_team_context(rd32(g_mem,club));
+    if(!category)category=team>=CLUB_U20?team:(team?CLUB_FIRST:CLUB_RESERVES);
     int n = 0;
     for (size_t i = 0; i < count; i++) {
         uint32_t staff = staffs[i];
         if (!staff || !rd32(g_mem, staff + PLAYER_DATA)) continue;
-        if(club_team_matches(rd32(g_mem,club),rd32(g_mem,staff),team,(int16_t)rd16(g_mem,staff+AGE))==0)continue;
+        int member=club_team_matches(rd32(g_mem,club),rd32(g_mem,staff),category,(int16_t)rd16(g_mem,staff+AGE));
+        if(member==0 || (category>=CLUB_U20 && member!=1))continue;
         if (rd32(g_mem, staff) >= rd32(g_mem, STAFF_COUNT)) continue;     /* a virtual player */
         uint32_t s1[1] = {staff}, s2[2] = {staff, 1};
         /* Without a fixture 0x45cbe0 answers yes at once, so test injury and national duty here too. */
@@ -539,7 +542,7 @@ static int compute(uint32_t club, uint32_t team_index, int kind, const uint16_t 
                  : formation ? formation[s] : (uint16_t)rd16(g_mem, tactic + 0x12d + 2 * (uint32_t)s);
 
     Candidate *c = NULL;
-    int n = load(club, fixture, viewer, 0, &c, NULL);
+    int n = load(club, fixture, viewer, team_index, &c, NULL);
     if (n < 0) return 0;
     qsort(c, (size_t)n, sizeof *c, by_condition);
 

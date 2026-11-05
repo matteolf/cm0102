@@ -12,7 +12,7 @@ static uint32_t find(uint32_t c,uint32_t s){uint32_t lo=0,hi=count;while(lo<hi){
 const char *club_team_name(unsigned t){static const char *const names[]={"First team","Reserves","Under 20","Under 18","Under 16","Under 14"};return t<CLUB_TEAMS?names[t]:"";}
 int club_team_age_limit(unsigned t){static const int limits[]={0,0,20,18,16,14};return t<CLUB_TEAMS?limits[t]:-1;}
 int club_team_eligible(unsigned t,int age){return t<CLUB_TEAMS && (t<CLUB_U20 || (age>=0 && age<club_team_age_limit(t)));}
-void club_teams_reset(void){free(rows);rows=NULL;count=capacity=0;}
+void club_teams_reset(void){club_team_context_reset();free(rows);rows=NULL;count=capacity=0;}
 int club_team_assigned(uint32_t c,uint32_t s,unsigned *team){uint32_t i=find(c,s);if(i==count || compare(c,s,rows+i))return 0;*team=rows[i].team;return 1;}
 int club_team_has_assignments(uint32_t c){uint32_t i=find(c,0);return i<count && rows[i].club==c;}
 int club_team_move(uint32_t c,uint32_t s,unsigned t,int age)
@@ -61,3 +61,15 @@ int club_teams_tail_read(const uint8_t *in,uint32_t n,uint32_t base)
 
 int club_team_matches(uint32_t c,uint32_t s,unsigned team,int age)
 {unsigned assigned;if(!club_team_assigned(c,s,&assigned))return -1;return club_team_current(c,s,0,age)==team;}
+
+typedef struct {uint32_t home,away;unsigned team;} TeamContext;
+static TeamContext contexts[8];static unsigned context_depth,context_suspended;
+int club_team_context_push(uint32_t home,uint32_t away,unsigned team)
+{if(home==UINT32_MAX || team<CLUB_U20 || team>=CLUB_TEAMS || context_depth==8)return 0;contexts[context_depth++]=(TeamContext){home,away,team};return 1;}
+void club_team_context_pop(void){if(context_depth)context_depth--;}
+void club_team_context_reset(void){context_depth=context_suspended=0;}
+void club_team_context_suspend(int entering){if(entering)context_suspended++;else if(context_suspended)context_suspended--;}
+unsigned club_team_context(uint32_t c)
+{if(!context_depth || context_suspended)return 0;TeamContext *v=contexts+context_depth-1;return c==v->home || c==v->away?v->team:0;}
+unsigned club_team_context_side(uint32_t c)
+{return context_depth && contexts[context_depth-1].away==c?1:0;}
