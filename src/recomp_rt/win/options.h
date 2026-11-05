@@ -43,12 +43,12 @@ typedef enum {
     OPT_STARTER_SEASON_TICKETS,
     OPT_STARTER_YOUTH_OFFERS,
     OPT_FULLSCREEN,            /* switch, on: use the monitor desktop resolution */
-    OPT_THREE_COLUMN_SQUADS,   /* switch, on: three adjacent player lists */
+    OPT_THREE_COLUMN_SQUADS,   /* switch, on: three original General squad groups */
     OPT_COUNT
 } OptionId;
 
 /* Values of OPT_DISPLAY for options_enum. */
-enum { DISPLAY_WIDESCREEN = 0, DISPLAY_CLASSIC = 1 };
+enum { DISPLAY_WIDESCREEN = 0, DISPLAY_CLASSIC = 1, DISPLAY_DESKTOP = 2 };
 
 /* Values of OPT_DATABASE for options_enum. */
 enum { DATABASE_3968 = 0, DATABASE_3960 = 1, DATABASE_3965 = 2, DATABASE_CUSTOM = 3 };   /* custom: the value "folder:<name>", a folder in Databases */

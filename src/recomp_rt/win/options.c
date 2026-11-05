@@ -20,7 +20,7 @@ typedef struct {
 
 static const OptionDef defs[OPT_COUNT] = {
     [OPT_THREE_COLUMN_SQUADS] = {"three_column_squads", KIND_SWITCH, "on", NULL,
-        "three_column_squads = on displays three adjacent player lists on the squad tab. off restores the original detailed table."},
+        "three_column_squads = on uses three player groups in the original General squad view. off restores two groups. All detailed views keep their original data."},
     [OPT_FULLSCREEN] = {"fullscreen", KIND_SWITCH, "on", NULL,
         "fullscreen = on starts at the monitor desktop resolution in full screen. off opens a window."},
     [OPT_STARTER_JANUARY_EUROPE] = {"starter_january_europe", KIND_SWITCH, "off", NULL,
@@ -37,8 +37,8 @@ static const OptionDef defs[OPT_COUNT] = {
         "starter_load_all_players = on applies Nick's database retention rules at a NEW game; it cannot restore players omitted from an existing save."},
     [OPT_STARTER_NO_WORK_PERMITS] = {"starter_no_work_permits", KIND_SWITCH, "off", NULL,
         "starter_no_work_permits = on removes the work permit requirement; competition foreign-player limits remain separate."},
-    [OPT_DISPLAY] = {"display", KIND_ENUM, "widescreen", "widescreen|classic",
-        "display = widescreen draws the game at 1280x800. display = classic draws it at 800x600."},
+    [OPT_DISPLAY] = {"display", KIND_ENUM, "desktop", "widescreen|classic|desktop",
+        "display = desktop uses the monitor resolution. widescreen uses 1280x800. classic uses 800x600. Restart after changing display."},
     [OPT_SPACE_TO_CONTINUE] = {"space_to_continue", KIND_SWITCH, "on", NULL,
         "space_to_continue = on lets the space bar press Continue Game."},
     [OPT_SHORTCUTS] = {"shortcuts", KIND_SWITCH, "on", NULL,

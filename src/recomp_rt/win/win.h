@@ -91,6 +91,7 @@ int win_fixed_clock(void);
 
 /* The settings file of the user folder: the display mode sets rt_screen_w and rt_screen_h (display.c). */
 void win_read_settings(void);
+void win_choose_display_size(void);
 /* The option database changed: the next file open finds the data set folder again (files.c). */
 void win_data_set_changed(void);
 const char *win_data_set_dir(void);     /* the host folder of the data set, "" for the game's own Data */
@@ -102,7 +103,6 @@ void win_sound_focus(int focused);
 /* Window, input and screen (user32.c, ddraw.c). */
 void win_video_init(void);
 void win_fullscreen_changed(void);
-int squad_three_input(uint32_t at);
 /* Stores the window size, place and full screen state in window.txt (option remember_window). Call it at quit. */
 void win_save_window(void);
 void win_present(void);                /* show the primary surface */

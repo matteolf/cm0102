@@ -24,7 +24,7 @@ extern Fpu fpu;
 extern uint8_t *g_mem;
 uint32_t rt_starter_option(uint32_t feature);
 uint32_t rt_squad_three_enabled(void);
-uint32_t rt_squad_three_build(uint32_t list, int top, int bottom);
+uint32_t rt_squad_three_weights(uint32_t original);
 
 /* Extended ordinary-club coaches; original five slots remain a cache. */
 uint32_t rt_club_coach_data(uint32_t club, uint32_t need_free);

@@ -5,7 +5,8 @@ This change follows the extended rosters and the first seven Nick’s Patcher sw
 ## Using the changes
 
 - **Bosman Edition Options → Starter Kit → Full screen** defaults to On. The SDL window opens at the current monitor’s desktop resolution; its previous saved window/full-screen flag does not override this choice. Turning it Off returns to a window. The existing full-screen shortcut also saves this preference. The internal Classic/Widescreen game layout remains controlled by Display mode and scales to the monitor.
-- **Three-column squads** also defaults to On. The club squad tab shows three adjacent lists of names with pages, profile links and team-selection buttons. The original roster query still supplies the filters and ordering, and the original Assistant/Filter controls remain. Turning this option Off restores the original detailed table, including its attribute/statistic columns. This is a compact list mode, not three additional statistic columns.
+- **Three-column squads** defaults to On. The original General squad view renders three groups of four cells instead of two. It keeps the original text fonts, colours, status, names, positions, selection controls, ordering and scrolling. The simplified native list and its paging controls have been removed. Turning the option Off restores two groups. Other detailed/statistical views retain their original columns.
+- **Display mode → Desktop** uses the monitor’s native pixel resolution after restarting, so desktop fullscreen and the game share the same aspect ratio without stretching/cropping the text. Desktop is the default for new settings. Existing `display = widescreen` or `classic` preferences are preserved: select Desktop and restart to change them. Widescreen remains the fixed 1280×800 layout recommended in Nick’s Patcher; Classic remains 800×600. Fixed modes can have bars on monitors with a different aspect ratio. Desktop falls back to 1280×800 when SDL cannot report a usable resolution. Moving a running game to a monitor of a different aspect ratio requires a restart for a matching internal layout.
 - **Assistant → Team views → Coach assignments** lists all eligible coaches and the assistant, in pages of twelve. Each person has five assignment toggles. The original training window still edits its original six records; changes there are reconciled with the extended assignments.
 - Player assignments stay in the original per-player training table and its normal save data. Extra coach masks are saved as stable club/staff IDs in a checksummed suffix of the Bosman season part. Opening these saves with an older Bosman build is not supported; the new build is needed to interpret the suffix.
 
@@ -23,7 +24,7 @@ This change follows the extended rosters and the first seven Nick’s Patcher sw
 | `0x8b5000`, `0x8b5a10:0x8b5da0` | Full player lists and 32-bit group counts replace the fixed-50 loop and signed-byte display count. |
 | `0x8b1750` | Inspected: daily training works on one player at a time; expanded commit still calls the original setter `0x8b2250` for each player, including its original pending-training flush. |
 | `0x8b2880`, `0x8b23b0`, `0x8b41d0` | Additional coach assignments use the original category formulas and workload penalties. The original six records and five physical cache pointers are restored after every evaluation batch, including unwind returns. |
-| `0x456900:0x4599ee`, `0x45cafb` | Three-list rendering runs after the original sorted/filtered roster query and returns to the original list cleanup and scroll-state code. Original position/penalty selection IDs and profile links are retained. |
+| `0x456938..0x45696e`, `0x459a22`, `0x459a3a`, `0x45c013..0x45c019` | Original General view stores eight weights for two four-cell player groups. Supply twelve separately allocated weights, create twelve columns and advance to the next row after the third group. The original rendering loop, fonts, list initialization and teardown all execute. |
 
 For more than six contributing coaches, the aggregate rating extends the original final denominator increment by 0.15 for each additional coach. The first six denominator values remain the original float values. Counts and sums are widened; the result is bounded to the positive signed-word range expected by the original caller. This is an explicit extension of the original balancing rule, which had no definition above six.
 
@@ -35,7 +36,8 @@ The five club cache slots and ordinary club record size do not change. Full coac
 - Original translated training query, setter and commit: full lists/counts and assignments for 50, 51, 127, 128, 255, 256 and 1,000 players; schedule guard bytes survive, and canonical assignments reconstruct on reopen.
 - Original translated coach formulas: assignments and rating contributions through 1,000 coaches, including the sixth coach without an assistant, changed legacy assignments, persistence, cache turnover and restoration on unwind. Club lookup, transport and raw-attribute lookup are test doubles.
 - Staff screen list: 1,009 staff across a club and affiliate, no write beyond a bounded caller buffer.
-- Three-list renderer with widget/lookup doubles: every profile appears exactly once across pages through 1,000 players; all player-training refreshes run; a held page click is consumed once.
+- The original General squad rendering loop (0x456900) and actual linked-list getters execute against UI/data doubles through 1,000 players, with the option both off and on. Check profile uniqueness, original cell groups/row placement and training refreshes. A separate fixture checks that extending weights never overwrites the adjacent LLIST.
+- Desktop startup resolution selection uses SDL doubles for 1280×800, 1366×768, 1920×1080, 2560×1440 and 3840×2160, fixed modes and fallback paths. This does not verify physical monitor switching.
 - Original staff record serializer: mixed coach/player/coach jobs through 1,000 records on raw and archive-call paths, with short-I/O rejection. This is not a full save/archive test.
 - Complete season-part regression tests, including 1,000 coach masks with forms 2/3/4, caps/goals preservation, exact size guards, round trips and checksum corruption rejection.
 - Checked translation: all 43 coach sites and 10 training/squad sites match the original 3.9.68; the affected original functions produce valid C. Settings persistence/default tests pass. The existing options test retains GCC warnings about temporary path suffix lengths.
@@ -54,6 +56,12 @@ python tests/roster/check_coach_translation.py original/cm0102.exe --cc gcc
 python tests/training/check_training_players.py original/cm0102.exe
 python tests/training/check_training_coaches.py original/cm0102.exe
 python tests/training/check_training_translation.py original/cm0102.exe --cc gcc
+python tests/training/check_squad_three.py original/cm0102.exe
+python tests/display/check_desktop.py
 ```
 
 The ordinary CMake tests include `options_test`, `roster_slots_test`, `squad_three_test` and `season_part_test`. Recompile and create the Windows updater with the existing [manual build instructions](extended-rosters-build.md); GitHub Actions is not required.
+
+## Resolution reference
+
+[Nick’s ResolutionChanger.cs](https://github.com/nckstwrt/CM0102Patcher/blob/master/ResolutionChanger.cs) explicitly supports 1280×800. The `to1280x800` patch in [Patcher.cs](https://github.com/nckstwrt/CM0102Patcher/blob/master/Patcher.cs) changes the General squad group sites at file offsets 0x59a3b and 0x5c018. This port changes those same group decisions in translated code; it does not apply binary patches to the user’s original EXE. The larger weights buffer is separate because the original eight-byte array at frame+0xa4 ends immediately before the LLIST at frame+0xac.
