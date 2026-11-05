@@ -144,6 +144,7 @@ int main(int argc, char **argv)
         fprintf(stderr, "cm0102_recomp: SDL_Init: %s\n", SDL_GetError());
         return 1;
     }
+    win_choose_display_size();   /* SDL can now report the desktop pixel dimensions. */
     rt_heap_bump = 0;
     rt_init(win_exe_path);
     rt_on_fatal = at_end;

@@ -1,6 +1,6 @@
 /* Widescreen mode and classic mode (docs/research/2026-10-14-widescreen-inventory.md).
  *
- * The original draws at 800x600. In widescreen mode the screen is 1280x800. The mode uses this rule:
+ * The original draws at 800x600. Widescreen uses 1280x800; Desktop uses the monitor size. The mode uses this rule:
  * - tools/recomp/widescreen.py turns the size constants of the display code into rt_screen_w and
  *   rt_screen_h;
  * - the area and widget create functions get coordinates for 800x600 from about 600 places, so these
@@ -8,8 +8,8 @@
  * - a picture of exactly 800x600 (a background) is scaled to fill the screen when it is loaded.
  *
  * The settings file settings.txt in the user folder chooses the mode with the line
- * "display = classic" or "display = widescreen". options.c reads it and writes it when it is missing. The HD mode of
- * 0.4.0 to 0.5.0 (1920x1080) is gone (Max, 2026-10-16): an old "display = hd" line gives widescreen. */
+ * "display = classic", "display = widescreen" or "display = desktop". options.c reads it and writes it when it is missing. The HD mode of
+ * 0.4.0 to 0.5.0 (1920x1080) is gone (Max, 2026-10-16): an old "display = hd" line gives the default mode. */
 #include "win.h"
 #include "host.h"
 #include "options.h"
@@ -38,6 +38,37 @@ void win_read_settings(void)
     } else {
         rt_screen_w = WIDE_W;
         rt_screen_h = WIDE_H;
+    }
+}
+
+/* Resolve Desktop after SDL_Init and before the original display allocates
+ * any surfaces. SDL fullscreen-desktop and the game now use the same aspect
+ * ratio: no side bars, cropping, or stretched text. Fixed modes stay available. */
+void win_choose_display_size(void)
+{
+    if (options_enum(OPT_DISPLAY) != DISPLAY_DESKTOP) return;
+    SDL_DisplayMode mode;
+    int display = 0;
+    /* Follow the saved window to its monitor when possible. */
+    if (options_bool(OPT_REMEMBER_WINDOW)) {
+        char path[1100];
+        snprintf(path, sizeof path, "%s/window.txt", win_user_dir);
+        FILE *f = host_fopen(path, "r");
+        int x, y, w, h;
+        int ok = f && fscanf(f, "%d %d %d %d", &x, &y, &w, &h) == 4;
+        if (f) fclose(f);
+        if (ok && w > 0 && h > 0) {
+            SDL_Point centre = {x + w / 2, y + h / 2};
+            int d = SDL_GetPointDisplayIndex(&centre);
+            if (d >= 0) display = d;
+        }
+    }
+    if (!SDL_GetDesktopDisplayMode(display, &mode) && mode.w >= 800 && mode.h >= 600) {
+        rt_screen_w = (uint32_t)mode.w;
+        rt_screen_h = (uint32_t)mode.h;
+        fprintf(stderr, "recomp: desktop layout %dx%d on display %d\n", mode.w, mode.h, display);
+    } else {
+        fprintf(stderr, "recomp: desktop size unavailable; using 1280x800\n");
     }
 }
 

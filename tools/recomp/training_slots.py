@@ -15,12 +15,15 @@ INSNS = {
     0x8B5DA0: ("movsx ecx, al", "ecx = eax;"),
 }
 
-# Squad screen: after the original sorted/filtered list query, replace only
-# the table rendering. Keep the original header controls and list teardown.
-INSNS[0x4599EE] = (
-    "mov al, byte ptr [esp + 0x5c]",
-    "if (rt_squad_three_enabled()) { esp += 0x38u; SYNC(); "
-    "t0 = rt_squad_three_build(esp + 0xacu, (int)R32(esp + 0x3b4u), (int)R32(esp + 0x3b8u)); "
-    "LOAD(); RT_AFTER_CALL(); ebp = t0; goto L_45cafb; } "
-    "eax = (eax & 0xffffff00u) | R8(esp + 0x5cu);",
-)
+# General squad view: retain the original renderer, text, status, position,
+# selection buttons and scrolling. Nick's to1280x800 patch changes the same
+# two group-count sites (file offsets 0x59a3b and 0x5c018). Each player uses
+# four cells; extend the original two groups to three without skipping data.
+# The original weights occupy only eight bytes before the LLIST, so a third
+# group MUST use separate storage rather than overwrite the list head.
+INSNS[0x459A22] = ("lea edx, [esp + 0xb4]",
+    "edx = rt_squad_three_weights(esp + 0xb4u);")
+INSNS[0x459A3A] = ("push 8",
+    "t0 = rt_squad_three_enabled() ? 12u : 8u; esp -= 4; W32(esp, t0);")
+INSNS[0x45C019] = ("jle 0x45cae7",
+    "if (rt_squad_three_enabled() ? (int32_t)ebx <= 8 : cc_le(F)) goto L_45cae7;")

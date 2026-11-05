@@ -146,8 +146,8 @@ static const Row rows[] = {
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
 
 static const char *const switch_text[] = {"On", "Off"}, *const switch_word[] = {"on", "off"};
-static const char *const display_text[] = {"Widescreen", "Classic"};
-static const char *const display_word[] = {"widescreen", "classic"};
+static const char *const display_text[] = {"1280x800", "Classic", "Desktop"};
+static const char *const display_word[] = {"widescreen", "classic", "desktop"};
 
 /* Game memory for the texts and the column weights. The create functions copy each text. */
 static uint32_t scratch;
@@ -289,6 +289,7 @@ static int current_index(const Row *r)
  * Settings: 3, 1, 1, 1, 1 at 0x8239ad). A switch row has two values, so its note starts in the third value
  * column. */
 static const uint8_t weights_two[] = {38, 17, 17, 48};
+static const uint8_t weights_display[] = {30, 18, 16, 18, 38};
 static const uint8_t weights_path[] = {38, 17, 22, 43};
 #define ROW_X1 160
 #define ROW_X2 729
@@ -341,16 +342,18 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
         return;
     }
     int cur = current_index(r);
-    int a = area(ROW_X1, y1, ROW_X2, y2, 4, weights_two, 1, 0);
+    int count = r->kind == ROW_DISPLAY ? 3 : 2;
+    const uint8_t *weights = count == 3 ? weights_display : weights_two;
+    int a = area(ROW_X1, y1, ROW_X2, y2, count + 2, weights, 1, 0);
     plain(a, 0, r->label, 3, light);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < count; i++) {
         const char *s = r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
         if (i == cur) current(a, i + 1, s);
         else choice(a, i + 1, s, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
     }
     const char *n = r->note;
     if (r->id == OPT_DISPLAY && win_short_screen()) n = "Next start. Classic\nsuits this screen";
-    note(index == failed_row ? "Not saved: settings.txt\ncannot be written" : n, weights_two, 4, y1, y2, light);
+    note(index == failed_row ? "Not saved: settings.txt\ncannot be written" : n, weights, count + 2, y1, y2, light);
 }
 
 /* The build of the box: cdecl, no arguments. The frame follows 0x823950. */
@@ -442,7 +445,7 @@ static void apply(const Row *r, int index, int value)
     }
     const char *word = NULL;
     if (r->kind == ROW_SWITCH && value < 2) word = switch_word[value];
-    if (r->kind == ROW_DISPLAY && value < 2) word = display_word[value];
+    if (r->kind == ROW_DISPLAY && value < 3) word = display_word[value];
     if (!word) return;
     char old[1100];
     snprintf(old, sizeof old, "%s", options_string(r->id));

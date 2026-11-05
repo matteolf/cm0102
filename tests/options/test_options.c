@@ -60,7 +60,7 @@ static int has_one_comment(const char *text, OptionId id)
 
 static void check_defaults(void)
 {
-    CHECK(options_enum(OPT_DISPLAY) == DISPLAY_WIDESCREEN);
+    CHECK(options_enum(OPT_DISPLAY) == DISPLAY_DESKTOP);
     CHECK(options_bool(OPT_SPACE_TO_CONTINUE) == 1);
     CHECK(options_bool(OPT_FULLSCREEN) == 1);
     CHECK(options_bool(OPT_THREE_COLUMN_SQUADS) == 1);
@@ -99,8 +99,8 @@ int main(void)
         CHECK(has_one_comment(get(), (OptionId)id));
     }
     CHECK(strstr(get(), "\nfaster_days = on\n") != NULL);
-    CHECK(strstr(get(), "\ndisplay = widescreen\n") != NULL);
-    CHECK(strstr(get(), "display = classic draws it at 800x600.\n") != NULL);
+    CHECK(strstr(get(), "\ndisplay = desktop\n") != NULL);
+    CHECK(strstr(get(), "classic uses 800x600. Restart after changing display.\n") != NULL);
     CHECK(strstr(get(), "\nsave_folder = \n") != NULL);
     CHECK(strstr(get(), "\nsave_backups = on\n") != NULL);
     CHECK(strstr(get(), "\nsquad_views = on\n") != NULL);
@@ -169,7 +169,7 @@ int main(void)
     CHECK(options_bool(OPT_SHARP_PICTURE) == 0);
     CHECK(options_bool(OPT_SOUND) == 1);
     CHECK(options_bool(OPT_CLICKABLE_NAMES) == 1);
-    CHECK(options_enum(OPT_DISPLAY) == DISPLAY_WIDESCREEN);
+    CHECK(options_enum(OPT_DISPLAY) == DISPLAY_DESKTOP);
     CHECK(options_bool(OPT_ATTRIBUTE_COLOURS) == 0);
     CHECK(options_bool(OPT_FASTER_DAYS) == 0);
     CHECK(options_bool(OPT_CONDITION_COLOURS) == 0);
@@ -211,11 +211,11 @@ int main(void)
     CHECK(strstr(get(), "season = 2003/04\n") == get());
     CHECK(options_set(OPT_SEASON, "2000/01") == 0 && options_enum(OPT_SEASON) == 2);
 
-    /* 6. The HD mode of 0.4.0 to 0.5.0 is gone: an old display = hd gives widescreen, and the line stays. */
+    /* 6. The HD mode of 0.4.0 to 0.5.0 is gone: an old display = hd gives the desktop default, and the line stays. */
     put("display = hd\n");
     options_load(path);
-    CHECK(options_enum(OPT_DISPLAY) == DISPLAY_WIDESCREEN);
-    CHECK(!strcmp(options_string(OPT_DISPLAY), "widescreen"));
+    CHECK(options_enum(OPT_DISPLAY) == DISPLAY_DESKTOP);
+    CHECK(!strcmp(options_string(OPT_DISPLAY), "desktop"));
     CHECK(strstr(get(), "display = hd\n") == get());
     CHECK(options_set(OPT_DISPLAY, "hd") == 0);
 
