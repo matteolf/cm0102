@@ -72,7 +72,7 @@ RT_IMPORT(GlobalFree)
 
 /* Memory that the runtime owns and never frees (command line, environment, COM objects, surfaces). */
 #define STATIC_BASE 0x60000000u
-#define STATIC_SIZE 0x02000000u
+#define STATIC_SIZE WIN_STATIC_SIZE
 static uint32_t static_top = STATIC_BASE;
 
 uint32_t win_static_alloc(uint32_t size)

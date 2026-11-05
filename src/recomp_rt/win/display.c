@@ -1,6 +1,6 @@
 /* Widescreen mode and classic mode (docs/research/2026-10-14-widescreen-inventory.md).
  *
- * The original draws at 800x600. Widescreen uses 1280x800; Desktop uses the monitor size. The mode uses this rule:
+ * The original draws at 800x600. Widescreen uses 1280x800; Desktop fits the monitor aspect ratio within the surface budget. The mode uses this rule:
  * - tools/recomp/widescreen.py turns the size constants of the display code into rt_screen_w and
  *   rt_screen_h;
  * - the area and widget create functions get coordinates for 800x600 from about 600 places, so these
@@ -13,6 +13,7 @@
 #include "win.h"
 #include "host.h"
 #include "options.h"
+#include "winscale.h"
 
 #include <SDL.h>
 #include <ctype.h>
@@ -41,9 +42,9 @@ void win_read_settings(void)
     }
 }
 
-/* Resolve Desktop after SDL_Init and before the original display allocates
- * any surfaces. SDL fullscreen-desktop and the game now use the same aspect
- * ratio: no side bars, cropping, or stretched text. Fixed modes stay available. */
+/* Resolve Desktop after SDL_Init and before surface allocation. Native or
+ * smaller layouts preserve the exact monitor aspect ratio within the budget.
+ * If no usable layout fits, keep the safe fixed fallback (which may have bars). */
 void win_choose_display_size(void)
 {
     if (options_enum(OPT_DISPLAY) != DISPLAY_DESKTOP) return;
@@ -63,12 +64,18 @@ void win_choose_display_size(void)
             if (d >= 0) display = d;
         }
     }
-    if (!SDL_GetDesktopDisplayMode(display, &mode) && mode.w >= 800 && mode.h >= 600) {
-        rt_screen_w = (uint32_t)mode.w;
-        rt_screen_h = (uint32_t)mode.h;
-        fprintf(stderr, "recomp: desktop layout %dx%d on display %d\n", mode.w, mode.h, display);
+    int w, h;
+    /* The original 0x5e2620 creates two surfaces at startup (flags 2).
+     * Keep their aligned RGB565 buffers/objects within half the static arena;
+     * leave the other half for command lines, COM objects and runtime screens. */
+    if (!SDL_GetDesktopDisplayMode(display, &mode)
+        && winscale_desktop_size(mode.w, mode.h, WIN_STATIC_SIZE / 2u, &w, &h)) {
+        rt_screen_w = (uint32_t)w;
+        rt_screen_h = (uint32_t)h;
+        fprintf(stderr, "recomp: desktop layout %dx%d for monitor %dx%d on display %d\n",
+                w, h, mode.w, mode.h, display);
     } else {
-        fprintf(stderr, "recomp: desktop size unavailable; using 1280x800\n");
+        fprintf(stderr, "recomp: no safe desktop layout; using 1280x800\n");
     }
 }
 

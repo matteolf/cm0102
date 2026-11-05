@@ -13,6 +13,38 @@
 #ifndef WINSCALE_H
 #define WINSCALE_H
 
+#include <stdint.h>
+
+/* Primary and back buffer: RGB565, each allocation rounded to 16 bytes,
+ * plus two 0x40-byte COM surface objects (ddraw.c:dd_CreateSurface).
+ * Use 64-bit arithmetic before any multiplication. */
+static inline uint64_t winscale_surface_pair(int w, int h)
+{
+    uint64_t pixels = (uint64_t)w * (uint64_t)h;
+    return (((pixels * 2u + 15u) & ~UINT64_C(15)) * 2u) + 128u;
+}
+
+/* Largest layout with the EXACT monitor aspect ratio that fits the budget.
+ * Reserve the remainder of the static arena for other runtime allocations.
+ * The gcd makes the search bounded and avoids rounding/cropping the ratio. */
+static inline int winscale_desktop_size(int w, int h, uint32_t budget, int *out_w, int *out_h)
+{
+    if (w < 800 || h < 600) return 0;
+    int a = w, b = h;
+    while (b) { int r = a % b; a = b; b = r; }
+    int unit_w = w / a, unit_h = h / a;
+    int lo = 0, hi = a;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2 + 1;
+        if (winscale_surface_pair(unit_w * mid, unit_h * mid) <= budget) lo = mid;
+        else hi = mid - 1;
+    }
+    if (unit_w * lo < 800 || unit_h * lo < 600) return 0;
+    *out_w = unit_w * lo;
+    *out_h = unit_h * lo;
+    return 1;
+}
+
 /* The fit of a pic_w x pic_h picture to an out_w x out_h window (real pixels): the scale that keeps the
  * shape and fills the window in one direction. */
 static inline double winscale_fit(int out_w, int out_h, int pic_w, int pic_h)

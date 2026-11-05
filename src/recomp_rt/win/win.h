@@ -10,6 +10,9 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Shared with the static allocator and desktop surface budget. */
+#define WIN_STATIC_SIZE 0x02000000u
+
 /* Strings in flat memory. */
 static inline char *win_str(uint32_t a) { return (char *)(g_mem + a); }
 static inline void win_put_str(uint32_t dst, const char *s, uint32_t room)
