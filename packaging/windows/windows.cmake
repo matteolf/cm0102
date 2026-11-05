@@ -10,7 +10,7 @@ set(CM0102_PRODUCT "CM 01/02: Bosman Edition")
 # The icon is the original's ball, taken from the player's own cm0102.exe at build time (not in git).
 set(CM0102_ICO "${CMAKE_BINARY_DIR}/icons/cm0102.ico")
 add_custom_command(OUTPUT "${CM0102_ICO}"
-    COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/icon/make_icons.py" "${CM0102_EXE}" "${CMAKE_BINARY_DIR}/icons"
+    COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/icon/make_icons.py" "${CM0102_EXE}" "${CMAKE_BINARY_DIR}/icons"
     DEPENDS "${CM0102_EXE}" "${CMAKE_SOURCE_DIR}/tools/icon/make_icons.py"
     COMMENT "Making the icon from ${CM0102_EXE}" VERBATIM)
 configure_file("${CMAKE_CURRENT_LIST_DIR}/version.rc.in" "${CMAKE_BINARY_DIR}/version.rc" @ONLY)
