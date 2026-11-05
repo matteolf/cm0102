@@ -14,6 +14,8 @@
 #include "caps_wide.h"
 #include "training_assignments.h"
 #include "club_teams.h"
+#include "youth_tactics.h"
+void youth_runtime_reset(void) {}
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -275,6 +277,12 @@ static void youth_test(void)
   if(form>=4)goals_wide_add(31,255,45);
   check(coach_assignment_set(7,9,31),"set coach with youth suffix");
   for(unsigned i=0;i<1000;i++)check(club_team_move(7,i,i%6,12),"store 1000 squad assignments");
+  for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
+   YouthTactics *ys=youth_tactics_get(7,t,1);check(ys!=NULL,"allocate independent youth tactic");
+   youth_record_put(ys->record,2,t);youth_record_put(ys->record,0x52,t);
+   uint8_t block[YOUTH_TACTIC_SIZE];memset(block,(int)t,sizeof block);
+   check(youth_tactics_block_set(ys,block),"store independent youth tactic block");
+  }
   uint32_t n=season_change_part_size();uint8_t *in=malloc(n+16),*out=malloc(n+16);
   memset(in,MARK,n+16);season_change_part_write(in);
   int guard=1;for(unsigned i=0;i<16;i++)if(in[n+i]!=MARK)guard=0;
@@ -283,6 +291,10 @@ static void youth_test(void)
   check(season_change_part_read(in,n,form),"read season/caps/coaches/youth together");
   uint8_t mask=0;check(coach_assignment_get(7,9,&mask) && mask==31,"coach footer survives youth footer");
   check(club_team_current(7,999,0,12)==999%6,"last youth assignment restored");
+  for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
+   YouthTactics *ys=youth_tactics_get(7,t,0);
+   check(ys && youth_record_id(ys->record,2)==t && ys->tactic && ys->tactic[50]==t,"youth formation/selection survives complete save");
+  }
   season_change_part_write(out);check(season_change_part_size()==n && !memcmp(in,out,n),"whole season with youth round-trips");
   in[n-20]^=1;check(!season_change_part_read(in,n,form),"corrupt youth footer rejected");
   check(!club_team_has_assignments(7),"corrupt youth footer clears stale assignments");

@@ -1,36 +1,56 @@
 # Club-owned youth squads: implementation in progress
 
-This branch is **not the complete youth competition feature**. Do not describe it as four playable youth leagues or a complete replacement for the reserves system.
+This is not yet a complete playable youth competition system. Youth leagues, calendars, match dispatch and season rollover remain unimplemented.
 
-## Implemented
+## Squad membership and menus
 
-- Each playing club has six named squad categories: First team, Reserves, Under 20, Under 18, Under 16 and Under 14. The four youth categories exist even when empty; no player or database row is fabricated to fill them.
-- Assistant → Club teams opens the manager. It is also the fourth tab in Team views. Other clubs can be viewed; only the managed club permits assignments.
-- Each row links to the existing player profile, shows age and offers Move to with the eligible destinations. A player belongs to one explicit category for each parent club. Parent and borrowing club assignments remain separate. The employment/loan contract and club ownership are not changed.
-- Under 20 means age <20, Under 18 <18, Under 16 <16 and Under 14 <14. A player who ages out is displayed in the next eligible older category, eventually Reserves at age 20. First team and Reserves have no age cap. Existing players are not automatically taken from their current first/reserve squad.
-- Explicit assignments affect the original first/reserve roster query, even for a club with 50 or fewer players. They also filter Bosman’s picker/Best XI candidate lists. Existing status, position, sorting and availability logic remains in the roster query.
-- Assignments persist in a versioned, checksummed BOSYOUTH suffix after the existing coach suffix in bosman_season.dat. Existing saves without the suffix remain readable; bad suffixes stop the load and clear stale state.
+Each playing club has First team, Reserves, Under 20, Under 18, Under 16 and Under 14. Assistant → Club teams, also available as the fourth Team views tab, lists each category with original player-profile links and move menus. Only the managed club permits assignments. Players are not fabricated to fill empty squads.
 
-## Original evidence and boundaries
+Age limits are strict: <20, <18, <16 and <14. An explicitly assigned player who ages out is displayed in the next eligible older category, eventually Reserves. First team and Reserves have no age cap. Existing players retain their original first/reserve membership until assigned. Parent and borrowing clubs retain separate assignments.
 
-The contract-based first/reserve status reader `0x4cc130`, especially `0x4cc285..0x4cc2b8`, reads contract byte +0x35 bit 0x40 and returns the existing binary status. The original squad query `0x4841d0` checks that status (`0x4cc130`) alongside team index 0/1. The existing dynamic query in roster_screen.c already reproduces those filters and allows the extension to supersede only the binary membership test for explicitly assigned players.
+Explicit assignments filter the original squad query and Bosman's picker, including clubs with 50 or fewer players. Under contexts exclude unassigned players as well as players assigned to other categories. Availability, status and position filters still run.
 
-`0x540a50` is **not a universal reserve-team pointer**: its code at `0x540aca..0x540b1a` checks the club's nation and special linked-club rules. Cloning that pointer four times would not create valid youth teams for all countries. The new categories therefore share the real parent club and player identities, while keeping independent category membership outside the original binary arrays. Codes 2–5 are never passed into the original two-team tactics arrays.
+## Original squad commands
 
-The menu uses the existing Assistant popup and the Team views screen-stack integration (original `0x7fe600`, `0x7ff010`, `0x7ff270`), and creates the original area, cell and popup widgets. Native callback sites are registered and checked against original executable bytes.
+Internal moves clear the player from both original selection banks, their pending undo state, and all four youth selection/role records. Moves to First team or Reserves invoke the original move command `0x4cbd20` when the original status needs changing, then verify it through `0x4cc130`. The same original command is wrapped so profile-based promotions/demotions update an existing explicit assignment.
 
-## Still required before this feature is ready
+This is a bridge to that original command, not a claim that every contract, release, loan, holiday or linked B-club path has been exercised. Country-specific B-club moves that physically change the club still need in-game validation.
 
-- Bridge membership changes to **all** original first/reserve commands and selection/tactics containers, not only the roster view and Bosman picker. In particular, existing original selections are not yet cleared on an internal move, and old profile commands may disagree with the extended assignment.
-- Independent selections, tactics and captain for each youth squad.
-- Youth competition registration, dedicated leagues, calendars, fixture dispatch, age validation on match day, results, tables and season rollover. No synthetic match results or placeholder leagues have been added.
-- Integration with the original reserve match engine without sharing or overwriting the first/reserve match state.
-- Full Windows build, visual menu verification and in-game save/load/transfer/match tests.
+## Independent youth tactics
+
+The youth Tactics subview provides twenty selection slots, preset formations, Bosman's Auto pick, captain, five pairs of set-piece takers, two playmakers, eleven shootout places, Clear and Undo. Names use the original player font and profile widgets. First/reserve tactics continue through the original screen. Full pitch editing, team/player instructions and tactic file commands are not connected to the new youth editor yet.
+
+Each youth category owns a separate 145-byte selection/role record and an optional 6,371-byte tactic block. Native wrappers route the original selection APIs (`0x8968f0`–`0x8984d0`) to those records under an explicit youth context or native youth category. Normal original bank 0/1 calls delegate to the original implementation. `0x5fbd00` redirects a human manager's current tactic only while that manager's club has an active youth context. Two guest working blocks keep home and away tactics separate. Their contents are copied back when the context ends.
+
+The working selection is checked against the real roster, staff table, player record, assignment and age on reads/writes. Moving a player removes him from all old youth selections and undo copies. No youth record contains host pointers. Undo is transient.
+
+## Save format
+
+Assignments use the versioned, checksummed `BOSYOUTH` suffix in `bosman_season.dat`. Tactics use a separate versioned, checksummed `BOSYTACT` suffix after it. Readers peel tactics, assignments and coaches in reverse order before parsing the existing season part. Old saves without these suffixes remain readable. Malformed lengths, duplicate category records, duplicate selected IDs, invalid shootout slots and checksum errors reject the load and clear stale state.
+
+## Original evidence
+
+- `0x4cc130`: main-contract membership also uses staff status bits; secondary/loan contract membership can use contract byte +0x35 bit 0x40. It is not safe to toggle that bit for every player. `0x4cbd20` performs the actual original move and also handles special B-club cases.
+- `0x482309..0x482319`: the original roster view flag is 0 for Reserve Squad and 1 for Senior Squad. Native category IDs are 0 First, 1 Reserves, 2–5 Under categories. They must be explicitly converted.
+- `0x8982b0`: the original tactics bank argument selects the club/shared record or a human manager's private record; it is not a six-category index. Youth IDs never reach that original indexer.
+- `0x8968f0..0x8985b2`: original record layout is tactic s16; 20 player IDs; captain at +0x52; two playmakers at +0x56; ten set-piece IDs at +0x5e; eleven signed shootout slots at +0x86, total 0x91 bytes. Preset block size is 0x18e3 (`0x896570`, `0x896660`).
+- `0x8a2db0`, labels at `0x8a3ce9..0x8a3dbe` and the role table at `0x97039c`: the first four set-piece kinds are left/right free kicks and left/right corners.
+- `0x540a50` checks country-specific linked-club rules; it is not a universal reserve pointer that can be copied four times.
+- `0x6b5a70` allocates a 0xf63b-byte engine and invokes `0x6b7e50`, then `0x6b7f20`. `0x6b5ce0` runs it through `0x6b98c0`, writes match stats through `0x7293f0`, and destroys it through `0x6b97a0`. Registering parent-club fixtures without adapting this lifecycle would collide with senior match state. `0x6dbb10` writes a match team's selection back through `0x8984d0`; that boundary now has youth routing, but the match-day integration itself is still missing.
+
+## Outstanding work
+
+Youth competition registration, dedicated leagues and calendars, match-day dispatch, fixture identity, eligibility and roster working sets inside the engine, match results/statistics/tables, post-match effects and season rollover. These must isolate all four youth categories from the parent senior fixtures and preserve reserves. No synthetic results or placeholder competitions are presented as working matches.
+
+Full Windows compilation and in-game save/load, transfer, linked B-club and match tests are also outstanding.
 
 ## Verification
 
-`club_teams_test` checks all 36 directed moves among six squads, age boundaries and promotion, 1,000 assignments, club/loan separation, checksums and serialization.
+- `club_teams_test`: 36 directed moves, age boundaries, 1,000 assignments, borrowing-club separation and serialization.
+- `club_teams_ui_test`: original-widget service doubles, six categories, permissions, profile links, stale rows, held-click handling and pagination above 50.
+- `youth_runtime_test`: actual runtime wrappers and youth tactics UI with original service doubles; four isolated selections, roles, captain, undo, original fallback/move commands, home/away isolation, separate tactic blocks, preset and player menus, permission checks, serialization and unwind preservation.
+- `roster_screen_test`: original fallback, full dynamic query, explicit membership below 50, youth context excludes unassigned players.
+- `dynamic_picker_test`: existing 5,000-candidate, allocation-failure and assignment checks.
+- `season_part_test`: complete save formats 2, 3 and 4 with caps/goals/coaches, 1,000 assignments and four independent tactics, bounds and exact byte roundtrip.
 
-`club_teams_ui_test` runs the UI code with engine services doubled: menu destinations, profile rows, permissions, stale cache rejection, underage eligibility, held-click protection and pagination above 50.
-
-`roster_screen_test` additionally checks that explicit assignments bypass the <=50 fallback and affect first/reserve lists. `dynamic_picker_test` still passes its existing 5,000-candidate checks. `season_part_test` adds 1,000 youth assignments alongside caps, goals and coach assignments for formats 2, 3 and 4, with byte bounds, exact roundtrip and corrupt-footer rejection. These fixtures use AddressSanitizer and UndefinedBehaviorSanitizer; they are not a full game test.
+These are native C fixtures with AddressSanitizer/UndefinedBehaviorSanitizer, not a full game test. Callback addresses are checked against the original 3.9.68 executable and the complete translated function table.

@@ -134,6 +134,11 @@ if(NOT WIN32)
     add_executable(club_teams_ui_test tests/teams/test_club_teams_ui.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/club_teams_ui.c)
     target_include_directories(club_teams_ui_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME club_teams_ui COMMAND club_teams_ui_test)
+    add_executable(youth_runtime_test tests/teams/test_youth_runtime.c
+        src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c
+        src/recomp_rt/win/youth_runtime.c src/recomp_rt/win/youth_tactics_ui.c src/recomp_rt/win/roster_selection.c)
+    target_include_directories(youth_runtime_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME youth_runtime COMMAND youth_runtime_test)
     add_executable(club_teams_test tests/teams/test_club_teams.c src/recomp_rt/win/club_teams.c)
     target_include_directories(club_teams_test PRIVATE src/recomp_rt/win)
     add_test(NAME club_teams COMMAND club_teams_test)
@@ -311,7 +316,7 @@ if(NOT WIN32)
     set_tests_properties(season_club_editions PROPERTIES FIXTURES_REQUIRED rules_table)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
-        src/recomp_rt/win/season_change.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
+        src/recomp_rt/win/season_change.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
         src/recomp_rt/win/caps_wide.c)
     target_include_directories(season_part_test PRIVATE src/recomp_rt/win src/recomp_rt)
     add_test(NAME season_part COMMAND season_part_test)

@@ -257,6 +257,7 @@ static void views_build(void)
         panel(100, top, 790, bottom);
     }
 
+    if(rt_unwinding)return;
     uint32_t back_arg[1] = {0};
     uint32_t back = call_this(CANNOT_GO_BACK, SCREENS, 1, back_arg) == 0;
     uint32_t next = call_this(AT_END, SCREENS, 0, NULL) == 0;
@@ -275,6 +276,7 @@ static void views_input(void)
         uint32_t at = display() + WIDGETS + 8 + (uint32_t)w * WIDGET_SIZE;
         if (node_slot(4)==4) {
             int handled=club_teams_ui_input(node_slot(0),at);
+            if(rt_unwinding)return;
             if(handled){rt_ret_cdecl(handled==1?REBUILD:0);return;}
         }
         if (node_slot(4)==3) {
@@ -371,6 +373,6 @@ void views_open(uint32_t club, uint32_t team)
 
 void club_teams_open(uint32_t club)
 {
-    views_open(club,0);
+    views_open(club,1);
     if(!rt_unwinding)set_slot(4,4);
 }

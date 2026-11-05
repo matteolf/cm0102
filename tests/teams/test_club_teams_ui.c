@@ -7,8 +7,11 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
+int youth_tactics_ui_build(uint32_t c,unsigned t,unsigned m,int top,int own){(void)c;(void)t;(void)m;(void)top;(void)own;return 0;}
+int youth_tactics_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t data,int own){(void)c;(void)t;(void)id;(void)data;(void)own;return 0;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 static uint32_t slots[16],presses,shown,popups,capacity=64;static int managed=1;
+int club_team_move_guest(uint32_t c,uint32_t s,unsigned team) {return club_team_move(rd32(g_mem,c),rd32(g_mem,s),team,(int16_t)rd16(g_mem,s+0x18));}
 enum {CLUB=0x20000,DATA=0x30000,PEOPLE=0x40000,WIDGET=0x70000};
 uint32_t rt_alloc_zero(uint32_t n){assert(n==144);return 0x90000;}
 uint32_t win_press_count(void){return presses;}

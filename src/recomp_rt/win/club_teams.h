@@ -19,4 +19,10 @@ uint32_t club_teams_tail_size(void);
 void club_teams_tail_write(uint8_t *out);
 int club_teams_tail_split(const uint8_t *in,uint32_t size,uint32_t *base);
 int club_teams_tail_read(const uint8_t *in,uint32_t size,uint32_t base);
+int club_team_context_push(uint32_t home,uint32_t away,unsigned team);
+void club_team_context_pop(void);
+void club_team_context_reset(void);
+void club_team_context_suspend(int entering);
+unsigned club_team_context(uint32_t club);
+unsigned club_team_context_side(uint32_t club);
 #endif
