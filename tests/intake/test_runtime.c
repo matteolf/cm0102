@@ -77,6 +77,7 @@ static void setup(void)
  const char *first[]={"Francesco","Late","EX\315STING","Missing","Failure"};const char *last[]={"Camarda","July","Player","Club","Retry"};const char *common[]={""};names(0,first,5);names(1,last,5);names(2,common,1);
  for(unsigned i=0;i<40;i++){wr32(g_mem,STAFF_BASE+i*110,i);g_mem[STAFF_BASE+i*110+0x5f]=6;}
  wr32(g_mem,STAFF_BASE+4,0x1700000+2*60);wr32(g_mem,STAFF_BASE+8,0x1701000+2*60);g_mem[STAFF_BASE+0x5f]=2;wr32(g_mem,STAFF_BASE+0x61,PLAYER_BASE);
+ wr32(g_mem,STAFF_BASE+30*110+4,0x1700000+2*60);wr32(g_mem,STAFF_BASE+30*110+8,0x1701000+2*60);g_mem[STAFF_BASE+30*110+0x5f]=2;
  wr32(g_mem,STAFF_BASE+110+4,0xfffffffe);wr32(g_mem,STAFF_BASE+110+8,0xfffffffe); /* original unused synthetic-slot sentinel */
  wr32(g_mem,REGEN+0x3c,0x1810000);wr32(g_mem,REGEN+0x40,7);wr32(g_mem,REGEN+0x44,9);memset(g_mem+0x1810000,0x5a,128);
 }
@@ -105,10 +106,10 @@ int main(int argc,char **argv)
   date(2020,213);historical_intake_new_game();uint8_t id[32]={2};assert(placed==2&&!intake_ledger_find(id,NULL));unlink(path);free(g_mem);puts("PASS new-game catch-up honours age on 1 July");return 0;
  }
  date(2020,181);historical_intake_new_game();assert(!regen_calls); /* 30 June, leap year */
- date(2020,182);fail_placement=1;historical_intake_day();assert(regen_calls==2&&!placed);assert(rd32(g_mem,0xae236c)==1);assert(intake_ledger_count()==1); /* only existing person */
+ date(2020,182);fail_placement=1;historical_intake_day();assert(regen_calls==2&&!placed);assert(rd32(g_mem,0xae236c)==1);assert(intake_ledger_count()==0); /* ambiguous existing name is not acknowledged */
  assert(rd32(g_mem,REGEN+0x3c)==0x1810000&&rd32(g_mem,REGEN+0x40)==7&&rd32(g_mem,REGEN+0x44)==9);assert(rd32(g_mem,NATION+0x88)==20);
  for(unsigned i=0;i<128;i++)assert(g_mem[0x1810000+i]==0x5a);
- historical_intake_reset();fail_placement=0;historical_intake_loaded();assert(placed==2);assert(rd32(g_mem,0xae236c)==3);assert(intake_ledger_count()==3);
+ historical_intake_reset();fail_placement=0;historical_intake_loaded();assert(placed==2);assert(rd32(g_mem,0xae236c)==3);assert(intake_ledger_count()==2);
  unsigned team;uint8_t id[32]={1};uint32_t sid;assert(intake_ledger_find(id,&sid));assert(club_team_assigned(0,sid,&team)&&team==CLUB_U14);
  uint32_t s=STAFF_BASE+sid*110;assert(rd16(g_mem,s+0x12)==2008&&rd16(g_mem,s+0x18)==12);assert(!strcmp(win_str(rd32(g_mem,s+4)),"Francesco"));assert(rd16(g_mem,rd32(g_mem,s+0x61)+5)==30);assert(rd16(g_mem,rd32(g_mem,s+0x61)+7)==180);
  uint32_t n=intake_ledger_tail_size(),base;uint8_t *saved=malloc(n);intake_ledger_tail_write(saved);int before=placed;historical_intake_reset();intake_ledger_reset();assert(intake_ledger_tail_split(saved,n,&base)&&intake_ledger_tail_read(saved,n,base));historical_intake_loaded();assert(placed==before);
