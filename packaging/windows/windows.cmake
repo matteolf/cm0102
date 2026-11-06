@@ -6,7 +6,7 @@
 enable_language(RC)
 
 # The exe properties carry the one version number of the project.
-set(CM0102_PRODUCT "CM 01/02: Bosman Edition")
+set(CM0102_PRODUCT "CM 01/02: Gold Edition")
 # The icon is the original's ball, taken from the player's own cm0102.exe at build time (not in git).
 set(CM0102_ICO "${CMAKE_BINARY_DIR}/icons/cm0102.ico")
 add_custom_command(OUTPUT "${CM0102_ICO}"
@@ -30,14 +30,14 @@ if(TARGET historical_intake_pack)
             "-DMAKENSIS=${MAKENSIS}"
             "-DEXE=$<TARGET_FILE:cm0102_recomp>"
             "-DINTAKE_PACK=${HISTORICAL_INTAKE_PACK}"
-            "-DOUT_FILE=${CMAKE_BINARY_DIR}/Bosman-Roster-Update.exe"
+            "-DOUT_FILE=${CMAKE_BINARY_DIR}/Gold-Roster-Update.exe"
             "-DSCRIPT=${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
             -P "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
         DEPENDS cm0102_recomp historical_intake_pack "${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
             "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
         COMMENT "Making the roster and real-player intake update" VERBATIM)
 endif()
-set(CM0102_SETUP "CM0102-Bosman-Edition-${PROJECT_VERSION}-Setup.exe")
+set(CM0102_SETUP "CM0102-Gold-Edition-${PROJECT_VERSION}-Setup.exe")
 set(INTAKE_INSTALL_ARGS "")
 if(TARGET historical_intake_pack)
     list(APPEND INTAKE_INSTALL_ARGS "-DINTAKE_PACK=${HISTORICAL_INTAKE_PACK}")
@@ -57,4 +57,3 @@ add_custom_target(windows_installer
     DEPENDS cm0102_recomp "${CMAKE_CURRENT_LIST_DIR}/installer.nsi" "${CM0102_ICO}"
     COMMENT "Making ${CM0102_SETUP}"
     VERBATIM)
-

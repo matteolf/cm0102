@@ -1,6 +1,6 @@
-; The Windows installer of CM 01/02: Bosman Edition (NSIS 3, made on the Mac with makensis).
+; The Windows installer of CM 01/02: Gold Edition (NSIS 3, made on the Mac with makensis).
 ; packaging/windows/windows.cmake runs it with these defines:
-;   VERSION   the project version, for example 0.1.0
+;   VERSION   the project version, for example 1.0.0
 ;   EXE       the 64-bit cm0102_recomp.exe
 ;   GAME_DIR  the folder of the clean files (cm0102.exe, Data, Pictures and the rest)
 ;   OUT_FILE  the setup exe to write
@@ -34,7 +34,8 @@ ManifestDPIAware true
 !include "x64.nsh"
 !include "LogicLib.nsh"
 
-!define PRODUCT "CM 01/02: Bosman Edition"
+!define PRODUCT "CM 01/02: Gold Edition"
+; Keep the install folder, executable and registry keys stable so upgrades replace existing installs.
 !define FILE_NAME "CM 01-02 Bosman Edition"
 !define PROGRAM "${FILE_NAME}.exe"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102BosmanEdition"
@@ -161,4 +162,3 @@ Section "Uninstall"
   ; The saves in $APPDATA\cm0102 stay. The last page says where they are.
   SetShellVarContext current
 SectionEnd
-

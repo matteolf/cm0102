@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="https://maxevans60.github.io/cm0102-bosman-edition/assets/logo-readme.png" alt="CM 01/02 Bosman Edition" width="380">
+  <img src="https://maxevans60.github.io/cm0102-bosman-edition/assets/logo-readme.png" alt="CM 01/02 Gold Edition" width="380">
 </p>
 
-<h1 align="center">CM 01/02: Bosman Edition</h1>
+<h1 align="center">CM 01/02: Gold Edition</h1>
 
 <p align="center">
   Championship Manager 01/02, rebuilt to run natively on Mac, Windows and Linux.<br>
@@ -27,7 +27,7 @@
 
 ## What it is
 
-The Bosman Edition is the 2002 game, version 3.9.68, translated instruction by instruction from the original Windows program into C and compiled for each computer. No emulator runs underneath. The match engine, the transfers and every decision of the game are the ones from 2002.
+The Gold Edition is the 2002 game, version 3.9.68, translated instruction by instruction from the original Windows program into C and compiled for each computer. No emulator runs underneath. The match engine, the transfers and every decision of the game are the ones from 2002.
 
 Each download is ready to play. It holds the game files of the free release that Eidos published in 2008, with the last official patch. It needs no CD and no Wine.
 
@@ -56,15 +56,15 @@ Each feature is a line in `settings.txt` in the save folder and can be switched 
 | Windows | Run `Setup.exe`. If Windows shows "Windows protected your PC", click More info, then Run anyway. |
 | Linux and Steam Deck | Download the `.AppImage`, allow it to run as a program in its Properties, and double-click it. On the Steam Deck, do this in Desktop Mode. The trackpad is the mouse. |
 
-Saved games are in `~/Library/Application Support/cm0102` on a Mac, `%APPDATA%\cm0102` on Windows and `~/.local/share/cm0102` on Linux. A new version does not touch them. The Open folder button on Load Game opens this folder, and so does the one on the Save folder row of the Bosman Edition Options box, which also shows its full path.
+Saved games are in `~/Library/Application Support/cm0102` on a Mac, `%APPDATA%\cm0102` on Windows and `~/.local/share/cm0102` on Linux. A new version does not touch them. The Open folder button on Load Game opens this folder, and so does the one on the Save folder row of the Gold Edition Options box, which also shows its full path.
 
 ## Roadmap
 
-0.6.0, released on 29 October 2026, added Choose Season: any season from 2001/02 to 2025/26 with its own squads, leagues, cups and rules, and rules that change each July in a long game. The [test report](docs/release/0.6.0-test-report.md) says how it was tested.
+The current release is **1.0.0**, the first stable release of the Gold Edition. It includes the season selection and changing-rules features described below, along with the fixes and improvements from 0.6.1.
 
-Next is 0.6.1, with fixes for the problems that players report on 0.6.0.
+The 0.6.0 release added Choose Season: any season from 2001/02 to 2025/26 with its own squads, leagues, cups and rules, and rules that change each July in a long game. The [test report](docs/release/0.6.0-test-report.md) says how it was tested.
 
-Planned for 0.7.0 ([#45](https://github.com/maxevans60/cm0102-bosman-edition/issues/45)): easy online play with friends. The host gets a short join code and friends type it in, with no extra patch or VPN.
+Planned: easy online play with friends ([#45](https://github.com/maxevans60/cm0102-bosman-edition/issues/45)). The host gets a short join code and friends type it in, with no extra patch or VPN.
 
 ## How it works
 
@@ -97,7 +97,7 @@ For a problem with the picture or the window, such as blurred text or a picture 
 
 ## Legal
 
-The Bosman Edition is an unofficial fan project. It is not affiliated with or endorsed by Sports Interactive, SEGA, Eidos or Square Enix. Championship Manager is a trademark of Square Enix. The downloads include the game files from the 2008 free release.
+The Gold Edition is an unofficial fan project. It is not affiliated with or endorsed by Sports Interactive, SEGA, Eidos or Square Enix. Championship Manager is a trademark of Square Enix. The downloads include the game files from the 2008 free release.
 
 From 0.6.0 the code in this repository is released under the [GNU General Public License v3.0](LICENSE). Releases up to 0.5.0 were released under CC0 1.0. The licence covers only the code written for this project. It does not cover the original game, its data, its logo or the Update Team databases, which belong to their owners.
 

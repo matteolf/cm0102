@@ -10,7 +10,7 @@
  *   over (the option changing_rules keeps the default). They take the place of the Choose Season item and
  *   the "Changing rules" item of 0.6.0 slice 13;
  * - a grid of 2 columns and 4 rows: items 0 to 5 of the original (Start New Game to Game Settings), then
- *   "Bosman Edition Options" (options_screen.c, since 0.5.0) and "Extras" in place of items 6 to 8;
+ *   "Gold Edition Options" (options_screen.c, since 0.5.0) and "Extras" in place of items 6 to 8;
  * - Extras: a screen of the runtime with the original's items 6 to 8, Hall Of Fame, Game Credits and Web
  *   Sites. A click on one goes to the original input 0x81bd70 with the same ids (7, 8, 9), so each opens as
  *   it did from Setup Game.
@@ -28,7 +28,7 @@
  *
  * The red title of the start screens: the original formats "Championship Manager 2001/02" (0xa80288) into
  * 0xdd70a8 and passes it to the heading 0x803f30 (0x81bb24..0x81bb30 on Setup Game, 0x81d0b8..0x81d0e9 on
- * the new game screens). The heading wrap shows "Championship Manager: Bosman Edition" in its place (Max's
+ * the new game screens). The heading wrap shows "Championship Manager: Gold Edition" in its place (Max's
  * play test of 0.6.0). The title is a text, not a picture. The widget keeps its text in the widget record
  * (+0x80), so the longer text takes no game memory. */
 #include "win.h"
@@ -53,7 +53,7 @@ extern const uint32_t rt_site_setup_menu, rt_site_setup_subheading;
 #define ITEM_SIZE 0xd4u
 #define ITEM_TEXT_SIZE 0xc8u
 #define SEASON_ID 0x7d39         /* the action id of the item; the original uses no such id */
-#define OPTIONS_ID 0x7d3d        /* the item that opens the Bosman Edition Options box (options_screen.c) */
+#define OPTIONS_ID 0x7d3d        /* the item that opens the Gold Edition Options box (options_screen.c) */
 #define EXTRAS_ID 0x7d3f         /* the item that opens Extras */
 #define FIRST_EXTRA 6            /* items 6 to 8 of the original: Hall Of Fame, Game Credits, Web Sites (ids 7 to 9) */
 #define EXTRAS 3
@@ -141,7 +141,7 @@ static void fill_item(uint32_t item, const char *text, uint32_t id)
 }
 
 #define TITLE_ORIGINAL "Championship Manager 2001/02"
-#define TITLE_BOSMAN "Championship Manager: Bosman Edition"
+#define TITLE_GOLD "Championship Manager: Gold Edition"
 
 void o_00803f30(void);
 
@@ -152,8 +152,8 @@ RT_WRAP(00803f30, heading)
     uint32_t at = rt_arg(2);
     if (at && !strcmp(win_str(at), TITLE_ORIGINAL) && !setup_legacy()) {
         if (!title) {
-            title = win_static_alloc(sizeof TITLE_BOSMAN);
-            win_put_str(title, TITLE_BOSMAN, sizeof TITLE_BOSMAN);
+            title = win_static_alloc(sizeof TITLE_GOLD);
+            win_put_str(title, TITLE_GOLD, sizeof TITLE_GOLD);
         }
         wr32(g_mem, cpu.esp + 4 + 4 * 2, title);
     }
@@ -377,7 +377,7 @@ RT_WRAP(005ed300, menu_build)
                                                         : !strcmp(d, "3.9.65") ? "2001/02 Dec (3.9.65)"
                                                                                : "2002/03 (3.9.68)");
             fill_item(item + 9 * ITEM_SIZE, text, SEASON_ID);
-            fill_item(item + 10 * ITEM_SIZE, "Bosman Edition Options", OPTIONS_ID);
+            fill_item(item + 10 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
             wr32(g_mem, cpu.esp + 4 + 4 * 7, 11);
             o_005ed300();
             return;
@@ -391,7 +391,7 @@ RT_WRAP(005ed300, menu_build)
             season_screen_database_text(db, dbfolders_label_room(rt_screen_w));
             snprintf(text, sizeof text, "Choose Season: %d/%02d\n%s", year, (year + 1) % 100, db);
             fill_item(item + 9 * ITEM_SIZE, text, SEASON_ID);
-            fill_item(item + 10 * ITEM_SIZE, "Bosman Edition Options", OPTIONS_ID);
+            fill_item(item + 10 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
             fill_item(item + 11 * ITEM_SIZE,
                       season_code_on() && season_screen_rules_on() ? "Changing rules: On" : "Changing rules: Off", 0);
             wr32(g_mem, cpu.esp + 4 + 4 * 7, 12);
@@ -402,7 +402,7 @@ RT_WRAP(005ed300, menu_build)
         if (!extras_items) extras_items = win_static_alloc(EXTRAS * ITEM_SIZE);
         for (uint32_t i = 0; i < EXTRAS * ITEM_SIZE; i++)
             g_mem[extras_items + i] = g_mem[item + FIRST_EXTRA * ITEM_SIZE + i];
-        fill_item(item + 6 * ITEM_SIZE, "Bosman Edition Options", OPTIONS_ID);
+        fill_item(item + 6 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
         fill_item(item + 7 * ITEM_SIZE, "Extras", EXTRAS_ID);
         if (setup_menu_b()) make_strip();
         else make_top_row();
@@ -431,7 +431,7 @@ static void extras_build(void)
     if (prev) snprintf(title, sizeof title, "%.259s", win_str(prev + NODE_TITLE));
     call(SET_PICTURE, 1, (uint32_t[1]){extras_text(title)});
     call_this(HEADING, SCREENS, 3,
-              (uint32_t[3]){rd16(g_mem, HEADING_RED), rd16(g_mem, TEXT_LIGHT), extras_text(TITLE_BOSMAN)});
+              (uint32_t[3]){rd16(g_mem, HEADING_RED), rd16(g_mem, TEXT_LIGHT), extras_text(TITLE_GOLD)});
     call(SIDE_BAR, 2, (uint32_t[2]){4, 0});
     call_this(SUB_HEADING, SCREENS, 2, (uint32_t[2]){extras_text("Extras"), 0});
     call(MENU, 11, (uint32_t[11]){110, MENU_Y, 780, MENU_Y + 2 * ROW_H, 2, 2, 3, EXTRAS, extras_items, 0, 0});

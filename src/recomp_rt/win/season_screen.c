@@ -111,9 +111,9 @@ static const Credit credits[] = {
     {"3.9.68", "Data by Sports Interactive"},
     {"3.9.60", "Data by Sports Interactive"},
     {"3.9.65", "Data by Sports Interactive"},
-    {"Summer 2004", "Bosman Edition database, ratings by the CM 01/02 Update Team"},
-    {"Summer 2006", "Bosman Edition database, ratings by the CM 01/02 Update Team"},
-    {"Summer 2002", "Bosman Edition database, data from CM 02/03"},
+    {"Summer 2004", "Gold Edition database, ratings by the CM 01/02 Update Team"},
+    {"Summer 2006", "Gold Edition database, ratings by the CM 01/02 Update Team"},
+    {"Summer 2002", "Gold Edition database, data from CM 02/03"},
 };
 #define CREDIT_UPDATE_TEAM "Database by the CM 01/02 Update Team"
 #define CREDIT_CUSTOM "Your own database"

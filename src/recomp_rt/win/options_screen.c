@@ -1,4 +1,4 @@
-/* The Bosman Edition Options box (spec 2026-10-16-features-0.5.0, slice 6; #56).
+/* The Gold Edition Options box (spec 2026-10-16-features-0.5.0, slice 6; #56).
  *
  * A box the size of the original's Game Settings box (build 0x823950), with every option of the settings
  * file (options.h) on Graphics, Game and Starter Kit tabs, at most nine rows each (Graphics was Screen until 0.6.0, Max's play
@@ -14,7 +14,7 @@
  * the current value as a yellow framed label, style 0x221 (0x804100 at 0x82477b), and each other value
  * as a green button (0x8040a0 at 0x8247a4). One Close button closes the box.
  *
- * Two places open it. The first is a new item "Bosman Edition Options" after "Game Settings" in the side bar
+ * Two places open it. The first is a new item "Gold Edition Options" after "Game Settings" in the side bar
  * drop-down "Game Options" (item create 0x760602, options_screen_widget_before/after). The main loop
  * 0x7fc7e0 handles a click on Game Settings before the input of the screen: it calls the hook at S + 0x37ee
  * when the id of the clicked widget is S + 0x37f2 (0x7fcd25), and the side bar build sets 0x823930 and 0x423
@@ -374,8 +374,8 @@ static void options_build(void)
     uint32_t green = call(COLOUR, 4, g) & 0xffff;              /* the value buttons, 0x823979 */
     uint32_t light = colour16(TEXT_LIGHT);
     area(145, 50, 744, 549, 1, NULL, 0x30, box_colour);
-    box_text(155, 60, 734, 105, 0x30, colour16(TEXT_TITLE), 0xc, 4, colour16(BUTTON_TEXT), "Bosman Edition Options");
-    box_text(165, 115, 420, 135, 1, 0, 1, 1, light, "Bosman Edition " CM0102_VERSION);
+    box_text(155, 60, 734, 105, 0x30, colour16(TEXT_TITLE), 0xc, 4, colour16(BUTTON_TEXT), "Gold Edition Options");
+    box_text(165, 115, 420, 135, 1, 0, 1, 1, light, "Gold Edition " CM0102_VERSION);
     box_text(490, 115, 724, 135, 1, 0, 1, 1, light, "Changes save at once to settings.txt");
 
     /* The tabs: the open tab as a framed label, the other as a button. */
@@ -596,7 +596,7 @@ int options_screen_widget_before(void)
 void options_screen_widget_after(void)
 {
     static uint32_t label;
-    if (!label) label = rt_alloc_str("Bosman Edition Options");
+    if (!label) label = rt_alloc_str("Gold Edition Options");
     uint32_t args[18];
     memcpy(args, item_args, sizeof args);
     args[13] = label;

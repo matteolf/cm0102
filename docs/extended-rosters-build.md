@@ -4,7 +4,7 @@ The Windows setup workflow builds the modified game and packages `Setup.exe` as
 an Actions artifact named `experimental-roster-setup`. It never publishes a
 release. A successful build is required before an installer is available.
 
-This is an **update for an existing complete Bosman Edition installation**.
+This is an **update for an existing complete Gold Edition installation**.
 Select its installation folder. The setup checks for the Bosman executable,
 `game/cm0102.exe` and `game/Data/club.dat`, backs up the previous executable with
 the suffix `.before-roster-update`, and replaces the Bosman executable. It does

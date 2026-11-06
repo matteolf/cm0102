@@ -16,7 +16,7 @@ body:
     id: version
     attributes:
       label: Version of the game
-      description: The version you downloaded, for example 0.3.1. It is in the name of the file you downloaded.
+      description: The version you downloaded, for example 1.0.0. It is in the name of the file you downloaded.
     validations:
       required: true
   - type: dropdown

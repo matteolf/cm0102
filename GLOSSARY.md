@@ -20,8 +20,8 @@ _Avoid_: port (alone), remake, clone, wrapper
 
 ### Distribution
 
-**Bosman Edition**:
-The product name, written in full as "CM 01/02: Bosman Edition", after the free transfers that older CM players know. It is an unofficial port of Championship Manager 01/02.
+**Gold Edition**:
+The product name, written in full as "CM 01/02: Gold Edition". It is an unofficial port of Championship Manager 01/02.
 _Avoid_: Championship Manager (as the product name), Re-Signed Edition (the old name), CM Modern Edition
 
 **Free release**:
@@ -41,7 +41,7 @@ A community collection that adds a loader, patches or updated data to the game. 
 _Avoid_: mod pack, starter kit
 
 **Release**:
-One numbered version of the Bosman Edition, published with a tag and the downloads for Mac and Windows.
+One numbered version of the Gold Edition, published with a tag and the downloads for Mac and Windows.
 _Avoid_: build, drop
 
 **Download**:
@@ -295,7 +295,7 @@ One line of the settings file that switches a feature on or off or sets its valu
 _Avoid_: preference, flag, toggle
 
 **Options screen**:
-The Bosman Edition Options screen in the game. It opens from the start screen and from Game Options in the side bar, and it changes options at once.
+The Gold Edition Options screen in the game. It opens from the start screen and from Game Options in the side bar, and it changes options at once.
 _Avoid_: preferences, settings menu
 
 **Assistant selection**:

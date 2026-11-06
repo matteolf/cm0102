@@ -514,7 +514,7 @@ static void roster_load_game_body(void)
         fprintf(stderr, "cm0102_recomp: the season part of the save %s is damaged, so the game does not load it.\n",
                 path);
         season_box("Load Game", "This saved game cannot be loaded. Its season data is damaged, or it comes from "
-                   "a newer version of the Bosman Edition.");
+                   "a newer version of the Gold Edition.");
         if (!rt_unwinding) rt_ret_cdecl(0);
         return;
     }

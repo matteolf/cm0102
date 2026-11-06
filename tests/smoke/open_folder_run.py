@@ -6,7 +6,7 @@ Usage:
 
 Each run starts the game with RECOMP_OPEN_FOLDER_PROGRAM set to a script that writes its arguments to a file, in
 place of open or xdg-open (host_open_folder, src/recomp_rt/host/posix.c). From the start screen it opens the
-Bosman Edition Options box, the Game tab, clicks Open folder on the Save folder row, closes the box, opens Load
+Gold Edition Options box, the Game tab, clicks Open folder on the Save folder row, closes the box, opens Load
 Game and clicks Open folder there. Two runs at a time.
 
 Runs:

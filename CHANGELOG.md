@@ -1,6 +1,10 @@
 # Changelog
 
-CM 01/02 Bosman Edition uses semantic versioning. A patch release (0.1.1) fixes bugs. A minor release (0.2.0) adds features. A major release (1.0.0 and later) can break saved games or settings. Releases below 1.0.0 are test releases.
+CM 01/02 Gold Edition uses semantic versioning. A patch release (0.1.1) fixes bugs. A minor release (0.2.0) adds features. A major release (1.0.0 and later) can break saved games or settings. Releases below 1.0.0 are test releases.
+
+## 1.0.0
+
+The first stable release of Gold Edition. It includes the season, database, changing-rules and options features, plus the fixes and improvements from 0.6.1.
 
 ## 0.6.1 (pre-release)
 
@@ -8,12 +12,12 @@ Fixes for 0.6.0: crashes at save and start, wrong names, and faster new games.
 
 - Saving a season game no longer crashes. The crash came most often at the first save of a 2002/03 game with several nations, and at an autosave on Linux. The save it left gave the box "index..cpp 5809" at its load. The season data now goes into the save before the old save is replaced. A save that a crash left without its season data now gives the box "This save is incomplete. Load an earlier save." in place of 5809.
 - Linux: the AppImage no longer crashes after its window opens on Arch, CachyOS and other current systems. It now carries SDL 2.32.10.
-- Bosman Edition Options: the Save folder row shows the full path of the folder and has an Open folder button, which opens it in Finder, Explorer or your file manager. The Load Game screen has the same button.
+- Gold Edition Options: the Save folder row shows the full path of the folder and has an Open folder button, which opens it in Finder, Explorer or your file manager. The Load Game screen has the same button.
 - Select Team and other screens show the division short names of the season, for example PL, CH, L1 and L2 for England from 2004/05, in place of the 2001 names PRM, D1, D2 and D3.
 - Attribute groups: a goalkeeper's profile shows the Goalkeeping group in every language, not only in English.
 - Assistant: Pick best team no longer puts a player who cannot play into the eleven.
 - A new game with all nations is two to three times faster. "Player histories" takes about 25 seconds in place of about 4 minutes.
-- The Mac disk image shows the logo once, without a second "Bosman Edition" line under it.
+- The Mac disk image shows the logo once, without a second "Gold Edition" line under it.
 - Choose Season: the 2001/02 tile has three versions of the official data. Each click on the chosen tile changes the version: 3.9.60, the original data, then 3.9.65, the December 2001 update, then 3.9.68, with the summer 2002 transfers. The tile shows the version in use, and Start writes it into the `database` line of `settings.txt`. The default is now 3.9.60. A `settings.txt` that already has a `database` line keeps its version.
 
 ## 0.6.0 (pre-release)
@@ -21,7 +25,7 @@ Fixes for 0.6.0: crashes at save and start, wrong names, and faster new games.
 Play any season from 2001/02 to 2025/26 with that season's squads, leagues, cups and rules. In a long game the rules change each July as they did in real life. New lines in `settings.txt`: `season` and `changing_rules`.
 
 - Choose Season (`season`): a screen with a tile for each season from 2001/02 to 2025/26, in rows for the 2000s, 2010s and 2020s. Click the season button at the top of Setup Game to open it. Each season has one database, and its tile starts it, so you never install a database by hand. The details under the tiles show the database and who made it, the European format of the season ("Europe: ...") and the start date. The line "More versions of each season are on the Update Team's forum" has a button that opens champman0102.co.uk.
-- A database for every season is in the download: the official 3.9.68 data for 2001/02, 21 databases of the CM 01/02 Update Team, and our own Summer 2002, Summer 2004 and Summer 2006 for 2002/03, 2004/05 and 2006/07. Summer 2002 is the 3.9.68 data with the summer 2002 club moves, releases and contract dates of CM 02/03, and its credit on Choose Season reads "Bosman Edition database, data from CM 02/03". Summer 2004 and Summer 2006 have facts from public sources and ratings by the Update Team, and no person in them appears twice. Each season database is zipped and unpacks into the save folder the first time you pick its season. Unpacked, the Update Team databases take about 1.4 GB together.
+- A database for every season is in the download: the official 3.9.68 data for 2001/02, 21 databases of the CM 01/02 Update Team, and our own Summer 2002, Summer 2004 and Summer 2006 for 2002/03, 2004/05 and 2006/07. Summer 2002 is the 3.9.68 data with the summer 2002 club moves, releases and contract dates of CM 02/03, and its credit on Choose Season reads "Gold Edition database, data from CM 02/03". Summer 2004 and Summer 2006 have facts from public sources and ratings by the Update Team, and no person in them appears twice. Each season database is zipped and unpacks into the save folder the first time you pick its season. Unpacked, the Update Team databases take about 1.4 GB together.
 - Custom database: a tile for a database folder of your own in `Databases`. You choose the folder and say which season it holds, and that season's rules apply. A `database = 3.9.60` or `3.9.65` line in `settings.txt` still starts that data set.
 - A new game starts in July of its season. Every person has the right age and year of birth for that July, and contract, joined and history dates fit the season. For seasons before 2010/11, the competition history lists the real winners from 2001/02 up to the start season.
 - Leagues by season: the number of clubs, promotion and relegation places, play-offs and splits of each season, for all divisions of the 27 nations in the game. New divisions at tiers the original already plays, such as the 3. Liga, the Primera Federación, Liga 3 and the single Serie C in Italy, and Brazil's state championships. When a season's database lacks a real top or second tier club, the game adds the club with a squad. Your results decide which clubs go up and down.
@@ -30,16 +34,16 @@ Play any season from 2001/02 to 2025/26 with that season's squads, leagues, cups
 - European cups of each season: two Champions League group stages until 2002/03, then one group stage and a round of 16. UEFA Cup groups from 2004/05, and the Intertoto Cup until 2008. The Europa League and the Champions and League Paths from 2009/10. The Conference League and no away goals from 2021/22. A league phase of 36 clubs in all three cups from 2024/25. The places of each nation come from that season's UEFA access list.
 - International football by year: the UEFA and CONCACAF Nations Leagues, Euro qualifying with Nations League paths, Euros of 24 nations from 2016, the 24-team Africa Cup of Nations and Asian Cup from 2019, the 2022 World Cup in November and December, the 48-team World Cup of 2026 with its qualifying, the Gold Cup and the Finalissima. The Confederations Cup ends, golden goal goes, Australia moves to Asia and nations carry their name of each year.
 - Competitions and rounds carry their name of each season, such as the Championship or the Europa League, with no sponsor names.
-- Changing rules (`changing_rules`, on by default): set it for each new game with the Changing rules button at the top of Setup Game or on the Choose Season screen. The save keeps it, and a game cannot change it after the start. With it on, each rule changes in the July it changed in real life, also in a game that starts in 2001/02, and a news item at the start of the season lists the changes. After 2025/26 the changes already announced with a date come in, such as the Championship play-offs for 3rd to 8th from 2026/27, and then the rules stay. With it off, the rules of the start season stay for the whole game. The Game tab of Bosman Edition Options sets the default.
+- Changing rules (`changing_rules`, on by default): set it for each new game with the Changing rules button at the top of Setup Game or on the Choose Season screen. The save keeps it, and a game cannot change it after the start. With it on, each rule changes in the July it changed in real life, also in a game that starts in 2001/02, and a news item at the start of the season lists the changes. After 2025/26 the changes already announced with a date come in, such as the Championship play-offs for 3rd to 8th from 2026/27, and then the rules stay. With it off, the rules of the start season stay for the whole game. The Game tab of Gold Edition Options sets the default.
 - In a language other than English, the game no longer stops a new game or a load with the error box "Database..cpp 7784" when it uses the 3.9.60 or 3.9.65 data, a season database or a save of these. New games on 3.9.60 and 3.9.65 show club, nation, city, competition and stadium names in your language, from the language files of those versions. With a season database or a custom database, a new game shows the names in your language for every club, nation, city, competition and stadium that the 3.9.68 language files hold, and the save keeps them. Competitions that 0.6.0 adds and clubs that are new in a later database keep their English names. Older saves on 3.9.60 or 3.9.65 keep the English names.
 - In a language other than English, a load and a new game no longer show the box "CD Not Required" in that language, for example "CD Non Richiesto".
 - Seasons are written in full, for example "2009/10" in place of the original's "2009/0".
 - Saves from 0.5.0 and earlier load with changing rules off.
 - Setup Game: two new buttons sit at the top. The left one shows the season and its database, and a click opens Choose Season. The right one shows whether the rules change, and a click switches it. Hall Of Fame, Game Credits and Web Sites are on a new Extras screen.
-- The start screens have the title "Championship Manager: Bosman Edition".
-- Bosman Edition Options: the Screen tab is now called Graphics.
+- The start screens have the title "Championship Manager: Gold Edition".
+- Gold Edition Options: the Screen tab is now called Graphics.
 - Attribute groups: a goalkeeper's profile shows One On Ones and Consistency in the Goalkeeping group, and Set Pieces and Technique move into it from the Technical group. Both come from the game's own player data, which the original does not show. Attributes that your scouts do not know show as " -", as the others do.
-- Bosman Edition Options: the Save folder row has a Change button that opens your computer's folder picker. The game uses the new folder from the next start. Saved games already in the old folder stay there.
+- Gold Edition Options: the Save folder row has a Change button that opens your computer's folder picker. The game uses the new folder from the next start. Saved games already in the old folder stay there.
 - Team views: Best XI and Squad depth are one screen, in the look of the original game. The pitch lies on its side with a card for each of the 11 places: the Best XI player, then the next two for that place. Half stars, from 0.5 to 5, show how well each player fits the place. Every formation fits on the pitch in classic and widescreen. A player who cannot play the next match has a tag: Inj (injured), Int (away with the national team) or Out (banned, on loan or not allowed by the rules).
 - Compare players has the look of the original comparison screen: the higher number of each pair in that player's colour, green or red, an equal pair in yellow, and the polygon on a dark panel.
 - HD mode is gone. On a Mac screen it showed bars around the picture and small text, while widescreen fills a large screen with sharp, bigger pixels. A `display = hd` line in `settings.txt` now gives widescreen.
@@ -48,7 +52,7 @@ Play any season from 2001/02 to 2025/26 with that season's squads, leagues, cups
 - The picture fills the window at any size, larger or smaller, and keeps its shape. Black bars show only where the window has a different shape from the picture. With `sharp_picture` on, letters keep an even shape at every size. With it off, the picture is smoother and softer.
 - The window cannot get smaller than the picture: 800x600 in classic mode, 1280x800 in widescreen. On a smaller screen the limit is the largest window that fits.
 - Classic mode in full screen (F11, or Cmd+F on a Mac) changes the screen to 800x600, as the original does, when the screen has that mode. Macs have no 800x600 mode, so there the picture fills the screen.
-- On a screen less than 800 pixels high, widescreen shows a message once at start, and the Display mode row of Bosman Edition Options says that classic mode suits the screen better.
+- On a screen less than 800 pixels high, widescreen shows a message once at start, and the Display mode row of Gold Edition Options says that classic mode suits the screen better.
 - Saves from 2 GB up to 4 GB now load. The game wrote a wrong position for every part of a save after 2 GB, so the load stopped at an error box. This is a fault of the original game too. A save above 4 GB is refused: a box says the game is not saved, and your earlier save stays.
 - Long games with many leagues no longer run out of memory. A Select All game from 2001 stopped in its ninth season, also in the base game.
 - Full player search with every league loaded lists every player again. Before, it said "1 player found" over an empty list.
@@ -88,7 +92,7 @@ Play any season from 2001/02 to 2025/26 with that season's squads, leagues, cups
 - A Competitions menu with more than 24 competitions, such as Brazil's with its state championships, has a sub menu More for the rest.
 - More faults found by the long test games are fixed: error boxes when a national squad named the same player twice, on the news of an EFL Trophy group match, at the 2019 Confederations Cup with changing rules off, at the 2022 Finalissima and in the Portuguese Cup of a 2021/22 start, and a Club World Championship whose knockout never ended after a load.
 - A season database copied into the game's own Data folder starts a Select All game without the error box "Database.cpp 1844".
-- The Linux download is now `CM0102-Bosman-Edition-<version>-x86_64.AppImage`, and it has the icon file that AppImage tools look for.
+- The Linux download is now `CM0102-Gold-Edition-<version>-x86_64.AppImage`, and it has the icon file that AppImage tools look for.
 - The fix of 0.5.1 is in every download: a game with Brazil selected can save the São Paulo, Gaúcho, Goiás and Paraná state championships.
 - The code is under GPL-3.0 from 0.6.0. Releases up to 0.5.0 stay CC0. The function and data maps stay CC BY 4.0.
 - Same game: the base game is 2001/02 with the 3.9.68 data and changing rules off. In the base game the season code changes nothing: the same clicks with the season code turned off by a test switch give the same save. The new Setup Game moves the original's memory blocks, so a base game of 0.6.0 is not byte for byte the same as one of 0.5.0.
@@ -98,7 +102,7 @@ Play any season from 2001/02 to 2025/26 with that season's squads, leagues, cups
 
 An options box in the game, positions on the tactics screen, foreign players in colour, and fixes for rare faults of the original. Each new option has a line in `settings.txt` in the save folder.
 
-- Bosman Edition Options: a box with two tabs, Screen and Game, that shows every option of the Bosman Edition. It opens from Setup Game and from Game Options in the side bar, after Game Settings. A change saves to `settings.txt` at once and keeps your own lines and comments. Display mode, All sound and Save folder take effect at the next start. Save folder is shown, and you change it in `settings.txt`.
+- Gold Edition Options: a box with two tabs, Screen and Game, that shows every option of the Gold Edition. It opens from Setup Game and from Game Options in the side bar, after Game Settings. A change saves to `settings.txt` at once and keeps your own lines and comments. Display mode, All sound and Save folder take effect at the next start. Save folder is shown, and you change it in `settings.txt`.
 - The tactics screen shows each player's position in the Condition view, before and during a match, in classic, widescreen and HD (`match_columns`).
 - Foreign players in colour (`foreign_colours`): on the squad and tactics screens, the names of players who count against the foreign player limit of the club's next league or cup match are light violet. It works for every club. The game's "Fgn" status stays.
 - Full player search (`full_player_search`, off by default): the player search lists every player, also players your manager does not know. With it on, a search changes later days, as opening a screen does.
@@ -106,7 +110,7 @@ An options box in the game, positions on the tactics screen, foreign players in 
 - The game no longer uses a full processor core while it waits for input (about 1% in place of 100%). Matches and holidays play the same.
 - The Database button shows 3.9.68, 3.9.60 and 3.9.65 first, then your databases from the oldest season to the newest, each with its season and folder name, for example "2025/26 (May 2026)". In classic mode a long folder name shows the season alone. A folder whose name has no month and year comes last.
 - The intro shows the CM 01/02 logo with every database, and a database in `Databases` no longer replaces the pictures of the intro.
-- A new Bosman Edition logo, on the site and in the intro.
+- A new Gold Edition logo, on the site and in the intro.
 
 ## 0.4.0 (pre-release)
 

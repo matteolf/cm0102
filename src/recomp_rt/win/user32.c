@@ -377,7 +377,7 @@ void win_video_init(void)
         }
     }
     full = options_bool(OPT_FULLSCREEN);
-    window = SDL_CreateWindow("CM 01/02: Bosman Edition " CM0102_VERSION, x, y, w, h,
+    window = SDL_CreateWindow("CM 01/02: Gold Edition " CM0102_VERSION, x, y, w, h,
                               SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | (remembered ? 0 : SDL_WINDOW_HIDDEN));
     if (!window) rt_fatal("SDL_CreateWindow: %s", SDL_GetError());
     if (!remembered) fit_new_window(w, h);

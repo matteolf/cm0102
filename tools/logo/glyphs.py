@@ -1,12 +1,12 @@
-"""Letters for BOSMAN EDITION, built from the logo's own SEASON 01/02 lettering (alpha masks, 'L' mode).
+"""Letters for GOLD EDITION, built from the logo's own SEASON 01/02 lettering (alpha masks, 'L' mode).
 
-S, E, A, O and N are cut from the original row. I, T, D and B are made from the E's and O's strokes. M is
-drawn with straight lines on the N's measured geometry. The source logo is set by make_bosman_logo.py
-through the environment variable BOSMAN_LOGO_SRC.
+S, E, A, O and N are cut from the original row. I, T, D, B, G and L are made from the E's and O's strokes.
+M is drawn with straight lines on the N's measured geometry. The source logo is set by
+make_bosman_logo.py through the environment variable GOLD_LOGO_SRC.
 """
 import os
 from PIL import Image, ImageDraw, ImageChops
-O = Image.open(os.environ['BOSMAN_LOGO_SRC']).convert('RGBA')
+O = Image.open(os.environ['GOLD_LOGO_SRC']).convert('RGBA')
 ROW = O.crop((150, 475, 1070, 547)).split()[3]          # alpha of the SEASON 01/02 row, 72 px high
 H = ROW.height
 CAP = 66                                                   # ink rows 0..65; below are only specks
@@ -32,6 +32,16 @@ def glyph_B():
     d = ImageDraw.Draw(g); d.rectangle((20, 29, w - 20, 37), fill=255)   # middle bar, as thick as the E's
     d.polygon([(w + 1, 27), (w - 9, 33), (w + 1, 39)], fill=0)            # notch between the two bowls
     return g
+def glyph_G():
+    g = Oo.copy(); w = g.width; d = ImageDraw.Draw(g)
+    d.rectangle((w - 19, 12, w, 39), fill=0)
+    d.rectangle((w // 2, 33, w - 5, 42), fill=255)
+    d.rectangle((w - 17, 33, w - 7, CAP - 5), fill=255)
+    return g
+def glyph_L():
+    g = blank(E.width); g.paste(STEM, (0, 0))
+    g.paste(E.crop((0, CAP - 11, E.width, H)), (0, CAP - 11))
+    return g
 def glyph_M():
     # Straight-line M from the N's measured geometry (rows 0..65): stems x 1..13 and 64..76, a diagonal
     # 26 px wide with slope 0.733 px per row. Its left half (stem and diagonal) joins a mirror copy 34 px
@@ -48,7 +58,7 @@ def glyph_M():
     paste(m, half, 0); paste(m, half.transpose(Image.FLIP_LEFT_RIGHT), dx)
     return m.resize((84, H), Image.LANCZOS)
 GLYPH = {'S': lambda: cut('S'), 'E': lambda: E, 'A': lambda: cut('A'), 'O': lambda: Oo, 'N': lambda: N,
-         'I': glyph_I, 'T': glyph_T, 'D': glyph_D, 'B': glyph_B, 'M': glyph_M}
+         'I': glyph_I, 'T': glyph_T, 'D': glyph_D, 'B': glyph_B, 'G': glyph_G, 'L': glyph_L, 'M': glyph_M}
 GAP = 7
 def word(text):
     gs = [GLYPH[c]() for c in text]; w = sum(g.width for g in gs) + GAP * (len(gs) - 1)

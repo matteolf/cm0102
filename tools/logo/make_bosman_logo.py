@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Makes the Bosman Edition logo: the original "Championship Manager Season 01/02" logo with a line
-BOSMAN EDITION under SEASON 01/02, in the logo's own lettering. BOSMAN has the chrome of "Championship",
+"""Makes the Gold Edition logo: the original "Championship Manager Season 01/02" logo with a line
+GOLD EDITION under SEASON 01/02, in the logo's own lettering. GOLD has the chrome of "Championship",
 EDITION is italic in the yellow of "MANAGER" with its white rim and shadow (Max, 2026-10-16, Q211 to Q218).
 
 Usage:
@@ -18,7 +18,7 @@ def main():
     src, out = sys.argv[1], sys.argv[2]
     if os.path.abspath(src) == os.path.abspath(out):
         sys.exit("the output must not overwrite the original logo")
-    os.environ['BOSMAN_LOGO_SRC'] = src
+    os.environ['GOLD_LOGO_SRC'] = src
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import style
     w, h = style.compose(out)

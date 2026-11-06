@@ -26,7 +26,7 @@ Coach admission, the Staff screen, expanded coach training assignments and playe
 
 ## Where to configure
 
-Open **Bosman Edition Options → Starter Kit**, or edit `settings.txt` in the Bosman user folder. All seven switches default to `off`; the installer preserves existing settings. Changing the unprotected-contract switch requires restarting Bosman because the original initialises the policy date during startup (`0x524cd0`). Enable player retention and first-year season-ticket income before starting a new game. This does not import a Starter Kit loader INI automatically.
+Open **Gold Edition Options → Starter Kit**, or edit `settings.txt` in the Gold Edition user folder. All seven switches default to `off`; the installer preserves existing settings. Changing the unprotected-contract switch requires restarting the Gold Edition because the original initialises the policy date during startup (`0x524cd0`). Enable player retention and first-year season-ticket income before starting a new game. This does not import a Starter Kit loader INI automatically.
 
 | Setting | Original function / checked instruction |
 | --- | --- |
