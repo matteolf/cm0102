@@ -32,7 +32,17 @@ static Map present,names[3],clubs,nations;
 
 static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
 static unsigned get16(const uint8_t *p){return p[0]|(unsigned)p[1]<<8;}
-static uint32_t crc32(const uint8_t *p,size_t n){uint32_t c=~0u;while(n--){c^=*p++;for(int i=0;i<8;i++)c=(c>>1)^(0xedb88320u&-(c&1u));}return ~c;}
+static uint32_t crc32(const uint8_t *p,size_t n)
+{
+ /* Reflected CRC-32 lookup table, processed four bits at a time. */
+ static const uint32_t table[16]={
+  0x00000000u,0x1db71064u,0x3b6e20c8u,0x26d930acu,
+  0x76dc4190u,0x6b6b51f4u,0x4db26158u,0x5005713cu,
+  0xedb88320u,0xf00f9344u,0xd6d6a3e8u,0xcb61b38cu,
+  0x9b64c2b0u,0x86d3d2d4u,0xa00ae278u,0xbdbdf21cu
+ };
+ uint32_t c=~0u;while(n--){c^=*p++;c=(c>>4)^table[c&15u];c=(c>>4)^table[c&15u];}return ~c;
+}
 static int leap(int y){return y%4==0&&(y%100!=0||y%400==0);}
 static int month_days(int y,int m){static const int d[]={31,28,31,30,31,30,31,31,30,31,30,31};return d[m-1]+(m==2&&leap(y));}
 static int doy(int y,int m,int d){for(int i=1;i<m;i++)d+=month_days(y,i);return d-1;}
@@ -229,11 +239,11 @@ static void intake(int initial)
  if(year<1901||day<0||day>=365+leap(year)||(!initial&&day!=july)||(initial&&day<july)||(year==last_year&&day==last_day))return;
  last_year=year;last_day=day;staff_cursor=0;
  if(!build_maps()){fprintf(stderr,"recomp: historical intake: cannot index loaded world\n");return;}
- uint32_t added=0,existing=0,waiting=0,failed=0;
+ uint32_t added=0,existing=0,waiting=0,failed=0,ambiguous=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
   const uint8_t *r=pack+i*ROW;if(intake_ledger_find(r,NULL))continue;
   char key[416];pair_key(key,(char *)r+32,(char *)r+84);uint32_t found=map_get(&present,key);
-  if(found){if(found!=UINT32_MAX){intake_ledger_record(r,found-1);existing++;}continue;}
+  if(found){if(found==UINT32_MAX)ambiguous++;else{intake_ledger_record(r,found-1);existing++;}continue;}
   int birth_day,age=born_age(r,year,day,&birth_day);int admission_day;
   if(born_age(r,year,july,&admission_day)<12){waiting++;continue;}
   pair_key(key,(char *)r+196,(char *)r+248);uint32_t club=map_get(&clubs,key);normalize(key,(char *)r+300);uint32_t nation=map_get(&nations,key);
@@ -243,7 +253,7 @@ static void intake(int initial)
    uint32_t id;intake_ledger_find(r,&id);pair_key(key,(char *)r+32,(char *)r+84);if(!map_put(&present,key,id+1))rt_fatal("historical intake: no identity memory");added++;
   }else failed++;
  }
- fprintf(stderr,"recomp: historical intake %d: %u inserted, %u already present, %u below 12, %u unresolved\n",year,added,existing,waiting,failed);
+ fprintf(stderr,"recomp: historical intake %d: %u inserted, %u already present, %u below 12, %u unresolved (%u ambiguous existing names)\n",year,added,existing,waiting,failed+ambiguous,ambiguous);
 }
 void historical_intake_day(void){intake(0);}
 void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);}

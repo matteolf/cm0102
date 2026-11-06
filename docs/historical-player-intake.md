@@ -33,7 +33,7 @@ python tools/intake/catalog.py prepare --seasons "C:/Program Files/CM 01-02 Bosm
 python tools/intake/catalog.py inspect --catalog build-win/Seasons/historical-intake.sqlite --first Lionel --last Messi
 ```
 
-`prepare` writes a catalogue, reports and the pack. Reports identify unknown archive signatures, invalid rows and rejected/unresolved identities; these are not guessed into the game. The test overrides `RECOMP_INTAKE_PACK=<path>` and `RECOMP_HISTORICAL_INTAKE=off` select another pack or disable intake. The game logs inserted, existing, underage and unresolved counts for each intake.
+`prepare` writes a catalogue, reports and the pack. Reports identify unknown archive signatures, invalid rows and rejected/unresolved identities; these are not guessed into the game. The test overrides `RECOMP_INTAKE_PACK=<path>` and `RECOMP_HISTORICAL_INTAKE=off` select another pack or disable intake. The game logs inserted, existing, underage and unresolved counts for each intake; ambiguous existing names are included in unresolved and reported separately.
 
 ## Catalogue and offline planning
 
