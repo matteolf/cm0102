@@ -194,6 +194,10 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  wr32(g_mem,private_pool,pn);wr32(g_mem,private_pool+4,rd32(g_mem,nation));wr32(g_mem,private_pool+8,0);wr32(g_mem,private_pool+12,0);
  uint32_t old_pool[3]={rd32(g_mem,self+0x3c),rd32(g_mem,self+0x40),rd32(g_mem,self+0x44)},old_nation_count=rd32(g_mem,nation+0x88);
  wr32(g_mem,self+0x3c,private_pool);wr32(g_mem,self+0x40,1);wr32(g_mem,self+0x44,1);wr32(g_mem,nation+0x88,350);
+ /* These are fresh rows, not retired people. Explicitly mark both contract
+  * indexes absent before the original's detach calls (0x7abc4a..0x7abc5d),
+  * so a zero-initialized dormant row cannot refer to another person's row 0. */
+ wr32(g_mem,state,UINT32_MAX);wr32(g_mem,state+4,UINT32_MAX);
  g_mem[state+0xb]=(uint8_t)((g_mem[state+0xb]&~0x80u)|0x30u);
  regenerating=1;call(0x7abac0u,self,1,&s);regenerating=0;
  wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);

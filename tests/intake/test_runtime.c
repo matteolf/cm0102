@@ -41,6 +41,8 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
   assert(historical_intake_regenerating());assert(cpu.ecx==REGEN);regen_calls++;
   cpu.esp=0x1b00000;f_007a6f10();assert(cpu.esp==0x1b0000c&&cpu.eax==0&&!fallbacks);
   uint32_t s=args[0],pool=rd32(g_mem,REGEN+0x3c),id=rd32(g_mem,pool);
+  uint32_t state=STATE_BASE+rd32(g_mem,s)*79;
+  assert(rd32(g_mem,state)==UINT32_MAX&&rd32(g_mem,state+4)==UINT32_MAX);
   assert(rd32(g_mem,REGEN+0x40)==1);assert(rd32(g_mem,pool+4)==0);
   if(unwind_regen){rt_unwinding=1;return 0;}
   wr32(g_mem,s+0x61,PLAYER_BASE+id*70);g_mem[s+0x5f]=2;wr32(g_mem,s+0x69,0);return 0;
