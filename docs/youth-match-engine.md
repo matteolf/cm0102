@@ -1,0 +1,37 @@
+# Youth match engine integration (experimental)
+
+The native youth calendar now dispatches a match through the original full match engine. This is an implementation with native fixtures and service-double tests, **not an end-to-end verified game feature**. A Windows build and a complete game data set are still needed for the first actual match test. Keep the PR in draft until that test has established the original-engine behaviour.
+
+## User entry points
+
+Calendar shows Play for a due, unplayed fixture of the managed club. The input handler checks ownership, the current club/category/calendar view, canonical fixture identity, date and prior results. Other clubs' calendars remain view-only. The original daily season pass also attempts due fixtures on Saturdays. Late fixtures are recovered oldest first, with at most one match per parent club and youth category on a date, even after loading a save.
+
+Both teams need eleven real, eligible, explicitly assigned players, including a complete starting XI. A valid manual XI is kept. An incomplete XI is repicked using the saved youth formation and a scoped source containing only eligible candidates. This does **not** generate new players, populate empty AI youth teams, take seniors to fill vacancies, or treat insufficient squads as forfeits. Empty or incomplete teams remain pending. Automatic AI squad population/intake is still outstanding, so a fresh game with no youth assignments will not suddenly have functioning youth leagues.
+
+## Original code read for this implementation
+
+- `0x6b5a70` allocates 0xf63b bytes, constructs the engine through `0x6b7e50`, and initializes it through `0x6b7f20(fixture, quick, commentary, watched)`.
+- `0x6b5ce0` runs steps through `0x6b98c0(-1)` until byte status 2 or 8 and destroys through `0x6b97a0`. The youth dispatcher accepts completed status 2; an abandoned match/status 8 is left unplayed. It bounds the number of calls between period/state returns.
+- `0x84be10`, especially `0x84c271..0x84c40a`, demonstrates an original fixture detached from the fixture manager: ID -2, null competition, real club pointers at +0x1c/+0x20, reserve flags at +0x40/+0x41, normal score at +0x43/+0x44 and unset later score bytes. This convention is used for an isolated temporary original fixture; the native youth fixture retains its own identity.
+- `0x6b8881..0x6b888b`: fixture +0x28 is year, +0x2a is day of year. Date values come from the current game day; native calendars use Gregorian serial dates.
+- `0x6db500` initializes MATCH_MAN fields at +0x12/+0x18..+0x3b, the tactic at engine +0x91e2 + side*0x18e3, then copies its selection record through `0x8983f0`. Its human/private and first/reserve AI branches cannot safely use native youth IDs. For the exact active youth fixture, the wrapper reproduces these field assignments and uses the original manual placement `0x6dbb80` with the native youth selection/tactic. Other matches call the original unchanged.
+- `0x6dbb80` reads the original selection API and places eligible real players through `0x6e0d00`. Its byte return counts placed players; the native call masks AL. `0x6e0d00` delegates to `0x6eaea0(engine, staff, side, slot, argument)`, ret 0x14. Both boundaries reject players outside the approved twenty-player working sets. A rejected attempt invalidates the result.
+- `0x6dbb10` writes the match selection back through `0x8984d0`; the native youth context stays active through destruction to route this into the correct youth record.
+- `0x45cc3a..0x45cc6d` excludes players loaned away from their parent club, through contract queries `0x4cf6d0` and `0x4cf5a0`. The youth candidate check uses the same exclusion, in addition to real roster membership, staff identity, player data, assignment, age, injuries (`0x62c400`) and international duty (`0x7757d0`).
+- `0x6b98ce..0x6b98e4` selects the original quick path from the engine byte and invokes reputation processing `0x6d1cc0`. Youth initialization requests the full path (quick=0), rejects any initialization that nevertheless selects quick simulation, and skips senior reputation and referee-record callbacks (`0x6d1cc0`, `0x6d4a20`) for its exact engine. It never calls senior result apply `0x6b5f00`.
+
+## Isolation and result commit
+
+The dispatcher snapshots both legacy fifty-slot caches and youth selection/undo/tactic state. During play, the caches contain only approved youth players. `roster_slots.c` also supplies a temporary view of those caches to extended data/capacity/list readers: later original AI substitutions therefore cannot discover the complete senior vector through patched readers. Writes/promotions in the view affect only approved working-set members, not canonical extended vectors. Direct MATCH_PLAYER initializers are checked too. The temporary view, original caches and context are released on success, failure and runtime unwind.
+
+Scores are read from the completed original fixture after normal simulation and committed only after successful destruction. No native reputation/random score generator exists, and no youth fixture is registered as a senior fixture. Failed initialization, forbidden quick fallback, invalid roster access, stalled state transitions, abandonment and unwind do not add a result. Selection/tactic snapshots are restored on failure. This is not a transaction over every piece of original global/player state; actual in-game failure and post-match side effects still require validation.
+
+BOSYLEAG version 2 stores the actual played date alongside each score. Version 1 remains readable and assumes its scheduled date. This permits safe late-fixture recovery and prevents replaying a second match for the same club/category on the same date after reload. It is a team-level guard, not a persistent per-player appearance ledger across category moves. Native results still have no archived full match report, player appearances, discipline or season history.
+
+## Validation and remaining work
+
+`youth_matches_test` executes the actual new dispatcher, native tactic wrappers, calendar model and placement guards with original engine services doubled. It checks complete manual and repicked selections, players beyond slot fifty, both home/away orientations, working-set isolation, original callback ABI/AL returns, original fallback, scores committed only on completion, failed init, quick rejection, stalled steps, foreign-player rejection, unwind preservation, loans, injuries, age changes, deferred recovery, repeat-day protection and played-date persistence.
+
+`roster_slots_test` uses the actual roster storage implementation to verify temporary data/count/capacity, rejected foreign writes, working-set promotions, unchanged canonical vectors and CPU preservation. `dynamic_picker_test` checks scoped source restoration on normal return and unwind, in addition to its existing 5,000-player and allocation tests. UI tests cover Play permissions and stale calendar widgets. League/save tests cover version-1 compatibility, version-2 played dates, full season-part roundtrips and corrupt suffix rejection.
+
+These tests prove the native wiring and model invariants, not that a real original match completes with production data. Full Windows compilation, real-game matches, original AI substitutions, player fitness/injury/development effects, automatic AI youth intake/assignment, full original tactical and competition commands, statistics and historical season rollover remain to be completed or verified.

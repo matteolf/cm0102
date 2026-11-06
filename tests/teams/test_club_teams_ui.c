@@ -11,6 +11,7 @@ int youth_tactics_ui_build(uint32_t c,unsigned t,unsigned m,int top,int own){(vo
 static uint32_t tactic_input;
 int youth_tactics_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t data,int own){(void)c;(void)t;(void)data;(void)own;tactic_input=id;return 1;}
 int youth_leagues_ui_build(uint32_t c,unsigned t,unsigned m,int top){(void)c;(void)t;(void)m;(void)top;return 0;}
+int youth_leagues_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t v,int own){(void)c;(void)t;(void)id;(void)v;(void)own;return 1;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 static uint32_t slots[16],presses,shown,popups,capacity=64;static int managed=1;
 int club_team_move_guest(uint32_t c,uint32_t s,unsigned team) {return club_team_move(rd32(g_mem,c),rd32(g_mem,s),team,(int16_t)rd16(g_mem,s+0x18));}

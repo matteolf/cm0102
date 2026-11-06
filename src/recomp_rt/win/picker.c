@@ -91,18 +91,20 @@ static const struct { uint16_t bit; uint8_t at; } positions[] = {
 
 static uint32_t call_this(uint32_t fn, uint32_t self, int n, const uint32_t *args)
 {
+    if(rt_unwinding)return 0;
     Cpu saved = cpu;
     cpu.ecx = self;
     uint32_t r = rt_callback(fn, n, args);
-    cpu = saved;
+    if(!rt_unwinding)cpu = saved;
     return r;
 }
 
 static uint32_t call_cdecl(uint32_t fn, int n, const uint32_t *args)
 {
+    if(rt_unwinding)return 0;
     Cpu saved = cpu;
     uint32_t r = rt_callback(fn, n, args);
-    cpu = saved;
+    if(!rt_unwinding)cpu = saved;
     return r;
 }
 
@@ -493,6 +495,7 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team,
     if(!category)category=team>=CLUB_U20?team:(team?CLUB_FIRST:CLUB_RESERVES);
     int n = 0;
     for (size_t i = 0; i < count; i++) {
+        if(rt_unwinding){free(staffs);free(c);free(out);return -1;}
         uint32_t staff = staffs[i];
         if (!staff || !rd32(g_mem, staff + PLAYER_DATA)) continue;
         int member=club_team_matches(rd32(g_mem,club),rd32(g_mem,staff),category,(int16_t)rd16(g_mem,staff+AGE));
@@ -507,6 +510,7 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team,
         int cannot = (call_this(0x62c400u, rd32(g_mem, FITNESS), 1, s1) & 0xff) == 2   /* al */ ? 1
                    : call_this(0x7757d0u, rd32(g_mem, NATIONS), 5, intl)                ? 2
                    : fixture && !(call_cdecl(AVAILABLE, 4, av) & 0xff)                 ? 3 : 0;
+        if(rt_unwinding){free(staffs);free(c);free(out);return -1;}
         if (cannot && !out) continue;
         if (out) out[n] = cannot;
         c[n].staff = staff;
@@ -516,6 +520,7 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team,
         c[n].ability = (int16_t)rd16(g_mem, c[n].data + ABILITY);    /* for the picker check only */
         for (uint32_t k = 1; k <= ATTRIBUTES; k++) c[n].attr[k] = (uint8_t)picker_shown_attribute(viewer, staff, k);
         if (viewer) log_hidden(viewer, staff, c[n].attr);
+        if(rt_unwinding){free(staffs);free(c);free(out);return -1;}
         n++;
     }
     free(staffs);
@@ -531,7 +536,7 @@ static int compute(uint32_t club, uint32_t team_index, int kind, const uint16_t 
     uint32_t manager = rd32(g_mem, club + MANAGER);
     uint32_t m[1] = {manager};
     uint32_t tactic = formation ? 0 : manager ? call_this(0x5fbd00u, rd32(g_mem, HUMANS), 1, m) : 0;
-    if ((!tactic && !formation) || kind < 1 || kind > 3) return 0;
+    if (rt_unwinding || (!tactic && !formation) || kind < 1 || kind > 3) return 0;
     uint32_t fixture = team_index ? 0 : next_fixture(club);
     int subs = fixture ? (int)(rd8(g_mem, fixture + 0x4d) & 0xf) : DEFAULT_SUBS;
     if (subs > MAX_SUBS) subs = MAX_SUBS;
@@ -649,6 +654,14 @@ int picker_compute_view(uint32_t club, uint32_t team_index, int kind, const uint
     int n = compute(club, team_index, kind, formation, viewer, out);
     picking = 0;
     return n;
+}
+
+int picker_compute_from(uint32_t club,uint32_t team,int kind,const uint16_t *formation,
+                        uint32_t viewer,PickerRosterSource source,Pick *out)
+{
+    PickerRosterSource old=roster_source;roster_source=source;
+    int n=picker_compute_view(club,team,kind,formation,viewer,out);
+    roster_source=old;return n;
 }
 
 /* Squad depth (Q106, Q107, Q161): for each row, every player of the squad who can take one of its slots,

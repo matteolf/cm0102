@@ -25,6 +25,21 @@ static Slots *clubs;
 static uint32_t clubs_n, table_key, staff_key, staff_count_key;
 static unsigned frozen;
 
+typedef struct {uint32_t club,allowed[CLASSIC];} MatchView;
+static MatchView match_views[2];static int match_view_on;
+static MatchView *match_view(uint32_t club)
+{if(!match_view_on)return NULL;for(unsigned i=0;i<2;i++)if(match_views[i].club==club)return match_views+i;return NULL;}
+static int match_allowed(const MatchView *v,uint32_t staff)
+{if(!staff)return 1;for(unsigned i=0;i<CLASSIC;i++)if(v->allowed[i]==staff)return 1;return 0;}
+int rt_club_roster_match_begin(uint32_t home,uint32_t away)
+{
+ if(match_view_on || frozen || !home || !away || home==away)return 0;
+ match_views[0].club=home;match_views[1].club=away;
+ for(unsigned side=0;side<2;side++)for(unsigned i=0;i<CLASSIC;i++)match_views[side].allowed[i]=rd32(g_mem,match_views[side].club+SQUAD+i*4);
+ match_view_on=1;return 1;
+}
+void rt_club_roster_match_end(void){match_view_on=0;memset(match_views,0,sizeof match_views);}
+
 static int row_of(uint32_t club, uint32_t *row)
 {
     uint32_t table = rd32(g_mem, CLUBS), n = rd32(g_mem, CLUB_COUNT), nn = rd32(g_mem, NATIONS);
@@ -37,6 +52,7 @@ static int row_of(uint32_t club, uint32_t *row)
 
 void rt_club_roster_reset(void)
 {
+    rt_club_roster_match_end();
     rt_club_coach_reset();
     if (clubs) for (uint32_t i = 0; i < clubs_n; i++) if (clubs[i].data) rt_free(clubs[i].data);
     free(clubs);
@@ -123,6 +139,7 @@ static int prepare(void)
 
 uint32_t rt_club_roster_data(uint32_t club, uint32_t need_free)
 {
+    if(match_view(club))return club+SQUAD;
     uint32_t row;
     if (frozen || !row_of(club, &row) || !prepare()) return club + SQUAD;
     Slots *r = &clubs[row];
@@ -146,6 +163,7 @@ uint32_t rt_club_roster_data(uint32_t club, uint32_t need_free)
 
 uint32_t rt_club_roster_capacity(uint32_t club)
 {
+    if(match_view(club))return CLASSIC;
     uint32_t row;
     /* Never realloc here: callers may hold a pointer into the vector. */
     if (!frozen && clubs && row_of(club, &row) && row < clubs_n && clubs[row].data) return clubs[row].cap;
@@ -154,6 +172,8 @@ uint32_t rt_club_roster_capacity(uint32_t club)
 
 void rt_club_roster_write(uint32_t club, uint32_t slot, uint32_t staff)
 {
+    MatchView *v=match_view(club);
+    if(v){if(slot>=CLASSIC)rt_fatal("match roster write outside working cache");if(match_allowed(v,staff))wr32(g_mem,club+SQUAD+slot*4,staff);return;}
     uint32_t row;
     if (!frozen && clubs && row_of(club, &row) && row < clubs_n && clubs[row].data) {
         Slots *r = &clubs[row];
@@ -191,6 +211,12 @@ uint32_t rt_club_roster_count(uint32_t club)
  * of the other members; subsequent cache writes preserve those positions. */
 void rt_club_roster_promote(uint32_t club, uint32_t staff)
 {
+    MatchView *view=match_view(club);
+    if(view){
+        if(!staff || !match_allowed(view,staff))return;
+        for(unsigned i=0;i<CLASSIC;i++)if(rd32(g_mem,club+SQUAD+i*4)==staff){memmove(g_mem+club+SQUAD+4,g_mem+club+SQUAD,i*4);wr32(g_mem,club+SQUAD,staff);return;}
+        return;
+    }
     uint32_t row;
     if (!staff || frozen || !row_of(club, &row)) return;
     (void)rt_club_roster_data(club, 0);

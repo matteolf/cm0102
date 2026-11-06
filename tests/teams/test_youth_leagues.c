@@ -36,6 +36,19 @@ static void schedules(void)
   assert(sum==n && youth_league_find(999)==YOUTH_NO_GROUP);
  }
 }
+static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
+static void put32(uint8_t *p,uint32_t n){for(unsigned i=0;i<4;i++)p[i]=(uint8_t)(n>>(i*8));}
+static void old_format(const uint8_t *in,uint32_t n)
+{
+ uint32_t at=16;for(uint32_t g=0;g<get32(in+8);g++)at+=8+4*get32(in+at+4);
+ uint32_t k=get32(in+at);at+=4;uint8_t *old=malloc(n);assert(old);memcpy(old,in,at);put32(old,1);
+ for(uint32_t i=0;i<k;i++)memcpy(old+at+i*16,in+at+i*20,16);
+ uint32_t len=at+k*16,h=2166136261u;for(uint32_t i=0;i<len;i++)h=(h^old[i])*16777619u;
+ put32(old+len,len);put32(old+len+4,h);memcpy(old+len+8,"BOSYLEAG",8);
+ uint32_t base;assert(youth_leagues_tail_split(old,len+16,&base));assert(youth_leagues_tail_read(old,len+16,base));
+ YouthFixture f;assert(youth_league_fixture(0,CLUB_U20,0,0,&f) && f.played_date==f.date);
+ free(old);
+}
 static void results_and_save(void)
 {
  YouthEntrant e[]={{1,8},{2,8},{3,9},{4,9}};assert(youth_leagues_begin(2026,e,4));
@@ -55,6 +68,7 @@ static void results_and_save(void)
  uint8_t old=in[20];in[20]=17;assert(!youth_leagues_tail_read(in,n,0));in[20]=old;
  assert(youth_leagues_season()==2026 && youth_league_table(0,CLUB_U20,t)==2 && t[0].points==4);
  assert(youth_leagues_begin(2027,e,4));assert(youth_league_table(0,CLUB_U20,t)==2 && !t[0].played);
+ old_format(in,n);
  free(in);free(out);
 }
 int main(void)

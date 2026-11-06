@@ -23,6 +23,7 @@ static void test_free(void *p);
 #undef free
 
 Cpu cpu;
+int rt_unwinding;
 uint8_t *g_mem;
 static size_t allocations, outstanding, fail_at = SIZE_MAX;
 
@@ -52,6 +53,7 @@ static size_t players;
 static int runtime_dynamic;
 static uint32_t injured = UINT32_MAX;
 static unsigned store_calls;
+static uint32_t unwind_fn;
 static uint32_t selection_marker;
 
 uint32_t rt_alloc_zero(uint32_t size) { (void)size; abort(); }
@@ -70,6 +72,7 @@ void rt_fatal(const char *fmt, ...)
 uint32_t rt_callback(uint32_t fn, int argc, const uint32_t *args)
 {
     (void)argc;
+    if(fn==unwind_fn){rt_unwinding=1;cpu.esp=0x777;cpu.eax=0xabc;return 0;}
     switch (fn) {
     case 0x5fbd00: return 0x3000;
     case 0x62c400: return rd32(g_mem, args[0]) == injured ? 2 : 0;
@@ -212,6 +215,22 @@ static void failures(void)
     assert(!picker_compute_view(CLUB_AT, 1, 1, formation, 0, &p) && !outstanding);
 }
 
+static size_t three_candidates(uint32_t club,uint32_t *out,size_t room)
+{
+    (void)club;for(size_t i=0;out && i<3 && i<room;i++)out[i]=STAFF_AT+(uint32_t)i*STAFF_ROW;return 3;
+}
+static void scoped_source_and_unwind(void)
+{
+    fixture(80);Pick p;
+    assert(picker_compute_from(CLUB_AT,1,1,formation,0,three_candidates,&p)==3);picker_destroy(&p);
+    assert(picker_compute_view(CLUB_AT,1,1,formation,0,&p)==16);picker_destroy(&p);
+    unwind_fn=0x5431e0;
+    assert(picker_compute_from(CLUB_AT,1,1,formation,0,three_candidates,&p)==0);
+    assert(rt_unwinding && cpu.esp==0x777 && cpu.eax==0xabc && !outstanding);
+    picker_destroy(&p);rt_unwinding=0;unwind_fn=0;
+    assert(picker_compute_view(CLUB_AT,1,1,formation,0,&p)==16);picker_destroy(&p);
+}
+
 static long long brute(const long long *w, int rows, int cols, int row, unsigned used)
 {
     if (row == rows) return 0;
@@ -255,6 +274,7 @@ int main(void)
     assignment();
     large_and_empty();
     failures();
+    scoped_source_and_unwind();
     free(g_mem);
     puts("dynamic picker: 5000 candidates, depth, legacy source, allocation failures and exact assignment passed");
     return 0;

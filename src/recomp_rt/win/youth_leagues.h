@@ -9,6 +9,7 @@ typedef struct { uint32_t nation,count,clubs[YOUTH_GROUP_SIZE]; } YouthLeague;
 typedef struct {
  uint32_t group,team,round,pair,home,away,date;
  int played,home_goals,away_goals;
+ uint32_t played_date;
 } YouthFixture;
 typedef struct {
  uint32_t club,played,won,drawn,lost,goals_for,goals_against,points;
@@ -26,6 +27,7 @@ uint32_t youth_league_find(uint32_t club);
 unsigned youth_league_rounds(uint32_t group);
 int youth_league_fixture(uint32_t group,unsigned team,unsigned round,unsigned pair,YouthFixture *out);
 int youth_league_record(const YouthFixture *fixture,unsigned home_goals,unsigned away_goals);
+int youth_league_record_on(const YouthFixture *fixture,unsigned home_goals,unsigned away_goals,uint32_t date);
 unsigned youth_league_table(uint32_t group,unsigned team,YouthStanding out[YOUTH_GROUP_SIZE]);
 uint32_t youth_leagues_tail_size(void);
 void youth_leagues_tail_write(uint8_t *out);

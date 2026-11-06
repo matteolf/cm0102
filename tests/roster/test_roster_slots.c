@@ -82,6 +82,19 @@ int main(void)
         assert(id < 1100 && !seen[id]++);
     }
     assert(!seen[255] && seen[999] && seen[1000]);
+    /* A youth match must not expose the full senior vector to original AI
+     * readers or let a working-set write alter that canonical vector. */
+    data=rt_club_roster_data(CLUB,0);cap=rt_club_roster_capacity(CLUB);
+    uint8_t *canonical=malloc((size_t)cap*4);assert(canonical);memcpy(canonical,g_mem+data,(size_t)cap*4);
+    uint32_t classic[50];for(unsigned j=0;j<50;j++){classic[j]=rd32(g_mem,CLUB+0xd7+j*4);wr32(g_mem,CLUB+0xd7+j*4,j<11?staff(900+j):0);}
+    assert(rt_club_roster_match_begin(CLUB,CLUB+0x245));assert(!rt_club_roster_match_begin(CLUB,CLUB+0x245));
+    assert(rt_club_roster_data(CLUB,0)==CLUB+0xd7 && rt_club_roster_capacity(CLUB)==50 && rt_club_roster_count(CLUB)==11);
+    rt_club_roster_write(CLUB,0,staff(12));assert(rd32(g_mem,CLUB+0xd7)==staff(900)); /* foreign to match squad */
+    rt_club_roster_promote(CLUB,staff(910));assert(rd32(g_mem,CLUB+0xd7)==staff(910));
+    rt_club_roster_write(CLUB,11,staff(909));rt_club_roster_write(CLUB,1,0);
+    assert(!memcmp(canonical,g_mem+data,(size_t)cap*4) && !memcmp(&cpu,&before,sizeof cpu));
+    rt_club_roster_match_end();for(unsigned j=0;j<50;j++)wr32(g_mem,CLUB+0xd7+j*4,classic[j]);
+    assert(rt_club_roster_data(CLUB,0)==data && rt_club_roster_count(CLUB)==1000);free(canonical);
     rt_club_roster_freeze(1);
     rt_club_roster_freeze(1);
     assert(rt_club_roster_data(CLUB, 0) == CLUB + 0xd7);

@@ -173,6 +173,9 @@ void picker_destroy(Pick *pick);
  * remain stable for the count and fill calls of one computation. */
 typedef size_t (*PickerRosterSource)(uint32_t club, uint32_t *out, size_t room);
 void picker_set_roster_source(PickerRosterSource source);
+/* Scoped source override, restored even if a guest callback unwinds. */
+int picker_compute_from(uint32_t club,uint32_t team,int kind,const uint16_t *formation,
+                        uint32_t viewer,PickerRosterSource source,Pick *out);
 int picker_compute(uint32_t club, uint32_t team_index, int kind, Pick *out);
 int picker_compute_view(uint32_t club, uint32_t team_index, int kind, const uint16_t *formation, uint32_t viewer,
                         Pick *out);

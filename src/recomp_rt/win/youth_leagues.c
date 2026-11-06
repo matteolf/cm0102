@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
-typedef struct {uint64_t key;uint32_t home,away;} Result;
+typedef struct {uint64_t key;uint32_t home,away,date;} Result;
 typedef struct {uint32_t club,group;} Index;
 typedef struct {
  YouthLeague *groups;Index *index;Result *results;
@@ -98,21 +98,23 @@ int youth_league_fixture(uint32_t g,unsigned t,unsigned round,unsigned pair,Yout
  if(a>=l->count || b>=l->count)return 0; /* a bye */
  if((r%2) ^ (round>=ring)){unsigned tmp=a;a=b;b=tmp;}
  uint32_t date=youth_date(state.season,8,1);date+=(5+7-date%7)%7; /* Saturday, day zero was Monday */
- *out=(YouthFixture){g,t,round,pair,l->clubs[a],l->clubs[b],date+7*round,0,0,0};
+ *out=(YouthFixture){g,t,round,pair,l->clubs[a],l->clubs[b],date+7*round,0,0,0,0};
  uint64_t key=fixture_key(g,t,round,pair);uint32_t i=result_at(key);
- if(i<state.played && state.results[i].key==key){out->played=1;out->home_goals=(int)state.results[i].home;out->away_goals=(int)state.results[i].away;}
+ if(i<state.played && state.results[i].key==key){out->played=1;out->home_goals=(int)state.results[i].home;out->away_goals=(int)state.results[i].away;out->played_date=state.results[i].date;}
  return 1;
 }
-int youth_league_record(const YouthFixture *f,unsigned h,unsigned a)
+int youth_league_record_on(const YouthFixture *f,unsigned h,unsigned a,uint32_t date)
 {
  YouthFixture check;
- if(!f || h>99 || a>99 || !youth_league_fixture(f->group,f->team,f->round,f->pair,&check) || check.home!=f->home || check.away!=f->away || check.date!=f->date)return 0;
+ if(!f || h>99 || a>99 || !youth_league_fixture(f->group,f->team,f->round,f->pair,&check) || check.home!=f->home || check.away!=f->away || check.date!=f->date || date<f->date || date>=youth_date(state.season+1,7,1))return 0;
  uint64_t key=fixture_key(f->group,f->team,f->round,f->pair);uint32_t i=result_at(key);
  if(i<state.played && state.results[i].key==key)return state.results[i].home==h && state.results[i].away==a;
  if(state.played==state.capacity){uint32_t cap=state.capacity?state.capacity*2:64;if(cap<state.capacity || cap>UINT32_MAX/sizeof(Result))return 0;Result *p=realloc(state.results,(size_t)cap*sizeof *p);if(!p)return 0;state.results=p;state.capacity=cap;}
  memmove(state.results+i+1,state.results+i,(size_t)(state.played-i)*sizeof *state.results);
- state.results[i]=(Result){key,h,a};state.played++;return 1;
+ state.results[i]=(Result){key,h,a,date};state.played++;return 1;
 }
+int youth_league_record(const YouthFixture *f,unsigned h,unsigned a)
+{return f?youth_league_record_on(f,h,a,f->date):0;}
 static int standing_cmp(const void *a,const void *b)
 {
  const YouthStanding *x=a,*y=b;
@@ -143,17 +145,17 @@ static uint32_t hash(const uint8_t *p,uint32_t n){uint32_t h=2166136261u;while(n
 uint32_t youth_leagues_tail_size(void)
 {
  if(!state.season)return 0;
- uint64_t n=36u+(uint64_t)state.count*8+(uint64_t)state.clubs*4+(uint64_t)state.played*16;
+ uint64_t n=36u+(uint64_t)state.count*8+(uint64_t)state.clubs*4+(uint64_t)state.played*20;
  if(n>UINT32_MAX)abort();
  return (uint32_t)n;
 }
 void youth_leagues_tail_write(uint8_t *out)
 {
  if(!state.season)return;
- put32(out,1);put32(out+4,state.season);put32(out+8,state.count);put32(out+12,state.clubs);uint32_t at=16;
+ put32(out,2);put32(out+4,state.season);put32(out+8,state.count);put32(out+12,state.clubs);uint32_t at=16;
  for(uint32_t g=0;g<state.count;g++){const YouthLeague *l=state.groups+g;put32(out+at,l->nation);put32(out+at+4,l->count);at+=8;for(unsigned i=0;i<l->count;i++,at+=4)put32(out+at,l->clubs[i]);}
  put32(out+at,state.played);at+=4;
- for(uint32_t i=0;i<state.played;i++,at+=16){Result *r=state.results+i;put32(out+at,(uint32_t)r->key);put32(out+at+4,(uint32_t)(r->key>>32));put32(out+at+8,r->home);put32(out+at+12,r->away);}
+ for(uint32_t i=0;i<state.played;i++,at+=20){Result *r=state.results+i;put32(out+at,(uint32_t)r->key);put32(out+at+4,(uint32_t)(r->key>>32));put32(out+at+8,r->home);put32(out+at+12,r->away);put32(out+at+16,r->date);}
  put32(out+at,at);put32(out+at+4,hash(out,at));memcpy(out+at+8,"BOSYLEAG",8);
 }
 int youth_leagues_tail_split(const uint8_t *in,uint32_t n,uint32_t *base)
@@ -167,7 +169,8 @@ int youth_leagues_tail_read(const uint8_t *in,uint32_t n,uint32_t base)
  if(n==base)return 1;
  if(base>n || n-base<36)return 0;
  const uint8_t *p=in+base;uint32_t end=n-base-16,at=16;State next={0};
- if(get32(p)!=1)return 0;
+ unsigned version=get32(p);if(version!=1 && version!=2)return 0;
+ unsigned row_size=version==1?16:20;
  next.season=get32(p+4);next.count=get32(p+8);next.clubs=get32(p+12);
  if(next.season<1 || next.season>32765 || next.count>(end-20)/12 || (uint64_t)next.clubs>(uint64_t)next.count*YOUTH_GROUP_SIZE || next.clubs<next.count)return 0;
  next.groups=next.count?calloc(next.count,sizeof *next.groups):NULL;if(next.count && !next.groups)return 0;
@@ -180,14 +183,16 @@ int youth_leagues_tail_read(const uint8_t *in,uint32_t n,uint32_t base)
   clubs+=l->count;
  }
  if(clubs!=next.clubs || !build_index(&next) || end-at<4)goto bad;
- next.played=next.capacity=get32(p+at);at+=4;if(next.played!=(end-at)/16 || (end-at)%16)goto bad;
+ next.played=next.capacity=get32(p+at);at+=4;if(next.played!=(end-at)/row_size || (end-at)%row_size)goto bad;
  next.results=next.played?calloc(next.played,sizeof *next.results):NULL;if(next.played && !next.results)goto bad;
- for(uint32_t i=0;i<next.played;i++,at+=16){Result *r=next.results+i;r->key=get32(p+at)|(uint64_t)get32(p+at+4)<<32;r->home=get32(p+at+8);r->away=get32(p+at+12);if(r->home>99 || r->away>99 || (i && r->key<=next.results[i-1].key))goto bad;}
+ for(uint32_t i=0;i<next.played;i++,at+=row_size){Result *r=next.results+i;r->key=get32(p+at)|(uint64_t)get32(p+at+4)<<32;r->home=get32(p+at+8);r->away=get32(p+at+12);r->date=version==2?get32(p+at+16):0;if(r->home>99 || r->away>99 || (i && r->key<=next.results[i-1].key))goto bad;}
  /* Validate keys against the actual implicit schedule before publishing state. */
  State old=state;state=next;
  for(uint32_t i=0;i<next.played;i++){
   uint64_t key=next.results[i].key;uint32_t g=(uint32_t)(key>>16);unsigned t=(unsigned)((key>>12)&15),r=(unsigned)((key>>4)&255),pair=(unsigned)(key&15);YouthFixture f;
   if((key>>48) || !youth_league_fixture(g,t,r,pair,&f)){state=old;goto bad;}
+  if(version==1)next.results[i].date=f.date;
+  if(next.results[i].date<f.date || next.results[i].date>=youth_date(next.season+1,7,1)){state=old;goto bad;}
  }
  release(&old);return 1;
  bad:release(&next);return 0;
