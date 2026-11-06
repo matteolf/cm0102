@@ -29,6 +29,7 @@
 #include "youth_runtime.h"
 #include "youth_leagues.h"
 #include "youth_leagues_runtime.h"
+#include "youth_matches.h"
 #include "win.h"
 #include "season_comps.h"
 #include "season.h"
@@ -886,6 +887,7 @@ RT_WRAP(005d5ae0, season_update_pass)
     int held = season_playoffs_hold();
     update_pass();
     season_playoffs_release(held);
+    if(!rt_unwinding)youth_matches_day();
 }
 
 static void update_pass(void)

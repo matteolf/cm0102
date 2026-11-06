@@ -70,11 +70,12 @@ void club_teams_ui_build(uint32_t club,int top)
 int club_teams_ui_input(uint32_t club,uint32_t widget)
 {
  uint32_t id=(uint16_t)rd32(g_mem,widget),v=rd32(g_mem,widget+0x40);
- if(id!=GROUP_ID && id!=PAGE_ID && id!=MOVE_ID && id!=0x7d78u && !(id>=0x7d80u && id<=0x7d8au))return 0;
+ if(id!=GROUP_ID && id!=PAGE_ID && id!=MOVE_ID && id!=0x7d78u && !(id>=0x7d80u && id<=0x7d8bu))return 0;
  uint32_t p=win_press_count();if(p==press)return 2;press=p;error=NULL;
  if(id==GROUP_ID){if(v<CLUB_TEAMS){set_slot(13,v);set_slot(14,0);set_slot(15,0);}return 1;}
  if(id==PAGE_ID){if(v<UINT32_MAX/ROWS)set_slot(14,v);return 1;}
  if(id==0x7d78u){if(v==0 || v==1 || v==2 || v==3 || v==4 || v==6 || v==7){set_slot(15,v);set_slot(14,0);}return 1;}
+ if(id==0x7d8bu)return youth_leagues_ui_input(club,slot(13),id,v,own(club));
  if(id>=0x7d80u && id<=0x7d8au)return youth_tactics_ui_input(club,slot(13),id,v,own(club));
  if(cache_club!=club || v/8>=ROWS || v%8>=CLUB_TEAMS || !own(club))return 1;
  uint32_t staff=cache[v/8],data=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;

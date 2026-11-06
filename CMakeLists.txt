@@ -134,6 +134,12 @@ if(NOT WIN32)
     add_executable(club_teams_ui_test tests/teams/test_club_teams_ui.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/club_teams_ui.c)
     target_include_directories(club_teams_ui_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME club_teams_ui COMMAND club_teams_ui_test)
+    add_executable(youth_matches_test tests/teams/test_youth_matches.c
+        src/recomp_rt/win/youth_matches.c src/recomp_rt/win/youth_runtime.c
+        src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_tactics.c
+        src/recomp_rt/win/club_teams.c src/recomp_rt/win/roster_selection.c)
+    target_include_directories(youth_matches_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME youth_matches COMMAND youth_matches_test)
     add_executable(youth_leagues_ui_test tests/teams/test_youth_leagues_ui.c
         src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_leagues_runtime.c
         src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c)

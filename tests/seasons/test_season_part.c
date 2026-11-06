@@ -17,6 +17,7 @@
 #include "youth_tactics.h"
 #include "youth_leagues.h"
 int youth_leagues_sync(void){return 0;}
+void youth_matches_day(void){}
 void youth_runtime_reset(void) {}
 
 #include <stdio.h>
@@ -288,7 +289,7 @@ static void youth_test(void)
   YouthEntrant entrants[]={{7,1},{8,1},{9,2}};
   check(youth_leagues_begin(2026,entrants,3),"create leagues with tactics suffix");
   YouthFixture match;check(youth_league_fixture(0,CLUB_U20,0,0,&match),"calendar fixture exists");
-  check(youth_league_record(&match,2,1),"store supplied completed-match result");
+  check(youth_league_record_on(&match,2,1,match.date+7),"store supplied completed-match result");
   uint32_t n=season_change_part_size();uint8_t *in=malloc(n+16),*out=malloc(n+16);
   memset(in,MARK,n+16);season_change_part_write(in);
   int guard=1;for(unsigned i=0;i<16;i++)if(in[n+i]!=MARK)guard=0;
@@ -301,6 +302,7 @@ static void youth_test(void)
    YouthTactics *ys=youth_tactics_get(7,t,0);
    check(ys && youth_record_id(ys->record,2)==t && ys->tactic && ys->tactic[50]==t,"youth formation/selection survives complete save");
   }
+  check(youth_league_fixture(0,CLUB_U20,0,0,&match) && match.played_date==match.date+7,"actual recovery date survives full season save");
   YouthStanding standings[16];check(youth_leagues_season()==2026 && youth_league_table(0,CLUB_U20,standings)==2 && standings[0].points==3,"league result and standings survive full season save");
   season_change_part_write(out);check(season_change_part_size()==n && !memcmp(in,out,n),"whole season with youth round-trips");
   in[n-20]^=1;check(!season_change_part_read(in,n,form),"corrupt youth footer rejected");
