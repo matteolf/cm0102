@@ -2,6 +2,7 @@
 #include "../host.h"
 
 #include <dirent.h>
+#include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
 #include <spawn.h>
@@ -245,6 +246,94 @@ int host_pick_folder(const char *title, char *out, size_t room)
     if (!n || n >= room) return 0;
     memcpy(out, line, n + 1);
     return 1;
+}
+
+void host_free_paths(char **paths, size_t count)
+{
+    for (size_t i = 0; i < count; i++) free(paths[i]);
+    free(paths);
+}
+
+/* The picker receives its title as an argument, never as shell text. Its
+ * newline-separated output preserves spaces, quotes and UTF-8 characters. */
+static int pick_zip_program(char *const argv[], char ***paths, size_t *count)
+{
+    enum { MAX_SELECTION = 1024, MAX_OUTPUT = 4 * 1024 * 1024 };
+    int pipefd[2];
+    if (pipe(pipefd)) return -1;
+    posix_spawn_file_actions_t actions;
+    if (posix_spawn_file_actions_init(&actions)) { close(pipefd[0]); close(pipefd[1]); return -1; }
+    int error = posix_spawn_file_actions_adddup2(&actions, pipefd[1], STDOUT_FILENO);
+    if (!error) error = posix_spawn_file_actions_addopen(&actions, STDERR_FILENO, "/dev/null", O_WRONLY, 0);
+    if (!error) error = posix_spawn_file_actions_addclose(&actions, pipefd[0]);
+    if (!error) error = posix_spawn_file_actions_addclose(&actions, pipefd[1]);
+    pid_t child = 0;
+    extern char **environ;
+    if (!error) error = posix_spawnp(&child, argv[0], &actions, NULL, argv, environ);
+    posix_spawn_file_actions_destroy(&actions);
+    close(pipefd[1]);
+    if (error) { close(pipefd[0]); return error == ENOENT ? -2 : -1; }
+    char **chosen = calloc(MAX_SELECTION, sizeof *chosen);
+    size_t used = 0, fill = 0, total = 0;
+    char line[PATH_MAX], chunk[4096];
+    int failed = chosen == NULL;
+    for (;;) {
+        ssize_t n = read(pipefd[0], chunk, sizeof chunk);
+        if (n < 0 && errno == EINTR) continue;
+        if (n < 0) failed = 1;
+        if (n <= 0) break;
+        total += (size_t)n;
+        if (total > MAX_OUTPUT) failed = 1;
+        for (ssize_t i = 0; i < n && !failed; i++) {
+            if (chunk[i] == '\n') {
+                if (!fill) continue;
+                if (used == MAX_SELECTION || !(chosen[used] = malloc(fill + 1))) { failed = 1; break; }
+                memcpy(chosen[used], line, fill); chosen[used++][fill] = 0; fill = 0;
+            } else if (!chunk[i] || fill + 1 == sizeof line) failed = 1;
+            else line[fill++] = chunk[i];
+        }
+    }
+    close(pipefd[0]);
+    int status;
+    while (waitpid(child, &status, 0) < 0) if (errno != EINTR) { failed = 1; status = 0; break; }
+    if (!failed && fill) {
+        if (used == MAX_SELECTION || !(chosen[used] = malloc(fill + 1))) failed = 1;
+        else { memcpy(chosen[used], line, fill); chosen[used++][fill] = 0; }
+    }
+    if (failed || !WIFEXITED(status) || WEXITSTATUS(status)) {
+        host_free_paths(chosen, used);
+        if (failed || !WIFEXITED(status)) return -1;
+        return WEXITSTATUS(status) == 127 ? -2 : WEXITSTATUS(status) == 1 ? 0 : -1;
+    }
+    if (!used) { host_free_paths(chosen, used); return 0; }
+    *paths = chosen; *count = used;
+    return 1;
+}
+
+int host_pick_zip_files(const char *title, char ***paths, size_t *count)
+{
+    *paths = NULL; *count = 0;
+#ifdef __APPLE__
+    static const char script[] =
+        "on run argv\n"
+        "set picked to choose file with prompt (item 1 of argv) of type {\"public.zip-archive\"} with multiple selections allowed\n"
+        "set answer to \"\"\n"
+        "repeat with pickedFile in picked\n"
+        "set answer to answer & (POSIX path of pickedFile) & linefeed\n"
+        "end repeat\nreturn answer\nend run";
+    char *argv[] = {"osascript", "-e", (char *)script, (char *)title, NULL};
+    int result = pick_zip_program(argv, paths, count);
+#else
+    char *zenity[] = {"zenity", "--file-selection", "--multiple", "--separator=\n",
+                      "--file-filter=Database ZIP | *.zip *.ZIP", "--title", (char *)title, NULL};
+    int result = pick_zip_program(zenity, paths, count);
+    if (result == -2) {
+        char *kdialog[] = {"kdialog", "--getopenfilename", ".", "*.zip *.ZIP|Database ZIP",
+                           "--multiple", "--separate-output", "--title", (char *)title, NULL};
+        result = pick_zip_program(kdialog, paths, count);
+    }
+#endif
+    return result == -2 ? -1 : result;
 }
 
 /* Open folder: "open <folder>" on a Mac, "xdg-open <folder>" on Linux, started with posix_spawn and its own

@@ -5,6 +5,7 @@
 #include "club_teams.h"
 #include "youth_tactics.h"
 #include "youth_runtime.h"
+#include "player_visibility.h"
 #include <stdlib.h>
 typedef struct {uint32_t club,team,guest;int valid;} TacticCache;
 static TacticCache cache[2];
@@ -29,7 +30,7 @@ static int eligible(uint32_t club,uint32_t player,unsigned team)
  uint32_t n=rd32(g_mem,0xae2364u),base=rd32(g_mem,0xae23bcu);
  if(!base || player>=n)return 0;
  uint32_t person=base+player*110u;
- if(rd32(g_mem,person)!=player || !rd32(g_mem,person+0x61))return 0;
+ if(rd32(g_mem,person)!=player || !rd32(g_mem,person+0x61) || !player_is_visible(person))return 0;
  if(club_team_matches(rd32(g_mem,club),player,team,(int16_t)rd16(g_mem,person+0x18))!=1)return 0;
  uint32_t a=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);
  for(uint32_t i=0;i<cap;i++)if(rd32(g_mem,a+4*i)==person)return 1;
@@ -75,7 +76,7 @@ void o_008968f0(void);
 RT_WRAP(008968f0, youth_get_player)
 {
  uint32_t club=rt_arg(0);unsigned team=effective(club,rt_arg(2));
- if(!club || !valid_team(team)){o_008968f0();return;}
+ if(!club || !valid_team(team)){o_008968f0();if(!rt_unwinding && cpu.eax && !player_is_visible(cpu.eax))cpu.eax=0;return;}
  YouthTactics *s=state(club,team);uint32_t value=0;
  if(rt_arg(1)<20)value=selected(club,s,rt_arg(1));
  rt_ret_stdcall(value,3);
@@ -316,7 +317,7 @@ RT_WRAP(004cbd20, youth_original_squad_move)
 int club_team_move_guest(uint32_t club,uint32_t person,unsigned team)
 {
  if(!club || !person || team>=CLUB_TEAMS || rd32(g_mem,person)>=rd32(g_mem,0xae2364u))return 0;
- int age=(int16_t)rd16(g_mem,person+0x18);if(!club_team_eligible(team,age))return 0;
+ int age=(int16_t)rd16(g_mem,person+0x18);if(!player_is_visible(person) || !club_team_eligible(team,age))return 0;
  uint32_t owner[]={club,0,1};if(!invoke(0x600c90u,0,3,owner) || rt_unwinding)return 0;
  uint32_t data=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;
  for(uint32_t i=0;i<cap;i++)if(rd32(g_mem,data+i*4)==person){found=1;break;}

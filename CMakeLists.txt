@@ -118,7 +118,7 @@ if(NOT WIN32)
     target_include_directories(roster_slots_test PRIVATE src/recomp_rt)
     add_test(NAME roster_slots COMMAND roster_slots_test)
     add_executable(roster_screen_test tests/roster/test_roster_screen.c src/recomp_rt/win/roster_screen.c src/recomp_rt/win/club_teams.c)
-    target_include_directories(roster_screen_test PRIVATE src/recomp_rt)
+    target_include_directories(roster_screen_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME roster_screen COMMAND roster_screen_test)
     add_executable(roster_lifecycle_test tests/roster/test_roster_lifecycle.c src/recomp_rt/win/roster_lifecycle.c)
     target_include_directories(roster_lifecycle_test PRIVATE src/recomp_rt)
@@ -355,6 +355,40 @@ if(NOT WIN32)
     add_test(NAME historical_intake_bad_pack COMMAND historical_intake_test --corrupt)
     add_test(NAME historical_intake_unwind COMMAND historical_intake_test --unwind)
     add_test(NAME historical_intake_catchup COMMAND historical_intake_test --late-start)
+    add_test(NAME historical_intake_manual_cache COMMAND historical_intake_test --manual-cache)
+    add_executable(zip_picker_test tests/host/test_zip_picker.c src/recomp_rt/host/posix.c)
+    add_test(NAME zip_picker COMMAND zip_picker_test)
+    add_executable(identify_cache_test tests/seasons/test_identify_cache.c
+        src/recomp_rt/win/seasons_zip.c src/recomp_rt/win/dbfolders.c src/recomp_rt/host/posix.c)
+    target_include_directories(identify_cache_test PRIVATE src/recomp_rt/win)
+    add_test(NAME identify_cache COMMAND identify_cache_test)
+    add_executable(player_visibility_test tests/intake/test_player_visibility.c
+        src/recomp_rt/win/player_visibility.c src/recomp_rt/win/playersearch.c src/recomp_rt/win/roster_selection.c)
+    target_include_directories(player_visibility_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME player_visibility COMMAND player_visibility_test)
+    add_test(NAME player_import_native COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/import/test_import.py")
+    set_tests_properties(player_import_native PROPERTIES ENVIRONMENT "CC=${CMAKE_C_COMPILER}")
+    add_executable(player_import_sample_test tests/import/test_import_sample.c
+        src/recomp_rt/win/player_import.c src/recomp_rt/win/seasons_zip.c
+        src/recomp_rt/win/seasons_table.c src/recomp_rt/win/season_dates_table.c src/recomp_rt/host/posix.c)
+    target_include_directories(player_import_sample_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    if(DEFINED ENV{CM0102_INTAKE_SAMPLE_ZIP})
+        add_test(NAME player_import_sample COMMAND player_import_sample_test "$ENV{CM0102_INTAKE_SAMPLE_ZIP}")
+    endif()
+    add_executable(player_import_screen_test tests/import/test_import_screen.c src/recomp_rt/win/player_import_screen.c)
+    target_include_directories(player_import_screen_test PRIVATE tests/import/fake_sdl src/recomp_rt src/recomp_rt/win)
+    add_test(NAME player_import_screen COMMAND player_import_screen_test)
+    add_executable(player_import_reload_test tests/intake/test_import_reload.c
+        src/recomp_rt/win/season_dates.c src/recomp_rt/host/posix.c)
+    target_include_directories(player_import_reload_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_compile_options(player_import_reload_test PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        target_link_options(player_import_reload_test PRIVATE "LINKER:-dead_strip")
+    else()
+        target_link_options(player_import_reload_test PRIVATE "LINKER:--gc-sections")
+    endif()
+    add_test(NAME player_import_reload COMMAND player_import_reload_test)
+    add_test(NAME player_import_reload_code_off COMMAND player_import_reload_test --season-code-off)
     add_executable(historical_names_test tests/intake/test_names.c
         src/recomp_rt/win/historical_names.c src/recomp_rt/host/posix.c)
     target_include_directories(historical_names_test PRIVATE src/recomp_rt src/recomp_rt/win)
@@ -471,36 +505,15 @@ else()
     set(RECOMP_PYTHON_DEFAULT "python3")
 endif()
 set(RECOMP_PYTHON "${RECOMP_PYTHON_DEFAULT}" CACHE FILEPATH "A Python with capstone, for tools/recomp")
-# Historical input is prepared from every local season ZIP at build time. The
-# installed recompiled game consumes the portable pack and does not need Python.
-get_filename_component(INTAKE_EXE_DIR "${CM0102_EXE}" DIRECTORY)
-set(INTAKE_SEASONS_DEFAULT "")
-foreach(candidate "${CM0102_GAME_DIR}/Seasons" "${INTAKE_EXE_DIR}/Seasons"
-        "${CMAKE_SOURCE_DIR}/Seasons" "${CMAKE_SOURCE_DIR}/../game/Seasons"
-        "C:/Program Files/CM 01-02 Bosman Edition/game/Seasons")
-    if(IS_DIRECTORY "${candidate}")
-        set(INTAKE_SEASONS_DEFAULT "${candidate}")
-        break()
-    endif()
-endforeach()
-set(HISTORICAL_SEASONS_DIR "${INTAKE_SEASONS_DEFAULT}" CACHE PATH "Folder containing all historical database ZIPs")
+# Archive import is an explicit action in the start screen. This optional
+# developer target remains available, but is never a build/install dependency.
+set(HISTORICAL_SEASONS_DIR "" CACHE PATH "Optional ZIP input for the explicit historical_intake_pack developer target")
 set(HISTORICAL_INTAKE_PACK "${CMAKE_BINARY_DIR}/Seasons/historical-intake.bin")
 if(HISTORICAL_SEASONS_DIR)
-    file(GLOB_RECURSE INTAKE_ARCHIVE_FILES CONFIGURE_DEPENDS "${HISTORICAL_SEASONS_DIR}/*")
-    list(FILTER INTAKE_ARCHIVE_FILES INCLUDE REGEX "\\.[zZ][iI][pP]$")
-    if(NOT INTAKE_ARCHIVE_FILES)
-        message(FATAL_ERROR "HISTORICAL_SEASONS_DIR contains no ZIP databases: ${HISTORICAL_SEASONS_DIR}")
-    endif()
-    add_custom_command(OUTPUT "${HISTORICAL_INTAKE_PACK}"
+    add_custom_target(historical_intake_pack
         COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/intake/catalog.py" prepare
             --seasons "${HISTORICAL_SEASONS_DIR}" --output "${HISTORICAL_INTAKE_PACK}"
-        DEPENDS ${INTAKE_ARCHIVE_FILES} "${CMAKE_SOURCE_DIR}/tools/intake/catalog.py"
-            "${CMAKE_SOURCE_DIR}/src/recomp_rt/win/seasons_table.c"
-            "${CMAKE_SOURCE_DIR}/src/recomp_rt/win/season_dates_table.c"
-        COMMENT "Preparing real-player intake from every season archive" VERBATIM)
-    add_custom_target(historical_intake_pack DEPENDS "${HISTORICAL_INTAKE_PACK}")
-else()
-    message(STATUS "Historical player intake: set HISTORICAL_SEASONS_DIR to the installed game's Seasons folder to prepare its player pack")
+        COMMENT "Preparing the optional offline developer catalogue" VERBATIM)
 endif()
 # Competition history between 2001 and the start season (0.6.0 slice 11c): the C table matches plan.tsv and
 # every row is valid. A Python test, so it runs on every platform.
@@ -567,9 +580,6 @@ if(EXISTS "${CM0102_EXE}")
     set_source_files_properties(src/cm3/key_comp_names.c src/cm3/key_ids_table.c TARGET_DIRECTORY cm0102_recomp
         PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_SOURCE_DIR}/include")
     add_dependencies(cm0102_recomp recomp_gen)
-    if(TARGET historical_intake_pack)
-        add_dependencies(cm0102_recomp historical_intake_pack)
-    endif()
     # The host qsort of the player history lists (qsort6.c) sorts as the recompiled qsort 0x945333 does,
     # rows and eax, so "Player histories" is faster and the game stays the same (rule Q152).
     get_filename_component(CM0102_EXE_DIR "${CM0102_EXE}" DIRECTORY)

@@ -10,6 +10,7 @@
 #include <windows.h>
 #include <shlobj.h>
 #include <shellapi.h>
+#include <commdlg.h>
 
 #include <errno.h>
 #include <stdarg.h>
@@ -425,6 +426,70 @@ int host_pick_folder(const char *title, char *out, size_t room)
     size_t n = strlen(out);
     while (n > 3 && out[n - 1] == '/') out[--n] = 0;
     return 1;
+}
+
+void host_free_paths(char **paths, size_t count)
+{
+    for (size_t i = 0; i < count; i++) free(paths[i]);
+    free(paths);
+}
+
+int host_pick_zip_files(const char *title, char ***paths, size_t *count)
+{
+    enum { SELECTION_ROOM = 65536, MAX_SELECTION = 1024 };
+    *paths = NULL;
+    *count = 0;
+    wchar_t wtitle[256];
+    if (!to_wide(title, wtitle, 256)) return -1;
+    wchar_t *selected = calloc(SELECTION_ROOM, sizeof *selected);
+    if (!selected) return -1;
+    OPENFILENAMEW ofn;
+    memset(&ofn, 0, sizeof ofn);
+    ofn.lStructSize = sizeof ofn;
+    ofn.hwndOwner = GetActiveWindow();
+    ofn.lpstrTitle = wtitle;
+    ofn.lpstrFilter = L"Database ZIP (*.zip)\0*.zip\0\0";
+    ofn.lpstrFile = selected;
+    ofn.nMaxFile = SELECTION_ROOM;
+    ofn.Flags = OFN_EXPLORER | OFN_ALLOWMULTISELECT | OFN_FILEMUSTEXIST |
+                OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+    if (!GetOpenFileNameW(&ofn)) {
+        int result = CommDlgExtendedError() ? -1 : 0;
+        free(selected);
+        return result;
+    }
+    size_t first = wcslen(selected);
+    const wchar_t *name = selected + first + 1;
+    int multiple = *name != 0;
+    if (!multiple) name = selected;
+    char **chosen = calloc(MAX_SELECTION, sizeof *chosen);
+    size_t used = 0;
+    if (!chosen) { free(selected); return -1; }
+    while (*name) {
+        wchar_t full[WPATH];
+        size_t len = wcslen(name);
+        if (used == MAX_SELECTION || len + (multiple ? first + 1 : 0) >= WPATH) goto fail;
+        if (multiple) {
+            memcpy(full, selected, first * sizeof *full);
+            full[first] = L'\\';
+            memcpy(full + first + 1, name, (len + 1) * sizeof *full);
+        } else memcpy(full, name, (len + 1) * sizeof *full);
+        int bytes = WideCharToMultiByte(CP_UTF8, 0, full, -1, NULL, 0, NULL, NULL);
+        if (!bytes || !(chosen[used] = malloc((size_t)bytes))) goto fail;
+        if (!from_wide(full, chosen[used], (size_t)bytes)) { free(chosen[used]); goto fail; }
+        used++;
+        if (!multiple) break;
+        name += len + 1;
+    }
+    free(selected);
+    if (!used) { host_free_paths(chosen, used); return 0; }
+    *paths = chosen;
+    *count = used;
+    return 1;
+fail:
+    free(selected);
+    host_free_paths(chosen, used);
+    return -1;
 }
 
 /* Open folder: the shell's "open" verb on the folder, which opens it in an Explorer window. Explorer wants a

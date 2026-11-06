@@ -200,11 +200,28 @@ static void failure(void)
     run(); assert(cpu.eax == 0 && output_count == 0 && !original_calls);
 }
 
+static void minimum_age(void)
+{
+    fixture(50);
+    wr32(g_mem, 0xae23bc, STAFF);
+    wr16(g_mem, 0xae2c92, 2020); wr16(g_mem, 0xae2c90, 99);
+    wr16(g_mem, staff(0)+0x12, 2008); wr16(g_mem, staff(0)+0x10, 100);
+    run(); assert(!original_calls && output_count == 49);
+    wr16(g_mem, 0xae2c90, 100);
+    run(); assert(original_calls == 1); /* birthday restores the original <=50 path */
+    fixture(50);
+    wr32(g_mem, 0xae23bc, STAFF);
+    wr16(g_mem, 0xae2c92, 2020); wr16(g_mem, 0xae2c90, 99);
+    wr16(g_mem, staff(0)+0x12, 2008); wr16(g_mem, staff(0)+0x10, 100);
+    args_saved[12] = DATA; run();
+    assert(!original_calls && output_count == 49); /* explicit 50-slot source too */
+}
+
 int main(void)
 {
     g_mem = calloc(1, MEMORY);
     assert(g_mem);
-    extended(); filters(); failure(); youth_membership();
+    extended(); filters(); failure(); youth_membership(); minimum_age();
     free(g_mem);
     puts("roster screen: extended lists, original fallback, filters, sorting and unwind passed");
     return 0;

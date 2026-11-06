@@ -2,6 +2,14 @@
 
 CM 01/02 Gold Edition uses semantic versioning. A patch release (0.1.1) fixes bugs. A minor release (0.2.0) adds features. A major release (1.0.0 and later) can break saved games or settings. Releases below 1.0.0 are test releases.
 
+## Unreleased — Gold Edition 1.0 updates
+
+- Setup Game has an **Importa giocatori** action with multiple ZIP selection. Imported historical identities are merged into a persistent local catalogue; ordinary builds, installers and startup no longer activate a distributed historical pack automatically.
+- Import validates and saves a complete generation before replacing its manifest. Repeated archives are skipped; new games reload any retained pre-import database tables. Installed database signatures have a persistent, invalidated cache.
+- Under-12 player records are hidden from club/youth lists, search, profiles and selection until their twelfth birthday. Imported people still enter at the eligible July intake.
+- New-game construction caches extended rosters even while original contract indices are being initialized. Completed games return to strict contract validation, including loan-parent membership.
+
+
 ## 1.0.0
 
 The first stable release of Gold Edition. It includes the season, database, changing-rules and options features, plus the fixes and improvements from 0.6.1.

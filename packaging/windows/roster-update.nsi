@@ -5,11 +5,7 @@
 !ifndef OUT_FILE
   !error "Give OUT_FILE"
 !endif
-; By default use the pack made beside EXE by the historical_intake_pack target.
-; The update must carry its input; an executable alone cannot read SQLite/ZIPs.
-!ifndef INTAKE_PACK
-  !define INTAKE_PACK "${__FILEDIR__}\..\..\build-win\Seasons\historical-intake.bin"
-!endif
+; ZIPs are imported manually from the start screen and stored in the user database.
 Unicode true
 SetCompressor /SOLID lzma
 ManifestDPIAware true
@@ -61,6 +57,4 @@ Section "Experimental roster update"
     Abort
   ${EndIf}
   File "/oname=${PROGRAM}" "${EXE}"
-  SetOutPath "$INSTDIR\game\Seasons"
-  File "/oname=historical-intake.bin" "${INTAKE_PACK}"
 SectionEnd

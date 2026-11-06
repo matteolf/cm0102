@@ -92,8 +92,8 @@ static int club_id(const uint8_t *m, uint32_t pointer, uint32_t table, uint32_t 
     return *id < count && get32(m + pointer) == *id;
 }
 
-RosterRebuildResult roster_rebuild(const uint8_t *m, uint64_t size,
-                                  RosterRebuildEmit emit, void *context)
+static RosterRebuildResult rebuild(const uint8_t *m, uint64_t size,
+                                  RosterRebuildEmit emit, void *context, int creating)
 {
     if (!m || !emit || !span(size, STAFF_ROWS, 4)) return ROSTER_REBUILD_INVALID;
     uint32_t ns = get32(m + STAFF_COUNT), st = get32(m + STAFF_TABLE);
@@ -141,6 +141,7 @@ RosterRebuildResult roster_rebuild(const uint8_t *m, uint64_t size,
         int32_t loan = (int32_t)get32(row + 4), main = (int32_t)get32(row);
         if (loan < 0 || main < 0) continue;
         if ((uint32_t)loan >= contract_count || (uint32_t)main >= contract_count) {
+            if (creating) continue;
             result = ROSTER_REBUILD_INVALID;
             goto done;
         }
@@ -148,6 +149,7 @@ RosterRebuildResult roster_rebuild(const uint8_t *m, uint64_t size,
         const uint8_t *mc = m + contracts + (uint64_t)(uint32_t)main * CONTRACT_SIZE;
         uint32_t parent = get32(mc + 4), borrower = get32(lc + 4);
         if (get32(mc) != i || get32(lc) != i || parent >= clubs || borrower >= clubs) {
+            if (creating) continue;
             result = ROSTER_REBUILD_INVALID;
             goto done;
         }
@@ -165,4 +167,16 @@ done:
     free(p.pairs);
     free(p.keys);
     return result;
+}
+
+RosterRebuildResult roster_rebuild(const uint8_t *m, uint64_t size,
+                                  RosterRebuildEmit emit, void *context)
+{
+    return rebuild(m, size, emit, context, 0);
+}
+
+RosterRebuildResult roster_rebuild_during_creation(const uint8_t *m, uint64_t size,
+                                                  RosterRebuildEmit emit, void *context)
+{
+    return rebuild(m, size, emit, context, 1);
 }

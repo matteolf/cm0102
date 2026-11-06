@@ -161,6 +161,19 @@ int main(void)
  assert(club_team_move_guest(CLUB,person(0),CLUB_U18));assert(removes>=2 && undo_drops>=2);assert(youth_record_id(youth_tactics_get(7,CLUB_U20,0)->record,2)==UINT32_MAX);
  uint32_t original_move[]={person(0),CLUB,0};assert(call(0x4cbd20,3,original_move)==1);assert(club_team_current(7,0,0,13)==CLUB_RESERVES);assert(club_team_move_guest(CLUB,person(0),CLUB_FIRST));assert(legacy[0]==2 && club_team_current(7,0,1,13)==CLUB_FIRST);
  uint32_t n=youth_tactics_tail_size();uint8_t *saved=malloc(n);youth_tactics_tail_write(saved);uint32_t base;assert(youth_tactics_tail_split(saved,n,&base) && !base);youth_runtime_reset();youth_tactics_reset();assert(youth_tactics_tail_read(saved,n,base));assert(youth_tactics_get(8,CLUB_U20,0)->tactic[50]==29);saved[n-20]^=1;assert(!youth_tactics_tail_split(saved,n,&base));free(saved);
+ /* A player already stored by an older version must disappear from both the
+  * selected lineup and chooser until the actual twelfth birthday. */
+ uint32_t child_set[]={CLUB,2,person(2),CLUB_U20},child_get[]={CLUB,2,CLUB_U20};
+ assert(call(0x896a90,4,child_set)==1);
+ wr16(g_mem,person(2)+0x12,2008);wr16(g_mem,person(2)+0x10,100);
+ wr16(g_mem,0xae2c92,2020);wr16(g_mem,0xae2c90,99);
+ assert(call(0x8968f0,3,child_get)==0);
+ assert(call(0x896a90,4,child_set)==0);
+ assert(!club_team_move_guest(CLUB,person(2),CLUB_U14));
+ ui_rows=0;assert(youth_tactics_ui_build(CLUB,CLUB_U20,5,100,1));assert(ui_rows==1);
+ wr16(g_mem,0xae2c90,100);
+ assert(call(0x896a90,4,child_set)==1);
+ ui_rows=0;assert(youth_tactics_ui_build(CLUB,CLUB_U20,5,100,1));assert(ui_rows==2);
  fail_at=0x896fe0;uint32_t before=club_team_current(7,0,0,13);assert(!club_team_move_guest(CLUB,person(0),CLUB_U14));assert(rt_unwinding && cpu.esp==0x777000 && cpu.eax==0xdead);assert(club_team_current(7,0,0,13)==before);
  rt_unwinding=0;youth_runtime_reset();youth_tactics_reset();club_teams_reset();free(g_mem);puts("youth tactics: four isolated lineups, roles, undo, original fallback/moves, paired context, independent tactic blocks, serialization and unwind passed");
 }

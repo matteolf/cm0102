@@ -150,6 +150,7 @@ static int loaded;                  /* 1 from a database load to the end of the 
 static char loaded_dir[1100];       /* the folder of that load ("" for the game's own Data) */
 static int applied_year;            /* the start year whose shift the data holds (0: none) */
 static int loaded_year;             /* the start year at that load */
+static uint32_t loaded_intake_generation; /* a manual import invalidates retained start-screen tables */
 
 typedef struct {
     const char *name;
@@ -606,6 +607,7 @@ RT_WRAP(00524d50, database_load_files)
     uint32_t eax = cpu.eax;
     loaded = 1;
     loaded_year = season_start_year();
+    loaded_intake_generation = historical_intake_generation();
     snprintf(loaded_dir, sizeof loaded_dir, "%s", win_data_set_dir());
     fprintf(stderr, "recomp: season dates: data loaded from %s in %d\n", loaded_dir[0] ? "a database folder"
             : "the game's Data", season_start_year());
@@ -638,9 +640,10 @@ void o_0081ce00(void);
  * another choice. */
 RT_WRAP(0081ce00, start_new_game)
 {
-    if (loaded && !season_game_on() && season_code_on() && rd32(g_mem, 0xae23a8u) &&
-        (loaded_year != season_start_year() || strcmp(loaded_dir, win_data_set_dir()) ||
-         season_comps_records_stale())) {                  /* slice 26: the records of new competitions */
+    if (loaded && !season_game_on() && rd32(g_mem, 0xae23a8u) &&
+        (loaded_intake_generation != historical_intake_generation() ||
+         (season_code_on() && (loaded_year != season_start_year() || strcmp(loaded_dir, win_data_set_dir()) ||
+          season_comps_records_stale())))) {
         fprintf(stderr, "recomp: season dates: the data of %d (%s) is freed for a start in %d with %s\n", loaded_year,
                 loaded_dir[0] ? "a database folder" : "the game's Data", season_start_year(),
                 win_data_set_dir()[0] ? "a database folder" : "the game's Data");

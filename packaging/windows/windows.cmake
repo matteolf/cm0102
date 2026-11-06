@@ -20,28 +20,21 @@ target_sources(cm0102_recomp PRIVATE "${CMAKE_BINARY_DIR}/version.rc")
 # SDL2 and the C runtime go into the exe, so that it needs no DLL beside it. The exe has no symbols.
 # The main thread gets the same deep stack as on the Mac.
 target_link_options(cm0102_recomp PRIVATE -static -s "LINKER:--stack,0x10000000")
-target_link_libraries(cm0102_recomp PRIVATE SDL2::SDL2main SDL2::SDL2-static)
+target_link_libraries(cm0102_recomp PRIVATE SDL2::SDL2main SDL2::SDL2-static comdlg32)
 
 set(CM0102_GAME_DIR "" CACHE PATH "The folder of the clean files that the Windows installer holds")
 find_program(MAKENSIS makensis REQUIRED)
-if(TARGET historical_intake_pack)
-    add_custom_target(windows_roster_update
-        COMMAND "${CMAKE_COMMAND}"
-            "-DMAKENSIS=${MAKENSIS}"
-            "-DEXE=$<TARGET_FILE:cm0102_recomp>"
-            "-DINTAKE_PACK=${HISTORICAL_INTAKE_PACK}"
-            "-DOUT_FILE=${CMAKE_BINARY_DIR}/Gold-Roster-Update.exe"
-            "-DSCRIPT=${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
-            -P "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
-        DEPENDS cm0102_recomp historical_intake_pack "${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
-            "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
-        COMMENT "Making the roster and real-player intake update" VERBATIM)
-endif()
+add_custom_target(windows_roster_update
+    COMMAND "${CMAKE_COMMAND}"
+        "-DMAKENSIS=${MAKENSIS}"
+        "-DEXE=$<TARGET_FILE:cm0102_recomp>"
+        "-DOUT_FILE=${CMAKE_BINARY_DIR}/Gold-Roster-Update.exe"
+        "-DSCRIPT=${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
+        -P "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
+    DEPENDS cm0102_recomp "${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
+        "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
+    COMMENT "Making the Gold Edition update" VERBATIM)
 set(CM0102_SETUP "CM0102-Gold-Edition-${PROJECT_VERSION}-Setup.exe")
-set(INTAKE_INSTALL_ARGS "")
-if(TARGET historical_intake_pack)
-    list(APPEND INTAKE_INSTALL_ARGS "-DINTAKE_PACK=${HISTORICAL_INTAKE_PACK}")
-endif()
 # makensis on macOS stops with std::bad_alloc when the locale is not set. The log (-V4) lists each packed
 # file: tools/windows/check_installer.py --nsis-log checks it against the manifest of the download.
 add_custom_target(windows_installer
@@ -52,7 +45,6 @@ add_custom_target(windows_installer
         "-DGAME_DIR=${CM0102_GAME_DIR}"
         "-DOUT_FILE=${CMAKE_BINARY_DIR}/${CM0102_SETUP}"
         "-DICON=${CM0102_ICO}"
-        ${INTAKE_INSTALL_ARGS}
         "${CMAKE_CURRENT_LIST_DIR}/installer.nsi"
     DEPENDS cm0102_recomp "${CMAKE_CURRENT_LIST_DIR}/installer.nsi" "${CM0102_ICO}"
     COMMENT "Making ${CM0102_SETUP}"

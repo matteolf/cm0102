@@ -27,4 +27,11 @@ typedef enum {
 RosterRebuildResult roster_rebuild(const uint8_t *memory, uint64_t memory_size,
                                   RosterRebuildEmit emit, void *context);
 
+/* New-game construction can expose a contract manager before staff contract
+ * indices have been filled. Preserve legacy slots, active links and every valid
+ * loan parent, but defer unresolved contract associations until creation ends.
+ * Structural bounds and club/staff row IDs remain strictly checked. */
+RosterRebuildResult roster_rebuild_during_creation(const uint8_t *memory, uint64_t memory_size,
+                                                  RosterRebuildEmit emit, void *context);
+
 #endif

@@ -4,6 +4,7 @@
 #include "historical_intake.h"
 #include "historical_capacity.h"
 #include "historical_names.h"
+#include "player_import.h"
 #include "intake_ledger.h"
 #include "club_teams.h"
 #include "roster_slots.h"
@@ -26,7 +27,7 @@
 typedef struct {char *key;uint32_t value;} Key;
 typedef struct {Key *rows;size_t mask;} Map;
 static uint8_t *pack;
-static uint32_t count,player_end,staff_cursor;
+static uint32_t count,player_end,staff_cursor,generation;
 static int attempted,regenerating,last_year,last_day=-1,preparing_data;
 static Map present,names[3],clubs,nations;
 
@@ -85,7 +86,11 @@ static int load_pack(void)
  attempted=1;
  const char *off=getenv("RECOMP_HISTORICAL_INTAKE");if(off&&!strcmp(off,"off"))return 0;
  char path[1600];const char *override=getenv("RECOMP_INTAKE_PACK");
- if(override&&*override)snprintf(path,sizeof path,"%s",override);else snprintf(path,sizeof path,"%s/Seasons/historical-intake.bin",win_game_dir);
+ /* Import is an explicit start-screen operation. A distributed legacy pack
+  * must not silently activate hundreds of thousands of reserved people. */
+ const char *source=override&&*override?override:player_import_pack_path();
+ if(!source||!*source)return 0;
+ if(snprintf(path,sizeof path,"%s",source)>=(int)sizeof path)return 0;
  FILE *f=host_fopen(path,"rb");if(!f){fprintf(stderr,"recomp: historical intake: no player pack at %s\n",path);return 0;}
  uint8_t h[24];if(fread(h,1,24,f)!=24||memcmp(h,"BOSINPK1",8)||get32(h+8)!=1||get32(h+16)!=ROW||get32(h+12)>LIMIT)goto bad;
  uint32_t n=get32(h+12);size_t bytes=(size_t)n*ROW;uint8_t *p=malloc(bytes?bytes:1);if(!p)goto bad;
@@ -146,6 +151,18 @@ void historical_intake_reset(void)
  staff_cursor=0;last_year=0;last_day=-1;regenerating=0;
  /* The immutable pack and allocation proof survive create_game's reset. */
 }
+int historical_intake_reload(void)
+{
+ /* Import cannot change the allocation proof of a live or partly loaded
+  * world. The caller reloads any retained start-screen database separately. */
+ if(season_game_on()||season_change_is_creating()||preparing_data||regenerating)return 0;
+ historical_intake_reset();historical_names_release();
+ free(pack);pack=NULL;count=0;player_end=0;attempted=0;
+ historical_capacity_prepare(0);
+ ++generation;
+ return 1;
+}
+uint32_t historical_intake_generation(void){return generation;}
 static int build_maps(void)
 {
  uint32_t staff=rd32(g_mem,STAFF),ns=rd32(g_mem,STAFF_N),nc=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u);

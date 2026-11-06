@@ -4,6 +4,7 @@
 #include "youth_runtime.h"
 #include "youth_tactics_ui.h"
 #include "youth_leagues_ui.h"
+#include "player_visibility.h"
 #include <stdio.h>
 #define STACK 0xb74450u
 #define GROUP_ID 0x7d74u
@@ -47,12 +48,12 @@ void club_teams_ui_build(uint32_t club,int top)
  if(youth_leagues_ui_build(club,group,slot(15),top))return;
  if(youth_tactics_ui_build(club,group,slot(15),top,own(club)))return;
  uint32_t data=rt_club_roster_data(club,0),capacity=rt_club_roster_capacity(club),count=0;
- for(uint32_t i=0;i<capacity;i++){uint32_t s=rd32(g_mem,data+i*4);if(s && rd32(g_mem,s+0x61) && member(club,s)==group)count++;if(rt_unwinding)return;}
+ for(uint32_t i=0;i<capacity;i++){uint32_t s=rd32(g_mem,data+i*4);if(s && rd32(g_mem,s+0x61) && player_is_visible(s) && member(club,s)==group)count++;if(rt_unwinding)return;}
  unsigned pages=count?(count+ROWS-1)/ROWS:1;if(page>=pages){page=pages-1;set_slot(14,page);}
  const uint8_t weights[]={6,1,2};ar=area(top+57,3,weights);cell(ar,0,"Player",0,0,1);cell(ar,1,"Age",0,0,1);cell(ar,2,"Move to",0,0,1);
  unsigned index=0,row=0;int managed=own(club);
  for(uint32_t i=0;i<capacity && row<ROWS;i++){
-  uint32_t s=rd32(g_mem,data+i*4);if(!s || !rd32(g_mem,s+0x61) || member(club,s)!=group)continue;
+  uint32_t s=rd32(g_mem,data+i*4);if(!s || !rd32(g_mem,s+0x61) || !player_is_visible(s) || member(club,s)!=group)continue;
   if(index++<page*ROWS)continue;
   cache[row]=s;int age=(int16_t)rd16(g_mem,s+0x18);
   uint32_t name[]={s,scratch,128,1};call(0x53dba0u,0,4,name);if(rt_unwinding)return;
@@ -80,7 +81,7 @@ int club_teams_ui_input(uint32_t club,uint32_t widget)
  if(cache_club!=club || v/8>=ROWS || v%8>=CLUB_TEAMS || !own(club))return 1;
  uint32_t staff=cache[v/8],data=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;
  for(uint32_t i=0;i<cap;i++)if(staff && rd32(g_mem,data+i*4)==staff){found=1;break;}
- if(!found || rd32(g_mem,staff)>=rd32(g_mem,0xae2364u)){error="Player no longer available for this club.";return 1;}
+ if(!found || !player_is_visible(staff) || rd32(g_mem,staff)>=rd32(g_mem,0xae2364u)){error="Player no longer available for this club.";return 1;}
  if(!club_team_move_guest(club,staff,v%8))error="Squad change rejected: check age eligibility.";
  return 1;
 }

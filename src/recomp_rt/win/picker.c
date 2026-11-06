@@ -49,6 +49,7 @@
 #include "win.h"
 #include "club_teams.h"
 #include "pick_score.h"
+#include "player_visibility.h"
 
 #include <limits.h>
 #include <stdio.h>
@@ -497,7 +498,7 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team,
     for (size_t i = 0; i < count; i++) {
         if(rt_unwinding){free(staffs);free(c);free(out);return -1;}
         uint32_t staff = staffs[i];
-        if (!staff || !rd32(g_mem, staff + PLAYER_DATA)) continue;
+        if (!staff || !rd32(g_mem, staff + PLAYER_DATA) || !player_is_visible(staff)) continue;
         int member=club_team_matches(rd32(g_mem,club),rd32(g_mem,staff),category,(int16_t)rd16(g_mem,staff+AGE));
         if(member==0 || (category>=CLUB_U20 && member!=1))continue;
         if (rd32(g_mem, staff) >= rd32(g_mem, STAFF_COUNT)) continue;     /* a virtual player */

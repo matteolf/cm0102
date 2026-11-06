@@ -13,6 +13,7 @@
 #include "../rt.h"
 #include "../rt_host.h"
 #include "club_teams.h"
+#include "player_visibility.h"
 
 #include <limits.h>
 #include <stdio.h>
@@ -51,7 +52,7 @@ static uint32_t tc(uint32_t fn, uint32_t self, int n, const uint32_t *a)
 static int include(const Args *a, uint32_t staff, uint32_t paired)
 {
     uint32_t pd = staff ? rd32(g_mem, staff + 0x61) : 0;
-    if (!pd) return 0;
+    if (!pd || !player_is_visible(staff)) return 0;
     uint32_t f = a->filter, r, one[1] = {a->club};
     r = cc(0x53b900u, 1, one);
     if (rt_unwinding) return -1;
@@ -182,8 +183,16 @@ RT_WRAP(004841d0, dynamic_club_squad_list)
 {
     Args a = {rt_arg(0), rt_arg(1), rt_arg(2), rt_arg(3), rt_arg(4), rt_arg(5), rt_arg(6),
               rt_arg(7), rt_arg(8), rt_arg(9), rt_arg(10), rt_arg(11), rt_arg(12), rt_arg(13)};
-    if (!a.club || !a.list || a.source ||
-        (rt_club_roster_count(a.club) <= 50 && !club_team_has_assignments(rd32(g_mem,a.club)) && !club_team_context(rd32(g_mem,a.club)))) {
+    if (!a.club || !a.list) { o_004841d0(); return; }
+    uint32_t data = a.source ? a.source : rt_club_roster_data(a.club, 0);
+    uint32_t capacity = a.source ? 50 : rt_club_roster_capacity(a.club);
+    int hidden = 0;
+    for (uint32_t i = 0; data && i < capacity; i++) {
+        uint32_t staff = rd32(g_mem, data + i * 4);
+        if (staff && !player_is_visible(staff)) { hidden = 1; break; }
+    }
+    if (!hidden && (a.source ||
+        (rt_club_roster_count(a.club) <= 50 && !club_team_has_assignments(rd32(g_mem,a.club)) && !club_team_context(rd32(g_mem,a.club))))) {
         o_004841d0();
         return;
     }
@@ -198,13 +207,12 @@ RT_WRAP(004841d0, dynamic_club_squad_list)
 
     unsigned category=club_team_context(rd32(g_mem,a.club));
     if(!category)category=a.team?CLUB_FIRST:CLUB_RESERVES;
-    uint32_t data = rt_club_roster_data(a.club, 0), capacity = rt_club_roster_capacity(a.club);
     if (!data || capacity > (UINT32_MAX - 4) / 4) rt_fatal("roster screen: invalid vector size");
     uint32_t vector = rt_alloc((capacity + 1) * 4), count = 0;
     for (uint32_t i = 0; i < capacity; i++) {
         uint32_t staff = rd32(g_mem, data + i * 4);
-        int member = staff ? club_team_matches(rd32(g_mem,a.club),rd32(g_mem,staff),category,(int16_t)rd16(g_mem,staff+0x18)) : -1;
-        if(member==0 || (category>=CLUB_U20 && member!=1))continue;
+        int member = staff && !a.source ? club_team_matches(rd32(g_mem,a.club),rd32(g_mem,staff),category,(int16_t)rd16(g_mem,staff+0x18)) : -1;
+        if(!a.source && (member==0 || (category>=CLUB_U20 && member!=1)))continue;
         Args filters=a;
         /* An explicit extended assignment replaces the old binary squad test;
          * all unrelated status/position/availability filters still execute. */

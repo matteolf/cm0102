@@ -103,6 +103,11 @@ typedef struct {
  * so the hash of a 45 MB database runs once. */
 const SeasonKnownDb *seasons_db_identify(const char *folder);
 
+/* Warm persistent fingerprints during an explicit import. Checks installed Data,
+ * official data sets and already unpacked Databases only; never scans ZIPs or
+ * changes live season records. Returns the number of folders checked. */
+int seasons_db_preflight(char *report, size_t room);
+
 /* The row of the table with this name, or NULL. */
 const SeasonKnownDb *seasons_db_known(const char *name);
 
