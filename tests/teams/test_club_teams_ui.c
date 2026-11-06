@@ -8,7 +8,9 @@
 #include <stdlib.h>
 #include <stdio.h>
 int youth_tactics_ui_build(uint32_t c,unsigned t,unsigned m,int top,int own){(void)c;(void)t;(void)m;(void)top;(void)own;return 0;}
-int youth_tactics_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t data,int own){(void)c;(void)t;(void)id;(void)data;(void)own;return 0;}
+static uint32_t tactic_input;
+int youth_tactics_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t data,int own){(void)c;(void)t;(void)data;(void)own;tactic_input=id;return 1;}
+int youth_leagues_ui_build(uint32_t c,unsigned t,unsigned m,int top){(void)c;(void)t;(void)m;(void)top;return 0;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 static uint32_t slots[16],presses,shown,popups,capacity=64;static int managed=1;
 int club_team_move_guest(uint32_t c,uint32_t s,unsigned team) {return club_team_move(rd32(g_mem,c),rd32(g_mem,s),team,(int16_t)rd16(g_mem,s+0x18));}
@@ -52,5 +54,6 @@ int main(void)
  managed=0;build();assert(popups==0);assert(click(0x7d76,CLUB_U20)==1);
  unsigned t;assert(!club_team_assigned(7,13,&t));
  managed=1;build();wr32(g_mem,DATA+13*4,0);assert(click(0x7d76,CLUB_U20)==1);assert(!club_team_assigned(7,13,&t));
+ assert(click(0x7d8a,0)==1 && tactic_input==0x7d8a); /* Undo must reach the tactics handler */
  club_teams_reset();free(g_mem);puts("club teams UI: visible groups, move menus, age rejection, permissions, stale rows, held clicks and >50 pagination passed");
 }
