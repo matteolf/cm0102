@@ -27,6 +27,7 @@
  * proof: docs/research/2026-10-17-season-save-part.md. */
 #include "win.h"
 #include "season.h"
+#include "youth_leagues_runtime.h"
 #include "tier_a.h"
 #include "season_names.h"
 #include "season_change.h"
@@ -573,6 +574,7 @@ RT_WRAP(00828110, create_game)
         game_on = 1;
         season_change_new_game();
         if (!rt_unwinding) historical_intake_new_game();
+        if (!rt_unwinding) (void)youth_leagues_sync();
     }
 }
 

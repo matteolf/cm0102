@@ -1,4 +1,5 @@
 #include "win.h"
+#include "options.h"
 #include "club_teams.h"
 #include "youth_leagues.h"
 #include "youth_leagues_runtime.h"
@@ -10,6 +11,10 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
+static int creating;
+int season_change_is_creating(void){return creating;}
+int options_bool(OptionId id){(void)id;return 1;}
+int options_enum(OptionId id){(void)id;return 4;}
 static uint32_t clock_date,play_calls,play_value=UINT32_MAX;
 uint32_t youth_matches_today(void){return clock_date;}
 int youth_matches_play(const YouthFixture *f){(void)f;play_calls++;return YOUTH_MATCH_SHORT;}
@@ -37,6 +42,11 @@ int main(void)
  g_mem=calloc(1,0x1000000);assert(g_mem);wr32(g_mem,0xae23b4,CLUBS);wr32(g_mem,0xae235c,22);wr32(g_mem,0xae23a8,NATIONS);wr32(g_mem,0xae2350,2);
  wr32(g_mem,NATIONS,0);wr32(g_mem,NATIONS+0x122,1);wr16(g_mem,0xae2c92,2026);wr16(g_mem,0xae2c90,181);
  for(unsigned i=0;i<22;i++){uint32_t c=CLUBS+i*0x245;wr32(g_mem,c,i);wr32(g_mem,c+0x53,i<17?NATIONS:NATIONS+0x122);}
+ wr32(g_mem,0xae23d0,0x50000);wr32(g_mem,0xadadf8,1);wr32(g_mem,0xadadfc,0x60000);wr32(g_mem,0x60000,0x70000);
+ for(unsigned i=0;i<18;i++)wr32(g_mem,CLUBS+i*0x245+0x57,0x50000);
+ creating=1;assert(!youth_leagues_sync() && youth_leagues_count()==0);creating=0;
+ assert(youth_team_for_club(CLUBS,13)==CLUB_U14);
+ assert(youth_team_for_club(CLUBS+18*0x245,13)==CLUB_RESERVES);
  assert(youth_leagues_sync() && youth_leagues_count()==3 && youth_league_find(18)==YOUTH_NO_GROUP);
  assert(!youth_leagues_ui_build(CLUBS,CLUB_U20,0,100));
  assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==12 && names==24 && buttons==1);

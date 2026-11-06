@@ -2,10 +2,30 @@
 #include "youth_leagues.h"
 #include "youth_leagues_runtime.h"
 #include <stdlib.h>
+#include "options.h"
+#include "club_teams.h"
+#include "season_change.h"
+/* A live division object exists only after the league selection is built. */
+int youth_club_playable(unsigned club)
+{
+ uint32_t div=rd32(g_mem,club+0x57),base=rd32(g_mem,0xae23d0u);
+ uint32_t slots=rd32(g_mem,0xadadf8u),table=rd32(g_mem,0xadadfcu);
+ if(!div || !base || div<base || (div-base)%0x6bu || !table)return 0;
+ uint32_t id=rd32(g_mem,div);
+ return id<slots && rd32(g_mem,table+id*4)!=0;
+}
+unsigned youth_team_for_club(unsigned club,int age)
+{
+ if(!youth_club_playable(club))return CLUB_RESERVES;
+ unsigned n=(unsigned)options_enum(OPT_YOUTH_TEAMS),t=CLUB_RESERVES;
+ for(unsigned i=0;i<n && i<4;i++)if(club_team_eligible(CLUB_U20+i,age))t=CLUB_U20+i;
+ return t;
+}
 /* Playing clubs precede two national-team records per nation. Same database
  * boundary as roster_slots.c. Club nation +0x53: season_divisions.c evidence. */
 int youth_leagues_sync(void)
 {
+ if(season_change_is_creating() || !options_bool(OPT_YOUTH_LEAGUES) || !options_enum(OPT_YOUTH_TEAMS))return 0;
  unsigned year=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u);
  if(year<2 || year>32765 || day>=youth_date(year+1,1,1)-youth_date(year,1,1))return 0;
  unsigned season=day>=youth_date(year,7,1)-youth_date(year,1,1)?year:year-1;
@@ -17,8 +37,9 @@ int youth_leagues_sync(void)
  for(uint32_t i=0;i<n;i++){
   uint32_t c=base+i*0x245,np=rd32(g_mem,c+0x53);
   if(rd32(g_mem,c)!=i || np<nations || (np-nations)%0x122 || (np-nations)/0x122>=nn)continue;
+  if(!youth_club_playable(c))continue;
   uint32_t nation=rd32(g_mem,np);if(nation>=nn)continue;
   rows[count++]=(YouthEntrant){i,nation};
  }
- int ok=count && youth_leagues_begin(season,rows,count);free(rows);return ok;
+ int ok=youth_leagues_begin(season,rows,count);free(rows);return ok;
 }
