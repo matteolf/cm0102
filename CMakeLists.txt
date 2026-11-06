@@ -349,6 +349,25 @@ if(NOT WIN32)
         src/recomp_rt/win/historical_names.c src/recomp_rt/host/posix.c)
     target_include_directories(historical_names_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME historical_intake_names COMMAND historical_names_test)
+    # Exercise the actual file layer and load wrapper with original services
+    # doubled; discard unrelated Windows imports from these focused targets.
+    add_executable(historical_memory_files_test tests/intake/test_memory_files.c
+        src/recomp_rt/win/files.c src/recomp_rt/win/historical_names.c src/recomp_rt/host/posix.c)
+    target_include_directories(historical_memory_files_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_executable(historical_load_order_test tests/intake/test_load_order.c
+        src/recomp_rt/win/season.c src/recomp_rt/win/roster_slots.c src/recomp_rt/roster_rebuild.c)
+    target_include_directories(historical_load_order_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    foreach(intake_regression historical_memory_files_test historical_load_order_test)
+        target_compile_options(${intake_regression} PRIVATE -ffunction-sections -fdata-sections)
+        if(APPLE)
+            target_link_options(${intake_regression} PRIVATE "LINKER:-dead_strip")
+        else()
+            target_link_options(${intake_regression} PRIVATE "LINKER:--gc-sections")
+        endif()
+    endforeach()
+    add_test(NAME historical_memory_files COMMAND historical_memory_files_test)
+    add_test(NAME historical_load_order COMMAND historical_load_order_test)
+    add_test(NAME historical_load_order_code_off COMMAND historical_load_order_test --season-code-off)
     # The key competition check of a load (0.6.1 item 10): the names of the player's cm0102.exe and its Data.
     add_executable(season_load_check_test tests/seasons/test_season_load_check.c
         src/recomp_rt/win/season_load_check.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c)

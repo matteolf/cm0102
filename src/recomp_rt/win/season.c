@@ -529,7 +529,6 @@ static void roster_load_game_body(void)
     if (cpu.eax) {
         game_on = 1;
         season_change_loaded();
-        if (!rt_unwinding) historical_intake_loaded();
     } else {                                    /* a failed load: back to the values of a new game */
         rt_season_year = (uint32_t)new_year;
         rules_now = 0;
@@ -547,6 +546,9 @@ RT_WRAP(0082a9c0, load_game)
     roster_load_game_body();
     rt_club_roster_freeze(0);
     rt_club_roster_reset();
+    /* Intake can grow an already full roster. It must run after the fixed
+     * cache used during load has been unfrozen and discarded. */
+    if (!rt_unwinding && cpu.eax) historical_intake_loaded();
 }
 
 void o_00828110(void);
