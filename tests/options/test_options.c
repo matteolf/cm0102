@@ -328,6 +328,9 @@ int main(void)
             CHECK(options_set(oid, "  /Users/me/My Saves ") == 1 && !strcmp(options_string(oid), "/Users/me/My Saves"));
         } else if (!strcmp(options_name(oid), "database")) {
             CHECK(options_set(oid, "folder:Mixed Case") == 1 && options_enum(oid) == DATABASE_CUSTOM);
+        } else if (oid == OPT_YOUTH_TEAMS) {
+            CHECK(options_set(oid, "2") == 1 && options_enum(oid) == 2);
+            CHECK(options_set(oid, "5") == 0);
         } else if (!strcmp(options_name(oid), "season")) {
             CHECK(options_set(oid, "2025/26") == 1 && options_enum(oid) == 24);
         } else {

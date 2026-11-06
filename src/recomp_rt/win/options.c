@@ -19,6 +19,10 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_YOUTH_TEAMS] = {"youth_teams", KIND_ENUM, "4", "0|1|2|3|4",
+        "youth_teams = Number of Under categories for playable clubs: U20, U18, U16, U14. Reserves always remain available."},
+    [OPT_YOUTH_LEAGUES] = {"youth_leagues", KIND_SWITCH, "on", NULL,
+        "youth_leagues = Enable youth matches for playable clubs after game creation."},
     [OPT_THREE_COLUMN_SQUADS] = {"three_column_squads", KIND_SWITCH, "on", NULL,
         "three_column_squads = on uses three player groups in the original General squad view. off restores two groups. All detailed views keep their original data."},
     [OPT_FULLSCREEN] = {"fullscreen", KIND_SWITCH, "on", NULL,

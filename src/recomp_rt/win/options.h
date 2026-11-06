@@ -44,6 +44,8 @@ typedef enum {
     OPT_STARTER_YOUTH_OFFERS,
     OPT_FULLSCREEN,            /* switch, on: use the monitor desktop resolution */
     OPT_THREE_COLUMN_SQUADS,   /* switch, on: three original General squad groups */
+    OPT_YOUTH_TEAMS,
+    OPT_YOUTH_LEAGUES,
     OPT_COUNT
 } OptionId;
 

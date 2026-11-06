@@ -14,6 +14,8 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
+/* Isolated intake test: model a playable club with all four categories. */
+unsigned youth_team_for_club(unsigned club,int age){(void)club;return age<14?CLUB_U14:age<16?CLUB_U16:age<18?CLUB_U18:age<20?CLUB_U20:CLUB_RESERVES;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;uint32_t rt_historical_spare=1325,rt_historical_kept;
 char win_game_dir[1024];
 #define STAFF_BASE 0x1100000u

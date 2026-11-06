@@ -3,6 +3,7 @@
  * the original's detached fixture convention; native fixture identity/results
  * stay in youth_leagues. No senior fixture manager/result apply is invoked. */
 #include "win.h"
+#include "options.h"
 #include "club_teams.h"
 #include "youth_tactics.h"
 #include "youth_runtime.h"
@@ -237,7 +238,7 @@ void youth_matches_day(void)
  uint32_t today=youth_matches_today();if(today==UINT32_MAX || today%7!=5)return;
  for(uint32_t g=0;g<youth_leagues_count() && !rt_unwinding;g++){
   const YouthLeague *l=youth_league(g);uint8_t busy[4][16]={{0}};
-  for(unsigned t=CLUB_U20;t<CLUB_TEAMS && !rt_unwinding;t++)for(unsigned r=0;r<youth_league_rounds(g) && !rt_unwinding;r++)for(unsigned p=0;p<(l->count+1)/2 && !rt_unwinding;p++){
+  for(unsigned t=CLUB_U20;t<CLUB_U20+(unsigned)options_enum(OPT_YOUTH_TEAMS) && t<CLUB_TEAMS && !rt_unwinding;t++)for(unsigned r=0;r<youth_league_rounds(g) && !rt_unwinding;r++)for(unsigned p=0;p<(l->count+1)/2 && !rt_unwinding;p++){
    YouthFixture f;if(!youth_league_fixture(g,t,r,p,&f) || f.played || f.date>today)continue;
    unsigned h=0,a=0;while(h<l->count && l->clubs[h]!=f.home)h++;while(a<l->count && l->clubs[a]!=f.away)a++;
    if(h==l->count || a==l->count || busy[t-CLUB_U20][h] || busy[t-CLUB_U20][a])continue;

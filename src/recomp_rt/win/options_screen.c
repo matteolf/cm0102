@@ -104,7 +104,7 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 #define ROWS 9
 #define TEXT_SIZE 0x200u
 
-typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH } RowKind;
+typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH } RowKind;
 
 typedef struct {
     int tab;                        /* 1 Graphics, 2 Game */
@@ -115,6 +115,8 @@ typedef struct {
 } Row;
 
 static const Row rows[] = {
+    {4, OPT_YOUTH_TEAMS, ROW_YOUTH, "Under teams", "Playable clubs only"},
+    {4, OPT_YOUTH_LEAGUES, ROW_SWITCH, "Youth leagues", "After game creation"},
     {1, OPT_DISPLAY, ROW_DISPLAY, "Display mode", "Applies at the next start"},
     {1, OPT_SHARP_PICTURE, ROW_SWITCH, "Sharp picture", ""},
     {1, OPT_REMEMBER_WINDOW, ROW_SWITCH, "Remember window", ""},
@@ -281,7 +283,7 @@ static int open_save_folder(const char *dir)
 static int current_index(const Row *r)
 {
     if (r->kind == ROW_SWITCH) return options_bool(r->id) ? 0 : 1;
-    if (r->kind == ROW_DISPLAY) return options_enum(r->id);
+    if (r->kind == ROW_DISPLAY || r->kind == ROW_YOUTH) return options_enum(r->id);
     return 0;
 }
 
@@ -342,12 +344,14 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
         return;
     }
     int cur = current_index(r);
-    int count = r->kind == ROW_DISPLAY ? 3 : 2;
-    const uint8_t *weights = count == 3 ? weights_display : weights_two;
+    int count = r->kind == ROW_YOUTH ? 5 : r->kind == ROW_DISPLAY ? 3 : 2;
+    static const uint8_t weights_youth[] = {30,9,9,9,9,9,45};
+    static const char *const youth_words[] = {"0","1","2","3","4"};
+    const uint8_t *weights = count == 5 ? weights_youth : count == 3 ? weights_display : weights_two;
     int a = area(ROW_X1, y1, ROW_X2, y2, count + 2, weights, 1, 0);
     plain(a, 0, r->label, 3, light);
     for (int i = 0; i < count; i++) {
-        const char *s = r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
+        const char *s = r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
         if (i == cur) current(a, i + 1, s);
         else choice(a, i + 1, s, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
     }
@@ -361,7 +365,7 @@ static void options_build(void)
 {
     if (!scratch) scratch = rt_alloc_zero(TEXT_SIZE + 16);
     int tab = (int)node_slot(0);
-    if (tab < 1 || tab > 3) {
+    if (tab < 1 || tab > 4) {
         tab = 1;
         set_slot(0, 1);
     }
@@ -379,9 +383,9 @@ static void options_build(void)
     box_text(490, 115, 724, 135, 1, 0, 1, 1, light, "Changes save at once to settings.txt");
 
     /* The tabs: the open tab as a framed label, the other as a button. */
-    int t = area(165, 142, 724, 168, 3, NULL, 1, 0);
-    static const char *const tab_names[3] = {"Graphics", "Game", "Starter Kit"};
-    for (int i = 1; i <= 3; i++) {
+    int t = area(165, 142, 724, 168, 4, NULL, 1, 0);
+    static const char *const tab_names[4] = {"Graphics", "Game", "Starter Kit", "Youth"};
+    for (int i = 1; i <= 4; i++) {
         if (i == tab) current(t, i - 1, tab_names[i - 1]);
         else choice(t, i - 1, tab_names[i - 1], TAB_ID, (uint32_t)i, green);
     }
@@ -446,6 +450,8 @@ static void apply(const Row *r, int index, int value)
     const char *word = NULL;
     if (r->kind == ROW_SWITCH && value < 2) word = switch_word[value];
     if (r->kind == ROW_DISPLAY && value < 3) word = display_word[value];
+    static const char *const youth_words[] = {"0","1","2","3","4"};
+    if (r->kind == ROW_YOUTH && value >= 0 && value < 5) word = youth_words[value];
     if (!word) return;
     char old[1100];
     snprintf(old, sizeof old, "%s", options_string(r->id));
@@ -479,7 +485,7 @@ static void options_input(void)
         uint32_t id = (uint16_t)rd32(g_mem, at), data = rd32(g_mem, at + 0x40);
         if (id == CLOSE_ID) {
             r = CLOSE;
-        } else if (id == TAB_ID && data >= 1 && data <= 3) {
+        } else if (id == TAB_ID && data >= 1 && data <= 4) {
             set_slot(0, data);
             r = REBUILD;
         } else if (id == VALUE_ID && data / 16 < (uint32_t)ROW_COUNT) {

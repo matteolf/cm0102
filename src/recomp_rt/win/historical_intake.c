@@ -7,6 +7,7 @@
 #include "player_import.h"
 #include "intake_ledger.h"
 #include "club_teams.h"
+#include "youth_leagues_runtime.h"
 #include "roster_slots.h"
 #include "season.h"
 #include "season_change.h"
@@ -201,7 +202,7 @@ static int born_age(const uint8_t *r,int year,int today,int *birth_day)
  if(d>month_days(year,m))d=month_days(year,m);
  return year-by-(today<doy(year,m,d));
 }
-static unsigned team_for(int age){return age<14?CLUB_U14:age<16?CLUB_U16:age<18?CLUB_U18:age<20?CLUB_U20:CLUB_RESERVES;}
+
 static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,int birth_day)
 {
  uint32_t first=map_get(names,(char *)r+32),last=map_get(names+1,(char *)r+84),common=r[136]?map_get(names+2,(char *)r+136):0;
@@ -244,7 +245,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
    * report a failed placement. Name matching prevents another person next year. */
   if(contract||rd32(g_mem,s+0x39)){fprintf(stderr,"recomp: historical intake: incomplete placement of staff %u\n",id);return 0;}goto rollback;
  }
- if(!club_team_move(rd32(g_mem,club),id,team_for(age),age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
+ if(!club_team_move(rd32(g_mem,club),id,youth_team_for_club(club,age),age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
  return 1;
 rollback:
  memcpy(g_mem+s,old_staff,110);memcpy(g_mem+state,old_state,79);memcpy(g_mem+pdata,old_player,70);wr32(g_mem,PLAYER_N,pn);staff_cursor=id;return 0;
