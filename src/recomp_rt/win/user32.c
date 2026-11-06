@@ -1,7 +1,7 @@
 /* USER32 over SDL: the window, the message queue fed from SDL events, the window procedure call
  * (DispatchMessageA calls the original's 0x68d630), cursors and the message box. Also the screen:
  * the SDL window shows the primary DirectDraw surface (ddraw.c) as an RGB565 texture of the screen size
- * (rt_screen_w x rt_screen_h). The picture keeps its shape in a window of any size.
+ * (rt_screen_w x rt_screen_h). A window keeps the shape; full screen fills the desktop.
  *
  * For runs without a person: RECOMP_SCRIPT holds steps "<ms> <action> [args]" separated by ';', with
  * the time since the window opened. Actions: move x y, down x y, up x y, click x y (down, then up 100 ms
@@ -21,6 +21,7 @@
 #include "options.h"
 #include "winfit.h"
 #include "winscale.h"
+#include "winpresent.h"
 
 #include <SDL.h>
 #include <stdlib.h>
@@ -85,12 +86,21 @@ static void post_mouse(uint32_t msg, int x, int y)
     post(msg, (uint32_t)buttons, mouse_lparam());
 }
 
-/* The scaling of the picture to the window (winscale.h). SDL_RenderSetLogicalSize keeps the shape, with
- * bars at the sides or at the top and bottom only where the shape of the window differs, and maps the
- * mouse back to the picture. The picture fills the window at any size, up or down. With the option
- * sharp_picture, a fit above 1 goes through the work texture: the picture is drawn into it with nearest
- * pixels at a whole number of times its size (work_k), and the work texture goes to the window with
- * linear filtering. Otherwise the picture goes to the window with linear filtering. */
+/* A window keeps the picture's aspect ratio. Full screen stretches the complete
+ * picture over the entire desktop, including when an existing settings file
+ * chooses Classic or Widescreen. No crop and no aspect-ratio bars. SDL logical
+ * mouse conversion is disabled only in full screen; map those events below. */
+static int picture_fills_desktop(void)
+{return window && (SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN)!=0;}
+static void picture_view(void)
+{winpresent_view(renderer,(int)rt_screen_w,(int)rt_screen_h,picture_fills_desktop());}
+static void picture_mouse(int *x,int *y)
+{
+    if(!picture_fills_desktop())return; /* SDL already converted windowed events */
+    int w=0,h=0;SDL_GetWindowSize(window,&w,&h);
+    *x=winscale_mouse_axis(*x,w,(int)rt_screen_w);
+    *y=winscale_mouse_axis(*y,h,(int)rt_screen_h);
+}
 static SDL_Texture *work;
 static int work_k = 1, work_failed_k;             /* work_failed_k: a size that SDL could not make */
 
@@ -98,11 +108,12 @@ static void update_scaling(void)
 {
     if (!renderer || !texture) return;
     SDL_RenderSetIntegerScale(renderer, SDL_FALSE);
+    picture_view();
     int ow = 0, oh = 0, k = 1;
     SDL_RendererInfo ri;
     if (SDL_GetRendererInfo(renderer, &ri)) ri.max_texture_width = ri.max_texture_height = 0;
     if (options_bool(OPT_SHARP_PICTURE) && !SDL_GetRendererOutputSize(renderer, &ow, &oh))
-        k = winscale_work(ow, oh, (int)rt_screen_w, (int)rt_screen_h, ri.max_texture_width, ri.max_texture_height);
+        k = winscale_work_mode(ow, oh, (int)rt_screen_w, (int)rt_screen_h, ri.max_texture_width, ri.max_texture_height, picture_fills_desktop());
     if (k != work_k || (k > 1 && !work)) {
         if (work) SDL_DestroyTexture(work);
         work = NULL;
@@ -127,6 +138,8 @@ void win_picture_way(char *out, size_t n)
 {
     if (work) snprintf(out, n, "sharp: %d times with nearest pixels, then linear", work_k);
     else snprintf(out, n, "linear");
+    size_t used=strlen(out);
+    if(used<n)snprintf(out+used,n-used,"; %s",picture_fills_desktop()?"full desktop, independent X/Y scale":"window, preserve aspect ratio");
 }
 
 /* The option sharp_picture changed in the options box (options_screen.c): at once. */
@@ -375,7 +388,7 @@ void win_video_init(void)
     renderer = SDL_CreateRenderer(window, -1, 0);
     if (!renderer) renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
     if (!renderer) rt_fatal("SDL_CreateRenderer: %s", SDL_GetError());
-    SDL_RenderSetLogicalSize(renderer, (int)rt_screen_w, (int)rt_screen_h);
+    picture_view();
     texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGB565, SDL_TEXTUREACCESS_STREAMING,
                                 (int)rt_screen_w, (int)rt_screen_h);
     if (!texture) rt_fatal("SDL_CreateTexture: %s", SDL_GetError());
@@ -393,19 +406,22 @@ static int draw_frame(void)
 {
     uint32_t px = win_primary_pixels();
     if (!renderer || !px) return 0;
+    picture_view();
     SDL_UpdateTexture(texture, NULL, g_mem + px, (int)rt_screen_w * 2);
+    SDL_Rect picture = {0,0,(int)rt_screen_w,(int)rt_screen_h};
     if (work && !SDL_SetRenderTarget(renderer, work)) {
         /* The target has the size of the work texture and scale 1; SDL gives back the window's view after. */
         SDL_RenderCopy(renderer, texture, NULL, NULL);
         SDL_RenderSetScale(renderer, (float)work_k, (float)work_k);
         names_draw(renderer);
         SDL_SetRenderTarget(renderer, NULL);
+        picture_view();
         SDL_RenderClear(renderer);
-        SDL_RenderCopy(renderer, work, NULL, NULL);
+        SDL_RenderCopy(renderer, work, NULL, &picture);
     } else {
         if (work) SDL_SetTextureScaleMode(texture, SDL_ScaleModeLinear);   /* the target failed: no uneven letters */
         SDL_RenderClear(renderer);
-        SDL_RenderCopy(renderer, texture, NULL, NULL);
+        SDL_RenderCopy(renderer, texture, NULL, &picture);
         names_draw(renderer);
     }
     return 1;
@@ -448,10 +464,10 @@ static void shot_window(const char *path)
     if (!renderer || SDL_GetRendererOutputSize(renderer, &w, &h) || !draw_frame()) return;
     SDL_Surface *s = SDL_CreateRGBSurfaceWithFormat(0, w, h, 24, SDL_PIXELFORMAT_RGB24);
     if (!s) return;
-    /* The read covers the whole output, with the bars: the logical size is off for it. */
+    /* Read the entire physical output, then restore the current presentation. */
     SDL_RenderSetLogicalSize(renderer, 0, 0);
     int bad = SDL_RenderReadPixels(renderer, NULL, SDL_PIXELFORMAT_RGB24, s->pixels, s->pitch);
-    SDL_RenderSetLogicalSize(renderer, (int)rt_screen_w, (int)rt_screen_h);
+    picture_view();
     if (bad || SDL_SaveBMP(s, path)) fprintf(stderr, "recomp: cannot save %s: %s\n", path, SDL_GetError());
     else fprintf(stderr, "recomp: window (%dx%d) saved to %s\n", w, h, path);
     SDL_FreeSurface(s);
@@ -742,11 +758,13 @@ static void handle_event(SDL_Event *e)
         SDL_Quit();
         exit(0);
     case SDL_MOUSEMOTION:
+        picture_mouse(&e->motion.x,&e->motion.y);
         if (key_click.on) { key_click.real_x = e->motion.x; key_click.real_y = e->motion.y; break; }
         post_mouse(WM_MOUSEMOVE, e->motion.x, e->motion.y);
         break;
     case SDL_MOUSEBUTTONDOWN:
     case SDL_MOUSEBUTTONUP: {
+        picture_mouse(&e->button.x,&e->button.y);
         int down = e->type == SDL_MOUSEBUTTONDOWN;
         if (e->button.button == SDL_BUTTON_X1) {
             if (down) shortcut_key(SDLK_AC_BACK, 0);

@@ -1,8 +1,8 @@
 /* The scaling of the picture to the window (user32.c, 0.6.0 picture fill, spec
  * docs/specs/2026-10-21-picture-fill-spec.md).
  *
- * The picture fills the window at any size, up or down, and keeps its shape. Bars show only where the
- * shape of the window differs from the shape of the picture.
+ * A window keeps the picture shape. Full screen fills the complete desktop
+ * with independent X/Y scaling (winpresent.c), without bars or cropping.
  *
  * With the option sharp_picture ("sharp bilinear"), the game first draws its picture with nearest pixels
  * into a work texture of a whole number of times its size: the smallest whole number that is at least the
@@ -57,14 +57,31 @@ static inline double winscale_fit(int out_w, int out_h, int pic_w, int pic_h)
 
 /* The whole number for the work texture: 1 means no work texture. max_w x max_h: the largest texture of
  * the renderer (0: no limit). A fit just above a whole number, for example 2.0001, counts as that number. */
-static inline int winscale_work(int out_w, int out_h, int pic_w, int pic_h, int max_w, int max_h)
+static inline int winscale_work_mode(int out_w, int out_h, int pic_w, int pic_h, int max_w, int max_h, int fill)
 {
     double fit = winscale_fit(out_w, out_h, pic_w, pic_h);
+    if(fill && out_w>0 && out_h>0 && pic_w>0 && pic_h>0){
+        fit=(double)out_w/pic_w;
+        if((double)out_h/pic_h>fit)fit=(double)out_h/pic_h;
+    }
     int k = (int)fit;
     if (fit - k > 0.001) k++;
     if (k < 1) k = 1;
     while (k > 1 && ((max_w > 0 && pic_w * k > max_w) || (max_h > 0 && pic_h * k > max_h))) k--;
     return k;
+}
+
+static inline int winscale_work(int ow,int oh,int pw,int ph,int mw,int mh)
+{return winscale_work_mode(ow,oh,pw,ph,mw,mh,0);}
+
+/* SDL events use window coordinates (points), not high-DPI output pixels.
+ * Use independent axes to agree with the full-desktop image. */
+static inline int winscale_mouse_axis(int value,int window_size,int picture_size)
+{
+    if(window_size<=0 || picture_size<=0)return value;
+    if(value<=0)return 0;
+    if(value>=window_size)return picture_size-1;
+    return (int)((int64_t)value*picture_size/window_size);
 }
 
 /* Full screen with a change of the screen to 800x600, as the original does: only in classic mode, and only
