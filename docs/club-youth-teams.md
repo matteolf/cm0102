@@ -34,7 +34,7 @@ Schedules are implicit rather than millions of separately allocated fixtures. On
 
 The original daily season pass (`0x5d5ae0`, documented in season_change.h) synchronizes the native youth season; July starts a new calendar and clears current-season results. Current-season state persists across reloads. Previous youth-season history is not archived yet.
 
-**Original-engine dispatch is now implemented but not yet verified in a real game.** Due calendar fixtures have a Play action for the managed club, and the end-of-day pass attempts due matches on Saturdays. Both squads must already have eleven real eligible assigned players. Complete manual XIs are preserved; incomplete XIs are repicked within the youth category. There is no automatic AI squad population or generated intake yet, so empty AI teams keep their fixtures pending. The dispatcher requests full simulation, rejects quick fallback and records only completed results. Late fixtures record their actual date and cannot give the same club/category two games on one day, including after reload.
+**Original-engine dispatch is now implemented but not yet verified in a real game.** Due calendar fixtures have a Play action for the managed club, and the end-of-day pass attempts due matches on Saturdays. Both squads must already have eleven real eligible assigned players. Complete manual XIs are preserved; incomplete XIs are repicked within the youth category. Historical intake now assigns missing real players from the season catalogue to their age squads each July; it does not automatically redistribute existing players or guarantee eleven players for every AI youth team. Incomplete AI teams keep their fixtures pending. The dispatcher requests full simulation, rejects quick fallback and records only completed results. Late fixtures record their actual date and cannot give the same club/category two games on one day, including after reload.
 
 Temporary legacy/extended roster views and guarded placement keep the original's initial selection and later substitutions within the approved match squads. Fixtures are not inserted into the senior fixture manager. See [youth-match-engine.md](youth-match-engine.md) for original addresses, isolation, failure behaviour and outstanding validation.
 
@@ -54,9 +54,9 @@ Assignments use the versioned, checksummed `BOSYOUTH` suffix in `bosman_season.d
 
 ## Outstanding work
 
-Historical real-player intake now has an [offline multi-archive catalogue and dated plan](historical-player-intake.md). It scans all season ZIPs, identifies people once, prefers their first documented career club with current-club fallback, and plans a July intake from age 12 into Under 14. This is not yet connected to the original regen lifecycle or the live world, so it does not automatically populate these squads.
+[Historical real-player intake](historical-player-intake.md) now connects the multi-archive catalogue to the original regen and contract lifecycle, with July admission from age 12, age-squad assignment and a persistent save ledger. A new game reserves its complete name/staff capacity. Original-engine Windows validation remains outstanding.
 
-Real-game validation of the original-engine dispatcher and substitutions; automatic AI youth squad population and intake; connection to all original competition/tactical commands; complete post-match player effects, appearances/discipline, match reports and historical season rollover. Current calendars/tables, experimental dispatch, completed-result recording and July schedule rollover are implemented. No synthetic results replace original simulation.
+Real-game validation of the original-engine dispatcher and substitutions; complete AI youth squad population; connection to all original competition/tactical commands; complete post-match player effects, appearances/discipline, match reports and historical season rollover. Current calendars/tables, experimental dispatch, completed-result recording and July schedule rollover are implemented. No synthetic results replace original simulation.
 
 Full Windows compilation and in-game save/load, transfer, linked B-club and match tests are also outstanding.
 

@@ -14,6 +14,7 @@ import tempfile
 import unittest
 from unittest import mock
 import zipfile
+import zlib
 
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('intake_catalog',ROOT/'tools/intake/catalog.py')
@@ -158,6 +159,37 @@ class CatalogTests(unittest.TestCase):
         catalog.scan(db,{'snapshot':'2003-10-01','season':2003,'birth_shift':0,'history_shift':0},1,con)
         self.assertEqual(con.execute('select count(*) from observations').fetchone()[0],1)
         self.assertEqual(con.execute('select count(*) from issues').fetchone()[0],1);con.close()
+    def test_runtime_export_identity_dates_payload_and_checksum(self):
+        self.add('October 2003',[{'first':'Liónel','last':'Messi','year':1987,'history':[(2002,0)],'ability_marker':17},
+                                {'first':'Year','last':'Only','year':1990,'day':0,'history':[(2002,0)]},
+                                {'first':'No','last':'Date','year':0}],2003)
+        source,_=self.build();output=self.root/'historical-intake.bin'
+        result=catalog.export_runtime(source,output)
+        self.assertEqual((result['players'],result['rejected']),(2,[]))
+        raw=output.read_bytes();magic,version,count,size,crc=struct.unpack_from('<8s4I',raw)
+        self.assertEqual((magic,version,count,size),(b'BOSINPK1',1,2,432))
+        self.assertEqual(len(raw),24+count*size);self.assertEqual(zlib.crc32(raw[24:]),crc)
+        records=[raw[24+i*432:24+(i+1)*432] for i in range(count)]
+        by_name={r[32:84].split(b'\0')[0].decode('cp1252'):r for r in records}
+        messi=by_name['Liónel'];self.assertEqual(messi[84:136].split(b'\0')[0],b'Messi')
+        self.assertEqual(struct.unpack_from('<HHI',messi,188),(1987,174,0))
+        self.assertEqual(messi[196:248].split(b'\0')[0],b'F.C. Barcelona')
+        self.assertEqual(messi[352+20],17);self.assertEqual(messi[422:],b'\0'*10)
+        year_only=by_name['Year'];self.assertEqual(struct.unpack_from('<HHI',year_only,188),(1990,364,1))
+        expected=hashlib.sha256(('historical-player-v1\0'+catalog.person_key('Liónel','Messi')).encode()).digest()
+        self.assertEqual(messi[:32],expected)
+        catalogue_bytes=source.read_bytes();catalog.export_runtime(source,output)
+        self.assertEqual(output.read_bytes(),raw);self.assertEqual(source.read_bytes(),catalogue_bytes)
+        self.assertTrue(output.with_suffix('.bin.report.json').is_file())
+    def test_runtime_export_rejects_bad_records_without_corrupting_pack(self):
+        self.add('October 2003',[{'first':'Valid','last':'Person','year':1987,'history':[(2002,0)]},
+                                {'first':'Invalid','last':'Person','year':1987,'history':[(2002,0)]}],2003)
+        source,_=self.build();con=sqlite3.connect(source)
+        con.execute("update players set first_name=? where name_key='invalid|person'",('x'*52,));con.commit();con.close()
+        output=self.root/'historical-intake.bin';report=catalog.export_runtime(source,output)
+        self.assertEqual(report['players'],1);self.assertEqual(report['rejected'][0]['error'],'invalid_first_name')
+        raw=output.read_bytes();self.assertEqual(len(raw),456)
+        with self.assertRaises(ValueError):catalog.export_runtime(source,self.root/'staff.dat')
     @unittest.skipUnless(os.environ.get('CM0102_INTAKE_SAMPLE_ZIP'),'optional original-format archive')
     def test_uploaded_real_archive(self):
         source=Path(os.environ['CM0102_INTAKE_SAMPLE_ZIP'])

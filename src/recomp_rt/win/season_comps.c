@@ -1,3 +1,4 @@
+#include "historical_intake.h"
 /* New competitions (0.6.0; season_comps.h, design docs/research/2026-10-18-new-comps.md). */
 #include "win.h"
 #include "season.h"
@@ -706,6 +707,7 @@ RT_WRAP(00528540, database_load)
 /* The id pass of the records (called at 0x52d1aa in the load, and by the writer at each save). */
 RT_WRAP(005315a0, database_id_pass)
 {
+    historical_intake_before_id_pass();
     if (loading_files && !grown) {
         grown = 1;
         Cpu saved = cpu;

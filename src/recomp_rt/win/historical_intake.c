@@ -1,0 +1,250 @@
+/* Historical people enter through the original regen and contract lifecycle.
+ * Evidence: docs/historical-player-intake.md; original 0x7abac0 / 0x7a6f10.
+ * No live table is rebased. The loader reserves canonical names and blank rows. */
+#include "historical_intake.h"
+#include "historical_capacity.h"
+#include "historical_names.h"
+#include "intake_ledger.h"
+#include "club_teams.h"
+#include "roster_slots.h"
+#include "season.h"
+#include "season_change.h"
+#include "win.h"
+#include "../host.h"
+#include <stdlib.h>
+
+#define ROW 432u
+#define LIMIT 400000u
+#define STAFF 0xae23bcu
+#define STAFF_N 0xae2364u
+#define PLAYER 0xae23c4u
+#define PLAYER_N 0xae236cu
+#define STATES 0xae2d0cu
+#define REGEN 0xb7434cu
+#define CONTRACTS 0xae1050u
+#define DATE 0xae2c90u
+typedef struct {char *key;uint32_t value;} Key;
+typedef struct {Key *rows;size_t mask;} Map;
+static uint8_t *pack;
+static uint32_t count,player_end,staff_cursor;
+static int attempted,regenerating,last_year,last_day=-1,preparing_data;
+static Map present,names[3],clubs,nations;
+
+static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
+static unsigned get16(const uint8_t *p){return p[0]|(unsigned)p[1]<<8;}
+static uint32_t crc32(const uint8_t *p,size_t n){uint32_t c=~0u;while(n--){c^=*p++;for(int i=0;i<8;i++)c=(c>>1)^(0xedb88320u&-(c&1u));}return ~c;}
+static int leap(int y){return y%4==0&&(y%100!=0||y%400==0);}
+static int month_days(int y,int m){static const int d[]={31,28,31,30,31,30,31,31,30,31,30,31};return d[m-1]+(m==2&&leap(y));}
+static int doy(int y,int m,int d){for(int i=1;i<m;i++)d+=month_days(y,i);return d-1;}
+static void month_day(int y,int day,int *m,int *d){*m=1;while(*m<12&&day>=month_days(y,*m)){day-=month_days(y,*m);++*m;}*d=day+1;}
+static void date_set(uint32_t at,int y,int day){wr16(g_mem,at,day);wr16(g_mem,at+2,y);wr32(g_mem,at+4,leap(y));}
+/* Same case/accent/punctuation treatment for catalogue text and live CP1252 names.
+ * Stable catalogue identities themselves remain the exporter's SHA-256 values. */
+static void normalize(char *out,const char *in)
+{
+ size_t n=0;for(const unsigned char *p=(const unsigned char *)in;*p&&n<204;p++){
+  unsigned c=*p;if(c>='A'&&c<='Z')c+=32;
+  if(c>=0xc0&&c<=0xc5)c='a';else if(c>=0xe0&&c<=0xe5)c='a';
+  else if(c==0xc7||c==0xe7)c='c';else if((c>=0xc8&&c<=0xcb)||(c>=0xe8&&c<=0xeb))c='e';
+  else if((c>=0xcc&&c<=0xcf)||(c>=0xec&&c<=0xef))c='i';else if(c==0xd1||c==0xf1)c='n';
+  else if((c>=0xd2&&c<=0xd6)||(c>=0xf2&&c<=0xf6))c='o';
+  else if((c>=0xd9&&c<=0xdc)||(c>=0xf9&&c<=0xfc))c='u';
+  else if(c==0xdd||c==0xfd||c==0xff||c==0x9f)c='y';else if(c==0x8a||c==0x9a)c='s';
+  else if(c==0x8e||c==0x9e)c='z';else if(c==0xdf){out[n++]='s';c='s';}
+  else if(c==0xc6)c=0xe6;else if(c==0xd0)c=0xf0;else if(c==0xd8)c=0xf8;else if(c==0xde)c=0xfe;else if(c==0x8c)c=0x9c;
+  else if(c==0xaa)c='a';else if(c==0xba)c='o';else if(c==0xb2)c='2';else if(c==0xb3)c='3';else if(c==0xb9)c='1';
+  if((c>='a'&&c<='z')||(c>='0'&&c<='9')||c==0xe6||c==0xf0||c==0xf8||c==0xfe||c==0x9c||c==0x83||c==0xb5)out[n++]=(char)c;
+ }out[n]=0;
+}
+static void pair_key(char out[416],const char *a,const char *b){char x[208],y[208];normalize(x,a);normalize(y,b);snprintf(out,416,"%s|%s",x,y);}
+static uint32_t hash(const char *s){uint32_t h=2166136261u;while(*s)h=(h^(uint8_t)*s++)*16777619u;return h;}
+static void map_free(Map *m){if(m->rows){for(size_t i=0;i<=m->mask;i++)free(m->rows[i].key);free(m->rows);}memset(m,0,sizeof *m);}
+static int map_init(Map *m,size_t n){map_free(m);size_t cap=16;while(cap<n*2+1)cap*=2;m->rows=calloc(cap,sizeof *m->rows);m->mask=cap-1;return m->rows!=NULL;}
+static int map_put(Map *m,const char *key,uint32_t value)
+{
+ if(!m->rows||!*key)return 0;
+ size_t i=hash(key)&m->mask;
+ while(m->rows[i].key){if(!strcmp(m->rows[i].key,key)){if(m->rows[i].value!=value)m->rows[i].value=UINT32_MAX;return 1;}i=(i+1)&m->mask;}
+ size_t n=strlen(key)+1;m->rows[i].key=malloc(n);if(!m->rows[i].key)return 0;memcpy(m->rows[i].key,key,n);m->rows[i].value=value;return 1;
+}
+static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_t i=hash(key)&m->mask;while(m->rows[i].key){if(!strcmp(m->rows[i].key,key))return m->rows[i].value;i=(i+1)&m->mask;}return 0;}
+static int string_at(uint32_t p){return p && p < 0xef000000u-51u && memchr(g_mem+p,0,51)!=NULL;}
+static int load_pack(void)
+{
+ if(attempted)return pack!=NULL;
+ attempted=1;
+ const char *off=getenv("RECOMP_HISTORICAL_INTAKE");if(off&&!strcmp(off,"off"))return 0;
+ char path[1600];const char *override=getenv("RECOMP_INTAKE_PACK");
+ if(override&&*override)snprintf(path,sizeof path,"%s",override);else snprintf(path,sizeof path,"%s/Seasons/historical-intake.bin",win_game_dir);
+ FILE *f=host_fopen(path,"rb");if(!f){fprintf(stderr,"recomp: historical intake: no player pack at %s\n",path);return 0;}
+ uint8_t h[24];if(fread(h,1,24,f)!=24||memcmp(h,"BOSINPK1",8)||get32(h+8)!=1||get32(h+16)!=ROW||get32(h+12)>LIMIT)goto bad;
+ uint32_t n=get32(h+12);size_t bytes=(size_t)n*ROW;uint8_t *p=malloc(bytes?bytes:1);if(!p)goto bad;
+ if(fread(p,1,bytes,f)!=bytes||fgetc(f)!=EOF||crc32(p,bytes)!=get32(h+20)){free(p);goto bad;}
+ for(uint32_t i=0;i<n;i++){
+  uint8_t *r=p+i*ROW;unsigned year=get16(r+188),day=get16(r+190);uint8_t any=0;for(int k=0;k<32;k++)any|=r[k];
+  if(!any||year<1901||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(i&&memcmp(r-ROW,r,32)>=0)){free(p);goto bad;}
+  const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=2&&!r[offsets[k]])){free(p);goto bad;}
+ }
+ fclose(f);pack=p;count=n;fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
+bad:fclose(f);fprintf(stderr,"recomp: historical intake: rejected damaged player pack %s\n",path);return 0;
+}
+int historical_intake_prepare(const char *dir)
+{
+ preparing_data=dir!=NULL;
+ if(!load_pack()){historical_capacity_prepare(0);return 0;}
+ if(!historical_capacity_prepare(count))return 0;
+ if(!dir)return 1;
+ char folder[1600];if(!*dir){snprintf(folder,sizeof folder,"%s/Data",win_game_dir);dir=folder;}
+ HistoricalNameRequest *requests=calloc(count?count:1,sizeof *requests);if(!requests)return 0;
+ for(uint32_t i=0;i<count;i++){uint8_t *r=pack+i*ROW;requests[i]=(HistoricalNameRequest){(char *)r+32,(char *)r+84,(char *)r+136};}
+ char error[256];int n=historical_names_prepare(dir,requests,count,error,sizeof error);free(requests);
+ if(n<0){fprintf(stderr,"recomp: historical intake names: %s\n",error);historical_capacity_prepare(0);return 0;}return 1;
+}
+uint32_t historical_intake_reserve_count(void){return historical_capacity_extra();}
+void historical_intake_before_id_pass(void)
+{
+ /* Preferences have their own allocation. At this boundary EVERY database
+  * reference is still a row ID, so extending the table cannot dangle pointers.
+  * Saved worlds already contain these records and do not take this path. */
+ uint32_t extra=historical_capacity_extra();
+ if(!preparing_data||!extra)return;
+ uint32_t base=rd32(g_mem,0xae23c8u),n=rd32(g_mem,0xae2370u);
+ if(!base||n>2000000u-extra)rt_fatal("historical intake: invalid preferences table");
+ uint32_t next=rt_realloc(base,(n+extra)*52u,0);
+ if(!next)rt_fatal("historical intake: no preference capacity");
+ wr32(g_mem,0xae23c8u,next);wr32(g_mem,0xae2370u,n+extra);
+ for(uint32_t i=0;i<extra;i++){
+  uint32_t row=next+(n+i)*52;memset(g_mem+row,0xff,52);wr32(g_mem,row,n+i);
+ }
+ uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),used=0;
+ for(uint32_t i=0;i+16<sn&&used<extra;i++){
+  uint32_t s=staff+i*110;
+  if(g_mem[s+0x5f]==6&&rd32(g_mem,s+0x61)==UINT32_MAX&&rd32(g_mem,s+0x39)==UINT32_MAX)
+   wr32(g_mem,s+0x65,n+used++);
+ }
+ preparing_data=0;
+}
+void historical_intake_after_load(void)
+{
+ preparing_data=0;
+ historical_names_after_load();player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
+ historical_names_release();
+}
+void historical_intake_reset(void)
+{
+ map_free(&present);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
+ staff_cursor=0;last_year=0;last_day=-1;regenerating=0;
+ /* The immutable pack and allocation proof survive create_game's reset. */
+}
+static int build_maps(void)
+{
+ uint32_t staff=rd32(g_mem,STAFF),ns=rd32(g_mem,STAFF_N),nc=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u);
+ if(!staff||ns<16||ns>2000000u||nc>100000u||nn>2048u)return 0;
+ if(!map_init(&present,(size_t)ns+count)||!map_init(&clubs,nc*2u)||!map_init(&nations,nn))return 0;
+ static const uint32_t bases[]={0xae23f0u,0xae23f4u,0xae23f8u},counts[]={0xae2398u,0xae239cu,0xae23a0u};
+ for(int k=0;k<3;k++){
+  uint32_t n=rd32(g_mem,counts[k]),base=rd32(g_mem,bases[k]);if(n>1000000u||(!base&&n)||!map_init(names+k,n))return 0;
+  for(uint32_t i=0;i<n;i++){uint32_t p=base+i*60;if(!string_at(p))return 0;if(*win_str(p)&&!map_get(names+k,win_str(p))&&!map_put(names+k,win_str(p),p))return 0;}
+ }
+ char key[416];for(uint32_t i=0;i<ns;i++){
+  uint32_t s=staff+i*110,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8);if(!string_at(a)||!string_at(b)||!*win_str(a)||!*win_str(b))continue;
+  pair_key(key,win_str(a),win_str(b));if(!map_put(&present,key,i+1))return 0;
+ }
+ uint32_t nat=rd32(g_mem,0xae23a8u);if(!nat&&nn)return 0;
+ for(uint32_t i=0;i<nn;i++){uint32_t p=nat+i*290;if(!string_at(p+4))return 0;normalize(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return 0;}
+ uint32_t club=rd32(g_mem,0xae23b4u),natclubs=rd32(g_mem,0xae2360u);if(!club||natclubs>nc)return 0;
+ for(uint32_t i=0;i<nc-natclubs;i++){
+  uint32_t c=club+i*581,n=rd32(g_mem,c+83);if(n<nat||!nn||(n-nat)%290||(n-nat)/290>=nn||!string_at(n+4)||!string_at(c+4))continue;
+  pair_key(key,win_str(c+4),win_str(n+4));if(!map_put(&clubs,key,c))return 0;
+  if(string_at(c+56)&&*win_str(c+56)){pair_key(key,win_str(c+56),win_str(n+4));if(!map_put(&clubs,key,c))return 0;}
+ }
+ return intake_ledger_reserve(count)&&club_teams_reserve(count);
+}
+static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
+{Cpu saved=cpu;cpu.ecx=self;uint32_t result=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return result;}
+int historical_intake_regenerating(void){return regenerating;}
+void o_007a6f10(void);
+RT_WRAP(007a6f10,historical_regen_placement)
+{
+ if(regenerating){rt_ret_stdcall(0,2);return;}o_007a6f10();
+}
+static int born_age(const uint8_t *r,int year,int today,int *birth_day)
+{
+ int by=get16(r+188),m,d;month_day(by,get16(r+190),&m,&d);*birth_day=doy(by,m,d);
+ if(d>month_days(year,m))d=month_days(year,m);
+ return year-by-(today<doy(year,m,d));
+}
+static unsigned team_for(int age){return age<14?CLUB_U14:age<16?CLUB_U16:age<18?CLUB_U18:age<20?CLUB_U20:CLUB_RESERVES;}
+static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,int birth_day)
+{
+ uint32_t first=map_get(names,(char *)r+32),last=map_get(names+1,(char *)r+84),common=r[136]?map_get(names+2,(char *)r+136):0;
+ uint32_t self=rd32(g_mem,REGEN),states=rd32(g_mem,STATES),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N),staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N);
+ if(!first||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=player_end||sn<16)return 0;
+ uint32_t s=0,id=0;for(;staff_cursor<sn-16;staff_cursor++){
+  uint32_t at=staff+staff_cursor*110;
+  if(g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==staff_cursor){s=at;id=staff_cursor++;break;}
+ }
+ if(!s)return 0;
+ uint32_t pdata=players+pn*70,state=states+id*79;uint8_t old_staff[110],old_state[79],old_player[70];
+ memcpy(old_staff,g_mem+s,110);memcpy(old_state,g_mem+state,79);memcpy(old_player,g_mem+pdata,70);
+ uint32_t private_pool=rt_alloc(16);if(!private_pool){staff_cursor=id;return 0;}
+ memcpy(g_mem+pdata,r+352,70);wr32(g_mem,pdata,pn);
+ int ca=(int16_t)rd16(g_mem,pdata+5),pa=(int16_t)rd16(g_mem,pdata+7);if(ca<1)ca=50;if(ca>200)ca=200;if(pa<1)pa=pa==-2?175:130;if(pa>200)pa=200;if(pa<ca)pa=ca;
+ wr16(g_mem,pdata+5,ca);wr16(g_mem,pdata+7,pa);wr32(g_mem,PLAYER_N,pn+1);
+ wr32(g_mem,private_pool,pn);wr32(g_mem,private_pool+4,rd32(g_mem,nation));wr32(g_mem,private_pool+8,0);wr32(g_mem,private_pool+12,0);
+ uint32_t old_pool[3]={rd32(g_mem,self+0x3c),rd32(g_mem,self+0x40),rd32(g_mem,self+0x44)},old_nation_count=rd32(g_mem,nation+0x88);
+ wr32(g_mem,self+0x3c,private_pool);wr32(g_mem,self+0x40,1);wr32(g_mem,self+0x44,1);wr32(g_mem,nation+0x88,350);
+ /* These are fresh rows, not retired people. Explicitly mark both contract
+  * indexes absent before the original's detach calls (0x7abc4a..0x7abc5d),
+  * so a zero-initialized dormant row cannot refer to another person's row 0. */
+ wr32(g_mem,state,UINT32_MAX);wr32(g_mem,state+4,UINT32_MAX);
+ g_mem[state+0xb]=(uint8_t)((g_mem[state+0xb]&~0x80u)|0x30u);
+ regenerating=1;call(0x7abac0u,self,1,&s);regenerating=0;
+ wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);
+ if(rt_unwinding)return 0;
+ if(rd32(g_mem,s+0x61)!=pdata||g_mem[s+0x5f]!=2)goto rollback;
+ memcpy(g_mem+pdata,r+352,70);wr32(g_mem,pdata,pn);int scale=age>=20?100:25+(age-12)*75/8;
+ wr16(g_mem,pdata+5,(unsigned)(ca*scale/100)>0?(unsigned)(ca*scale/100):1);wr16(g_mem,pdata+7,pa);
+ for(int off=9;off<=13;off+=2){int rep=(int16_t)rd16(g_mem,pdata+off);if(rep<1)rep=1;if(rep>10000)rep=10000;rep=rep*scale/100;wr16(g_mem,pdata+off,rep?rep:1);}
+ wr32(g_mem,s+4,first);wr32(g_mem,s+8,last);wr32(g_mem,s+12,common);date_set(s+16,get16(r+188),birth_day);
+ wr16(g_mem,s+0x18,age);wr32(g_mem,s+0x1a,nation);wr32(g_mem,s+0x1e,0);g_mem[s+0x3d]=11;g_mem[s+0x6d]=0;
+ call(0x538ec0u,0,1,&s);if(rt_unwinding)return 0;call(0x538bc0u,0,1,&s);if(rt_unwinding)return 0;
+ /* No random club placement is suppressed now: request this exact parent club. */
+ uint32_t args[]={s,club};uint32_t result=call(0x7a6f10u,self,2,args);if(rt_unwinding)return 0;
+ uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return 0;
+ if(!(result&255u)||rd32(g_mem,s+0x39)!=club||!contract||rd32(g_mem,contract)!=id||rd32(g_mem,contract+4)!=rd32(g_mem,club)){
+  /* Never destroy a partially created contract: preserve the live person and
+   * report a failed placement. Name matching prevents another person next year. */
+  if(contract||rd32(g_mem,s+0x39)){fprintf(stderr,"recomp: historical intake: incomplete placement of staff %u\n",id);return 0;}goto rollback;
+ }
+ if(!club_team_move(rd32(g_mem,club),id,team_for(age),age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
+ return 1;
+rollback:
+ memcpy(g_mem+s,old_staff,110);memcpy(g_mem+state,old_state,79);memcpy(g_mem+pdata,old_player,70);wr32(g_mem,PLAYER_N,pn);staff_cursor=id;return 0;
+}
+static void intake(int initial)
+{
+ if(rt_unwinding||season_change_is_creating()||!season_game_on()||!load_pack()||!count)return;
+ int year=rd16(g_mem,DATE+2),day=(int16_t)rd16(g_mem,DATE),july=doy(year,7,1);
+ if(year<1901||day<0||day>=365+leap(year)||(!initial&&day!=july)||(initial&&day<july)||(year==last_year&&day==last_day))return;
+ last_year=year;last_day=day;staff_cursor=0;
+ if(!build_maps()){fprintf(stderr,"recomp: historical intake: cannot index loaded world\n");return;}
+ uint32_t added=0,existing=0,waiting=0,failed=0;
+ for(uint32_t i=0;i<count&&!rt_unwinding;i++){
+  const uint8_t *r=pack+i*ROW;if(intake_ledger_find(r,NULL))continue;
+  char key[416];pair_key(key,(char *)r+32,(char *)r+84);uint32_t found=map_get(&present,key);
+  if(found){if(found!=UINT32_MAX){intake_ledger_record(r,found-1);existing++;}continue;}
+  int birth_day,age=born_age(r,year,day,&birth_day);int admission_day;
+  if(born_age(r,year,july,&admission_day)<12){waiting++;continue;}
+  pair_key(key,(char *)r+196,(char *)r+248);uint32_t club=map_get(&clubs,key);normalize(key,(char *)r+300);uint32_t nation=map_get(&nations,key);
+  if(!club||club==UINT32_MAX||!nation||nation==UINT32_MAX){failed++;continue;}
+  if(get32(r+192)&1u)age=year-(int)get16(r+188); /* oldest possible age for strict category caps */
+  if(insert_player(r,club,nation,age,birth_day)){
+   uint32_t id;intake_ledger_find(r,&id);pair_key(key,(char *)r+32,(char *)r+84);if(!map_put(&present,key,id+1))rt_fatal("historical intake: no identity memory");added++;
+  }else failed++;
+ }
+ fprintf(stderr,"recomp: historical intake %d: %u inserted, %u already present, %u below 12, %u unresolved\n",year,added,existing,waiting,failed);
+}
+void historical_intake_day(void){intake(0);}
+void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);}
+void historical_intake_loaded(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}

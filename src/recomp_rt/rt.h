@@ -554,6 +554,9 @@ uint32_t rt_copa_next_year(uint32_t self, uint32_t year, uint32_t step);
  * 23,000 in the original. The sites of tools/recomp/staff_reserve.py read it. rt_staff_reserve_size() sets
  * it for the load that runs (the first sizing site) and returns it. */
 extern uint32_t rt_staff_reserve;
+/* Original spare staff/player rows plus the historical catalogue capacity. */
+extern uint32_t rt_historical_spare;
+extern uint32_t rt_historical_kept;
 uint32_t rt_staff_reserve_size(void);
 
 /* Full player search (#57, src/recomp_rt/win/playersearch.c): 1 when the option is on. The replaced jumps

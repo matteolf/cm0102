@@ -331,9 +331,24 @@ if(NOT WIN32)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
         src/recomp_rt/win/season_change.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
-        src/recomp_rt/win/caps_wide.c)
+        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c)
     target_include_directories(season_part_test PRIVATE src/recomp_rt/win src/recomp_rt)
     add_test(NAME season_part COMMAND season_part_test)
+    add_executable(intake_ledger_test tests/intake/test_ledger.c src/recomp_rt/win/intake_ledger.c)
+    target_include_directories(intake_ledger_test PRIVATE src/recomp_rt/win)
+    add_test(NAME intake_ledger COMMAND intake_ledger_test)
+    add_executable(historical_intake_test tests/intake/test_runtime.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c
+        src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
+    target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME historical_intake_runtime COMMAND historical_intake_test)
+    add_test(NAME historical_intake_bad_pack COMMAND historical_intake_test --corrupt)
+    add_test(NAME historical_intake_unwind COMMAND historical_intake_test --unwind)
+    add_test(NAME historical_intake_catchup COMMAND historical_intake_test --late-start)
+    add_executable(historical_names_test tests/intake/test_names.c
+        src/recomp_rt/win/historical_names.c src/recomp_rt/host/posix.c)
+    target_include_directories(historical_names_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME historical_intake_names COMMAND historical_names_test)
     # The key competition check of a load (0.6.1 item 10): the names of the player's cm0102.exe and its Data.
     add_executable(season_load_check_test tests/seasons/test_season_load_check.c
         src/recomp_rt/win/season_load_check.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c)
@@ -427,6 +442,37 @@ else()
     set(RECOMP_PYTHON_DEFAULT "python3")
 endif()
 set(RECOMP_PYTHON "${RECOMP_PYTHON_DEFAULT}" CACHE FILEPATH "A Python with capstone, for tools/recomp")
+# Historical input is prepared from every local season ZIP at build time. The
+# installed recompiled game consumes the portable pack and does not need Python.
+get_filename_component(INTAKE_EXE_DIR "${CM0102_EXE}" DIRECTORY)
+set(INTAKE_SEASONS_DEFAULT "")
+foreach(candidate "${CM0102_GAME_DIR}/Seasons" "${INTAKE_EXE_DIR}/Seasons"
+        "${CMAKE_SOURCE_DIR}/Seasons" "${CMAKE_SOURCE_DIR}/../game/Seasons"
+        "C:/Program Files/CM 01-02 Bosman Edition/game/Seasons")
+    if(IS_DIRECTORY "${candidate}")
+        set(INTAKE_SEASONS_DEFAULT "${candidate}")
+        break()
+    endif()
+endforeach()
+set(HISTORICAL_SEASONS_DIR "${INTAKE_SEASONS_DEFAULT}" CACHE PATH "Folder containing all historical database ZIPs")
+set(HISTORICAL_INTAKE_PACK "${CMAKE_BINARY_DIR}/Seasons/historical-intake.bin")
+if(HISTORICAL_SEASONS_DIR)
+    file(GLOB_RECURSE INTAKE_ARCHIVE_FILES CONFIGURE_DEPENDS "${HISTORICAL_SEASONS_DIR}/*")
+    list(FILTER INTAKE_ARCHIVE_FILES INCLUDE REGEX "\\.[zZ][iI][pP]$")
+    if(NOT INTAKE_ARCHIVE_FILES)
+        message(FATAL_ERROR "HISTORICAL_SEASONS_DIR contains no ZIP databases: ${HISTORICAL_SEASONS_DIR}")
+    endif()
+    add_custom_command(OUTPUT "${HISTORICAL_INTAKE_PACK}"
+        COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/intake/catalog.py" prepare
+            --seasons "${HISTORICAL_SEASONS_DIR}" --output "${HISTORICAL_INTAKE_PACK}"
+        DEPENDS ${INTAKE_ARCHIVE_FILES} "${CMAKE_SOURCE_DIR}/tools/intake/catalog.py"
+            "${CMAKE_SOURCE_DIR}/src/recomp_rt/win/seasons_table.c"
+            "${CMAKE_SOURCE_DIR}/src/recomp_rt/win/season_dates_table.c"
+        COMMENT "Preparing real-player intake from every season archive" VERBATIM)
+    add_custom_target(historical_intake_pack DEPENDS "${HISTORICAL_INTAKE_PACK}")
+else()
+    message(STATUS "Historical player intake: set HISTORICAL_SEASONS_DIR to the installed game's Seasons folder to prepare its player pack")
+endif()
 # Competition history between 2001 and the start season (0.6.0 slice 11c): the C table matches plan.tsv and
 # every row is valid. A Python test, so it runs on every platform.
 enable_testing()
@@ -491,6 +537,9 @@ if(EXISTS "${CM0102_EXE}")
     set_source_files_properties(src/cm3/key_comp_names.c src/cm3/key_ids_table.c TARGET_DIRECTORY cm0102_recomp
         PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_SOURCE_DIR}/include")
     add_dependencies(cm0102_recomp recomp_gen)
+    if(TARGET historical_intake_pack)
+        add_dependencies(cm0102_recomp historical_intake_pack)
+    endif()
     # The host qsort of the player history lists (qsort6.c) sorts as the recompiled qsort 0x945333 does,
     # rows and eax, so "Player histories" is faster and the game stays the same (rule Q152).
     get_filename_component(CM0102_EXE_DIR "${CM0102_EXE}" DIRECTORY)

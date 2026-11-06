@@ -33,6 +33,7 @@
 #include "caps_wide.h"
 #include "season_dates.h"
 #include "season_intl.h"
+#include "historical_intake.h"
 #include "season_load_check.h"
 #include "options.h"
 #include "../host.h"
@@ -522,11 +523,13 @@ static void roster_load_game_body(void)
     if (year != SEASON_FIRST_YEAR || rules)
         fprintf(stderr, "recomp: the save is a game of %d/%02d with changing rules %s\n", year, (year + 1) % 100,
                 rules ? "on" : "off");
+    historical_intake_prepare(NULL); /* reserve player space before the saved database is allocated */
     o_0082a9c0();
     if (rt_unwinding) return;
     if (cpu.eax) {
         game_on = 1;
         season_change_loaded();
+        if (!rt_unwinding) historical_intake_loaded();
     } else {                                    /* a failed load: back to the values of a new game */
         rt_season_year = (uint32_t)new_year;
         rules_now = 0;
@@ -564,6 +567,7 @@ RT_WRAP(00828110, create_game)
     if (!rt_unwinding && cpu.eax) {
         game_on = 1;
         season_change_new_game();
+        if (!rt_unwinding) historical_intake_new_game();
     }
 }
 

@@ -106,6 +106,18 @@ from staff_reserve import PATCHES as RESERVE_PATCHES  # noqa: E402
 
 assert not set(RESERVE_PATCHES) & set(PATCHES)
 PATCHES.update(RESERVE_PATCHES)
+INSNS[0x525331] = (
+    "cmp byte ptr [edi + 0x5f], 6",
+    "if (R8(edi + 0x5fu) == 6u && R8(edi + 0x6du) == 0xbdu) { "
+    "W32(R32(esp + 0x10u) + R32(edi) * 4u, ebp); ebp += 110u; "
+    "rt_historical_kept++; goto L_525952; } "
+    "t0 = R8(edi + 0x5fu); SETF(K_SUB | SZ1, t0, 6u, t0 - 6u, 0);",
+)
+# Exclude dormant historical slots from the original's fictional-player quota.
+INSNS[0x525F84] = (
+    "fild dword ptr [esp + 0x20]",
+    "fpush((double)(int32_t)(R32(esp + 0x20u) - rt_historical_kept));",
+)
 
 # The knockout slot of the Champions League (0.6.0 slice 22) in the same way.
 from uefa import PATCHES as UEFA_PATCHES  # noqa: E402

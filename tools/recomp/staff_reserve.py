@@ -20,7 +20,17 @@ R = "rt_staff_reserve"
 PATCHES = {
     # Sizing: the reserve of the staff table (with the 1,325 spare rows) and of the non-player table. Both set
     # the size for this load (rt_staff_reserve_size, staff_reserve.c), as the index file gives their order.
-    0x529B39: (0x5F05, "(rt_staff_reserve_size() + 0x52du)"),
+    0x529B39: (0x5F05, "(rt_staff_reserve_size() + rt_historical_spare)"),
+    # The format-1 staging buffer and canonical player allocation need the same spare as the staff.
+    # 0x52a04b removes it from BOTH active counts after allocation, preserving the original ABI.
+    0x529B42: (0x52D, "rt_historical_spare"),
+    0x529BFE: (0x52D, "rt_historical_spare"),
+    0x52A04B: (0x52D, "rt_historical_spare"),
+    # The new-game trim shrinks the same allocations. Both parts of the
+    # staff size expression (5*1325 and1325) must change together.
+    0x525FDD: (0x19E1, "(rt_historical_spare * 5u)"),
+    0x525FF0: (0x52D, "rt_historical_spare"),
+    0x526010: (0x52D, "rt_historical_spare"),
     0x529BD1: (0x59D8, "rt_staff_reserve_size()"),
     # The blank reserve rows: the loop runs for i = 1 to the reserve.
     0x52A1C2: (0x59D8, R),

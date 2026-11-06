@@ -13,6 +13,12 @@ const char *club_team_name(unsigned t){static const char *const names[]={"First 
 int club_team_age_limit(unsigned t){static const int limits[]={0,0,20,18,16,14};return t<CLUB_TEAMS?limits[t]:-1;}
 int club_team_eligible(unsigned t,int age){return t<CLUB_TEAMS && (t<CLUB_U20 || (age>=0 && age<club_team_age_limit(t)));}
 void club_teams_reset(void){club_team_context_reset();free(rows);rows=NULL;count=capacity=0;}
+int club_teams_reserve(uint32_t additional)
+{
+ if(additional>(UINT32_MAX-24u)/12u-count)return 0;
+ uint32_t need=count+additional;if(need<=capacity)return 1;
+ Assignment *p=realloc(rows,(size_t)need*sizeof *rows);if(!p)return 0;rows=p;capacity=need;return 1;
+}
 int club_team_assigned(uint32_t c,uint32_t s,unsigned *team){uint32_t i=find(c,s);if(i==count || compare(c,s,rows+i))return 0;*team=rows[i].team;return 1;}
 int club_team_has_assignments(uint32_t c){uint32_t i=find(c,0);return i<count && rows[i].club==c;}
 int club_team_move(uint32_t c,uint32_t s,unsigned t,int age)

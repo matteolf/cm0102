@@ -121,6 +121,10 @@ Section "Install"
   File "/oname=${PROGRAM}" "${EXE}"
   SetOutPath "$INSTDIR\game"
   File /r "${GAME_DIR}/*"
+!ifdef INTAKE_PACK
+  SetOutPath "$INSTDIR\game\Seasons"
+  File "/oname=historical-intake.bin" "${INTAKE_PACK}"
+!endif
   SetOutPath "$INSTDIR"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -157,3 +161,4 @@ Section "Uninstall"
   ; The saves in $APPDATA\cm0102 stay. The last page says where they are.
   SetShellVarContext current
 SectionEnd
+
