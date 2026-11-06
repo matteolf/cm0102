@@ -11,6 +11,9 @@ void rt_club_roster_promote(uint32_t club, uint32_t staff);
 size_t rt_club_roster_list(uint32_t club, uint32_t *out, size_t room);
 void rt_club_roster_reset(void);
 void rt_club_roster_freeze(int entering);
+/* Both boundaries discard derived vectors: contract links become authoritative
+ * after new-game construction, including parent membership of loans. */
+void rt_club_roster_creating(int entering);
 /* Temporary match-only view; never mutates the canonical extended vectors. */
 int rt_club_roster_match_begin(uint32_t home,uint32_t away);
 void rt_club_roster_match_end(void);

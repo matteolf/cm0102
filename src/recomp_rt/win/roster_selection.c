@@ -5,12 +5,14 @@
 #include "../rt.h"
 #include "roster_slots.h"
 #include "youth_runtime.h"
+#include "player_visibility.h"
 
 void o_00896a90(void);
 RT_WRAP(00896a90, roster_selection_set)
 {
-    if(youth_selection_set_hook())return;
     uint32_t club = rt_arg(0), slot = rt_arg(1), staff = rt_arg(2);
+    if (staff && !player_is_visible(staff)) { rt_ret_stdcall(0, 4); return; }
+    if(youth_selection_set_hook())return;
     if (slot < 20 && staff) rt_club_roster_promote(club, staff);
     o_00896a90();
 }

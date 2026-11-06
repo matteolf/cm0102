@@ -3,6 +3,12 @@
 #include <stdint.h>
 /* The catalogue is immutable input; acknowledgements belong to the save ledger. */
 int historical_intake_prepare(const char *data_dir);
+/* After a successful manual import, before any new database load. Refuses a
+ * live/partly loaded world. Does not alter the saved identity ledger. */
+int historical_intake_reload(void);
+/* Changes only after a successful explicit reload. A retained start-screen
+ * database must be reloaded when its generation differs. */
+uint32_t historical_intake_generation(void);
 void historical_intake_before_id_pass(void);
 void historical_intake_after_load(void);
 uint32_t historical_intake_reserve_count(void);

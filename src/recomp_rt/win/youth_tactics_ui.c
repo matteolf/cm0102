@@ -2,6 +2,7 @@
 #include "club_teams.h"
 #include "youth_runtime.h"
 #include "youth_tactics_ui.h"
+#include "player_visibility.h"
 #include <stdio.h>
 #define S 0xb74450u
 #define MODE 0x7d78u
@@ -62,9 +63,9 @@ int youth_tactics_ui_build(uint32_t club,unsigned team,unsigned mode,int top,int
   for(unsigned r=0;r<ROWS && page*ROWS+r<n;r++){uint32_t a[]={page*ROWS+r,1};uint32_t b=invoke(0x896570u,store(),2,a);if(rt_unwinding)break;char label[128];snprintf(label,sizeof label,"%.63s",b?win_str(b):"Unavailable");cell(area(top+84+(int)r*24,1),0,label,managed?PRESET:0,ai+page*ROWS+r,1);}
  }else if(mode==5){
   uint32_t d=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club),count=0;
-  for(unsigned i=0;i<cap;i++){uint32_t p=rd32(g_mem,d+i*4);if(p && rd32(g_mem,p+0x61) && club_team_matches(rd32(g_mem,club),rd32(g_mem,p),team,(int16_t)rd16(g_mem,p+0x18))==1)count++;}
+  for(unsigned i=0;i<cap;i++){uint32_t p=rd32(g_mem,d+i*4);if(p && rd32(g_mem,p+0x61) && player_is_visible(p) && club_team_matches(rd32(g_mem,club),rd32(g_mem,p),team,(int16_t)rd16(g_mem,p+0x18))==1)count++;}
   unsigned page=paging(count),index=0,row=0;
-  for(unsigned i=0;i<cap && row<ROWS;i++){uint32_t p=rd32(g_mem,d+i*4);if(!p || !rd32(g_mem,p+0x61) || club_team_matches(rd32(g_mem,club),rd32(g_mem,p),team,(int16_t)rd16(g_mem,p+0x18))!=1)continue;if(index++<page*ROWS)continue;
+  for(unsigned i=0;i<cap && row<ROWS;i++){uint32_t p=rd32(g_mem,d+i*4);if(!p || !rd32(g_mem,p+0x61) || !player_is_visible(p) || club_team_matches(rd32(g_mem,club),rd32(g_mem,p),team,(int16_t)rd16(g_mem,p+0x18))!=1)continue;if(index++<page*ROWS)continue;
    char label[128];name(p,label);players[row]=p;uint32_t a=area(top+84+(int)row*24,2);cell(a,0,label,0x7d7,p,3);cell(a,1,"Select",managed?SELECT:0,row,1);row++;
   }
  }else if(mode==6){
@@ -98,7 +99,7 @@ int youth_tactics_ui_input(uint32_t club,unsigned team,uint32_t id,uint32_t data
  if(id==CAPTAIN && data<20){uint32_t a[]={club,data,team};invoke(0x897760u,store(),3,a);}
  if(id==REMOVE && data<20){uint32_t a[]={club,data,team};invoke(0x896e90u,store(),3,a);}
  if(id==PENALTY && data/32<11 && data%32<=20){uint32_t a[]={club,data/32,(uint32_t)((int)(data%32)-1),team};invoke(0x898150u,store(),4,a);}
- if(id==SELECT && data<ROWS && last_club==club && last_team==team && players[data]){
+ if(id==SELECT && data<ROWS && last_club==club && last_team==team && players[data] && player_is_visible(players[data])){
   uint32_t p=players[data],target=slot(16);
   if(slot(19)==0 && target<20){uint32_t a[]={club,target,p,team};invoke(0x896a90u,store(),4,a);if(!rt_unwinding)put(15,1);}
   else if(slot(19)==1 && target<12){if(target<10){uint32_t a[]={club,target/2,target%2,p,team};invoke(0x897bb0u,store(),5,a);}else{uint32_t a[]={club,target%2,p,team};invoke(0x897ee0u,store(),4,a);}if(!rt_unwinding)put(15,6);}

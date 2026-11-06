@@ -9,8 +9,8 @@
  *   right one shows "Changing rules" and On or Off under it; a click turns the switch of the next new game
  *   over (the option changing_rules keeps the default). They take the place of the Choose Season item and
  *   the "Changing rules" item of 0.6.0 slice 13;
- * - a grid of 2 columns and 4 rows: items 0 to 5 of the original (Start New Game to Game Settings), then
- *   "Gold Edition Options" (options_screen.c, since 0.5.0) and "Extras" in place of items 6 to 8;
+ * - a grid of 2 columns and 5 rows: items 0 to 5 of the original (Start New Game to Game Settings), then
+ *   "Gold Edition Options", "Extras", and "Importa giocatori" in place of items 6 to 8;
  * - Extras: a screen of the runtime with the original's items 6 to 8, Hall Of Fame, Game Credits and Web
  *   Sites. A click on one goes to the original input 0x81bd70 with the same ids (7, 8, 9), so each opens as
  *   it did from Setup Game.
@@ -40,6 +40,7 @@
 #include "season_dates.h"
 #include "season_screen.h"
 #include "seasons_db.h"
+#include "player_import_screen.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -55,6 +56,7 @@ extern const uint32_t rt_site_setup_menu, rt_site_setup_subheading;
 #define SEASON_ID 0x7d39         /* the action id of the item; the original uses no such id */
 #define OPTIONS_ID 0x7d3d        /* the item that opens the Gold Edition Options box (options_screen.c) */
 #define EXTRAS_ID 0x7d3f         /* the item that opens Extras */
+#define IMPORT_ID 0x7d40         /* explicit, persistent historical-player import */
 #define FIRST_EXTRA 6            /* items 6 to 8 of the original: Hall Of Fame, Game Credits, Web Sites (ids 7 to 9) */
 #define EXTRAS 3
 
@@ -404,11 +406,12 @@ RT_WRAP(005ed300, menu_build)
             g_mem[extras_items + i] = g_mem[item + FIRST_EXTRA * ITEM_SIZE + i];
         fill_item(item + 6 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
         fill_item(item + 7 * ITEM_SIZE, "Extras", EXTRAS_ID);
+        fill_item(item + 8 * ITEM_SIZE, "Importa giocatori", IMPORT_ID);
         if (setup_menu_b()) make_strip();
         else make_top_row();
-        wr32(g_mem, cpu.esp + 4 + 4 * 3, MENU_Y + 4 * ROW_H);   /* y2 */
-        wr32(g_mem, cpu.esp + 4 + 4 * 5, 4);                     /* rows */
-        wr32(g_mem, cpu.esp + 4 + 4 * 7, 8);                     /* count */
+        wr32(g_mem, cpu.esp + 4 + 4 * 3, 535);                   /* y2 */
+        wr32(g_mem, cpu.esp + 4 + 4 * 5, 5);                     /* rows */
+        wr32(g_mem, cpu.esp + 4 + 4 * 7, 9);                     /* count */
     }
     o_005ed300();
 }
@@ -476,6 +479,11 @@ RT_WRAP(0081bd70, setup_input)
                                                    : 0;
     if (id == OPTIONS_ID) {
         options_screen_open(1);
+        rt_ret_cdecl((uint32_t)-4);
+        return;
+    }
+    if (id == IMPORT_ID) {
+        player_import_screen_open();
         rt_ret_cdecl((uint32_t)-4);
         return;
     }

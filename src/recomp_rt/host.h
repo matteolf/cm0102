@@ -81,6 +81,12 @@ void host_display_notes(char *out, size_t room);
  * out ("/" between parts, no "/" at the end), 0 when the player cancels, -1 when this computer has no picker
  * (Linux without zenity or kdialog). It blocks until the player answers. */
 int host_pick_folder(const char *title, char *out, size_t room);
+/* Select one or more ZIP files in the computer's own file picker. UTF-8 paths
+ * are allocated on success and must be released with host_free_paths. Returns
+ * 1 on success, 0 on cancel, -1 on failure (including an unavailable picker).
+ * On cancel/failure *paths is NULL and *count is zero. */
+int host_pick_zip_files(const char *title, char ***paths, size_t *count);
+void host_free_paths(char **paths, size_t count);
 /* Opens a folder in the computer's file manager (0.6.1 item 5, the Open folder buttons of the options box and
  * Load Game): Finder on a Mac (open), Explorer on Windows (ShellExecute), the desktop's file manager on Linux
  * (xdg-open). 1 when the file manager was started, 0 when the folder does not exist or nothing could open it. It

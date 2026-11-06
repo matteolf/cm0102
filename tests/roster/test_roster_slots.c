@@ -12,10 +12,11 @@ Cpu cpu;
 int rt_unwinding;
 uint8_t *g_mem;
 enum { MEMORY = 0x1000000, CLUB = 0x100000, STAFF = 0x200000, HEAP = 0xc00000 };
-static uint32_t heap = HEAP;
+static uint32_t heap = HEAP, allocations;
 uint32_t rt_alloc_zero(uint32_t bytes)
 {
     uint32_t p = heap;
+    allocations++;
     heap += (bytes + 15) & ~15u;
     assert(heap < MEMORY);
     memset(g_mem + p, 0, bytes);
@@ -102,6 +103,36 @@ int main(void)
     assert(rt_club_roster_capacity(CLUB) == 50);
     rt_club_roster_freeze(0);
     assert(rt_club_roster_count(CLUB) == 1000);
+    rt_club_roster_reset();
+    /* Initializing leagues can read a contract manager while its per-person
+     * indices are still zero. Previously every access rebuilt the whole world
+     * and failed, returning the truncated classic roster. */
+    enum { MANAGER = 0x500000, CONTRACTS = 0x510000, LINKS = 0x600000 };
+    wr32(g_mem, 0xae1050, MANAGER);
+    wr32(g_mem, 0xae2d0c, LINKS);
+    wr32(g_mem, MANAGER, CONTRACTS);
+    wr32(g_mem, MANAGER + 4, 1);
+    wr32(g_mem, MANAGER + 8, 1);
+    wr32(g_mem, CONTRACTS, 0);
+    wr32(g_mem, CONTRACTS + 4, 0);
+    rt_club_roster_creating(1);
+    assert(rt_club_roster_count(CLUB) == 1000);
+    uint32_t cached = rt_club_roster_data(CLUB, 0), before_allocations = allocations;
+    for (unsigned i = 0; i < 10000; i++) {
+        assert(rt_club_roster_data(CLUB, 0) == cached);
+        assert(rt_club_roster_count(CLUB) == 1000);
+    }
+    assert(allocations == before_allocations);
+    /* Completion makes the now-valid contract links authoritative again. The
+     * same table pointers/count must not reuse an unfinished cached rebuild. */
+    for (uint32_t i = 0; i < 1100; i++) {
+        wr32(g_mem, LINKS + i * 79, UINT32_MAX);
+        wr32(g_mem, LINKS + i * 79 + 4, UINT32_MAX);
+    }
+    rt_club_roster_creating(0);
+    assert(rt_club_roster_count(CLUB) == 1000);
+    assert(rt_club_roster_data(CLUB, 0) != cached);
+    assert(!memcmp(&cpu, &before, sizeof cpu));
     rt_club_roster_reset();
     free(g_mem);
     puts("runtime roster slots: 1000 members, promotion, removal, rebuild, freeze and CPU preservation passed");

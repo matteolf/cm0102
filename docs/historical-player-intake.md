@@ -4,36 +4,44 @@ Historical intake is connected to the recompiled game. At each 1 July it creates
 
 ## Rules
 
-Read every ZIP under the selected Seasons folder, not only the uploaded November 2007 sample. A missing player enters once on 1 July after completing 12 years. His first documented career club has precedence. Without usable career history, use the current club of the earliest chronological observation with a club. Later archives neither transfer nor recreate the player.
+Use **Importa giocatori** on Setup Game and select one or more ZIPs. Repeat for any other season archives, not only the uploaded November 2007 sample. A missing player enters once on 1 July after completing 12 years. His first documented career club has precedence. Without usable career history, use the current club of the earliest chronological observation with a club. Later archives neither transfer nor recreate the player.
 
 Ages 12–13 enter Under 14, 14–15 Under 16, 16–17 Under 18, 18–19 Under 20, and older players Reserves. Existing explicit youth assignments promote through their categories as the player ages. Francesco Camarda, born 10 March 2008, first enters on 1 July 2020 in Under 14 and is eligible for Under 16 in 2022. Someone born on 2 July waits until the next July. A new game starting after July catches up using age on that year's 1 July; loading a game on another date waits for the next July.
 
 The importer matches first name and surname against the loaded world's staff, including nonplayers. Existing people retain their club, player data and squad; they are acknowledged in the ledger. Ambiguous names, dates, clubs or nationalities are left unresolved. The importer never picks a random alternative club for a missing mapping. Unresolved entries can be retried at later July intakes.
 
-## Build and Windows update
+## Manual import and persistent database
 
-The installed game reads a portable player pack; it does not need Python or SQLite. During compilation Python 3.10+ scans all local season ZIPs, builds the SQLite catalogue and exports `build-win/Seasons/historical-intake.bin`. Python uses only its standard library for this work. No GitHub Actions or paid service is required.
+On Setup Game click **Importa giocatori**, then **Seleziona ZIP**. Select several archives together with Ctrl/Shift. Import runs on a worker while its screen remains responsive; wait for the result before starting a new game. The same archive is skipped on subsequent imports. Different archives merge into the existing catalogue regardless of selection order. The original Data files and existing careers are not rewritten.
 
-CMake discovers Seasons beside CM0102_GAME_DIR, beside the original program, in the source folder, or in the existing Windows installation. It can also be set explicitly. In an already configured MSYS2 MINGW64 source checkout:
+The installed game parses the ZIPs natively; Python, SQLite and external tools are not required. The user folder contains `PlayerImports/current`, a generation catalogue, and its checked `players-*.bin` runtime database. The manifest is replaced only after both generation files have been written and synchronized. Failed imports leave the previous generation available. No ZIP is opened by the ordinary historical-intake load path. The legacy `game/Seasons/historical-intake.bin` is ignored unless explicitly selected with the developer override.
+
+Imports take full effect in new games. If Start New Game previously loaded a database and the player backed out, the next start discards those retained tables and loads the imported generation with matching names and capacity. No live career is rebased or save file rewritten. A saved career retains its existing identities and previously allocated capacity; subsequent historical intake can use only names and unused staff capacity already present in that world. Import is not a save migration.
+
+Import also prepares persistent identification results for installed Data and already extracted databases. Size/time metadata, signature-table changes and damaged cache rows invalidate cached results. Small rules/names/club-move configuration tables still load once per process. Competition additions, language row fitting, dates, history and division changes still apply to the chosen world: precomputing these without that world's records would produce incorrect seasons or missing translated names. Creating an extended roster now tolerates incomplete contract indices only during new-game construction, caches the derived membership, and rebuilds against completed contracts afterwards.
+
+Under-12 people from imported archives remain catalogue records until their July admission. Guards also hide under-12 player records already contained in an original database or older save from squad lists, searches, profiles and selection, using their actual birthday. See [minimum-player-age.md](minimum-player-age.md).
+
+Build/update, from an authenticated MSYS2 MINGW64 checkout:
 
 ```bash
 cd /c/bosman-build-nuovo
-cmake -S . -B build-win -DHISTORICAL_SEASONS_DIR="C:/Program Files/CM 01-02 Bosman Edition/game/Seasons"
+git switch main
+git pull --ff-only origin main
+cmake -S . -B build-win
 cmake --build build-win --target windows_roster_update --parallel 2
 ```
 
-The second command builds the recompiled game, prepares its player pack and creates `build-win/Bosman-Roster-Update.exe`. That update backs up the installed program and installs both the program and `game/Seasons/historical-intake.bin`. It does not replace the existing database ZIPs or Data files. Native Windows paths are converted before invoking makensis, including paths containing spaces. `windows_installer` also includes the pack when its generation target is configured.
+This builds `build-win/cm0102_recomp.exe` and `build-win/Gold-Roster-Update.exe`. It does not scan season ZIPs, even when an older CMake cache contains HISTORICAL_SEASONS_DIR. No GitHub Actions or paid service is involved. Close the game, run the update, then use Importa giocatori from the main screen. Gold Edition stays version 1.0.
 
-**Start a new game for the complete catalogue capacity and canonical names.** Existing saves remain readable, retain any previously imported identities, and can use already available names and blank rows. They cannot acquire all missing names or extra dormant staff rows retroactively. Adding archives with new people after a game was created can likewise require a new game for the enlarged name/staff capacity. Live tables are not rebased after pointer resolution.
-
-Manual preparation and inspection from the checkout:
+The offline Python inspection tool remains available for developers:
 
 ```bash
 python tools/intake/catalog.py prepare --seasons "C:/Program Files/CM 01-02 Bosman Edition/game/Seasons" --output build-win/Seasons/historical-intake.bin
 python tools/intake/catalog.py inspect --catalog build-win/Seasons/historical-intake.sqlite --first Lionel --last Messi
 ```
 
-`prepare` writes a catalogue, reports and the pack. Reports identify unknown archive signatures, invalid rows and rejected/unresolved identities; these are not guessed into the game. The test overrides `RECOMP_INTAKE_PACK=<path>` and `RECOMP_HISTORICAL_INTAKE=off` select another pack or disable intake. The game logs inserted, existing, underage and unresolved counts for each intake; ambiguous existing names are included in unresolved and reported separately.
+Only explicitly invoking `historical_intake_pack` runs this optional build target. It is not a dependency of the executable or either installer, and its output is not installed automatically. `RECOMP_INTAKE_PACK=<path>` explicitly selects a developer pack; `RECOMP_HISTORICAL_INTAKE=off` disables intake. Unknown database signatures and conflicting identities are reported rather than guessed.
 
 ## Catalogue and offline planning
 
@@ -78,6 +86,8 @@ Original 3.9.68 code was inspected at these addresses:
 - 0x4cf5a0: canonical main-contract lookup through the staff runtime row.
 
 ## Verification
+
+The native ZIP-import API is tested with all 24 selection orders of four original-format databases, incremental sessions, earliest-current-club fallback, career precedence, homonyms, missing/uncertain birthdays, conflicting identities and whole-batch rollback. The uploaded November 2007 ZIP exports 105,625 usable records; its native pack is byte-for-byte identical to the offline Python export. Import-screen tests cover cancellation, background-worker failures/completion, original-widget text capacity, preflight, reload and long reports. Actual retained-database wrappers are tested with season code on and off. The installed-Data signature cache is tested for reuse and invalidation.
 
 Python tests cover multiple archives, duplicate contents, both staff formats, date/career corrections, first-club fallback, July admission, identity ambiguity, malformed tables and stable CRC-protected export. The optional CM0102_INTAKE_SAMPLE_ZIP check reads the uploaded real-format November 2007 archive.
 

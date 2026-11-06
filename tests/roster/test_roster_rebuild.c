@@ -106,12 +106,23 @@ int main(void)
     memset(&r, 0, sizeof r);
     put(LINKS + 99 * 79 + 4, 200); /* index at count is outside, despite room in memory */
     assert(roster_rebuild(memory, MEM_SIZE, emit, &r) == ROSTER_REBUILD_INVALID && !r.calls);
+    /* During creation an unfinished loan does not invalidate every roster.
+     * Other established loans still keep both memberships, and the unfinished
+     * player's active club remains available beyond the legacy 50 slots. */
+    assert(roster_rebuild_during_creation(memory, MEM_SIZE, emit, &r) == ROSTER_REBUILD_OK);
+    assert(r.counts[0] == 100 && r.counts[1] == 3000);
+    assert(!r.seen[0][99] && r.seen[1][99] && r.seen[0][98]);
+    memset(&r, 0, sizeof r);
     fixture();
     put(CONTRACTS + 199 * 80, 98); /* contract belongs to another staff */
     assert(roster_rebuild(memory, MEM_SIZE, emit, &r) == ROSTER_REBUILD_INVALID && !r.calls);
+    assert(roster_rebuild_during_creation(memory, MEM_SIZE, emit, &r) == ROSTER_REBUILD_OK);
+    assert(r.counts[0] == 100 && r.counts[1] == 3000);
+    memset(&r, 0, sizeof r);
     fixture();
     put(MANAGER + 8, 201); /* used cannot exceed capacity */
     assert(roster_rebuild(memory, MEM_SIZE, emit, &r) == ROSTER_REBUILD_INVALID && !r.calls);
+    assert(roster_rebuild_during_creation(memory, MEM_SIZE, emit, &r) == ROSTER_REBUILD_INVALID && !r.calls);
     fixture();
     put(STAFF + 2999 * STAFF_SIZE + 0x39, CLUBS + 1); /* wrong alignment */
     assert(roster_rebuild(memory, MEM_SIZE, emit, &r) == ROSTER_REBUILD_INVALID && !r.calls);

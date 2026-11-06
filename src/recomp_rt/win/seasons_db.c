@@ -82,7 +82,8 @@ typedef struct {
 } IdentCache;
 
 /* The result per folder is kept in memory, and in the file .identify-cache in the Databases folder of the
- * save folder, so that the SHA-256 of a 45 MB database runs once for a folder and not at each start (it runs
+ * save folder, including Game/Data and the official data sets. The installed game folder is never written.
+ * The SHA-256 of a 45 MB database runs once for a folder and not at each start (it runs
  * at about 150 MB/s, so 49 folders would take about 13 seconds at each start).
  * - A row counts when the path, both sizes and both modification times are the same, and the hash ran at
  *   least 2 seconds after the last change of the files (a file that changes within a second of the hash with
@@ -123,6 +124,19 @@ static int databases_of(const char *folder, char *out, size_t room)
     return !strcasecmp(name, "Databases");
 }
 
+/* External databases, including the installed Data, share the player's cache.
+ * Keeping the old location for an unpacked database preserves existing caches. */
+static int cache_parent(const char *folder, char *out, size_t room)
+{
+    if (databases_of(folder, out, room)) return 1;
+    const char *root = win_databases_root();
+    HostStat st;
+    if (!root || !*root || host_stat(root, &st) || !st.is_dir ||
+        snprintf(out, room, "%s/Databases", root) >= (int)room) return 0;
+    if (host_stat(out, &st)) return host_mkdir(out) == 0;
+    return st.is_dir;
+}
+
 static int row_trusted(const IdentCache *c)
 {
     int64_t last = c->club_time > c->staff_time ? c->club_time : c->staff_time;
@@ -147,13 +161,18 @@ static void cache_load(const char *parent)
     FILE *f = host_fopen(file, "r");
     if (!f) return;
     char want[40];
-    snprintf(want, sizeof want, "table %08x", (unsigned)table_fingerprint());
-    if (!fgets(line, sizeof line, f) || strncmp(line, want, strlen(want))) { fclose(f); return; }
+    snprintf(want, sizeof want, "table %08x v2\n", (unsigned)table_fingerprint());
+    if (!fgets(line, sizeof line, f) || strcmp(line, want)) { fclose(f); return; }
     while (fgets(line, sizeof line, f)) {
         IdentCache row;
         char *col[7];
         int n = 0;
         line[strcspn(line, "\r\n")] = 0;
+        char *check = strrchr(line, '\t'), *end;
+        if (!check || strlen(check + 1) != 8) continue;
+        uint32_t crc = (uint32_t)strtoul(check + 1, &end, 16);
+        if (*end || crc != seasons_crc32(0, line, (size_t)(check - line))) continue;
+        *check = 0;
         for (char *p = line; n < 7;) {
             col[n++] = p;
             char *t = strchr(p, '\t');
@@ -185,14 +204,16 @@ static void cache_save(const char *parent)
     snprintf(tmp, sizeof tmp, "%s.tmp", file);
     FILE *f = host_fopen(tmp, "w");
     if (!f) return;
-    fprintf(f, "table %08x\n", (unsigned)table_fingerprint());
-    size_t pl = strlen(parent);
+    fprintf(f, "table %08x v2\n", (unsigned)table_fingerprint());
     for (int i = 0; i < cache_used; i++) {
         const IdentCache *c = &cache[i];
-        if (strncmp(c->path, parent, pl) || c->path[pl] != '/' || !row_trusted(c)) continue;
-        fprintf(f, "%s\t%llu\t%lld\t%llu\t%lld\t%lld\t%s\n", c->path, (unsigned long long)c->club_size,
+        if (!row_trusted(c) || strpbrk(c->path, "\t\r\n")) continue;
+        char row[1600];
+        int n = snprintf(row, sizeof row, "%s\t%llu\t%lld\t%llu\t%lld\t%lld\t%s", c->path, (unsigned long long)c->club_size,
                 (long long)c->club_time, (unsigned long long)c->staff_size, (long long)c->staff_time,
                 (long long)c->checked, c->db ? c->db->name : "-");
+        if (n > 0 && n < (int)sizeof row)
+            fprintf(f, "%s\t%08x\n", row, (unsigned)seasons_crc32(0, row, (size_t)n));
     }
     int bad = ferror(f);
     if (fclose(f) || bad || host_replace(tmp, file)) host_unlink(tmp);
@@ -212,7 +233,7 @@ const SeasonKnownDb *seasons_db_identify(const char *folder)
     HostStat cs, ss;
     if (!folder_files(folder, club, sizeof club, staff, sizeof staff, &cs, &ss) || strlen(folder) >= sizeof cache[0].path)
         return NULL;
-    int have_parent = databases_of(folder, parent, sizeof parent);
+    int have_parent = cache_parent(folder, parent, sizeof parent);
     if (have_parent) cache_load(parent);
     for (int i = 0; i < cache_used; i++) {
         IdentCache *c = &cache[i];
@@ -245,6 +266,36 @@ const SeasonKnownDb *seasons_db_identify(const char *folder)
         if (hashed && have_parent) cache_save(parent);    /* only a hash is worth a write */
     }
     return found;
+}
+
+/* Explicit import preflight: warm only databases already present on disk. It
+ * neither scans ZIP archives nor changes dates, club divisions or live records. */
+int seasons_db_preflight(char *report, size_t room)
+{
+    int checked = 0, known = 0;
+    static const char *const sets[] = {"Data", "Data-3.9.60", "Data-3.9.65"};
+    for (unsigned i = 0; i < sizeof sets / sizeof *sets; i++) {
+        char path[1200], club[1200], staff[1200];
+        HostStat cs, ss;
+        if (snprintf(path, sizeof path, "%s/%s", win_game_dir, sets[i]) >= (int)sizeof path ||
+            !folder_files(path, club, sizeof club, staff, sizeof staff, &cs, &ss)) continue;
+        known += seasons_db_identify(path) != NULL;
+        checked++;
+    }
+    const char *root = win_databases_root();
+    char (*names)[DBFOLDER_NAME] = calloc(DBFOLDER_MAX, DBFOLDER_NAME);
+    if (root && *root && names) {
+        int n = dbfolders_list(root, names, DBFOLDER_MAX);
+        for (int i = 0; i < n; i++) {
+            char path[1200];
+            if (!dbfolders_path(root, names[i], path, sizeof path)) continue;
+            known += seasons_db_identify(path) != NULL;
+            checked++;
+        }
+    }
+    free(names);
+    if (report && room) snprintf(report, room, "Database verificati: %d (%d riconosciuti).", checked, known);
+    return checked;
 }
 
 /* 1 when the folder has the file sizes of this database. A fast test that reads no content. */

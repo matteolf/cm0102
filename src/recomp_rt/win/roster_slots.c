@@ -24,6 +24,7 @@ typedef struct { uint32_t *staff, count, cap; } Pending;
 static Slots *clubs;
 static uint32_t clubs_n, table_key, staff_key, staff_count_key;
 static unsigned frozen;
+static int creating;
 
 typedef struct {uint32_t club,allowed[CLASSIC];} MatchView;
 static MatchView match_views[2];static int match_view_on;
@@ -65,6 +66,14 @@ void rt_club_roster_freeze(int entering)
     rt_club_coach_freeze(entering);
     if (entering) frozen++;
     else if (frozen) frozen--;
+}
+
+void rt_club_roster_creating(int entering)
+{
+    int next = entering != 0;
+    if (creating == next) return;
+    rt_club_roster_reset();
+    creating = next;
 }
 
 typedef struct { Pending *rows; uint32_t count; } Collect;
@@ -117,7 +126,9 @@ static int prepare(void)
     Collect c = {calloc(nc, sizeof(Pending)), nc};
     Slots *next = calloc(nc, sizeof *next);
     if (!c.rows || !next) { free(c.rows); free(next); return 0; }
-    RosterRebuildResult result = roster_rebuild(g_mem, UINT64_C(0x100000000), collect, &c);
+    RosterRebuildResult result = creating
+        ? roster_rebuild_during_creation(g_mem, UINT64_C(0x100000000), collect, &c)
+        : roster_rebuild(g_mem, UINT64_C(0x100000000), collect, &c);
     if (result == ROSTER_REBUILD_OK) {
         for (uint32_t i = 0; i < nc; i++) {
             Pending *p = &c.rows[i];

@@ -1,0 +1,425 @@
+/* Explicit, native import of the original database tables. Only this command
+ * opens archives. The normal game reads its checked BOSINPK1 result.
+ * Table offsets and date interpretation follow tools/intake/catalog.py. */
+#include "player_import.h"
+#include "seasons_zip.h"
+#include "seasons_db.h"
+#include "season_dates.h"
+#include "../host.h"
+#include <ctype.h>
+#include <errno.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#ifdef _WIN32
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#else
+#include <fcntl.h>
+#include <sys/file.h>
+#include <unistd.h>
+#endif
+
+#define MAX_PLAYERS 400000u
+#define MAX_IDENTITIES 2000000u
+#define MAX_FILE (256u*1024u*1024u)
+#define MAX_DATABASE (512u*1024u*1024u)
+#define ROW 432u
+#define CROW 448u
+#define DOB_CONFLICT 1u
+#define HOMONYM 2u
+#define CLUB_CONFLICT 4u
+#define CAREER 8u
+#define INCOMPLETE 16u
+#define REVIEW (DOB_CONFLICT|HOMONYM|CLUB_CONFLICT|INCOMPLETE)
+typedef struct { uint8_t b[CROW]; } Person;
+typedef struct { Person *p; uint32_t n,cap; uint8_t *sources; uint32_t ns; } Catalog;
+typedef struct { uint8_t *p; size_t n; } Data;
+typedef struct { uint32_t n,off,size; int present; } Table;
+typedef struct { Data files[8]; Table t[22]; } Database;
+static const char *const file_names[]={"index.dat","staff.dat","club.dat","nation.dat",
+ "first_names.dat","second_names.dat","common_names.dat","staff_history.dat"};
+static const int file_for_table[22]={2,-1,-1,-1,3,-1,1,-1,-1,-1,1,-1,-1,4,5,6,-1,7,-1,-1,-1,-1};
+static uint32_t u32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
+static unsigned u16(const uint8_t *p){return p[0]|(unsigned)p[1]<<8;}
+static int32_t i32(const uint8_t *p){return (int32_t)u32(p);}
+static void put32(uint8_t *p,uint32_t v){for(int i=0;i<4;i++)p[i]=(uint8_t)(v>>(8*i));}
+static void put16(uint8_t *p,unsigned v){p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8);}
+static void message(char *out,size_t room,const char *fmt,...){if(!out||!room)return;va_list a;va_start(a,fmt);vsnprintf(out,room,fmt,a);va_end(a);}
+static int leap(int y){return y%4==0&&(y%100!=0||y%400==0);}
+static int mdays(int y,int m){static const int ds[]={31,28,31,30,31,30,31,31,30,31,30,31};return ds[m-1]+(m==2&&leap(y));}
+static void hex_digest(SeasonsSha *sha,uint8_t *out){char h[65];seasons_sha_hex(sha,h);for(int i=0;i<32;i++){char x[3]={h[2*i],h[2*i+1],0};out[i]=(uint8_t)strtoul(x,NULL,16);}}
+static int folder(char *out,size_t room)
+{
+ const char *override=getenv("RECOMP_PLAYER_IMPORT_DIR");
+ if(override&&*override)return snprintf(out,room,"%s",override)>0&&strlen(override)<room;
+ char base[1400];if(!host_user_dir(base,sizeof base))return 0;
+ return (size_t)snprintf(out,room,"%s/PlayerImports",base)<room;
+}
+static int mkdirs(const char *dir)
+{
+ char path[1600];if(strlen(dir)>=sizeof path)return 0;strcpy(path,dir);
+ for(char *p=path+1;*p;p++)if(*p=='/'||*p=='\\'){
+  if(p==path+2&&path[1]==':')continue;
+  char c=*p;*p=0;
+  if(host_mkdir(path)&&errno!=EEXIST){*p=c;return 0;}*p=c;
+ }
+ return !host_mkdir(path)||errno==EEXIST;
+}
+/* Manifest is the sole commit point for two immutable generation files. */
+static int current(const char *dir,char token[17])
+{
+ char path[1800];snprintf(path,sizeof path,"%s/current",dir);FILE *f=host_fopen(path,"rb");
+ if(!f)return errno==ENOENT?0:-1;
+ char line[20];size_t n=fread(line,1,sizeof line,f);int bad=ferror(f);fclose(f);
+ if(bad||n!=17||line[16]!='\n')return -1;
+ for(int i=0;i<16;i++)if(!((line[i]>='0'&&line[i]<='9')||(line[i]>='a'&&line[i]<='f')))return -1;
+ memcpy(token,line,16);token[16]=0;return 1;
+}
+const char *player_import_pack_path(void)
+{
+ static char path[1800];char dir[1600],token[17];
+ if(!folder(dir,sizeof dir)||current(dir,token)!=1)return NULL;
+ if((size_t)snprintf(path,sizeof path,"%s/players-%s.bin",dir,token)>=sizeof path)return NULL;
+ return path;
+}
+static void catalog_free(Catalog *c){free(c->p);free(c->sources);memset(c,0,sizeof *c);}
+static int grow(Catalog *c,uint32_t count)
+{
+ /* One new snapshot can overlap every existing identity. Leave merge room,
+  * applying the supported identity limit after deduplication. */
+ if(count>MAX_IDENTITIES*2u)return 0;
+ if(count<=c->cap)return 1;
+ uint32_t n=c->cap?c->cap:4096;while(n<count)n=n>MAX_IDENTITIES?MAX_IDENTITIES*2u:n*2;
+ Person *p=realloc(c->p,(size_t)n*sizeof *p);if(!p)return 0;c->p=p;c->cap=n;return 1;
+}
+static int person_cmp(const void *a,const void *b){return memcmp(a,b,32);}
+static int load_catalog(const char *dir,Catalog *c)
+{
+ char token[17],path[1800];int found=current(dir,token);if(found<=0)return found==0;
+ snprintf(path,sizeof path,"%s/catalog-%s.dat",dir,token);FILE *f=host_fopen(path,"rb");if(!f)return 0;
+ uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||u32(h+8)!=1||u32(h+20)!=CROW)goto done;
+ uint32_t n=u32(h+12),ns=u32(h+16);if(n>MAX_IDENTITIES||ns>10000||!grow(c,n))goto done;
+ c->sources=malloc((size_t)ns*32+1);if(!c->sources)goto done;
+ if(fread(c->sources,32,ns,f)!=ns||fread(c->p,CROW,n,f)!=n||fgetc(f)!=EOF)goto done;
+ uint32_t crc=seasons_crc32(0,c->sources,(size_t)ns*32);crc=seasons_crc32(crc,c->p,(size_t)n*CROW);if(crc!=u32(h+24))goto done;
+ for(uint32_t i=0;i<n;i++)if((i&&person_cmp(c->p+i-1,c->p+i)>=0)||u32(c->p[i].b+444)>31)goto done;
+ c->n=n;c->ns=ns;ok=1;
+done:fclose(f);if(!ok)catalog_free(c);return ok;
+}
+static int flush_close(FILE *f){int ok=!fflush(f)&&!host_sync(f);if(fclose(f))ok=0;return ok;}
+/* Checked only from the explicit import command. A deleted or damaged derived
+ * pack can be rebuilt from the catalogue without rescanning an imported ZIP. */
+static int valid_pack(const Catalog *c)
+{
+ const char *path=player_import_pack_path();if(!path)return 0;FILE *f=host_fopen(path,"rb");if(!f)return 0;
+ uint32_t ready=0,expected=0;
+ for(uint32_t i=0;i<c->n;i++)if(!(u32(c->p[i].b+444)&REVIEW)){++ready;expected=seasons_crc32(expected,c->p[i].b,ROW);}
+ uint8_t h[24];int ok=0;
+ if(fread(h,1,24,f)!=24||memcmp(h,"BOSINPK1",8)||u32(h+8)!=1||u32(h+12)!=ready||u32(h+16)!=ROW||u32(h+20)!=expected)goto done;
+ uint8_t block[65536];uint64_t bytes=0;uint32_t crc=0;size_t n;
+ while((n=fread(block,1,sizeof block,f))){bytes+=n;crc=seasons_crc32(crc,block,n);if(bytes>(uint64_t)ready*ROW)goto done;}
+ ok=!ferror(f)&&bytes==(uint64_t)ready*ROW&&crc==expected;
+done:fclose(f);return ok;
+}
+static void prune_generations(const char *dir,const char *now,const char *previous)
+{
+ HostDir *d=host_opendir(dir);if(!d)return;const char *name;
+ while((name=host_readdir(d))){
+  if(strlen(name)!=28)continue;
+  if(!((!strncmp(name,"catalog-",8)&&!strcmp(name+24,".dat"))||(!strncmp(name,"players-",8)&&!strcmp(name+24,".bin"))))continue;
+  int valid=1;for(int i=8;i<24;i++)if(!((name[i]>='0'&&name[i]<='9')||(name[i]>='a'&&name[i]<='f')))valid=0;
+  if(!valid||!strncmp(name+8,now,16)||(previous&&*previous&&!strncmp(name+8,previous,16)))continue;
+  char path[1800];if((size_t)snprintf(path,sizeof path,"%s/%s",dir,name)>=sizeof path)continue;
+  HostStat st;if(!host_stat(path,&st)&&!st.is_dir)host_unlink(path);
+ }host_closedir(d);
+}
+static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
+{
+ char token[17],previous[17]={0},path[1800],cat[1800],pack[1800],temp[1800],target[1800];current(dir,previous);
+ static uint64_t serial;uint64_t generation=host_unix_time_us()+(++serial);
+ snprintf(token,sizeof token,"%016llx",(unsigned long long)generation);
+ snprintf(cat,sizeof cat,"%s/catalog-%s.dat",dir,token);snprintf(pack,sizeof pack,"%s/players-%s.bin",dir,token);
+ uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,1);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
+ uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);put32(h+24,crc);
+ FILE *f=host_fopen(cat,"wb");if(!f)return 0;
+ int ok=fwrite(h,1,32,f)==32&&fwrite(c->sources,32,c->ns,f)==c->ns&&fwrite(c->p,CROW,c->n,f)==c->n;
+ if(!flush_close(f)||!ok)goto fail;
+ f=host_fopen(pack,"wb");if(!f)goto fail;memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;*ready=0;
+ for(uint32_t i=0;i<c->n&&ok;i++)if(!(u32(c->p[i].b+444)&REVIEW)){
+  if(*ready>=MAX_PLAYERS){ok=0;break;}
+  ok=fwrite(c->p[i].b,1,ROW,f)==ROW;crc=seasons_crc32(crc,c->p[i].b,ROW);++*ready;
+ }
+ memcpy(h,"BOSINPK1",8);put32(h+8,1);put32(h+12,*ready);put32(h+16,ROW);put32(h+20,crc);
+ if(fseek(f,0,SEEK_SET)||fwrite(h,1,24,f)!=24)ok=0;
+ if(!flush_close(f)||!ok)goto fail;
+ snprintf(temp,sizeof temp,"%s/current.tmp",dir);snprintf(target,sizeof target,"%s/current",dir);
+ f=host_fopen(temp,"wb");if(!f)goto fail;ok=fprintf(f,"%s\n",token)==17;if(!flush_close(f)||!ok){host_unlink(temp);goto fail;}
+ if(host_replace(temp,target)){host_unlink(temp);goto fail;}
+ prune_generations(dir,token,previous);return 1;
+fail:snprintf(path,sizeof path,"%s",cat);host_unlink(path);host_unlink(pack);return 0;
+}
+static void db_free(Database *d){for(int i=0;i<8;i++)free(d->files[i].p);memset(d,0,sizeof *d);}
+static const uint8_t *row(const Database *d,int table,int32_t id)
+{
+ if(table<0||table>=22||!d->t[table].present||id<0||(uint32_t)id>=d->t[table].n)return NULL;
+ const Table *t=d->t+table;return d->files[file_for_table[table]].p+t->off+(size_t)(uint32_t)id*t->size;
+}
+static int db_tables(Database *d)
+{
+ if(d->files[0].n<8+22*67)return 0;
+ for(int i=0;i<22;i++){
+  const uint8_t *p=d->files[0].p+8+i*67;int32_t tab=i32(p+51),n=i32(p+55),off=i32(p+59),fmt=i32(p+63);
+  if(tab<0||tab>=22||file_for_table[tab]<0)continue;
+  if(d->t[tab].present||n<0||off<0||(fmt!=1&&fmt!=2))return 0;
+  unsigned size=tab==0?581:tab==4?290:tab==6?(fmt==1?157:110):tab==10?70:tab==17?17:60;
+  const Data *file=d->files+file_for_table[tab];if(!file->p&&(tab==15||tab==17))continue;
+  if(!file->p||(uint64_t)(uint32_t)off+(uint64_t)(uint32_t)n*size>file->n)return 0;
+  d->t[tab]=(Table){(uint32_t)n,(uint32_t)off,size,1};
+ }
+ const int need[]={0,4,6,10,13,14};for(unsigned i=0;i<sizeof need/sizeof *need;i++)if(!d->t[need[i]].present)return 0;
+ return 1;
+}
+static void text(uint8_t *out,const uint8_t *in,size_t maximum)
+{
+ size_t n=0;while(n<maximum&&in[n])n++;while(n&&(in[n-1]<=32||in[n-1]==160))--n;
+ size_t start=0;while(start<n&&(in[start]<=32||in[start]==160))++start;
+ memset(out,0,52);memcpy(out,in+start,n-start);
+}
+static int name(const Database *d,int table,int32_t id,uint8_t *out,int optional)
+{
+ if(optional&&id==-1){memset(out,0,52);return 1;}const uint8_t *p=row(d,table,id);
+ if(!p||!memchr(p,0,51))return 0;
+ text(out,p,50);return optional||out[0];
+}
+/* CP1252 casefold + NFKD for the source format. Non-decomposing letters keep
+ * their Unicode spelling, making identities identical to the Python catalogue. */
+static size_t normalized(char *out,const uint8_t *in)
+{
+ size_t n=0;for(const uint8_t *p=in;*p;p++){
+  unsigned c=*p;if(c>='A'&&c<='Z')c+=32;
+  if((c>=192&&c<=197)||(c>=224&&c<=229))c='a';else if(c==199||c==231)c='c';
+  else if((c>=200&&c<=203)||(c>=232&&c<=235))c='e';else if((c>=204&&c<=207)||(c>=236&&c<=239))c='i';
+  else if(c==209||c==241)c='n';else if((c>=210&&c<=214)||(c>=242&&c<=246))c='o';
+  else if((c>=217&&c<=220)||(c>=249&&c<=252))c='u';else if(c==221||c==253||c==255||c==159)c='y';
+  else if(c==138||c==154)c='s';else if(c==142||c==158)c='z';else if(c==223){out[n++]='s';c='s';}
+  else if(c==198)c=230;else if(c==208)c=240;else if(c==216)c=248;else if(c==222)c=254;
+  else if(c==140||c==156)c=0x153;else if(c==170)c='a';else if(c==186)c='o';else if(c==178)c='2';else if(c==179)c='3';else if(c==185)c='1';
+  else if(c==131)c=0x192;else if(c==181)c=0x3bc;
+  if((c>='a'&&c<='z')||(c>='0'&&c<='9'))out[n++]=(char)c;
+  else if(c==230||c==240||c==248||c==254||c==0x153||c==0x192||c==0x3bc){out[n++]=(char)(0xc0|(c>>6));out[n++]=(char)(0x80|(c&63));}
+ }out[n]=0;return n;
+}
+static int same_text(const uint8_t *a,const uint8_t *b){char x[208],y[208];normalized(x,a);normalized(y,b);return !strcmp(x,y);}
+static int identity(Person *p)
+{
+ char key[416];size_t n=normalized(key,p->b+32);if(!n)return 0;key[n++]='|';size_t last=normalized(key+n,p->b+84);if(!last)return 0;
+ SeasonsSha sha;seasons_sha_init(&sha);seasons_sha_update(&sha,"historical-player-v1",21);seasons_sha_update(&sha,key,n+last);hex_digest(&sha,p->b);return 1;
+}
+static int birth(Person *p,const uint8_t *staff,const SeasonDateShifts *shifts,int snapshot_year)
+{
+ int year=(int)u16(staff+18)+(int)shifts->birth,day=(int16_t)u16(staff+16),source_year=u32(staff+20)?2000:2001;
+ if(year<=1900||year>9987||snapshot_year-year<0||snapshot_year-year>100)return 0;
+ unsigned flags=0;if(day<=0||day>=365+leap(source_year)){day=364+leap(year);flags=1;}
+ else {int month=1;while(month<12&&day>=mdays(source_year,month)){day-=mdays(source_year,month);++month;}
+  if(day>=mdays(year,month))day=mdays(year,month)-1;
+  for(int i=1;i<month;i++)day+=mdays(year,i);
+ }
+ put16(p->b+188,(unsigned)year);put16(p->b+190,(unsigned)day);put32(p->b+192,flags);return 1;
+}
+static const SeasonKnownDb *known(const Database *d)
+{
+ char club[65],staff[65];SeasonsSha sha;seasons_sha_init(&sha);seasons_sha_update(&sha,d->files[2].p,d->files[2].n);seasons_sha_hex(&sha,club);
+ seasons_sha_init(&sha);seasons_sha_update(&sha,d->files[1].p,d->files[1].n);seasons_sha_hex(&sha,staff);
+ for(int i=0;i<seasons_known_count;i++){const SeasonKnownDb *k=seasons_known_dbs+i;
+  if(k->role!=SEASONS_ROLE_NOT_SEASON&&k->club_size==d->files[2].n&&k->staff_size==d->files[1].n&&!strcmp(k->club_sha256,club)&&!strcmp(k->staff_sha256,staff))return k;
+ }return NULL;
+}
+static uint32_t snapshot(const SeasonKnownDb *k)
+{
+ if(!strcmp(k->name,"3.9.60"))return 20010701;
+ if(!strcmp(k->name,"3.9.65"))return 20011201;
+ if(!strcmp(k->name,"3.9.68"))return 20020701;
+ static const char *const months[]={"January","February","March","April","May","June","July","August","September","October","November","December"};
+ char word[32];int year;if(sscanf(k->name,"%31s %d",word,&year)!=2||year<1901||year>9999)return 0;
+ int month=0;for(int i=0;i<12;i++)if(!strcmp(word,months[i]))month=i+1;
+ if(!strcmp(word,"Summer"))month=7;else if(!strcmp(word,"Autumn"))month=9;else if(!strcmp(word,"Spring"))month=4;else if(!strcmp(word,"Winter"))month=1;
+ return month?(uint32_t)(year*10000+month*100+1):0;
+}
+static int kept(const SeasonDateShifts *s,uint32_t id)
+{
+ if(!s->kept_hex||id>=s->kept_rows)return 0;
+ unsigned byte=id/8;char h[3]={s->kept_hex[byte*2],s->kept_hex[byte*2+1],0};return (int)((strtoul(h,NULL,16)>>(id%8))&1u);
+}
+static const uint8_t *canonical(const Database *d,int table,int32_t id)
+{const uint8_t *p=row(d,table,id);return p&&i32(p)==id?p:NULL;}
+static int club(const Database *d,int32_t id,uint8_t *out,uint8_t *nation)
+{
+ const uint8_t *c=canonical(d,0,id);if(!c||!memchr(c+4,0,51))return 0;
+ const uint8_t *n=canonical(d,4,i32(c+83));if(!n||!memchr(n+4,0,51))return 0;text(out,c+4,50);text(nation,n+4,50);return out[0]&&nation[0];
+}
+typedef struct {int32_t club;int year,ambiguous;} First;
+typedef struct {uint8_t identity[32];uint32_t staff;} SourceIdentity;
+static uint8_t *homonyms(const Database *d)
+{
+ uint32_t n=d->t[6].n,used=0;uint8_t *ambiguous=calloc(n?n:1,1);
+ SourceIdentity *ids=malloc((size_t)(n?n:1)*sizeof *ids);if(!ambiguous||!ids){free(ambiguous);free(ids);return NULL;}
+ for(uint32_t i=0;i<n;i++){
+  const uint8_t *s=canonical(d,6,(int32_t)i);if(!s||!canonical(d,10,i32(s+(d->t[6].size==110?0x61:0x91))))continue;
+  Person p;memset(&p,0,sizeof p);if(!name(d,13,i32(s+4),p.b+32,0)||!name(d,14,i32(s+8),p.b+84,0)||!identity(&p))continue;
+  memcpy(ids[used].identity,p.b,32);ids[used++].staff=i;
+ }
+ qsort(ids,used,sizeof *ids,person_cmp);
+ for(uint32_t i=1;i<used;i++)if(!memcmp(ids[i-1].identity,ids[i].identity,32))ambiguous[ids[i-1].staff]=ambiguous[ids[i].staff]=1;
+ free(ids);return ambiguous;
+}
+static void merge_person(Person *a,const Person *b)
+{
+ unsigned af=u32(a->b+444),bf=u32(b->b+444),flags=(af|bf)&(DOB_CONFLICT|HOMONYM|CAREER);int ay=(int)u16(a->b+188),by=(int)u16(b->b+188);
+ if(ay&&by&&(ay!=by||(!u32(a->b+192)&&!u32(b->b+192)&&u16(a->b+190)!=u16(b->b+190))))flags|=DOB_CONFLICT;
+ int usebirth=by&&(!ay||(u32(a->b+192)&&!u32(b->b+192))||(u32(a->b+192)==u32(b->b+192)&&memcmp(b->b+188,a->b+188,8)<0));
+ uint8_t dob[8];memcpy(dob,usebirth?b->b+188:a->b+188,8);
+ uint8_t chosenclub[104];unsigned first,clubtime;int ac=(af&CAREER)!=0,bc=(bf&CAREER)!=0;
+ uint32_t arank=ac?u32(a->b+436):u32(a->b+440),brank=bc?u32(b->b+436):u32(b->b+440);
+ int better=bc>ac||(ac==bc&&brank<arank),equal=ac==bc&&arank==brank;
+ if(equal){flags|=(af|bf)&CLUB_CONFLICT;if(!same_text(a->b+196,b->b+196)||!same_text(a->b+248,b->b+248))flags|=CLUB_CONFLICT;
+  better=u32(b->b+440)<u32(a->b+440)||(u32(b->b+440)==u32(a->b+440)&&memcmp(b->b+196,a->b+196,104)<0);
+ }else flags|=(better?bf:af)&CLUB_CONFLICT;
+ const Person *chosen=better?b:a;memcpy(chosenclub,chosen->b+196,104);first=u32(chosen->b+436);clubtime=u32(chosen->b+440);
+ if(u32(b->b+432)<u32(a->b+432)||(u32(b->b+432)==u32(a->b+432)&&memcmp(b->b,a->b,ROW)<0))memcpy(a->b,b->b,CROW);
+ memcpy(a->b+188,dob,8);memcpy(a->b+196,chosenclub,104);put32(a->b+436,first);put32(a->b+440,clubtime);put32(a->b+444,flags);
+ if(!u16(a->b+188))flags|=INCOMPLETE;
+ if((flags&CAREER)&&u16(a->b+188)&&first<u16(a->b+188)+5u)flags|=CLUB_CONFLICT;
+ put32(a->b+444,flags);
+}
+static int add_database(Catalog *c,const Database *d,char *err,size_t room)
+{
+ const SeasonKnownDb *k=known(d);if(!k){message(err,room,"Database non riconosciuto: le correzioni delle date non sono disponibili.");return 0;}
+ const SeasonDateShifts *sh=NULL;for(int i=0;i<season_date_shifts_count;i++)if(!strcmp(season_date_shifts[i].name,k->name)){sh=season_date_shifts+i;break;}
+ uint32_t date=snapshot(k);if(!sh||!date){message(err,room,"Metadati mancanti per %s.",k->name);return 0;}
+ uint32_t ns=d->t[6].n;First *first=calloc(ns?ns:1,sizeof *first);if(!first)return 0;
+ uint8_t *ambiguous=homonyms(d);if(!ambiguous){free(first);return 0;}
+ for(uint32_t i=0;i<ns;i++)first[i].club=-1;
+ for(uint32_t i=0;i<d->t[17].n;i++){
+  const uint8_t *h=row(d,17,(int32_t)i);int32_t id=i32(h+4),cid=i32(h+10);int year=u16(h+8);
+  if(id<0||(uint32_t)id>=ns||year<1901||year>2100||!canonical(d,0,cid))continue;
+  if(!kept(sh,(uint32_t)id))year+=sh->staff_history;
+  if(year>k->season+1)continue;
+  First *f=first+id;if(f->club<0||year<f->year){f->club=cid;f->year=year;f->ambiguous=0;}else if(year==f->year&&cid!=f->club)f->ambiguous=1;
+ }
+ uint32_t start=c->n;
+ for(uint32_t i=0;i<ns;i++){
+  const uint8_t *s=canonical(d,6,(int32_t)i);if(!s)continue;int32_t pid=i32(s+(d->t[6].size==110?0x61:0x91));const uint8_t *attributes=canonical(d,10,pid);if(!attributes)continue;
+  Person p;memset(&p,0,sizeof p);
+  if(!name(d,13,i32(s+4),p.b+32,0)||!name(d,14,i32(s+8),p.b+84,0)||!identity(&p))continue;
+  int has_birth=birth(&p,s,sh,(int)(date/10000));
+  if(d->t[15].present&&!name(d,15,i32(s+12),p.b+136,1))continue;
+  const uint8_t *nat=canonical(d,4,i32(s+26));if(!nat||!memchr(nat+4,0,51))continue;text(p.b+300,nat+4,50);if(!p.b[300])continue;
+  First *f=first+i;int career=f->club>=0&&(!has_birth||f->year>=(int)u16(p.b+188)+5);int32_t cid=career?f->club:i32(s+57);
+  if(!club(d,cid,p.b+196,p.b+248))continue;
+  put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));memcpy(p.b+352,attributes,70);
+  if(!grow(c,c->n+1)){free(first);free(ambiguous);message(err,room,"Limite di %u identita superato o memoria insufficiente.",MAX_IDENTITIES);return 0;}c->p[c->n++]=p;
+ }
+ free(first);free(ambiguous);
+ /* Detect same-snapshot homonyms before merging previous snapshots. */
+ qsort(c->p+start,c->n-start,sizeof *c->p,person_cmp);
+ for(uint32_t i=start+1;i<c->n;i++)if(!person_cmp(c->p+i-1,c->p+i)){put32(c->p[i-1].b+444,u32(c->p[i-1].b+444)|HOMONYM);put32(c->p[i].b+444,u32(c->p[i].b+444)|HOMONYM);}
+ qsort(c->p,c->n,sizeof *c->p,person_cmp);uint32_t out=0;
+ for(uint32_t i=0;i<c->n;i++){if(out&&!person_cmp(c->p+out-1,c->p+i))merge_person(c->p+out-1,c->p+i);else c->p[out++]=c->p[i];}c->n=out;
+ if(c->n>MAX_IDENTITIES){message(err,room,"Limite di %u identita superato.",MAX_IDENTITIES);return 0;}
+ return 1;
+}
+static int safe_member(const char *s)
+{
+ if(!*s||*s=='/'||*s=='\\'||strchr(s,':'))return 0;
+ for(const char *p=s;*p;){const char *q=p;while(*q&&*q!='/'&&*q!='\\')q++;if(q-p==2&&p[0]=='.'&&p[1]=='.')return 0;p=*q?q+1:q;}return 1;
+}
+static int equal_case(const char *a,const char *b)
+{
+ for(;*a&&*b;a++,b++){
+  unsigned x=(unsigned char)*a,y=(unsigned char)*b;if(x=='\\')x='/';if(y=='\\')y='/';
+  if(tolower((int)x)!=tolower((int)y))return 0;
+ }return !*a&&!*b;
+}
+static int import_zip(Catalog *c,const char *path,const char *temp,char *err,size_t room)
+{
+ SeasonsZip z;if(seasons_zip_open(&z,path,err,room))return 0;int ok=0,found=0;
+ if(z.count>10000){message(err,room,"Troppi elementi nello ZIP.");goto done;}
+ for(int i=0;i<z.count;i++){
+  if(!safe_member(z.e[i].name)){message(err,room,"Percorso non valido nello ZIP.");goto done;}
+  for(int j=0;j<i;j++)if(equal_case(z.e[i].name,z.e[j].name)){message(err,room,"Nomi duplicati nello ZIP.");goto done;}
+ }
+ for(int root=0;root<z.count;root++){
+  char member[260];snprintf(member,sizeof member,"%s",z.e[root].name);for(char *p=member;*p;p++)if(*p=='\\')*p='/';
+  char *base=strrchr(member,'/');base=base?base+1:member;if(!equal_case(base,"index.dat"))continue;*base=0;
+  int indices[8];int complete=1;uint64_t total=0;
+  for(int f=0;f<8;f++){
+   char wanted[340];snprintf(wanted,sizeof wanted,"%s%s",member,file_names[f]);indices[f]=-1;
+   for(int i=0;i<z.count;i++){char normalized[260];snprintf(normalized,sizeof normalized,"%s",z.e[i].name);for(char *p=normalized;*p;p++)if(*p=='\\')*p='/';if(equal_case(wanted,normalized)){indices[f]=i;break;}}
+   if(indices[f]<0){if(f<6)complete=0;continue;}total+=z.e[indices[f]].size;if(z.e[indices[f]].size>MAX_FILE){message(err,room,"File database troppo grande.");goto done;}
+  }
+  if(!complete)continue;
+  if(total>MAX_DATABASE){message(err,room,"Database troppo grande.");goto done;}
+  Database d;memset(&d,0,sizeof d);int extracted=1;
+  for(int f=0;f<8;f++)if(indices[f]>=0){
+   char target[1800];snprintf(target,sizeof target,"%s/entry.dat",temp);
+   if(seasons_zip_extract(&z,indices[f],target,NULL,err,room)){extracted=0;break;}
+   FILE *in=host_fopen(target,"rb");size_t bytes=(size_t)z.e[indices[f]].size;d.files[f].p=malloc(bytes?bytes:1);d.files[f].n=bytes;
+   if(!in||!d.files[f].p){if(in)fclose(in);extracted=0;host_unlink(target);break;}
+   int read_ok=fread(d.files[f].p,1,bytes,in)==bytes&&!ferror(in);fclose(in);host_unlink(target);if(!read_ok){extracted=0;break;}
+  }
+  if(!extracted||!db_tables(&d)||!add_database(c,&d,err,room)){db_free(&d);if(!*err)message(err,room,"Tabelle database non valide.");goto done;}
+  db_free(&d);++found;
+ }
+ if(!found){message(err,room,"Lo ZIP non contiene un database originale completo.");goto done;}ok=1;
+done:seasons_zip_close(&z);return ok;
+}
+/* Advisory locks are released by the OS even after a crash. The persistent
+ * marker is harmless; an abandoned directory must never block future imports. */
+static intptr_t import_lock(const char *path)
+{
+#ifdef _WIN32
+ WCHAR wide[4096];if(!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,path,-1,wide,4096))return -1;
+ HANDLE h=CreateFileW(wide,GENERIC_READ|GENERIC_WRITE,0,NULL,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
+ return h==INVALID_HANDLE_VALUE?-1:(intptr_t)h;
+#else
+ int fd=open(path,O_CREAT|O_RDWR,0600);if(fd<0)return -1;if(flock(fd,LOCK_EX|LOCK_NB)){close(fd);return -1;}return fd;
+#endif
+}
+static void import_unlock(intptr_t lock)
+{
+#ifdef _WIN32
+ CloseHandle((HANDLE)lock);
+#else
+ close((int)lock);
+#endif
+}
+int player_import_archives(const char *const *paths,size_t n,char *report,size_t room)
+{
+ if(report&&room)*report=0;
+ if(!paths||!n||n>1000){message(report,room,"Seleziona da 1 a 1000 archivi ZIP.");return 0;}
+ char dir[1600],lock[1800],staging[1800],err[512]={0};if(!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Impossibile creare la cartella delle importazioni.");return 0;}
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso oppure cartella non accessibile.");return 0;}
+ Catalog c={0};int ok=0;uint32_t imported=0,duplicates=0,ready=0;
+ snprintf(staging,sizeof staging,"%s/staging",dir);if(host_mkdir(staging)&&errno!=EEXIST){message(report,room,"Impossibile creare la cartella temporanea.");goto done;}
+ if(!load_catalog(dir,&c)){message(report,room,"Archivio importazioni danneggiato. Il database precedente non e stato modificato.");goto done;}
+ int rebuild=!valid_pack(&c);
+ for(size_t i=0;i<n;i++){
+  char hex[65];uint64_t size;uint8_t digest[32];if(!paths[i]||!seasons_sha_file(paths[i],&size,hex)){message(report,room,"Impossibile leggere lo ZIP selezionato.");goto done;}
+  for(int j=0;j<32;j++){char x[3]={hex[j*2],hex[j*2+1],0};digest[j]=(uint8_t)strtoul(x,NULL,16);}
+  int exists=0;for(uint32_t j=0;j<c.ns;j++)if(!memcmp(c.sources+j*32,digest,32)){exists=1;break;}if(exists){duplicates++;continue;}
+  if(c.ns>=10000){message(report,room,"Troppi archivi importati.");goto done;}
+  if(!import_zip(&c,paths[i],staging,err,sizeof err)){
+   const char *base=paths[i];for(const char *p=paths[i];*p;p++)if(*p=='/'||*p=='\\')base=p+1;
+   message(report,room,"Importazione annullata (%s): %s",base,*err?err:"memoria o spazio insufficiente.");goto done;
+  }
+  uint8_t *sources=realloc(c.sources,(size_t)(c.ns+1)*32);if(!sources){message(report,room,"Memoria insufficiente.");goto done;}c.sources=sources;memcpy(c.sources+c.ns++*32,digest,32);imported++;
+ }
+ if((imported||rebuild)&&!save_catalog(dir,&c,&ready)){message(report,room,"Impossibile salvare l'importazione. Il database precedente resta disponibile.");goto done;}
+ if(!imported&&!rebuild)for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
+ message(report,room,"Importazione completata: %u ZIP aggiunti, %u gia presenti.\n%u giocatori disponibili, %u identita da verificare.\nI giocatori entrano solo dai 12 anni compiuti.",imported,duplicates,ready,c.n-ready);ok=1;
+done:catalog_free(&c);host_rmdir(staging);import_unlock(held);return ok;
+}

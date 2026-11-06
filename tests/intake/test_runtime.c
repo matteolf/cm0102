@@ -12,6 +12,7 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <sys/stat.h>
 
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;uint32_t rt_historical_spare=1325,rt_historical_kept;
 char win_game_dir[1024];
@@ -22,12 +23,15 @@ char win_game_dir[1024];
 #define NATION 0x1500000u
 #define REGEN 0x1600000u
 static uint32_t allocation=0x1900000u;static int regen_calls,placed,fail_placement,unwind_regen,fallbacks;
+static int game_on=1;
+static const char *import_path;
+const char *player_import_pack_path(void){return import_path;}
 FILE *host_fopen(const char *path,const char *mode){return fopen(path,mode);}
 uint32_t rt_alloc(uint32_t n){uint32_t p=allocation;allocation+=(n+15)&~15u;return p;}
 void rt_free(uint32_t p){(void)p;}
 uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t out=rt_alloc(n);memcpy(g_mem+out,g_mem+p,3*52);return out;}
 void rt_fatal(const char *f,...){(void)f;abort();}
-int season_game_on(void){return 1;}
+int season_game_on(void){return game_on;}
 int season_change_is_creating(void){return 0;}
 int historical_names_prepare(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z){(void)p;(void)r;(void)n;(void)e;(void)z;return 0;}
 void historical_names_after_load(void){}
@@ -89,8 +93,21 @@ int main(int argc,char **argv)
  if(argc>1&&!strcmp(argv[1],"--corrupt"))rows[0]^=1;
  FILE *f=fdopen(fd,"wb");assert(f);assert(fwrite(header,1,24,f)==24);assert(fwrite(rows,1,sizeof rows,f)==sizeof rows);fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
  setup();
+ if(argc>1&&!strcmp(argv[1],"--manual-cache")){
+  char folder[]="/tmp/bosman-manual-import-XXXXXX",seasons[256],legacy[320];assert(mkdtemp(folder));
+  snprintf(win_game_dir,sizeof win_game_dir,"%s",folder);snprintf(seasons,sizeof seasons,"%s/Seasons",folder);assert(!mkdir(seasons,0700));
+  snprintf(legacy,sizeof legacy,"%s/historical-intake.bin",seasons);f=fopen(legacy,"wb");assert(f);assert(fwrite(header,1,24,f)==24&&fwrite(rows,1,sizeof rows,f)==sizeof rows);fclose(f);
+  unsetenv("RECOMP_INTAKE_PACK");assert(!historical_intake_prepare(NULL));assert(rt_historical_spare==1325); /* no implicit legacy import */
+  import_path=path;assert(!historical_intake_prepare(NULL)); /* absence is cached until explicit import */
+  assert(!historical_intake_generation());assert(!historical_intake_reload());assert(!historical_intake_generation());game_on=0;assert(historical_intake_reload());assert(historical_intake_generation()==1);
+  assert(historical_intake_prepare(NULL));assert(rt_historical_spare==1330);
+  game_on=1;assert(!historical_intake_reload());assert(rt_historical_spare==1330&&historical_intake_generation()==1);
+  game_on=0;import_path=NULL;assert(historical_intake_reload());assert(historical_intake_generation()==2);assert(!historical_intake_prepare(NULL));assert(rt_historical_spare==1325);
+  unlink(legacy);rmdir(seasons);rmdir(folder);unlink(path);free(g_mem);puts("PASS explicit manual cache, no legacy auto-import, reload and live-world protection");return 0;
+ }
  if(argc>1&&!strcmp(argv[1],"--corrupt")){assert(!historical_intake_prepare(NULL));assert(rt_historical_spare==1325);unlink(path);free(g_mem);puts("PASS damaged runtime pack rejected");return 0;}
  assert(historical_intake_prepare("/test-data"));assert(rt_historical_spare==1330);
+ game_on=0;assert(!historical_intake_reload());game_on=1; /* names/pointers are still being loaded */
  wr32(g_mem,0xae23c8,0x1820000);wr32(g_mem,0xae2370,3);memset(g_mem+0x1820000,0x5b,3*52);
  for(unsigned i=1;i<=5;i++){wr32(g_mem,STAFF_BASE+i*110+0x61,UINT32_MAX);wr32(g_mem,STAFF_BASE+i*110+0x39,UINT32_MAX);}
  historical_intake_before_id_pass();assert(rd32(g_mem,0xae2370)==8);uint32_t prefs=rd32(g_mem,0xae23c8);assert(prefs!=0x1820000);

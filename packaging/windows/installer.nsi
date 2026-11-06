@@ -122,10 +122,6 @@ Section "Install"
   File "/oname=${PROGRAM}" "${EXE}"
   SetOutPath "$INSTDIR\game"
   File /r "${GAME_DIR}/*"
-!ifdef INTAKE_PACK
-  SetOutPath "$INSTDIR\game\Seasons"
-  File "/oname=historical-intake.bin" "${INTAKE_PACK}"
-!endif
   SetOutPath "$INSTDIR"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"

@@ -42,6 +42,7 @@
 #include "options.h"
 #include "../rt.h"
 #include "../rt_host.h"
+#include "player_visibility.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -99,7 +100,7 @@ int playersearch_holds_update(uint32_t staff)
 /* 1 when a player that the original rejects joins the list: the option is on and the list has room. */
 uint32_t rt_full_player_search(uint32_t screen, uint32_t staff)
 {
-    if (!options_bool(OPT_FULL_PLAYER_SEARCH)) return 0u;
+    if (!player_is_visible(staff) || !options_bool(OPT_FULL_PLAYER_SEARCH)) return 0u;
     if (rd32(g_mem, screen + LIST_COUNT) >= LIST_MAX) return 0u;
     pending = 1;
     pending_player = staff;
@@ -173,8 +174,41 @@ RT_WRAP(007af160, search_fill)
 {
     rt_heap_zone = search_time;
     searching++;
+    /* A saved screen can retain an already-built search for the current day.
+     * Compact before the original reads its count or applies any other filter. */
+    uint32_t screen = cpu.ecx, rows = rd32(g_mem, screen + 0x1ee), n = rd32(g_mem, screen + LIST_COUNT);
+    if (rows && n <= 2000000u) {
+        uint32_t kept = 0;
+        for (uint32_t i = 0; i < n; i++) {
+            uint32_t row = rows + i * 45u;
+            if (!player_id_is_visible(rd32(g_mem, row + 12))) continue;
+            if (kept != i) memmove(g_mem + rows + kept * 45u, g_mem + row, 45u);
+            ++kept;
+        }
+        wr32(g_mem, screen + LIST_COUNT, kept);
+    }
     o_007af160();
     searching--;
+}
+
+/* Original 0x7afcf3 calls this duplicate test before accepting a player in
+ * 0x7afa70. A true return excludes the player before count/array mutation.
+ * Argument is a staff pointer, thiscall ret4 (0x7af63b, 0x7af6cb). */
+void o_007af600(void);
+RT_WRAP(007af600, age_limited_player_search_candidate)
+{
+    if (!player_is_visible(rt_arg(0))) { rt_ret_stdcall(1, 1); return; }
+    o_007af600();
+}
+
+/* Other search sources (scout reports and shortlists) use 0x7af870 directly.
+ * The original reads the staff ID at row+0xc (0x7af9e6), ret4 at 0x7af8ef. */
+void o_007af870(void);
+RT_WRAP(007af870, age_limited_player_search_row)
+{
+    uint32_t row = rt_arg(0);
+    if (row && !player_id_is_visible(rd32(g_mem, row + 12))) { rt_ret_stdcall(0, 1); return; }
+    o_007af870();
 }
 
 /* The player search screen: its rows ask each shown player's status (0x80e70d). */
