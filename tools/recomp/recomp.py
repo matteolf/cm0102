@@ -57,16 +57,36 @@ def runtime_sources(extra):
 
 
 def runtime_symbols(sources):
-    """The functions and imports that the runtime replaces, from its RT_REPLACE and RT_IMPORT lines."""
+    """Read runtime exports, rejecting definitions that would collide at link time."""
     replaced, imports, wrapped = {}, set(), {}
+    exports = {}
+
+    def claim(symbol, path, text, match, kind):
+        location = "%s:%d (%s)" % (path, text.count("\n", 0, match.start()) + 1, kind)
+        if symbol in exports:
+            raise SystemExit("Duplicate runtime symbol %s:\n  %s\n  %s" %
+                             (symbol, exports[symbol], location))
+        exports[symbol] = location
+
     for path in sources:
-        text = open(path).read()
-        for m in re.finditer(r"^RT_REPLACE\(([0-9a-f]{8}),\s*(\w+)\)", text, re.M):
-            replaced[int(m.group(1), 16)] = m.group(2)
-        for m in re.finditer(r"^RT_WRAP\(([0-9a-f]{8}),\s*(\w+)\)", text, re.M):
-            wrapped[int(m.group(1), 16)] = m.group(2)
-        for m in re.finditer(r"^RT_IMPORT\((\w+)\)", text, re.M):
-            imports.add(m.group(1))
+        with open(path) as source:
+            text = source.read()
+        # Ignore examples in comments/strings, retaining newlines for diagnostics.
+        # String tokens must be consumed before comment tokens: a literal "/*"
+        # must not hide subsequent real exports until the next block comment.
+        tokens = r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|/\*.*?\*/|//[^\n]*'''
+        text = re.sub(tokens, lambda m: re.sub(r"[^\n]", " ", m[0]), text, flags=re.S)
+        for m in re.finditer(r"^[ \t]*RT_(REPLACE|WRAP)\(([0-9a-f]{8}),\s*(\w+)\)", text, re.M):
+            kind, address, name = m.groups()
+            claim("f_" + address, path, text, m, "RT_" + kind)
+            (replaced if kind == "REPLACE" else wrapped)[int(address, 16)] = name
+        for m in re.finditer(r"^[ \t]*RT_IMPORT\((\w+)\)", text, re.M):
+            claim("imp_" + m[1], path, text, m, "RT_IMPORT")
+            imports.add(m[1])
+        # A handwritten export can collide with a macro-generated export too.
+        # Declarations end with ';', and therefore do not match this definition.
+        for m in re.finditer(r"^[ \t]*void\s+((?:f_[0-9a-f]{8}|imp_\w+))\s*\(\s*void\s*\)\s*\{", text, re.M):
+            claim(m[1], path, text, m, "function definition")
     return replaced, imports, wrapped
 
 
