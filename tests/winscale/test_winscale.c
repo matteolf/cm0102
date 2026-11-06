@@ -26,6 +26,22 @@ int main(void)
     CHECK(winscale_work(3840, 2160, 800, 600, 2048, 2048) == 2);    /* a small texture limit */
     CHECK(winscale_work(0, 0, 1280, 800, 0, 0) == 1);
 
+    /* Full screen fills both axes, including old 4:3/16:10 settings on 16:9. */
+    CHECK(winscale_work_mode(1920,1080,800,600,0,0,1)==3);
+    CHECK(winscale_work_mode(1920,1080,1280,800,0,0,1)==2);
+    CHECK(winscale_work_mode(3440,1440,1280,800,0,0,1)==3);
+    CHECK(winscale_work_mode(3840,2160,800,600,2048,2048,1)==2);
+    CHECK(winscale_mouse_axis(0,1920,1280)==0);
+    CHECK(winscale_mouse_axis(960,1920,1280)==640);
+    CHECK(winscale_mouse_axis(1919,1920,1280)==1279);
+    CHECK(winscale_mouse_axis(540,1080,800)==400);
+    CHECK(winscale_mouse_axis(1079,1080,800)==799);
+    CHECK(winscale_mouse_axis(-100,1920,1280)==0);
+    CHECK(winscale_mouse_axis(3000,1920,1280)==1279);
+    /* 150% DPI: input uses 1280x720 points for a 1920x1080 output. */
+    CHECK(winscale_mouse_axis(640,1280,800)==400);
+    CHECK(winscale_mouse_axis(360,720,600)==300);
+
     /* The 800x600 full screen: classic only, and only when the screen lists the mode. */
     CHECK(winscale_mode_change(800, 600, 1));
     CHECK(!winscale_mode_change(800, 600, 0));                     /* a Mac: no 800x600 mode */
