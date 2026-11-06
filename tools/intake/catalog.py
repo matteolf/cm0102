@@ -21,6 +21,7 @@ import sys
 import tempfile
 import unicodedata
 import zipfile
+import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_FILE = 256 * 1024 * 1024
@@ -512,16 +513,102 @@ def plan(catalog, existing, date, output, ledger=None):
     return dict(counts)
 
 
+PACK_MAGIC = b'BOSINPK1'
+PACK_RECORD_SIZE = 432
+PACK_MAX_PLAYERS = 400000
+
+
+def export_runtime(catalog: Path, output: Path) -> dict:
+    """Write checked portable input for the native runtime, without source row IDs."""
+    output = Path(output)
+    if output.suffix.casefold() != '.bin':
+        raise ValueError('Runtime pack must have the .bin extension')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(Path(catalog).resolve().as_uri() + '?mode=ro', uri=True)
+    con.row_factory = sqlite3.Row
+    count, checksum, rejected = 0, 0, []
+    try:
+        with tempfile.TemporaryDirectory(prefix='intake-pack-', dir=output.parent) as temp:
+            staged = Path(temp) / 'historical-intake.bin'
+            with staged.open('w+b') as stream:
+                stream.write(b'\0' * 24)
+                query = '''SELECT p.*,o.player FROM players p LEFT JOIN observations o
+                           ON o.source=p.source AND o.staff_id=p.staff_id
+                           WHERE p.status='ready' ORDER BY p.identity'''
+                for person in con.execute(query):
+                    try:
+                        identity = bytes.fromhex(person['identity'])
+                        if len(identity) != 32 or not any(identity):
+                            raise ValueError('invalid_identity')
+                        year = person['birth_year']
+                        if not isinstance(year, int) or not 1901 <= year <= 9987:
+                            raise ValueError('invalid_birth_year')
+                        born = dt.date.fromisoformat(person['birth_date']) if person['birth_date'] else dt.date(year, 12, 31)
+                        if born.year != year:
+                            raise ValueError('inconsistent_birth_year')
+                        flags = 0 if person['birth_date'] else 1
+                        day = (born - dt.date(year, 1, 1)).days
+                        attributes = person['player']
+                        if not isinstance(attributes, bytes) or len(attributes) != 70:
+                            raise ValueError('invalid_player_record')
+                        record = bytearray(PACK_RECORD_SIZE)
+                        record[:32] = identity
+                        for field, offset in [('first_name',32),('last_name',84),('common_name',136),
+                                              ('first_club',196),('club_nation',248),('nation',300)]:
+                            value = person[field] or ''
+                            encoded = value.encode('cp1252')
+                            if b'\0' in encoded or len(encoded) > 50:
+                                raise ValueError('invalid_' + field)
+                            if field != 'common_name' and not encoded:
+                                raise ValueError('missing_' + field)
+                            record[offset:offset+len(encoded)] = encoded
+                        struct.pack_into('<HHI', record, 188, year, day, flags)
+                        record[352:422] = attributes
+                    except (ValueError, UnicodeError) as error:
+                        rejected.append({'identity':person['identity'], 'error':str(error)})
+                        continue
+                    count += 1
+                    if count > PACK_MAX_PLAYERS:
+                        raise ValueError('Runtime pack exceeds the supported player count')
+                    stream.write(record)
+                    checksum = zlib.crc32(record, checksum)
+                stream.seek(0)
+                stream.write(struct.pack('<8s4I', PACK_MAGIC, 1, count, PACK_RECORD_SIZE, checksum))
+            staged.replace(output)
+    finally:
+        con.close()
+    report = {'players':count, 'record_size':PACK_RECORD_SIZE, 'crc32':checksum,
+              'rejected':rejected, 'live_game_modified':False}
+    output.with_suffix('.bin.report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    return report
+
+
+def prepare_runtime(seasons: Path, output: Path) -> dict:
+    """Build-time entry point: unknown sources remain quarantined, not a build failure."""
+    output = Path(output)
+    catalogue = output.with_suffix('.sqlite')
+    build_report = build(seasons, catalogue)
+    report = export_runtime(catalogue, output)
+    report['archive_failures'] = build_report['failures']
+    if build_report['failures']:
+        print('Historical intake: some archives require review; see ' + str(catalogue) + '.report.json', file=sys.stderr)
+    return report
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     b=sub.add_parser('build');b.add_argument('--seasons',required=True,type=Path);b.add_argument('--output',required=True,type=Path)
     p=sub.add_parser('plan');p.add_argument('--catalog',required=True,type=Path);p.add_argument('--existing',required=True,type=Path);p.add_argument('--on',required=True);p.add_argument('--output',required=True,type=Path);p.add_argument('--ledger',type=Path)
     q=sub.add_parser('inspect');q.add_argument('--catalog',required=True,type=Path);q.add_argument('--first',required=True);q.add_argument('--last',required=True)
+    e=sub.add_parser('export');e.add_argument('--catalog',required=True,type=Path);e.add_argument('--output',required=True,type=Path)
+    r=sub.add_parser('prepare');r.add_argument('--seasons',required=True,type=Path);r.add_argument('--output',required=True,type=Path)
     args=parser.parse_args(argv)
     try:
         if args.command=='build':
             report=build(args.seasons,args.output);print(json.dumps(report,ensure_ascii=False,indent=2));return 2 if report['failures'] else 0
         if args.command=='plan':print(json.dumps(plan(args.catalog,args.existing,args.on,args.output,args.ledger),indent=2));return 0
+        if args.command=='export':print(json.dumps(export_runtime(args.catalog,args.output),indent=2));return 0
+        if args.command=='prepare':print(json.dumps(prepare_runtime(args.seasons,args.output),indent=2));return 0
         con=sqlite3.connect(args.catalog.resolve().as_uri()+'?mode=ro',uri=True);con.row_factory=sqlite3.Row
         try:print(json.dumps([dict(r) for r in con.execute('SELECT p.*,s.name source_name FROM players p JOIN sources s ON s.id=p.source WHERE name_key=?',(person_key(args.first,args.last),))],ensure_ascii=False,indent=2))
         finally:con.close()

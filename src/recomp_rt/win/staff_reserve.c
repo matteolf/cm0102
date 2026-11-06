@@ -16,6 +16,7 @@
  * size from 23,000 up. RECOMP_SCREEN_LOG=1 prints how many rows a new game used. */
 #include "options.h"
 #include "season_records.h"
+#include "historical_capacity.h"
 #include "win.h"
 #include "../host.h"
 #include "../rt.h"
@@ -167,6 +168,9 @@ uint32_t rt_staff_reserve_size(void)
         if (n >= (long)RESERVE_BASE && n <= (long)RESERVE_MAX) r = (uint32_t)n;
         else fprintf(stderr, "recomp: RECOMP_STAFF_RESERVE=%s is not %u to %u rows\n", v, RESERVE_BASE, RESERVE_MAX);
     }
+    /* These additional active blank rows follow the ordinary NPC reserve. The original allocates its
+     * status and staff side tables from this complete count, before any runtime pointer exists. */
+    r += historical_capacity_extra();
     rt_staff_reserve = r;
     return r;
 }

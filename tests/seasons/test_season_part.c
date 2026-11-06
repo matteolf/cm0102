@@ -16,6 +16,9 @@
 #include "club_teams.h"
 #include "youth_tactics.h"
 #include "youth_leagues.h"
+#include "intake_ledger.h"
+void historical_intake_reset(void){}
+void historical_intake_day(void){}
 int youth_leagues_sync(void){return 0;}
 void youth_matches_day(void){}
 void youth_runtime_reset(void) {}
@@ -311,6 +314,31 @@ static void youth_test(void)
  }
 }
 
+static void intake_test(void)
+{
+ for(unsigned form=2;form<=4;form++){
+  season_change_reset();caps_wide_reset();
+  if(form>=3)for(unsigned k=0;k<25;k++)caps_wide_add(31,255);
+  if(form>=4)goals_wide_add(31,255,45);
+  check(club_team_move(7,31,CLUB_U14,12),"assign imported youth player");
+  uint8_t identity[32]={1};
+  check(intake_ledger_reserve(1) && intake_ledger_record(identity,31),"persist successful intake identity");
+  uint32_t n=season_change_part_size();uint8_t *in=malloc(n+16),*out=malloc(n+16);
+  memset(in,MARK,n+16);season_change_part_write(in);
+  int guard=1;for(unsigned i=0;i<16;i++)if(in[n+i]!=MARK)guard=0;
+  check(guard,"intake suffix respects complete season allocation");
+  check(season_change_part_read(in,n,form),"intake ledger loads after original season and youth suffixes");
+  uint32_t staff=UINT32_MAX;
+  check(intake_ledger_find(identity,&staff) && staff==31,"identity survives reload, suppressing repeated insertion");
+  check(club_team_current(7,31,0,12)==CLUB_U14,"imported player's Under 14 assignment survives reload");
+  season_change_part_write(out);
+  check(season_change_part_size()==n && !memcmp(in,out,n),"intake season part exact byte roundtrip");
+  in[n-20]^=1;check(!season_change_part_read(in,n,form),"damaged intake checksum rejects complete season part");
+  check(!intake_ledger_count() && !club_team_has_assignments(7),"damaged intake part clears ledger and youth state");
+  free(in);free(out);
+ }
+}
+
 int main(void)
 {
     char text[200];
@@ -360,6 +388,7 @@ int main(void)
     goals_test();
     coaches_test();
     youth_test();
+    intake_test();
     season_change_reset();
     caps_wide_reset();
     check(season_change_part_size() == 0, "after a reset: no part");

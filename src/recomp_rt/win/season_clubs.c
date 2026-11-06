@@ -1,3 +1,4 @@
+#include "historical_capacity.h"
 /* Club moves at a new game (season_clubs.h). The table lives in host memory. The moves change only the
  * division pointer (+0x57) of club records in the game's memory, and only in a season game. */
 #include "win.h"
@@ -788,6 +789,7 @@ void o_00524d70(void);
  * player did not select are cut down to a few per nation, so a later point would see broken divisions.) */
 RT_WRAP(00524d70, trim_staff_tables)
 {
+    historical_capacity_tag();
     const char *off = getenv("RECOMP_CLUB_MOVES");     /* test switch: off moves no club */
     season_divisions_test_extra();                     /* slice 20: test switch RECOMP_TEST_EXTRA */
     if (season_game_changes() && nrows && !(off && !strcmp(off, "off"))) move_clubs(season_start_year());

@@ -19,11 +19,15 @@ CALLBACK_FILES = ("picker.c", "assistant.c", "commentary.c", "holiday_next.c", "
                   "season_club_cups.c", "season_playoffs.c", "season_nl.c", "season_nl_euro.c", "season_nl_wc.c",
                   "season_gold_cup.c", "season_divisions.c", "season_tur_groups.c", "screen_sweep.c",
                   "coach_slots.c", "coach_readers.c", "training_players.c", "training_coaches.c",
-                  "training_assignments.c", "squad_three.c", "club_teams_ui.c", "youth_runtime.c", "youth_tactics_ui.c", "youth_leagues_ui.c", "youth_matches.c")
+                  "training_assignments.c", "squad_three.c", "club_teams_ui.c", "youth_runtime.c", "youth_tactics_ui.c", "youth_leagues_ui.c", "youth_matches.c", "historical_intake.c")
                                 # in src/recomp_rt/win
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x7ABAC0: ("83ec08568b742410", "historical intake, original regen initialization"),
+    0x7A6F10: ("64a1000000006aff", "historical intake, original placement and contract"),
+    0x538EC0: ("81ec78020000568b", "historical intake, attribute adaptation"),
+    0x538BC0: ("81ec740200005356", "historical intake, attribute adaptation"),
     0x4CF5A0: ("8b44240485c07503", "youth detached fixture / original match engine, 3.9.68"),
     0x4CF6D0: ("8b44240485c07503", "youth detached fixture / original match engine, 3.9.68"),
     0x6B7E50: ("6aff680cd3950064", "youth detached fixture / original match engine, 3.9.68"),

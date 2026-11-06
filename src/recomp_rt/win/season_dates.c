@@ -34,6 +34,7 @@
 #include "season_comps.h"
 #include "season_history.h"
 #include "season_records.h"
+#include "historical_intake.h"
 #include "seasons_db.h"
 #include "../host.h"
 
@@ -595,8 +596,10 @@ void o_00524d50(void);
 RT_WRAP(00524d50, database_load_files)
 {
     season_records_before_load(win_data_set_dir(), season_start_year());   /* slice 15b: the merged files */
+    historical_intake_prepare(win_data_set_dir());
     o_00524d50();
     season_records_after_load();
+    if (!rt_unwinding && cpu.eax) historical_intake_after_load();
     if (rt_unwinding) return;
     season_dates_forget();
     if (!cpu.eax) return;

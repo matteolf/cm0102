@@ -55,6 +55,18 @@ INSNS[0x53C500] = (
     "rt_club_roster_write(esi, eax, ebx);",
 )
 
+# PLAYER_REGEN::place_player 0x7a6f10: historical intake uses the original
+# contract lifecycle. Its independent free-slot walk must grow just like
+# database_join_club, otherwise a club at 50 players rejects every new youth.
+# Original instructions inspected at 0x7a6f32..0x7a6f73 (3.9.68).
+pointer(0x7A6F32, "ecx", "edi", 1)
+bound(0x7A6F40, "eax", "edi")
+bound(0x7A6F45, "eax", "edi")
+INSNS[0x7A6F6A] = (
+    "mov dword ptr [edi + eax*4 + 0xd7], esi",
+    "rt_club_roster_write(edi, eax, esi);",
+)
+
 # Legacy count 0x53c590 deliberately remains a walk of the fixed cache. The
 # match picker's callers use its signed-byte answer to index 50-entry temporary
 # arrays. Dynamic UI and allocation use the independent full-width helper.

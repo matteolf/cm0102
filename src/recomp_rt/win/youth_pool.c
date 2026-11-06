@@ -49,6 +49,7 @@
  * it. The wrap takes the old player out of the counts before it decides. */
 #include "win.h"
 #include "youth_pool.h"
+#include "historical_intake.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -153,6 +154,7 @@ RT_WRAP(007a65d0, youth_pool_regen_queue)
 /* PLAYER_REGEN::regenerate_as_youth_player 0x7abac0, thiscall (ret 4), the staff slot on the stack. */
 RT_WRAP(007abac0, youth_pool_new_player)
 {
+    if (historical_intake_regenerating()) { o_007abac0(); return; }
     Now t = now();
     uint32_t self = cpu.ecx, slot = rt_arg(0);
     uint32_t pool = rd32(g_mem, self + 0x3c), pool_count = rd32(g_mem, self + 0x40);

@@ -8,6 +8,7 @@ const char *club_team_name(unsigned team);
 int club_team_age_limit(unsigned team);
 int club_team_eligible(unsigned team,int age);
 void club_teams_reset(void);
+int club_teams_reserve(uint32_t additional);
 int club_team_assigned(uint32_t club,uint32_t staff,unsigned *team);
 /* One explicit assignment per player/parent club, including main/reserves. */
 int club_team_move(uint32_t club,uint32_t staff,unsigned team,int age);
