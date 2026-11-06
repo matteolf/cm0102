@@ -35,6 +35,10 @@ int picker_compute_from(uint32_t club,uint32_t team,int kind,const uint16_t *for
 void picker_destroy(Pick *p){(void)p;}
 void f_006db500(void);void f_006d1cc0(void);void f_006d4a20(void);
 void o_006db500(void){fallbacks++;rt_ret_stdcall(0xabc,9);}
+static unsigned pick_logs;
+static uint32_t logged_club,logged_opponent,logged_fixture;
+void season_records_team_pick_log(uint32_t club,uint32_t opponent,uint32_t fixture)
+{pick_logs++;logged_club=club;logged_opponent=opponent;logged_fixture=fixture;}
 void o_006d1cc0(void){fallbacks++;rt_ret_cdecl(0xabc);}
 void o_006d4a20(void){fallbacks++;rt_ret_stdcall(0xabc,0);}
 static uint32_t person(unsigned i);
@@ -186,6 +190,13 @@ static void verify_cache(void)
 int main(void)
 {
  g_mem=calloc(1,0x1000000);assert(g_mem);cpu.esp=STACK;
+ /* The sole wrapper delegates ordinary matches once and forwards the original
+  * argument values to diagnostics after the callee has consumed the stack. */
+ wr32(g_mem,STACK+4,0);wr32(g_mem,STACK+4+5*4,CLUB);
+ wr32(g_mem,STACK+4+6*4,AWAY);wr32(g_mem,STACK+4+7*4,0x700000);
+ f_006db500();assert(fallbacks==1 && pick_logs==1 && cpu.eax==0xabc && cpu.esp==STACK+40);
+ assert(logged_club==CLUB && logged_opponent==AWAY && logged_fixture==0x700000);
+ fallbacks=0;cpu.esp=STACK;
  wr32(g_mem,CLUB,0);wr32(g_mem,AWAY,1);wr32(g_mem,0xae23b4,CLUB);wr32(g_mem,0xae235c,2);
  wr32(g_mem,0xae23bc,STAFF);wr32(g_mem,0xae2364,160);wr32(g_mem,0xde1d08,STORE);wr32(g_mem,STORE+0x5f5,2);wr32(g_mem,STORE+0x5fd,3);
  for(unsigned i=0;i<3;i++)memset(g_mem+0x500000+i*YOUTH_TACTIC_SIZE,(int)i,YOUTH_TACTIC_SIZE);

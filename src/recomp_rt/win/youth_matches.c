@@ -10,6 +10,7 @@
 #include "youth_leagues_runtime.h"
 #include "youth_matches.h"
 #include "roster_slots.h"
+#include "season_records.h"
 #include <stdlib.h>
 #define ENGINE_SIZE 0xf63bu
 #define FIXTURE_SIZE 0x4fu
@@ -179,7 +180,12 @@ void o_006db500(void);
 RT_WRAP(006db500,youth_match_team_init)
 {
  uint32_t engine=rt_arg(0),club=rt_arg(5),fixture=rt_arg(7);unsigned team=youth_context_team(club);
- if(!active_engine || engine!=active_engine || fixture!=active_fixture || !team){o_006db500();return;}
+ if(!active_engine || engine!=active_engine || fixture!=active_fixture || !team){
+  uint32_t opponent=rt_arg(6);
+  o_006db500();
+  season_records_team_pick_log(club,opponent,fixture);
+  return;
+ }
  uint32_t self=cpu.ecx,manager=rt_arg(1),players=rt_arg(3),side=rt_arg(4),out=rt_arg(8);
  if(side>1 || !players || !out){rt_ret_stdcall(0,9);return;}
  uint32_t data=manager?rd32(g_mem,manager+0x69):0;

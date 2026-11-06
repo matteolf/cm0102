@@ -28,6 +28,9 @@ int season_records_club(int season, const char *real);
 void season_records_fixture_log(uint32_t fixture, uint32_t ret);
 /* Test log of League::create_fixtures 0x6835c0 (season_uefa_league.c calls it). */
 void season_records_league_log(uint32_t league, uint32_t ret);
+/* Post-pick diagnostics called by the single 0x6db500 wrapper. Arguments must
+ * be captured before the original consumes its nine stack arguments. */
+void season_records_team_pick_log(uint32_t club, uint32_t opponent, uint32_t fixture);
 
 /* The squad fill (Q509) at the start of 0x524d70, after slice 15's club moves (season_clubs.c). */
 void season_records_fill(int season);

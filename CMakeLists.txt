@@ -140,6 +140,16 @@ if(NOT WIN32)
         src/recomp_rt/win/club_teams.c src/recomp_rt/win/roster_selection.c)
     target_include_directories(youth_matches_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME youth_matches COMMAND youth_matches_test)
+    add_executable(match_team_hook_test tests/teams/test_match_team_hook.c
+        src/recomp_rt/win/season_records.c src/recomp_rt/win/youth_matches.c)
+    target_include_directories(match_team_hook_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_compile_options(match_team_hook_test PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        target_link_options(match_team_hook_test PRIVATE "LINKER:-dead_strip")
+    else()
+        target_link_options(match_team_hook_test PRIVATE "LINKER:--gc-sections")
+    endif()
+    add_test(NAME match_team_hook COMMAND match_team_hook_test)
     add_executable(youth_leagues_ui_test tests/teams/test_youth_leagues_ui.c
         src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_leagues_runtime.c
         src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c)
@@ -497,6 +507,7 @@ endif()
 enable_testing()
 add_test(NAME season_history_table COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/seasons/make_history_table.py" --check)
 add_test(NAME historical_player_intake COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/intake/test_catalog.py")
+add_test(NAME runtime_symbols COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/recomp/test_runtime_symbols.py")
 # The .dmg window background shows the logo art alone, with no drawn BOSMAN EDITION line under it (0.6.1
 # item 1). Needs Pillow, so a skip (77) without it.
 add_test(NAME dmg_background COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/mac/dmg_background_check.py")
