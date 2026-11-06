@@ -54,6 +54,8 @@ Assignments use the versioned, checksummed `BOSYOUTH` suffix in `bosman_season.d
 
 ## Outstanding work
 
+Historical real-player intake now has an [offline multi-archive catalogue and dated plan](historical-player-intake.md). It scans all season ZIPs, identifies people once, prefers their first documented career club with current-club fallback, and plans a July intake from age 12 into Under 14. This is not yet connected to the original regen lifecycle or the live world, so it does not automatically populate these squads.
+
 Real-game validation of the original-engine dispatcher and substitutions; automatic AI youth squad population and intake; connection to all original competition/tactical commands; complete post-match player effects, appearances/discipline, match reports and historical season rollover. Current calendars/tables, experimental dispatch, completed-result recording and July schedule rollover are implemented. No synthetic results replace original simulation.
 
 Full Windows compilation and in-game save/load, transfer, linked B-club and match tests are also outstanding.
