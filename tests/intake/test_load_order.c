@@ -1,0 +1,147 @@
+#define _POSIX_C_SOURCE 200809L
+/* Exercise the actual saved-game wrapper and actual dynamic roster storage.
+ * The original load and intake lifecycle are service doubles; intake deliberately
+ * needs the 51st squad slot, so running it while load storage is frozen fails. */
+#include "win.h"
+#include "season.h"
+#include "season_change.h"
+#include "season_load_check.h"
+#include "roster_slots.h"
+#include "host.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <assert.h>
+#include <stdlib.h>
+
+Cpu cpu;
+uint8_t *g_mem;
+int rt_unwinding;
+uint32_t rt_season_year = 2001;
+enum { MEMORY = 0x1000000, CLUB = 0x100000, STAFF = 0x200000,
+       STACK = 0x700000, HEAP = 0xc00000 };
+static uint32_t allocation = HEAP;
+static unsigned imported, original_calls;
+static int load_result = 1, load_unwind;
+static Cpu returned;
+
+uint32_t rt_alloc_zero(uint32_t bytes)
+{
+    uint32_t p = allocation;
+    allocation += (bytes + 15) & ~15u;
+    assert(allocation < MEMORY);
+    memset(g_mem + p, 0, bytes);
+    return p;
+}
+void rt_free(uint32_t p) { assert(p >= HEAP && p < allocation); }
+void rt_fatal(const char *fmt, ...) { (void)fmt; abort(); }
+void rt_club_coach_reset(void) {}
+void rt_club_coach_freeze(int entering) { (void)entering; }
+void season_dates_forget(void) {}
+void caps_wide_reset(void) {}
+void season_change_reset(void) {}
+void season_change_loaded(void) {}
+int historical_intake_prepare(const char *dir) { (void)dir; return 1; }
+
+void o_0082a9c0(void)
+{
+    original_calls++;
+    /* Existing player pointers stand in for the completed original load. */
+    for (uint32_t i = 0; i < 50; i++) {
+        uint32_t p = STAFF + i * 110;
+        wr32(g_mem, CLUB + 0xd7 + i * 4, p);
+        wr32(g_mem, p + 0x39, CLUB);
+    }
+    rt_unwinding = load_unwind;
+    cpu = (Cpu){(uint32_t)load_result, 2, 3, 4, STACK + 4, 6, 7, 8, 1};
+    returned = cpu;
+}
+
+void historical_intake_loaded(void)
+{
+    assert(!rt_unwinding && cpu.eax && original_calls);
+    /* An intake while frozen observes the fixed cache and cannot grow it. */
+    uint32_t data = rt_club_roster_data(CLUB, 1);
+    assert(data != CLUB + 0xd7);
+    assert(rt_club_roster_capacity(CLUB) > 50);
+    uint32_t p = STAFF + 50 * 110;
+    rt_club_roster_write(CLUB, 50, p);
+    wr32(g_mem, p + 0x39, CLUB);
+    imported++;
+}
+
+/* The enabled season-code branch sees an original-format save without a
+ * Bosman season part. No archive I/O is needed for this load-order regression. */
+int win_existing_file(const char *path, char *out, size_t room)
+{ (void)path; (void)out; (void)room; return 0; }
+int host_open(const char *p, int flags, int mode)
+{ (void)p; (void)flags; (void)mode; abort(); }
+long host_read(int fd, void *p, uint32_t n)
+{ (void)fd; (void)p; (void)n; abort(); }
+int64_t host_seek(int fd, int64_t off, int whence)
+{ (void)fd; (void)off; (void)whence; abort(); }
+int host_close(int fd) { (void)fd; abort(); }
+int season_year_ok(int y) { return y >= 1900 && y <= 9999; }
+int season_change_part_read(const uint8_t *p, uint32_t n, uint32_t version)
+{ (void)p; (void)n; (void)version; abort(); }
+int season_key_comps_missing(const char *const *names, int n, const char *(*name_at)(uint32_t))
+{ (void)names; (void)n; (void)name_at; abort(); }
+uint32_t win_static_alloc(uint32_t n) { return rt_alloc_zero(n); }
+uint32_t rt_callback(uint32_t target, int n, const uint32_t *args)
+{ (void)target; (void)n; (void)args; abort(); }
+
+void f_0082a9c0(void);
+
+static void fixture(void)
+{
+    rt_club_roster_reset();
+    memset(g_mem, 0, MEMORY);
+    wr32(g_mem, 0xae23b4, CLUB);
+    wr32(g_mem, 0xae235c, 1);
+    wr32(g_mem, CLUB, 0);
+    wr32(g_mem, 0xae23bc, STAFF);
+    wr32(g_mem, 0xae2364, 51);
+    for (uint32_t i = 0; i < 51; i++) {
+        wr32(g_mem, STAFF + i * 110, i);
+        wr32(g_mem, STAFF + i * 110 + 0x61, 0x500000);
+        g_mem[STAFF + i * 110 + 0x3d] = 11;
+    }
+    cpu = (Cpu){0, 0, 0, 0, STACK, 0, 0, 0, 0};
+    strcpy((char *)g_mem + 0x600000, "game.sav");
+    wr32(g_mem, STACK + 4, 0x600000);
+    rt_unwinding = 0;
+}
+
+int main(int argc, char **argv)
+{
+    g_mem = calloc(1, MEMORY);
+    assert(g_mem);
+    if (argc > 1 && !strcmp(argv[1], "--season-code-off"))
+        assert(!setenv("RECOMP_SEASON_CODE", "off", 1));
+    else assert(!unsetenv("RECOMP_SEASON_CODE"));
+
+    fixture();
+    f_0082a9c0();
+    assert(imported == 1 && original_calls == 1);
+    assert(!memcmp(&cpu, &returned, sizeof cpu));
+    assert(rt_club_roster_count(CLUB) == 51);
+    assert(rd32(g_mem, STAFF + 50 * 110 + 0x39) == CLUB);
+
+    fixture(); load_result = 0;
+    f_0082a9c0();
+    assert(imported == 1 && original_calls == 2);
+    assert(!memcmp(&cpu, &returned, sizeof cpu));
+
+    fixture(); load_result = 1; load_unwind = 1;
+    f_0082a9c0();
+    assert(imported == 1 && original_calls == 3 && rt_unwinding);
+    assert(!memcmp(&cpu, &returned, sizeof cpu));
+    /* Unwinding must still balance the roster freeze before returning. */
+    rt_unwinding = 0;
+    assert(rt_club_roster_data(CLUB, 1) != CLUB + 0xd7);
+    assert(rt_club_roster_capacity(CLUB) > 50);
+    rt_club_roster_reset();
+    free(g_mem);
+    puts("PASS saved-game intake after roster unfreeze, 51st slot, failure and unwind");
+    return 0;
+}

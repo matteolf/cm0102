@@ -1,0 +1,109 @@
+#define _POSIX_C_SOURCE 200809L
+/* Links the real files.c registry, CreateFileA and ReadFile. Only original services/options and
+ * the season-record input fixture are doubled; memory registration/lookup/open/read are not. */
+#include "win.h"
+#include "options.h"
+#include "historical_names.h"
+#include "host.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <assert.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+Cpu cpu;
+uint8_t *g_mem;
+char win_game_dir[1024],win_exe_path[1024];
+int win_trace;
+uint32_t win_last_error;
+static uint8_t source_index[8+22*67],source_first[17*60],source_last[17*60],source_common[17*60];
+static const char *const data_names[]={"index.dat","first_names.dat","second_names.dat","common_names.dat"};
+static const uint8_t *const source_blocks[]={source_index,source_first,source_last,source_common};
+static const size_t source_sizes[]={sizeof source_index,sizeof source_first,sizeof source_last,sizeof source_common};
+
+int options_enum(OptionId id) { (void)id;return DATABASE_3968; }
+const char *options_string(OptionId id) { (void)id;return ""; }
+int options_bool(OptionId id) { (void)id;return 0; }
+int32_t win_bias_minutes(void) { abort(); }
+void win_put_systemtime(uint32_t p,const struct tm *t,uint32_t ms)
+{ (void)p;(void)t;(void)ms;abort(); }
+int dbfolders_path(const char *root,const char *name,char *out,size_t room)
+{ (void)root;(void)name;(void)out;(void)room;return 0; }
+void rt_fatal(const char *fmt,...)
+{ va_list ap;va_start(ap,fmt);vfprintf(stderr,fmt,ap);va_end(ap);abort(); }
+int season_records_merged(int i,const char **name,const uint8_t **data,size_t *size)
+{
+    if(i<0||i>=4)return 0;*name=data_names[i];*data=source_blocks[i];*size=source_sizes[i];return 1;
+}
+void imp_CreateFileA(void);
+void imp_ReadFile(void);
+void imp_SetFilePointer(void);
+
+static void args(const uint32_t *values,size_t n)
+{ cpu.esp=0x1000;for(size_t i=0;i<n;i++)wr32(g_mem,cpu.esp+4+(uint32_t)i*4,values[i]); }
+static uint32_t open_name(const char *relative)
+{
+    char host[1400],windows[1600];snprintf(host,sizeof host,"%s/Data/%s",win_game_dir,relative);
+    win_windows_path(host,windows,sizeof windows);strcpy((char *)g_mem+0x2000,windows);
+    uint32_t a[]={0x2000,0x80000000u,0,0,3,0,0};args(a,7);imp_CreateFileA();
+    assert(cpu.eax!=UINT32_MAX);assert(win_is_file_handle(cpu.eax));return cpu.eax;
+}
+static uint32_t read_at(uint32_t handle,uint32_t offset,uint32_t bytes)
+{
+    uint32_t seek[]={handle,offset,0,0};args(seek,4);imp_SetFilePointer();assert(cpu.eax==offset);
+    memset(g_mem+0x3000,0xee,4096);uint32_t a[]={handle,0x3000,bytes,0x4000,0};args(a,5);imp_ReadFile();
+    assert(cpu.eax==1);return rd32(g_mem,0x4000);
+}
+static void disk_unchanged(const char *dir)
+{
+    char path[1400];uint8_t actual[8+22*67];
+    for(int i=0;i<4;i++){
+        snprintf(path,sizeof path,"%s/%s",dir,data_names[i]);FILE *f=fopen(path,"rb");assert(f);
+        assert(fread(actual,1,sizeof actual,f)==source_sizes[i]);assert(!memcmp(actual,source_blocks[i],source_sizes[i]));fclose(f);
+    }
+}
+
+int main(void)
+{
+    char temp[]="/tmp/bosman-memory-files-XXXXXX";assert(mkdtemp(temp));
+    snprintf(win_game_dir,sizeof win_game_dir,"%s",temp);snprintf(win_user_dir,sizeof win_user_dir,"%s/user",temp);
+    char dir[1400],path[1500];snprintf(dir,sizeof dir,"%s/Data",temp);assert(!host_mkdir(dir));
+    g_mem=calloc(1,0x10000);assert(g_mem);
+    wr32(source_index,4,16);
+    for(int i=0;i<22;i++){uint8_t *e=source_index+8+i*67;wr32(e,51,i);wr32(e,63,1);if(i>=13&&i<=15)wr32(e,55,17);}
+    for(unsigned i=0;i<17;i++){wr32(source_first,i*60+51,i);wr32(source_last,i*60+51,i);wr32(source_common,i*60+51,i);}
+    strcpy((char *)source_first,"Existing");strcpy((char *)source_last,"Player");
+    for(int i=0;i<4;i++){
+        snprintf(path,sizeof path,"%s/%s",dir,data_names[i]);FILE *f=fopen(path,"wb");assert(f);
+        assert(fwrite(source_blocks[i],1,source_sizes[i],f)==source_sizes[i]);assert(!fclose(f));
+        win_memory_file(path,source_blocks[i],source_sizes[i]);
+    }
+    static const uint8_t club[]={9,8,7};snprintf(path,sizeof path,"%s/club.dat",dir);win_memory_file(path,club,sizeof club);
+    /* Keep a real open handle across replacement: its slot and position must remain valid. */
+    uint32_t old_first=open_name("first_names.dat");assert(read_at(old_first,0,60)==60);
+    HistoricalNameRequest request={"Francesco","Camarda",""};char error[128];
+    assert(historical_names_prepare(dir,&request,1,error,sizeof error)==2);
+    uint32_t index=open_name("INDEX.DAT");assert(read_at(index,8+13*67+55,4)==4);assert(rd32(g_mem,0x3000)==34);
+    uint32_t first=open_name("first_names.dat");assert(read_at(first,17*60,60)==60);assert(!strcmp((char *)g_mem+0x3000,"Francesco"));
+    assert(read_at(old_first,17*60,60)==60);assert(!strcmp((char *)g_mem+0x3000,"Francesco"));
+    uint32_t last=open_name("second_names.dat");assert(read_at(last,17*60,60)==60);assert(!strcmp((char *)g_mem+0x3000,"Camarda"));
+    uint32_t other=open_name("club.dat");assert(read_at(other,0,10)==3);assert(!memcmp(g_mem+0x3000,club,3));
+    /* Fill the real 32-entry registry. Replacements must succeed even at capacity and must replace
+     * both data and size; mixed case must identify the original slot on every host. */
+    for(int i=0;i<27;i++){snprintf(path,sizeof path,"%s/unrelated-%d.dat",dir,i);win_memory_file(path,club,sizeof club);}
+    static const uint8_t replacement[]={42,43};
+    snprintf(path,sizeof path,"%s/FIRST_NAMES.DAT",dir);
+    for(int i=0;i<100;i++)win_memory_file(path,replacement,sizeof replacement);
+    uint32_t updated=open_name("first_names.dat");assert(read_at(updated,0,60)==2);assert(!memcmp(g_mem+0x3000,replacement,2));
+    /* The old handle is still positioned beyond the now shorter replacement. */
+    uint32_t eof[]={old_first,0x3000,60,0x4000,0};args(eof,5);imp_ReadFile();assert(cpu.eax==1&&rd32(g_mem,0x4000)==0);
+    assert(read_at(old_first,2,60)==0);assert(read_at(other,0,10)==3);assert(!memcmp(g_mem+0x3000,club,3));
+    disk_unchanged(dir);
+    win_memory_files_clear();assert(!win_is_file_handle(old_first));assert(!win_is_file_handle(index));
+    historical_names_release();uint32_t disk=open_name("first_names.dat");assert(read_at(disk,0,60)==60);assert(!strcmp((char *)g_mem+0x3000,"Existing"));assert(win_close_file(disk));
+    for(int i=0;i<4;i++){snprintf(path,sizeof path,"%s/%s",dir,data_names[i]);assert(!unlink(path));}
+    assert(!rmdir(dir));assert(!rmdir(temp));free(g_mem);
+    puts("PASS actual memory-file replacement, historical overlays, capacity, open handles and unchanged disk");return 0;
+}

@@ -504,7 +504,17 @@ static size_t mem_pos[MAX_FILES];
 
 void win_memory_file(const char *host_path, const uint8_t *data, size_t size)
 {
-    if (mem_files == MAX_MEM_FILES || strlen(host_path) >= sizeof mem_file[0].path) rt_fatal("too many memory files");
+    if (strlen(host_path) >= sizeof mem_file[0].path) rt_fatal("memory file path too long");
+    /* A later database stage replaces an earlier overlay of the same Windows path. Keep its slot:
+     * existing handles then keep their positions and read the replacement, and repeated replacement
+     * cannot consume the finite registry. Lookup below uses this same case-insensitive identity. */
+    for (int m = 0; m < mem_files; m++) {
+        if (strcasecmp(mem_file[m].path, host_path)) continue;
+        mem_file[m].data = data;
+        mem_file[m].size = size;
+        return;
+    }
+    if (mem_files == MAX_MEM_FILES) rt_fatal("too many memory files");
     snprintf(mem_file[mem_files].path, sizeof mem_file[0].path, "%s", host_path);
     mem_file[mem_files].data = data;
     mem_file[mem_files].size = size;
