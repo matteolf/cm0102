@@ -19,7 +19,7 @@ CALLBACK_FILES = ("picker.c", "assistant.c", "commentary.c", "holiday_next.c", "
                   "season_club_cups.c", "season_playoffs.c", "season_nl.c", "season_nl_euro.c", "season_nl_wc.c",
                   "season_gold_cup.c", "season_divisions.c", "season_tur_groups.c", "screen_sweep.c",
                   "coach_slots.c", "coach_readers.c", "training_players.c", "training_coaches.c",
-                  "training_assignments.c", "squad_three.c", "club_teams_ui.c", "youth_runtime.c", "youth_tactics_ui.c")
+                  "training_assignments.c", "squad_three.c", "club_teams_ui.c", "youth_runtime.c", "youth_tactics_ui.c", "youth_leagues_ui.c")
                                 # in src/recomp_rt/win
 
 # address: (bytes of the first eight, name)

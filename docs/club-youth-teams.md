@@ -1,6 +1,6 @@
 # Club-owned youth squads: implementation in progress
 
-This is not yet a complete playable youth competition system. Youth leagues, calendars, match dispatch and season rollover remain unimplemented.
+This is not yet a complete playable youth competition system. National youth league groups and calendars now exist; match dispatch and the complete competition lifecycle remain unimplemented.
 
 ## Squad membership and menus
 
@@ -24,9 +24,21 @@ Each youth category owns a separate 145-byte selection/role record and an option
 
 The working selection is checked against the real roster, staff table, player record, assignment and age on reads/writes. Moving a player removes him from all old youth selections and undo copies. No youth record contains host pointers. Undo is transient.
 
+## National youth groups and calendars
+
+Each real playing club is registered once in a national group. Groups contain at most 16 parent clubs; the last groups are balanced (17 clubs become 9+8). The same entrants have four independent competitions, U20/U18/U16/U14. National teams are excluded. Existing senior competition records, the reserves and fixture IDs are not modified.
+
+Club teams now has Calendar and Table views, in addition to Squad and Tactics. Calendars use a deterministic double round robin, weekly from the first Saturday in August. Odd groups have byes; no club plays itself or twice in a round. Single-club nations retain their squad/table but have no fixtures. This is a default youth format, not a recreation of each country's real youth rules.
+
+Schedules are implicit rather than millions of separately allocated fixtures. Only entrants and supplied completed-match results are serialized. Results for different age categories are independent. Tables use three points for a win, one for a draw, then goal difference, goals scored and club ID. The result API rejects invalid fixtures and conflicting duplicate results; it has no random/reputation result generator.
+
+The original daily season pass (`0x5d5ae0`, documented in season_change.h) synchronizes the native youth season; July starts a new calendar and clears current-season results. Current-season state persists across reloads. Previous youth-season history is not archived yet.
+
+**The original match engine is not connected yet.** Production code does not call the result-recording API. Scheduled fixtures remain unplayed and tables remain at zero until that integration exists; the UI states that youth match simulation is not enabled. Fixtures are not inserted into the senior fixture manager, so a youth schedule cannot trigger a senior match under the parent club's identity.
+
 ## Save format
 
-Assignments use the versioned, checksummed `BOSYOUTH` suffix in `bosman_season.dat`. Tactics use a separate versioned, checksummed `BOSYTACT` suffix after it. Readers peel tactics, assignments and coaches in reverse order before parsing the existing season part. Old saves without these suffixes remain readable. Malformed lengths, duplicate category records, duplicate selected IDs, invalid shootout slots and checksum errors reject the load and clear stale state.
+Assignments use the versioned, checksummed `BOSYOUTH` suffix in `bosman_season.dat`. Tactics use a separate versioned, checksummed `BOSYTACT` suffix after it. Readers peel tactics, assignments and coaches in reverse order before parsing the existing season part. The league entrants, season and sparse completed results use a further `BOSYLEAG` suffix, peeled before tactics/assignments/coaches. Old saves without these suffixes remain readable. Malformed lengths, duplicate category records, duplicate selected IDs, invalid shootout slots and checksum errors reject the load and clear stale state.
 
 ## Original evidence
 
@@ -40,11 +52,15 @@ Assignments use the versioned, checksummed `BOSYOUTH` suffix in `bosman_season.d
 
 ## Outstanding work
 
-Youth competition registration, dedicated leagues and calendars, match-day dispatch, fixture identity, eligibility and roster working sets inside the engine, match results/statistics/tables, post-match effects and season rollover. These must isolate all four youth categories from the parent senior fixtures and preserve reserves. No synthetic results or placeholder competitions are presented as working matches.
+Connection of the native youth competition namespace to original competition commands, match-day dispatch, fixture identity, eligibility and roster working sets inside the engine, match statistics, post-match effects and historical season rollover. Current calendars/tables and July schedule rollover are implemented; automatic results are not. These must isolate all four youth categories from the parent senior fixtures and preserve reserves. No synthetic results or placeholder competitions are presented as working matches.
 
 Full Windows compilation and in-game save/load, transfer, linked B-club and match tests are also outstanding.
 
 ## Verification
+
+- `youth_leagues_test`: every double-round-robin pairing once at each venue for group sizes 1–33, odd-group byes, one appearance per round, all four categories, balanced national grouping, Gregorian/leap dates, standings, idempotent results, reset on season rollover, malformed save rejection, and 32,000 clubs with less than 200 KB for unplayed schedules.
+- `youth_leagues_ui_test`: actual native UI/runtime with original widget services doubled, real table boundaries excluding national teams, name labels, calendar pagination, table pagination clamp, preservation of results within the season, July rollover and unwind preservation.
+
 
 - `club_teams_test`: 36 directed moves, age boundaries, 1,000 assignments, borrowing-club separation and serialization.
 - `club_teams_ui_test`: original-widget service doubles, six categories, permissions, profile links, stale rows, held-click handling and pagination above 50.
