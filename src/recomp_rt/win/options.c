@@ -239,7 +239,7 @@ void options_load(const char *path)
     f = host_fopen(path, missing_file ? "w" : "a");
     if (!f) return;
     if (missing_file) {
-        fputs("# CM 01/02: Bosman Edition settings.\n"
+        fputs("# CM 01/02: Gold Edition settings.\n"
               "# Each option has one line: name = value. A switch takes on or off. Yes, no, true and false work too.\n",
               f);
     } else if (!ends_with_newline) {

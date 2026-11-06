@@ -57,7 +57,7 @@ chmod +x "$A/AppRun"
 cat > "$A/cm0102.desktop" <<'DESK'
 [Desktop Entry]
 Type=Application
-Name=CM 01/02 Bosman Edition
+Name=CM 01/02 Gold Edition
 Exec=AppRun
 Icon=cm0102
 Categories=Game;
@@ -80,7 +80,7 @@ wget -q -O runtime https://github.com/AppImage/type2-runtime/releases/download/2
 echo "2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d  runtime" | sha256sum -c -
 # The AppImage catalogue reads the name of the program up to "-<version>" and wants no "linux" in it (every
 # AppImage is for Linux). So the name has no dash between CM and 0102, as the Windows installer.
-NAME="CM0102-Bosman-Edition-$VERSION-x86_64.AppImage"
+NAME="CM0102-Gold-Edition-$VERSION-x86_64.AppImage"
 mksquashfs "$A" /work/app.sqfs -root-owned -noappend -comp zstd -quiet
 cat runtime app.sqfs > "/out/$NAME"
 chmod +x "/out/$NAME"

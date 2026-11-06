@@ -134,7 +134,7 @@ fi
 echo "== Mac"
 "$REPO/tools/mac/make_app.sh" --game "$GAME" --sdl2-arm64 "$SDL_MAC/mac-arm64" --sdl2-x86_64 "$SDL_MAC/mac-x86_64" \
     --out "$REPO/build/mac" --dmg-logo "$SITE/logo.png"
-DMG="$REPO/build/mac/CM-01-02-Bosman-Edition-$VERSION-mac.dmg"
+DMG="$REPO/build/mac/CM-01-02-Gold-Edition-$VERSION-mac.dmg"
 python3 -I "$REPO/tools/mac/check_package.py" "$DMG" ${CHECK_ARGS[@]+"${CHECK_ARGS[@]}"}
 cp "$DMG" "$OUT/"
 
@@ -154,7 +154,7 @@ cmake -S "$REPO" -B "$REPO/build-win" -DCMAKE_TOOLCHAIN_FILE="$REPO/packaging/wi
     -DSDL2_DIR="$SDL_MINGW/x86_64-w64-mingw32/lib/cmake/SDL2" -DCM0102_EXE="$GAME/cm0102.exe" \
     -DCM0102_GAME_DIR="$GAME" >/dev/null
 cmake --build "$REPO/build-win" -j --target windows_installer
-SETUP="$REPO/build-win/CM0102-Bosman-Edition-$VERSION-Setup.exe"
+SETUP="$REPO/build-win/CM0102-Gold-Edition-$VERSION-Setup.exe"
 python3 -I "$REPO/tools/windows/check_installer.py" "$REPO/build-win/cm0102_recomp.exe" "$SETUP" --version "$VERSION" \
     --manifest "$MANIFEST" --game-dir "$GAME" --nsis-log "$REPO/build-win/installer-log.txt"
 cp "$SETUP" "$OUT/"
@@ -162,7 +162,7 @@ cp "$SETUP" "$OUT/"
 echo "== Linux"
 # One x86-64 AppImage, built and checked in a linux/amd64 container (Docker, Colima or OrbStack).
 "$REPO/tools/linux/make_appimage.sh" --game "$GAME" --manifest "$MANIFEST" --out "$REPO/build/linux"
-APPIMAGE="$REPO/build/linux/CM0102-Bosman-Edition-$VERSION-x86_64.AppImage"
+APPIMAGE="$REPO/build/linux/CM0102-Gold-Edition-$VERSION-x86_64.AppImage"
 [ -f "$APPIMAGE" ] || { echo "make_release.sh: the Linux build made no AppImage." >&2; exit 1; }
 # Arch, CachyOS and the Steam Deck: the AppImage must run with a graphics renderer on a current Arch image.
 "$REPO/tools/linux/arch_check.sh" "$APPIMAGE"
@@ -186,8 +186,8 @@ fi
 
 PRE=()
 case "$VERSION" in 0.*) PRE=(--prerelease) ;; esac
-git -C "$REPO" tag -a "$TAG" -m "CM 01/02 Bosman Edition $VERSION"
+git -C "$REPO" tag -a "$TAG" -m "CM 01/02 Gold Edition $VERSION"
 git -C "$REPO" push origin "$TAG"
-gh release create "$TAG" --repo "$GH_REPO" ${PRE[@]+"${PRE[@]}"} --title "CM 01/02 Bosman Edition $VERSION" \
+gh release create "$TAG" --repo "$GH_REPO" ${PRE[@]+"${PRE[@]}"} --title "CM 01/02 Gold Edition $VERSION" \
     --notes-file "$OUT/notes.md" "$OUT/$(basename "$DMG")" "$OUT/$(basename "$SETUP")" "$OUT/$(basename "$APPIMAGE")" "$OUT/site-assets.zip" "$OUT/SHA256SUMS"
 echo "Published $TAG."

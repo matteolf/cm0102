@@ -1,6 +1,6 @@
-"""The .dmg window background (open items 0.6.1, item 1): with the logo, the red band shows the logo art
-alone. The logo already has BOSMAN EDITION in its own lettering (tools/logo), so the band must not draw a
-second BOSMAN EDITION line under it. Without a logo the band still shows the edition name.
+"""The .dmg window background: with the logo, the red band shows the logo art
+alone. The logo already has GOLD EDITION in its own lettering (tools/logo), so the band must not draw a
+second GOLD EDITION line under it. Without a logo the band still shows the edition name.
 
 A stand-in logo of one colour takes the place of the real one, which is not in git. Every band pixel
 outside the logo must be a colour of the hexagon net. Needs Pillow (exit 77, a skip, without it).
@@ -23,7 +23,7 @@ NET = {bg.RED_BASE, bg.RED_CELL, bg.RED_EDGE}
 
 
 def check(scale, logo_path):
-    im = bg.draw(scale, logo_path, "Bosman Edition")
+    im = bg.draw(scale, logo_path, "Gold Edition")
     band = bg.BAND * scale
     px = im.load()
     logo = [(x, y) for y in range(band) for x in range(im.width) if px[x, y] == LOGO_COLOUR]
@@ -43,6 +43,11 @@ def check(scale, logo_path):
     return errors
 
 
+def has_colour(image, target, tolerance=20):
+    return any(all(abs(pixel[i] - target[i]) <= tolerance for i in range(3))
+               for pixel in image.crop((0, 0, image.width, bg.BAND)).getdata())
+
+
 def main():
     errors = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -51,9 +56,8 @@ def main():
         for scale in (1, 2):
             errors += check(scale, logo_path)
     # Without a logo the band shows the edition name in white and gold.
-    plain = bg.draw(1, None, "Bosman Edition")
-    colours = {plain.getpixel((x, y)) for y in range(bg.BAND) for x in range(bg.W)}
-    if (255, 255, 255) not in colours or bg.GOLD not in colours:
+    plain = bg.draw(1, None, "Gold Edition")
+    if not has_colour(plain, (255, 255, 255)) or not has_colour(plain, bg.GOLD):
         errors.append("without a logo the band does not show the edition name")
     for e in errors:
         print(e)

@@ -42,7 +42,7 @@ Search check (--same-save --save <name> --search): the runs open the player sear
 the holiday: search-off, search-on and search-on-again (full_player_search). Each save is compared with
 the save of search-off.
 
-Options box check (--same-save --save <name> --options): the runs open the Bosman Edition Options box from the
+Options box check (--same-save --save <name> --options): the runs open the Gold Edition Options box from the
 side bar before the holiday (0.5.0 slice 6). options and options-again switch Faster holidays off and on and
 close the box. options-tabs clicks the tabs Game, Graphics and Game, options-rules switches the default of
 Changing rules off and on (0.6.0 slice 13: the open game keeps its own value), and options-backups switches
@@ -555,7 +555,7 @@ SEARCH_RUNS = [
 ]
 
 
-# --options: after the load, open the Bosman Edition Options box (Game Options, then its item), switch
+# --options: after the load, open the Gold Edition Options box (Game Options, then its item), switch
 # Faster holidays off and on on the Game tab, close the box, then go on holiday. Positions as in
 # tests/smoke/options_box_run.py. The drop-down item keeps its size, so it has a widescreen position.
 OPTIONS_OPEN = ["1000 click 45 344", "wait popup", "1000 click 175 417 | 225 525", "wait options"]

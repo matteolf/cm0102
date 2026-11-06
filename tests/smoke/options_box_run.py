@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Options box check (spec 2026-10-16-features-0.5.0, slice 6; #56): the Bosman Edition Options box.
+"""Options box check (spec 2026-10-16-features-0.5.0, slice 6; #56): the Gold Edition Options box.
 
 Usage:
     python3 tests/smoke/options_box_run.py <cm0102_recomp> <game folder> <out folder> [--modes classic,widescreen]
@@ -56,7 +56,7 @@ SIDE_STEPS = [
     "6000 click 210 369 | 336 492",   # Vieira
     "9000 dump {d}/profile-before.bmp",
     "10000 " + GAME_OPTIONS,
-    "12000 " + OPTIONS_ITEM,                    # Bosman Edition Options
+    "12000 " + OPTIONS_ITEM,                    # Gold Edition Options
     "14000 dump {d}/screen.bmp",
     "15000 click 452 332",                      # Attribute colours: Off
     "16500 dump {d}/screen-off.bmp",
@@ -92,7 +92,7 @@ READONLY_STEPS = [
 ]
 START_STEPS = fixtures.LOAD_STEPS[:fixtures.LOAD_STEPS.index("wait setup") + 1] + [
     "1000 dump {d}/setup.bmp",
-    "1500 click 277 425",                       # Bosman Edition Options (menu B: left cell of the fourth row)
+    "1500 click 277 425",                       # Gold Edition Options (menu B: left cell of the fourth row)
     "3500 dump {d}/box.bmp",
     "4000 click 452 192",                       # Display mode: Classic
     "4500 click 452 227",                       # Sharp picture: Off

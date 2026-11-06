@@ -62,8 +62,8 @@ def yellow3d(m):
     layer(c, m, vgrad(m.size, YELLOW, PAD * S, (PAD + CAP) * S))
     return c.resize((c.width // S, c.height // S), Image.LANCZOS)
 def compose(out_path):
-    """The original logo with a line BOSMAN EDITION under SEASON 01/02 (Q211 to Q218)."""
-    b = chrome(word('BOSMAN')); e = yellow3d(italic(word('EDITION')))
+    """The original logo with a line GOLD EDITION under SEASON 01/02."""
+    b = chrome(word('GOLD')); e = yellow3d(italic(word('EDITION')))
     gap = 40
     line = Image.new('RGBA', (b.width + gap + e.width, max(b.height, e.height)), (0, 0, 0, 0))
     line.alpha_composite(b, (0, 0)); line.alpha_composite(e, (b.width + gap, 0))

@@ -1,4 +1,4 @@
-; Update-only installer: requires a complete existing Bosman installation.
+; Update-only installer: requires a complete existing Gold Edition installation.
 !ifndef EXE
   !error "Give EXE"
 !endif
@@ -17,7 +17,7 @@ ManifestDPIAware true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Bosman Edition.exe"
-Name "Bosman - Experimental extended rosters update"
+Name "Gold Edition - Experimental extended rosters update"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Bosman Edition"
 RequestExecutionLevel admin
@@ -39,7 +39,7 @@ Function .onInit
 FunctionEnd
 Function CheckInstallation
   ${IfNot} ${FileExists} "$INSTDIR\${PROGRAM}"
-    MessageBox MB_OK|MB_ICONSTOP "Select the folder of your existing Bosman Edition installation."
+    MessageBox MB_OK|MB_ICONSTOP "Select the folder of your existing Gold Edition installation."
     Abort
   ${EndIf}
   ${IfNot} ${FileExists} "$INSTDIR\game\cm0102.exe"
@@ -47,7 +47,7 @@ Function CheckInstallation
     Abort
   ${EndIf}
   ${IfNot} ${FileExists} "$INSTDIR\game\Data\club.dat"
-    MessageBox MB_OK|MB_ICONSTOP "The existing installation is missing its game data. Install the complete Bosman Edition first."
+    MessageBox MB_OK|MB_ICONSTOP "The existing installation is missing its game data. Install the complete Gold Edition first."
     Abort
   ${EndIf}
 FunctionEnd

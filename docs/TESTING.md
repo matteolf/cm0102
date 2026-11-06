@@ -1,6 +1,6 @@
-# How the Bosman Edition is tested
+# How the Gold Edition is tested
 
-This page explains how we test CM 01/02: Bosman Edition before each release. For each test it gives what it checks, when it runs, the pass rule and the script.
+This page explains how we test CM 01/02: Gold Edition before each release. For each test it gives what it checks, when it runs, the pass rule and the script.
 
 Each test runs at one or more of these points:
 

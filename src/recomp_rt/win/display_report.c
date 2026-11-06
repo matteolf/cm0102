@@ -120,7 +120,7 @@ static void build(char *buf, size_t room, const char *when)
     time_t now = time(NULL);
     struct tm tm;
     host_localtime(now, &tm);
-    add(&t, "CM 01/02: Bosman Edition display report\n");
+    add(&t, "CM 01/02: Gold Edition display report\n");
     add(&t, "Version %s, made %04d-%02d-%02d %02d:%02d (%s)\n\n", CM0102_VERSION, tm.tm_year + 1900,
         tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, when);
 

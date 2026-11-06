@@ -33,7 +33,7 @@
  *   continue    Continue Game can take a click (keys.c)
  *   day:D.M.YY  the game date is D.M.YY or later (s16 day of the year from 0, s16 year at 0xae2c90)
  *   screen:ADDR the screen with this build function on top, for example screen:0x6b2d80
- *   options     the Bosman Edition Options box on top (options_screen.c)
+ *   options     the Gold Edition Options box on top (options_screen.c)
  *   seasons     the Choose Season screen on top (season_screen.c)
  *   extras      the Extras screen of Setup Game on top (database.c)
  *   label:TEXT  a clickable button of the left bar with a text that starts with TEXT (keys.c), for

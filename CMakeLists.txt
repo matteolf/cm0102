@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 0.6.1 LANGUAGES C)
+project(cm0102-mac VERSION 1.0.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 
@@ -508,7 +508,7 @@ enable_testing()
 add_test(NAME season_history_table COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/seasons/make_history_table.py" --check)
 add_test(NAME historical_player_intake COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/intake/test_catalog.py")
 add_test(NAME runtime_symbols COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/recomp/test_runtime_symbols.py")
-# The .dmg window background shows the logo art alone, with no drawn BOSMAN EDITION line under it (0.6.1
+# The .dmg window background shows the logo art alone, with no drawn GOLD EDITION line under it (0.6.1
 # item 1). Needs Pillow, so a skip (77) without it.
 add_test(NAME dmg_background COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/mac/dmg_background_check.py")
 set_tests_properties(dmg_background PROPERTIES SKIP_RETURN_CODE 77)
@@ -691,7 +691,7 @@ if(APPLE AND TARGET cm0102_recomp)
     endif()
     add_custom_target(mac_check
         COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/mac/check_package.py"
-            "${CM0102_APP_OUT}/CM-01-02-Bosman-Edition-${PROJECT_VERSION}-mac.dmg"
+            "${CM0102_APP_OUT}/CM-01-02-Gold-Edition-${PROJECT_VERSION}-mac.dmg"
             --version "${PROJECT_VERSION}" ${CM0102_CHECK_ARCHS}
         COMMENT "Checking the Mac download"
         VERBATIM USES_TERMINAL)
