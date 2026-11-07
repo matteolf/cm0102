@@ -91,9 +91,11 @@ TRUE_WIDTH = {
 }
 
 # The attribute groups (#43) replace constants of the player profile build in the same way.
-from attribute_groups import PATCHES as GROUP_PATCHES  # noqa: E402
+from attribute_groups import INSNS as GROUP_INSNS, PATCHES as GROUP_PATCHES  # noqa: E402
 
 PATCHES.update(GROUP_PATCHES)
+assert not set(GROUP_INSNS) & set(INSNS)
+INSNS.update(GROUP_INSNS)
 
 # The season core (0.6.0 slice 11) replaces year constants in the same way.
 from seasons import INSNS as SEASON_INSNS, PATCHES as SEASON_PATCHES  # noqa: E402

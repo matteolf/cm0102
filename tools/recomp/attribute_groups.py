@@ -9,6 +9,10 @@ Evidence: docs/research/2026-10-15-attribute-groups.md.
 
 # address: (constant in the original, C expression)
 PATCHES = {
+    # Round-robin distribution over three or four attribute columns (cmp eax, 2 at 0x87a834).
+    0x87A834: (2, "rt_groups_column_count() - 1u"),
+    # The display loop visits each name/value pair (cmp ebx, 5 at 0x87ac98).
+    0x87AC98: (5, "(rt_groups_column_count() * 2u) - 1u"),
     # The count of cells that the build shares out over the three columns (mov edi, 0x24). At this
     # point the table is full: the runtime builds its own table and gives its count.
     0x87A81E: (0x24, "rt_groups_cells(esp)"),
@@ -16,4 +20,14 @@ PATCHES = {
     0x87A85B: (0xDDF5D4, "rt_groups_table()"),
     # The end of the cell loop (cmp eax, 0x24).
     0x87ACB5: (0x24, "rt_groups_count()"),
+}
+
+# The fourth column needs a fourth distribution counter. The original clears two bytes here;
+# Nick's Patcher clears a dword (0x87a805). Keep the original write when the option is off.
+INSNS = {
+    0x87A805: (
+        "mov word ptr [esp + 0x24], dx",
+        "if (rt_groups_column_count() == 4u) W32(esp + 0x24u, edx); "
+        "else W16(esp + 0x24u, (uint16_t)edx);",
+    ),
 }

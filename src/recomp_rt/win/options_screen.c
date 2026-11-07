@@ -101,7 +101,7 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 #define REBUILD 0xfffffff5u         /* -0xb: build the box again */
 #define CLOSE 0xfffffff7u           /* -9: close the box, as Ok and Cancel of Game Settings (0x8259a0) */
 
-#define ROWS 9
+#define ROWS 10
 #define TEXT_SIZE 0x200u
 
 typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH } RowKind;
@@ -128,6 +128,7 @@ static const Row rows[] = {
     {1, OPT_FOREIGN_COLOURS, ROW_SWITCH, "Foreign colours", ""},
     {1, OPT_MATCH_COLUMNS, ROW_SWITCH, "Match columns", "When the tactics or\nmatch screen opens next"},
     {1, OPT_ATTRIBUTE_GROUPS, ROW_SWITCH, "Attribute groups", "When a profile opens next"},
+    {1, OPT_FOURTH_ATTRIBUTE_COLUMN, ROW_SWITCH, "Fourth attribute column", "Nick's Patcher\nWhen a profile opens next"},
     {2, OPT_SPACE_TO_CONTINUE, ROW_SWITCH, "Space to continue", ""},
     {2, OPT_SHORTCUTS, ROW_SWITCH, "Shortcut keys", ""},
     {2, OPT_CLICKABLE_NAMES, ROW_SWITCH, "Clickable names", ""},
@@ -393,10 +394,12 @@ static void options_build(void)
     }
 
     int y = 176;
+    int row_height = tab == 1 ? 28 : 32;
+    int row_step = tab == 1 ? 31 : 35;
     for (int i = 0; i < ROW_COUNT; i++) {
         if (rows[i].tab != tab) continue;
-        build_row(&rows[i], i, y, y + 32, green, light);
-        y += 35;
+        build_row(&rows[i], i, y, y + row_height, green, light);
+        y += row_step;
     }
 
     int close = area(155, 509, 734, 539, 1, NULL, 1, 0);

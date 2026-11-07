@@ -584,6 +584,7 @@ uint32_t rt_full_player_search_shown(uint32_t passed);
 uint32_t rt_groups_cells(uint32_t esp);
 uint32_t rt_groups_table(void);
 uint32_t rt_groups_count(void);
+uint32_t rt_groups_column_count(void);
 
 /* Arguments and return for replacements: esp points at the return address. */
 static inline uint32_t rt_arg(int i) { return rd32(g_mem, cpu.esp + 4 + 4 * (uint32_t)i); }

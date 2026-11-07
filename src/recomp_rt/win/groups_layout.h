@@ -3,7 +3,9 @@
 #ifndef RECOMP_GROUPS_LAYOUT_H
 #define RECOMP_GROUPS_LAYOUT_H
 
-#define GROUP_COLUMNS 3
+#define GROUP_BASE_COLUMNS 3
+#define GROUP_COLUMNS 4
+#define GROUP_ADDITIONAL_COUNT 11
 #define GROUP_ROWS 13            /* the rows of a column with heading rows (the original has 12) */
 
 /* The kinds of cell. 1 to 31 are the attribute numbers of the game's getter (names: 0x5428a0), in
@@ -20,7 +22,9 @@ enum {
     /* Heading rows. */
     CELL_HEAD_GOALKEEPING, CELL_HEAD_TECHNICAL, CELL_HEAD_MENTAL, CELL_HEAD_PHYSICAL,
     /* Goalkeeper attributes of the player data that the original does not show (Max, 2026-10-21). */
-    CELL_ONE_ON_ONES, CELL_CONSISTENCY
+    CELL_ONE_ON_ONES, CELL_CONSISTENCY,
+    CELL_ADAPTABILITY = 100, CELL_BIG_MATCHES, CELL_CORNERS, CELL_DIRTINESS, CELL_FITNESS,
+    CELL_INJURY_PRONE, CELL_LOYALTY, CELL_PENALTIES, CELL_VERSATILITY
 };
 
 typedef struct {
@@ -29,7 +33,10 @@ typedef struct {
 
 /* Fills out for a goalkeeper (keeper 1) or an outfield player. Every column has its heading rows, in
  * classic mode too (Q125). */
-void groups_layout(int keeper, GroupLayout *out);
+void groups_layout(int keeper, int fourth_column, GroupLayout *out);
+
+/* The attributes Nick's Patcher adds, in its additional-column order. */
+int groups_additional_cell(int index);
 
 /* The position ratings of the player data that the positions text reads, +0x0f to +0x15 (1 to 20):
  * goalkeeper, sweeper, defender, defensive midfielder, midfielder, attacking midfielder, attacker. */
@@ -43,7 +50,7 @@ int groups_is_keeper(const signed char ratings[GROUP_RATINGS]);
 /* The text of a heading cell, or NULL for any other cell. */
 const char *groups_heading(int cell);
 
-/* The name of a hidden attribute cell (CELL_ONE_ON_ONES, CELL_CONSISTENCY), or NULL for any other cell. */
+/* The name of a hidden or Patcher-added attribute cell, or NULL for any other cell. */
 const char *groups_hidden_name(int cell);
 
 #endif
