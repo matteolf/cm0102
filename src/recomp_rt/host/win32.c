@@ -22,6 +22,22 @@
 #include <sys/stat.h>
 #include <wchar.h>
 
+/* SDL's Windows entry point may be launched without a console. Create one before
+ * main so startup diagnostics, including early failures, are visible on double-click.
+ * Reuse an inherited console when launching from a terminal. */
+static void __attribute__((constructor)) gold_startup_console(void)
+{
+    if (!GetConsoleWindow() && !AllocConsole()) return;
+    FILE *stream = freopen("CONOUT$", "w", stdout);
+    (void)stream;
+    stream = freopen("CONOUT$", "w", stderr);
+    (void)stream;
+    setvbuf(stdout, NULL, _IONBF, 0);
+    setvbuf(stderr, NULL, _IONBF, 0);
+    SetConsoleTitleW(L"CM 01-02 Gold Edition - Startup diagnostics");
+    fprintf(stderr, "recomp: diagnostic console ready; startup phases report elapsed seconds.\n");
+}
+
 /* Memory. */
 static uint8_t *block;
 static size_t block_size;
