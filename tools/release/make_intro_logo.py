@@ -2,7 +2,7 @@
 """Makes the intro logo (Q205 to Q208): a PNG picture to Data/bosman_logo.rgn of the game folder.
 
 Usage:
-    python3 tools/release/make_intro_logo.py <logo.png> <out.rgn>
+    python3 tools/release/make_intro_logo.py <logo.png> <out.rgn> [colours]
 
 The game shows Data/logo.rgn (the Sports Interactive logo, 520x520) first in its intro. When the game
 folder has Data/bosman_logo.rgn, the runtime reads that file in its place (src/recomp_rt/win/files.c).
@@ -151,9 +151,14 @@ def make_rgn(png_path):
 
 
 def main(argv):
-    if len(argv) != 3:
+    global COLOURS
+    if len(argv) not in (3, 4):
         print(__doc__)
         return 2
+    if len(argv) == 4:
+        COLOURS = int(argv[3])
+        if not 2 <= COLOURS <= 256:
+            raise SystemExit("colours must be between 2 and 256")
     data = make_rgn(argv[1])
     with open(argv[2], "wb") as f:
         f.write(data)
