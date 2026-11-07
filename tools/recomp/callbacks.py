@@ -11,7 +11,7 @@ such check, so a wrong address would only fail at run time. This list closes the
 import os
 import re
 
-CALLBACK_FILES = ("picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
+CALLBACK_FILES = ("shortlist_work.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
                   "tactics.c", "groups.c", "compare.c", "compare_screen.c", "names.c", "pdf.c", "dbfolders.c",
                   "foreign.c", "season.c", "season_dates.c", "season_history.c",
                   "season_change.c", "season_kind_club_world.c", "season_comps.c", "season_bra_states.c",
@@ -24,6 +24,7 @@ CALLBACK_FILES = ("picker.c", "assistant.c", "commentary.c", "holiday_next.c", "
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x83A730: ("56578b7c240c8bf1", "normal club shortlist update for incremental pending work"),
     0x5442F0: ("8b4424040fbe5424", "original attribute visibility getter, fourth-column profile"),
     0x7ABAC0: ("83ec08568b742410", "historical intake, original regen initialization"),
     0x7A6F10: ("64a1000000006aff", "historical intake, original placement and contract"),

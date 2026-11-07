@@ -59,6 +59,8 @@
  * records, FIFA ranking) run as before. The goals come from a random number of the host, not utils_random
  * 0x90cfc0, so the instant result itself takes no draw of the game. */
 #include "win.h"
+#include "startup_log.h"
+int shortlist_startup_active(void);
 #include "tier_a.h"
 
 #include <math.h>
@@ -114,7 +116,10 @@ RT_WRAP(0084a020, tier_a_make_club_bids)
 
 RT_WRAP(00839e60, tier_a_build_position_lists)
 {
-    if (!skip(1, 0x5cda4b)) o_00839e60();
+    if (!skip(1, 0x5cda4b)) {
+        if (shortlist_startup_active()) STARTUP_PHASE("build shortlist position indexes", o_00839e60());
+        else o_00839e60();
+    }
 }
 
 RT_WRAP(0083a780, tier_a_sort_position_lists)

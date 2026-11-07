@@ -255,3 +255,27 @@ INSNS[0x7C00FE] = (
     "if (!gold_history_person(esi, R32(esp + 0x14u))) goto L_7c025d; } "
     "ecx = (ecx & 0xffff0000u) | (uint16_t)(int16_t)(int8_t)R8(esi + 0x56u);",
 )
+
+# Original target search takes an index start/end into 12-byte candidate rows.
+# Bound LOCAL iteration variables only; shared pointers, counts and saves stay intact.
+INSNS[0x83FA03] = (
+    "xor ecx, ecx",
+    "{ extern uint64_t gold_shortlist_window(uint32_t, uint32_t, uint32_t, uint32_t); "
+    "uint64_t bounds = gold_shortlist_window(R32(ebp + 0xcu), R8(esp + 0xfu), "
+    "R8(esp + 0x33u), eax); ecx = (uint32_t)bounds; eax = (uint32_t)(bounds >> 32); }",
+)
+
+# Each local loop now visits a sorted, stratified sample spread across the whole
+# index, not only the cheapest/first entries. No shared array is copied or edited.
+INSNS[0x83FA25] = (
+    "lea eax, [ecx + ecx*2]",
+    "{ extern uint32_t gold_shortlist_index(uint32_t); eax = gold_shortlist_index(ecx) * 3u; }",
+)
+
+# Initial contract/value pass: dormant people have no contracts or market value.
+# Original next-person block 0x83a697 already advances the index and staff pointer.
+INSNS[0x83A264] = (
+    "mov esi, dword ptr [ebp + 0x39]",
+    "{ extern int gold_shortlist_person_dormant(uint32_t); "
+    "if (gold_shortlist_person_dormant(ebp)) goto L_83a697; } esi = R32(ebp + 0x39u);",
+)

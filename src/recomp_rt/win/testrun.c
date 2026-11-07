@@ -1,3 +1,4 @@
+#include "shortlist_work.h"
 /* Test runs: a save at a fixed game date, for the same-save check (tests/smoke/smoke_run.py
  * --same-save). Only the environment switches it on. Play is unchanged without it.
  *
@@ -64,6 +65,8 @@ static void date_log_turn(void)
 RT_WRAP(005cde40, human_turn)
 {
     progress_log_end();            /* RECOMP_PROGRESS_LOG (display.c): the time of the last progress text */
+    shortlist_work_turn();
+    if(rt_unwinding)return;
     date_log_turn();
     holiday_next_turn();
     season_log_turn();

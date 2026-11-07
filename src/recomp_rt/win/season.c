@@ -1,3 +1,4 @@
+#include "shortlist_work.h"
 #include "startup_log.h"
 /* The season of a game: start year, changing rules and the season part of a save (season.h).
  *
@@ -595,6 +596,7 @@ void o_0082ff40(void);
 RT_WRAP(0082ff40, free_game)
 {
     game_on = 0;
+    shortlist_work_reset(0);
     season_dates_forget();
     rt_season_year = (uint32_t)new_year;
     rules_now = 0;
