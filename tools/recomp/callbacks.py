@@ -24,6 +24,7 @@ CALLBACK_FILES = ("picker.c", "assistant.c", "commentary.c", "holiday_next.c", "
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x5442F0: ("8b4424040fbe5424", "original attribute visibility getter, fourth-column profile"),
     0x7ABAC0: ("83ec08568b742410", "historical intake, original regen initialization"),
     0x7A6F10: ("64a1000000006aff", "historical intake, original placement and contract"),
     0x7AE390: ("6aff68eaf2950064", "player search constructor"),
@@ -257,3 +258,4 @@ def check(image, funcs, win_dir):
             if image.is_code(v) and v not in CALLBACKS:
                 problems.append("%s uses code address %#x that is not in tools/recomp/callbacks.py" % (fname, v))
     return problems
+
