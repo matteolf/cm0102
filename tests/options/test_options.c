@@ -106,7 +106,7 @@ int main(void)
     CHECK(strstr(get(), "\nsave_backups = on\n") != NULL);
     CHECK(strstr(get(), "\nsquad_views = on\n") != NULL);
     CHECK(strstr(get(), "\nattribute_groups = on\n") != NULL);
-    CHECK(strstr(get(), "\nfourth_attribute_column = off\n") != NULL);
+    CHECK(strstr(get(), "\nfourth_attribute_column = on\n") != NULL);
     CHECK(strstr(get(), "fourth_attribute_column = on adds Nick's Patcher's additional player attributes") != NULL);
     CHECK(strstr(get(), "\nforeign_colours = on\n") != NULL);
     CHECK(strstr(get(), "\nfull_player_search = off\n") != NULL);
@@ -178,7 +178,7 @@ int main(void)
     CHECK(options_bool(OPT_CONDITION_COLOURS) == 0);
     CHECK(options_bool(OPT_SQUAD_VIEWS) == 0);
     CHECK(options_bool(OPT_ATTRIBUTE_GROUPS) == 0);
-    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 0);
+    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 1);
     CHECK(options_bool(OPT_FOREIGN_COLOURS) == 0);
     CHECK(options_bool(OPT_MATCH_COLUMNS) == 1);
     CHECK(options_set(OPT_FOURTH_ATTRIBUTE_COLUMN, "on") == 1);
