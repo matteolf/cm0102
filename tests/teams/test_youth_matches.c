@@ -1,4 +1,5 @@
 #include "win.h"
+#include "options.h"
 #include "club_teams.h"
 #include "youth_tactics.h"
 #include "youth_runtime.h"
@@ -11,6 +12,9 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
+static int categories=4,leagues_enabled=1;
+int options_enum(OptionId id){(void)id;return categories;}
+int options_bool(OptionId id){(void)id;return leagues_enabled;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 enum {CLUB=0x20000,AWAY=0x20245,DATA=0x30000,DATA2=0x32000,STAFF=0x100000,STORE=0x600000,STACK=0x800000};
 static uint32_t heap=0x900000,fallbacks,promotes,removes,undo_drops,fail_at;
@@ -24,6 +28,8 @@ void o_006eaea0(void){initialized++;rt_ret_stdcall(1,5);}
 void o_006e0d00(void){uint32_t self=cpu.ecx,slot=rt_arg(0);uint32_t a[]={rd32(g_mem,self+0x12),rt_arg(1),rd8(g_mem,self+0x18),slot,rt_arg(2)};Cpu saved=cpu;cpu.ecx=rd32(g_mem,self+0x23)+slot*0x1be;rt_callback(0x6eaea0,5,a);cpu=saved;placements++;rt_ret_stdcall(1,3);}
 static unsigned injury=UINT32_MAX,loan=UINT32_MAX,mode,constructors,steps,destructors,auto_picks;
 static uint32_t guest_fixture,guest_engine,team_count;
+static int away_playable=1;
+int youth_club_playable(unsigned club){return club!=AWAY || away_playable;}
 int youth_leagues_sync(void){return 1;}
 int picker_compute_from(uint32_t club,uint32_t team,int kind,const uint16_t *formation,uint32_t viewer,PickerRosterSource source,Pick *pick)
 {
@@ -208,6 +214,15 @@ int main(void)
  }
  YouthEntrant entrants[]={{0,0},{1,0}};assert(youth_leagues_begin(2026,entrants,2));YouthFixture f;
  assert(youth_league_fixture(0,CLUB_U20,0,0,&f));date(f.date);
+ /* Disabled manual categories and restored non-playable opponents never
+  * allocate the engine or mutate the fixture. */
+ YouthFixture disabled;assert(youth_league_fixture(0,CLUB_U14,0,0,&disabled));
+ categories=1;assert(youth_matches_play(&disabled)==YOUTH_MATCH_WAIT && !constructors);
+ categories=0;assert(youth_matches_play(&f)==YOUTH_MATCH_WAIT && !constructors);
+ categories=4;leagues_enabled=0;assert(youth_matches_play(&f)==YOUTH_MATCH_WAIT && !constructors);leagues_enabled=1;
+ uint32_t bytes=youth_leagues_tail_size();uint8_t *restored=malloc(bytes);assert(restored);youth_leagues_tail_write(restored);youth_leagues_reset();assert(youth_leagues_tail_read(restored,bytes,0));free(restored);
+ away_playable=0;assert(youth_matches_play(&f)==YOUTH_MATCH_WAIT && !constructors);
+ youth_matches_day();assert(!constructors);away_playable=1;
  /* Complete manually selected XIs are used, including players beyond slot 50. */
  for(unsigned side=0;side<2;side++){YouthTactics *s=youth_tactics_get(side,CLUB_U20,1);for(unsigned i=0;i<11;i++)youth_record_put(s->record,2+4*i,side*80+50+i);youth_record_put(s->record,0x52,side*80+51);}
  assert(youth_matches_play(&f)==YOUTH_MATCH_PLAYED && constructors==1 && steps==2 && destructors==1 && !auto_picks && !fallbacks && !promotes);

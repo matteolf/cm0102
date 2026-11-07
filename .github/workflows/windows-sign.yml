@@ -1,0 +1,139 @@
+name: Sign Windows game and installer
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: Successful main Windows setup workflow run containing windows-unsigned-game
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sign:
+    runs-on: windows-2022
+    environment: windows-signing
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - name: Validate source build
+        id: source
+        uses: actions/github-script@v7
+        env:
+          BUILD_RUN_ID: ${{ inputs.build_run_id }}
+        with:
+          script: |
+            if (context.ref !== 'refs/heads/main') throw new Error('Run signing from main.');
+            const id = process.env.BUILD_RUN_ID;
+            if (!/^[1-9][0-9]*$/.test(id)) throw new Error('Invalid workflow run ID.');
+            const {data: run} = await github.rest.actions.getWorkflowRun({...context.repo, run_id: id});
+            const repo = `${context.repo.owner}/${context.repo.repo}`;
+            if (run.conclusion !== 'success' || run.head_branch !== 'main' ||
+                run.head_repository?.full_name !== repo || run.event !== 'workflow_dispatch' ||
+                run.path !== '.github/workflows/windows-roster-setup.yml') {
+              throw new Error('Select a successful manual main Windows setup build from this repository.');
+            }
+            core.setOutput('sha', run.head_sha);
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-unsigned-game
+          path: unsigned
+          run-id: ${{ inputs.build_run_id }}
+          github-token: ${{ github.token }}
+      - name: Validate signing configuration
+        shell: pwsh
+        env:
+          SIGNING_ENDPOINT: ${{ vars.SIGNING_ENDPOINT }}
+          SIGNING_ACCOUNT: ${{ vars.SIGNING_ACCOUNT }}
+          SIGNING_PROFILE: ${{ vars.SIGNING_PROFILE }}
+          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+        run: |
+          foreach ($name in @('SIGNING_ENDPOINT','SIGNING_ACCOUNT','SIGNING_PROFILE','AZURE_CLIENT_ID','AZURE_TENANT_ID','AZURE_SUBSCRIPTION_ID')) {
+            if (![Environment]::GetEnvironmentVariable($name)) { throw "Configure $name in the windows-signing environment first." }
+          }
+          if (!(Test-Path unsigned/cm0102_recomp.exe)) { throw 'Missing game executable.' }
+      - name: Azure login through OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign the game before packing
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2
+        with:
+          endpoint: ${{ vars.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGNING_PROFILE }}
+          files: ${{ github.workspace }}\unsigned\cm0102_recomp.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          exclude-environment-credential: true
+          exclude-workload-identity-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-cli-credential: false
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+      - name: Pack the signed game
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $signature = Get-AuthenticodeSignature unsigned/cm0102_recomp.exe
+          if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) { throw 'The game needs a valid timestamped Authenticode signature.' }
+          choco install nsis --no-progress -y
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed.' }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" /V2 "/DEXE=$pwd\unsigned\cm0102_recomp.exe" "/DOUT_FILE=$pwd\dist\Gold-Youth-Update.exe" packaging/windows/roster-update.nsi
+          if ($LASTEXITCODE -ne 0) { throw 'Installer creation failed.' }
+          Copy-Item unsigned/cm0102_recomp.exe 'dist/CM 01-02 Bosman Edition.exe'
+      - name: Sign the installer
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2
+        with:
+          endpoint: ${{ vars.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGNING_PROFILE }}
+          files: ${{ github.workspace }}\dist\Gold-Youth-Update.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          exclude-environment-credential: true
+          exclude-workload-identity-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-cli-credential: false
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+      - name: Verify both signatures and write checksums
+        shell: pwsh
+        env:
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem dist/*.exe | ForEach-Object {
+            $signature = Get-AuthenticodeSignature $_.FullName
+            if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) { throw "Invalid or untimestamped signature: $($_.Name)" }
+          }
+          $env:SOURCE_SHA | Set-Content dist/commit.txt
+          Get-ChildItem dist/*.exe | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-windows-update
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30

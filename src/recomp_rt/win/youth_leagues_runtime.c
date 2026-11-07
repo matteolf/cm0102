@@ -8,6 +8,10 @@
 /* A live division object exists only after the league selection is built. */
 int youth_club_playable(unsigned club)
 {
+ /* Background nations also have competition objects; only SELECTED (bit 1)
+  * requests playable youth preparation. */
+ uint32_t nation=rd32(g_mem,club+0x53);
+ if(!nation || !(g_mem[nation+0x11c]&2u))return 0;
  uint32_t div=rd32(g_mem,club+0x57),base=rd32(g_mem,0xae23d0u);
  uint32_t slots=rd32(g_mem,0xadadf8u),table=rd32(g_mem,0xadadfcu);
  if(!div || !base || div<base || (div-base)%0x6bu || !table)return 0;

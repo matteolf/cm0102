@@ -1,12 +1,15 @@
 #include "win.h"
 #include "club_teams.h"
 #include "club_teams_ui.h"
+#include "options.h"
+static int categories=4;
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
+int options_enum(OptionId id){assert(id==OPT_YOUTH_TEAMS);return categories;}
 int youth_tactics_ui_build(uint32_t c,unsigned t,unsigned m,int top,int own){(void)c;(void)t;(void)m;(void)top;(void)own;return 0;}
 static uint32_t tactic_input;
 int youth_tactics_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t data,int own){(void)c;(void)t;(void)data;(void)own;tactic_input=id;return 1;}
@@ -56,5 +59,11 @@ int main(void)
  unsigned t;assert(!club_team_assigned(7,13,&t));
  managed=1;build();wr32(g_mem,DATA+13*4,0);assert(click(0x7d76,CLUB_U20)==1);assert(!club_team_assigned(7,13,&t));
  assert(click(0x7d8a,0)==1 && tactic_input==0x7d8a); /* Undo must reach the tactics handler */
+ /* Disabled categories are absent from menus and reject stale widgets. */
+ slots[13]=CLUB_FIRST;slots[14]=0;categories=1;build();assert(shown==12 && popups==35);
+ assert(click(0x7d74,CLUB_U14)==1 && slots[13]==CLUB_FIRST);
+ assert(click(0x7d76,CLUB_U14)==1);assert(club_team_current(7,1,0,20)==CLUB_FIRST);
+ slots[13]=CLUB_U14;slots[15]=2;build();assert(slots[13]==CLUB_FIRST && slots[15]==0);
+ for(int n=0;n<=4;n++){categories=n;slots[13]=CLUB_FIRST;build();assert(popups==2+11*(2+(unsigned)n));}
  club_teams_reset();free(g_mem);puts("club teams UI: visible groups, move menus, age rejection, permissions, stale rows, held clicks and >50 pagination passed");
 }

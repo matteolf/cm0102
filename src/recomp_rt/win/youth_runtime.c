@@ -6,6 +6,7 @@
 #include "youth_tactics.h"
 #include "youth_runtime.h"
 #include "player_visibility.h"
+#include "youth_settings.h"
 #include <stdlib.h>
 typedef struct {uint32_t club,team,guest;int valid;} TacticCache;
 static TacticCache cache[2];
@@ -17,7 +18,7 @@ static void flush(void)
 }
 void youth_runtime_reset(void){club_team_context_reset();for(unsigned i=0;i<2;i++)cache[i].valid=0;}
 int youth_context_begin(uint32_t home,uint32_t away,unsigned team)
-{if(!home)return 0;flush();return club_team_context_push(rd32(g_mem,home),away?rd32(g_mem,away):UINT32_MAX,team);}
+{if(!home || !youth_category_enabled(team))return 0;flush();return club_team_context_push(rd32(g_mem,home),away?rd32(g_mem,away):UINT32_MAX,team);}
 void youth_context_end(void){flush();club_team_context_pop();}
 unsigned youth_context_team(uint32_t club)
 {return club?club_team_context(rd32(g_mem,club)):0;}
@@ -316,7 +317,7 @@ RT_WRAP(004cbd20, youth_original_squad_move)
 }
 int club_team_move_guest(uint32_t club,uint32_t person,unsigned team)
 {
- if(!club || !person || team>=CLUB_TEAMS || rd32(g_mem,person)>=rd32(g_mem,0xae2364u))return 0;
+ if(!club || !person || team>=CLUB_TEAMS || !youth_category_enabled(team) || rd32(g_mem,person)>=rd32(g_mem,0xae2364u))return 0;
  int age=(int16_t)rd16(g_mem,person+0x18);if(!player_is_visible(person) || !club_team_eligible(team,age))return 0;
  uint32_t owner[]={club,0,1};if(!invoke(0x600c90u,0,3,owner) || rt_unwinding)return 0;
  uint32_t data=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;

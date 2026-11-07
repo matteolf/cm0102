@@ -4,6 +4,7 @@
 #include "youth_leagues_runtime.h"
 #include "youth_leagues_ui.h"
 #include "youth_matches.h"
+#include "youth_settings.h"
 #include <stdio.h>
 #define STACK 0xb74450u
 #define ROWS 12u
@@ -32,12 +33,19 @@ static void club_name(uint32_t id,char out[128])
  if(id>=n || !base || (uint64_t)base+(uint64_t)(id+1)*0x245>UINT32_MAX){snprintf(out,128,"Unavailable club");return;}
  uint32_t a[]={base+id*0x245,1,scratch+128,128,3,1};invoke(0x542100u,0,6,a);snprintf(out,128,"%s",win_str(scratch+128));
 }
+static int opponents_playable(const YouthFixture *f)
+{
+ uint32_t base=rd32(g_mem,0xae23b4u),n=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u);
+ if(!base || (uint64_t)nn*2>n || f->home>=n-2*nn || f->away>=n-2*nn)return 0;
+ return youth_club_playable(base+f->home*0x245u) && youth_club_playable(base+f->away*0x245u);
+}
 int youth_leagues_ui_build(uint32_t club,unsigned team,unsigned mode,int top)
 {
  if(mode!=2 && mode!=3)return 0;
  last_club=club;last_team=team;last_mode=mode;
  if(!scratch)scratch=rt_alloc_zero(272);
  if(team<CLUB_U20){cell(area(top+57,1,NULL),0,"Use the original fixtures and table screens for First team and Reserves.",0,0,1);return 1;}
+ if(!youth_category_enabled(team) || !youth_club_playable(club)){cell(area(top+57,1,NULL),0,"Youth competition unavailable for this club or category.",0,0,1);return 1;}
  if(!youth_leagues_sync()){cell(area(top+57,1,NULL),0,"Youth competition unavailable for this club.",0,0,1);return 1;}
  if(last_season!=youth_leagues_season())message=NULL;
  last_season=youth_leagues_season();
@@ -47,7 +55,7 @@ int youth_leagues_ui_build(uint32_t club,unsigned team,unsigned mode,int top)
  YouthFixture fixtures[30];YouthStanding table[16];unsigned count=0;
  if(mode==2){
   for(unsigned r=0;r<youth_league_rounds(g);r++)for(unsigned p=0;p<(l->count+1)/2;p++){
-   YouthFixture f;if(youth_league_fixture(g,team,r,p,&f) && (f.home==rd32(g_mem,club) || f.away==rd32(g_mem,club)) && count<30)fixtures[count++]=f;
+   YouthFixture f;if(youth_league_fixture(g,team,r,p,&f) && (f.played || opponents_playable(&f)) && (f.home==rd32(g_mem,club) || f.away==rd32(g_mem,club)) && count<30)fixtures[count++]=f;
   }
  }else count=youth_league_table(g,team,table);
  unsigned pages=count?(count+ROWS-1)/ROWS:1,page=slot(14);if(page>=pages){page=pages-1;put(14,page);}
@@ -71,9 +79,9 @@ int youth_leagues_ui_build(uint32_t club,unsigned team,unsigned mode,int top)
 int youth_leagues_ui_input(uint32_t club,unsigned team,uint32_t id,uint32_t value,int managed)
 {
  if(id!=PLAY_ID)return 0;
- if(!managed || club!=last_club || team!=last_team || last_mode!=2 || last_season!=youth_leagues_season() || value>=30*8)return 1;
+ if(!managed || !options_bool(OPT_YOUTH_LEAGUES) || !youth_category_enabled(team) || !youth_club_playable(club) || club!=last_club || team!=last_team || last_mode!=2 || last_season!=youth_leagues_season() || value>=30*8)return 1;
  uint32_t g=youth_league_find(rd32(g_mem,club));YouthFixture f;
- if(!youth_league_fixture(g,team,value/8,value%8,&f) || (f.home!=rd32(g_mem,club) && f.away!=rd32(g_mem,club)))return 1;
+ if(!youth_league_fixture(g,team,value/8,value%8,&f) || !opponents_playable(&f) || (f.home!=rd32(g_mem,club) && f.away!=rd32(g_mem,club)))return 1;
  int result=youth_matches_play(&f);if(rt_unwinding)return 1;
  message_club=club;message_team=team;
  message=result==YOUTH_MATCH_PLAYED?"Match completed.":result==YOUTH_MATCH_SHORT?"Both squads need eleven eligible assigned players.":result==YOUTH_MATCH_BUSY?"A match is active or a youth team has already played today.":result==YOUTH_MATCH_FAILED?"Youth match could not finish; no result was recorded.":"The fixture is already played or not yet due.";

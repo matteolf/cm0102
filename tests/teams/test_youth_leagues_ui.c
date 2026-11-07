@@ -11,10 +11,10 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
-static int creating;
+static int creating,categories=4;
 int season_change_is_creating(void){return creating;}
 int options_bool(OptionId id){(void)id;return 1;}
-int options_enum(OptionId id){(void)id;return 4;}
+int options_enum(OptionId id){(void)id;return categories;}
 static uint32_t clock_date,play_calls,play_value=UINT32_MAX;
 uint32_t youth_matches_today(void){return clock_date;}
 int youth_matches_play(const YouthFixture *f){(void)f;play_calls++;return YOUTH_MATCH_SHORT;}
@@ -40,12 +40,13 @@ int main(void)
 {
  clock_date=youth_date(2026,7,1);
  g_mem=calloc(1,0x1000000);assert(g_mem);wr32(g_mem,0xae23b4,CLUBS);wr32(g_mem,0xae235c,22);wr32(g_mem,0xae23a8,NATIONS);wr32(g_mem,0xae2350,2);
- wr32(g_mem,NATIONS,0);wr32(g_mem,NATIONS+0x122,1);wr16(g_mem,0xae2c92,2026);wr16(g_mem,0xae2c90,181);
+ wr32(g_mem,NATIONS,0);wr32(g_mem,NATIONS+0x122,1);g_mem[NATIONS+0x11c]=2;g_mem[NATIONS+0x122+0x11c]=2;wr16(g_mem,0xae2c92,2026);wr16(g_mem,0xae2c90,181);
  for(unsigned i=0;i<22;i++){uint32_t c=CLUBS+i*0x245;wr32(g_mem,c,i);wr32(g_mem,c+0x53,i<17?NATIONS:NATIONS+0x122);}
  wr32(g_mem,0xae23d0,0x50000);wr32(g_mem,0xadadf8,1);wr32(g_mem,0xadadfc,0x60000);wr32(g_mem,0x60000,0x70000);
  for(unsigned i=0;i<18;i++)wr32(g_mem,CLUBS+i*0x245+0x57,0x50000);
  creating=1;assert(!youth_leagues_sync() && youth_leagues_count()==0);creating=0;
  assert(youth_team_for_club(CLUBS,13)==CLUB_U14);
+ g_mem[NATIONS+0x11c]=1;assert(!youth_club_playable(CLUBS));assert(youth_team_for_club(CLUBS,13)==CLUB_RESERVES);g_mem[NATIONS+0x11c]=2;
  assert(youth_team_for_club(CLUBS+18*0x245,13)==CLUB_RESERVES);
  assert(youth_leagues_sync() && youth_leagues_count()==3 && youth_league_find(18)==YOUTH_NO_GROUP);
  assert(!youth_leagues_ui_build(CLUBS,CLUB_U20,0,100));
@@ -59,6 +60,21 @@ int main(void)
  assert(youth_leagues_ui_input(CLUBS,CLUB_U20,0x7d8b,play_value,1) && play_calls==1);
  assert(youth_leagues_ui_build(CLUBS,CLUB_U20,3,100));
  assert(youth_leagues_ui_input(CLUBS,CLUB_U20,0x7d8b,play_value,1) && play_calls==1); /* stale calendar widget */
+ /* U14 must not expose or dispatch Play with only U20 enabled. */
+ categories=1;names=dates=buttons=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U14,2,100));assert(!dates && !buttons);
+ assert(youth_leagues_ui_input(CLUBS,CLUB_U14,0x7d8b,play_value,1) && play_calls==1);
+ categories=4;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));categories=0;
+ assert(youth_leagues_ui_input(CLUBS,CLUB_U20,0x7d8b,play_value,1) && play_calls==1);categories=4;
+ /* A restored non-playable club cannot expose a manual calendar. */
+ names=dates=buttons=0;assert(youth_leagues_ui_build(CLUBS+18*0x245,CLUB_U20,2,100));assert(!dates && !buttons);
+ /* Old saved groups keep their completed history, but do not offer games
+  * against an inactive opponent after same-season synchronization. */
+ YouthEntrant old_entrants[]={{0,0},{18,0}};assert(youth_leagues_begin(2026,old_entrants,2));
+ assert(youth_league_fixture(0,CLUB_U20,0,0,&f) && youth_league_record(&f,2,0));
+ uint32_t bytes=youth_leagues_tail_size();uint8_t *saved=malloc(bytes);assert(saved);youth_leagues_tail_write(saved);youth_leagues_reset();assert(youth_leagues_tail_read(saved,bytes,0));free(saved);
+ assert(youth_leagues_sync());names=dates=buttons=0;slots[14]=0;
+ assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==1 && names==2 && buttons==0);
+ assert(youth_league_table(0,CLUB_U20,table)==2 && table[0].points==3);
  /* A new July creates next season's schedule, without phantom results. */
  wr16(g_mem,0xae2c92,2027);assert(youth_leagues_sync());assert(youth_league_table(0,CLUB_U20,table)==9 && !table[0].played);
  unwind_at=0x542100;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(rt_unwinding && cpu.esp==0x777 && cpu.eax==0xabc);
