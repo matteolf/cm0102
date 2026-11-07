@@ -1,5 +1,6 @@
 #include "historical_capacity.h"
 #include "../rt.h"
+#include <stdio.h>
 
 static uint32_t extra;
 int historical_capacity_prepare(uint32_t count)
@@ -23,4 +24,6 @@ void historical_capacity_tag(void)
             g_mem[s+0x6d]=0xbd;tagged++;
         }
     }
+    fprintf(stderr, "recomp: historical reserve: %u dormant person slots of %u total (total includes players; dormant slots are not employees).\n", tagged, n);
+    fflush(stderr);
 }

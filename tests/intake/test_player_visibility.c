@@ -79,6 +79,22 @@ int main(void)
     today(2100, 58); assert(player_is_visible(person(0)));
     born(0, 2200, 0); today(2100, 100); assert(!player_is_visible(person(0)));
     wr32(g_mem, person(0) + 0x61, 0); assert(player_is_visible(person(0)));
-    puts("player visibility: birthdays, future DOB, unknown dates, search counts, profile and selection guards passed");
+    /* The same duplicate-test gate serves staff search (original 0x7afce3).
+     * Dormant historical capacity must never become blank unemployed staff. */
+    uint32_t reserved = person(0);
+    g_mem[reserved + 0x5f] = 6; g_mem[reserved + 0x6d] = 0xbd;
+    wr32(g_mem, reserved + 0x69, 0x600000); /* allocated non-player data */
+    assert(!player_is_visible(reserved));
+    frame(1); wr32(g_mem, STACK + 4, reserved); f_007af600();
+    assert(candidates == 1 && cpu.eax == 1 && cpu.esp == STACK + 8);
+    frame(5); wr32(g_mem, STACK + 4, reserved); f_008702a0(); assert(profiles == 1);
+    /* Genuine non-player staff and ordinary untagged reserve retain their rules. */
+    g_mem[reserved + 0x6d] = 0; assert(player_is_visible(reserved));
+    g_mem[reserved + 0x6d] = 0xbd; g_mem[reserved + 0x5f] = 1;
+    assert(player_is_visible(reserved));
+    /* Admission creates a real player: an adult is visible despite an old marker. */
+    born(0, 1990, 100); g_mem[reserved + 0x5f] = 2;
+    assert(player_is_visible(reserved));
+    puts("player visibility: birthdays, search counts, dormant staff, profile and selection guards passed");
     free(g_mem); return 0;
 }

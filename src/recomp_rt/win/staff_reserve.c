@@ -1,3 +1,4 @@
+#include "startup_log.h"
 /* The reserve of blank staff rows (0.6.0, tools/recomp/staff_reserve.py).
  *
  * A database load reserves 23,000 blank staff rows (0x528540). A new game fills them from the top down with
@@ -180,7 +181,7 @@ uint32_t rt_staff_reserve_size(void)
 void o_00527240(void);
 RT_WRAP(00527240, generate_extra_staff)
 {
-    o_00527240();
+    STARTUP_PHASE("generate missing coaches scouts and managers", o_00527240());
     if (!getenv("RECOMP_SCREEN_LOG")) return;
     uint32_t count = rd32(g_mem, STAFF_COUNT), table = rd32(g_mem, STAFF_TABLE), used = 0, job[4] = {0};
     for (uint32_t i = 1; i <= rt_staff_reserve && i + MANAGER_ROWS <= count; i++) {
