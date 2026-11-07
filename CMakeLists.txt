@@ -371,6 +371,9 @@ if(NOT WIN32)
         src/recomp_rt/win/seasons_zip.c src/recomp_rt/win/dbfolders.c src/recomp_rt/host/posix.c)
     target_include_directories(identify_cache_test PRIVATE src/recomp_rt/win)
     add_test(NAME identify_cache COMMAND identify_cache_test)
+    add_executable(history_startup_test tests/intake/test_history_startup.c src/recomp_rt/win/history_startup.c)
+    target_include_directories(history_startup_test PRIVATE src/recomp_rt)
+    add_test(NAME history_startup COMMAND history_startup_test)
     add_executable(player_visibility_test tests/intake/test_player_visibility.c
         src/recomp_rt/win/player_visibility.c src/recomp_rt/win/playersearch.c src/recomp_rt/win/roster_selection.c)
     target_include_directories(player_visibility_test PRIVATE src/recomp_rt src/recomp_rt/win)
@@ -715,3 +718,4 @@ if(APPLE AND TARGET cm0102_recomp)
         COMMENT "Checking the Mac download"
         VERBATIM USES_TERMINAL)
 endif()
+

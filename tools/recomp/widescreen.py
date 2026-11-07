@@ -244,3 +244,14 @@ INSNS.update(TRAINING_INSNS)
 from scout_slots import INSNS as SCOUT_INSNS  # noqa: E402
 assert not set(SCOUT_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(SCOUT_INSNS)
+
+
+# PlayerStats constructor: 0x7c00fe starts the 64-language pass for each
+# person; 0x7c025d advances to the next person. Dormant historical capacity
+# is not a person and must not populate language lists (or trigger repeated sorts).
+INSNS[0x7C00FE] = (
+    "movsx cx, byte ptr [esi + 0x56]",
+    "{ extern int gold_history_person(uint32_t, uint32_t); "
+    "if (!gold_history_person(esi, R32(esp + 0x14u))) goto L_7c025d; } "
+    "ecx = (ecx & 0xffff0000u) | (uint16_t)(int16_t)(int8_t)R8(esi + 0x56u);",
+)

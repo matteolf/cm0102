@@ -32,6 +32,7 @@ add_custom_target(windows_roster_update
         "-DSCRIPT=${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
         -P "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
     DEPENDS cm0102_recomp "${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
+        "${CMAKE_CURRENT_LIST_DIR}/../assets/gold-startup.rgn"
         "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
     COMMENT "Making the Gold Edition update" VERBATIM)
 set(CM0102_SETUP "CM0102-Gold-Edition-${PROJECT_VERSION}-Setup.exe")
@@ -47,5 +48,6 @@ add_custom_target(windows_installer
         "-DICON=${CM0102_ICO}"
         "${CMAKE_CURRENT_LIST_DIR}/installer.nsi"
     DEPENDS cm0102_recomp "${CMAKE_CURRENT_LIST_DIR}/installer.nsi" "${CM0102_ICO}"
+        "${CMAKE_CURRENT_LIST_DIR}/../assets/gold-startup.rgn"
     COMMENT "Making ${CM0102_SETUP}"
     VERBATIM)

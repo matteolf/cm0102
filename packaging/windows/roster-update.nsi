@@ -57,4 +57,7 @@ Section "Experimental roster update"
     Abort
   ${EndIf}
   File "/oname=${PROGRAM}" "${EXE}"
+  SetOutPath "$INSTDIR\game\Data"
+  File "/oname=logo.rgn" "../assets/gold-startup.rgn"
+  Delete "$INSTDIR\game\Data\bosman_logo.rgn"
 SectionEnd
