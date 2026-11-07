@@ -1,3 +1,4 @@
+#include "startup_log.h"
 /* The season of a game: start year, changing rules and the season part of a save (season.h).
  *
  * The save container (zip.cpp of the original, tools/save/savfile.py): three words (version, flags, count),
@@ -568,16 +569,16 @@ RT_WRAP(00828110, create_game)
     season_intl_at_create();                    /* slice 27: Australia in Asia from 2006/07 */
     season_change_creating(1);
     rt_club_roster_creating(1);
-    o_00828110();
+    STARTUP_PHASE("original game initialization", o_00828110());
     rt_club_roster_creating(0);
     season_change_creating(0);
     if (!rt_unwinding && cpu.eax) {
-        starting_players_restore();
+        STARTUP_PHASE("restore starting players", starting_players_restore());
         starting_players_reset();
         game_on = 1;
-        season_change_new_game();
-        if (!rt_unwinding) historical_intake_new_game();
-        if (!rt_unwinding) (void)youth_leagues_sync();
+        STARTUP_PHASE("season rules", season_change_new_game());
+        if (!rt_unwinding) STARTUP_PHASE("historical player intake", historical_intake_new_game());
+        if (!rt_unwinding) STARTUP_PHASE("youth leagues", (void)youth_leagues_sync());
     }
 }
 

@@ -1,3 +1,4 @@
+#include "startup_log.h"
 /* Right ages and dates in every season (0.6.0 slice 11b, Q344): the year shifts of a new game (season_dates.h).
  * Evidence, measures and rules: docs/research/2026-10-17-season-date-shifts.md.
  *
@@ -597,9 +598,9 @@ void o_00524d50(void);
  * loads through 0x524d10 (the stream source) and is not touched. Nonzero when the data is loaded. */
 RT_WRAP(00524d50, database_load_files)
 {
-    season_records_before_load(win_data_set_dir(), season_start_year());   /* slice 15b: the merged files */
-    historical_intake_prepare(win_data_set_dir());
-    o_00524d50();
+    STARTUP_PHASE("prepare club records", season_records_before_load(win_data_set_dir(), season_start_year()));   /* slice 15b: the merged files */
+    STARTUP_PHASE("prepare imported names", historical_intake_prepare(win_data_set_dir()));
+    STARTUP_PHASE("read database and resolve identities", o_00524d50());
     season_records_after_load();
     if (!rt_unwinding && cpu.eax) {starting_players_restore(); historical_intake_after_load();}
     if (rt_unwinding) return;
@@ -612,7 +613,7 @@ RT_WRAP(00524d50, database_load_files)
     snprintf(loaded_dir, sizeof loaded_dir, "%s", win_data_set_dir());
     fprintf(stderr, "recomp: season dates: data loaded from %s in %d\n", loaded_dir[0] ? "a database folder"
             : "the game's Data", season_start_year());
-    shift_for(season_start_year());
+    STARTUP_PHASE("apply dates and history", shift_for(season_start_year()));
     /* Test switch RECOMP_DATES_RESHIFT=<year>: the shift is made again for that year and then for the start year,
      * as season_dates_at_create does when the game is made in another year than the load. The data must end as
      * after one shift (tests/seasons/season_history_run.py, run "reshift"). */
