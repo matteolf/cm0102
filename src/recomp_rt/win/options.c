@@ -77,7 +77,7 @@ static const OptionDef defs[OPT_COUNT] = {
         "squad_views = on adds Team views (best XI, squad depth, compare players) to the Assistant drop-down of a squad screen, and the polygon to the comparison of two chosen players."},
     [OPT_ATTRIBUTE_GROUPS] = {"attribute_groups", KIND_SWITCH, "on", NULL,
         "attribute_groups = on shows the player profile's attributes in Technical, Mental and Physical groups."},
-    [OPT_FOURTH_ATTRIBUTE_COLUMN] = {"fourth_attribute_column", KIND_SWITCH, "off", NULL,
+    [OPT_FOURTH_ATTRIBUTE_COLUMN] = {"fourth_attribute_column", KIND_SWITCH, "on", NULL,
         "fourth_attribute_column = on adds Nick's Patcher's additional player attributes as a fourth profile column."},
     [OPT_FOREIGN_COLOURS] = {"foreign_colours", KIND_SWITCH, "on", NULL,
         "foreign_colours = on shows in light violet the names of players who count against the foreign player limit of the club's next league or cup match, on the squad and tactics screens."},
@@ -471,3 +471,4 @@ const char *options_name(OptionId id)
 {
     return id < OPT_COUNT ? defs[id].name : "";
 }
+

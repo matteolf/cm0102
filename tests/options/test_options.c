@@ -77,7 +77,7 @@ static void check_defaults(void)
     CHECK(options_bool(OPT_CONDITION_COLOURS) == 1);
     CHECK(options_bool(OPT_SQUAD_VIEWS) == 1);
     CHECK(options_bool(OPT_ATTRIBUTE_GROUPS) == 1);
-    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 0);
+    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 1);
     CHECK(options_bool(OPT_FOREIGN_COLOURS) == 1);
     CHECK(options_bool(OPT_FULL_PLAYER_SEARCH) == 0);
     CHECK(options_bool(OPT_CHANGING_RULES) == 1);
@@ -559,3 +559,4 @@ int main(void)
     else printf("options_test: ok\n");
     return failures ? 1 : 0;
 }
+
