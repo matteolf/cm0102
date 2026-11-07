@@ -532,6 +532,16 @@ int main(void)
     options_load(path);
     CHECK(options_bool(OPT_FULLSCREEN) && !options_bool(OPT_THREE_COLUMN_SQUADS));
 
+    CHECK(options_bool(OPT_EXPANDED_SCOUTS));
+    CHECK(options_set(OPT_EXPANDED_SCOUTS,"off")==1);options_load(path);CHECK(!options_bool(OPT_EXPANDED_SCOUTS));
+    CHECK(options_set(OPT_EXPANDED_SCOUTS,"on")==1);
+    CHECK(options_bool(OPT_PRESERVE_STARTING_PLAYERS));
+    CHECK(options_set(OPT_PRESERVE_STARTING_PLAYERS, "off") == 1);
+    options_load(path);
+    CHECK(!options_bool(OPT_PRESERVE_STARTING_PLAYERS));
+    CHECK(options_set(OPT_PRESERVE_STARTING_PLAYERS, "on") == 1);
+    options_load(path);
+    CHECK(options_bool(OPT_PRESERVE_STARTING_PLAYERS));
     host_unlink(path);
     rmdir(dir);
     if (failures) printf("options_test: %d failures\n", failures);

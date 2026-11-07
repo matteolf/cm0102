@@ -4,6 +4,10 @@ CM 01/02 Gold Edition uses semantic versioning. A patch release (0.1.1) fixes bu
 
 ## Unreleased — Gold Edition 1.0 updates
 
+- Under categories have direct links in the squad selector and Assistant, including empty squads; disabled categories and non-playable clubs are explained in Club teams.
+- New games preserve the selected database's player attributes and personality values by default, while age/date corrections and later development continue. Fake-player replacement and fictional youth intake are disabled by this protection.
+- Ordinary clubs support up to 124 scouts with independent saved searches. Assistant links directly to paginated scout and coach assignment pages; extra scout searches run in the native daily and match loops. Legacy seven-scout saves retain their original search layout until expansion is needed.
+
 - Setup Game has an **Importa giocatori** action with multiple ZIP selection. Imported historical identities are merged into a persistent local catalogue; ordinary builds, installers and startup no longer activate a distributed historical pack automatically.
 - Import validates and saves a complete generation before replacing its manifest. Repeated archives are skipped; new games reload any retained pre-import database tables. Installed database signatures have a persistent, invalidated cache.
 - Under-12 player records are hidden from club/youth lists, search, profiles and selection until their twelfth birthday. Imported people still enter at the eligible July intake.

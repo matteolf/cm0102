@@ -238,3 +238,7 @@ INSNS.update(COACH_INSNS)
 from training_slots import INSNS as TRAINING_INSNS  # noqa: E402
 assert not set(TRAINING_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(TRAINING_INSNS)
+
+from scout_slots import INSNS as SCOUT_INSNS  # noqa: E402
+assert not set(SCOUT_INSNS) & (set(INSNS) | set(PATCHES))
+INSNS.update(SCOUT_INSNS)

@@ -14,6 +14,7 @@
 #include "host.h"
 #include "options.h"
 #include "winscale.h"
+#include "club_teams_ui.h"
 
 #include <SDL.h>
 #include <ctype.h>
@@ -153,6 +154,7 @@ static int from_comp_text(void)
 /* Widget create, thiscall: (flags, x1, y1, x2, y2, column, row, ...). */
 RT_WRAP(0055f990, widget_create)
 {
+    club_teams_selector_widget_before();
     columns_widget_before();
     foreign_widget_before();    /* the tactics screen's names (foreign.c) */
     int holiday = holiday_widget_before();

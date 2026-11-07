@@ -30,9 +30,14 @@ jobs:
         run: |
           python tests/roster/check_original_mutations.py --exe original/cm0102.exe --out build-mutations
           ASAN_OPTIONS=detect_leaks=0 python tests/roster/test_original_serializer.py original/cm0102.exe --sanitize
+          python tests/roster/check_scout_translation.py original/cm0102.exe
+          python tests/training/check_scout_assignments.py original/cm0102.exe
+          python tests/training/check_scout_archive.py original/cm0102.exe
+          python tests/training/check_scout_processing.py original/cm0102.exe
+          python tests/training/check_training_coaches.py original/cm0102.exe
           cmake -S . -B build-tests
-          cmake --build build-tests --target roster_slots_test dynamic_picker_test roster_screen_test club_teams_ui_test youth_runtime_test youth_matches_test youth_leagues_ui_test --parallel 2
-          ctest --test-dir build-tests -R '^(roster_slots|dynamic_picker|roster_screen|club_teams_ui|youth_runtime|youth_matches|youth_leagues_ui)$' --output-on-failure
+          cmake --build build-tests --target roster_slots_test dynamic_picker_test roster_screen_test club_teams_ui_test youth_runtime_test youth_matches_test youth_leagues_ui_test expanded_scouts_test under_menu_test starting_players_test options_test historical_load_order_test --parallel 2
+          ctest --test-dir build-tests -R '^(roster_slots|dynamic_picker|roster_screen|club_teams_ui|youth_runtime|youth_matches|youth_leagues_ui|expanded_scouts|under_menu|starting_players|options|historical_load_order|historical_load_order_code_off)$' --output-on-failure
       - name: Get SDL2 MinGW development files
         run: |
           curl --fail --location --retry 3 -o sdl2.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-2.32.0/SDL2-devel-2.32.0-mingw.tar.gz
