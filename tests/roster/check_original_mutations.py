@@ -16,6 +16,7 @@ from analysis import Analyzer
 from translate import FunctionWriter, INSNS
 from roster_slots import INSNS as ROSTER_INSNS
 from coach_slots import INSNS as COACH_INSNS
+from scout_slots import INSNS as SCOUT_INSNS
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 
@@ -28,7 +29,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     image = Image(args.exe)
     md = Cs(CS_ARCH_X86, CS_MODE_32)
-    for address, (expected, _) in (ROSTER_INSNS | COACH_INSNS).items():
+    for address, (expected, _) in (ROSTER_INSNS | COACH_INSNS | SCOUT_INSNS).items():
         insn = next(md.disasm(image.read(address, 16), address, count=1))
         got = (insn.mnemonic + " " + insn.op_str).strip()
         if got != expected:
@@ -69,12 +70,13 @@ def main():
                     "-I", str(ROOT / "src/recomp_rt"), str(generated),
                     str(ROOT / "tests/roster/translated_mutations_driver.c"),
                     str(ROOT / "src/recomp_rt/win/coach_slots.c"),
+                    str(ROOT / "src/recomp_rt/win/scout_slots.c"),
                     str(ROOT / "src/recomp_rt/win/coach_readers.c"), "-o", str(program)], check=True)
     env = dict(os.environ)
     # LeakSanitizer cannot run under the executor's ptrace environment.
     env["ASAN_OPTIONS"] = "detect_leaks=0"
     subprocess.run([str(program)], env=env, check=True)
-    print(f"all {len(ROSTER_INSNS)} roster and {len(COACH_INSNS)} coach instruction sites matched the original")
+    print(f"all {len(ROSTER_INSNS)} roster and {len(COACH_INSNS)} coach and {len(SCOUT_INSNS)} scout instruction sites matched the original")
 
 
 if __name__ == "__main__":

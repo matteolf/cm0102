@@ -1,3 +1,6 @@
+#include "win/options.h"
+static int expanded=1;
+int options_bool(OptionId id){(void)id;return expanded;}
 /* Runs actual translated 3.9.68 join/leave/membership code against a moving
  * vector fixture. Human-club detection is a test double; date copying is also
  * translated from the original. This checks the instruction-site changes,
@@ -277,7 +280,25 @@ int main(void)
     assert(rt_club_coach_count(CLUBS) == 1000);
     rt_club_coach_reset();
 
+    /* Scout admission and canonical membership use their own vector. */
+    rt_club_coach_reset();related_club=0;
+    memset(g_mem+CLUBS+0x1b3,0,28);
+    wr32(g_mem,CLUBS+0x1cf,0x12345678);
+    for(unsigned i=0;i<1100;i++){wr32(g_mem,staff(i)+0x39,0);g_mem[staff(i)+0x3d]=14;}
+    for(unsigned i=0;i<124;i++){
+        assert(has(CLUBS,i,9));assert(join(CLUBS,i,9));
+        assert(rd32(g_mem,staff(i)+0x39)==CLUBS && g_mem[staff(i)+0x3d]==9);
+        assert(rt_club_scout_count(CLUBS)==i+1);
+        assert(rd32(g_mem,CLUBS+0x1cf)==0x12345678);
+    }
+    assert(!has(CLUBS,124,9));
+    before=cpu;rt_club_coach_reset();assert(rt_club_scout_count(CLUBS)==124);assert(!memcmp(&before,&cpu,sizeof cpu));
+    rt_club_coach_freeze(1);assert(rt_club_scout_capacity(CLUBS)==7);rt_club_coach_freeze(0);
+    assert(leave(CLUBS,70) && rt_club_scout_count(CLUBS)==123);
+    assert(join(CLUBS,124,9) && rt_club_scout_count(CLUBS)==124);
+    expanded=0;assert(!has(CLUBS,125,9));expanded=1;
+    rt_club_coach_reset();
     free(g_mem);
-    puts("translated original: 1000-player join, membership, leave, role/date/link side effects and national cap; 1000 coaches, mixed roles, reload and freeze passed");
+    puts("translated original: 1000-player join, membership, leave, role/date/link side effects and national cap; 1000 coaches and 124 scouts, mixed roles, reload, freeze and scout capacity passed");
     return 0;
 }

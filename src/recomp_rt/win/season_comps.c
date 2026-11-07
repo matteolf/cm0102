@@ -1,4 +1,5 @@
 #include "historical_intake.h"
+#include "starting_players.h"
 /* New competitions (0.6.0; season_comps.h, design docs/research/2026-10-18-new-comps.md). */
 #include "win.h"
 #include "season.h"
@@ -715,6 +716,7 @@ RT_WRAP(005315a0, database_id_pass)
         if (rt_unwinding) return;
         cpu = saved;
     }
+    if (loading_files) starting_players_capture();
     o_005315a0();
 }
 
@@ -723,6 +725,7 @@ RT_WRAP(00528080, database_free_all_tables)
 {
     /* Guest editor vectors must go before their database/heap tables. Keep
      * ID-based masks, which may already have been read from the next save. */
+    starting_players_reset();
     rt_training_coaches_forget();
     /* Release guest vectors while the guest heap and old tables still exist. */
     rt_club_roster_reset();

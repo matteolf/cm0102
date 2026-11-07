@@ -35,6 +35,7 @@
 #include "season_dates.h"
 #include "season_intl.h"
 #include "historical_intake.h"
+#include "starting_players.h"
 #include "roster_slots.h"
 #include "season_load_check.h"
 #include "options.h"
@@ -571,6 +572,8 @@ RT_WRAP(00828110, create_game)
     rt_club_roster_creating(0);
     season_change_creating(0);
     if (!rt_unwinding && cpu.eax) {
+        starting_players_restore();
+        starting_players_reset();
         game_on = 1;
         season_change_new_game();
         if (!rt_unwinding) historical_intake_new_game();

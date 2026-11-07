@@ -46,6 +46,8 @@ typedef enum {
     OPT_THREE_COLUMN_SQUADS,   /* switch, on: three original General squad groups */
     OPT_YOUTH_TEAMS,
     OPT_YOUTH_LEAGUES,
+    OPT_PRESERVE_STARTING_PLAYERS, /* switch, on: database values at a new game; real intake only */
+    OPT_EXPANDED_SCOUTS, /* on: up to 124 scouts, all with independent assignments */
     OPT_COUNT
 } OptionId;
 

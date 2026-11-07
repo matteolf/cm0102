@@ -50,6 +50,7 @@
 #include "win.h"
 #include "youth_pool.h"
 #include "historical_intake.h"
+#include "options.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -155,6 +156,9 @@ RT_WRAP(007a65d0, youth_pool_regen_queue)
 RT_WRAP(007abac0, youth_pool_new_player)
 {
     if (historical_intake_regenerating()) { o_007abac0(); return; }
+    /* The queue removes its entry after this call, even when no player is
+     * generated. Leave the retired slot and spare player pool untouched. */
+    if (options_bool(OPT_PRESERVE_STARTING_PLAYERS)) {rt_ret_stdcall(0,1);return;}
     Now t = now();
     uint32_t self = cpu.ecx, slot = rt_arg(0);
     uint32_t pool = rd32(g_mem, self + 0x3c), pool_count = rd32(g_mem, self + 0x40);

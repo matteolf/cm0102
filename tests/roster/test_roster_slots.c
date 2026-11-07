@@ -1,3 +1,5 @@
+#include "win/options.h"
+int options_bool(OptionId id){(void)id;return 1;}
 #include "rt.h"
 #include "win/roster_slots.h"
 #ifdef NDEBUG

@@ -17,6 +17,10 @@
 #include "win.h"
 #include "options.h"
 #include "club_teams_ui.h"
+#include "club_teams.h"
+#include "scout_assignments.h"
+#include "youth_settings.h"
+#include "youth_leagues_runtime.h"
 
 #include <stdio.h>
 
@@ -49,7 +53,7 @@ static uint32_t call_this(uint32_t fn, uint32_t self, int n, const uint32_t *arg
     Cpu saved = cpu;
     cpu.ecx = self;
     uint32_t r = rt_callback(fn, n, args);
-    cpu = saved;
+    if (!rt_unwinding) cpu = saved;
     return r;
 }
 
@@ -70,10 +74,10 @@ static uint32_t display(void)
 static uint32_t text(int i)
 {
     static const char *const texts[] = {"Assistant", "Pick best team", "Pick most match-fit team",
-                                        "Pick under-21 team", "Clear squad", "Undo clear", "Team views", "Club teams"};
-    static uint32_t at[8];
+                                        "Pick under-21 team", "Clear squad", "Undo clear", "Team views", "Club teams", "Coach assignments", "Scout assignments"};
+    static uint32_t at[10];
     if (!at[0])
-        for (int k = 0; k < 8; k++) at[k] = rt_alloc_str(texts[k]);
+        for (int k = 0; k < 10; k++) at[k] = rt_alloc_str(texts[k]);
     return at[i];
 }
 
@@ -94,6 +98,49 @@ static uint32_t popup_of(uint32_t button)
 {
     uint32_t a[11] = {0, 0, 0, 0, 0, 0, 0, 0, 0x130, rd16(g_mem, POPUP_COLOUR), button};
     return (uint32_t)(int32_t)(int16_t)call_this(AREA_CREATE, display(), 11, a);
+}
+
+/* Capture the original selector popup, not its player count: an empty
+ * Under must remain accessible. The checked callsite belongs to 0x481ef0. */
+extern const uint32_t rt_site_squad_selector_item;
+static int selector_active;
+static uint32_t selector_popup;
+void club_teams_selector_widget_before(void)
+{
+    if(selector_active && rd32(g_mem,cpu.esp)==rt_site_squad_selector_item)
+        selector_popup=rt_arg(17);
+}
+static uint32_t under_text(unsigned team)
+{
+    static uint32_t at[CLUB_TEAMS];
+    if(!at[team])at[team]=rt_alloc_str(club_team_name(team));
+    return at[team];
+}
+static void under_items(uint32_t popup,uint32_t club)
+{
+    if(!youth_club_playable(club))return;
+    for(unsigned t=CLUB_U20;t<CLUB_TEAMS && !rt_unwinding;t++)
+        if(youth_category_enabled(t))popup_item(popup,under_text(t),PICK_ID,32+t);
+}
+void o_00481ef0(void);
+RT_WRAP(00481ef0, club_under_selector)
+{
+    uint32_t club=rt_arg(0), enabled=rt_arg(6), colour=rt_arg(1), ink=rt_arg(2);
+    int extend=club && enabled && node_slot(4)==1 && youth_club_playable(club);
+    selector_popup=UINT32_MAX;selector_active=extend;
+    o_00481ef0();selector_active=0;
+    if(rt_unwinding || !extend || !options_enum(OPT_YOUTH_TEAMS))return;
+    Cpu result=cpu;
+    uint32_t popup=selector_popup;
+    if(popup==UINT32_MAX) {
+        /* The original omits its selector when there are no reserves. */
+        uint32_t b[]={105,15,120,35,0x30,colour,0xc,1,ink,0,0,0};
+        uint32_t button=call_this(0x804030u,SCREENS,12,b);
+        if(rt_unwinding)return;
+        popup=popup_of(button);
+    }
+    under_items(popup,club);
+    if(!rt_unwinding)cpu=result;
 }
 
 static int clear_made;  /* the squad list made its Clear Squad button in this build */
@@ -117,6 +164,7 @@ RT_WRAP(008040a0, cell_button)
             uint32_t popup = popup_of(button);
             if(options_bool(OPT_SQUAD_VIEWS))popup_item(popup,text(6),PICK_ID,VIEWS_KIND);
             popup_item(popup,text(7),PICK_ID,5);
+            under_items(popup,node_slot(0));
         }
         o_008040a0();
         return;
@@ -137,6 +185,9 @@ RT_WRAP(008040a0, cell_button)
     popup_item(popup, text(undo ? 5 : 4), CLEAR_ID, undo);
     if (options_bool(OPT_SQUAD_VIEWS)) popup_item(popup, text(6), PICK_ID, VIEWS_KIND);
     popup_item(popup,text(7),PICK_ID,5);
+    popup_item(popup,text(8),PICK_ID,6);
+    popup_item(popup,text(9),PICK_ID,7);
+    under_items(popup,node_slot(0));
     cpu.eax = button;
 }
 
@@ -155,6 +206,15 @@ RT_WRAP(004671f0, squad_input)
     }
     int kind = (int)rd32(g_mem, at + 0x40);
     uint32_t club = node_slot(0), team = node_slot(1);
+    if(kind>=32+CLUB_U20 && kind<32+CLUB_TEAMS){
+        unsigned group=(unsigned)kind-32;
+        if(youth_category_enabled(group) && youth_club_playable(club)) {
+            club_teams_open_category(club,group);if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);
+        } else rt_ret_cdecl(REBUILD);
+        return;
+    }
+    if(kind==7){scout_assignments_open(club);if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);return;}
+    if(kind==6){coach_assignments_open(club);if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);return;}
     if(kind==5){club_teams_open(club);rt_ret_cdecl(NEW_SCREEN);return;}
     if (kind == VIEWS_KIND) {
         views_open(club, team);
