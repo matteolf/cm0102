@@ -410,3 +410,5 @@ int host_open_folder(const char *path)
         }
     return 1;
 }
+
+#include "diagnostics.inc"

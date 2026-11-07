@@ -10,6 +10,8 @@
 #include <stdio.h>
 #include <string.h>
 
+void progress_log_end(void);
+
 /* Shared with the static allocator and desktop surface budget. */
 #define WIN_STATIC_SIZE 0x02000000u
 
@@ -248,3 +250,4 @@ int display_report_write(const char *when, char *path, size_t room, char **text)
 void display_report_key(void);
 
 #endif
+

@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdint.h>
+#include "diagnostics.h"
 #include <time.h>
 
 /* 1 when the host file system ignores case (Windows). The runtime then skips its own lookup of the

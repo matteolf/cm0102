@@ -184,6 +184,11 @@ if(NOT WIN32)
     target_include_directories(dbfolders_test PRIVATE src/recomp_rt/win)
     add_test(NAME dbfolders COMMAND dbfolders_test)
     # The Open folder buttons (0.6.1 item 5): host_open_folder starts the file manager with the folder.
+    add_executable(diagnostics_test tests/host/test_diagnostics.c src/recomp_rt/host/posix.c)
+    target_include_directories(diagnostics_test PRIVATE src/recomp_rt)
+    target_compile_definitions(diagnostics_test PRIVATE GOLD_DIAGNOSTIC_LOG=1)
+    add_test(NAME diagnostics COMMAND diagnostics_test)
+    add_test(NAME loading_progress COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/diagnostics/test_loading_progress.py")
     add_executable(host_folder_test tests/host/test_open_folder.c src/recomp_rt/host/posix.c)
     add_test(NAME host_folder COMMAND host_folder_test)
     # Season databases in the download (0.6.0 slice 14): zip reader, SHA-256, recognition, first pick.
@@ -671,7 +676,7 @@ if(EXISTS "${CM0102_EXE}")
         --exe "${CM0102_EXE}")
     target_include_directories(cm0102_recomp PRIVATE src/recomp_rt src/recomp_rt/win "${RECOMP_OUT}/gen"
         ${SDL2_INCLUDE_DIRS})
-    target_compile_definitions(cm0102_recomp PRIVATE CM0102_DEFAULT_EXE="${CM0102_EXE}"
+    target_compile_definitions(cm0102_recomp PRIVATE GOLD_DIAGNOSTIC_LOG=1 CM0102_DEFAULT_EXE="${CM0102_EXE}"
         CM0102_VERSION="${PROJECT_VERSION}")
     # The generated C: exact integer wrap, no strict aliasing, no warnings (it is not read by people).
     set_source_files_properties(${RECOMP_GEN} PROPERTIES GENERATED TRUE COMPILE_OPTIONS "-O1;-w")

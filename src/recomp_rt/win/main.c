@@ -11,6 +11,7 @@
  * (user32.c), RECOMP_NO_BOX=1 (message boxes only on stderr), RECOMP_USER_DIR (another user folder,
  * for test runs). */
 #include "win.h"
+#include "startup_log.h"
 #include "qsort6.h"
 #include "host.h"
 #include "season.h"
@@ -77,6 +78,7 @@ static void default_game_dir(char *out, size_t room)
 
 int main(int argc, char **argv)
 {
+    uint64_t preparation_start = startup_begin("APPLICATION PREPARATION");
     char game[1024] = "";
     int first = 1;
     if (argc > 1 && !strcmp(argv[1], "--game")) {
@@ -118,13 +120,13 @@ int main(int argc, char **argv)
         }
     }
     win_trace = getenv("RECOMP_TRACE") && *getenv("RECOMP_TRACE");
-    win_read_settings();
-    season_init();                       /* RECOMP_START_SEASON (season.c) */
-    season_rules_init(win_game_dir);     /* Seasons/rules.tsv (season_rules.c) */
-    season_names_init(win_game_dir);     /* Seasons/names.tsv (season_names.c) */
-    season_clubs_init(win_game_dir);     /* Seasons/clubs.tsv (season_clubs.c) */
-    season_records_init(win_game_dir);   /* Seasons/club_records.tsv (season_records.c) */
-    season_report_init();                /* RECOMP_SEASON_JUMP, RECOMP_RULES_REPORT (season_report.c) */
+    STARTUP_PHASE("read settings", win_read_settings());
+    STARTUP_PHASE("initialize season selection", season_init());                       /* RECOMP_START_SEASON (season.c) */
+    STARTUP_PHASE("read season rules table", season_rules_init(win_game_dir));     /* Seasons/rules.tsv (season_rules.c) */
+    STARTUP_PHASE("read competition names table", season_names_init(win_game_dir));     /* Seasons/names.tsv (season_names.c) */
+    STARTUP_PHASE("read club moves table", season_clubs_init(win_game_dir));     /* Seasons/clubs.tsv (season_clubs.c) */
+    STARTUP_PHASE("read club records table", season_records_init(win_game_dir));   /* Seasons/club_records.tsv (season_records.c) */
+    STARTUP_PHASE("initialize season reports", season_report_init());                /* RECOMP_SEASON_JUMP, RECOMP_RULES_REPORT (season_report.c) */
 
     /* The command line as Windows gives it: the quoted program path, then the options. */
     char exe_win[1100];
@@ -140,13 +142,16 @@ int main(int argc, char **argv)
      * SDL_Init. */
     SDL_SetHint(SDL_HINT_WINDOWS_DPI_SCALING, "1");
 #endif
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS)) {
+    uint64_t video_start = startup_begin("initialize SDL video");
+    int video_result = SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS);
+    startup_end("initialize SDL video", video_start);
+    if (video_result) {
         fprintf(stderr, "cm0102_recomp: SDL_Init: %s\n", SDL_GetError());
         return 1;
     }
-    win_choose_display_size();   /* SDL can now report the desktop pixel dimensions. */
+    STARTUP_PHASE("choose desktop display mode", win_choose_display_size());   /* SDL can now report the desktop pixel dimensions. */
     rt_heap_bump = 0;
-    rt_init(win_exe_path);
+    STARTUP_PHASE("load original executable into runtime", rt_init(win_exe_path));
     rt_on_fatal = at_end;
 
     /* The current folder starts as the game folder, as for a shortcut to the game. */
@@ -162,6 +167,7 @@ int main(int argc, char **argv)
     cpu.esp -= 4;
     wr32(g_mem, cpu.esp, RT_RETURN_ADDR);
     if (getenv("RECOMP_QSORT_TEST")) return qsort6_self_test();     /* crt.c */
+    startup_end("APPLICATION PREPARATION", preparation_start);
     f_00947a13();
     fprintf(stderr, "cm0102_recomp: the entry point returned %u\n", cpu.eax);
     at_end();

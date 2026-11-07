@@ -545,6 +545,7 @@ static void roster_load_game_body(void)
  * membership until the entire load, including contract tables, has returned. */
 RT_WRAP(0082a9c0, load_game)
 {
+    uint64_t load_start = startup_begin("COMPLETE LOAD GAME");
     rt_club_roster_reset();
     rt_club_roster_freeze(1);
     roster_load_game_body();
@@ -552,7 +553,9 @@ RT_WRAP(0082a9c0, load_game)
     rt_club_roster_reset();
     /* Intake can grow an already full roster. It must run after the fixed
      * cache used during load has been unfrozen and discarded. */
-    if (!rt_unwinding && cpu.eax) historical_intake_loaded();
+    if (!rt_unwinding && cpu.eax) STARTUP_PHASE("historical intake after save load", historical_intake_loaded());
+    progress_log_end();
+    startup_end("COMPLETE LOAD GAME", load_start);
 }
 
 void o_00828110(void);
@@ -561,6 +564,7 @@ void o_00828110(void);
  * the last season_set_new_game, or the option. */
 RT_WRAP(00828110, create_game)
 {
+    uint64_t whole_start = startup_begin("COMPLETE NEW GAME");
     rt_season_year = (uint32_t)new_year;
     rules_now = !season_code_on() ? 0 : new_rules < 0 ? options_bool(OPT_CHANGING_RULES) : new_rules;
     season_change_reset();
@@ -580,6 +584,8 @@ RT_WRAP(00828110, create_game)
         if (!rt_unwinding) STARTUP_PHASE("historical player intake", historical_intake_new_game());
         if (!rt_unwinding) STARTUP_PHASE("youth leagues", (void)youth_leagues_sync());
     }
+    progress_log_end();
+    startup_end("COMPLETE NEW GAME", whole_start);
 }
 
 void o_0082ff40(void);
@@ -623,3 +629,4 @@ void season_log_turn(void)
     fprintf(stderr, "recomp: season log: date %d/%d, %s\n", (int16_t)rd16(g_mem, GAME_DATE),
             (int16_t)rd16(g_mem, GAME_DATE + 2), now);
 }
+

@@ -1,3 +1,4 @@
+#include "startup_log.h"
 #include "historical_intake.h"
 #include "starting_players.h"
 /* New competitions (0.6.0; season_comps.h, design docs/research/2026-10-18-new-comps.md). */
@@ -696,28 +697,28 @@ RT_WRAP(00528540, database_load)
     int was = loading_files, files = rt_arg(2) == 0;
     loading_files = files;
     grown = 0;
-    o_00528540();
+    STARTUP_PHASE(files ? "read raw database tables" : "read saved database tables", o_00528540());
     rt_club_roster_freeze(0);
     rt_club_roster_reset();
     loading_files = was;
     /* The .lng files that the load copied, in the rows of the new game's data (season_lng.c). The names are still
      * English here: the language names read the files after the load (Config::apply_and_save 0x5d8480). */
-    if (!rt_unwinding && files && cpu.eax) season_lng_fit_temp();
+    if (!rt_unwinding && files && cpu.eax) STARTUP_PHASE("fit database language files", season_lng_fit_temp());
 }
 
 /* The id pass of the records (called at 0x52d1aa in the load, and by the writer at each save). */
 RT_WRAP(005315a0, database_id_pass)
 {
-    historical_intake_before_id_pass();
+    STARTUP_PHASE("reserve historical preferences", historical_intake_before_id_pass());
     if (loading_files && !grown) {
         grown = 1;
         Cpu saved = cpu;
-        grow();
+        STARTUP_PHASE("grow competition and club tables", grow());
         if (rt_unwinding) return;
         cpu = saved;
     }
-    if (loading_files) starting_players_capture();
-    o_005315a0();
+    if (loading_files) STARTUP_PHASE("snapshot original player attributes", starting_players_capture());
+    STARTUP_PHASE("resolve database record IDs", o_005315a0());
 }
 
 /* database_free_all_tables: the module's copy of the record array goes too. */
@@ -768,3 +769,4 @@ static void hidden_once(void (*fn)(void))
 RT_WRAP(00601a40, set_key_ids) { hidden_once(o_00601a40); }
 RT_WRAP(005339a0, database_load_language_names) { hidden_once(o_005339a0); }
 RT_WRAP(00544fc0, eng_lng_load_tables) { hidden_once(o_00544fc0); }
+

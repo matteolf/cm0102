@@ -1,4 +1,5 @@
 #include "rt.h"
+#include "win/startup_log.h"
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -9,6 +10,8 @@ void o_007bfd50(void) { ++originals; cpu.eax = 0x12345678; rt_ret_stdcall(cpu.ea
 int gold_history_person(uint32_t person, uint32_t index);
 void f_007bfd50(void);
 int main(void) {
+    uint64_t early = startup_begin("before flat memory initialization");
+    startup_end("before flat memory initialization", early);
     g_mem = calloc(1, 0x1000000); assert(g_mem);
     uint32_t p = 0x200000;
     g_mem[p+0x5f]=6; g_mem[p+0x6d]=0xbd;

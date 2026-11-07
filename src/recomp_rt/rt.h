@@ -6,6 +6,7 @@
 
 #include <math.h>
 #include <stdint.h>
+#include "diagnostics.h"
 #include <string.h>
 
 typedef struct {
@@ -597,3 +598,4 @@ extern const RtEntry rt_table[];
 extern const uint32_t rt_table_size;
 
 #endif
+

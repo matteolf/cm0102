@@ -11,7 +11,7 @@ int gold_history_person(uint32_t person, uint32_t index)
         !rd32(g_mem, person + 0x39) && !rd32(g_mem, person + 0x61);
     if (history_loading) {
         if (!(index % 8192u)) {
-            uint64_t now = host_unix_time_us();
+            uint64_t now = startup_clock();
             fprintf(stderr, "recomp: player histories: %u/%u person slots, %u dormant skipped, %.3f seconds\n",
                 index, rd32(g_mem, 0xae2364u), skipped,
                 now >= started ? (double)(now-started)/1000000.0 : 0.0);
