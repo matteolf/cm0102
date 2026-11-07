@@ -47,9 +47,9 @@ int compare_axis_value(const CompareAxis *a, const uint8_t *attr)
 int compare_rows(int keepers, int *rows, int max)
 {
     GroupLayout l;
-    groups_layout(keepers, &l);
+    groups_layout(keepers, 0, &l);
     int n = 0;
-    for (int c = 0; c < GROUP_COLUMNS; c++)
+    for (int c = 0; c < GROUP_BASE_COLUMNS; c++)
         for (int r = 0; r < GROUP_ROWS; r++) {
             int k = l.cell[c][r];
             if ((k >= 1 && k <= 31) || groups_heading(k))

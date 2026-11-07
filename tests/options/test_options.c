@@ -77,6 +77,7 @@ static void check_defaults(void)
     CHECK(options_bool(OPT_CONDITION_COLOURS) == 1);
     CHECK(options_bool(OPT_SQUAD_VIEWS) == 1);
     CHECK(options_bool(OPT_ATTRIBUTE_GROUPS) == 1);
+    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 0);
     CHECK(options_bool(OPT_FOREIGN_COLOURS) == 1);
     CHECK(options_bool(OPT_FULL_PLAYER_SEARCH) == 0);
     CHECK(options_bool(OPT_CHANGING_RULES) == 1);
@@ -105,6 +106,8 @@ int main(void)
     CHECK(strstr(get(), "\nsave_backups = on\n") != NULL);
     CHECK(strstr(get(), "\nsquad_views = on\n") != NULL);
     CHECK(strstr(get(), "\nattribute_groups = on\n") != NULL);
+    CHECK(strstr(get(), "\nfourth_attribute_column = off\n") != NULL);
+    CHECK(strstr(get(), "fourth_attribute_column = on adds Nick's Patcher's additional player attributes") != NULL);
     CHECK(strstr(get(), "\nforeign_colours = on\n") != NULL);
     CHECK(strstr(get(), "\nfull_player_search = off\n") != NULL);
     CHECK(strstr(get(), "full_player_search = on makes the player search list every player") != NULL);
@@ -175,8 +178,16 @@ int main(void)
     CHECK(options_bool(OPT_CONDITION_COLOURS) == 0);
     CHECK(options_bool(OPT_SQUAD_VIEWS) == 0);
     CHECK(options_bool(OPT_ATTRIBUTE_GROUPS) == 0);
+    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 0);
     CHECK(options_bool(OPT_FOREIGN_COLOURS) == 0);
     CHECK(options_bool(OPT_MATCH_COLUMNS) == 1);
+    CHECK(options_set(OPT_FOURTH_ATTRIBUTE_COLUMN, "on") == 1);
+    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 1);
+    CHECK(strstr(get(), "\nfourth_attribute_column = on\n") != NULL);
+    options_load(path);
+    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 1);
+    CHECK(options_set(OPT_FOURTH_ATTRIBUTE_COLUMN, "off") == 1);
+    CHECK(options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN) == 0);
 
     /* 5b. full_player_search (0.5.0 slice 5): off by default, on when the file says so. */
     put("full_player_search = on\n");

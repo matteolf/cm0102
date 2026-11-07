@@ -6,11 +6,13 @@
  * The profile build 0x87a510 fills a table of 36 cells of 0x65 bytes at 0xddf570 (a name of 100 bytes,
  * then a value byte), sorts the 31 attributes by name and adds Preferred Foot, Form, Morale, Condition and
  * On Loan. It then shares the cells out over three columns and draws them in table order. With the option
- * on, three constants of the build (tools/recomp/attribute_groups.py) point it at a table of the runtime:
+ * on, constants of the build (tools/recomp/attribute_groups.py) point it at a table of the runtime:
  * - rt_groups_cells copies the cells of the game's table in group order, with heading and blank cells,
- *   and gives their count: 13 rows in each column;
+ *   and gives their count: 13 rows in each active column;
  * - rt_groups_table gives the first cell of that table, rt_groups_count the count again.
- * The area create of the build (call site profile_area) gets 13 rows. A heading or blank
+ * With fourth_attribute_column on, the runtime also supplies the 11 values in Nick's Patcher and uses four
+ * name/value columns. Without attribute_groups it appends those values to the original table.
+ * The area create of the build (call site profile_area) gets 13 rows when grouped. A heading or blank
  * cell has a name that starts with byte 1: the name label (call site profile_name) drops the byte and
  * draws a heading in yellow, and the value label after it gets an empty text.
  *
@@ -18,8 +20,8 @@
  * does not show (Max, 2026-10-21; evidence in docs/research/2026-10-21-goalkeeper-attributes.md). Their
  * cells take the place of blank cells, so the profile makes the same labels.
  *
- * The runtime only reads the game's data and copies the game's own cells, so no value and no game state
- * changes. With the option off the constants keep their values. */
+ * The runtime only reads player/staff data and copies the game's own cells. With both options off the
+ * constants and the original table stay unchanged. */
 #include "win.h"
 #include "options.h"
 #include "groups_layout.h"
@@ -34,9 +36,11 @@ extern const uint32_t rt_site_profile_value;
 #define CELL 0x65u               /* a name of 100 bytes, then the value byte */
 #define VALUE 0x64u
 #define CELLS 36u
+#define PATCHER_CELLS GROUP_ADDITIONAL_COUNT
 #define ATTRIBUTE_NAME 0x5428a0u /* cdecl (attribute 1..31, text, size, 0): the attribute's name */
 #define KNOWN 0x543280u       /* cdecl (viewer, staff, attribute): 1 when the viewer knows the attribute */
 #define RATING 0x544380u      /* cdecl (player data, byte): a relative attribute as a 1 to 20 rating */
+#define SCALED_RATING 0x5442f0u /* Nick's Patcher uses this below goalkeeper rating 14 for One On Ones */
 #define MASKED 0xf9u          /* the value of an attribute that the viewer does not know (0x5434c6) */
 #define YELLOW 0xaebdecu         /* the colour global of the values and the "Born" line */
 #define MARK 1                   /* first byte of the name of a heading or blank cell */
@@ -46,11 +50,13 @@ extern const uint32_t rt_site_profile_value;
 
 static struct {
     int widened;                 /* the area of the last profile build got 13 rows */
+    int fourth;                  /* the area of the last profile build gets four columns */
     uint32_t table;              /* the runtime's table, GROUP_COLUMNS * GROUP_ROWS cells */
     uint32_t first;              /* the value byte of the first cell of the table in use */
     uint32_t count;              /* the cells in use */
+    uint32_t distribution_count; /* includes the Patcher's unrendered padding cell */
     int blank_value;             /* the next value label of the profile gets an empty text */
-} groups = {0, 0, TABLE + VALUE, CELLS, 0};
+} groups = {0, 0, 0, TABLE + VALUE, CELLS, CELLS, 0};
 
 static uint32_t call_cdecl(uint32_t fn, int n, const uint32_t *args)
 {
@@ -107,6 +113,39 @@ static void hidden_cell(uint32_t to, int k, uint32_t viewer, uint32_t staff)
     wr8(g_mem, to + VALUE, value);
 }
 
+/* One of Nick's Patcher's 11 additional values. These are read directly, without the profile's fog-of-war
+ * check, as the Patcher does. */
+static void patcher_cell(uint32_t to, int k, uint32_t staff)
+{
+    memset(g_mem + to, 0, CELL);
+    win_put_str(to, groups_hidden_name(k), VALUE - 1);
+    uint32_t data = staff ? rd32(g_mem, staff + 0x61) : 0;
+    uint32_t source = data, offset = 0, rating = 0;
+    switch (k) {
+    case CELL_ADAPTABILITY: source = staff; offset = 0x56; break;
+    case CELL_BIG_MATCHES: offset = 0x2c; break;
+    case CELL_CONSISTENCY: offset = 0x21; break;
+    case CELL_CORNERS: offset = 0x22; break;
+    case CELL_DIRTINESS: offset = 0x25; break;
+    case CELL_FITNESS: offset = 0x34; break;
+    case CELL_INJURY_PRONE: offset = 0x2d; break;
+    case CELL_LOYALTY: source = staff; offset = 0x59; break;
+    case CELL_ONE_ON_ONES:
+        offset = 0x35;
+        rating = data && rd8(g_mem, data + 0x0f) < 14 ? SCALED_RATING : RATING;
+        break;
+    case CELL_PENALTIES: offset = 0x38; rating = RATING; break;
+    case CELL_VERSATILITY: offset = 0x42; break;
+    default: return;
+    }
+    uint8_t value = source ? rd8(g_mem, source + offset) : 0;
+    if (data && rating) {
+        uint32_t args[2] = {data, (uint32_t)(int32_t)(int8_t)rd8(g_mem, data + offset)};
+        value = (uint8_t)call_cdecl(rating, 2, args);
+    }
+    wr8(g_mem, to + VALUE, value);
+}
+
 /* Called by the build 0x87a510 at 0x87a81e, when the game's table is full. esp is the build's stack
  * pointer: [esp+0x20] is the staff record and [esp+0x70] the viewer that the build gives 0x543440
  * (0x87a74a..0x87a754, one push deeper). Returns the count of cells. */
@@ -114,8 +153,11 @@ uint32_t rt_groups_cells(uint32_t esp)
 {
     groups.first = TABLE + VALUE;
     groups.count = CELLS;
+    groups.distribution_count = CELLS;
     groups.blank_value = 0;
-    if (!options_bool(OPT_ATTRIBUTE_GROUPS) || !groups.widened) return groups.count;
+    if ((!options_bool(OPT_ATTRIBUTE_GROUPS) || !groups.widened) && !groups.fourth)
+        return groups.distribution_count;
+    int grouped = options_bool(OPT_ATTRIBUTE_GROUPS) && groups.widened;
     groups.widened = 0;
     if (!groups.table) groups.table = win_static_alloc(GROUP_COLUMNS * GROUP_ROWS * CELL);
     /* The generated code keeps its registers in locals: the calls of the game's functions below push
@@ -123,42 +165,70 @@ uint32_t rt_groups_cells(uint32_t esp)
     uint32_t keep_esp = cpu.esp;
     cpu.esp = esp - 64;
     uint32_t staff = rd32(g_mem, esp + 0x20), viewer = rd32(g_mem, esp + 0x70);
-    GroupLayout l;
-    groups_layout(staff ? is_keeper(rd32(g_mem, staff + 0x61)) : 0, &l);
-    uint32_t to = groups.table;
-    for (int c = 0; c < GROUP_COLUMNS; c++)
-        for (int r = 0; r < GROUP_ROWS; r++, to += CELL) {
-            int k = l.cell[c][r];
-            uint32_t from = k >= 1 && k <= 31 ? attribute_cell(k)
-                : k >= CELL_FOOT && k <= CELL_ON_LOAN ? TABLE + (uint32_t)(31 + k - CELL_FOOT) * CELL : 0;
-            if (from) {
-                memcpy(g_mem + to, g_mem + from, CELL);
-                continue;
+    if (grouped) {
+        GroupLayout l;
+        int columns = groups.fourth ? GROUP_COLUMNS : GROUP_BASE_COLUMNS;
+        groups_layout(staff ? is_keeper(rd32(g_mem, staff + 0x61)) : 0, groups.fourth, &l);
+        uint32_t to = groups.table;
+        for (int c = 0; c < columns; c++)
+            for (int r = 0; r < GROUP_ROWS; r++, to += CELL) {
+                int k = l.cell[c][r];
+                uint32_t from = k >= 1 && k <= 31 ? attribute_cell(k)
+                    : k >= CELL_FOOT && k <= CELL_ON_LOAN ? TABLE + (uint32_t)(31 + k - CELL_FOOT) * CELL : 0;
+                if (from) {
+                    memcpy(g_mem + to, g_mem + from, CELL);
+                    continue;
+                }
+                if (groups.fourth && groups_hidden_name(k)) {
+                    patcher_cell(to, k, staff);
+                    continue;
+                }
+                if (groups_hidden_name(k) && staff) {
+                    hidden_cell(to, k, viewer, staff);
+                    continue;
+                }
+                const char *h = groups_heading(k);
+                memset(g_mem + to, 0, CELL);
+                wr8(g_mem, to, MARK);
+                if (h) win_put_str(to + 1, h, VALUE - 2);
             }
-            if (groups_hidden_name(k) && staff) {
-                hidden_cell(to, k, viewer, staff);
-                continue;
-            }
-            const char *h = groups_heading(k);
-            memset(g_mem + to, 0, CELL);
-            wr8(g_mem, to, MARK);
-            if (h) win_put_str(to + 1, h, VALUE - 2);
-        }
+        groups.first = groups.table + VALUE;
+        groups.count = columns * GROUP_ROWS;
+        groups.distribution_count = groups.count;
+    } else {
+        memcpy(g_mem + groups.table, g_mem + TABLE, CELLS * CELL);
+        for (int i = 0; i < PATCHER_CELLS; i++)
+            patcher_cell(groups.table + (CELLS + (uint32_t)i) * CELL, groups_additional_cell(i), staff);
+        uint32_t blank = groups.table + (CELLS + PATCHER_CELLS) * CELL;
+        memset(g_mem + blank, 0, CELL);
+        wr8(g_mem, blank, MARK);
+        groups.first = groups.table + VALUE;
+        groups.count = CELLS + PATCHER_CELLS;
+        groups.distribution_count = groups.count + 1; /* the Patcher balances four columns with one blank */
+    }
     cpu.esp = keep_esp;
-    groups.first = groups.table + VALUE;
-    groups.count = GROUP_COLUMNS * GROUP_ROWS;
-    return groups.count;
+    return groups.distribution_count;
 }
 
 uint32_t rt_groups_table(void) { return groups.first; }
 uint32_t rt_groups_count(void) { return groups.count; }
+uint32_t rt_groups_column_count(void) { return groups.fourth ? GROUP_COLUMNS : GROUP_BASE_COLUMNS; }
 
-/* From the area create wrap (display.c): the attribute area of the profile gets 13 rows, in classic
- * mode too (Q125: 13 rows of 17 pixels, the font's rows are 18, and no text clips on the screenshots). */
+/* From the area create wrap (display.c): grouped attributes get 13 rows in classic mode too. Nick's Patcher
+ * doubles the profile grid width from six to eight and keeps its alternating 3:2 column weights. */
 void groups_area_before(void)
 {
     if (rd32(g_mem, cpu.esp) != rt_site_profile_area) return;
     groups.widened = options_bool(OPT_ATTRIBUTE_GROUPS);
+    groups.fourth = options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN);
+    if (groups.fourth) {
+        wr32(g_mem, cpu.esp + 4 + 4 * 4, GROUP_COLUMNS * 2);
+        uint32_t weights = rt_arg(5);
+        static const uint8_t four_column_weights[GROUP_COLUMNS * 2] = {3, 2, 3, 2, 3, 2, 3, 2};
+        if (weights)
+            for (int i = 0; i < GROUP_COLUMNS * 2; i++)
+                wr8(g_mem, weights + (uint32_t)i, four_column_weights[i]);
+    }
     if (groups.widened && (rt_arg(6) & 0xff) < GROUP_ROWS) wr32(g_mem, cpu.esp + 4 + 4 * 6, GROUP_ROWS);
 }
 
