@@ -1,4 +1,5 @@
 #include "win.h"
+#include "options.h"
 #include "club_teams.h"
 #include "youth_tactics.h"
 #include "youth_runtime.h"
@@ -9,6 +10,9 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
+static int categories=4,leagues_enabled=1;
+int options_enum(OptionId id){(void)id;return categories;}
+int options_bool(OptionId id){(void)id;return leagues_enabled;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 enum {CLUB=0x20000,AWAY=0x21000,DATA=0x30000,DATA2=0x31000,STAFF=0x100000,STORE=0x600000,STACK=0x800000};
 static uint32_t heap=0x900000,fallbacks,promotes,removes,undo_drops,fail_at;
@@ -158,7 +162,7 @@ int main(void)
  uint32_t hq[]={CLUB,0,0},aq[]={AWAY,0,0};assert(call(0x8968f0,3,hq)==person(0) && call(0x8968f0,3,aq)==person(12));
  uint32_t ht[]={CLUB,0},at[]={AWAY,0};uint32_t hb=call(0x896660,2,ht),ab=call(0x896660,2,at);assert(hb && ab && hb!=ab);wr8(g_mem,hb+50,19);wr8(g_mem,ab+50,29);youth_context_end();
  assert(youth_tactics_get(7,CLUB_U20,0)->tactic[50]==19 && youth_tactics_get(8,CLUB_U20,0)->tactic[50]==29);
- assert(club_team_move_guest(CLUB,person(0),CLUB_U18));assert(removes>=2 && undo_drops>=2);assert(youth_record_id(youth_tactics_get(7,CLUB_U20,0)->record,2)==UINT32_MAX);
+ categories=1;assert(!youth_context_begin(CLUB,0,CLUB_U18));assert(!club_team_move_guest(CLUB,person(0),CLUB_U18));categories=0;assert(!club_team_move_guest(CLUB,person(0),CLUB_U20));categories=4;assert(club_team_move_guest(CLUB,person(0),CLUB_U18));assert(removes>=2 && undo_drops>=2);assert(youth_record_id(youth_tactics_get(7,CLUB_U20,0)->record,2)==UINT32_MAX);
  uint32_t original_move[]={person(0),CLUB,0};assert(call(0x4cbd20,3,original_move)==1);assert(club_team_current(7,0,0,13)==CLUB_RESERVES);assert(club_team_move_guest(CLUB,person(0),CLUB_FIRST));assert(legacy[0]==2 && club_team_current(7,0,1,13)==CLUB_FIRST);
  uint32_t n=youth_tactics_tail_size();uint8_t *saved=malloc(n);youth_tactics_tail_write(saved);uint32_t base;assert(youth_tactics_tail_split(saved,n,&base) && !base);youth_runtime_reset();youth_tactics_reset();assert(youth_tactics_tail_read(saved,n,base));assert(youth_tactics_get(8,CLUB_U20,0)->tactic[50]==29);saved[n-20]^=1;assert(!youth_tactics_tail_split(saved,n,&base));free(saved);
  /* A player already stored by an older version must disappear from both the
