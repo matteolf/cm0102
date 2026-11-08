@@ -1,6 +1,9 @@
 #include "win.h"
 #include "options.h"
 #include "start_date.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <assert.h>
 #include <stdlib.h>
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
