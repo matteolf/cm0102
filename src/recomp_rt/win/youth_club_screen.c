@@ -9,12 +9,15 @@
 #include "youth_club_screen.h"
 extern const uint32_t rt_site_youth_club_tabs,rt_site_squad_selector_item;
 #define S 0xb74450u
-#define TOP (S+0x7d4u+0x0eu)
+#define CHANNEL (S+0x382au)
+#define CHANNELS 16u
+#define CHANNEL_SIZE 0x300u
+#define NODE_OFFSET 0x7e2u
 #define RESULTS_ID 0x7dc0u
 #define TABLE_ID 0x7dc1u
 typedef struct {
     uint32_t node,club,build,input,leave,exit;
-    unsigned team,page,view;
+    unsigned team,page,view,channel;
     uint32_t tabs[5],values[5];
 } Screen;
 static Screen records[64],*active;
@@ -23,11 +26,14 @@ static unsigned opening_team;
 static int drawing;
 static uint32_t invoke(uint32_t f,int n,const uint32_t *a)
 {Cpu saved=cpu;uint32_t v=rt_callback(f,n,a);if(!rt_unwinding)cpu=saved;return v;}
-static uint32_t top(void){return rd32(g_mem,TOP);}
-static int live(uint32_t node)
-{for(uint32_t p=top(),n=0;p&&n<256;n++,p=rd32(g_mem,p+0x1f4))if(p==node)return 1;return 0;}
+static unsigned channel(void){return (uint16_t)rd16(g_mem,CHANNEL);}
+static uint32_t channel_top(unsigned ch)
+{return ch<CHANNELS?rd32(g_mem,S+NODE_OFFSET+ch*CHANNEL_SIZE):0;}
+static uint32_t top(void){return channel_top(channel());}
+static int live(const Screen *r)
+{for(uint32_t p=channel_top(r->channel),n=0;p&&n<256;n++,p=rd32(g_mem,p+0x1f4))if(p==r->node)return 1;return 0;}
 static Screen *current(void)
-{uint32_t p=top();if(!p)return NULL;for(unsigned i=0;i<64;i++)if(records[i].node==p)return records+i;return NULL;}
+{uint32_t p=top();if(!p)return NULL;for(unsigned i=0;i<64;i++)if(records[i].node==p&&records[i].channel==channel())return records+i;return NULL;}
 static uint32_t slot(unsigned i)
 {Cpu saved=cpu;cpu.ecx=S;uint32_t r=invoke(0x7ff010u,1,&i);if(!rt_unwinding)cpu=saved;return r;}
 static void put(unsigned i,uint32_t value)
@@ -45,6 +51,24 @@ static void render(void)
     invoke(r->build,0,NULL);
     if(entered)youth_context_end();active=old;drawing=was;
     if(!rt_unwinding)rt_ret_cdecl(0);
+}
+/* ScreenManager compares build addresses for flagged screens. Keep a stable,
+ * distinct host callback for every original build, including nested editors. */
+#define BUILD_CALLBACKS(X) \
+    X(club,00454900) X(tactics,0089f700) X(tactics_main,00899ea0) \
+    X(tactics_editor,008a2db0) X(tactics_set,008a4830) X(tactics_load,008a5330) \
+    X(training,008b5a10) X(training_editor,008b9940) X(training_assign,008ba940)
+#define RENDER_CALLBACK(name,address) static void render_##name(void){render();}
+BUILD_CALLBACKS(RENDER_CALLBACK)
+#undef RENDER_CALLBACK
+static uint32_t build_callback(uint32_t original)
+{
+    switch(original){
+#define BUILD_CASE(name,address) case 0x##address##u:return rt_host_fn("youth_build_" #name,render_##name);
+    BUILD_CALLBACKS(BUILD_CASE)
+#undef BUILD_CASE
+    default:rt_fatal("unknown original youth build: %x",original);return 0;
+    }
 }
 static int own(uint32_t club)
 {uint32_t a[]={club,0,1};return invoke(0x600c90u,3,a)!=0;}
@@ -93,14 +117,14 @@ static void push(int offset,void (*original)(void))
         club=active->club;team=active->team;
     }
     uint32_t funcs[4]={b,rt_arg(offset+1),rt_arg(offset+3),rt_arg(offset+4)};
-    wr32(g_mem,cpu.esp+4+(offset+0)*4,rt_host_fn("youth_club_render",render));
+    wr32(g_mem,cpu.esp+4+(offset+0)*4,build_callback(b));
     wr32(g_mem,cpu.esp+4+(offset+1)*4,funcs[1]?rt_host_fn("youth_club_input",input):0);
     wr32(g_mem,cpu.esp+4+(offset+3)*4,rt_host_fn("youth_club_leave",leave));
     wr32(g_mem,cpu.esp+4+(offset+4)*4,rt_host_fn("youth_club_exit",exit_screen));
     original();if(rt_unwinding||!cpu.eax)return;
-    Screen *r=current();if(!r)for(unsigned i=0;i<64;i++)if(!records[i].node||(!live(records[i].node)&&active!=records+i)){r=records+i;break;}
+    Screen *r=current();if(!r)for(unsigned i=0;i<64;i++)if(!records[i].node||(!live(records+i)&&active!=records+i)){r=records+i;break;}
     if(!r)rt_fatal("too many open youth screens");
-    *r=(Screen){.node=top(),.club=club,.team=team,.build=funcs[0],.input=funcs[1],.leave=funcs[2],.exit=funcs[3]};
+    *r=(Screen){.node=top(),.channel=channel(),.club=club,.team=team,.build=funcs[0],.input=funcs[1],.leave=funcs[2],.exit=funcs[3]};
 }
 void o_007fe600(void);
 RT_WRAP(007fe600, youth_screen_push){push(0,o_007fe600);}
