@@ -148,7 +148,9 @@ static void log_act(const Now *t, const char *what, int nation)
 RT_WRAP(007a65d0, youth_pool_regen_queue)
 {
     counted = 0;
+    fprintf(stderr,"recomp: regen queue BEGIN\n");
     o_007a65d0();
+    fprintf(stderr,"recomp: regen queue %s\n",rt_unwinding?"INTERRUPTED":"END");
     counted = 0;
 }
 
