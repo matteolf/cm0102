@@ -16,6 +16,8 @@ The 3.9.60 upload contains 30,150,534 staff.dat bytes, different from the existi
 
 The supplied October 2026 ZIP produces 115,212 usable identities and 13,336 requiring review. The importer retains the existing conservative handling of homonyms, missing dates and ambiguous clubs; recognition is not permission to invent missing information. First club comes from recorded career history, with current club as fallback. Existing July/12-year admission rules and player templates are unchanged.
 
+After importing, the UI no longer scans every installed database or appends an unrelated installed-database recognition count. Full verification remains available through the explicit Controlla database button; Prepara database retains its persistent preparation behavior.
+
 Unknown content still requires verified date metadata. A structurally valid but uncatalogued database now reports that distinction and its club/staff file sizes instead of the generic rejection. Renaming an unknown ZIP cannot grant it a date shift. Import progress logs the recognized version, staff record size and applied shifts. Invalid imports do not replace the committed catalogue.
 
 Verification:

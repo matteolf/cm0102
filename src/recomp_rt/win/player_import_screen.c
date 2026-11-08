@@ -113,15 +113,10 @@ static int import_worker(void *unused)
         seasons_db_preflight(worker_report,sizeof worker_report);import_ok=1;
         SDL_AtomicSet(&completed,1);return 0;
     }
-    /* Leave room for the preflight result and an actionable reload notice. */
-    import_ok = player_import_archives((const char *const *)selected, selected_count, worker_report, 1000);
-    if (import_ok) {
-        char preflight[256];
-        seasons_db_preflight(preflight, sizeof preflight);
-        size_t n = strlen(worker_report);
-        if (n < sizeof worker_report - 3)
-            snprintf(worker_report + n, sizeof worker_report - n, "\n%s", preflight);
-    }
+    /* Import validates the chosen archives itself. Scanning every installed
+     * database here is unrelated work and its recognized count was misleading.
+     * Full preflight stays behind the explicit Controlla database command. */
+    import_ok = player_import_archives((const char *const *)selected, selected_count, worker_report, sizeof worker_report);
     host_free_paths(selected, selected_count);
     selected = NULL;
     selected_count = 0;
@@ -198,3 +193,4 @@ void player_import_screen_open(void)
     uint32_t a[] = {rt_host_fn("player_import_build", build), rt_host_fn("player_import_input", input), 0, 0, 0};
     invoke(0x7fe600u, SCREENS, 5, a);
 }
+
