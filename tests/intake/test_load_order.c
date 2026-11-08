@@ -15,6 +15,7 @@
 #include <assert.h>
 #include <stdlib.h>
 
+uint64_t host_unix_time_us(void){static uint64_t now;return ++now;}
 Cpu cpu;
 uint8_t *g_mem;
 int rt_unwinding;

@@ -32,14 +32,18 @@ skills through the original regen (and original rating conversion), preserves
 absent positions, and encodes the 18 relative fields with the same arithmetic as
 0x5389b8..0x538a68 before the original normalization. 4,000 comparisons across
 CA 1..200 and attribute values 1..20 match the actual startup instruction block.
-Existing starting-database players are not replaced by this import path. A
+The main-branch starting-player snapshot is now refreshed immediately after
+original 0x535a80 returns at 0x828899. The final creation restore therefore uses
+initialized, CA-relative bytes and resolved unknown values, rather than copying
+raw database bytes over them. The initial file-load restore still precedes
+initialization. Save loads and later development never capture this snapshot. A
 read-only audit logs Samuel, Delvecchio/Del Vecchio and Tsigalko after original
 initialization and after intake, including database selection, CA, PA and encoded
 bytes. It consumes no random values and writes no guest memory. Specific reported
 starting-database values remain unverified without the user's data and numbers.
 
 The original manager drop-down gets enabled Under entries directly after
-Reserves (widget call 0x75ebb7) plus Coach assignments. It reuses native popup
+Reserves (widget call 0x75ebb7) plus Coach assignments and Scout assignments. It reuses native popup
 arguments and colours. These open the dedicated native-widget squad/assignment
 screens, not additional original binary club records. The squad table adds
 ascending/descending Name, Age, Position and Squad headers and an All squads view.
@@ -51,6 +55,6 @@ manager. Native menu permissions, enabled-category checks and save roundtrips
 have tests; coach effects execute original training formulas through 1,000 staff.
 
 Limits: the original squad/reserve layouts have not all been reimplemented for
-Under screens. Scout assignment/search storage is still the original seven-scout
-model and is not advertised as expanded. Full Windows gameplay, complete save
+Under screens. Current main's independent scout assignments and native processing
+up to 124 scouts are integrated; see 2026-11-07-expanded-scouts.md. Full Windows gameplay, complete save
 archive roundtrips and full-database load timings require the installed game/data.

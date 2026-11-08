@@ -48,7 +48,7 @@ code=fixture+'\n'+stubs+fn
 source=out/'roster_join.c';source.write_text(code)
 exe=out/'roster_join'
 subprocess.run(['cc','-O1','-I'+str(root/'src/recomp_rt'), str(source),
-    str(root/'src/recomp_rt/win/roster_slots.c'),str(root/'src/recomp_rt/win/coach_slots.c'),
+    str(root/'src/recomp_rt/win/roster_slots.c'),str(root/'src/recomp_rt/win/coach_slots.c'),str(root/'src/recomp_rt/win/scout_slots.c'),
     str(root/'src/recomp_rt/roster_rebuild.c'),'-o',str(exe)],check=True)
 subprocess.run([str(exe)],check=True)
 print('Generated original join: 1000 signings, stale loan associations, additional free agent and rebuild passed')

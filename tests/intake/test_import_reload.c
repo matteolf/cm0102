@@ -29,6 +29,7 @@ int season_game_on(void){return game_on;}
 const char *win_data_set_dir(void){return "";}
 uint32_t historical_intake_generation(void){return generation;}
 int historical_intake_prepare(const char *dir){assert(dir&&!*dir);prepared++;return 1;}
+void starting_players_restore(void){}
 void historical_intake_after_load(void){after_load++;}
 void season_records_before_load(const char *dir,int year){assert(dir&&!*dir&&year==2001);}
 void season_records_after_load(void){}

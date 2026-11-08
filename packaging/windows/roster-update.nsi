@@ -13,7 +13,7 @@ ManifestDPIAware true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Bosman Edition.exe"
-Name "Gold Edition - Experimental extended rosters update"
+Name "Gold Edition - Squad and startup update"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Bosman Edition"
 RequestExecutionLevel admin
