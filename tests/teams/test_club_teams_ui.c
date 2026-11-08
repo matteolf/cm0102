@@ -19,6 +19,8 @@ int youth_leagues_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t v,int own)
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 static uint32_t shown_staff[12];
 static uint32_t slots[32],presses,shown,popups,capacity=64;static int managed=1;
+static unsigned native_opened,native_team;
+void youth_club_open(uint32_t club,unsigned team){assert(club==0x20000);native_opened++;native_team=team;slots[13]=team;slots[14]=slots[15]=0;}
 int club_team_move_guest(uint32_t c,uint32_t s,unsigned team) {return club_team_move(rd32(g_mem,c),rd32(g_mem,s),team,(int16_t)rd16(g_mem,s+0x18));}
 enum {CLUB=0x20000,DATA=0x30000,PEOPLE=0x40000,WIDGET=0x70000};
 uint32_t rt_alloc_zero(uint32_t n){assert(n==144);return 0x90000;}
@@ -52,9 +54,9 @@ int main(void)
  build();assert(shown==12 && popups==68); /* 11 minors *6 + one adult *2 */
  assert(click(0x7d76,CLUB_U14)==1);assert(club_team_current(7,0,0,13)==CLUB_U14);
  wr32(g_mem,WIDGET,0x7d76);assert(club_teams_ui_input(CLUB,WIDGET)==2); /* held click */
- assert(click(0x7d74,CLUB_U14)==1);build();assert(shown==1);
+ assert(click(0x7d74,CLUB_U14)==3 && native_opened && native_team==CLUB_U14);build();assert(shown==1);
  assert(click(0x7d76,CLUB_RESERVES)==1);assert(club_team_current(7,0,0,13)==CLUB_RESERVES);
- assert(click(0x7d74,CLUB_FIRST)==1);build();assert(shown==12);
+ assert(click(0x7d74,CLUB_FIRST)==3);build();assert(shown==12);
  assert(click(0x7d76,CLUB_U14)==1); /* row 0 is now the 20-year-old */
  assert(club_team_current(7,1,0,20)==CLUB_FIRST);
  assert(click(0x7d75,1)==1);build();assert(shown==12); /* >50 roster pagination */
@@ -75,3 +77,4 @@ int main(void)
  assert(click(0x7d74,CLUB_TEAMS)==1);assert(click(0x7d79,4)==1);build();assert(shown==12);
  club_teams_reset();free(g_mem);puts("club teams UI: visible groups, move menus, age rejection, permissions, stale rows, held clicks and >50 pagination passed");
 }
+

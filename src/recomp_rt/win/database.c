@@ -32,6 +32,7 @@
  * play test of 0.6.0). The title is a text, not a picture. The widget keeps its text in the widget record
  * (+0x80), so the longer text takes no game memory. */
 #include "win.h"
+#include "youth_club_screen.h"
 #include "draw.h"
 #include "options.h"
 
@@ -159,6 +160,7 @@ RT_WRAP(00803f30, heading)
         }
         wr32(g_mem, cpu.esp + 4 + 4 * 2, title);
     }
+    wr32(g_mem,cpu.esp+12,youth_club_heading(rt_arg(2)));
     o_00803f30();
 }
 

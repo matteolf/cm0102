@@ -23,6 +23,7 @@
 #include "views.h"
 #include "options.h"
 #include "club_teams_ui.h"
+#include "youth_club_screen.h"
 #include "scout_assignments.h"
 #include "season_screen.h"
 #include "club_teams.h"
@@ -62,6 +63,7 @@
 #define TAB_ID 0x61u                /* the tabs; data 1 to 3. No shared input code uses 0x61. */
 #define TAB_ENTRY 0xd4u
 #define TABS 5
+#define NEW_SCREEN 0xfffffffcu
 #define REBUILD 0xfffffff5u         /* -0xb */
 
 static uint32_t scratch;            /* a block of the game's heap for the calls that write through pointers */
@@ -318,7 +320,7 @@ static void views_input(void)
         if (node_slot(4)==4) {
             int handled=club_teams_ui_input(node_slot(0),at);
             if(rt_unwinding)return;
-            if(handled){rt_ret_cdecl(handled==1?REBUILD:0);return;}
+            if(handled){rt_ret_cdecl(handled==3?NEW_SCREEN:handled==1?REBUILD:0);return;}
         }
         if (node_slot(4)==5) {
             uint32_t id=(uint16_t)rd32(g_mem,at),data=rd32(g_mem,at+0x40);
@@ -445,8 +447,7 @@ void coach_assignments_open(uint32_t club)
 
 void club_teams_open_category(uint32_t club,unsigned team)
 {
-    club_teams_open(club);
-    if(!rt_unwinding){set_slot(13,team);set_slot(14,0);set_slot(15,0);}
+    youth_club_open(club,team);
 }
 
 void club_teams_open(uint32_t club)
@@ -454,3 +455,4 @@ void club_teams_open(uint32_t club)
     views_open(club,1);
     if(!rt_unwinding)set_slot(4,4);
 }
+

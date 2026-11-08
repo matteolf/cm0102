@@ -1,0 +1,155 @@
+/* Reuse the ORIGINAL club/tactics/training screens. Each screen callback has
+ * a scoped youth context; no club record or senior selection is substituted. */
+#include "win.h"
+#include "club_teams.h"
+#include "youth_runtime.h"
+#include "youth_settings.h"
+#include "youth_leagues_runtime.h"
+#include "youth_leagues_ui.h"
+#include "youth_club_screen.h"
+extern const uint32_t rt_site_youth_club_tabs,rt_site_squad_selector_item;
+#define S 0xb74450u
+#define TOP (S+0x7d4u+0x0eu)
+#define RESULTS_ID 0x7dc0u
+#define TABLE_ID 0x7dc1u
+typedef struct {
+    uint32_t node,club,build,input,leave,exit;
+    unsigned team,page,view;
+    uint32_t tabs[5],values[5];
+} Screen;
+static Screen records[64],*active;
+static uint32_t opening_club,heading_text;
+static unsigned opening_team;
+static int drawing;
+static uint32_t invoke(uint32_t f,int n,const uint32_t *a)
+{Cpu saved=cpu;uint32_t v=rt_callback(f,n,a);if(!rt_unwinding)cpu=saved;return v;}
+static uint32_t top(void){return rd32(g_mem,TOP);}
+static int live(uint32_t node)
+{for(uint32_t p=top(),n=0;p&&n<256;n++,p=rd32(g_mem,p+0x1f4))if(p==node)return 1;return 0;}
+static Screen *current(void)
+{uint32_t p=top();if(!p)return NULL;for(unsigned i=0;i<64;i++)if(records[i].node==p)return records+i;return NULL;}
+static uint32_t slot(unsigned i)
+{Cpu saved=cpu;cpu.ecx=S;uint32_t r=invoke(0x7ff010u,1,&i);if(!rt_unwinding)cpu=saved;return r;}
+static void put(unsigned i,uint32_t value)
+{Cpu saved=cpu;cpu.ecx=S;uint32_t a[]={i,value,0};invoke(0x7ff270u,3,a);if(!rt_unwinding)cpu=saved;}
+unsigned youth_club_screen_team(uint32_t club)
+{return active&&active->club==club?active->team:0;}
+static int enabled(const Screen *r)
+{return r&&youth_category_enabled(r->team)&&youth_club_playable(r->club);}
+static void render(void)
+{
+    Screen *r=current();if(!r){rt_ret_cdecl(0);return;}
+    if(!enabled(r)){rt_ret_cdecl(0xfffffffeu);return;}
+    Screen *old=active;int was=drawing,entered=enabled(r)&&youth_context_begin(r->club,0,r->team);
+    active=entered?r:NULL;drawing=entered;
+    invoke(r->build,0,NULL);
+    if(entered)youth_context_end();active=old;drawing=was;
+    if(!rt_unwinding)rt_ret_cdecl(0);
+}
+static int own(uint32_t club)
+{uint32_t a[]={club,0,1};return invoke(0x600c90u,3,a)!=0;}
+static void input(void)
+{
+    Screen *r=current();if(!r){rt_ret_cdecl(0);return;}
+    if(!enabled(r)){rt_ret_cdecl(0xfffffffeu);return;}
+    uint32_t arg=rt_arg(0);int clicked=(int16_t)arg,handled=0;
+    uint32_t disp=rd32(g_mem,0xb74c4cu+(uint32_t)(int32_t)(int16_t)rd16(g_mem,0xb77c7au)*0x300u);
+    uint32_t event=clicked>=0&&clicked<1200?rd16(g_mem,disp+0xba95eu+8+(uint32_t)clicked*0x18cu):rd16(g_mem,0xdd6bdeu);
+    /* Continue is a world operation, never an Under-team operation. */
+    Screen *old=active;int entered=event!=1000u&&enabled(r)&&youth_context_begin(r->club,0,r->team);active=entered?r:NULL;
+    uint32_t result=0;
+    if(entered&&r->build==0x454900u&&clicked>=0&&clicked<1200){
+        uint32_t d=rd32(g_mem,0xb74c4cu+(uint32_t)(int32_t)(int16_t)rd16(g_mem,0xb77c7au)*0x300u);
+        uint32_t w=d+0xba95eu+8+(uint32_t)clicked*0x18cu,id=rd16(g_mem,w),v=rd32(g_mem,w+0x40);
+        if(id==TABLE_ID||id==RESULTS_ID){r->view=id==TABLE_ID?3:2;r->page=0;put(4,4);handled=1;}
+        else if(id==0x7d75u){r->page=v;handled=1;}
+        else if(id==0x7d8bu){handled=youth_leagues_ui_input(r->club,r->team,id,v,own(r->club));}
+        else for(unsigned i=0;i<5;i++)if(id==r->tabs[i]&&v==r->values[i]){r->view=0;r->page=0;break;}
+    }
+    if(!handled)result=invoke(r->input,1,&arg);
+    if(entered)youth_context_end();active=old;
+    if(!rt_unwinding)rt_ret_cdecl(handled?0xfffffff5u:result);
+}
+static void finish(int exiting)
+{
+    Screen *r=current();if(!r){rt_ret_cdecl(0);return;}
+    Screen *old=active;int entered=enabled(r)&&youth_context_begin(r->club,0,r->team);
+    /* Closing an already-open disabled category must still clean up its own
+     * banks, never fall back to the senior tactics record. No new UI actions
+     * are accepted once the category is disabled. */
+    if(!entered)entered=club_team_context_push(rd32(g_mem,r->club),UINT32_MAX,r->team);
+    active=entered?r:NULL;
+    uint32_t f=exiting?r->exit:r->leave;if(f)invoke(f,0,NULL);
+    if(entered)youth_context_end();active=old;if(!rt_unwinding)rt_ret_cdecl(0);
+}
+static void leave(void){finish(0);}static void exit_screen(void){finish(1);}
+static int child(uint32_t f)
+{return f==0x89f700u||f==0x899ea0u||f==0x8a2db0u||f==0x8a4830u||f==0x8a5330u||f==0x8b5a10u||f==0x8b9940u||f==0x8ba940u;}
+static void push(int offset,void (*original)(void))
+{
+    uint32_t b=rt_arg(offset),club=opening_club;unsigned team=opening_team;
+    if(!(opening_club&&b==0x454900u)){
+        if(!active||!child(b)){original();return;}
+        club=active->club;team=active->team;
+    }
+    uint32_t funcs[4]={b,rt_arg(offset+1),rt_arg(offset+3),rt_arg(offset+4)};
+    wr32(g_mem,cpu.esp+4+(offset+0)*4,rt_host_fn("youth_club_render",render));
+    wr32(g_mem,cpu.esp+4+(offset+1)*4,funcs[1]?rt_host_fn("youth_club_input",input):0);
+    wr32(g_mem,cpu.esp+4+(offset+3)*4,rt_host_fn("youth_club_leave",leave));
+    wr32(g_mem,cpu.esp+4+(offset+4)*4,rt_host_fn("youth_club_exit",exit_screen));
+    original();if(rt_unwinding||!cpu.eax)return;
+    Screen *r=current();if(!r)for(unsigned i=0;i<64;i++)if(!records[i].node||(!live(records[i].node)&&active!=records+i)){r=records+i;break;}
+    if(!r)rt_fatal("too many open youth screens");
+    *r=(Screen){.node=top(),.club=club,.team=team,.build=funcs[0],.input=funcs[1],.leave=funcs[2],.exit=funcs[3]};
+}
+void o_007fe600(void);
+RT_WRAP(007fe600, youth_screen_push){push(0,o_007fe600);}
+void o_007fe4a0(void);
+RT_WRAP(007fe4a0, youth_bound_screen_push){push(1,o_007fe4a0);}
+void youth_club_open(uint32_t club,unsigned team)
+{
+    if(!club||team>=CLUB_TEAMS||!youth_category_enabled(team)||(team>=CLUB_U20&&!youth_club_playable(club)))return;
+    uint32_t old=opening_club;unsigned old_team=opening_team;
+    opening_club=team>=CLUB_U20?club:0;opening_team=team;
+    uint32_t args[]={club,team==CLUB_RESERVES?0u:1u,0,0,0};
+    invoke(0x453d60u,5,args);opening_club=old;opening_team=old_team;
+}
+uint32_t youth_club_heading(uint32_t original)
+{
+    if(!drawing||!active)return original;
+    if(!heading_text)heading_text=win_static_alloc(384);
+    snprintf(win_str(heading_text),384,"%.300s - %s",win_str(original),club_team_name(active->team));
+    return heading_text;
+}
+void youth_club_selector_prepare(void)
+{
+    if(!active||active->build!=0x454900u||rd32(g_mem,cpu.esp)!=rt_site_squad_selector_item)return;
+    static uint32_t first;
+    if(!first){first=win_static_alloc(32);win_put_str(first,"Prima squadra",32);}
+    wr32(g_mem,cpu.esp+4+13*4,first);wr32(g_mem,cpu.esp+4+15*4,0x60);wr32(g_mem,cpu.esp+4+16*4,8);
+}
+void o_005ed780(void);
+RT_WRAP(005ed780, youth_club_tabs)
+{
+    if(active&&active->build==0x454900u&&rd32(g_mem,cpu.esp)==rt_site_youth_club_tabs&&rt_arg(1)==10){
+        uint32_t items=rt_arg(0);
+        for(unsigned i=0;i<5;i++){active->tabs[i]=rd32(g_mem,items+i*0xd4+0xcc);active->values[i]=rd32(g_mem,items+i*0xd4+0xd0);}
+        snprintf(win_str(items+7*0xd4+4),0xc8,"Risultati %s",club_team_name(active->team));
+        wr32(g_mem,items+7*0xd4+0xcc,RESULTS_ID);wr32(g_mem,items+7*0xd4+0xd0,8);
+        wr32(g_mem,items+8*0xd4+0xcc,TABLE_ID);wr32(g_mem,items+8*0xd4+0xd0,9);
+        snprintf(win_str(items+8*0xd4+4),0xc8,"Campionato %s",club_team_name(active->team));
+        if(active->view)wr32(g_mem,cpu.esp+12,active->view==3?9:8);
+    }
+    o_005ed780();
+}
+static int calendar(int next)
+{
+    if(!active||active->build!=0x454900u)return 0;
+    uint32_t old=slot(14);put(14,active->page);
+    youth_leagues_ui_build(active->club,active->team,active->view==3?3:active->view==2?4:next?5:2,95);
+    if(!rt_unwinding){active->page=slot(14);put(14,old);rt_ret_cdecl(0);}return 1;
+}
+void o_0045f380(void);
+RT_WRAP(0045f380, youth_original_calendar){if(!calendar(0))o_0045f380();}
+void o_0045ccf0(void);
+RT_WRAP(0045ccf0, youth_original_next_match){if(!calendar(1))o_0045ccf0();}

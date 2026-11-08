@@ -5,11 +5,11 @@ redirecting their embedded 50-row table. Schedule data at +0xfa stays intact.
 """
 INSNS = {
     0x8B0B9D: ("mov edi, 0x32", "edi = rt_training_players_count(ebx);"),
-    0x8B0BA2: ("mov esi, ebx", "esi = rt_training_players_data(ebx);"),
+    0x8B0BA2: ("mov esi, ebx", "esi = rt_training_players_data(ebx); if (!edi) goto L_8b0bc0;"),
     0x8B5008: ("mov esi, dword ptr [esp + 0x18]", "esi = rt_training_players_data(R32(esp + 0x18u));"),
     0x8B5011: ("mov byte ptr [esp + 0x13], 0", "W32(esp + 0x10u, 0u);"),
     0x8B501B: ("push 0x32", "t0 = rt_training_players_count(R32(esp + 0x24u)); esp -= 4; W32(esp, t0);"),
-    0x8B5035: ("mov ebx, 0x32", "ebx = rt_training_players_count(R32(esp + 0x1cu));"),
+    0x8B5035: ("mov ebx, 0x32", "ebx = rt_training_players_count(R32(esp + 0x1cu)); if (!ebx) goto L_8b507b;"),
     0x8B5071: ("inc byte ptr [esp + 0x13]", "W32(esp + 0x10u, R32(esp + 0x10u) + 1u);"),
     0x8B507B: ("mov al, byte ptr [esp + 0x13]", "eax = R32(esp + 0x10u);"),
     0x8B5DA0: ("movsx ecx, al", "ecx = eax;"),

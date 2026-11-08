@@ -12,9 +12,12 @@ Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 const uint32_t rt_site_squad_clear=0x458ad5,rt_site_squad_filter=0x458b15,rt_site_squad_selector_item=0x482378;
 static uint32_t slots[40],heap=0x30000,links,opened,opened_group,originals;
 static int categories=4,playable=1,has_popup=1;
+static unsigned current_youth;
 static Cpu result;
 int options_enum(OptionId id){assert(id==OPT_YOUTH_TEAMS);return categories;}
 int options_bool(OptionId id){(void)id;return 1;}
+void youth_club_selector_prepare(void){}
+unsigned youth_club_screen_team(uint32_t club){(void)club;return current_youth;}
 int youth_club_playable(unsigned club){assert(club==0x20000);return playable;}
 uint32_t rt_alloc_str(const char *s){uint32_t p=heap;heap+=(uint32_t)strlen(s)+1;strcpy(win_str(p),s);return p;}
 void foreign_cell_button(void){}
@@ -78,5 +81,9 @@ int main(void)
  links=0;f_008040a0();assert(links==4);
  frame();wr32(g_mem,cpu.esp+4,3);wr32(g_mem,0x100000+0xba966+3*0x18c+0x40,6);
  opened=0;f_004671f0();assert(opened==slots[0] && opened_group==99);
+ current_youth=CLUB_U18;slots[4]=4;selector();assert(links==4);input(CLUB_U14);assert(opened_group==CLUB_U14);
+ frame();wr32(g_mem,cpu.esp+4,3);wr32(g_mem,0x100000+0xba966+3*0x18c,0x60);wr32(g_mem,0x100000+0xba966+3*0x18c+0x40,8);
+ f_004671f0();assert(opened_group==CLUB_FIRST);wr32(g_mem,0x100000+0xba966+3*0x18c+0x40,9);frame();wr32(g_mem,cpu.esp+4,3);f_004671f0();assert(opened_group==CLUB_RESERVES);
  free(g_mem);puts("Under menus: empty squads, category options, selected leagues, direct navigation and original CPU result passed");
 }
+

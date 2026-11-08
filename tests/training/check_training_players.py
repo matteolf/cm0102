@@ -35,6 +35,6 @@ def main():
         subprocess.run([os.environ.get("CC","cc"),"-std=gnu11","-O1","-g","-Wall","-Wextra","-Werror",
                         "-Wno-unused-label","-Wno-unused-variable","-fsanitize=address,undefined","-fno-omit-frame-pointer",
                         "-I",str(ROOT/"src/recomp_rt"),str(c),str(ROOT/"tests/training/test_training_players.c"),
-                        str(ROOT/"src/recomp_rt/win/training_players.c"),"-o",str(exe)],check=True)
+                        str(ROOT/"src/recomp_rt/win/training_players.c"),str(ROOT/"src/recomp_rt/win/club_teams.c"),"-o",str(exe)],check=True)
         subprocess.run([str(exe)],env=dict(os.environ,ASAN_OPTIONS="detect_leaks=0"),check=True)
 if __name__=="__main__":main()

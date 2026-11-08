@@ -30,6 +30,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
  case 0x600c90:return 1;
  case 0x7ff010:assert(a[0]<20);return slots[a[0]];
  case 0x7ff270:assert(a[0]<20);slots[a[0]]=a[1];return 1;
+ case 0x55f990:assert(n==18 && a[0]==1 && a[7]==0x30 && !a[15]);return 1;
  case 0x55fba0:assert(n==11);return 1;
  case 0x8040a0:assert(n==11 && (a[9]==0x7d75 || a[9]==0x7d8b));if(a[9]==0x7d8b)play_value=a[10];buttons++;return 1;
  case 0x804100:assert(n==9);if(a[6]==3)names++;else if(win_str(a[8])[2]=='/')dates++;return 1;
@@ -58,6 +59,14 @@ int main(void)
  slots[14]=999;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,3,100));assert(slots[14]==0);
  YouthFixture f;int got=0;for(unsigned p=0;p<5;p++)if(youth_league_fixture(0,CLUB_U20,0,p,&f)){got=1;break;}
  assert(got && youth_league_record(&f,2,0));assert(youth_leagues_sync());YouthStanding table[16];assert(youth_league_table(0,CLUB_U20,table)==9 && table[0].points==3);
+ /* Results exclude scheduled fixtures; Next excludes already played ones. */
+ YouthFixture own_fixture;int own_found=0;
+ for(unsigned round=0;round<youth_league_rounds(0)&&!own_found;round++)for(unsigned pair=0;pair<5;pair++){
+  if(youth_league_fixture(0,CLUB_U20,round,pair,&own_fixture)&&(own_fixture.home==0||own_fixture.away==0)&&!own_fixture.played){own_found=1;break;}
+ }
+ assert(own_found&&youth_league_record(&own_fixture,0,0));slots[14]=0;dates=names=buttons=0;
+ assert(youth_leagues_ui_build(CLUBS,CLUB_U20,4,100)&&dates==1&&names==2);
+ dates=names=buttons=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,5,100)&&dates==12);
  clock_date=youth_date(2026,12,1);slots[14]=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(play_value!=UINT32_MAX);
  assert(youth_leagues_ui_input(CLUBS,CLUB_U20,0x7d8b,play_value,0) && !play_calls);
  assert(youth_leagues_ui_input(CLUBS,CLUB_U20,0x7d8b,play_value,1) && play_calls==1);

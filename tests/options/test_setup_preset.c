@@ -1,11 +1,16 @@
 #include "win.h"
 #include "options.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
-static int year=2001,remember=1,game_on,saves;
+static int year=2001,remember=1,game_on,saves,prompts,confirmed,starts;
+void start_date_screen_confirm(int y){assert(y==year);prompts++;}
+int start_date_take_confirmation(void){int r=confirmed;confirmed=0;return r;}
 static char saved[1100],database[50]="3.9.60";
 int season_start_year(void){return year;}
 int season_game_on(void){return game_on;}
@@ -14,11 +19,12 @@ const char *options_string(OptionId id){return id==OPT_DATABASE?database:saved;}
 int options_set(OptionId id,const char *value){assert(id==OPT_LAST_SETUP);snprintf(saved,sizeof saved,"%s",value);saves++;return 1;}
 void o_00827d50(void){for(unsigned i=0;i<3;i++)g_mem[0x20000+i*290+0x11c]=i==0?2:0;g_mem[0x9b5981]=g_mem[0x9cc270]=1;}
 void o_0081d010(void){}
-void o_0081dc30(void){}
+void o_0081dc30(void){if(rd16(g_mem,0xdd6bdeu)==0xfffdu)starts++;}
 void f_00827d50(void),f_0081d010(void),f_0081dc30(void);
 static void enter(void){f_00827d50();f_0081d010();}
 int main(void)
 {
+ setenv("RECOMP_SCRIPT","test",1);
  g_mem=calloc(1,0x1000000);assert(g_mem);cpu.esp=0x1000;wr32(g_mem,0x1004,(uint32_t)-1);wr16(g_mem,0xdd6bde,0xfffd);
  wr32(g_mem,0xae23a8,0x20000);
  for(unsigned i=0;i<3;i++){uint32_t p=0x20000+i*290;wr32(g_mem,p,i);snprintf((char *)g_mem+p+4,51,"Nation %u",i);wr32(g_mem,0xb63d60+i*0x48,p);}
@@ -36,5 +42,13 @@ int main(void)
  game_on=0;wr16(g_mem,0xdd6bde,0);wr32(g_mem,0x1004,7);wr32(g_mem,0xb74c4c,0x100000);
  wr16(g_mem,0x100000+7*0x18c+0xba966,0xfffd);f_0081dc30();assert(saves==2);
  wr16(g_mem,0x100000+7*0x18c+0xba966,0x39);f_0081dc30();assert(saves==2);
+ /* Interactive Next asks before creation, then resumes the original action
+  * only after an accepted date. Cancel leaves the parent screen in place. */
+ unsetenv("RECOMP_SCRIPT");game_on=0;wr32(g_mem,0xae2d04u,1);cpu.esp=0x1000;wr32(g_mem,0x1004,UINT32_MAX);wr16(g_mem,0xdd6bdeu,0xfffd);
+ int old_starts=starts;f_0081dc30();assert(prompts==1&&starts==old_starts&&cpu.eax==0xfffffffcu&&!rd16(g_mem,0xdd6bdeu));
+ cpu.esp=0x1000;wr16(g_mem,0xdd6bdeu,0);confirmed=1;f_0081dc30();assert(starts==old_starts+1&&prompts==1&&rd16(g_mem,0xdd6bdeu)==0);
+ cpu.esp=0x1000;wr16(g_mem,0xdd6bdeu,0xfffd);f_0081dc30();assert(prompts==2&&starts==old_starts+1);
+ cpu.esp=0x1000;wr16(g_mem,0xdd6bdeu,0);f_0081dc30();assert(starts==old_starts+1);
  free(g_mem);puts("PASS saved league setup: exact layout, season/database guards, counters, user edits, corrupt data and live-game isolation");
 }
+

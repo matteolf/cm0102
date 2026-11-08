@@ -1,0 +1,114 @@
+/* Original-screen service doubles exercise routing/lifetime, not screenshots. */
+#include "win.h"
+#include "options.h"
+#include "club_teams.h"
+#include "youth_tactics.h"
+#include "youth_club_screen.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <assert.h>
+#include <stdlib.h>
+Cpu cpu;uint8_t *g_mem;int rt_unwinding;
+const uint32_t rt_site_youth_club_tabs=0x455248u,rt_site_squad_selector_item=0x482378u;
+enum {CLUB=0x20000,STACK=0x100000,NODES=0x200000,ITEMS=0x500000,DISPLAY=0x600000,S=0xb74450,TOP=S+0x7d4+0xe};
+static RtFn hosts[8];static char host_names[8][32];static unsigned nh,depth,categories=4;
+static uint32_t callbacks[32][5],slots[32][60],heap=0x700000;
+static unsigned builds,inputs,calendars,mode,closed,unwind_at;
+static char heading[384];
+void f_007fe600(void);void f_007fe4a0(void);void f_00803f30(void);void f_005ed780(void);void f_0045f380(void);void f_0045ccf0(void);
+int options_enum(OptionId id){assert(id==OPT_YOUTH_TEAMS);return categories;}
+int youth_club_playable(unsigned club){return club==CLUB;}
+uint32_t win_static_alloc(uint32_t n){uint32_t p=heap;heap+=n;return p;}
+void rt_fatal(const char *s,...){fprintf(stderr,"fatal %s\n",s);abort();}
+uint32_t rt_host_fn(const char *name,RtFn fn)
+{for(unsigned i=0;i<nh;i++)if(!strcmp(name,host_names[i]))return 0x63000000+i*4;assert(nh<8);strcpy(host_names[nh],name);hosts[nh]=fn;return 0x63000000+nh++*4;}
+int youth_context_begin(uint32_t home,uint32_t away,unsigned team)
+{assert(home==CLUB&&!away);return club_team_context_push(7,UINT32_MAX,team);}
+void youth_context_end(void){club_team_context_pop();}
+static void native_call(RtFn fn,unsigned n,const uint32_t *args,uint32_t ret)
+{
+    Cpu saved=cpu;cpu.esp=STACK+depth*0x100;wr32(g_mem,cpu.esp,ret);
+    for(unsigned i=0;i<n;i++)wr32(g_mem,cpu.esp+4+i*4,args[i]);fn();if(!rt_unwinding)cpu=saved;
+}
+static void push_original(unsigned offset)
+{
+    assert(depth<30);uint32_t old=rd32(g_mem,TOP),node=NODES+(++depth)*0x400;
+    for(unsigned i=0;i<5;i++)callbacks[depth][i]=rt_arg(offset+i);
+    memset(slots[depth],0,sizeof slots[depth]);slots[depth][0]=CLUB;slots[depth][4]=1;slots[depth][14]=123;
+    wr32(g_mem,node+0x1f4,old);wr32(g_mem,TOP,node);rt_ret_stdcall(1,5+offset);
+}
+void o_007fe600(void){push_original(0);}void o_007fe4a0(void){push_original(1);}
+void f_00803f30(void){wr32(g_mem,cpu.esp+12,youth_club_heading(rt_arg(2)));snprintf(heading,sizeof heading,"%s",win_str(rt_arg(2)));rt_ret_stdcall(1,3);}
+void o_005ed780(void){assert(rt_arg(1)==10);rt_ret_cdecl(1);}
+void o_0045f380(void){abort();}void o_0045ccf0(void){abort();}
+int youth_leagues_ui_build(uint32_t c,unsigned t,unsigned m,int top)
+{assert(c==CLUB&&club_team_context(7)==t&&top==95);assert(slots[depth][14]!=123);calendars++;mode=m;return 1;}
+int youth_leagues_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t v,int own)
+{assert(c==CLUB&&club_team_context(7)==t&&id==0x7d8b&&own);(void)v;return 1;}
+uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
+{
+    if(fn==unwind_at){rt_unwinding=1;cpu.esp=0x888;return 0;}
+    if(fn==0x7ff010){assert(n==1&&a[0]<60);return slots[depth][a[0]];}
+    if(fn==0x7ff270){assert(n==3&&a[0]<60);slots[depth][a[0]]=a[1];return 1;}
+    if(fn==0x600c90)return 1;
+    if(fn==0x453d60){
+        assert(n==5&&a[0]==CLUB&&!a[2]&&!a[3]&&!a[4]);
+        uint32_t p[]={0x454900,0x4671f0,0,0x469da0,0};native_call(f_007fe600,5,p,0x453e3b);return 1;
+    }
+    if(fn==0x454900){
+        assert(club_team_context(7)>=CLUB_U20);builds++;
+        Cpu old=cpu;cpu.esp=STACK+0x800;wr32(g_mem,cpu.esp,rt_site_squad_selector_item);
+        youth_club_selector_prepare();assert(rt_arg(15)==0x60&&rt_arg(16)==8&&!strcmp(win_str(rt_arg(13)),"Prima squadra"));cpu=old;
+        strcpy(win_str(ITEMS+0x2000),"Milan");uint32_t h[]={0,0,ITEMS+0x2000};native_call(f_00803f30,3,h,0x454eb0);
+        for(unsigned i=0;i<10;i++){wr32(g_mem,ITEMS+i*0xd4+0xcc,0x1f);wr32(g_mem,ITEMS+i*0xd4+0xd0,i+1);}
+        uint32_t tabs[]={ITEMS,10,slots[depth][4],0,0,1};native_call(f_005ed780,6,tabs,0x455248);
+        if(slots[depth][4]==4)native_call(f_0045f380,0,NULL,0x456368);
+        return 0;
+    }
+    if(fn==0x4671f0){
+        assert(n==1);inputs++;
+        if((int16_t)a[0]>=0&&(int16_t)a[0]<1200&&rd16(g_mem,DISPLAY+0xba95eu+8+a[0]*0x18c)==1000){assert(!club_team_context(7));return 0;}
+        assert(club_team_context(7)>=CLUB_U20);
+        if(a[0]==100){uint32_t p[]={0x89f700,0x89f710,1,0,0x8a2d70};native_call(f_007fe600,5,p,0x899e00);}
+        if(a[0]==101){uint32_t p[]={0x8b5a10,0x8b83f0,1,0,0x8b97a0};native_call(f_007fe600,5,p,0x8b5963);}
+        if(a[0]==102){uint32_t p[]={0x123456,0x123457,0,0,0};native_call(f_007fe600,5,p,0x123450);}
+        return 0xfffffffcu;
+    }
+    if(fn==0x89f700||fn==0x8b5a10){assert(club_team_context(7)>=CLUB_U20);builds++;return 0;}
+    if(fn==0x89f710){assert(club_team_context(7)>=CLUB_U20);YouthTactics *t=youth_tactics_get(7,club_team_context(7),1);youth_record_put(t->record,2,42);return 0;}
+    if(fn==0x8b83f0){assert(club_team_context(7)>=CLUB_U20);return 0;}
+    if(fn==0x469da0||fn==0x8a2ca0||fn==0x8a2d70||fn==0x8b97a0){assert(club_team_context(7)>=CLUB_U20);closed++;return 0;}
+    fprintf(stderr,"unexpected %x\n",fn);abort();
+}
+static void frame(unsigned which,uint32_t arg)
+{
+    uint32_t fn=callbacks[depth][which];assert(fn>=0x63000000);cpu=(Cpu){.esp=STACK,.ebx=77,.ecx=91};
+    wr32(g_mem,STACK,0x40000000);wr32(g_mem,STACK+4,arg);hosts[(fn-0x63000000)/4]();
+    if(!rt_unwinding)assert(cpu.ebx==77&&cpu.esp==STACK+4&&!club_team_context(7));
+}
+static void pop(void){frame(4,0);frame(3,0);wr32(g_mem,TOP,rd32(g_mem,rd32(g_mem,TOP)+0x1f4));depth--;}
+int main(void)
+{
+    g_mem=calloc(1,0x1000000);assert(g_mem);wr32(g_mem,CLUB,7);wr32(g_mem,0xb74c4c,DISPLAY);
+    cpu.esp=STACK;youth_club_open(CLUB,CLUB_U18);assert(depth==1&&callbacks[1][0]>=0x63000000);
+    frame(0,0);assert(builds==1&&!strcmp(heading,"Milan - Under 18"));
+    frame(1,100);assert(depth==2&&callbacks[2][0]>=0x63000000);frame(0,0);frame(1,0);
+    assert(youth_record_id(youth_tactics_get(7,CLUB_U18,0)->record,2)==42);
+    assert(!youth_tactics_get(7,CLUB_U14,0));pop();assert(depth==1);
+    frame(1,101);assert(depth==2&&callbacks[2][0]>=0x63000000);frame(0,0);frame(1,0);pop();
+    /* Native Campionato and Risultati tabs dispatch youth data, preserving
+     * the original node's own slot 14 rather than clobbering club state. */
+    uint32_t w=DISPLAY+0xba95eu+8;wr16(g_mem,w,0x7dc1);frame(1,0);frame(0,0);assert(mode==3&&calendars==1&&slots[1][14]==123);
+    wr16(g_mem,w,0x7dc0);frame(1,0);frame(0,0);assert(mode==4&&slots[1][14]==123);
+    wr16(g_mem,w,1000);frame(1,0);wr16(g_mem,w,0);
+    frame(1,102);assert(callbacks[depth][0]==0x123456);wr32(g_mem,TOP,rd32(g_mem,rd32(g_mem,TOP)+0x1f4));depth--;
+    unwind_at=0x454900;frame(0,0);assert(rt_unwinding&&!club_team_context(7));rt_unwinding=0;unwind_at=0;
+    pop();assert(!depth&&closed==3);
+    youth_club_open(CLUB,CLUB_U14);frame(1,100);categories=0;unsigned before_inputs=inputs;
+    frame(1,0);assert(cpu.eax==0xfffffffeu&&inputs==before_inputs);pop();categories=4;pop();
+    youth_club_open(CLUB,CLUB_FIRST);assert(callbacks[1][0]==0x454900); /* no leaked youth wrapper */
+    categories=0;unsigned before=depth;youth_club_open(CLUB,CLUB_U14);assert(depth==before);
+    youth_tactics_reset();club_teams_reset();free(g_mem);
+    puts("Native youth screens: original renderers, titles/tabs, tactics/training child scopes, results/table, slot isolation, unwind and senior isolation passed");
+}

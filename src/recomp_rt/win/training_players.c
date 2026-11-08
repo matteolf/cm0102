@@ -5,6 +5,8 @@
  * Original code inspected: 0x8b3410, 0x8b0b40, 0x8b0dc0, 0x8b5000. */
 #include "../rt.h"
 #include "../rt_host.h"
+#include "club_teams.h"
+#include "player_visibility.h"
 #include <stdlib.h>
 
 typedef struct PlayerRows {
@@ -63,6 +65,9 @@ static uint32_t collect(uint32_t club, uint32_t related, uint32_t out)
              * actually away. The borrower's active +39 link is authoritative. */
             uint32_t active = rd32(g_mem, s + 0x39);
             if (active != owners[side]) continue;
+            unsigned team=club_team_context(rd32(g_mem,club));
+            if(team && (owners[side]!=club || !player_is_visible(s) ||
+               club_team_matches(rd32(g_mem,club),rd32(g_mem,s),team,(int16_t)rd16(g_mem,s+0x18))!=1))continue;
             if (out) wr32(g_mem, out + count * 5, s);
             count++;
         }
@@ -75,13 +80,13 @@ void rt_training_players_import(uint32_t object, uint32_t manager, uint32_t club
 {
     forget(object);
     uint32_t count = collect(club, related, 0);
-    if (count <= 50) return;
+    if (count <= 50 && !club_team_context(rd32(g_mem,club))) return;
     if (count > 32765u) rt_fatal("training list exceeds the original signed-word renderer");
     PlayerRows *p = calloc(1, sizeof *p);
     if (!p) rt_fatal("cannot allocate training editor rows");
     p->object = object;
     p->count = count;
-    p->data = rt_alloc_zero(count * 5);
+    p->data = rt_alloc_zero(count ? count * 5 : 1);
     collect(club, related, p->data);
     uint32_t assignments = rd32(g_mem, manager + 0x651d);
     for (uint32_t i = 0; i < count; i++) {

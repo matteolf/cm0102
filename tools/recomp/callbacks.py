@@ -11,7 +11,7 @@ such check, so a wrong address would only fail at run time. This list closes the
 import os
 import re
 
-CALLBACK_FILES = ("start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
+CALLBACK_FILES = ("youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
                   "tactics.c", "groups.c", "compare.c", "compare_screen.c", "names.c", "pdf.c", "dbfolders.c",
                   "foreign.c", "season.c", "season_dates.c", "season_history.c",
                   "season_change.c", "season_kind_club_world.c", "season_comps.c", "season_bra_states.c",
@@ -24,6 +24,18 @@ CALLBACK_FILES = ("start_date.c", "start_date_screen.c", "manager_teams.c", "pic
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x8A2C60: ("566a00b95044b700", "original youth screen close without senior mutation"),
+    0x8A2D70: ("566a00b95044b700", "original youth screen close without senior mutation"),
+    0x453D60: ("6aff68bb57950064", "original youth club/tactics/training screen routing"),
+    0x454900: ("6aff64a100000000", "original youth club/tactics/training screen routing"),
+    0x899EA0: ("558bec83e4f86aff", "original youth club/tactics/training screen routing"),
+    0x89F700: ("e99ba7ffff909090", "original youth club/tactics/training screen routing"),
+    0x8A2DB0: ("a0101dde0081ecd8", "original youth club/tactics/training screen routing"),
+    0x8A4830: ("e97be5ffff909090", "original youth club/tactics/training screen routing"),
+    0x8A5330: ("a0281ede0081ec04", "original youth club/tactics/training screen routing"),
+    0x8B5A10: ("64a1000000006aff", "original youth club/tactics/training screen routing"),
+    0x8B9940: ("a0491fde0083ec50", "original youth club/tactics/training screen routing"),
+    0x8BA940: ("a0481fde0081ec30", "original youth club/tactics/training screen routing"),
     0x803FD0: ("8b4424288b542424", "date picker text widget"),
     0x803F80: ("8b442404668b15ec", "date picker title"),
     0x5ED300: ("64a1000000006aff", "date picker menu"),
