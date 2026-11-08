@@ -7,6 +7,7 @@
 #ifndef RECOMP_HOST_H
 #define RECOMP_HOST_H
 
+#include "diagnostics.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <stdint.h>
@@ -101,3 +102,4 @@ int32_t host_bias_minutes(void);             /* minutes behind UTC now, as Windo
 uint64_t host_unix_time_us(void);            /* microseconds since 1970 */
 
 #endif
+

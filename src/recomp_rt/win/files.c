@@ -255,6 +255,14 @@ void win_error_from_errno(void)
     }
 }
 
+/* Retain errno/Win32 error while making previously silent write failures useful. */
+static void file_failure(const char *operation,const char *path)
+{
+ int saved_errno=errno;uint32_t error=win_last_error;
+ fprintf(stderr,"recomp: FILE I/O FAILED: %s path=\"%s\" errno=%d (%s) winerror=%u\n",operation,path?path:"(unknown)",saved_errno,strerror(saved_errno),error);
+ errno=saved_errno;win_last_error=error;
+}
+
 /* The full Windows path of a name: drive letter, backslashes, no "." or "..", no trailing backslash
  * except after the drive. */
 static void full_path(const char *in, char *out, size_t room)
@@ -613,7 +621,7 @@ RT_IMPORT(CreateFileA)
         target = u;
         if (!in_u && in_h && disposition != 2 && disposition != 5) {
             /* Update of a file of the game folder: work on a copy in the user folder. */
-            if (copy_file(h, u)) { win_error_from_errno(); rt_ret_stdcall(INVALID_HANDLE, 7); return; }
+            if (copy_file(h, u)) { win_error_from_errno(); file_failure("copy before update",u); rt_ret_stdcall(INVALID_HANDLE, 7); return; }
         } else if (flags & O_CREAT) {
             make_parents(u);
         } else if (!in_u && !in_h) {
@@ -644,6 +652,7 @@ RT_IMPORT(CreateFileA)
     WIN_TRACE("CreateFileA(%s -> %s, %#x, %u) = %d\n", name, target, access, disposition, fd);
     if (fd < 0) {
         win_error_from_errno();
+        if(write_intent)file_failure("CreateFileA",target);
         rt_ret_stdcall(INVALID_HANDLE, 7);
         return;
     }
@@ -651,7 +660,7 @@ RT_IMPORT(CreateFileA)
         if (!fd_used[i]) {
             fd_used[i] = 1;
             fds[i] = fd;
-            fd_path[i] = write_intent ? strdup(target) : NULL;
+            fd_path[i] = strdup(target);
             const char *ext = strrchr(target, '.');
             read_ahead[i].enabled = !write_intent && ext &&
                 (!strcasecmp(ext, ".dat") || !strcasecmp(ext, ".lng"));
@@ -733,7 +742,7 @@ RT_IMPORT(WriteFile)
             if (r <= 0) break;
             put += (uint32_t)r;
         }
-        if (put < count) win_error_from_errno();
+        if (put < count) {win_error_from_errno();file_failure("WriteFile",fd_path[(h-FILE_BASE)/4]);}
     } else if (is_std(h)) {
         put = (uint32_t)fwrite(g_mem + buf, 1, count, stderr);
     } else {
@@ -803,7 +812,8 @@ RT_IMPORT(SetFilePointer)
         return;
     }
     if (r < 0) {
-        win_last_error = 131;                       /* ERROR_NEGATIVE_SEEK */
+        win_last_error = 131;
+        file_failure("SetFilePointer",fd_path[(h-FILE_BASE)/4]);                       /* ERROR_NEGATIVE_SEEK */
         rt_ret_stdcall(0xffffffffu, 4);
         return;
     }
@@ -1220,3 +1230,4 @@ int win_create_file(const char *winpath)
     make_parents(u);
     return host_open(u, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 }
+

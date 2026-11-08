@@ -33,6 +33,12 @@
 #include "historical_intake.h"
 #include "intake_ledger.h"
 #include "win.h"
+#include "startup_log.h"
+#ifdef GOLD_DIAGNOSTIC_LOG
+#define DAY_PHASE(label,op) STARTUP_PHASE(label,op)
+#else
+#define DAY_PHASE(label,op) do { op; } while(0)
+#endif
 #include "season_comps.h"
 #include "season.h"
 #include "season_change.h"
@@ -888,15 +894,15 @@ void season_friendly_dates_day(void);   /* season_friendly_dates.c: row A18, the
 
 RT_WRAP(005d5ae0, season_update_pass)
 {
-    historical_intake_day();
+    DAY_PHASE("day: historical intake",historical_intake_day());
     if (rt_unwinding) return;
-    (void)youth_leagues_sync();
+    DAY_PHASE("day: youth league synchronization",(void)youth_leagues_sync());
     season_friendly_dates_day();
     if (rt_unwinding) return;
     int held = season_playoffs_hold();
-    update_pass();
+    DAY_PHASE("day: season rules",update_pass());
     season_playoffs_release(held);
-    if(!rt_unwinding)youth_matches_day();
+    if(!rt_unwinding){DAY_PHASE("day: youth matches",youth_matches_day());}
 }
 
 static void update_pass(void)
