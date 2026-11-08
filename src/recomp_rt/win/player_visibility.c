@@ -7,6 +7,6 @@ void o_008702a0(void);
 RT_WRAP(008702a0, age_limited_staff_profile)
 {
     uint32_t staff = rt_arg(0);
-    if (staff && !player_is_visible(staff)) { rt_ret_cdecl(0); return; }
+    if (staff && !person_is_searchable(staff)) { rt_ret_cdecl(0); return; }
     o_008702a0();
 }

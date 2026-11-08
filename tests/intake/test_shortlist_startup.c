@@ -4,6 +4,8 @@
 #include <stdlib.h>
 Cpu cpu; uint8_t *g_mem; int rt_unwinding;
 static unsigned accepted, searches, creating, invoke_fill;
+static int allow_search=1;
+int shortlist_work_may_search(uint32_t club){(void)club;return allow_search;}
 static uint32_t return_site=0x83babc;
 void f_0083f3a0(void);
 int gold_shortlist_person_dormant(uint32_t person);
@@ -49,5 +51,7 @@ int main(void) {
     assert(!searches && rd32(g_mem,0x70000f)==UINT32_MAX);
     creating=0;cpu.esp=0x300000;f_0083a1b0();assert(searches==1);
     creating=1;return_site=0x123456;cpu.esp=0x300000;f_0083a1b0();assert(searches==2);
+    creating=0;allow_search=0;wr32(g_mem,0x70000f,42);cpu.esp=0x300000;
+    f_0083a1b0();assert(searches==2 && rd32(g_mem,0x70000f)==42);
     free(g_mem); puts("shortlist: dormant exclusion in all roles, real staff, adult/child players and wrapper ABI passed");
 }

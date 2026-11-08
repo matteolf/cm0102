@@ -8,29 +8,25 @@
 #include "season_change.h"
 #include <stdlib.h>
 #define WINDOW 64u
-#define TURN_CANDIDATES 2048u
-#define CLUBS_PER_TURN 8u
+#define CONTINUE_CANDIDATES 1024u
+#define CLUBS_PER_TURN 1u
 static uint32_t manager, clubs_base, club_count;
 static uint32_t *queue, *cursors;
 static uint8_t *queued;
 static uint32_t head, pending;
-static uint64_t last_turn = UINT64_MAX, budget_turn = UINT64_MAX;
-static uint32_t normal_left, worker_left;
+static uint32_t worker_left, processing_club;
+static int continue_credit;
 static int processing, reconstruct;
 typedef struct { uint32_t total,count,offset; int partial,sampling; } SearchWindow;
 static SearchWindow window, saved_windows[32];
 static unsigned window_depth;
 static uint32_t retry;
-static uint64_t turn_key(void)
+void shortlist_work_continue(void)
 {
-    return ((uint64_t)rd16(g_mem,0xae2c92u)<<32) |
-        ((uint64_t)rd16(g_mem,0xae2c90u)<<8) | g_mem[0xae2c88u];
+    if(season_game_on() && !season_change_is_creating())continue_credit=1;
 }
-static void budgets(void)
-{
-    uint64_t key=turn_key();
-    if(key!=budget_turn){budget_turn=key;normal_left=worker_left=TURN_CANDIDATES/2;}
-}
+int shortlist_work_may_search(uint32_t club)
+{ return processing && club==processing_club; }
 static int club_id(uint32_t club,uint32_t *id)
 {
     if(!clubs_base || club<clubs_base || (club-clubs_base)%581u) return 0;
@@ -40,7 +36,7 @@ void shortlist_work_reset(uint32_t owner)
 {
     free(queue);free(cursors);free(queued);queue=cursors=NULL;queued=NULL;
     manager=owner;clubs_base=rd32(g_mem,0xae23b4u);club_count=rd32(g_mem,0xae235cu);
-    head=pending=0;processing=0;reconstruct=1;last_turn=budget_turn=UINT64_MAX;
+    head=pending=0;processing=0;reconstruct=1;continue_credit=0;worker_left=0;processing_club=0;
     window=(SearchWindow){0};window_depth=0;
     if(!owner || !clubs_base || !club_count || club_count>100000u){club_count=0;return;}
     queue=calloc(club_count,sizeof *queue);queued=calloc(club_count,1);
@@ -65,8 +61,8 @@ uint64_t gold_shortlist_window(uint32_t club,uint32_t category,uint32_t side,uin
     if((int32_t)total<=0)return (uint64_t)total<<32;
     if(category>=16 || side>=2 || !cursors || !club_id(club,&id))
         return (uint64_t)total<<32; /* preserve original bounds outside a known world */
-    budgets();
-    uint32_t *left=processing?&worker_left:&normal_left;
+    if(!shortlist_work_may_search(club)){window.partial=1;return 0;}
+    uint32_t *left=&worker_left;
     uint32_t count=total<WINDOW?total:WINDOW;
     if(*left<count){window.partial=1;return 0;}
     uint32_t *cursor=cursors+id*32+category+side*16;
@@ -111,22 +107,22 @@ static void restore_pending(void)
 void shortlist_work_turn(void)
 {
     if(!manager || !club_count || rt_unwinding || !season_game_on() || season_change_is_creating())return;
-    uint64_t key=turn_key();if(key==last_turn)return;last_turn=key;
-    if(reconstruct)restore_pending();budgets();
+    if(!continue_credit)return;
+    continue_credit=0;worker_left=CONTINUE_CANDIDATES;
+    if(reconstruct)restore_pending();
     uint32_t limit=pending;if(limit>CLUBS_PER_TURN)limit=CLUBS_PER_TURN;
     uint32_t done=0;uint64_t started=startup_clock();
     while(done<limit && worker_left && pending && !rt_unwinding){
         uint32_t id=queue[head],club=clubs_base+id*581u;
-        processing=1;retry=0;
+        processing=1;processing_club=club;retry=0;
         Cpu saved=cpu;cpu.ecx=manager;
         (void)rt_callback(0x83a730u,1,&club); /* normal cleanup/assessment/budget update */
-        processing=0;
+        processing=0;processing_club=0;
         if(rt_unwinding)break;
         cpu=saved;head=(head+1)%club_count;--pending;queued[id]=0;
         if(retry)(void)shortlist_work_defer(manager,club);
         ++done;
-        if(startup_clock()-started>=100000u)break; /* soft time budget between clubs */
     }
     if(done)fprintf(stderr,"recomp: incremental shortlists: %u clubs, %u candidate allowance used, %u clubs queued, %.3f seconds\n",
-        done,TURN_CANDIDATES/2-worker_left,pending,(double)(startup_clock()-started)/1000000.0);
+        done,CONTINUE_CANDIDATES-worker_left,pending,(double)(startup_clock()-started)/1000000.0);
 }

@@ -279,3 +279,11 @@ INSNS[0x83A264] = (
     "{ extern int gold_shortlist_person_dormant(uint32_t); "
     "if (gold_shortlist_person_dormant(ebp)) goto L_83a697; } esi = R32(ebp + 0x39u);",
 )
+
+# Original side-bar dispatch has selected action 1000 (Continue) at 0x762d6b.
+# Grant one coalesced work credit for manual/keyboard/automatic Continue alike.
+INSNS[0x762D76] = (
+    "movsx ecx, ax",
+    "{ extern void shortlist_work_continue(void); shortlist_work_continue(); } "
+    "ecx = (uint32_t)(int32_t)(int16_t)(eax & 0xffffu);",
+)

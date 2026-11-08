@@ -12,7 +12,7 @@ static uint32_t deferred, skipped_valuations;
 static uint64_t checked, hidden, started;
 int gold_shortlist_person_dormant(uint32_t person)
 {
-    int empty=g_mem[person+0x5f]==6 && g_mem[person+0x6d]==0xbd &&
+    int empty=g_mem[person+0x5f]==6 &&
         !rd32(g_mem,person+0x39) && !rd32(g_mem,person+0x61);
     if(empty)++skipped_valuations;
     return empty;
@@ -22,7 +22,7 @@ void o_00844300(void);
 RT_WRAP(00844300, visible_shortlist_candidate)
 {
     uint32_t person = rt_arg(0);
-    int visible = !person || player_is_visible(person);
+    int visible = !person || person_is_searchable(person);
     if (preparing) {
         ++checked; if (!visible) ++hidden;
         if (!(checked % 262144u)) {
@@ -81,6 +81,10 @@ RT_WRAP(0083f3a0, incremental_shortlist_target)
         }
     }
     uint32_t slot=rt_arg(0),club=rt_arg(1);
+    if(!shortlist_work_may_search(club) && shortlist_work_defer(cpu.ecx,club)){
+        /* Retain any existing target while this club waits its Continue. */
+        rt_ret_stdcall(0,3);return;
+    }
     shortlist_work_search_begin();
     o_0083f3a0();
     if(!rt_unwinding)shortlist_work_search_end(club,slot);

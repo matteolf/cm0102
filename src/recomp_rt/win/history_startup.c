@@ -7,7 +7,7 @@ static uint32_t skipped;
 static uint64_t started;
 int gold_history_person(uint32_t person, uint32_t index)
 {
-    int dormant = g_mem[person + 0x5f] == 6 && g_mem[person + 0x6d] == 0xbd &&
+    int dormant = g_mem[person + 0x5f] == 6 &&
         !rd32(g_mem, person + 0x39) && !rd32(g_mem, person + 0x61);
     if (history_loading) {
         if (!(index % 8192u)) {

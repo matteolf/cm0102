@@ -7,6 +7,8 @@ uint64_t gold_shortlist_window(uint32_t club, uint32_t category, uint32_t side, 
 void shortlist_work_search_begin(void);
 void shortlist_work_search_end(uint32_t club, uint32_t slot);
 uint32_t gold_shortlist_index(uint32_t index);
+void shortlist_work_continue(void);
+int shortlist_work_may_search(uint32_t club);
 void shortlist_work_turn(void);
 void shortlist_work_retry(uint32_t club);
 #endif

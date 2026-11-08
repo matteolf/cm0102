@@ -100,7 +100,7 @@ int playersearch_holds_update(uint32_t staff)
 /* 1 when a player that the original rejects joins the list: the option is on and the list has room. */
 uint32_t rt_full_player_search(uint32_t screen, uint32_t staff)
 {
-    if (!player_is_visible(staff) || !options_bool(OPT_FULL_PLAYER_SEARCH)) return 0u;
+    if (!person_is_searchable(staff) || !options_bool(OPT_FULL_PLAYER_SEARCH)) return 0u;
     if (rd32(g_mem, screen + LIST_COUNT) >= LIST_MAX) return 0u;
     pending = 1;
     pending_player = staff;
@@ -197,7 +197,7 @@ RT_WRAP(007af160, search_fill)
 void o_007af600(void);
 RT_WRAP(007af600, age_limited_player_search_candidate)
 {
-    if (!player_is_visible(rt_arg(0))) { rt_ret_stdcall(1, 1); return; }
+    if (!person_is_searchable(rt_arg(0))) { rt_ret_stdcall(1, 1); return; }
     o_007af600();
 }
 

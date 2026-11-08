@@ -88,13 +88,23 @@ int main(void)
     frame(1); wr32(g_mem, STACK + 4, reserved); f_007af600();
     assert(candidates == 1 && cpu.eax == 1 && cpu.esp == STACK + 8);
     frame(5); wr32(g_mem, STACK + 4, reserved); f_008702a0(); assert(profiles == 1);
-    /* Genuine non-player staff and ordinary untagged reserve retain their rules. */
-    g_mem[reserved + 0x6d] = 0; assert(player_is_visible(reserved));
+    /* Untagged unused reserve is hidden too; genuine active staff keeps its rules. */
+    g_mem[reserved + 0x6d] = 0; assert(!player_is_visible(reserved));
     g_mem[reserved + 0x6d] = 0xbd; g_mem[reserved + 0x5f] = 1;
     assert(player_is_visible(reserved));
     /* Admission creates a real player: an adult is visible despite an old marker. */
     born(0, 1990, 100); g_mem[reserved + 0x5f] = 2;
     assert(player_is_visible(reserved));
+    g_mem[reserved+0x5f]=1;wr32(g_mem,reserved+0x61,0);
+    wr32(g_mem,0xae23f0,0x600000);wr32(g_mem,0xae2398,1);
+    assert(!person_is_searchable(reserved)); /* initialized non-player but no name */
+    frame(5);wr32(g_mem,STACK+4,reserved);f_008702a0();assert(profiles==1);
+    wr32(g_mem,SCREEN+0x1ee,ROWS);wr32(g_mem,SCREEN+0x1f6,2);
+    wr32(g_mem,ROWS+12,0);wr32(g_mem,ROWS+45+12,1);
+    frame(3);f_007af160();assert(fills==2); /* cached staff rows are compacted too */
+    wr32(g_mem,0xae23f8,0x620000);wr32(g_mem,0xae23a0,1);
+    memcpy(g_mem+0x620000,"Bebeto",7);wr32(g_mem,reserved+12,0x620000);
+    assert(person_is_searchable(reserved)); /* common-name-only people are valid */
     puts("player visibility: birthdays, search counts, dormant staff, profile and selection guards passed");
     free(g_mem); return 0;
 }
