@@ -111,9 +111,48 @@ PATCHES.update(RESERVE_PATCHES)
 INSNS[0x525331] = (
     "cmp byte ptr [edi + 0x5f], 6",
     "if (R8(edi + 0x5fu) == 6u && R8(edi + 0x6du) == 0xbdu) { "
+    "W32(edi + 0x69u, 0u); "
+    "W32(edi + 4u, 0u); W32(edi + 8u, 0u); W32(edi + 12u, 0u); "
     "W32(R32(esp + 0x10u) + R32(edi) * 4u, ebp); ebp += 110u; "
     "rt_historical_kept++; goto L_525952; } "
     "t0 = R8(edi + 0x5fu); SETF(K_SUB | SZ1, t0, 6u, t0 - 6u, 0);",
+)
+# The original first initialization pass generates names, dates and NPC data
+# for every retained staff row. Historical placeholders are not people yet.
+# NPC generation already finished before the trim keep-path above clears their
+# unused links. Skip only these inert rows; all actual staff use the original.
+INSNS[0x535BA7] = (
+    "mov ebp, dword ptr [esp + 0x14]",
+    "ebp = R32(esp + 0x14u); "
+    "if (R8(ebp + 0x5fu) == 6u && R8(ebp + 0x6du) == 0xbdu && "
+    "!R32(ebp + 0x39u) && !R32(ebp + 0x61u) && !R32(ebp + 0x69u)) { "
+    "esi = ebp; eax = R32(esp + 0x4cu); goto L_538971; }",
+)
+INSNS[0x828899] = (
+    "mov al, byte ptr [0xb74348]",
+    "{ extern void starting_players_initialized(void); starting_players_initialized(); "
+    "extern void rt_attribute_audit(const char *); rt_attribute_audit(\"after-original-initializer\"); } "
+    "ad = 0xb74348u; eax = (eax & 0xffffff00u) | R8(ad);",
+)
+# PlayerStats constructor: a tagged, still empty historical slot has no
+# nationality, so get_native_language_points returns zero for every language.
+# Run the final (64th) iteration only, retaining its register and stack writes.
+# Real people, including admitted intake players, keep the original 64 passes.
+INSNS[0x7C0108] = (
+    "mov byte ptr [esp + 0x2c], 1",
+    "W8(esp + 0x2cu, (R8(esi + 0x5fu) == 6u && "
+    "R8(esi + 0x6du) == 0xbdu && !R32(esi + 0x1au) && "
+    "!R32(esi + 0x39u) && !R32(esi + 0x61u)) ? 64u : 1u);",
+)
+# The shortlist predicate accepts any non-null +0x69 as a non-player for
+# position 15. Reserved historical rows are not candidates: accepting them
+# also assigns random nations and inflates every club's staff candidate scan.
+# At 0x84431a esi is saved already; use the original false-return epilogue.
+INSNS[0x84431A] = (
+    "mov eax, dword ptr [esi + 0x61]",
+    "if (R8(esi + 0x5fu) == 6u && R8(esi + 0x6du) == 0xbdu && "
+    "!R32(esi + 0x39u) && !R32(esi + 0x61u)) goto L_8444e8; "
+    "eax = R32(esi + 0x61u);",
 )
 # Exclude dormant historical slots from the original's fictional-player quota.
 INSNS[0x525F84] = (

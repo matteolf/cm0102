@@ -1,5 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 #include "win.h"
+#include "host.h"
 #include "historical_names.h"
 #ifdef NDEBUG
 #undef NDEBUG
@@ -24,6 +25,8 @@ void win_memory_file(const char *path,const uint8_t *data,size_t size)
 }
 int main(void)
 {
+    char cache[]="/tmp/gold-prepared-names-XXXXXX";assert(mkdtemp(cache));
+    assert(!setenv("RECOMP_PREPARED_DIR",cache,1));
  wr32(source_index,4,16);
  for(int i=0;i<22;i++){
   uint8_t *entry=source_index+8+i*67;wr32(entry,51,i);wr32(entry,63,1);
@@ -40,5 +43,33 @@ int main(void)
  g_mem=calloc(1,0x1000000);assert(g_mem);wr32(g_mem,0xae23bc,0x100000);wr32(g_mem,0xae2364,40);
  wr32(g_mem,0xae23f0,0x200000);wr32(g_mem,0xae2398,34);wr32(g_mem,0xae23f4,0x210000);wr32(g_mem,0xae239c,34);
  historical_names_after_load();for(unsigned i=1;i<=16;i++){assert(rd32(g_mem,0x100000+(40-i)*110+4)==0x200000+(34-i)*60);assert(rd32(g_mem,0x100000+(40-i)*110+8)==0x210000+(34-i)*60);}
- historical_names_release();free(g_mem);puts("PASS canonical historical names, deduplication, unchanged IDs, separate manager names");return 0;
+ assert(!historical_names_cache_hit());
+ char cache_file[1600]="";HostDir *d=host_opendir(cache);assert(d);const char *entry;
+ while((entry=host_readdir(d)))if(strstr(entry,".bin"))snprintf(cache_file,sizeof cache_file,"%s/%s",cache,entry);
+ host_closedir(d);assert(cache_file[0]);
+ uint8_t *expected[4]={0};size_t expected_sizes[4];
+ for(int i=0;i<4;i++){expected_sizes[i]=sizes[i];if(sizes[i]){expected[i]=malloc(sizes[i]);memcpy(expected[i],registered[i],sizes[i]);}}
+ historical_names_release();memset(registered,0,sizeof registered);memset(sizes,0,sizeof sizes);registrations=0;
+ assert(historical_names_prebuild("/not-used/merged-input",requests,3,error,sizeof error)==2);
+ assert(historical_names_cache_hit() && !registrations); /* no guest overlays on the prepare worker */
+ assert(historical_names_prepare("/not-used/merged-input",requests,3,error,sizeof error)==2);
+ assert(historical_names_cache_hit() && registrations==3);
+ for(int i=0;i<4;i++){assert(sizes[i]==expected_sizes[i]);if(sizes[i])assert(!memcmp(registered[i],expected[i],sizes[i]));}
+ historical_names_release();memset(registered,0,sizeof registered);registrations=0;
+ source_first[0]='N';
+ assert(historical_names_prepare("/not-used/merged-input",requests,3,error,sizeof error)>=2);
+ assert(!historical_names_cache_hit());source_first[0]='E';
+ historical_names_release();memset(registered,0,sizeof registered);registrations=0;
+ HistoricalNameRequest different[]={{"Other","Player",""}};
+ assert(historical_names_prepare("/not-used/merged-input",different,1,error,sizeof error)==1 && !historical_names_cache_hit());
+ historical_names_release();memset(registered,0,sizeof registered);registrations=0;
+ FILE *bad=fopen(cache_file,"r+b");assert(bad);assert(!fseek(bad,100,SEEK_SET));fputc(0xff,bad);assert(!fclose(bad));
+ assert(historical_names_prepare("/not-used/merged-input",requests,3,error,sizeof error)==2 && !historical_names_cache_hit());
+ for(int i=0;i<4;i++)if(expected_sizes[i])assert(!memcmp(registered[i],expected[i],expected_sizes[i]));
+ historical_names_release();memset(registered,0,sizeof registered);registrations=0;
+ assert(historical_names_prepare("/not-used/merged-input",requests,3,error,sizeof error)==2 && historical_names_cache_hit());
+ historical_names_release();
+ d=host_opendir(cache);assert(d);while((entry=host_readdir(d)))if(strcmp(entry,".")&&strcmp(entry,"..")){char path[1600];snprintf(path,sizeof path,"%s/%s",cache,entry);assert(!host_unlink(path));}host_closedir(d);assert(!rmdir(cache));
+ for(int i=0;i<4;i++)free(expected[i]);free(g_mem);
+ puts("PASS canonical names and persistent preparation: cache reuse, worker isolation, exact-input invalidation and corrupt-cache rebuild");return 0;
 }

@@ -27,6 +27,14 @@ typedef enum {
 RosterRebuildResult roster_rebuild(const uint8_t *memory, uint64_t memory_size,
                                   RosterRebuildEmit emit, void *context);
 
+/* Live transfer processing may expose stale or unfinished loan associations.
+ * Keep validated active membership and valid loan parents; omit only an invalid
+ * inferred parent. Unlike the strict diagnostic API above, one bad optional
+ * association must not truncate every club to its legacy 50-slot cache.
+ * Structural bounds and row IDs remain strict. No contracts are changed. */
+RosterRebuildResult roster_rebuild_live(const uint8_t *memory, uint64_t memory_size,
+                                       RosterRebuildEmit emit, void *context);
+
 /* New-game construction can expose a contract manager before staff contract
  * indices have been filled. Preserve legacy slots, active links and every valid
  * loan parent, but defer unresolved contract associations until creation ends.

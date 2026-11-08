@@ -9,6 +9,9 @@ int historical_names_prepare(const char *dir, const HistoricalNameRequest *reque
                              char *error, size_t error_room);
 /* New game only, immediately after original database read, before manager creation. */
 void historical_names_after_load(void);
+/* Prepare immutable cache without publishing virtual files or touching guest data. */
+int historical_names_prebuild(const char *dir,const HistoricalNameRequest *requests,size_t count,char *error,size_t room);
+int historical_names_cache_hit(void);
 /* Call after win_memory_files_clear(), never while the original still reads a virtual file. */
 void historical_names_release(void);
 #endif

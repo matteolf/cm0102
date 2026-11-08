@@ -10,6 +10,9 @@
 #include <unistd.h>
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 enum {HOME=0x20000,AWAY=0x20245,FIXTURE=0x30000,RECORD=0x40000,STACK=0x50000,NT=0x60000,SIZES=0x70000,NATION=0x80000};
+uint32_t rt_club_coach_data(uint32_t club,uint32_t grow){(void)club;(void)grow;return 0;}
+uint32_t rt_club_coach_capacity(uint32_t club){(void)club;return 0;}
+unsigned club_staff_team(uint32_t club,uint32_t staff){(void)club;(void)staff;return 0;}
 static unsigned original_calls;static uint32_t answer=7;static int unwind;static Cpu returned;
 unsigned youth_context_team(uint32_t club){assert(club==HOME);return 0;}
 uint32_t rt_callback(uint32_t f,int n,const uint32_t *a){(void)f;(void)n;(void)a;abort();}

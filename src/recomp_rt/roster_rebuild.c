@@ -180,3 +180,9 @@ RosterRebuildResult roster_rebuild_during_creation(const uint8_t *m, uint64_t si
 {
     return rebuild(m, size, emit, context, 1);
 }
+
+RosterRebuildResult roster_rebuild_live(const uint8_t *m, uint64_t size,
+                                       RosterRebuildEmit emit, void *context)
+{
+    return rebuild(m, size, emit, context, 1);
+}

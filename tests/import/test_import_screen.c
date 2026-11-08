@@ -18,6 +18,11 @@ int rt_unwinding;
 static RtFn screen_build, screen_input;
 static int game_on, pushes, allocations, pick_result, picker_calls, frees;
 static int create_fail, creates, joins, imports, preflights, reloads, reload_ok = 1;
+char win_game_dir[1024]="/game";
+static int prepares,settings;
+const char *win_data_set_dir(void){return "/selected/database";}
+int options_screen_open(int from){assert(from==1);settings++;return 1;}
+int historical_intake_prebuild(const char *dir,char *report,unsigned room){assert(!strcmp(dir,"/selected/database"));prepares++;snprintf(report,room,"Database preparato su disco.");return 1;}
 static int import_result = 1, long_report;
 static int menu_count, back_enabled, sidebar_calls, game_input_calls, sidebar_handled;
 static uint32_t last_label_bottom;
@@ -31,7 +36,7 @@ static SDL_Thread *pending;
 int season_game_on(void) { return game_on; }
 uint32_t win_static_alloc(uint32_t bytes)
 {
-    assert(bytes == 1600 + 0xd4); allocations++; return SCRATCH;
+    assert(bytes == 1600 + 4*0xd4); allocations++; return SCRATCH;
 }
 uint32_t rt_host_fn(const char *name, RtFn fn)
 {
@@ -66,9 +71,12 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
         }
         break;
     case 0x5ed300:
-        assert(count == 11 && args[4] == 1 && args[5] == 1 && args[7] == 1);
+        assert(count == 11 && args[4] == 2 && args[5] == 2 && args[7] == 1);
         assert(!strcmp(win_str(args[8] + 4), "Seleziona ZIP"));
-        assert(rd32(g_mem, args[8] + 0xcc) == CHOOSE); menu_count++; break;
+        assert(rd32(g_mem, args[8] + 0xcc) == CHOOSE);
+        assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d42);
+        assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d43);
+        assert(rd32(g_mem,args[8]+3*0xd4+0xcc)==0x7d44);menu_count++; break;
     case 0x5edcc0: assert(count == 2 && !args[1]); back_enabled = (int)args[0]; break;
     case 0x7615d0: assert(count == 1); sidebar_calls++; result = sidebar_handled; break;
     case 0x7643d0: assert(count == 1); game_input_calls++; result = returned_game_input; break;
@@ -197,6 +205,12 @@ int main(void)
     sidebar_handled = 0; press(0, returned_game_input); assert(sidebar_calls == 2 && game_input_calls == 1);
     game_on = 1; int old_pushes = pushes; player_import_screen_open(); assert(pushes == old_pushes);
     assert(allocations == 1 && creates == 5 && joins == 4 && imports == 4 && preflights == 3 && reloads == 3);
+    game_on=0;reload_ok=1;
+    press(0x7d44,(uint32_t)-4);assert(settings==1);
+    press(0x7d42,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
+    assert(prepares==1 && reloads==3);frame(1,1);assert(strstr(visible_report,"Database preparato"));
+    press(0x7d43,0xfffffff5u);run_worker();press(0,0xfffffff5u);
+    assert(preflights==4 && reloads==3);frame(1,1);
     free(g_mem);
     puts("Import screen: deferred worker, pending input, cancel/failure, reports, preflight, reload and live-game guard passed");
     return 0;

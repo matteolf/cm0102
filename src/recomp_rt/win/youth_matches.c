@@ -19,6 +19,17 @@
 #define MATCH_DAY 0xb67dc8u
 #define STORE 0xde1d08u
 static uint32_t active_engine,active_fixture;
+static uint32_t assigned_coach(uint32_t club,unsigned team,uint32_t fallback)
+{
+ uint32_t assistant=rd32(g_mem,club+0xd3);
+ if(assistant && rd32(g_mem,assistant+0x69) && club_staff_team(rd32(g_mem,club),rd32(g_mem,assistant))==team)return assistant;
+ uint32_t data=rt_club_coach_data(club,0),count=rt_club_coach_capacity(club);
+ for(uint32_t i=0;data && i<count;i++){
+  uint32_t staff=rd32(g_mem,data+i*4);
+  if(staff && rd32(g_mem,staff+0x39)==club && rd32(g_mem,staff+0x69) && club_staff_team(rd32(g_mem,club),rd32(g_mem,staff))==team)return staff;
+ }
+ return fallback;
+}
 static int dispatching,roster_violation;
 static uint32_t match_players[2][20],match_clubs[2];
 static uint32_t *pick_candidates,pick_club;static size_t pick_count;
@@ -193,6 +204,7 @@ RT_WRAP(006db500,youth_match_team_init)
   return;
  }
  uint32_t self=cpu.ecx,manager=rt_arg(1),players=rt_arg(3),side=rt_arg(4),out=rt_arg(8);
+ manager=assigned_coach(club,team,manager);
  if(side>1 || !players || !out){rt_ret_stdcall(0,9);return;}
  uint32_t data=manager?rd32(g_mem,manager+0x69):0;
  wr32(g_mem,self+0x1b,manager);wr32(g_mem,self+0x1f,data);wr32(g_mem,self+0x23,players);wr32(g_mem,self+0x27,rt_arg(2));

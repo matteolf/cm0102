@@ -3,6 +3,10 @@
 #ifndef BOSMAN_CLUB_TEAMS_H
 #define BOSMAN_CLUB_TEAMS_H
 #include <stdint.h>
+/* Staff assignments share the versioned save suffix but have a separate key
+ * namespace, so a player/coach can have distinct playing and coaching squads. */
+int club_staff_team_move(uint32_t club,uint32_t staff,unsigned team);
+unsigned club_staff_team(uint32_t club,uint32_t staff);
 enum { CLUB_FIRST, CLUB_RESERVES, CLUB_U20, CLUB_U18, CLUB_U16, CLUB_U14, CLUB_TEAMS };
 const char *club_team_name(unsigned team);
 int club_team_age_limit(unsigned team);

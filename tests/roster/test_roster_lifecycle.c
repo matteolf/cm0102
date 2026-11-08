@@ -9,6 +9,7 @@
 Cpu cpu;
 int rt_unwinding;
 static int depth, calls, expect_depth, unwind_after;
+uint32_t historical_capacity_detach_unused(void){return 0;}
 
 void rt_club_roster_freeze(int begin)
 {

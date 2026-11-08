@@ -19,6 +19,10 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_REMEMBER_SETUP] = {"remember_setup", KIND_SWITCH, "on", NULL,
+        "remember_setup = on saves and restores league selection, real players and attribute masking for a matching database and season."},
+    [OPT_LAST_SETUP] = {"last_setup", KIND_TEXT, "", NULL,
+        "last_setup = saved new-game choices. Managed by the league selection screen."},
     [OPT_EXPANDED_SCOUTS] = {"expanded_scouts", KIND_SWITCH, "on", NULL,
         "expanded_scouts = on permits up to 124 club scouts with independent saved assignments. off limits new admissions to seven; existing staff and assignments are retained."},
     [OPT_PRESERVE_STARTING_PLAYERS] = {"preserve_starting_players", KIND_SWITCH, "on", NULL,

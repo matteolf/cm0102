@@ -32,11 +32,12 @@ int main(void)
  for(unsigned i=1000;i>0;i--)assert(club_team_move(7,i,i%6,12));
  assert(club_team_move(8,1,CLUB_FIRST,35));assert(club_team_has_assignments(7));
  assert(club_team_current(8,1,1,35)==CLUB_FIRST);
+ assert(club_staff_team_move(7,1,CLUB_U18));assert(club_staff_team(7,1)==CLUB_U18);assert(club_team_current(7,1,0,12)==1);
  uint32_t n=club_teams_tail_size();uint8_t *p=malloc(n+32);memset(p,0xa5,n+32);
  club_teams_tail_write(p+16);for(unsigned i=0;i<16;i++)assert(p[i]==0xa5 && p[n+16+i]==0xa5);
  uint32_t base;assert(club_teams_tail_split(p+16,n,&base) && base==0);
  club_teams_reset();assert(club_teams_tail_read(p+16,n,base));
- for(unsigned i=1;i<=1000;i++)assert(club_team_current(7,i,0,12)==i%6);
+ for(unsigned i=1;i<=1000;i++)assert(club_team_current(7,i,0,12)==i%6);assert(club_staff_team(7,1)==CLUB_U18);
  uint8_t *q=malloc(n);club_teams_tail_write(q);assert(!memcmp(q,p+16,n));
  p[30]^=1;assert(!club_teams_tail_split(p+16,n,&base));
  assert(club_team_current(7,1,0,12)==1); /* failed parse is not a mutation */

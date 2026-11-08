@@ -39,6 +39,25 @@ void starting_players_capture(void)
         memcpy(p+6,g_mem+s+0x56,8); /* personality attributes */
     }
 }
+/* Once CM has filled unknown values and converted skills to its CA-relative
+ * representation, freeze THAT state. Restoring file bytes after this point
+ * corrupts relative abilities and puts the unresolved zeros back. */
+void starting_players_initialized(void)
+{
+    if(!players || !people || !options_bool(OPT_PRESERVE_STARTING_PLAYERS))return;
+    uint32_t pb=rd32(g_mem,0xae23c4u),sb=rd32(g_mem,0xae23bcu);
+    uint32_t pn=rd32(g_mem,0xae236cu),sn=rd32(g_mem,0xae2364u);
+    for(uint32_t i=0;pb && i<player_count && i<pn;i++) {
+        uint32_t p=pb+i*70;
+        if(!memcmp(players+i*70,g_mem+p,4))memcpy(players+i*70+4,g_mem+p+4,66);
+    }
+    for(uint32_t i=0;sb && i<staff_count && i<sn;i++) {
+        uint8_t *p=people+i*14;uint32_t s=sb+i*110;
+        if(!memcmp(p,g_mem+s,4) && rd32(g_mem,s+0x61)) {
+            memcpy(p+4,g_mem+s+0x22,2);memcpy(p+6,g_mem+s+0x56,8);
+        }
+    }
+}
 void starting_players_restore(void)
 {
     if(!players || !people || !options_bool(OPT_PRESERVE_STARTING_PLAYERS))return;

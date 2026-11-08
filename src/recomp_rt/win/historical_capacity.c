@@ -24,3 +24,16 @@ void historical_capacity_tag(void)
         }
     }
 }
+uint32_t historical_capacity_detach_unused(void)
+{
+    uint32_t staff=rd32(g_mem,0xae23bcu),n=rd32(g_mem,0xae2364u),changed=0;
+    if(!staff || (uint64_t)staff+(uint64_t)n*110>UINT32_MAX)return 0;
+    for(uint32_t i=0;i<n;i++){
+        uint32_t s=staff+i*110;
+        if(rd32(g_mem,s)==i && g_mem[s+0x5f]==6 && g_mem[s+0x6d]==0xbd &&
+           !rd32(g_mem,s+0x39) && !rd32(g_mem,s+0x61) && rd32(g_mem,s+0x69)){
+            wr32(g_mem,s+0x69,0);changed++;
+        }
+    }
+    return changed;
+}

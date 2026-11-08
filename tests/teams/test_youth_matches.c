@@ -24,6 +24,9 @@ int rt_club_roster_match_begin(uint32_t home,uint32_t away){assert(((home==CLUB 
 void rt_club_roster_match_end(void){assert(match_view_on);match_view_on=0;}
 void f_006e0d00(void);void f_006eaea0(void);
 static unsigned initialized;
+static uint32_t assigned_coach_id;
+uint32_t rt_club_coach_data(uint32_t club,uint32_t grow){(void)grow;return club==CLUB?0x35000:0;}
+uint32_t rt_club_coach_capacity(uint32_t club){return club==CLUB?1:0;}
 void o_006eaea0(void){initialized++;rt_ret_stdcall(1,5);}
 void o_006e0d00(void){uint32_t self=cpu.ecx,slot=rt_arg(0);uint32_t a[]={rd32(g_mem,self+0x12),rt_arg(1),rd8(g_mem,self+0x18),slot,rt_arg(2)};Cpu saved=cpu;cpu.ecx=rd32(g_mem,self+0x23)+slot*0x1be;rt_callback(0x6eaea0,5,a);cpu=saved;placements++;rt_ret_stdcall(1,3);}
 static unsigned injury=UINT32_MAX,loan=UINT32_MAX,mode,constructors,steps,destructors,auto_picks;
@@ -122,6 +125,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
  if(fn==0x6dbb80){
   uint32_t self=cpu.ecx,club=rd32(g_mem,self+0x2f),players=rd32(g_mem,self+0x23);unsigned side=rd8(g_mem,self+0x18),count=0;
   assert(rd32(g_mem,self+0x12)==guest_engine && rd32(g_mem,self+0x37)==guest_fixture);
+  if(club==CLUB && youth_context_team(club)==CLUB_U20)assert(rd32(g_mem,self+0x1b)==person(assigned_coach_id));
   assert(rd32(g_mem,self+0x2b)==guest_engine+0x91e2+side*YOUTH_TACTIC_SIZE);
   for(unsigned i=0;i<20;i++){uint32_t q[]={club,i,0};uint32_t p=rt_callback(0x8968f0,3,q);if(p){assert(rd32(g_mem,p)%80>=50);Cpu saved=cpu;cpu.ecx=self;uint32_t args[]={i,p,i};assert(rt_callback(0x6e0d00,3,args)==1);cpu=saved;wr32(g_mem,players+i*0x1beu +0x69,p);count++;}}
   assert(count>=11);team_count++;return 0xa5000000u|count;
@@ -223,6 +227,8 @@ int main(void)
  uint32_t bytes=youth_leagues_tail_size();uint8_t *restored=malloc(bytes);assert(restored);youth_leagues_tail_write(restored);youth_leagues_reset();assert(youth_leagues_tail_read(restored,bytes,0));free(restored);
  away_playable=0;assert(youth_matches_play(&f)==YOUTH_MATCH_WAIT && !constructors);
  youth_matches_day();assert(!constructors);away_playable=1;
+ assigned_coach_id=158;wr32(g_mem,0x35000,person(assigned_coach_id));wr32(g_mem,person(assigned_coach_id)+0x39,CLUB);wr32(g_mem,person(assigned_coach_id)+0x69,0x78000);
+ assert(club_staff_team_move(0,assigned_coach_id,CLUB_U20));
  /* Complete manually selected XIs are used, including players beyond slot 50. */
  for(unsigned side=0;side<2;side++){YouthTactics *s=youth_tactics_get(side,CLUB_U20,1);for(unsigned i=0;i<11;i++)youth_record_put(s->record,2+4*i,side*80+50+i);youth_record_put(s->record,0x52,side*80+51);}
  assert(youth_matches_play(&f)==YOUTH_MATCH_PLAYED && constructors==1 && steps==2 && destructors==1 && !auto_picks && !fallbacks && !promotes);

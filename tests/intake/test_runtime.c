@@ -17,6 +17,7 @@
 /* Isolated intake test: model a playable club with all four categories. */
 unsigned youth_team_for_club(unsigned club,int age){(void)club;return age<14?CLUB_U14:age<16?CLUB_U16:age<18?CLUB_U18:age<20?CLUB_U20:CLUB_RESERVES;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;uint32_t rt_historical_spare=1325,rt_historical_kept;
+void rt_attribute_audit(const char *stage){(void)stage;}
 char win_game_dir[1024];
 #define STAFF_BASE 0x1100000u
 #define PLAYER_BASE 0x1200000u
@@ -37,6 +38,8 @@ int season_game_on(void){return game_on;}
 int season_change_is_creating(void){return 0;}
 int historical_names_prepare(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z){(void)p;(void)r;(void)n;(void)e;(void)z;return 0;}
 void historical_names_after_load(void){}
+int historical_names_prebuild(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z){(void)p;(void)r;(void)n;(void)e;(void)z;return 0;}
+int historical_names_cache_hit(void){return 0;}
 void historical_names_release(void){}
 void f_007a6f10(void);
 void o_007a6f10(void){fallbacks++;rt_ret_stdcall(0xabc,2);}
@@ -54,6 +57,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
   wr32(g_mem,s+0x61,PLAYER_BASE+id*70);g_mem[s+0x5f]=2;wr32(g_mem,s+0x69,0);return 0;
  }
  if(fn==0x538ec0||fn==0x538bc0)return 0;
+ if(fn==0x544380)return 10;
  if(fn==0x7a6f10){
   assert(!historical_intake_regenerating());assert(args[1]==CLUB);
   if(fail_placement)return 0;
@@ -116,7 +120,15 @@ int main(int argc,char **argv)
  for(unsigned i=0;i<3*52;i++)assert(g_mem[prefs+i]==0x5b);
  for(unsigned i=1;i<=5;i++){assert(rd32(g_mem,STAFF_BASE+i*110+0x65)==2+i);wr32(g_mem,STAFF_BASE+i*110+0x61,0);wr32(g_mem,STAFF_BASE+i*110+0x39,0);}
  assert(rd32(g_mem,prefs+3*52)==3&&rd32(g_mem,prefs+3*52+4)==UINT32_MAX);
- historical_capacity_tag();assert(rt_historical_kept==0);for(unsigned i=1;i<=5;i++)assert(g_mem[STAFF_BASE+i*110+0x6d]==0xbd);
+ for(unsigned i=1;i<=5;i++)wr32(g_mem,STAFF_BASE+i*110+0x69,0xdeadbeef);
+ historical_capacity_tag();assert(rt_historical_kept==0);for(unsigned i=1;i<=5;i++){assert(g_mem[STAFF_BASE+i*110+0x6d]==0xbd);assert(rd32(g_mem,STAFF_BASE+i*110+0x69)==0xdeadbeef);}
+ /* Tagging precedes the original extra-NPC generator: keep its backing rows
+  * until generation is finished. Detachment happens in the trim's keep path. */
+ assert(historical_capacity_detach_unused()==5);
+ /* Old saved dormant slots may retain obsolete NPC links. Real players and
+  * employed staff must retain their non-player records. */
+ wr32(g_mem,STAFF_BASE+110+0x69,0xdeadbeef);assert(historical_capacity_detach_unused()==1);
+ assert(!rd32(g_mem,STAFF_BASE+110+0x69));
  historical_intake_after_load();
  if(argc>1&&!strcmp(argv[1],"--unwind")){
   date(2020,182);unwind_regen=1;historical_intake_new_game();assert(rt_unwinding&&!historical_intake_regenerating());assert(rd32(g_mem,REGEN+0x3c)==0x1810000&&rd32(g_mem,REGEN+0x40)==7&&rd32(g_mem,REGEN+0x44)==9);assert(!intake_ledger_count());unlink(path);free(g_mem);puts("PASS unwind preserves original regen pool and does not acknowledge insertion");return 0;

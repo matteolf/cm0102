@@ -136,6 +136,22 @@ int main(void)
     assert(rt_club_roster_data(CLUB, 0) != cached);
     assert(!memcmp(&cpu, &before, sizeof cpu));
     rt_club_roster_reset();
+    /* A stale loan index in live play used to invalidate the whole rebuild:
+     * the squad disappeared after slot 50 and free-agent admission had no free
+     * slot. Keep active players and allow the original join path to grow. */
+    wr32(g_mem, LINKS + 999 * 79, 0);
+    wr32(g_mem, LINKS + 999 * 79 + 4, 1); /* index == used count */
+    assert(rt_club_roster_count(CLUB) == 1000);
+    add(1001);
+    assert(rt_club_roster_count(CLUB) == 1001);
+    rt_club_roster_reset();
+    assert(rt_club_roster_count(CLUB) == 1001);
+    /* In-range but owned by another person is equally non-authoritative. */
+    rt_club_roster_reset();
+    wr32(g_mem, LINKS + 999 * 79 + 4, 0);
+    assert(rt_club_roster_count(CLUB) == 1001);
+    assert(!memcmp(&cpu, &before, sizeof cpu));
+    rt_club_roster_reset();
     free(g_mem);
     puts("runtime roster slots: 1000 members, promotion, removal, rebuild, freeze and CPU preservation passed");
     return 0;

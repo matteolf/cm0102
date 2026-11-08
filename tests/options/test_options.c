@@ -339,6 +339,8 @@ int main(void)
             CHECK(options_set(oid, "  /Users/me/My Saves ") == 1 && !strcmp(options_string(oid), "/Users/me/My Saves"));
         } else if (!strcmp(options_name(oid), "database")) {
             CHECK(options_set(oid, "folder:Mixed Case") == 1 && options_enum(oid) == DATABASE_CUSTOM);
+        } else if (oid == OPT_LAST_SETUP) {
+            CHECK(options_set(oid, "1:2001:setup") == 1);
         } else if (oid == OPT_YOUTH_TEAMS) {
             CHECK(options_set(oid, "2") == 1 && options_enum(oid) == 2);
             CHECK(options_set(oid, "5") == 0);

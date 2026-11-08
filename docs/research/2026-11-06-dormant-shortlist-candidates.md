@@ -1,0 +1,11 @@
+# Reserved historical slots entering AI shortlists
+
+The original shortlist predicate at 0x844300 treats position 15 as non-player staff. Its 0x844464 branch accepts any staff record with a non-null +0x69 non-player backing record and an ID below the last 16 human-manager slots. It does not check staff type or the historical reservation marker. A type-6, marker-0xbd reserved row with no club and no player can therefore pass.
+
+The position-list builder 0x839e60 uses this predicate in both its counting and filling passes. Accepting such a row grows both non-player candidate arrays and, at 0x839fab..0x839fcb, assigns a random nationality when none is present. The initial shortlist stage then sorts these arrays and searches them repeatedly for AI clubs. Hundreds of thousands of reserved rows can consequently become bogus staff candidates, multiplying work far beyond a single linear scan.
+
+At 0x84431a, after the original saves esi, reject only records with all of: staff type 6, historical marker 0xbd, no club and no player. Use the original false-return epilogue. Do not rely on a null nationality because a previous pool build could already have assigned one. Admitted historical players clear the marker and have real player data; genuine staff, players and assigned records retain their existing eligibility. The predicate serves both counting and filling so array sizes stay consistent.
+
+Validation: tests/recomp/test_dormant_shortlists.py compiles the actual generated original and patched predicates, using the original executable's jump table. 480 cases cover all 16 roles, five attribute levels, genuine staff/player records, assigned records and reserved records with or without non-player backing data. The test demonstrates that the original admits dormant rows for role 15 and the patch rejects them. Unaffected cases have identical registers and guest memory, including stack scratch bytes. The earlier 256-case dormant-language regression also passes.
+
+This corrects a candidate-pool bug. No claim is made about measured Windows loading times: the complete database and a runnable Windows game were unavailable here. Test a new game; existing saves may retain already-built candidate pools until the original rebuilds them.

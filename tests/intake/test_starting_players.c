@@ -46,6 +46,15 @@ int main(void)
  assert(g_mem[0x30000+140+4]==99); /* subsequent imported player */
  assert(g_mem[s+0x56]==17 && rd16(g_mem,s+0x22)==11);
  assert(g_mem[s+220+0x56]==88);assert(rd16(g_mem,s+0x12)==1987 && rd16(g_mem,s+0x18)==14);
+ /* Emulate original initialization: unknown skill becomes a concrete value,
+  * a known skill is encoded relative to CA, and missing personality is filled.
+  * A later end-of-creation restore must keep this initialized representation. */
+ g_mem[0x30000+0x1e]=(uint8_t)(int8_t)-30;
+ g_mem[0x30000+0x21]=14;g_mem[s+0x56]=13;
+ starting_players_initialized();
+ g_mem[0x30000+0x1e]=20;g_mem[0x30000+0x21]=0;g_mem[s+0x56]=0;
+ starting_players_restore();
+ assert((int8_t)g_mem[0x30000+0x1e]==-30 && g_mem[0x30000+0x21]==14 && g_mem[s+0x56]==13);
  starting_players_reset();g_mem[0x30004]=19;starting_players_restore();assert(g_mem[0x30004]==19); /* development */
  protect=0;starting_players_capture();g_mem[0x30004]=20;starting_players_restore();assert(g_mem[0x30004]==20);
  invoke(f_00532e00);invoke(f_00533710);assert(fake==1 && shuffled==1);
