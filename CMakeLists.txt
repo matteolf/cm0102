@@ -162,6 +162,10 @@ if(NOT WIN32)
         target_link_options(match_team_hook_test PRIVATE "LINKER:--gc-sections")
     endif()
     add_test(NAME match_team_hook COMMAND match_team_hook_test)
+    add_executable(youth_club_screen_test tests/teams/test_youth_club_screen.c
+        src/recomp_rt/win/youth_club_screen.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c)
+    target_include_directories(youth_club_screen_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME youth_club_screen COMMAND youth_club_screen_test)
     add_executable(start_date_test tests/seasons/test_start_date.c
         src/recomp_rt/win/start_date.c src/recomp_rt/win/start_date_screen.c)
     target_include_directories(start_date_test PRIVATE src/recomp_rt src/recomp_rt/win)

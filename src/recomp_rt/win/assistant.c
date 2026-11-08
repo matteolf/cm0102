@@ -15,6 +15,7 @@
  * (views.c). Another club's squad screen has no Clear Squad button (0x600c90 at 0x458a37), so it gets
  * an Assistant button with Team views only, in the same cell. */
 #include "win.h"
+#include "youth_club_screen.h"
 #include "options.h"
 #include "club_teams_ui.h"
 #include "club_teams.h"
@@ -109,6 +110,7 @@ void club_teams_selector_widget_before(void)
 {
     if(selector_active && rd32(g_mem,cpu.esp)==rt_site_squad_selector_item)
         selector_popup=rt_arg(17);
+    youth_club_selector_prepare();
 }
 static uint32_t under_text(unsigned team)
 {
@@ -116,9 +118,15 @@ static uint32_t under_text(unsigned team)
     if(!at[team])at[team]=rt_alloc_str(club_team_name(team));
     return at[team];
 }
-static void under_items(uint32_t popup,uint32_t club)
+static void under_items(uint32_t popup,uint32_t club,int first_already_present)
 {
     if(!youth_club_playable(club))return;
+    if(youth_club_screen_team(club)){
+        static uint32_t first,reserves;
+        if(!first){first=rt_alloc_str("Prima squadra");reserves=rt_alloc_str("Riserve");}
+        if(!first_already_present)popup_item(popup,first,PICK_ID,8);
+        popup_item(popup,reserves,PICK_ID,9);
+    }
     for(unsigned t=CLUB_U20;t<CLUB_TEAMS && !rt_unwinding;t++)
         if(youth_category_enabled(t))popup_item(popup,under_text(t),PICK_ID,32+t);
 }
@@ -126,7 +134,7 @@ void o_00481ef0(void);
 RT_WRAP(00481ef0, club_under_selector)
 {
     uint32_t club=rt_arg(0), enabled=rt_arg(6), colour=rt_arg(1), ink=rt_arg(2);
-    int extend=club && enabled && node_slot(4)==1 && youth_club_playable(club);
+    int extend=club && enabled && (node_slot(4)==1 || youth_club_screen_team(club)) && youth_club_playable(club);
     selector_popup=UINT32_MAX;selector_active=extend;
     o_00481ef0();selector_active=0;
     if(rt_unwinding || !extend || !options_enum(OPT_YOUTH_TEAMS))return;
@@ -139,7 +147,7 @@ RT_WRAP(00481ef0, club_under_selector)
         if(rt_unwinding)return;
         popup=popup_of(button);
     }
-    under_items(popup,club);
+    under_items(popup,club,selector_popup!=UINT32_MAX);
     if(!rt_unwinding)cpu=result;
 }
 
@@ -164,7 +172,7 @@ RT_WRAP(008040a0, cell_button)
             uint32_t popup = popup_of(button);
             if(options_bool(OPT_SQUAD_VIEWS))popup_item(popup,text(6),PICK_ID,VIEWS_KIND);
             popup_item(popup,text(7),PICK_ID,5);
-            under_items(popup,node_slot(0));
+            under_items(popup,node_slot(0),0);
         }
         o_008040a0();
         return;
@@ -187,7 +195,7 @@ RT_WRAP(008040a0, cell_button)
     popup_item(popup,text(7),PICK_ID,5);
     popup_item(popup,text(8),PICK_ID,6);
     popup_item(popup,text(9),PICK_ID,7);
-    under_items(popup,node_slot(0));
+    under_items(popup,node_slot(0),0);
     cpu.eax = button;
 }
 
@@ -195,7 +203,7 @@ RT_WRAP(008040a0, cell_button)
 RT_WRAP(004671f0, squad_input)
 {
     int16_t w = (int16_t)rt_arg(0);
-    if (w < 0 || node_slot(4) != 1) {
+    if (w < 0) {
         o_004671f0();
         return;
     }
@@ -206,6 +214,9 @@ RT_WRAP(004671f0, squad_input)
     }
     int kind = (int)rd32(g_mem, at + 0x40);
     uint32_t club = node_slot(0), team = node_slot(1);
+    if(node_slot(4)!=1 && !(youth_club_screen_team(club) &&
+       (kind==8||kind==9||(kind>=32+CLUB_U20&&kind<32+CLUB_TEAMS)))){o_004671f0();return;}
+    if(kind==8||kind==9){club_teams_open_category(club,kind==8?CLUB_FIRST:CLUB_RESERVES);if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);return;}
     if(kind>=32+CLUB_U20 && kind<32+CLUB_TEAMS){
         unsigned group=(unsigned)kind-32;
         if(youth_category_enabled(group) && youth_club_playable(club)) {
@@ -225,3 +236,4 @@ RT_WRAP(004671f0, squad_input)
     fprintf(stderr, "recomp: assistant picked %d players (kind %d) for club %#x team %u\n", n, kind, club, team);
     rt_ret_cdecl(REBUILD);
 }
+

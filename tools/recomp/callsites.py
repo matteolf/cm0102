@@ -12,6 +12,7 @@ docs/research/2026-10-13-screen-stack-inventory.md section 6a.
 
 # name: (address of the call, called function)
 CALL_SITES = {
+    "youth_club_tabs": (0x455243, 0x5ED780),
     "manager_reserves_item": (0x75EBB7, 0x55F990),
     # Attribute colours (#19): the label create 0x804100 of an attribute number.
     "profile_value": (0x87AC15, 0x804100),       # player profile, every value cell (0x87a510)
@@ -78,3 +79,4 @@ CALL_SITES = {
 }
 
 SITES = {addr: (name, target) for name, (addr, target) in CALL_SITES.items()}
+

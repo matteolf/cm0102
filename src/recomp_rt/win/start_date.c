@@ -16,24 +16,24 @@ int start_date_days(int year,int month)
 int start_date_valid(int season,const StartDate *d)
 {
     return season>=SEASON_FIRST_YEAR&&season<=SEASON_JUMP_LAST&&d &&
-        (d->year==season || (d->year==season+1&&d->month<=6)) &&
+        d->year==season &&
         d->day>=1&&d->day<=start_date_days(d->year,d->month);
 }
 int start_date_read(int season,StartDate *d)
 {
-    const char *s=options_string(OPT_START_DATE);int next=0;
+    const char *s=options_string(OPT_START_DATE);
     if(!s || !strcmp(s,"auto"))return 0;
-    if(!strncmp(s,"next:",5)){next=1;s+=5;}
+    if(!strncmp(s,"next:",5))return 0; /* unsupported extended run-up: review P2 */
     /* Fixed-width preference is relative to the season, not to today's year. */
     if(strlen(s)!=5||s[2]!='-'||s[0]<'0'||s[0]>'9'||s[1]<'0'||s[1]>'9'||
        s[3]<'0'||s[3]>'9'||s[4]<'0'||s[4]>'9')return 0;
-    *d=(StartDate){season+next,(s[0]-'0')*10+s[1]-'0',(s[3]-'0')*10+s[4]-'0'};
+    *d=(StartDate){season,(s[0]-'0')*10+s[1]-'0',(s[3]-'0')*10+s[4]-'0'};
     return start_date_valid(season,d);
 }
 int start_date_save(int season,const StartDate *d)
 {
     if(!start_date_valid(season,d))return 0;
-    char value[20];snprintf(value,sizeof value,"%s%02d-%02d",d->year>season?"next:":"",d->month,d->day);
+    char value[20];snprintf(value,sizeof value,"%02d-%02d",d->month,d->day);
     return options_set(OPT_START_DATE,value);
 }
 void start_date_text(int season,char *text,size_t room)

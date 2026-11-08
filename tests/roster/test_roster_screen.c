@@ -183,6 +183,8 @@ static void youth_membership(void)
     assert(club_team_move(0,0,CLUB_U20,18));
     assert(club_team_context_push(0,UINT32_MAX,CLUB_U20));
     run();assert(output_count==1);
+    args_saved[12]=DATA;run();assert(!original_calls && output_count==1);
+    args_saved[12]=0;
     club_team_context_pop();
     club_teams_reset();
 }

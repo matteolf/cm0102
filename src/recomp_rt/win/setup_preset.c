@@ -1,9 +1,11 @@
 /* Stable pre-game preferences only; no fixtures, guest pointers or RNG state. */
 #include "win.h"
+#include "start_date.h"
 #include "season.h"
 #include "options.h"
 #include "seasons_zip.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 static int restore_pending;
 static int layout(char digest[65],uint32_t nations[35])
@@ -72,6 +74,18 @@ RT_WRAP(0081dc30, setup_save)
   if(display)id=rd16(g_mem,display+(uint32_t)clicked*0x18cu+0xba966u);
  }
  if(!id)id=rd16(g_mem,0xdd6bdeu);
+ if(start_date_take_confirmation()){
+  /* The picker has returned to Select Leagues. Resume the original keyboard
+   * Next action here, never while the picker is still the active node. */
+  uint32_t sp=cpu.esp,old_arg=rt_arg(0);uint16_t command=rd16(g_mem,0xdd6bdeu);
+  wr32(g_mem,sp+4,UINT32_MAX);wr16(g_mem,0xdd6bdeu,0xfffd);save_setup();o_0081dc30();
+  if(!rt_unwinding){wr32(g_mem,sp+4,old_arg);if(rd16(g_mem,0xdd6bdeu)==0xfffd)wr16(g_mem,0xdd6bdeu,command);}return;
+ }
+ if(!season_game_on()&&id==0xfffdu&&rd32(g_mem,0xae2d04u)&&!getenv("RECOMP_SCRIPT")){
+  wr16(g_mem,0xdd6bdeu,0); /* consume keyboard Next before opening the modal */
+  start_date_screen_confirm(season_start_year());if(!rt_unwinding)rt_ret_cdecl(0xfffffffcu);return;
+ }
  if(id==0xfffdu)save_setup();
  o_0081dc30();
 }
+

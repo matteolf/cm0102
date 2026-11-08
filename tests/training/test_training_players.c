@@ -1,4 +1,5 @@
 #include "rt.h"
+#include "../../src/recomp_rt/win/club_teams.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -77,5 +78,20 @@ int main(void)
 {
  g_mem=calloc(1,0x1000000);assert(g_mem);
  for(unsigned i=0;i<7;i++){const unsigned counts[]={50,51,127,128,255,256,1000};test(counts[i]);}
+ /* An Under editor must filter even when the club has fewer than fifty
+  * players; committing it cannot change the first-team assignments. */
+ test(12);wr32(g_mem,CLUB,7);
+ for(unsigned i=0;i<12;i++){wr16(g_mem,staff(i)+0x18,16);assert(club_team_move(7,i,i%2?CLUB_U18:CLUB_FIRST,16));}
+ assert(club_team_context_push(7,UINT32_MAX,CLUB_U18));
+ rt_training_players_import(EDITOR,MANAGER,CLUB,0);assert(rt_training_players_count(EDITOR)==6);
+ uint32_t data=rt_training_players_data(EDITOR);
+ for(unsigned i=0;i<6;i++){assert(rd32(g_mem,data+i*5)==staff(i*2+1));uint32_t change[]={staff(i*2+1),9};invoke(f_008b0dc0,EDITOR,2,change);}
+ invoke(f_008b0b40,EDITOR,0,NULL);
+ for(unsigned i=0;i<12;i++)assert(rd8(g_mem,ASSIGN+i*6)==(i%2?9:6));
+ club_team_context_pop();assert(club_team_context_push(7,UINT32_MAX,CLUB_U14));
+ rt_training_players_import(EDITOR,MANAGER,CLUB,0);assert(!rt_training_players_count(EDITOR));
+ invoke(f_008b0b40,EDITOR,0,NULL);
+ for(unsigned i=0;i<12;i++)assert(rd8(g_mem,ASSIGN+i*6)==(i%2?9:6));
+ club_team_context_pop();rt_training_players_reset();club_teams_reset();
  free(g_mem);puts("training: full group counts, lists, assignment of every player, canonical commit/reopen and schedule guards passed for 50/51/127/128/255/256/1000 players");
 }

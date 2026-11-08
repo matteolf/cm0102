@@ -28,7 +28,7 @@ uint32_t rt_callback(uint32_t fn,int count,const uint32_t *a)
         int day=(int)a[0]-1;for(unsigned m=1;m<=a[1];m++)day+=start_date_days(a[2],m);
         wr16(g_mem,0xdd6ec8,day);wr16(g_mem,0xdd6eca,a[2]);wr32(g_mem,0xdd6ecc,start_date_days(a[2],2)==29);
     }else if(fn==0x803fd0){assert(count==11&&strlen(win_str(a[9]))<=255);}
-    else if(fn==0x5ed300){assert(count==11&&(a[7]==6||a[7]==3));}
+    else if(fn==0x5ed300){assert(count==11&&(a[7]==4||a[7]==3));}
     else assert(fn==0x7fe600||fn==0x41c0d0||fn==0x803f30||fn==0x75db00||fn==0x803f80||fn==0x5edcc0||fn==0x7615d0||fn==0x7643d0);
     memset(&cpu,0xc3,sizeof cpu);return 1;
 }
@@ -50,10 +50,12 @@ int main(void)
     assert(start_date_read(2026,&d)&&d.year==2026); /* season changes preserve day/month */
     assert(!start_date_valid(2001,&(StartDate){2000,5,1}));
     assert(!start_date_valid(2001,&(StartDate){2002,7,1}));
+    assert(!start_date_valid(2001,&(StartDate){2002,6,30}));
     assert(!start_date_valid(2001,&(StartDate){2001,2,29}));
-    assert(start_date_save(2003,&(StartDate){2004,2,29}));assert(start_date_read(2003,&d)&&d.year==2004);
-    assert(!start_date_read(2004,&d)); /* same preference cannot invent 29 February 2005 */
-    const char *bad[]={"2026-05-01","13-01","02-30","00-01","05-00","next:07-01","5-01","05-01junk"};
+    assert(!start_date_save(2003,&(StartDate){2004,2,29}));
+    assert(start_date_save(2004,&(StartDate){2004,2,29}));assert(start_date_read(2004,&d)&&d.year==2004);
+    assert(!start_date_read(2005,&d)); /* same preference cannot invent 29 February 2005 */
+    const char *bad[]={"2026-05-01","13-01","02-30","00-01","05-00","next:06-30","next:01-01","next:07-01","5-01","05-01junk"};
     for(unsigned i=0;i<sizeof bad/sizeof *bad;i++){strcpy(preference,bad[i]);assert(!start_date_read(2001,&d));}
     strcpy(preference,"05-01");reset();f_00830520();
     assert(original_calls==1&&date_calls==0&&rd16(g_mem,0xdd6ec8)==209);
@@ -73,5 +75,7 @@ int main(void)
     press(0x7da1);assert(!strcmp(preference,"05-01"));press(0x7da8);assert(!strcmp(preference,"05-01"));
     start_date_screen_open(2001);press(0x7da1);press(0x7da6);assert(!strcmp(preference,"05-02"));
     start_date_screen_open(2001);press(0x7da7);assert(!strcmp(preference,"auto"));
+    start_date_screen_confirm(2001);assert(!start_date_take_confirmation());press(0x7da8);assert(!start_date_take_confirmation());
+    start_date_screen_confirm(2001);press(0x7da7);assert(start_date_take_confirmation()&&!start_date_take_confirmation());
     free(g_mem);puts("Start date: May target, original delegation/ABI, leap dates, bounds, live-game guard, UI draft/apply/cancel and auto passed");
 }
