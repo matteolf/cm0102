@@ -15,6 +15,7 @@
 #include "options.h"
 #include "winscale.h"
 #include "club_teams_ui.h"
+#include "player_actions.h"
 
 #include <SDL.h>
 #include <ctype.h>
@@ -118,10 +119,12 @@ void o_005e5ad0(void);
  * owner). */
 RT_WRAP(0055fba0, area_create)
 {
+    int actions_area=player_actions_area_before();
     columns_area_before();
     scale_rect_args(0);
     groups_area_before();
     o_0055fba0();
+    player_actions_area_after(actions_area);
     columns_area_after((int16_t)cpu.eax, rt_unwinding);
 }
 
@@ -367,3 +370,4 @@ static void progress_box_draw(uint32_t text, uint32_t step, uint32_t total)
     CALL(0x5e2eb0u, sx(100), sy(555), sxe(790), sye(590));                       /* flip */
     rt_ret_cdecl(1);
 }
+

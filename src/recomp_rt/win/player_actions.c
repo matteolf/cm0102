@@ -1,0 +1,204 @@
+/* Right-click reuses an original profile node and its original Actions widgets
+ * and input handler. Only the native popup is drawn over the previous screen;
+ * no contract/transfer/scout command is reimplemented or granted extra rights. */
+#include "win.h"
+#include "player_actions.h"
+#include "player_visibility.h"
+#include "club_teams.h"
+#include "youth_runtime.h"
+#include "youth_settings.h"
+#include "youth_leagues_runtime.h"
+#include <stdlib.h>
+#define S 0xb74450u
+#define MOVE_ID 0x7dc9u
+#define OPEN_ID 0x7dc8u
+#define NO_POPUP UINT32_MAX
+#define AREA_SIZE 0xbf1u
+#define WIDGET_SIZE 0x18cu
+extern const uint32_t rt_site_main_poll,rt_site_profile_background;
+typedef struct {
+    uint32_t node,person,popup,button,pixels,size,pitch,height;
+    int x,y,overlay,show;
+    unsigned char *background;
+} Context;
+static Context contexts[16],*building;
+static uint32_t root_popup,root_button,pending,saved_hook,saved_id;
+static unsigned pending_channel;
+static uint32_t labels[CLUB_TEAMS],move_label;
+static unsigned channel(void){return (uint16_t)rd16(g_mem,S+0x382a);}
+static uint32_t top(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7e2+c*0x300):0;}
+static uint32_t display(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7fc+c*0x300):0;}
+static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
+{Cpu saved=cpu;cpu.ecx=self;uint32_t v=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return v;}
+static uint32_t slot(unsigned i){return call(0x7ff010,S,1,&i);}
+static Context *context(void)
+{unsigned ch=channel();if(ch>=16)return NULL;Context *c=contexts+ch;return c->overlay&&c->node==top()?c:NULL;}
+static void discard(Context *c){free(c->background);*c=(Context){0};}
+static int player(uint32_t p)
+{return p>=0x10000u&&p<0xfff00000u&&rd32(g_mem,p)<rd32(g_mem,0xae2364u)&&rd32(g_mem,p+0x61)&&player_is_visible(p);}
+static uint32_t widget(uint32_t d,unsigned i){return d+0xba95eu+8+i*WIDGET_SIZE;}
+static uint32_t area(uint32_t d,unsigned i){return d+4+i*AREA_SIZE;}
+static int inside(uint32_t w,int x,int y)
+{return x>=(int32_t)rd32(g_mem,w+8)&&x<=(int32_t)rd32(g_mem,w+0x10)&&y>=(int32_t)rd32(g_mem,w+0xc)&&y<=(int32_t)rd32(g_mem,w+0x14);}
+static int visible_widget(uint32_t d,unsigned index,int x,int y)
+{
+    uint32_t w=widget(d,index);unsigned parent=rd16(g_mem,w+0x72);
+    if(parent==0xffffu){
+        unsigned n=rd16(g_mem,d+0x12f4f8u);
+        for(unsigned i=0;i<n&&i<1200;i++)if(rd16(g_mem,d+0x12eb96u+i*2)==index)return 1;
+        return 0;
+    }
+    if(parent>=rd16(g_mem,d+0x12e99eu))return 0;
+    uint32_t a=area(d,parent),flags=rd32(g_mem,a+0x18);
+    if((flags&0x80000u)||((flags&0x100u)&&!rd32(g_mem,a+0xbe9)))return 0;
+    unsigned n=rd16(g_mem,d+0x12f4f6u);int listed=0;
+    for(unsigned i=0;i<n&&i<250;i++)if(rd16(g_mem,d+0x12e9a2u+i*2)==parent){listed=1;break;}
+    return listed&&x>=(int32_t)rd32(g_mem,a)&&x<=(int32_t)rd32(g_mem,a+8)&&y>=(int32_t)rd32(g_mem,a+4)&&y<=(int32_t)rd32(g_mem,a+0xc);
+}
+static int capture(Context *c)
+{
+    uint32_t s=rd32(g_mem,0xaebde4u);if(!s)return 0;
+    c->pixels=rd32(g_mem,s+0x14);c->pitch=rd32(g_mem,s+0x10);c->height=rd32(g_mem,s+0xc);
+    uint64_t n=(uint64_t)c->pitch*c->height;
+    if(!c->pixels||!n||n>128u*1024u*1024u||(uint64_t)c->pixels+n>UINT32_MAX)return 0;
+    c->background=malloc((size_t)n);if(!c->background)return 0;
+    c->size=(uint32_t)n;memcpy(c->background,g_mem+c->pixels,c->size);return 1;
+}
+static void restore(Context *c)
+{
+    uint32_t s=rd32(g_mem,0xaebde4u);
+    if(s&&rd32(g_mem,s+0x14)==c->pixels&&rd32(g_mem,s+0x10)==c->pitch&&rd32(g_mem,s+0xc)==c->height)
+        memcpy(g_mem+c->pixels,c->background,c->size);
+}
+static void open_hook(void)
+{
+    wr32(g_mem,S+0x37ee,saved_hook);wr32(g_mem,S+0x37f2,saved_id);wr16(g_mem,0xdd6bdeu,0);
+    unsigned ch=channel();if(ch!=pending_channel||!player(pending)){rt_ret_cdecl(0);return;}
+    Context *c=contexts+ch;discard(c);c->person=pending;c->x=(int32_t)rd32(g_mem,0xb67a20u);c->y=(int32_t)rd32(g_mem,0xb67a14u);
+    int snap=capture(c);uint32_t before=top(),args[]={pending,1,1,0,0};call(0x8702a0u,0,5,args);
+    if(rt_unwinding){discard(c);return;}
+    if(top()!=before&&snap){c->node=top();c->overlay=1;}else discard(c);
+    rt_ret_cdecl(0);
+}
+int player_actions_before_poll(uint32_t ret,uint32_t d)
+{
+    if(ret!=rt_site_main_poll||d!=display()||!d||context()||!rd32(g_mem,0xb67a38u)||!rd32(g_mem,0xb67a1cu)||rd32(g_mem,d)!=0)return 0;
+    int x=(int32_t)rd32(g_mem,0xb67a20u),y=(int32_t)rd32(g_mem,0xb67a14u);
+    unsigned count=rd16(g_mem,d+0x12e9a0u);if(count>1200)count=1200;
+    for(unsigned j=count;j>0;j--){uint32_t w=widget(d,j-1),id=rd16(g_mem,w);
+        if(id!=0x7d7&&id!=0x7d8&&!(id>=0x7da&&id<=0x7dd)&&id!=0x7e7)continue;
+        uint32_t person=rd32(g_mem,w+0x40);
+        if(!(rd32(g_mem,w+4)&2)||!inside(w,x,y)||!visible_widget(d,j-1,x,y)||!player(person))continue;
+        pending=person;pending_channel=channel();saved_hook=rd32(g_mem,S+0x37ee);saved_id=rd32(g_mem,S+0x37f2);
+        wr32(g_mem,S+0x37ee,rt_host_fn("player_actions_open",open_hook));wr32(g_mem,S+0x37f2,OPEN_ID);wr16(g_mem,0xdd6bdeu,OPEN_ID);
+        /* Consume this right click so it cannot become the original Back. */
+        wr32(g_mem,0xb67a38u,0);wr32(g_mem,0xb67a1cu,0);return 1;
+    }
+    return 0;
+}
+/* Capture the original top-right Actions popup, independent of language or
+ * which native commands ownership/contract state make available. */
+int player_actions_area_before(void)
+{
+    uint32_t ret=rd32(g_mem,cpu.esp);if(!building||ret<0x870700u||ret>=0x87a510u||rt_arg(8)!=0x130u||rt_arg(10)>=1200)return 0;
+    uint32_t w=widget(display(),rt_arg(10));
+    return rd32(g_mem,w+8)>=rt_screen_w*4/5&&rd32(g_mem,w+0xc)<rt_screen_h/20;
+}
+void player_actions_area_after(int candidate)
+{if(candidate&&!rt_unwinding){root_popup=(uint16_t)cpu.eax;root_button=rd16(g_mem,area(display(),root_popup)+0x20e);}}
+static uint32_t item(uint32_t popup,uint32_t label,uint32_t id,uint32_t data)
+{
+    uint32_t a[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),label,0,id,data,popup};
+    return call(0x55f990u,display(),18,a);
+}
+static void destinations(uint32_t person,uint32_t popup)
+{
+    uint32_t club=person?rd32(g_mem,person+0x39):0;if(!club||!player(person))return;
+    uint32_t owner[]={club,0,1};if(!call(0x600c90u,0,3,owner)||rt_unwinding)return;
+    if(!move_label)move_label=rt_alloc_str("Sposta nella squadra");
+    uint32_t button=UINT32_MAX;
+    /* The original Area supports 30 items. In a full menu turn its existing
+     * first/reserve toggle into the explicit-destination submenu, keeping all
+     * other original commands instead of overflowing or dropping one. */
+    if(rd8(g_mem,area(display(),popup)+0xbab)>=30){
+        unsigned n=rd16(g_mem,display()+0x12e9a0u);
+        for(unsigned i=0;i<n&&i<1200;i++){uint32_t w=widget(display(),i);
+            if(rd16(g_mem,w)==3&&rd16(g_mem,w+0x72)==popup){
+                button=i;wr32(g_mem,w,0);wr32(g_mem,w+0x40,0);
+                snprintf(win_str(w+0x78),256,"%s",win_str(move_label));break;
+            }
+        }
+        if(button==UINT32_MAX){fprintf(stderr,"recomp: player Actions menu full; no native squad toggle found\n");return;}
+    }else button=item(popup,move_label,0,0);
+    if(rt_unwinding||button>=1200)return;
+    uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};uint32_t sub=call(0x55fba0u,display(),11,a);
+    int age=(int16_t)rd16(g_mem,person+0x18);
+    for(unsigned t=0;t<CLUB_TEAMS&&!rt_unwinding;t++)if(youth_category_enabled(t)&&club_team_eligible(t,age)&&(t<CLUB_U20||youth_club_playable(club))){
+        if(!labels[t])labels[t]=rt_alloc_str(t==CLUB_FIRST?"Prima squadra":t==CLUB_RESERVES?"Riserve":club_team_name(t));
+        item(sub,labels[t],MOVE_ID,t);
+    }
+}
+void o_00870700(void);
+RT_WRAP(00870700, player_actions_profile_build)
+{
+    Context marker={0};Context *c=context(),*old=building;building=c?c:&marker;root_popup=NO_POPUP;root_button=NO_POPUP;
+    o_00870700();if(rt_unwinding){building=old;return;}
+    Cpu result=cpu;uint32_t popup=root_popup,button=root_button;
+    if(popup!=NO_POPUP)destinations(slot(0),popup);
+    building=old;if(rt_unwinding)return;
+    if(c&&popup!=NO_POPUP&&button<1200){
+        restore(c);uint32_t d=display();c->popup=popup;c->button=button;
+        /* Keep native popup areas and their item widgets; remove the profile's
+         * ordinary areas/buttons from drawing and hit testing of this overlay. */
+        unsigned n=rd16(g_mem,d+0x12f4f6u),kept=0;
+        for(unsigned i=0;i<n;i++){unsigned id=rd16(g_mem,d+0x12e9a2u+i*2);if(rd32(g_mem,area(d,id)+0x18)&0x100u)wr16(g_mem,d+0x12e9a2u+kept++*2,(uint16_t)id);}
+        wr16(g_mem,d+0x12f4f6u,(uint16_t)kept);wr16(g_mem,d+0x12f4f8u,0);
+        uint32_t w=widget(d,button);wr32(g_mem,w+8,c->x);wr32(g_mem,w+0x10,c->x+1);wr32(g_mem,w+0xc,c->y);wr32(g_mem,w+0x14,c->y+1);
+        c->show=1;
+    }else if(c)discard(c); /* unsupported profile: retain its normal native view */
+    if(!rt_unwinding)cpu=result;
+}
+/* Display::draw_screen first resets every popup. Open the context menu only
+ * AFTER that original pass, exactly as a normal mouse-open does. */
+void o_0055f300(void);
+RT_WRAP(0055f300, player_actions_context_draw)
+{
+    uint32_t d=cpu.ecx;o_0055f300();if(rt_unwinding)return;
+    Context *c=context();if(c&&c->show&&d==display()){
+        Cpu result=cpu;c->show=0;call(0x402d10u,area(d,c->popup),0,NULL);
+        if(!rt_unwinding){wr32(g_mem,d,1);wr16(g_mem,d+0x12f52du,(uint16_t)c->popup);cpu=result;}
+    }
+}
+void o_005e3fd0(void);
+RT_WRAP(005e3fd0, player_actions_overlay_background)
+{
+    /* Suppress only Display::draw_screen's background image, keeping the
+     * underlying roster pixels and the native popup's own images intact. */
+    if(context()&&rd32(g_mem,cpu.esp)==rt_site_profile_background){rt_ret_cdecl(0);return;}
+    o_005e3fd0();
+}
+void o_00888260(void);
+RT_WRAP(00888260, player_actions_profile_input)
+{
+    Context *c=context();uint32_t d=display();int w=(int16_t)rt_arg(0);
+    uint32_t id=w>=0&&w<1200?rd16(g_mem,widget(d,(unsigned)w)):0;
+    if(id==MOVE_ID){uint32_t person=slot(0),team=rd32(g_mem,widget(d,(unsigned)w)+0x40),club=person?rd32(g_mem,person+0x39):0;
+        int ok=team<CLUB_TEAMS&&(team<CLUB_U20||youth_club_playable(club))&&club_team_move_guest(club,person,team);
+        if(rt_unwinding)return;
+        fprintf(stderr,"recomp: player squad move: staff=%u team=%u %s\n",person?rd32(g_mem,person):UINT32_MAX,team,ok?"accepted":"rejected");
+        if(c)discard(c);rt_ret_cdecl(c?0xfffffffeu:0xfffffff5u);return;
+    }
+    if(c&&w<0&&rd32(g_mem,d)==0){discard(c);rt_ret_cdecl(0xfffffffeu);return;}
+    int action=c&&w>=0&&id; /* native popup command, not its submenu opener */
+    uint32_t old_node=top();o_00888260();if(rt_unwinding)return;
+    if(action&&c){uint32_t result=cpu.eax;discard(c);
+        /* A native action may await a confirmation/scout response in profile
+         * slots even without pushing another screen. Keep its real parent and
+         * original return code; rebuild a plain zero-result profile so hidden
+         * overlay controls cannot remain as invisible hit targets. */
+        if(top()==old_node&&result==0)cpu.eax=0xfffffff5u;
+    }
+}
+void o_0088b8a0(void);
+RT_WRAP(0088b8a0, player_actions_profile_leave)
+{Context *c=context();if(c)discard(c);o_0088b8a0();}
