@@ -19,6 +19,8 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_START_DATE] = {"start_date", KIND_TEXT, "auto", NULL,
+        "start_date = auto uses the league date. MM-DD chooses that date in the selected season year; next:MM-DD chooses January-June of the following year. Set through Choose Season > Data iniziale. New games only."},
     [OPT_REMEMBER_SETUP] = {"remember_setup", KIND_SWITCH, "on", NULL,
         "remember_setup = on saves and restores league selection, real players and attribute masking for a matching database and season."},
     [OPT_LAST_SETUP] = {"last_setup", KIND_TEXT, "", NULL,
@@ -475,3 +477,4 @@ const char *options_name(OptionId id)
 {
     return id < OPT_COUNT ? defs[id].name : "";
 }
+

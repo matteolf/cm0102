@@ -45,6 +45,7 @@
 #include "season.h"
 #include "seasons_db.h"
 #include "season_screen.h"
+#include "start_date.h"
 #include "../host.h"
 
 #include <SDL.h>
@@ -89,6 +90,7 @@
 #define FOLDER_ID 0x7d43u           /* the next Custom folder */
 #define CUSTOM_YEAR_ID 0x7d44u      /* data: 0 an earlier season, 1 a later one */
 #define LINK_ID 0x7d45u
+#define DATE_ID 0x7d48u
 #define BACK_ID 0x7d47u             /* Back: the screen goes back to Setup Game */
 #define REBUILD 0xfffffff5u         /* -0xb */
 #define GO_BACK 0xfffffffeu         /* -2: the result of Back (0x762c97) */
@@ -727,7 +729,7 @@ static void details_of(int sel, Details *d)
         else if (s->status == SEASONS_MISSING) d->row_note = "This database is not in this game folder.";
         d->row_rgb = pale_rgb;
     }
-    snprintf(d->start, sizeof d->start, "Starts July %d", d->year);
+    start_date_text(d->year, d->start, sizeof d->start);
     snprintf(d->europe, sizeof d->europe, "%s", europe_text(d->year));
     if (state == 1) {
         static char unpack[120];
@@ -948,8 +950,9 @@ static void season_build(void)
     const char *more = "More versions of each season are on the Update Team's forum.", *open = "Open champman0102.co.uk";
     uint32_t lf = L->text_fonts[0];
     int link_w = text_w(lf, open) + 24;
-    plabel(L->left + 4, L->link_y, L->right - link_w - 8, L->link_y + L->link_h, 1,
-           fit_font(L->text_fonts, 2, more, L->right - link_w - 12 - L->left), pale_rgb, more);
+    (void)more;
+    pbutton(L->left + 4, L->link_y, L->right - link_w - 8, L->link_y + L->link_h,
+            lf, "Data iniziale...", DATE_ID, 0, sel >= 0);
     pbutton(L->right - link_w, L->link_y, L->right, L->link_y + L->link_h, lf, open, LINK_ID, 0, 1);
 
     /* Back, and the yellow Start button of the chosen season. */
@@ -1093,6 +1096,10 @@ static void season_input(void)
             int year = (int)node_slot(3) + (data ? 1 : -1);
             if (year >= SEASONS_FIRST && year < SEASONS_FIRST + SEASONS_COUNT) set_slot(3, (uint32_t)year);
             r = REBUILD;
+        } else if (id == DATE_ID) {
+            int sel=(int)node_slot(0)-1;Details chosen;memset(&chosen,0,sizeof chosen);
+            if(sel>=0&&sel<TILES){details_of(sel,&chosen);start_date_screen_open(chosen.year);}
+            r=0;
         } else if (id == LINK_ID) {
             fprintf(stderr, "recomp: choose season: open %s\n", LINK_URL);
             handled_press = win_press_count();  /* one press opens one page: a held button repeats */

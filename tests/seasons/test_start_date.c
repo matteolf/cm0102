@@ -1,0 +1,69 @@
+#include "win.h"
+#include "options.h"
+#include "start_date.h"
+#include <assert.h>
+#include <stdlib.h>
+Cpu cpu;uint8_t *g_mem;int rt_unwinding;
+static int creating=1,game,year=2001,original_calls,date_calls,fail_date;
+static char preference[40]="auto";
+static RtFn build,input;
+enum {STACK=0x10000,SCRATCH=0x100000,WIDGETS=0xb77c94+0xba95e};
+const char *options_string(OptionId id){assert(id==OPT_START_DATE);return preference;}
+int options_set(OptionId id,const char *s){assert(id==OPT_START_DATE);snprintf(preference,sizeof preference,"%s",s);return 1;}
+int season_start_year(void){return year;}
+int season_game_on(void){return game;}
+int season_last_start_year(void){return 2099;}
+int season_change_is_creating(void){return creating;}
+uint32_t win_static_alloc(uint32_t size){assert(size==600+9*0xd4);return SCRATCH;}
+uint32_t rt_host_fn(const char *name,RtFn fn)
+{if(!strcmp(name,"start_date_build"))build=fn;else{assert(!strcmp(name,"start_date_input"));input=fn;}return 0x63000000;}
+uint32_t rt_callback(uint32_t fn,int count,const uint32_t *a)
+{
+    if(fn==0x54a130){
+        assert(cpu.ecx==0xdd6ec8&&count==4&&a[3]==UINT32_MAX);date_calls++;
+        if(fail_date){rt_unwinding=1;cpu.eax=0xdead;return 0;}
+        int day=(int)a[0]-1;for(unsigned m=1;m<=a[1];m++)day+=start_date_days(a[2],m);
+        wr16(g_mem,0xdd6ec8,day);wr16(g_mem,0xdd6eca,a[2]);wr32(g_mem,0xdd6ecc,start_date_days(a[2],2)==29);
+    }else if(fn==0x803fd0){assert(count==11&&strlen(win_str(a[9]))<=255);}
+    else if(fn==0x5ed300){assert(count==11&&(a[7]==6||a[7]==3));}
+    else assert(fn==0x7fe600||fn==0x41c0d0||fn==0x803f30||fn==0x75db00||fn==0x803f80||fn==0x5edcc0||fn==0x7615d0||fn==0x7643d0);
+    memset(&cpu,0xc3,sizeof cpu);return 1;
+}
+void o_00830520(void)
+{
+    original_calls++;wr16(g_mem,0xdd6ec8,209);wr16(g_mem,0xdd6eca,year);rt_ret_cdecl(1);
+}
+void f_00830520(void);
+static void reset(void)
+{cpu=(Cpu){.eax=17,.ebx=31,.ecx=23,.esp=STACK};wr32(g_mem,STACK,0x40000000);}
+static void press(unsigned id)
+{reset();wr32(g_mem,STACK+4,7);wr16(g_mem,WIDGETS+7*0x18c+8,id);input();assert(cpu.ebx==31&&cpu.esp==STACK+4);}
+int main(void)
+{
+    g_mem=calloc(1,0xe00000);assert(g_mem);StartDate d;
+    assert(!start_date_read(2001,&d));
+    d=(StartDate){2001,5,1};assert(start_date_save(2001,&d));assert(!strcmp(preference,"05-01"));
+    assert(start_date_read(2001,&d)&&d.year==2001&&d.month==5&&d.day==1);
+    assert(start_date_read(2026,&d)&&d.year==2026); /* season changes preserve day/month */
+    assert(!start_date_valid(2001,&(StartDate){2000,5,1}));
+    assert(!start_date_valid(2001,&(StartDate){2002,7,1}));
+    assert(!start_date_valid(2001,&(StartDate){2001,2,29}));
+    assert(start_date_save(2003,&(StartDate){2004,2,29}));assert(start_date_read(2003,&d)&&d.year==2004);
+    assert(!start_date_read(2004,&d)); /* same preference cannot invent 29 February 2005 */
+    const char *bad[]={"2026-05-01","13-01","02-30","00-01","05-00","next:07-01","5-01","05-01junk"};
+    for(unsigned i=0;i<sizeof bad/sizeof *bad;i++){strcpy(preference,bad[i]);assert(!start_date_read(2001,&d));}
+    strcpy(preference,"05-01");reset();f_00830520();
+    assert(original_calls==1&&date_calls==1&&rd16(g_mem,0xdd6ec8)==120&&rd16(g_mem,0xdd6eca)==2001);
+    assert(cpu.eax==1&&cpu.ecx==23&&cpu.ebx==31&&cpu.esp==STACK+4);
+    assert(!rd16(g_mem,0xae2c90)); /* original simulation starts from January, no rewind */
+    strcpy(preference,"auto");reset();f_00830520();assert(date_calls==1&&rd16(g_mem,0xdd6ec8)==209);
+    strcpy(preference,"05-01");creating=0;reset();f_00830520();assert(date_calls==1);
+    creating=1;game=1;reset();f_00830520();assert(date_calls==1);game=0;
+    fail_date=1;reset();f_00830520();assert(rt_unwinding&&cpu.eax==0xdead);fail_date=0;rt_unwinding=0;
+    /* Draft edits/cancel cannot change settings. Apply and automatic can. */
+    start_date_screen_open(2001);assert(build&&input);reset();build();assert(cpu.ecx==23&&cpu.esp==STACK+4);
+    press(0x7da1);assert(!strcmp(preference,"05-01"));press(0x7da8);assert(!strcmp(preference,"05-01"));
+    start_date_screen_open(2001);press(0x7da1);press(0x7da6);assert(!strcmp(preference,"05-02"));
+    start_date_screen_open(2001);press(0x7da7);assert(!strcmp(preference,"auto"));
+    free(g_mem);puts("Start date: May target, original delegation/ABI, leap dates, bounds, live-game guard, UI draft/apply/cancel and auto passed");
+}

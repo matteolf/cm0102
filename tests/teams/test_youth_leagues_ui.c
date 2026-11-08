@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 static int creating,categories=4;
+int season_start_year(void){return 2026;}
 int season_change_is_creating(void){return creating;}
 int options_bool(OptionId id){(void)id;return 1;}
 int options_enum(OptionId id){(void)id;return categories;}
@@ -48,7 +49,9 @@ int main(void)
  assert(youth_team_for_club(CLUBS,13)==CLUB_U14);
  g_mem[NATIONS+0x11c]=1;assert(!youth_club_playable(CLUBS));assert(youth_team_for_club(CLUBS,13)==CLUB_RESERVES);g_mem[NATIONS+0x11c]=2;
  assert(youth_team_for_club(CLUBS+18*0x245,13)==CLUB_RESERVES);
- assert(youth_leagues_sync() && youth_leagues_count()==3 && youth_league_find(18)==YOUTH_NO_GROUP);
+ wr16(g_mem,0xae2c90,120); /* 1 May: prepare 2026/27, never 2025/26. */
+ assert(youth_leagues_sync() && youth_leagues_season()==2026 && youth_leagues_count()==3 && youth_league_find(18)==YOUTH_NO_GROUP);
+ wr16(g_mem,0xae2c90,181);
  assert(!youth_leagues_ui_build(CLUBS,CLUB_U20,0,100));
  assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==12 && names==24 && buttons==1);
  slots[14]=1;names=dates=buttons=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==4 && names==8 && buttons==1);

@@ -162,6 +162,10 @@ if(NOT WIN32)
         target_link_options(match_team_hook_test PRIVATE "LINKER:--gc-sections")
     endif()
     add_test(NAME match_team_hook COMMAND match_team_hook_test)
+    add_executable(start_date_test tests/seasons/test_start_date.c
+        src/recomp_rt/win/start_date.c src/recomp_rt/win/start_date_screen.c)
+    target_include_directories(start_date_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME start_date COMMAND start_date_test)
     add_executable(youth_leagues_ui_test tests/teams/test_youth_leagues_ui.c
         src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_leagues_runtime.c
         src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c)
@@ -722,3 +726,4 @@ if(APPLE AND TARGET cm0102_recomp)
         COMMENT "Checking the Mac download"
         VERBATIM USES_TERMINAL)
 endif()
+
