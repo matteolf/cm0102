@@ -1,0 +1,24 @@
+[
+  {
+    "name": "3.9.60",
+    "season": 2001,
+    "snapshot": "2001-07-01",
+    "birth_shift": 0,
+    "history_shift": 0,
+    "club_size": 6146980,
+    "staff_size": 30150534,
+    "club_sha": "280f19b43c72e57446360c3a93dd3cdee1bb7b50eca058565b754dded623c178",
+    "staff_sha": "eaf0c40525cf0d5ff1985f41a9bab118e91857c9d6944a8e41d1c809031b54fd"
+  },
+  {
+    "name": "October 2026",
+    "season": 2026,
+    "snapshot": "2026-10-01",
+    "birth_shift": 25,
+    "history_shift": 25,
+    "club_size": 7476308,
+    "staff_size": 40551418,
+    "club_sha": "95ba9ed63e0683465f13b7fa2d3203aedcebc07f3cb64973036f594051c3546e",
+    "staff_sha": "d31bcf7ef0589e6ab2b67e28c18d789b9c3e9e35f90db31577a2270a444a9c13"
+  }
+]

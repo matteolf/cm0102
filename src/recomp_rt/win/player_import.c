@@ -5,6 +5,7 @@
 #include "seasons_zip.h"
 #include "seasons_db.h"
 #include "season_dates.h"
+#include "player_import_sources.h"
 #include "../host.h"
 #include <ctype.h>
 #include <errno.h>
@@ -236,7 +237,12 @@ static const SeasonKnownDb *known(const Database *d)
  seasons_sha_init(&sha);seasons_sha_update(&sha,d->files[1].p,d->files[1].n);seasons_sha_hex(&sha,staff);
  for(int i=0;i<seasons_known_count;i++){const SeasonKnownDb *k=seasons_known_dbs+i;
   if(k->role!=SEASONS_ROLE_NOT_SEASON&&k->club_size==d->files[2].n&&k->staff_size==d->files[1].n&&!strcmp(k->club_sha256,club)&&!strcmp(k->staff_sha256,staff))return k;
- }return NULL;
+ }
+ for(unsigned i=0;i<sizeof player_import_sources/sizeof *player_import_sources;i++){
+  const SeasonKnownDb *k=&player_import_sources[i].database;
+  if(k->club_size==d->files[2].n&&k->staff_size==d->files[1].n&&!strcmp(k->club_sha256,club)&&!strcmp(k->staff_sha256,staff))return k;
+ }
+ return NULL;
 }
 static uint32_t snapshot(const SeasonKnownDb *k)
 {
@@ -297,9 +303,12 @@ static void merge_person(Person *a,const Person *b)
 }
 static int add_database(Catalog *c,const Database *d,char *err,size_t room)
 {
- const SeasonKnownDb *k=known(d);if(!k){message(err,room,"Database non riconosciuto: le correzioni delle date non sono disponibili.");return 0;}
+ const SeasonKnownDb *k=known(d);if(!k){message(err,room,"Database valido ma versione non ancora censita (club.dat: %llu byte, staff.dat: %llu byte). Nessuna data e stata modificata.",(unsigned long long)d->files[2].n,(unsigned long long)d->files[1].n);return 0;}
  const SeasonDateShifts *sh=NULL;for(int i=0;i<season_date_shifts_count;i++)if(!strcmp(season_date_shifts[i].name,k->name)){sh=season_date_shifts+i;break;}
+ for(unsigned i=0;i<sizeof player_import_sources/sizeof *player_import_sources;i++)
+  if(k==&player_import_sources[i].database){sh=&player_import_sources[i].dates;break;}
  uint32_t date=snapshot(k);if(!sh||!date){message(err,room,"Metadati mancanti per %s.",k->name);return 0;}
+ fprintf(stderr,"recomp: player import: recognized %s; staff format %u bytes; birth shift %+d; career shift %+d\n",k->name,d->t[6].size,sh->birth,sh->staff_history);
  uint32_t ns=d->t[6].n;First *first=calloc(ns?ns:1,sizeof *first);if(!first)return 0;
  uint8_t *ambiguous=homonyms(d);if(!ambiguous){free(first);return 0;}
  for(uint32_t i=0;i<ns;i++)first[i].club=-1;

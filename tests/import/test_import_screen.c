@@ -184,14 +184,14 @@ int main(void)
     int old_picker_calls = picker_calls;
     press(CHOOSE, 0); press(0, 0);
     assert(picker_calls == old_picker_calls && !sidebar_calls && !game_input_calls && !joins);
-    run_worker(); assert(imports == 1 && preflights == 1 && frees == 2 && !reloads);
+    run_worker(); assert(imports == 1 && preflights == 0 && frees == 2 && !reloads);
     frame(0, 0); assert(strstr(visible_report, "in corso")); /* worker report is not a main-frame buffer */
     press(0, 0xfffffff5u);
     assert(joins == 1 && reloads == 1 && !pending);
-    frame(1, 1); assert(strstr(visible_report, "Importati 2") && strstr(visible_report, "Controlli database"));
+    frame(1, 1); assert(strstr(visible_report, "Importati 2") && !strstr(visible_report, "Controlli database"));
 
     import_result = 0; press(CHOOSE, 0xfffffff5u); run_worker(); press(0, 0xfffffff5u);
-    assert(imports == 2 && preflights == 1 && reloads == 1 && joins == 2 && frees == 3);
+    assert(imports == 2 && preflights == 0 && reloads == 1 && joins == 2 && frees == 3);
     frame(1, 1); assert(!strcmp(visible_report, "Archivio non valido."));
 
     import_result = 1; reload_ok = 0; press(CHOOSE, 0xfffffff5u); run_worker(); press(0, 0xfffffff5u);
@@ -204,14 +204,15 @@ int main(void)
     sidebar_handled = 1; press(0, 1); assert(sidebar_calls == 1 && !game_input_calls);
     sidebar_handled = 0; press(0, returned_game_input); assert(sidebar_calls == 2 && game_input_calls == 1);
     game_on = 1; int old_pushes = pushes; player_import_screen_open(); assert(pushes == old_pushes);
-    assert(allocations == 1 && creates == 5 && joins == 4 && imports == 4 && preflights == 3 && reloads == 3);
+    assert(allocations == 1 && creates == 5 && joins == 4 && imports == 4 && preflights == 0 && reloads == 3);
     game_on=0;reload_ok=1;
     press(0x7d44,(uint32_t)-4);assert(settings==1);
     press(0x7d42,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
     assert(prepares==1 && reloads==3);frame(1,1);assert(strstr(visible_report,"Database preparato"));
     press(0x7d43,0xfffffff5u);run_worker();press(0,0xfffffff5u);
-    assert(preflights==4 && reloads==3);frame(1,1);
+    assert(preflights==1 && reloads==3);frame(1,1);
     free(g_mem);
     puts("Import screen: deferred worker, pending input, cancel/failure, reports, preflight, reload and live-game guard passed");
     return 0;
 }
+

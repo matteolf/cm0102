@@ -108,6 +108,11 @@ def metadata(root: Path = ROOT) -> dict:
             'snapshot':snapshot_date(name,int(year)),**shifts[name]}
     if len(out) < 20:
         raise ValueError('Could not read the authoritative season metadata')
+    # Import-only signatures: do not advertise these as selectable game seasons.
+    # Read verified content hashes, never infer date shifts from archive names.
+    for row in json.loads((root / 'tools/intake/import_sources.json').read_text()):
+        info = dict(row, kept=b'', kept_rows=0, joined_shift=0)
+        out[(row['club_sha'], row['staff_sha'])] = info
     return out
 
 

@@ -76,6 +76,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(catalog.birthday(0,1981,0,6),(None,1987,'year_only'))
         self.assertEqual(catalog.eligible_on(None,1987),'2000-07-01')
         self.assertIsNone(catalog.eligible_on(None,None))
+
         self.assertEqual(catalog.age_on('2088-02-29',2088,dt.date(2100,2,28)),12)
         self.assertEqual(catalog.eligible_on('2008-03-10',2008),'2020-07-01')
         self.assertEqual(catalog.team_for_age(catalog.age_on('2008-03-10',2008,dt.date(2020,7,1))),'Under 14')
@@ -84,6 +85,18 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(catalog.eligible_on('2008-07-01',2008),'2020-07-01')
         self.assertEqual(catalog.person_key("Jean-Pierre","O’Neil"),catalog.person_key('Jean Pierre','ONeil'))
         for age,team in [(11,None),(12,'Under 14'),(14,'Under 16'),(16,'Under 18'),(18,'Under 20'),(20,'Reserves')]:self.assertEqual(catalog.team_for_age(age),team)
+    def test_additional_import_sources(self):
+        sources=catalog.metadata()
+        official=[r for r in sources.values() if r['name']=='3.9.60']
+        self.assertEqual(len(official),2)
+        self.assertTrue(all(r['birth_shift']==r['history_shift']==0 for r in official))
+        latest=[r for r in sources.values() if r['name']=='October 2026'][0]
+        self.assertEqual((latest['season'],latest['snapshot']),(2026,'2026-10-01'))
+        self.assertEqual((latest['birth_shift'],latest['history_shift']),(25,25))
+        self.assertEqual(catalog.birthday(68,1983,0,25)[0],'2008-03-10')
+        generator=importlib.util.spec_from_file_location('import_sources',ROOT/'tools/intake/make_sources.py')
+        module=importlib.util.module_from_spec(generator);generator.loader.exec_module(module)
+        self.assertEqual((ROOT/'src/recomp_rt/win/player_import_sources.h').read_text(),module.render())
     def test_all_archives_earliest_club_and_payload_once(self):
         a=self.add('October 2003',[{'first':'Lionel','last':'Messi','year':1987,'history':[(2002,0)],'ability_marker':10}],2003)
         self.add('November 2007',[{'first':'Liónel','last':'Messi','year':1981,'club':1,'history':[(2000,1)],'ability_marker':20}],2007,6)
