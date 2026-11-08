@@ -19,4 +19,6 @@ Dettagli e verifiche: docs/research/2026-11-08-initialization-save-and-native-ac
 
 Build 8 novembre 2026. 30 test mirati superati, controlli sul codice originale e compilazione Windows completati. Il gioco completo Windows e il salvataggio dell’utente non sono disponibili in questo ambiente: i tempi effettivi e la partita completa restano da verificare.
 
-SHA-256: `f2843fe0e6b6f78675dfa251ffa3dcf2952b618f18ed672c88d734b4fe15ca6e`
+SHA-256: `dc33ec581447c97189d38c27026853b77002329b5dfe76e8d092dca57acc54e6`
+
+Aggiornamento review PR #31: tutte e quattro le azioni di importazione sono visibili; la preparazione sostituisce i file cache esistenti tramite host_replace, anche su Windows. Test del menu e ricostruzione/riuso della cache superati; eseguibile Windows ricompilato.
