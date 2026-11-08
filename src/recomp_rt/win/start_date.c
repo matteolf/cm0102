@@ -46,14 +46,24 @@ void o_00830520(void);
 RT_WRAP(00830520, selected_new_game_date)
 {
     o_00830520();
-    if(rt_unwinding||!cpu.eax||season_game_on()||!season_change_is_creating())return;
+    if(!rt_unwinding&&season_change_is_creating())
+        fprintf(stderr,"recomp: original league start target before four-week adjustment: day=%u year=%u\n",
+                rd16(g_mem,0xdd6ec8u),rd16(g_mem,0xdd6ecau));
+}
+/* create_game subtracts four weeks at 0x828485 and copies the result back at
+ * 0x828495. Apply only AFTER that copy (checked instruction 0x82849a), while
+ * initialization has not begun. copy is the assignment's original Date result. */
+void rt_start_date_apply(uint32_t copy)
+{
+    if(rt_unwinding||season_game_on()||!season_change_is_creating())return;
     StartDate d;int season=season_start_year();
     if(!start_date_read(season,&d))return;
     Cpu saved=cpu;
     uint32_t args[]={(uint32_t)d.day,(uint32_t)d.month-1,(uint32_t)d.year,UINT32_MAX};
-    cpu.ecx=0xdd6ec8u; /* original chosen start date, NOT the live date */
-    rt_callback(0x54a130u,4,args); /* Date::set: original leap/date representation */
+    cpu.ecx=0xdd6ec8u;
+    rt_callback(0x54a130u,4,args);
     if(!rt_unwinding){
+        if(copy && copy<=UINT32_MAX-8u)memcpy(g_mem+copy,g_mem+0xdd6ec8u,8);
         cpu=saved;
         fprintf(stderr,"recomp: chosen new-game start date: %02d/%02d/%04d (season %d/%02d); original run-up retained\n",
                 d.day,d.month,d.year,season,(season+1)%100);

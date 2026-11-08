@@ -53,13 +53,18 @@ int main(void)
     const char *bad[]={"2026-05-01","13-01","02-30","00-01","05-00","next:07-01","5-01","05-01junk"};
     for(unsigned i=0;i<sizeof bad/sizeof *bad;i++){strcpy(preference,bad[i]);assert(!start_date_read(2001,&d));}
     strcpy(preference,"05-01");reset();f_00830520();
-    assert(original_calls==1&&date_calls==1&&rd16(g_mem,0xdd6ec8)==120&&rd16(g_mem,0xdd6eca)==2001);
-    assert(cpu.eax==1&&cpu.ecx==23&&cpu.ebx==31&&cpu.esp==STACK+4);
+    assert(original_calls==1&&date_calls==0&&rd16(g_mem,0xdd6ec8)==209);
+    /* The original then subtracts four weeks. Custom date must replace THAT
+     * result, not have four weeks subtracted from the user selection. */
+    wr16(g_mem,0xdd6ec8,181);cpu.eax=SCRATCH+500;rt_start_date_apply(SCRATCH+500);
+    assert(date_calls==1&&rd16(g_mem,0xdd6ec8)==120&&rd16(g_mem,0xdd6eca)==2001);
+    assert(!memcmp(g_mem+SCRATCH+500,g_mem+0xdd6ec8,8));
+    assert(cpu.eax==SCRATCH+500&&cpu.ecx==23&&cpu.ebx==31&&cpu.esp==STACK+4);
     assert(!rd16(g_mem,0xae2c90)); /* original simulation starts from January, no rewind */
-    strcpy(preference,"auto");reset();f_00830520();assert(date_calls==1&&rd16(g_mem,0xdd6ec8)==209);
-    strcpy(preference,"05-01");creating=0;reset();f_00830520();assert(date_calls==1);
-    creating=1;game=1;reset();f_00830520();assert(date_calls==1);game=0;
-    fail_date=1;reset();f_00830520();assert(rt_unwinding&&cpu.eax==0xdead);fail_date=0;rt_unwinding=0;
+    strcpy(preference,"auto");reset();f_00830520();rt_start_date_apply(SCRATCH+500);assert(date_calls==1&&rd16(g_mem,0xdd6ec8)==209);
+    strcpy(preference,"05-01");creating=0;reset();rt_start_date_apply(SCRATCH+500);assert(date_calls==1);
+    creating=1;game=1;reset();rt_start_date_apply(SCRATCH+500);assert(date_calls==1);game=0;
+    fail_date=1;reset();rt_start_date_apply(SCRATCH+500);assert(rt_unwinding&&cpu.eax==0xdead);fail_date=0;rt_unwinding=0;
     /* Draft edits/cancel cannot change settings. Apply and automatic can. */
     start_date_screen_open(2001);assert(build&&input);reset();build();assert(cpu.ecx==23&&cpu.esp==STACK+4);
     press(0x7da1);assert(!strcmp(preference,"05-01"));press(0x7da8);assert(!strcmp(preference,"05-01"));

@@ -283,3 +283,11 @@ INSNS.update(TRAINING_INSNS)
 from scout_slots import INSNS as SCOUT_INSNS  # noqa: E402
 assert not set(SCOUT_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(SCOUT_INSNS)
+
+
+# create_game: after the original picker AND four-week subtraction/copy, before
+# staff initialization and original run-up. Keep the following staff-count load.
+INSNS[0x82849A] = (
+    "mov eax, dword ptr [0xae2364]",
+    "{ extern void rt_start_date_apply(uint32_t); SYNC(); rt_start_date_apply(eax); LOAD(); RT_AFTER_CALL(); } eax = R32(0xae2364u);",
+)
