@@ -58,7 +58,7 @@ int main(void)
     GroupLayout l;
 
     /* 1. Outfield player: Technical, Mental, Physical with heading rows (Q122, Q124). */
-    groups_layout(0, &l);
+    groups_layout(0, 0, &l);
     static const int tech[] = {CELL_HEAD_TECHNICAL, ATTR_CROSSING, ATTR_DRIBBLING, ATTR_FINISHING, ATTR_HEADING,
         ATTR_LONG_SHOTS, ATTR_MARKING, ATTR_PASSING, ATTR_SET_PIECES, ATTR_TACKLING, ATTR_TECHNIQUE, -1};
     static const int mental[] = {CELL_HEAD_MENTAL, ATTR_AGGRESSION, ATTR_ANTICIPATION, ATTR_BRAVERY,
@@ -70,6 +70,7 @@ int main(void)
     CHECK(column_is(&l, 0, tech));
     CHECK(column_is(&l, 1, mental));
     CHECK(column_is(&l, 2, physical));
+    for (int r = 0; r < GROUP_ROWS; r++) CHECK(l.cell[3][r] == CELL_BLANK);
     CHECK(occurs(&l, ATTR_HANDLING) == 0 && occurs(&l, ATTR_REFLEXES) == 0);
     for (int k = 1; k <= 31; k++)
         if (k != ATTR_HANDLING && k != ATTR_REFLEXES) CHECK(occurs(&l, k) == 1);
@@ -79,7 +80,7 @@ int main(void)
 
     /* 2. Goalkeeper: one Goalkeeping group with One On Ones, Consistency, Set Pieces and Technique, and no
      * Technical heading (Q129, Max 2026-10-21). */
-    groups_layout(1, &l);
+    groups_layout(1, 0, &l);
     static const int keeper[] = {CELL_HEAD_GOALKEEPING, ATTR_HANDLING, ATTR_REFLEXES, CELL_ONE_ON_ONES,
         CELL_CONSISTENCY, ATTR_PASSING, ATTR_SET_PIECES, ATTR_TECHNIQUE, -1};
     CHECK(column_is(&l, 0, keeper));
@@ -90,18 +91,35 @@ int main(void)
     for (int i = 0; i < 7; i++) CHECK(occurs(&l, hidden[i]) == 0);
     CHECK(occurs(&l, CELL_HEAD_TECHNICAL) == 0);
 
-    /* 3. The heading texts. */
+    /* 3. Nick's Patcher adds 11 values in its fourth column, while On Loan stays at the far right. */
+    groups_layout(0, 1, &l);
+    static const int additional[] = {CELL_ADAPTABILITY, CELL_BIG_MATCHES, CELL_CONSISTENCY, CELL_CORNERS,
+        CELL_DIRTINESS, CELL_FITNESS, CELL_INJURY_PRONE, CELL_LOYALTY, CELL_ONE_ON_ONES, CELL_PENALTIES,
+        CELL_VERSATILITY, CELL_BLANK, CELL_ON_LOAN, -1};
+    CHECK(column_is(&l, 3, additional));
+    CHECK(occurs(&l, CELL_ON_LOAN) == 1 && l.cell[2][GROUP_ROWS - 1] == CELL_BLANK);
+    groups_layout(1, 1, &l);
+    CHECK(occurs(&l, CELL_ONE_ON_ONES) == 1 && occurs(&l, CELL_CONSISTENCY) == 1);
+    CHECK(column_is(&l, 3, additional));
+    CHECK(l.cell[0][3] == ATTR_PASSING);
+
+    /* 4. The heading texts. */
     CHECK(!strcmp(groups_heading(CELL_HEAD_GOALKEEPING), "Goalkeeping"));
     CHECK(!strcmp(groups_heading(CELL_HEAD_TECHNICAL), "Technical"));
     CHECK(groups_heading(ATTR_PACE) == NULL && groups_heading(CELL_BLANK) == NULL);
     CHECK(groups_heading(CELL_ONE_ON_ONES) == NULL);
 
-    /* 4. The names of the hidden attribute cells. */
+    /* 5. The names and order of all added cells match Nick's Patcher. */
     CHECK(!strcmp(groups_hidden_name(CELL_ONE_ON_ONES), "One On Ones"));
     CHECK(!strcmp(groups_hidden_name(CELL_CONSISTENCY), "Consistency"));
+    static const char *const additional_names[] = {"Adaptability", "Big Matches", "Consistency", "Corners",
+        "Dirtiness", "Fitness", "Injury Prone", "Loyalty", "One On Ones", "Penalties", "Versatility"};
+    for (int i = 0; i < GROUP_ADDITIONAL_COUNT; i++)
+        CHECK(!strcmp(groups_hidden_name(groups_additional_cell(i)), additional_names[i]));
+    CHECK(groups_additional_cell(GROUP_ADDITIONAL_COUNT) == CELL_BLANK);
     CHECK(groups_hidden_name(ATTR_HANDLING) == NULL && groups_hidden_name(CELL_HEAD_GOALKEEPING) == NULL);
 
-    /* 5. A goalkeeper from the position ratings (+0x0f to +0x15), as the positions text 0x53ee50 puts the
+    /* 6. A goalkeeper from the position ratings (+0x0f to +0x15), as the positions text 0x53ee50 puts the
      * goalkeeper first. The old test read "GK" from that text, which is English only (0.6.1 item 8). */
     static const struct { signed char r[GROUP_RATINGS]; int keeper; } cases[] = {
         {{20, 1, 1, 1, 1, 1, 1}, 1},     /* a goalkeeper (Seaman) */

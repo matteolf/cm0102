@@ -37,6 +37,7 @@ static int row_of(uint32_t club, uint32_t *row)
 
 void rt_club_coach_reset(void)
 {
+    rt_club_scout_reset();
     revision++;
     if (clubs) for (uint32_t i = 0; i < clubs_n; i++) if (clubs[i].data) rt_free(clubs[i].data);
     free(clubs);
@@ -48,6 +49,7 @@ void rt_club_coach_reset(void)
 
 void rt_club_coach_freeze(int entering)
 {
+    rt_club_scout_freeze(entering);
     if (entering) frozen++;
     else if (frozen) frozen--;
 }
@@ -184,12 +186,15 @@ static uint32_t list_club(uint32_t club, uint32_t out, uint32_t room, uint32_t c
         if (out && count < room) wr32(g_mem, out + 4 * count, staff);
         count++;
     }
-    /* Scouts and physios keep their original capacities and order. */
-    for (uint32_t i = 0; i < 10; i++) {
-        uint32_t at = i < 7 ? 0x1b3 + i * 4 : 0x1cf + (i - 7) * 4;
-        uint32_t staff = rd32(g_mem, club + at);
-        if (!staff) continue;
-        if (out && count < room) wr32(g_mem, out + 4 * count, staff);
+    uint32_t scouts=rt_club_scout_data(club,0), scout_cap=rt_club_scout_capacity(club);
+    for(uint32_t i=0;i<scout_cap;i++) {
+        uint32_t staff=rd32(g_mem,scouts+i*4);if(!staff)continue;
+        if(out && count<room)wr32(g_mem,out+count*4,staff);
+        count++;
+    }
+    for(uint32_t i=0;i<3;i++) {
+        uint32_t staff=rd32(g_mem,club+0x1cf+i*4);if(!staff)continue;
+        if(out && count<room)wr32(g_mem,out+count*4,staff);
         count++;
     }
     return count;

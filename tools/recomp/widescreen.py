@@ -91,9 +91,11 @@ TRUE_WIDTH = {
 }
 
 # The attribute groups (#43) replace constants of the player profile build in the same way.
-from attribute_groups import PATCHES as GROUP_PATCHES  # noqa: E402
+from attribute_groups import INSNS as GROUP_INSNS, PATCHES as GROUP_PATCHES  # noqa: E402
 
 PATCHES.update(GROUP_PATCHES)
+assert not set(GROUP_INSNS) & set(INSNS)
+INSNS.update(GROUP_INSNS)
 
 # The season core (0.6.0 slice 11) replaces year constants in the same way.
 from seasons import INSNS as SEASON_INSNS, PATCHES as SEASON_PATCHES  # noqa: E402
@@ -128,7 +130,8 @@ INSNS[0x535BA7] = (
 )
 INSNS[0x828899] = (
     "mov al, byte ptr [0xb74348]",
-    "{ extern void rt_attribute_audit(const char *); rt_attribute_audit(\"after-original-initializer\"); } "
+    "{ extern void starting_players_initialized(void); starting_players_initialized(); "
+    "extern void rt_attribute_audit(const char *); rt_attribute_audit(\"after-original-initializer\"); } "
     "ad = 0xb74348u; eax = (eax & 0xffffff00u) | R8(ad);",
 )
 # PlayerStats constructor: a tagged, still empty historical slot has no
@@ -276,3 +279,7 @@ INSNS.update(COACH_INSNS)
 from training_slots import INSNS as TRAINING_INSNS  # noqa: E402
 assert not set(TRAINING_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(TRAINING_INSNS)
+
+from scout_slots import INSNS as SCOUT_INSNS  # noqa: E402
+assert not set(SCOUT_INSNS) & (set(INSNS) | set(PATCHES))
+INSNS.update(SCOUT_INSNS)

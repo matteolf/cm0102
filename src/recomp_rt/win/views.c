@@ -23,6 +23,7 @@
 #include "views.h"
 #include "options.h"
 #include "club_teams_ui.h"
+#include "scout_assignments.h"
 #include "season_screen.h"
 #include "club_teams.h"
 #include "youth_settings.h"
@@ -60,7 +61,7 @@
 
 #define TAB_ID 0x61u                /* the tabs; data 1 to 3. No shared input code uses 0x61. */
 #define TAB_ENTRY 0xd4u
-#define TABS 4
+#define TABS 5
 #define REBUILD 0xfffffff5u         /* -0xb */
 
 static uint32_t scratch;            /* a block of the game's heap for the calls that write through pointers */
@@ -148,7 +149,7 @@ static void heading(uint32_t club, uint32_t team)
 /* Returns the y below the tab row. */
 static int tab_bar(int selected)
 {
-    static const char *const names[TABS] = {"Best XI", "Compare players", "Coach assignments", "Club teams"};
+    static const char *const names[TABS] = {"Best XI", "Compare players", "Coach assignments", "Club teams", "Scout assignments"};
     uint32_t e = scratch, y = scratch + TABS * TAB_ENTRY;
     for (uint32_t i = 0; i < TABS; i++) {
         uint32_t at = e + i * TAB_ENTRY;
@@ -233,6 +234,29 @@ static void coach_assignments_build(uint32_t club,int top)
     if(page+1<pages)coach_cell(pager,2,"Next",COACH_PAGE_ID,page+1);
 }
 
+#define SCOUT_PAGE_ID 0x7d90u
+#define SCOUT_OPEN_ID 0x7d91u
+#define SCOUT_PAGE_SLOT 16u
+static uint32_t scout_press=UINT32_MAX;
+static void scout_assignments_build(uint32_t club,int top)
+{
+    uint32_t n=scout_assignment_count(club),page=node_slot(SCOUT_PAGE_SLOT),pages=n?(n+11)/12:1;
+    if(page>=pages){page=pages-1;set_slot(SCOUT_PAGE_SLOT,page);}
+    coach_cell(coach_area(top+4,1),0,"Scout assignments",0,0);
+    for(unsigned row=0;row<12 && page*12+row<n;row++) {
+        uint32_t index=page*12+row,staff=scout_assignment_staff(club,index),text=scratch+TEXT_AT;
+        uint32_t args[]={staff,text,VIEWS_TEXT_SIZE,1};call(0x53dba0u,4,args);
+        if(rt_unwinding)return;
+        char name[VIEWS_TEXT_SIZE];snprintf(name,sizeof name,"%s",win_str(text));
+        int ar=coach_area(top+32+(int)row*27,2);
+        coach_cell(ar,0,name,0,0);coach_cell(ar,1,"Assignment / results",SCOUT_OPEN_ID,index);
+    }
+    int ar=coach_area(510,3);
+    if(page)coach_cell(ar,0,"Previous",SCOUT_PAGE_ID,page-1);
+    char label[80];snprintf(label,sizeof label,"%u scouts - %u/%u",n,page+1,pages);coach_cell(ar,1,label,0,0);
+    if(page+1<pages)coach_cell(ar,2,"Next",SCOUT_PAGE_ID,page+1);
+}
+
 /* The build of the screen: cdecl, no arguments. */
 static void views_build(void)
 {
@@ -268,6 +292,8 @@ static void views_build(void)
         coach_assignments_build(club,top);
     } else if (tab == 4) {
         club_teams_ui_build(club, top);
+    } else if (tab == 5) {
+        scout_assignments_build(club,top);
     } else {
         panel(100, top, 790, bottom);
     }
@@ -293,6 +319,16 @@ static void views_input(void)
             int handled=club_teams_ui_input(node_slot(0),at);
             if(rt_unwinding)return;
             if(handled){rt_ret_cdecl(handled==1?REBUILD:0);return;}
+        }
+        if (node_slot(4)==5) {
+            uint32_t id=(uint16_t)rd32(g_mem,at),data=rd32(g_mem,at+0x40);
+            if(id==SCOUT_PAGE_ID || id==SCOUT_OPEN_ID){
+                uint32_t press=win_press_count();if(press==scout_press){rt_ret_cdecl(0);return;}scout_press=press;
+                if(id==SCOUT_PAGE_ID){set_slot(SCOUT_PAGE_SLOT,data);rt_ret_cdecl(REBUILD);return;}
+                int opened=scout_assignment_open(node_slot(0),data);
+                if(!rt_unwinding)rt_ret_cdecl(opened?0xfffffffcu:REBUILD);
+                return;
+            }
         }
         if (node_slot(4)==3) {
             uint32_t id=(uint16_t)rd32(g_mem,at),data=rd32(g_mem,at+0x40);
@@ -395,18 +431,26 @@ void views_open(uint32_t club, uint32_t team)
     fprintf(stderr, "recomp: team views for club %#x team %u\n", club, team);
 }
 
-void club_teams_open(uint32_t club)
+void scout_assignments_open(uint32_t club)
 {
     views_open(club,1);
-    if(!rt_unwinding)set_slot(4,4);
+    if(!rt_unwinding){set_slot(4,5);set_slot(SCOUT_PAGE_SLOT,0);}
 }
-void views_under_open(uint32_t club,unsigned team)
+
+void coach_assignments_open(uint32_t club)
+{
+    views_open(club,1);
+    if(!rt_unwinding){set_slot(4,3);set_slot(12,0);}
+}
+
+void club_teams_open_category(uint32_t club,unsigned team)
 {
     club_teams_open(club);
     if(!rt_unwinding){set_slot(13,team);set_slot(14,0);set_slot(15,0);}
 }
-void views_coaches_open(uint32_t club)
+
+void club_teams_open(uint32_t club)
 {
-    views_open(club,0);
-    if(!rt_unwinding){set_slot(4,3);set_slot(COACH_PAGE_SLOT,0);}
+    views_open(club,1);
+    if(!rt_unwinding)set_slot(4,4);
 }

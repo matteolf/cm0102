@@ -3,6 +3,7 @@
 #include "club_teams_ui.h"
 #include "options.h"
 static int categories=4;
+int youth_club_playable(unsigned club){(void)club;return 1;}
 #ifdef NDEBUG
 #undef NDEBUG
 #endif

@@ -33,3 +33,37 @@ The lead chose 13 rows in classic too (17 pixels apart). On the screenshots no t
 - With every heap block zero-filled (a test probe, not kept), the saves still differ, in fifa_rankings.dat, general.dat, national_teams.dat, staff history.tmp and transfer.dat. So later game decisions depend on the heap layout or on other memory that the probe does not clear. Which code reads it: unknown.
 - The same happens with the display mode alone: from the same save and the same steps, with the option off, a classic and a widescreen run save different games (18 parts differ, transfer.dat and contract.dat among them).
 - With 12 rows in classic (no Mental and Physical heading rows) the check passes. Widescreen with 13 rows passes.
+
+## Nick's Patcher fourth column
+
+Source: `nckstwrt/CM0102Patcher`, `Patcher.cs`, patch `addadditionalcolumns`. The injected handler at
+0xde7000 adds 11 active values for pseudo-attribute ids 0x24..0x2e to the 36 cells made by
+`staff_screens_draw_profile_tab` (0x87a510). Its 0x2f cell is an unrendered blank: the Patcher distributes
+48 cells to balance four columns, then renders 47. Its profile patches change the grid width from 6 to 8
+(0x87a6ee), the distribution maximum from column 2 to 3 (0x87a834), and the display maximum from grid
+column 5 to 7 (0x87ac98). The source also contains an "Ambition" string at 0xde8055, but the handler has no
+branch for it; it is not one of the added values.
+
+The active rows and source fields, in Patcher order:
+
+| Patcher id | Name | Source |
+|---|---|---|
+| 0x24 | Adaptability | staff +0x56 |
+| 0x25 | Big Matches | player data +0x2c |
+| 0x26 | Consistency | player data +0x21 |
+| 0x27 | Corners | player data +0x22 |
+| 0x28 | Dirtiness | player data +0x25 |
+| 0x29 | Fitness | player data +0x34 |
+| 0x2a | Injury Prone | player data +0x2d |
+| 0x2b | Loyalty | staff +0x59 |
+| 0x2c | One On Ones | player data +0x35; converted by 0x5442f0 below goalkeeper rating 14, otherwise 0x544380 |
+| 0x2d | Penalties | player data +0x38; converted by 0x544380 |
+| 0x2e | Versatility | player data +0x42 |
+
+`0x5442f0` and `0x544380` are the original's `player_attribute_rating_with_scaled_ability` and
+`player_attribute_rating` (function map `Database.cpp.md`). The Patcher's injected branch at 0xde70a6 checks
+player data +0x0f against 14: below 14 it calls 0x5442f0; otherwise it calls 0x544380. The latter is also
+the conversion already used by the existing goalkeeper-only One On Ones cell (2026-10-21 goalkeeper-attributes).
+When the Patcher-derived column is on in grouped mode, One On Ones and Consistency move from the goalkeeper
+group into the new column, avoiding duplicates; On Loan remains in the far-right grid column because its
+original widget spans to the profile edge.

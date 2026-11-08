@@ -31,6 +31,7 @@ typedef enum {
     OPT_DATABASE,              /* enum: 3.9.68, 3.9.60 (default since 0.6.1), 3.9.65, or folder:<name>: the data set of a new game */
     OPT_SQUAD_VIEWS,           /* switch, on: the Team views screen (views.c) */
     OPT_ATTRIBUTE_GROUPS,      /* switch, on */
+    OPT_FOURTH_ATTRIBUTE_COLUMN, /* switch, off: Nick's Patcher's additional player attributes */
     OPT_FOREIGN_COLOURS,       /* switch, on: foreign player colour (foreign.c) */
     OPT_FULL_PLAYER_SEARCH,    /* switch, off: the player search lists every player (playersearch.c) */
     OPT_CHANGING_RULES,        /* switch, on: the default of changing rules for a new game (season.c) */
@@ -48,7 +49,8 @@ typedef enum {
     OPT_YOUTH_LEAGUES,
     OPT_REMEMBER_SETUP,
     OPT_LAST_SETUP,
-    OPT_HIDDEN_ATTRIBUTES,
+    OPT_PRESERVE_STARTING_PLAYERS, /* switch, on: database values at a new game; real intake only */
+    OPT_EXPANDED_SCOUTS, /* on: up to 124 scouts, all with independent assignments */
     OPT_COUNT
 } OptionId;
 

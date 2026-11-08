@@ -19,12 +19,14 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
-    [OPT_HIDDEN_ATTRIBUTES] = {"hidden_attributes", KIND_SWITCH, "on", NULL,
-        "hidden_attributes = on adds a fourth player-profile column with the normally hidden player attributes. No attributes are changed."},
     [OPT_REMEMBER_SETUP] = {"remember_setup", KIND_SWITCH, "on", NULL,
         "remember_setup = on saves and restores league selection, real players and attribute masking for a matching database and season."},
     [OPT_LAST_SETUP] = {"last_setup", KIND_TEXT, "", NULL,
         "last_setup = saved new-game choices. Managed by the league selection screen."},
+    [OPT_EXPANDED_SCOUTS] = {"expanded_scouts", KIND_SWITCH, "on", NULL,
+        "expanded_scouts = on permits up to 124 club scouts with independent saved assignments. off limits new admissions to seven; existing staff and assignments are retained."},
+    [OPT_PRESERVE_STARTING_PLAYERS] = {"preserve_starting_players", KIND_SWITCH, "on", NULL,
+        "preserve_starting_players = on keeps the selected database player attributes at a new game and disables fake players and fictional youth intake. Age/date corrections and later player development remain active."},
     [OPT_YOUTH_TEAMS] = {"youth_teams", KIND_ENUM, "4", "0|1|2|3|4",
         "youth_teams = Number of Under categories for playable clubs: U20, U18, U16, U14. Reserves always remain available."},
     [OPT_YOUTH_LEAGUES] = {"youth_leagues", KIND_SWITCH, "on", NULL,
@@ -79,6 +81,8 @@ static const OptionDef defs[OPT_COUNT] = {
         "squad_views = on adds Team views (best XI, squad depth, compare players) to the Assistant drop-down of a squad screen, and the polygon to the comparison of two chosen players."},
     [OPT_ATTRIBUTE_GROUPS] = {"attribute_groups", KIND_SWITCH, "on", NULL,
         "attribute_groups = on shows the player profile's attributes in Technical, Mental and Physical groups."},
+    [OPT_FOURTH_ATTRIBUTE_COLUMN] = {"fourth_attribute_column", KIND_SWITCH, "off", NULL,
+        "fourth_attribute_column = on adds Nick's Patcher's additional player attributes as a fourth profile column."},
     [OPT_FOREIGN_COLOURS] = {"foreign_colours", KIND_SWITCH, "on", NULL,
         "foreign_colours = on shows in light violet the names of players who count against the foreign player limit of the club's next league or cup match, on the squad and tactics screens."},
     [OPT_FULL_PLAYER_SEARCH] = {"full_player_search", KIND_SWITCH, "off", NULL,

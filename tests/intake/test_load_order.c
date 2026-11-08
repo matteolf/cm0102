@@ -7,6 +7,7 @@
 #include "season_change.h"
 #include "season_load_check.h"
 #include "roster_slots.h"
+#include "options.h"
 #include "host.h"
 #ifdef NDEBUG
 #undef NDEBUG
@@ -90,6 +91,19 @@ uint32_t win_static_alloc(uint32_t n) { return rt_alloc_zero(n); }
 uint32_t rt_callback(uint32_t target, int n, const uint32_t *args)
 { (void)target; (void)n; (void)args; abort(); }
 
+static unsigned restores,snapshot_resets,created,intake_new;
+static int creating_now,create_result=1,create_unwind;
+int options_bool(OptionId id){(void)id;return 0;}
+void season_dates_at_create(void){}
+void season_intl_at_create(void){}
+void season_change_creating(int on){creating_now=on;}
+void starting_players_restore(void){assert(created && !creating_now);restores++;}
+void starting_players_reset(void){assert(restores==snapshot_resets+1);snapshot_resets++;}
+void season_change_new_game(void){assert(restores==1 && snapshot_resets==1);}
+void historical_intake_new_game(void){assert(restores==1 && snapshot_resets==1);intake_new++;}
+int youth_leagues_sync(void){assert(intake_new==1);return 1;}
+void o_00828110(void){assert(creating_now);created++;cpu.eax=(uint32_t)create_result;cpu.esp+=4;rt_unwinding=create_unwind;}
+void f_00828110(void);
 void f_0082a9c0(void);
 
 static void fixture(void)
@@ -141,6 +155,11 @@ int main(int argc, char **argv)
     assert(rt_club_roster_data(CLUB, 1) != CLUB + 0xd7);
     assert(rt_club_roster_capacity(CLUB) > 50);
     rt_club_roster_reset();
+    /* Restoring initial values belongs to completed creation, never load. */
+    assert(!restores && !snapshot_resets);
+    fixture();f_00828110();assert(restores==1 && snapshot_resets==1 && intake_new==1);
+    fixture();create_result=0;f_00828110();assert(restores==1 && snapshot_resets==1);
+    fixture();create_result=1;create_unwind=1;f_00828110();assert(restores==1 && snapshot_resets==1 && !creating_now);
     free(g_mem);
     puts("PASS saved-game intake after roster unfreeze, 51st slot, failure and unwind");
     return 0;
