@@ -4,6 +4,7 @@
 #ifndef RECOMP_RT_H
 #define RECOMP_RT_H
 
+#include "diagnostics.h"
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
@@ -597,3 +598,4 @@ extern const RtEntry rt_table[];
 extern const uint32_t rt_table_size;
 
 #endif
+

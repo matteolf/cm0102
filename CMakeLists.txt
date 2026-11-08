@@ -162,6 +162,14 @@ if(NOT WIN32)
         target_link_options(match_team_hook_test PRIVATE "LINKER:--gc-sections")
     endif()
     add_test(NAME match_team_hook COMMAND match_team_hook_test)
+    add_executable(day_diagnostics_test tests/diagnostics/test_day_diagnostics.c src/recomp_rt/win/day_diagnostics.c)
+    target_include_directories(day_diagnostics_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME day_diagnostics COMMAND day_diagnostics_test)
+    add_executable(diagnostics_test tests/host/test_diagnostics.c src/recomp_rt/host/posix.c)
+    target_include_directories(diagnostics_test PRIVATE src/recomp_rt)
+    target_compile_definitions(diagnostics_test PRIVATE GOLD_DIAGNOSTIC_LOG=1)
+    add_test(NAME diagnostics COMMAND diagnostics_test)
+    add_test(NAME loading_progress COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/diagnostics/test_loading_progress.py")
     add_executable(player_actions_test tests/teams/test_player_actions.c
         src/recomp_rt/win/player_actions.c src/recomp_rt/win/club_teams.c)
     target_include_directories(player_actions_test PRIVATE src/recomp_rt src/recomp_rt/win)
@@ -687,7 +695,7 @@ if(EXISTS "${CM0102_EXE}")
         --exe "${CM0102_EXE}")
     target_include_directories(cm0102_recomp PRIVATE src/recomp_rt src/recomp_rt/win "${RECOMP_OUT}/gen"
         ${SDL2_INCLUDE_DIRS})
-    target_compile_definitions(cm0102_recomp PRIVATE CM0102_DEFAULT_EXE="${CM0102_EXE}"
+    target_compile_definitions(cm0102_recomp PRIVATE GOLD_DIAGNOSTIC_LOG=1 CM0102_DEFAULT_EXE="${CM0102_EXE}"
         CM0102_VERSION="${PROJECT_VERSION}")
     # The generated C: exact integer wrap, no strict aliasing, no warnings (it is not read by people).
     set_source_files_properties(${RECOMP_GEN} PROPERTIES GENERATED TRUE COMPILE_OPTIONS "-O1;-w")

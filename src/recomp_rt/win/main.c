@@ -117,6 +117,11 @@ int main(int argc, char **argv)
             return 2;
         }
     }
+#ifdef GOLD_DIAGNOSTIC_LOG
+    {char log_path[1200];snprintf(log_path,sizeof log_path,"%s/Gold-diagnostic.log",win_user_dir);
+     int ok=gold_log_open_file(log_path);atexit(gold_log_close_file);
+     fprintf(stderr,"recomp: persistent diagnostic log: %s (%s)\n",log_path,ok?"ready":"FAILED");}
+#endif
     win_trace = getenv("RECOMP_TRACE") && *getenv("RECOMP_TRACE");
     win_read_settings();
     season_init();                       /* RECOMP_START_SEASON (season.c) */
@@ -169,3 +174,4 @@ int main(int argc, char **argv)
     SDL_Quit();
     return (int)cpu.eax;
 }
+

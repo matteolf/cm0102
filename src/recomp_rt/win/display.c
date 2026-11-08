@@ -299,33 +299,44 @@ static uint32_t sye(uint32_t v) { return scale(v, rt_screen_h, CLASSIC_H, 1); }
  * started, the calls of the box for the text before, and the time spent inside the box for them. Only
  * the log changes (docs/research/2026-10-29-new-game-speed.md). */
 static int progress_log = -1;
-static char progress_text[64];
-static uint64_t progress_calls, progress_in_box, progress_since;
+static char progress_text[256];
+static uint64_t progress_calls, progress_in_box, progress_since, progress_last;
+static uint32_t progress_step;
+
+static void progress_done(uint64_t t)
+{
+    if (!progress_text[0]) return;
+    fprintf(stderr, "recomp: loading END \"%s\": %.3f seconds, %llu updates, %.3f seconds drawing\n",
+        progress_text, (double)(t-progress_since)/1000.0,
+        (unsigned long long)progress_calls, (double)progress_in_box/1000.0);
+    progress_text[0] = 0;
+}
 
 static void progress_log_line(uint32_t text, uint32_t step, uint32_t total)
 {
-    char now[64] = "";
+    char now[256] = "";
     if (text) snprintf(now, sizeof now, "%s", (const char *)(g_mem + text));
     uint64_t t = SDL_GetTicks64();
-    if (strcmp(now, progress_text) || !step) {
-        if (progress_text[0])
-            fprintf(stderr, "recomp: progress done \"%s\" %llu ms, %llu calls, %llu ms in the box\n", progress_text,
-                    (unsigned long long)(t - progress_since), (unsigned long long)progress_calls,
-                    (unsigned long long)progress_in_box);
-        fprintf(stderr, "recomp: progress at %llu ms \"%s\" %d of %d\n", (unsigned long long)t, now,
-                (int32_t)step, (int32_t)total);
-        snprintf(progress_text, sizeof progress_text, "%s", now);
+    if (strcmp(now, progress_text) || (!step && progress_step)) {
+        progress_done(t);
         progress_calls = progress_in_box = 0;
-        progress_since = t;
+        progress_since = progress_last = t;
+        snprintf(progress_text, sizeof progress_text, "%s", now);
+        if (now[0]) fprintf(stderr, "recomp: loading BEGIN \"%s\": %u/%u\n", now, step, total);
+    } else if (now[0] && (t-progress_last >= 1000u || (total && step>=total && step!=progress_step))) {
+        fprintf(stderr, "recomp: loading PROGRESS \"%s\": %u/%u, elapsed %.3f seconds\n",
+            now, step, total, (double)(t-progress_since)/1000.0);
+        progress_last = t;
     }
-    progress_calls++;
+    progress_step = step;
+    ++progress_calls;
 }
 
 void progress_log_end(void)
 {
-    if (progress_log <= 0 || !progress_text[0]) return;
-    progress_log_line(0, 0, 0);
-    progress_text[0] = 0;
+    if (progress_log <= 0) return;
+    progress_done(SDL_GetTicks64());
+    progress_step = 0;
 }
 
 static void progress_box_draw(uint32_t text, uint32_t step, uint32_t total);
@@ -333,7 +344,7 @@ static void progress_box_draw(uint32_t text, uint32_t step, uint32_t total);
 RT_REPLACE(005e76f0, progress_box)
 {
     uint32_t text = rt_arg(0), step = rt_arg(1), total = rt_arg(2);
-    if (progress_log < 0) progress_log = getenv("RECOMP_PROGRESS_LOG") != NULL;
+    if(progress_log<0){const char *value=getenv("RECOMP_PROGRESS_LOG");progress_log=!value||(strcmp(value,"off")&&strcmp(value,"0"));}
     if (progress_log) {
         progress_log_line(text, step, total);
         uint64_t t = SDL_GetTicks64();

@@ -22,6 +22,17 @@
 #include <sys/stat.h>
 #include <wchar.h>
 
+/* Always expose diagnostics on double-click, preserving valid redirected stdio. */
+static void __attribute__((constructor)) gold_startup_console(void)
+{
+    if (!GetConsoleWindow() && !AttachConsole(ATTACH_PARENT_PROCESS) && !AllocConsole()) return;
+    if (_fileno(stdout)<0 || _get_osfhandle(_fileno(stdout))<0) { FILE *f=freopen("CONOUT$","w",stdout); (void)f; }
+    if (_fileno(stderr)<0 || _get_osfhandle(_fileno(stderr))<0) { FILE *f=freopen("CONOUT$","w",stderr); (void)f; }
+    setvbuf(stdout,NULL,_IONBF,0);setvbuf(stderr,NULL,_IONBF,0);
+    SetConsoleTitleW(L"CM 01-02 Gold Edition - Diagnostica");
+    fprintf(stderr,"recomp: diagnostic console enabled\n");
+}
+
 /* Memory. */
 static uint8_t *block;
 static size_t block_size;
@@ -503,3 +514,6 @@ int host_open_folder(const char *path)
     if (a == INVALID_FILE_ATTRIBUTES || !(a & FILE_ATTRIBUTE_DIRECTORY)) return 0;
     return (INT_PTR)ShellExecuteW(NULL, L"open", w, NULL, NULL, SW_SHOWNORMAL) > 32;
 }
+
+
+#include "diagnostics.inc"
