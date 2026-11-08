@@ -602,7 +602,7 @@ RT_WRAP(00524d50, database_load_files)
     STARTUP_PHASE("prepare imported names", historical_intake_prepare(win_data_set_dir()));
     STARTUP_PHASE("read database and resolve identities", o_00524d50());
     season_records_after_load();
-    if (!rt_unwinding && cpu.eax) {starting_players_restore(); historical_intake_after_load();}
+    if (!rt_unwinding && cpu.eax) {historical_intake_after_load();}
     if (rt_unwinding) return;
     season_dates_forget();
     if (!cpu.eax) return;
@@ -844,3 +844,4 @@ void season_dates_log_turn(void)
         else log_person(p);
     }
 }
+

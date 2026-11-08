@@ -51,7 +51,11 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
   assert(rd32(g_mem,state)==UINT32_MAX&&rd32(g_mem,state+4)==UINT32_MAX);
   assert(rd32(g_mem,REGEN+0x40)==1);assert(rd32(g_mem,pool+4)==0);
   if(unwind_regen){rt_unwinding=1;return 0;}
-  wr32(g_mem,s+0x61,PLAYER_BASE+id*70);g_mem[s+0x5f]=2;wr32(g_mem,s+0x69,0);return 0;
+  wr32(g_mem,s+0x61,PLAYER_BASE+id*70);g_mem[s+0x5f]=2;wr32(g_mem,s+0x69,0);
+  /* Model original template initialization: raw zeros become a resolved role
+   * and attribute; the importer must not overwrite them with the raw pack. */
+  g_mem[PLAYER_BASE+id*70+0x10]=20;g_mem[PLAYER_BASE+id*70+0x24]=14;
+  return 0;
  }
  if(fn==0x538ec0||fn==0x538bc0)return 0;
  if(fn==0x7a6f10){
@@ -131,6 +135,7 @@ int main(int argc,char **argv)
  historical_intake_reset();fail_placement=0;historical_intake_loaded();assert(placed==2);assert(rd32(g_mem,0xae236c)==3);assert(intake_ledger_count()==2);
  unsigned team;uint8_t id[32]={1};uint32_t sid;assert(intake_ledger_find(id,&sid));assert(club_team_assigned(0,sid,&team)&&team==CLUB_U14);
  uint32_t s=STAFF_BASE+sid*110;assert(rd16(g_mem,s+0x12)==2008&&rd16(g_mem,s+0x18)==12);assert(!strcmp(win_str(rd32(g_mem,s+4)),"Francesco"));assert(rd16(g_mem,rd32(g_mem,s+0x61)+5)==30);assert(rd16(g_mem,rd32(g_mem,s+0x61)+7)==180);
+ assert(g_mem[rd32(g_mem,s+0x61)+0x10]==20 && g_mem[rd32(g_mem,s+0x61)+0x24]==14);
  uint32_t n=intake_ledger_tail_size(),base;uint8_t *saved=malloc(n);intake_ledger_tail_write(saved);int before=placed;historical_intake_reset();intake_ledger_reset();assert(intake_ledger_tail_split(saved,n,&base)&&intake_ledger_tail_read(saved,n,base));historical_intake_loaded();assert(placed==before);
  /* Same identity stays consumed if its old staff slot later changes name. */
  wr32(g_mem,s+4,0);date(2021,181);historical_intake_day();assert(placed==before+1);id[0]=2;assert(intake_ledger_find(id,&sid));assert(club_team_assigned(0,sid,&team)&&team==CLUB_U14);
@@ -138,3 +143,4 @@ int main(int argc,char **argv)
  cpu.esp=0x1b00000;f_007a6f10();assert(fallbacks==1&&cpu.eax==0xabc&&cpu.esp==0x1b0000c);
  historical_intake_reset();intake_ledger_reset();club_teams_reset();free(saved);unlink(path);free(g_mem);puts("PASS real-player runtime intake, July/age rules, rollback, canonical names, assignments, save deduplication");return 0;
 }
+

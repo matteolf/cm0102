@@ -717,7 +717,6 @@ RT_WRAP(005315a0, database_id_pass)
         if (rt_unwinding) return;
         cpu = saved;
     }
-    if (loading_files) STARTUP_PHASE("snapshot original player attributes", starting_players_capture());
     STARTUP_PHASE("resolve database record IDs", o_005315a0());
 }
 

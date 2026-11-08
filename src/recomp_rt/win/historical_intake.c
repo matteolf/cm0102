@@ -231,7 +231,9 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);
  if(rt_unwinding)return 0;
  if(rd32(g_mem,s+0x61)!=pdata||g_mem[s+0x5f]!=2)goto rollback;
- memcpy(g_mem+pdata,r+352,70);wr32(g_mem,pdata,pn);int scale=age>=20?100:25+(age-12)*75/8;
+ /* The original regen has resolved the raw template's unknown values and roles.
+  * Keep that initialized record: copying the raw 70 bytes again reintroduces zeros. */
+ wr32(g_mem,pdata,pn);int scale=age>=20?100:25+(age-12)*75/8;
  wr16(g_mem,pdata+5,(unsigned)(ca*scale/100)>0?(unsigned)(ca*scale/100):1);wr16(g_mem,pdata+7,pa);
  for(int off=9;off<=13;off+=2){int rep=(int16_t)rd16(g_mem,pdata+off);if(rep<1)rep=1;if(rep>10000)rep=10000;rep=rep*scale/100;wr16(g_mem,pdata+off,rep?rep:1);}
  wr32(g_mem,s+4,first);wr32(g_mem,s+8,last);wr32(g_mem,s+12,common);date_set(s+16,get16(r+188),birth_day);
@@ -276,3 +278,4 @@ static void intake(int initial)
 void historical_intake_day(void){intake(0);}
 void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);}
 void historical_intake_loaded(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}
+

@@ -578,7 +578,6 @@ RT_WRAP(00828110, create_game)
     rt_club_roster_creating(0);
     season_change_creating(0);
     if (!rt_unwinding && cpu.eax) {
-        STARTUP_PHASE("restore starting players", starting_players_restore());
         starting_players_reset();
         game_on = 1;
         STARTUP_PHASE("season rules", season_change_new_game());

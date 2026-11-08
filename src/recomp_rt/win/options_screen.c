@@ -116,7 +116,7 @@ typedef struct {
 
 static const Row rows[] = {
     {4, OPT_EXPANDED_SCOUTS, ROW_SWITCH, "Additional scouts", "Up to 124 per club"},
-    {4, OPT_PRESERVE_STARTING_PLAYERS, ROW_SWITCH, "Keep database players", "New games; real intake only"},
+    {4, OPT_PRESERVE_STARTING_PLAYERS, ROW_SWITCH, "Real players only", "No fictional youth intake"},
     {4, OPT_YOUTH_TEAMS, ROW_YOUTH, "Under teams", "Playable clubs only"},
     {4, OPT_YOUTH_LEAGUES, ROW_SWITCH, "Youth leagues", "After game creation"},
     {1, OPT_DISPLAY, ROW_DISPLAY, "Display mode", "Applies at the next start"},
@@ -616,3 +616,4 @@ void options_screen_widget_after(void)
     call_this(WIDGET_CREATE, item_display, 18, args);
     cpu.eax = eax;
 }
+
