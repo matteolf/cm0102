@@ -11,9 +11,14 @@
 #include <stdlib.h>
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 const uint32_t rt_site_youth_club_tabs=0x455248u,rt_site_squad_selector_item=0x482378u;
-enum {CLUB=0x20000,STACK=0x100000,NODES=0x200000,ITEMS=0x500000,DISPLAY=0x600000,S=0xb74450,TOP=S+0x7d4+0xe};
-static RtFn hosts[8];static char host_names[8][32];static unsigned nh,depth,categories=4;
-static uint32_t callbacks[32][5],slots[32][60],heap=0x700000;
+enum {CLUB=0x20000,STACK=0x100000,NODES=0x200000,ITEMS=0x500000,DISPLAY=0x600000,S=0xb74450,CHANNEL=S+0x382a};
+static RtFn hosts[16];static char host_names[16][32];static unsigned nh,depths[16],categories=4;
+#define channel() rd16(g_mem,CHANNEL)
+#define depth depths[channel()]
+#define TOP (S+0x7e2+channel()*0x300)
+static uint32_t all_callbacks[16][32][5],all_slots[16][32][60],heap=0x700000;
+#define callbacks all_callbacks[channel()]
+#define slots all_slots[channel()]
 static unsigned builds,inputs,calendars,mode,closed,unwind_at;
 static char heading[384];
 void f_007fe600(void);void f_007fe4a0(void);void f_00803f30(void);void f_005ed780(void);void f_0045f380(void);void f_0045ccf0(void);
@@ -22,7 +27,7 @@ int youth_club_playable(unsigned club){return club==CLUB;}
 uint32_t win_static_alloc(uint32_t n){uint32_t p=heap;heap+=n;return p;}
 void rt_fatal(const char *s,...){fprintf(stderr,"fatal %s\n",s);abort();}
 uint32_t rt_host_fn(const char *name,RtFn fn)
-{for(unsigned i=0;i<nh;i++)if(!strcmp(name,host_names[i]))return 0x63000000+i*4;assert(nh<8);strcpy(host_names[nh],name);hosts[nh]=fn;return 0x63000000+nh++*4;}
+{for(unsigned i=0;i<nh;i++)if(!strcmp(name,host_names[i]))return 0x63000000+i*4;assert(nh<16);strcpy(host_names[nh],name);hosts[nh]=fn;return 0x63000000+nh++*4;}
 int youth_context_begin(uint32_t home,uint32_t away,unsigned team)
 {assert(home==CLUB&&!away);return club_team_context_push(7,UINT32_MAX,team);}
 void youth_context_end(void){club_team_context_pop();}
@@ -33,7 +38,11 @@ static void native_call(RtFn fn,unsigned n,const uint32_t *args,uint32_t ret)
 }
 static void push_original(unsigned offset)
 {
-    assert(depth<30);uint32_t old=rd32(g_mem,TOP),node=NODES+(++depth)*0x400;
+    assert(depth<30);
+    /* Original 0x7fe6bf..0x7fe6d2 rejects duplicate flagged build identities. */
+    if(rt_arg(offset+2))for(unsigned i=1;i<=depth;i++)
+        if(callbacks[i][2]&&callbacks[i][0]==rt_arg(offset)){rt_ret_stdcall(0,5+offset);return;}
+    uint32_t old=rd32(g_mem,TOP),node=NODES+channel()*0x10000+(++depth)*0x400;
     for(unsigned i=0;i<5;i++)callbacks[depth][i]=rt_arg(offset+i);
     memset(slots[depth],0,sizeof slots[depth]);slots[depth][0]=CLUB;slots[depth][4]=1;slots[depth][14]=123;
     wr32(g_mem,node+0x1f4,old);wr32(g_mem,TOP,node);rt_ret_stdcall(1,5+offset);
@@ -75,9 +84,14 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
         if(a[0]==102){uint32_t p[]={0x123456,0x123457,0,0,0};native_call(f_007fe600,5,p,0x123450);}
         return 0xfffffffcu;
     }
-    if(fn==0x89f700||fn==0x8b5a10){assert(club_team_context(7)>=CLUB_U20);builds++;return 0;}
+    if(fn==0x89f700||fn==0x8b5a10||fn==0x8b9940){assert(club_team_context(7)>=CLUB_U20);builds++;return 0;}
     if(fn==0x89f710){assert(club_team_context(7)>=CLUB_U20);YouthTactics *t=youth_tactics_get(7,club_team_context(7),1);youth_record_put(t->record,2,42);return 0;}
-    if(fn==0x8b83f0){assert(club_team_context(7)>=CLUB_U20);return 0;}
+    if(fn==0x8b83f0){
+        assert(club_team_context(7)>=CLUB_U20);
+        if(a[0]==103){uint32_t p[]={0x8b9940,0x8b83f0,1,0,0};native_call(f_007fe600,5,p,0x8b98ed);}
+        if(a[0]==104){uint32_t p[]={0,0x8b9940,0x8b83f0,1,0,0};native_call(f_007fe4a0,6,p,0x8b98ed);}
+        return 0;
+    }
     if(fn==0x469da0||fn==0x8a2ca0||fn==0x8a2d70||fn==0x8b97a0){assert(club_team_context(7)>=CLUB_U20);closed++;return 0;}
     fprintf(stderr,"unexpected %x\n",fn);abort();
 }
@@ -96,7 +110,16 @@ int main(void)
     frame(1,100);assert(depth==2&&callbacks[2][0]>=0x63000000);frame(0,0);frame(1,0);
     assert(youth_record_id(youth_tactics_get(7,CLUB_U18,0)->record,2)==42);
     assert(!youth_tactics_get(7,CLUB_U14,0));pop();assert(depth==1);
-    frame(1,101);assert(depth==2&&callbacks[2][0]>=0x63000000);frame(0,0);frame(1,0);pop();
+    frame(1,101);assert(depth==2&&callbacks[2][0]>=0x63000000);frame(0,0);frame(1,103);assert(depth==3&&callbacks[3][0]!=callbacks[2][0]);frame(0,0);
+    frame(1,103);assert(depth==3); /* same editor still deduplicates */
+    pop();frame(1,104);assert(depth==3);frame(0,0);pop();pop();
+    /* Keep host and remote screens alive simultaneously. Record reclamation
+     * must inspect each record's own channel, not just the active stack. */
+    uint32_t host_node=rd32(g_mem,TOP);wr16(g_mem,CHANNEL,3);
+    youth_club_open(CLUB,CLUB_U14);assert(depth==1);frame(0,0);assert(!strcmp(heading,"Milan - Under 14"));
+    frame(1,101);frame(0,0);frame(1,103);assert(depth==3);frame(0,0);pop();pop();
+    wr16(g_mem,CHANNEL,0);assert(rd32(g_mem,TOP)==host_node);frame(0,0);assert(!strcmp(heading,"Milan - Under 18"));
+    wr16(g_mem,CHANNEL,3);frame(0,0);assert(!strcmp(heading,"Milan - Under 14"));pop();wr16(g_mem,CHANNEL,0);
     /* Native Campionato and Risultati tabs dispatch youth data, preserving
      * the original node's own slot 14 rather than clobbering club state. */
     uint32_t w=DISPLAY+0xba95eu+8;wr16(g_mem,w,0x7dc1);frame(1,0);frame(0,0);assert(mode==3&&calendars==1&&slots[1][14]==123);
@@ -104,11 +127,11 @@ int main(void)
     wr16(g_mem,w,1000);frame(1,0);wr16(g_mem,w,0);
     frame(1,102);assert(callbacks[depth][0]==0x123456);wr32(g_mem,TOP,rd32(g_mem,rd32(g_mem,TOP)+0x1f4));depth--;
     unwind_at=0x454900;frame(0,0);assert(rt_unwinding&&!club_team_context(7));rt_unwinding=0;unwind_at=0;
-    pop();assert(!depth&&closed==3);
+    pop();assert(!depth&&closed==5);
     youth_club_open(CLUB,CLUB_U14);frame(1,100);categories=0;unsigned before_inputs=inputs;
     frame(1,0);assert(cpu.eax==0xfffffffeu&&inputs==before_inputs);pop();categories=4;pop();
     youth_club_open(CLUB,CLUB_FIRST);assert(callbacks[1][0]==0x454900); /* no leaked youth wrapper */
     categories=0;unsigned before=depth;youth_club_open(CLUB,CLUB_U14);assert(depth==before);
     youth_tactics_reset();club_teams_reset();free(g_mem);
-    puts("Native youth screens: original renderers, titles/tabs, tactics/training child scopes, results/table, slot isolation, unwind and senior isolation passed");
+    puts("Native youth screens: distinct flagged editors, bound pushes, duplicate rejection, concurrent channel scopes, original renderers, results/table and senior isolation passed");
 }

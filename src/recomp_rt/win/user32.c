@@ -1,3 +1,4 @@
+#include "player_actions.h"
 /* USER32 over SDL: the window, the message queue fed from SDL events, the window procedure call
  * (DispatchMessageA calls the original's 0x68d630), cursors and the message box. Also the screen:
  * the SDL window shows the primary DirectDraw surface (ddraw.c) as an RGB565 texture of the screen size
@@ -1088,6 +1089,7 @@ RT_WRAP(0055f620, input_poll)
     keys_display = cpu.ecx;
     uint32_t poll_ret = rd32(g_mem, cpu.esp), poll_display = cpu.ecx;
     waits_poll();
+    if(player_actions_before_poll(poll_ret,poll_display)){rt_ret_stdcall(0xffffu,0);return;}
     o_0055f620();
     options_screen_after_poll(poll_ret, poll_display, cpu.eax & 0xffffu);   /* the options box item */
     names_after_poll();
