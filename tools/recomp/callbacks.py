@@ -11,7 +11,7 @@ such check, so a wrong address would only fail at run time. This list closes the
 import os
 import re
 
-CALLBACK_FILES = ("manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
+CALLBACK_FILES = ("start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
                   "tactics.c", "groups.c", "compare.c", "compare_screen.c", "names.c", "pdf.c", "dbfolders.c",
                   "foreign.c", "season.c", "season_dates.c", "season_history.c",
                   "season_change.c", "season_kind_club_world.c", "season_comps.c", "season_bra_states.c",
@@ -24,6 +24,10 @@ CALLBACK_FILES = ("manager_teams.c", "picker.c", "assistant.c", "commentary.c", 
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x803FD0: ("8b4424288b542424", "date picker text widget"),
+    0x803F80: ("8b442404668b15ec", "date picker title"),
+    0x5ED300: ("64a1000000006aff", "date picker menu"),
+    0x41C0D0: ("a15898980085c08b", "date picker background"),
     0x5442F0: ("8b4424040fbe5424", "fourth attribute column, scaled relative rating"),
     0x7ABAC0: ("83ec08568b742410", "historical intake, original regen initialization"),
     0x7A6F10: ("64a1000000006aff", "historical intake, original placement and contract"),
@@ -258,3 +262,4 @@ def check(image, funcs, win_dir):
             if image.is_code(v) and v not in CALLBACKS:
                 problems.append("%s uses code address %#x that is not in tools/recomp/callbacks.py" % (fname, v))
     return problems
+

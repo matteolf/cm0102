@@ -5,6 +5,7 @@
 #include "options.h"
 #include "club_teams.h"
 #include "season_change.h"
+#include "season.h"
 /* A live division object exists only after the league selection is built. */
 int youth_club_playable(unsigned club)
 {
@@ -33,6 +34,9 @@ int youth_leagues_sync(void)
  unsigned year=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u);
  if(year<2 || year>32765 || day>=youth_date(year+1,1,1)-youth_date(year,1,1))return 0;
  unsigned season=day>=youth_date(year,7,1)-youth_date(year,1,1)?year:year-1;
+ /* A custom May start is preseason of the selected first season, not a
+  * request to create last year's youth championships. */
+ if(season<(unsigned)season_start_year())season=(unsigned)season_start_year();
  if(youth_leagues_season()==season)return 1;
  uint32_t base=rd32(g_mem,0xae23b4u),n=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u),nations=rd32(g_mem,0xae23a8u);
  if(!base || !nations || (uint64_t)nn*2>=n || (uint64_t)base+(uint64_t)n*0x245>UINT32_MAX || (uint64_t)nations+(uint64_t)nn*0x122>UINT32_MAX)return 0;

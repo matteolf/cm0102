@@ -51,6 +51,7 @@ typedef enum {
     OPT_LAST_SETUP,
     OPT_PRESERVE_STARTING_PLAYERS, /* switch, on: database values at a new game; real intake only */
     OPT_EXPANDED_SCOUTS, /* on: up to 124 scouts, all with independent assignments */
+    OPT_START_DATE, /* text: auto, MM-DD, or next:MM-DD; new games only */
     OPT_COUNT
 } OptionId;
 
@@ -87,3 +88,4 @@ int options_set_enum(OptionId id, const char *value);
 const char *options_name(OptionId id);
 
 #endif
+
