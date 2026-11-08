@@ -9,6 +9,9 @@ Evidence: docs/research/2026-10-15-attribute-groups.md.
 
 # address: (constant in the original, C expression)
 PATCHES = {
+    # Four name/value pairs when the additional 13-cell hidden column is active.
+    0x87A834: (2, "(rt_groups_count() == 52u ? 3u : 2u)"),
+    0x87AC98: (5, "(rt_groups_count() == 52u ? 7u : 5u)"),
     # The count of cells that the build shares out over the three columns (mov edi, 0x24). At this
     # point the table is full: the runtime builds its own table and gives its count.
     0x87A81E: (0x24, "rt_groups_cells(esp)"),

@@ -115,6 +115,8 @@ typedef struct {
 } Row;
 
 static const Row rows[] = {
+    {4, OPT_HIDDEN_ATTRIBUTES, ROW_SWITCH, "Hidden player attributes", "Fourth profile column"},
+    {4, OPT_REMEMBER_SETUP, ROW_SWITCH, "Remember setup", "Restore league choices\non the next new game"},
     {4, OPT_YOUTH_TEAMS, ROW_YOUTH, "Under teams", "Playable clubs only"},
     {4, OPT_YOUTH_LEAGUES, ROW_SWITCH, "Youth leagues", "After game creation"},
     {1, OPT_DISPLAY, ROW_DISPLAY, "Display mode", "Applies at the next start"},
@@ -384,7 +386,7 @@ static void options_build(void)
 
     /* The tabs: the open tab as a framed label, the other as a button. */
     int t = area(165, 142, 724, 168, 4, NULL, 1, 0);
-    static const char *const tab_names[4] = {"Graphics", "Game", "Starter Kit", "Youth"};
+    static const char *const tab_names[4] = {"Graphics", "Game", "Starter Kit", "Setup"};
     for (int i = 1; i <= 4; i++) {
         if (i == tab) current(t, i - 1, tab_names[i - 1]);
         else choice(t, i - 1, tab_names[i - 1], TAB_ID, (uint32_t)i, green);

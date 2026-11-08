@@ -115,9 +115,10 @@ uint32_t rt_groups_cells(uint32_t esp)
     groups.first = TABLE + VALUE;
     groups.count = CELLS;
     groups.blank_value = 0;
-    if (!options_bool(OPT_ATTRIBUTE_GROUPS) || !groups.widened) return groups.count;
+    int hidden=options_bool(OPT_HIDDEN_ATTRIBUTES);
+    if ((!options_bool(OPT_ATTRIBUTE_GROUPS) && !hidden) || !groups.widened) return groups.count;
     groups.widened = 0;
-    if (!groups.table) groups.table = win_static_alloc(GROUP_COLUMNS * GROUP_ROWS * CELL);
+    if (!groups.table) groups.table = win_static_alloc(4 * GROUP_ROWS * CELL);
     /* The generated code keeps its registers in locals: the calls of the game's functions below push
      * below the build's own stack. */
     uint32_t keep_esp = cpu.esp;
@@ -129,6 +130,10 @@ uint32_t rt_groups_cells(uint32_t esp)
     for (int c = 0; c < GROUP_COLUMNS; c++)
         for (int r = 0; r < GROUP_ROWS; r++, to += CELL) {
             int k = l.cell[c][r];
+            if(!options_bool(OPT_ATTRIBUTE_GROUPS)){
+                if(r<12){memcpy(g_mem+to,g_mem+TABLE+(uint32_t)(c*12+r)*CELL,CELL);continue;}
+                k=CELL_BLANK;
+            }
             uint32_t from = k >= 1 && k <= 31 ? attribute_cell(k)
                 : k >= CELL_FOOT && k <= CELL_ON_LOAN ? TABLE + (uint32_t)(31 + k - CELL_FOOT) * CELL : 0;
             if (from) {
@@ -144,9 +149,26 @@ uint32_t rt_groups_cells(uint32_t esp)
             wr8(g_mem, to, MARK);
             if (h) win_put_str(to + 1, h, VALUE - 2);
         }
+    if(hidden){
+        static const struct {const char *name;unsigned off;int relative;} extra[]={
+            {"Consistency",0x21,0},{"Corners",0x22,0},{"Dirtiness",0x25,0},
+            {"Important Matches",0x2c,0},{"Injury Proneness",0x2d,0},{"Left Foot",0x30,0},
+            {"Natural Fitness",0x34,0},{"One On Ones",0x35,1},{"Penalties",0x38,1},
+            {"Right Foot",0x3b,0},{"Throw Ins",0x41,1},{"Versatility",0x42,0}};
+        memset(g_mem+to,0,CELL);wr8(g_mem,to,MARK);win_put_str(to+1,"Hidden",VALUE-2);to+=CELL;
+        uint32_t data=staff?rd32(g_mem,staff+0x61):0;
+        for(unsigned i=0;i<12;i++,to+=CELL){
+            memset(g_mem+to,0,CELL);win_put_str(to,extra[i].name,VALUE-1);
+            uint32_t value=data?rd8(g_mem,data+extra[i].off):0;
+            if(data && extra[i].relative){uint32_t a[]={data,(uint32_t)(int32_t)(int8_t)value};value=call_cdecl(RATING,2,a);}
+            wr8(g_mem,to+VALUE,value<=20?value:MASKED);
+        }
+        /* The original zeroes only the first three distribution bytes. */
+        wr8(g_mem,esp+0x1f,0);
+    }
     cpu.esp = keep_esp;
     groups.first = groups.table + VALUE;
-    groups.count = GROUP_COLUMNS * GROUP_ROWS;
+    groups.count = (hidden?4u:GROUP_COLUMNS) * GROUP_ROWS;
     return groups.count;
 }
 
@@ -158,7 +180,12 @@ uint32_t rt_groups_count(void) { return groups.count; }
 void groups_area_before(void)
 {
     if (rd32(g_mem, cpu.esp) != rt_site_profile_area) return;
-    groups.widened = options_bool(OPT_ATTRIBUTE_GROUPS);
+    groups.widened = options_bool(OPT_ATTRIBUTE_GROUPS) || options_bool(OPT_HIDDEN_ATTRIBUTES);
+    if(options_bool(OPT_HIDDEN_ATTRIBUTES)){
+        static uint32_t weights;
+        if(!weights){weights=win_static_alloc(8);for(unsigned i=0;i<8;i++)wr8(g_mem,weights+i,(i&1)?8:36);}
+        wr32(g_mem,cpu.esp+4+4*4,8);wr32(g_mem,cpu.esp+4+4*5,weights);
+    }
     if (groups.widened && (rt_arg(6) & 0xff) < GROUP_ROWS) wr32(g_mem, cpu.esp + 4 + 4 * 6, GROUP_ROWS);
 }
 

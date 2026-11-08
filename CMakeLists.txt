@@ -134,6 +134,9 @@ if(NOT WIN32)
     add_executable(club_teams_ui_test tests/teams/test_club_teams_ui.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/club_teams_ui.c)
     target_include_directories(club_teams_ui_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME club_teams_ui COMMAND club_teams_ui_test)
+    add_executable(manager_teams_test tests/teams/test_manager_teams.c src/recomp_rt/win/manager_teams.c src/recomp_rt/win/club_teams.c)
+    target_include_directories(manager_teams_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME manager_teams COMMAND manager_teams_test)
     add_executable(youth_matches_test tests/teams/test_youth_matches.c
         src/recomp_rt/win/youth_matches.c src/recomp_rt/win/youth_runtime.c
         src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_tactics.c
@@ -348,7 +351,7 @@ if(NOT WIN32)
     target_include_directories(intake_ledger_test PRIVATE src/recomp_rt/win)
     add_test(NAME intake_ledger COMMAND intake_ledger_test)
     add_executable(historical_intake_test tests/intake/test_runtime.c
-        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME historical_intake_runtime COMMAND historical_intake_test)
@@ -389,14 +392,18 @@ if(NOT WIN32)
     endif()
     add_test(NAME player_import_reload COMMAND player_import_reload_test)
     add_test(NAME player_import_reload_code_off COMMAND player_import_reload_test --season-code-off)
+    add_executable(setup_preset_test tests/options/test_setup_preset.c
+        src/recomp_rt/win/setup_preset.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
+    target_include_directories(setup_preset_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME setup_preset COMMAND setup_preset_test)
     add_executable(historical_names_test tests/intake/test_names.c
-        src/recomp_rt/win/historical_names.c src/recomp_rt/host/posix.c)
+        src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(historical_names_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME historical_intake_names COMMAND historical_names_test)
     # Exercise the actual file layer and load wrapper with original services
     # doubled; discard unrelated Windows imports from these focused targets.
     add_executable(historical_memory_files_test tests/intake/test_memory_files.c
-        src/recomp_rt/win/files.c src/recomp_rt/win/historical_names.c src/recomp_rt/host/posix.c)
+        src/recomp_rt/win/files.c src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(historical_memory_files_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_executable(historical_load_order_test tests/intake/test_load_order.c
         src/recomp_rt/win/season.c src/recomp_rt/win/roster_slots.c src/recomp_rt/roster_rebuild.c)
@@ -475,6 +482,10 @@ if(NOT WIN32)
     add_executable(pdf_test tests/pdfprint/test_pdf.c src/recomp_rt/win/pdf.c)
     target_include_directories(pdf_test PRIVATE src/recomp_rt/win)
     add_test(NAME pdf COMMAND pdf_test)
+    add_executable(hidden_profile_test tests/groups/test_hidden_profile.c
+        src/recomp_rt/win/groups.c src/recomp_rt/win/groups_layout.c)
+    target_include_directories(hidden_profile_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME hidden_profile COMMAND hidden_profile_test)
     add_executable(groups_test tests/groups/test_groups.c src/recomp_rt/win/groups_layout.c)
     target_include_directories(groups_test PRIVATE src/recomp_rt/win)
     add_test(NAME groups COMMAND groups_test)

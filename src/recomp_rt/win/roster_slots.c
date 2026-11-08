@@ -126,9 +126,8 @@ static int prepare(void)
     Collect c = {calloc(nc, sizeof(Pending)), nc};
     Slots *next = calloc(nc, sizeof *next);
     if (!c.rows || !next) { free(c.rows); free(next); return 0; }
-    RosterRebuildResult result = creating
-        ? roster_rebuild_during_creation(g_mem, UINT64_C(0x100000000), collect, &c)
-        : roster_rebuild(g_mem, UINT64_C(0x100000000), collect, &c);
+    RosterRebuildResult result = roster_rebuild_live(
+        g_mem, UINT64_C(0x100000000), collect, &c);
     if (result == ROSTER_REBUILD_OK) {
         for (uint32_t i = 0; i < nc; i++) {
             Pending *p = &c.rows[i];

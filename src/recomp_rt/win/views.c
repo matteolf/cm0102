@@ -24,6 +24,9 @@
 #include "options.h"
 #include "club_teams_ui.h"
 #include "season_screen.h"
+#include "club_teams.h"
+#include "youth_settings.h"
+#include "youth_leagues_runtime.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -167,6 +170,7 @@ static int tab_bar(int selected)
 #define COACH_PAGE_ID 0x7d71u
 #define COACH_PAGE_SLOT 12
 #define COACH_ROWS 12u
+#define COACH_SQUAD_ID 0x7d97u
 static uint32_t coach_press=UINT32_MAX;
 
 static void coach_cell(int area, int column, const char *label, uint32_t id, uint32_t data)
@@ -184,7 +188,7 @@ static void coach_cell(int area, int column, const char *label, uint32_t id, uin
 static int coach_area(int y, int columns)
 {
     uint32_t weights=scratch+TEXT_AT+VIEWS_TEXT_SIZE;
-    for(int i=0;i<columns;i++)wr8(g_mem,weights+(uint32_t)i,(uint8_t)(columns==6 && i==0?3:1));
+    for(int i=0;i<columns;i++)wr8(g_mem,weights+(uint32_t)i,(uint8_t)(columns>=6 && i==0?4:columns==7 && i==6?2:1));
     uint32_t a[11]={100,(uint32_t)y,790,(uint32_t)y+24,(uint32_t)columns,weights,1,0,1,0,0xffffffffu};
     return (int16_t)call_this(AREA_CREATE,display(),11,a);
 }
@@ -198,18 +202,29 @@ static void coach_assignments_build(uint32_t club,int top)
     }
     uint32_t page=node_slot(COACH_PAGE_SLOT),pages=(count+COACH_ROWS-1)/COACH_ROWS;
     if(page>=pages){page=pages-1;set_slot(COACH_PAGE_SLOT,page);}
-    static const char *const names[]={"Coach","Fitness","Tactics","Shooting","Skills","Goalkeeping"};
-    int header=coach_area(top+4,6);
-    for(int k=0;k<6;k++)coach_cell(header,k,names[k],0,0);
+    static const char *const names[]={"Coach","Fitness","Tactics","Shooting","Skills","Goalkeeping","Squad"};
+    int header=coach_area(top+4,7);
+    for(int k=0;k<7;k++)coach_cell(header,k,names[k],0,0);
     for(uint32_t row=0;row<COACH_ROWS && page*COACH_ROWS+row<count;row++) {
         uint32_t index=page*COACH_ROWS+row,staff=rt_training_coach_staff(club,index);
         uint32_t mask=rt_training_coach_mask(club,index),text=scratch+TEXT_AT;
         uint32_t args[]={staff,text,VIEWS_TEXT_SIZE,1};
         call(0x53dba0u,4,args);
         char name[VIEWS_TEXT_SIZE];snprintf(name,sizeof name,"%s",win_str(text));
-        int area=coach_area(top+32+(int)row*27,6);
+        int area=coach_area(top+32+(int)row*27,7);
         coach_cell(area,0,name,0,0);
         for(uint32_t k=0;k<5;k++)coach_cell(area,(int)k+1,(mask&(1u<<k))?"On":"Off",COACH_TOGGLE_ID,index*8+k);
+        unsigned assigned=club_staff_team(rd32(g_mem,club),rd32(g_mem,staff));
+        uint32_t label=scratch+TEXT_AT;snprintf(win_str(label),VIEWS_TEXT_SIZE,"%s",club_team_name(assigned));
+        uint32_t button_args[]={ (uint32_t)area,6,0,1,0,1,1,node_slot(5),label,0,index };
+        uint32_t button=call_this(0x8040a0u,SCREENS,11,button_args);
+        uint32_t popup_args[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};
+        uint32_t popup=call_this(AREA_CREATE,display(),11,popup_args);
+        for(unsigned t=0;t<CLUB_TEAMS;t++)if(youth_category_enabled(t) && (t<CLUB_U20 || youth_club_playable(club))){
+            snprintf(win_str(label),VIEWS_TEXT_SIZE,"%s",club_team_name(t));
+            uint32_t item[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),label,0,COACH_SQUAD_ID,index*8+t,popup};
+            call_this(WIDGET_CREATE,display(),18,item);
+        }
     }
     int pager=coach_area(510,3);
     if(page)coach_cell(pager,0,"Previous",COACH_PAGE_ID,page-1);
@@ -281,6 +296,15 @@ static void views_input(void)
         }
         if (node_slot(4)==3) {
             uint32_t id=(uint16_t)rd32(g_mem,at),data=rd32(g_mem,at+0x40);
+            if(id==COACH_SQUAD_ID){
+                uint32_t club=node_slot(0),count=rt_training_coach_count(club);
+                if(!rt_unwinding && data/8<count && data%8<CLUB_TEAMS && youth_category_enabled(data%8) &&
+                   (data%8<CLUB_U20 || youth_club_playable(club))){
+                    uint32_t staff=rt_training_coach_staff(club,data/8);
+                    if(staff && !club_staff_team_move(rd32(g_mem,club),rd32(g_mem,staff),data%8))rt_fatal("cannot retain coach squad assignment");
+                }
+                if(!rt_unwinding)rt_ret_cdecl(REBUILD);return;
+            }
             if(id==COACH_PAGE_ID || id==COACH_TOGGLE_ID){
                 uint32_t press=win_press_count();
                 if(coach_press==press){rt_ret_cdecl(0);return;}
@@ -375,4 +399,14 @@ void club_teams_open(uint32_t club)
 {
     views_open(club,1);
     if(!rt_unwinding)set_slot(4,4);
+}
+void views_under_open(uint32_t club,unsigned team)
+{
+    club_teams_open(club);
+    if(!rt_unwinding){set_slot(13,team);set_slot(14,0);set_slot(15,0);}
+}
+void views_coaches_open(uint32_t club)
+{
+    views_open(club,0);
+    if(!rt_unwinding){set_slot(4,3);set_slot(COACH_PAGE_SLOT,0);}
 }

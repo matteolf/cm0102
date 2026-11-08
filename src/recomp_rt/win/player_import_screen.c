@@ -16,6 +16,9 @@
 #define WIDGETS (0xb77c94u + 0xba95eu)
 #define ITEM_SIZE 0xd4u
 #define CHOOSE_ID 0x7d41u
+#define PREPARE_ID 0x7d42u
+#define CHECK_ID 0x7d43u
+#define SETTINGS_ID 0x7d44u
 #define HEADING_RED 0xae31a8u
 #define TEXT_LIGHT 0xae3184u
 #define REBUILD 0xfffffff5u
@@ -27,7 +30,8 @@ static char **selected;
 static size_t selected_count;
 static SDL_Thread *worker;
 static SDL_atomic_t completed;
-static int import_ok, restart_required;
+static int import_ok, restart_required, operation;
+static char prepare_dir[1400];
 
 static uint32_t invoke(uint32_t fn, uint32_t self, int n, const uint32_t *args)
 {
@@ -85,11 +89,14 @@ static void build(void)
     if (restart_required) label(392, 420, "Riavvia il gioco per usare i dati importati.", 2);
     if (!worker) {
         uint32_t item = scratch + 1600;
-        memset(g_mem + item, 0, ITEM_SIZE);
-        wr16(g_mem, item, 0xffff);
-        win_put_str(item + 4, "Seleziona ZIP", 0xc8);
-        wr32(g_mem, item + 0xcc, CHOOSE_ID);
-        invoke(0x5ed300u, 0, 11, (uint32_t[]){230, 425, 660, 490, 1, 1, 3, 1, item, 0, 0});
+        static const char *const labels[]={"Seleziona ZIP","Prepara database","Controlla database","Impostazioni"};
+        static const uint32_t ids[]={CHOOSE_ID,PREPARE_ID,CHECK_ID,SETTINGS_ID};
+        memset(g_mem + item, 0, 4*ITEM_SIZE);
+        for(unsigned i=0;i<4;i++){
+            uint32_t row=item+i*ITEM_SIZE;wr16(g_mem,row,0xffff);
+            win_put_str(row+4,labels[i],0xc8);wr32(g_mem,row+0xcc,ids[i]);
+        }
+        invoke(0x5ed300u, 0, 11, (uint32_t[]){140, 425, 750, 515, 2, 2, 3, 1, item, 0, 0});
     }
     invoke(0x5edcc0u, 0, 2, (uint32_t[]){worker ? 0u : 1u, 0});
     rt_ret_cdecl(0);
@@ -98,6 +105,14 @@ static void build(void)
 static int import_worker(void *unused)
 {
     (void)unused;
+    if(operation==1){
+        import_ok=historical_intake_prebuild(prepare_dir,worker_report,sizeof worker_report);
+        SDL_AtomicSet(&completed,1);return 0;
+    }
+    if(operation==2){
+        seasons_db_preflight(worker_report,sizeof worker_report);import_ok=1;
+        SDL_AtomicSet(&completed,1);return 0;
+    }
     /* Leave room for the preflight result and an actionable reload notice. */
     import_ok = player_import_archives((const char *const *)selected, selected_count, worker_report, 1000);
     if (import_ok) {
@@ -121,7 +136,7 @@ static void input(void)
             SDL_WaitThread(worker, NULL);
             worker = NULL;
             snprintf(status, sizeof status, "%s", worker_report);
-            restart_required = import_ok && !historical_intake_reload();
+            restart_required = operation==0 && import_ok && !historical_intake_reload();
             if (restart_required) {
                 size_t n = strlen(status);
                 if (n < sizeof status - 2)
@@ -135,7 +150,19 @@ static void input(void)
     int clicked = (int16_t)rt_arg(0);
     uint32_t id = clicked >= 0 && clicked < 1200
                     ? rd16(g_mem, WIDGETS + (uint32_t)clicked * 0x18c + 8) : 0;
+    if(id==SETTINGS_ID){options_screen_open(1);rt_ret_cdecl((uint32_t)-4);return;}
+    if(id==PREPARE_ID || id==CHECK_ID){
+        operation=id==PREPARE_ID?1:2;restart_required=0;
+        const char *dir=win_data_set_dir();
+        if(dir&&*dir)snprintf(prepare_dir,sizeof prepare_dir,"%s",dir);
+        else snprintf(prepare_dir,sizeof prepare_dir,"%s/Data",win_game_dir);
+        snprintf(status,sizeof status,"Preparazione e controlli in corso. Puoi attendere qui prima di creare la partita.");
+        SDL_AtomicSet(&completed,0);worker=SDL_CreateThread(import_worker,"player-import",NULL);
+        if(!worker)snprintf(status,sizeof status,"Impossibile avviare la preparazione: %s",SDL_GetError());
+        rt_ret_cdecl(REBUILD);return;
+    }
     if (id == CHOOSE_ID) {
+        operation=0;
         int picked = host_pick_zip_files("Importa giocatori", &selected, &selected_count);
         if (picked > 0) {
             restart_required = 0;
@@ -162,11 +189,12 @@ static void input(void)
 void player_import_screen_open(void)
 {
     if (season_game_on()) return;
-    if (!scratch) scratch = win_static_alloc(1600 + ITEM_SIZE);
+    if (!scratch) scratch = win_static_alloc(1600 + 4*ITEM_SIZE);
     if (!worker)
         snprintf(status, sizeof status, "I dati vengono conservati nel database locale.\n"
                  "Nelle partite i giocatori restano nascosti fino all'eta minima di 12 anni.\n"
-                 "Le nuove partite usano tutto il catalogo. L'importazione non riscrive i salvataggi.");
+                 "Usa Prepara database prima di iniziare: la copia preparata resta su disco.\n"
+                 "Impostazioni e controlli sono disponibili qui prima della partita.");
     uint32_t a[] = {rt_host_fn("player_import_build", build), rt_host_fn("player_import_input", input), 0, 0, 0};
     invoke(0x7fe600u, SCREENS, 5, a);
 }

@@ -16,7 +16,8 @@ int youth_tactics_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t data,int o
 int youth_leagues_ui_build(uint32_t c,unsigned t,unsigned m,int top){(void)c;(void)t;(void)m;(void)top;return 0;}
 int youth_leagues_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t v,int own){(void)c;(void)t;(void)id;(void)v;(void)own;return 1;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
-static uint32_t slots[16],presses,shown,popups,capacity=64;static int managed=1;
+static uint32_t shown_staff[12];
+static uint32_t slots[32],presses,shown,popups,capacity=64;static int managed=1;
 int club_team_move_guest(uint32_t c,uint32_t s,unsigned team) {return club_team_move(rd32(g_mem,c),rd32(g_mem,s),team,(int16_t)rd16(g_mem,s+0x18));}
 enum {CLUB=0x20000,DATA=0x30000,PEOPLE=0x40000,WIDGET=0x70000};
 uint32_t rt_alloc_zero(uint32_t n){assert(n==144);return 0x90000;}
@@ -27,14 +28,15 @@ uint32_t rt_club_roster_count(uint32_t c){assert(c==CLUB);return 64;}
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
 {
  switch(fn){
- case 0x7ff010:assert(n==1 && a[0]<16);return slots[a[0]];
- case 0x7ff270:assert(n==3 && a[0]<16);slots[a[0]]=a[1];return 0;
+ case 0x7ff010:assert(n==1 && a[0]<32);return slots[a[0]];
+ case 0x7ff270:assert(n==3 && a[0]<32);slots[a[0]]=a[1];return 0;
  case 0x600c90:return managed;
  case 0x4cc130:return 2;
  case 0x53dba0:assert(n==4);snprintf(win_str(a[1]),a[2],"Player %u",rd32(g_mem,a[0]));return 1;
+ case 0x53ee50:snprintf(win_str(a[1]),a[2],"D C");return 1;
  case 0x55fba0:return 10;
  case 0x804100:return 0;
- case 0x8040a0:if(a[9]==0x7d7)shown++;return 1;
+ case 0x8040a0:if(a[9]==0x7d7){assert(shown<12);shown_staff[shown++]=a[10];}return 1;
  case 0x55f990:assert(n==18);assert(a[15]==0x7d76);popups++;return 0;
  default:fprintf(stderr,"unexpected %x\n",fn);abort();
  }
@@ -65,5 +67,10 @@ int main(void)
  assert(click(0x7d76,CLUB_U14)==1);assert(club_team_current(7,1,0,20)==CLUB_FIRST);
  slots[13]=CLUB_U14;slots[15]=2;build();assert(slots[13]==CLUB_FIRST && slots[15]==0);
  for(int n=0;n<=4;n++){categories=n;slots[13]=CLUB_FIRST;build();assert(popups==2+11*(2+(unsigned)n));}
+ categories=4;slots[13]=CLUB_FIRST;slots[14]=0;
+ assert(click(0x7d79,2)==1);build();assert(rd16(g_mem,shown_staff[0]+0x18)==13);
+ assert(click(0x7d79,2)==1);build();assert(shown_staff[0]==PEOPLE+110); /* age 20 first */
+ assert(slots[27]==2 && slots[28]==1 && slots[14]==0);
+ assert(click(0x7d74,CLUB_TEAMS)==1);assert(click(0x7d79,4)==1);build();assert(shown==12);
  club_teams_reset();free(g_mem);puts("club teams UI: visible groups, move menus, age rejection, permissions, stale rows, held clicks and >50 pagination passed");
 }

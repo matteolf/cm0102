@@ -3,6 +3,8 @@
 #include <stdint.h>
 /* The catalogue is immutable input; acknowledgements belong to the save ledger. */
 int historical_intake_prepare(const char *data_dir);
+/* Pre-game worker: immutable name preparation only, no guest table allocation. */
+int historical_intake_prebuild(const char *data_dir,char *report,unsigned room);
 /* After a successful manual import, before any new database load. Refuses a
  * live/partly loaded world. Does not alter the saved identity ledger. */
 int historical_intake_reload(void);

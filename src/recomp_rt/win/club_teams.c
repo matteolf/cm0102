@@ -9,6 +9,10 @@ static void put32(uint8_t *p,uint32_t v){for(unsigned i=0;i<4;i++)p[i]=(uint8_t)
 static uint32_t hash(const uint8_t *p,uint32_t n){uint32_t h=2166136261u;while(n--)h=(h^*p++)*16777619u;return h;}
 static int compare(uint32_t c,uint32_t s,const Assignment *r){return c<r->club?-1:c>r->club?1:s<r->staff?-1:s>r->staff?1:0;}
 static uint32_t find(uint32_t c,uint32_t s){uint32_t lo=0,hi=count;while(lo<hi){uint32_t m=lo+(hi-lo)/2;if(compare(c,s,rows+m)>0)lo=m+1;else hi=m;}return lo;}
+int club_staff_team_move(uint32_t c,uint32_t s,unsigned t)
+{return s<0x7fffffffu && club_team_move(c,s|0x80000000u,t,0);}
+unsigned club_staff_team(uint32_t c,uint32_t s)
+{unsigned t;return s<0x7fffffffu && club_team_assigned(c,s|0x80000000u,&t)?t:CLUB_FIRST;}
 const char *club_team_name(unsigned t){static const char *const names[]={"First team","Reserves","Under 20","Under 18","Under 16","Under 14"};return t<CLUB_TEAMS?names[t]:"";}
 int club_team_age_limit(unsigned t){static const int limits[]={0,0,20,18,16,14};return t<CLUB_TEAMS?limits[t]:-1;}
 int club_team_eligible(unsigned t,int age){return t<CLUB_TEAMS && (t<CLUB_U20 || (age>=0 && age<club_team_age_limit(t)));}

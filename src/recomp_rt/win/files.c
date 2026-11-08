@@ -469,6 +469,11 @@ int win_existing_file(const char *name, char *out, size_t room)
 #define FILE_BASE 0x100u
 static int fds[MAX_FILES];
 static int fd_used[MAX_FILES];
+/* Read-only database streams arrive in small CRT blocks. Keep bounded
+ * read-ahead per handle; writable saves and virtual overlays stay separate. */
+#define DB_READ_AHEAD (64u * 1024u)
+typedef struct { uint8_t *data; uint32_t pos, used; int enabled; } ReadAhead;
+static ReadAhead read_ahead[MAX_FILES];
 
 /* Saves above 2 GB. The save container keeps the offset of each part in an unsigned 32-bit word (savfile.py),
  * and the game's C library passes file positions as signed 32-bit values. The seek and tell sites take them as
@@ -548,6 +553,8 @@ int win_is_file_handle(uint32_t h) { return fd_of(h) >= 0 || mem_slot(h) >= 0; }
 int win_close_file(uint32_t h)
 {
     if (fd_of(h) >= 0) {
+        ReadAhead *b = &read_ahead[(h - FILE_BASE) / 4];
+        free(b->data); memset(b, 0, sizeof *b);
         free(fd_path[(h - FILE_BASE) / 4]);
         fd_path[(h - FILE_BASE) / 4] = NULL;
     }
@@ -645,6 +652,9 @@ RT_IMPORT(CreateFileA)
             fd_used[i] = 1;
             fds[i] = fd;
             fd_path[i] = write_intent ? strdup(target) : NULL;
+            const char *ext = strrchr(target, '.');
+            read_ahead[i].enabled = !write_intent && ext &&
+                (!strcasecmp(ext, ".dat") || !strcasecmp(ext, ".lng"));
             win_last_error = existed && (disposition == 2 || disposition == 4) ? ERROR_ALREADY_EXISTS : 0;
             rt_ret_stdcall(FILE_BASE + 4 * i, 7);
             return;
@@ -666,7 +676,26 @@ RT_IMPORT(ReadFile)
         if (got) memcpy(g_mem + buf, f->data + mem_pos[m], got);
         mem_pos[m] += got;
     } else if (fd >= 0) {
+        ReadAhead *b = &read_ahead[(h - FILE_BASE) / 4];
         while (got < count) {
+            uint32_t left = b->used - b->pos;
+            if (left) {
+                uint32_t take = count - got < left ? count - got : left;
+                memcpy(g_mem + buf + got, b->data + b->pos, take);
+                b->pos += take; got += take;
+                continue;
+            }
+            b->pos = b->used = 0;
+            if (b->enabled && count - got < DB_READ_AHEAD) {
+                if (!b->data) b->data = malloc(DB_READ_AHEAD);
+                if (b->data) {
+                    long r = host_read(fd, b->data, DB_READ_AHEAD);
+                    if (r <= 0) break;
+                    b->used = (uint32_t)r;
+                    continue;
+                }
+            }
+            /* Bulk reads and allocation failure retain the direct path. */
             long r = host_read(fd, g_mem + buf + got, count - got);
             if (r <= 0) break;
             got += (uint32_t)r;
@@ -755,8 +784,17 @@ RT_IMPORT(SetFilePointer)
         rt_ret_stdcall(0xffffffffu, 4);
         return;
     }
+    ReadAhead *b = &read_ahead[(h - FILE_BASE) / 4];
     int64_t was = host_seek(fd, 0, SEEK_CUR);
-    int64_t r = host_seek(fd, off, method == 0 ? SEEK_SET : method == 1 ? SEEK_CUR : SEEK_END);
+    int64_t unread = (int64_t)b->used - b->pos;
+    /* The host descriptor is ahead of the logical Windows file position. */
+    if (method == 1 && off < INT64_MIN + unread) {
+        win_last_error = 131;
+        rt_ret_stdcall(0xffffffffu, 4);
+        return;
+    }
+    int64_t r = host_seek(fd, method == 1 ? off - unread : off,
+                          method == 0 ? SEEK_SET : method == 1 ? SEEK_CUR : SEEK_END);
     if (r >= 0 && !high_at && r > FILE_LIMIT) {
         /* Windows fails a move to a position that does not fit the low word and leaves the pointer. */
         host_seek(fd, was, SEEK_SET);
@@ -769,6 +807,7 @@ RT_IMPORT(SetFilePointer)
         rt_ret_stdcall(0xffffffffu, 4);
         return;
     }
+    b->pos = b->used = 0;
     if (high_at) wr32(g_mem, high_at, (uint32_t)((uint64_t)r >> 32));
     win_last_error = 0;
     rt_ret_stdcall((uint32_t)r, 4);

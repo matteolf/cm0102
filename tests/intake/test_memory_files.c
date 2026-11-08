@@ -18,6 +18,12 @@ uint8_t *g_mem;
 char win_game_dir[1024],win_exe_path[1024];
 int win_trace;
 uint32_t win_last_error;
+#ifdef TEST_COUNT_READS
+static unsigned host_reads;
+long __real_host_read(int fd,void *buf,uint32_t n);
+long __wrap_host_read(int fd,void *buf,uint32_t n)
+{host_reads++;return __real_host_read(fd,buf,n);}
+#endif
 static uint8_t source_index[8+22*67],source_first[17*60],source_last[17*60],source_common[17*60];
 static const char *const data_names[]={"index.dat","first_names.dat","second_names.dat","common_names.dat"};
 static const uint8_t *const source_blocks[]={source_index,source_first,source_last,source_common};
@@ -65,12 +71,59 @@ static void disk_unchanged(const char *dir)
     }
 }
 
+static uint32_t read_next(uint32_t h,uint32_t bytes)
+{
+    uint32_t a[]={h,0x5000,bytes,0x4000,0};args(a,5);imp_ReadFile();
+    assert(cpu.eax==1);return rd32(g_mem,0x4000);
+}
+static uint32_t seek_to(uint32_t h,int32_t off,unsigned method)
+{uint32_t a[]={h,(uint32_t)off,0,method};args(a,4);imp_SetFilePointer();return cpu.eax;}
+static void read_ahead_test(const char *dir)
+{
+    enum{SIZE=3*65536+3};uint8_t *data=malloc(SIZE);assert(data);
+    for(unsigned i=0;i<SIZE;i++)data[i]=(uint8_t)(i*17u+(i>>8));
+    const char *names[]={"read-test.dat","read-test.txt"};char path[1500];
+    for(unsigned ext=0;ext<2;ext++){
+        snprintf(path,sizeof path,"%s/%s",dir,names[ext]);FILE *f=fopen(path,"wb");assert(f);
+        assert(fwrite(data,1,SIZE,f)==SIZE);assert(!fclose(f));
+        uint32_t h=open_name(names[ext]);
+#ifdef TEST_COUNT_READS
+        host_reads=0;
+#endif
+        for(unsigned at=0;at<SIZE;){unsigned n=SIZE-at<4096?SIZE-at:4096;
+            assert(read_next(h,4096)==n);assert(!memcmp(g_mem+0x5000,data+at,n));at+=n;}
+        assert(read_next(h,4096)==0);
+#ifdef TEST_COUNT_READS
+        if(!ext)assert(host_reads==6);else assert(host_reads==51);
+        printf("%s: %u host reads for 50 sequential requests\n",names[ext],host_reads);
+#endif
+        assert(seek_to(h,7,0)==7);assert(read_next(h,3)==3);assert(!memcmp(g_mem+0x5000,data+7,3));
+        assert(seek_to(h,0,1)==10);assert(read_next(h,3)==3);assert(!memcmp(g_mem+0x5000,data+10,3));
+        assert(seek_to(h,-2,1)==11);assert(read_next(h,5)==5);assert(!memcmp(g_mem+0x5000,data+11,5));
+        assert(seek_to(h,-1000,1)==UINT32_MAX);assert(read_next(h,4)==4);assert(!memcmp(g_mem+0x5000,data+16,4));
+        assert(seek_to(h,-5,2)==SIZE-5);assert(read_next(h,20)==5);assert(!memcmp(g_mem+0x5000,data+SIZE-5,5));
+        assert(seek_to(h,SIZE+10,0)==SIZE+10);assert(read_next(h,20)==0);
+        uint32_t other=open_name(names[ext]);assert(seek_to(h,2,0)==2);
+        assert(read_next(other,9)==9);assert(!memcmp(g_mem+0x5000,data,9));
+        assert(read_next(h,7)==7);assert(!memcmp(g_mem+0x5000,data+2,7));
+        assert(seek_to(h,0,0)==0);assert(read_next(h,70000)==70000);assert(!memcmp(g_mem+0x5000,data,70000));
+        assert(seek_to(h,0,0)==0);assert(read_next(h,13)==13);
+        assert(read_next(h,70000)==70000);assert(!memcmp(g_mem+0x5000,data+13,70000));
+        assert(win_close_file(h));assert(win_close_file(other));
+        f=fopen(path,"wb");assert(f);assert(fwrite("fresh",1,5,f)==5);assert(!fclose(f));
+        h=open_name(names[ext]);assert(read_next(h,20)==5);assert(!memcmp(g_mem+0x5000,"fresh",5));assert(win_close_file(h));
+        assert(!unlink(path));
+    }
+    free(data);
+}
+
 int main(void)
 {
+    assert(!setenv("RECOMP_PREPARED_DIR","off",1));
     char temp[]="/tmp/bosman-memory-files-XXXXXX";assert(mkdtemp(temp));
     snprintf(win_game_dir,sizeof win_game_dir,"%s",temp);snprintf(win_user_dir,sizeof win_user_dir,"%s/user",temp);
     char dir[1400],path[1500];snprintf(dir,sizeof dir,"%s/Data",temp);assert(!host_mkdir(dir));
-    g_mem=calloc(1,0x10000);assert(g_mem);
+    g_mem=calloc(1,0x40000);assert(g_mem);
     wr32(source_index,4,16);
     for(int i=0;i<22;i++){uint8_t *e=source_index+8+i*67;wr32(e,51,i);wr32(e,63,1);if(i>=13&&i<=15)wr32(e,55,17);}
     for(unsigned i=0;i<17;i++){wr32(source_first,i*60+51,i);wr32(source_last,i*60+51,i);wr32(source_common,i*60+51,i);}
@@ -103,6 +156,7 @@ int main(void)
     disk_unchanged(dir);
     win_memory_files_clear();assert(!win_is_file_handle(old_first));assert(!win_is_file_handle(index));
     historical_names_release();uint32_t disk=open_name("first_names.dat");assert(read_at(disk,0,60)==60);assert(!strcmp((char *)g_mem+0x3000,"Existing"));assert(win_close_file(disk));
+    read_ahead_test(dir);
     for(int i=0;i<4;i++){snprintf(path,sizeof path,"%s/%s",dir,data_names[i]);assert(!unlink(path));}
     assert(!rmdir(dir));assert(!rmdir(temp));free(g_mem);
     puts("PASS actual memory-file replacement, historical overlays, capacity, open handles and unchanged disk");return 0;

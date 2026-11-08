@@ -46,6 +46,9 @@ typedef enum {
     OPT_THREE_COLUMN_SQUADS,   /* switch, on: three original General squad groups */
     OPT_YOUTH_TEAMS,
     OPT_YOUTH_LEAGUES,
+    OPT_REMEMBER_SETUP,
+    OPT_LAST_SETUP,
+    OPT_HIDDEN_ATTRIBUTES,
     OPT_COUNT
 } OptionId;
 

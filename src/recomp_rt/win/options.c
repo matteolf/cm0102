@@ -19,6 +19,12 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_HIDDEN_ATTRIBUTES] = {"hidden_attributes", KIND_SWITCH, "on", NULL,
+        "hidden_attributes = on adds a fourth player-profile column with the normally hidden player attributes. No attributes are changed."},
+    [OPT_REMEMBER_SETUP] = {"remember_setup", KIND_SWITCH, "on", NULL,
+        "remember_setup = on saves and restores league selection, real players and attribute masking for a matching database and season."},
+    [OPT_LAST_SETUP] = {"last_setup", KIND_TEXT, "", NULL,
+        "last_setup = saved new-game choices. Managed by the league selection screen."},
     [OPT_YOUTH_TEAMS] = {"youth_teams", KIND_ENUM, "4", "0|1|2|3|4",
         "youth_teams = Number of Under categories for playable clubs: U20, U18, U16, U14. Reserves always remain available."},
     [OPT_YOUTH_LEAGUES] = {"youth_leagues", KIND_SWITCH, "on", NULL,

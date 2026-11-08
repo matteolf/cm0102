@@ -2,6 +2,7 @@
  * Evidence: docs/historical-player-intake.md; original 0x7abac0 / 0x7a6f10.
  * No live table is rebased. The loader reserves canonical names and blank rows. */
 #include "historical_intake.h"
+#include "historical_attributes.h"
 #include "historical_capacity.h"
 #include "historical_names.h"
 #include "player_import.h"
@@ -231,7 +232,14 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);
  if(rt_unwinding)return 0;
  if(rd32(g_mem,s+0x61)!=pdata||g_mem[s+0x5f]!=2)goto rollback;
- memcpy(g_mem+pdata,r+352,70);wr32(g_mem,pdata,pn);int scale=age>=20?100:25+(age-12)*75/8;
+ uint8_t resolved[70];memcpy(resolved,g_mem+pdata,70);
+ for(unsigned off=0x1e;off<=0x44;off++)if(historical_attribute_relative(off)){
+  uint32_t rating[]={pdata,(uint32_t)(int32_t)(int8_t)g_mem[pdata+off]};
+  resolved[off]=(uint8_t)call(0x544380u,0,2,rating);if(rt_unwinding)return 0;
+ }
+ int scale=age>=20?100:25+(age-12)*75/8;
+ int scaled_ca=ca*scale/100;if(scaled_ca<1)scaled_ca=1;
+ historical_attributes_prepare(g_mem+pdata,r+352,resolved,scaled_ca);wr32(g_mem,pdata,pn);
  wr16(g_mem,pdata+5,(unsigned)(ca*scale/100)>0?(unsigned)(ca*scale/100):1);wr16(g_mem,pdata+7,pa);
  for(int off=9;off<=13;off+=2){int rep=(int16_t)rd16(g_mem,pdata+off);if(rep<1)rep=1;if(rep>10000)rep=10000;rep=rep*scale/100;wr16(g_mem,pdata+off,rep?rep:1);}
  wr32(g_mem,s+4,first);wr32(g_mem,s+8,last);wr32(g_mem,s+12,common);date_set(s+16,get16(r+188),birth_day);
@@ -274,5 +282,17 @@ static void intake(int initial)
  fprintf(stderr,"recomp: historical intake %d: %u inserted, %u already present, %u below 12, %u unresolved (%u ambiguous existing names)\n",year,added,existing,waiting,failed+ambiguous,ambiguous);
 }
 void historical_intake_day(void){intake(0);}
-void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);}
+void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);if(!rt_unwinding)rt_attribute_audit("after-historical-intake");}
 void historical_intake_loaded(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}
+
+int historical_intake_prebuild(const char *dir,char *report,unsigned room)
+{
+ if(!load_pack() || !count){snprintf(report,room,"Nessun catalogo importato da preparare. Importa gli ZIP prima.");return 0;}
+ HistoricalNameRequest *r=calloc(count,sizeof *r);
+ if(!r){snprintf(report,room,"Memoria insufficiente per la preparazione.");return 0;}
+ for(uint32_t i=0;i<count;i++){uint8_t *p=pack+i*ROW;r[i]=(HistoricalNameRequest){(char *)p+32,(char *)p+84,(char *)p+136};}
+ char error[256];int n=historical_names_prebuild(dir,r,count,error,sizeof error);free(r);
+ if(n<0){snprintf(report,room,"Preparazione non completata: %s",error);return 0;}
+ snprintf(report,room,"Database preparato: %u giocatori controllati, %d nomi aggiunti.\n%s\nI dati preparati saranno riusati quando corrispondono al database caricato.",count,n,
+          historical_names_cache_hit()?"Copia preparata gia valida.":"Copia preparata salvata su disco.");return 1;
+}
