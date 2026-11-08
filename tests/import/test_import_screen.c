@@ -71,7 +71,7 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
         }
         break;
     case 0x5ed300:
-        assert(count == 11 && args[4] == 2 && args[5] == 2 && args[7] == 1);
+        assert(count == 11 && args[4] == 2 && args[5] == 2 && args[7] == 4);
         assert(!strcmp(win_str(args[8] + 4), "Seleziona ZIP"));
         assert(rd32(g_mem, args[8] + 0xcc) == CHOOSE);
         assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d42);

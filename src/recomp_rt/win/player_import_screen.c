@@ -96,7 +96,7 @@ static void build(void)
             uint32_t row=item+i*ITEM_SIZE;wr16(g_mem,row,0xffff);
             win_put_str(row+4,labels[i],0xc8);wr32(g_mem,row+0xcc,ids[i]);
         }
-        invoke(0x5ed300u, 0, 11, (uint32_t[]){140, 425, 750, 515, 2, 2, 3, 1, item, 0, 0});
+        invoke(0x5ed300u, 0, 11, (uint32_t[]){140, 425, 750, 515, 2, 2, 3, 4, item, 0, 0});
     }
     invoke(0x5edcc0u, 0, 2, (uint32_t[]){worker ? 0u : 1u, 0});
     rt_ret_cdecl(0);

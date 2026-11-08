@@ -73,6 +73,6 @@ int prepared_names_write(const char key[65],unsigned changed,int added,
  }
  char digest[65];seasons_sha_hex(&sha,digest);if(ok)ok=fwrite(digest,1,64,f)==64;
  if(fclose(f))ok=0;
- if(ok)ok=host_rename(temp,path)==0;
+ if(ok)ok=host_replace(temp,path)==0;
  if(!ok)host_unlink(temp);return ok;
 }
