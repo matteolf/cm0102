@@ -2,7 +2,8 @@
 
 A gioco chiuso, avvia `Gold-Intake-Isolation-1.0.0-Setup.exe` e seleziona
 la cartella Gold Edition già installata. È un aggiornamento del programma:
-richiede i file di gioco dell'installazione esistente. Il setup conserva una
+richiede i file di gioco dell'installazione esistente e aggiunge anche
+`game\Seasons\3.9.68.zip`. Il setup conserva una
 copia dell'eseguibile precedente e non sostituisce Data, importazioni,
 impostazioni o salvataggi. Comprende il codice degli aggiornamenti Debug,
 3.9.68 e Native Pages citati nella conversazione.
@@ -16,7 +17,8 @@ motore per il nuovo giocatore. Se anche il motore non le fornisce, non viene
 inventata una fascia.
 
 La protezione vale per gli intake successivi all'aggiornamento. Non ricostruisce
-valori già alterati in un vecchio salvataggio. Per verificare la segnalazione
+valori già alterati in un vecchio salvataggio e non ricalcola le posizioni dei
+giocatori già importati. Per verificare la segnalazione
 specifica del 1° luglio 2001 occorrono il testo degli errori, i log ed
 idealmente un salvataggio precedente all'intake. Le ulteriori modifiche grafiche
 Under/preparatori/osservatori restano da confrontare con le catture originali,
@@ -32,3 +34,10 @@ Tredici test del catalogo e sette del registro simboli superati; un test del
 catalogo con archivio esterno è saltato per assenza del campione.
 L'installazione interattiva e il salvataggio dell'utente su Windows non sono
 stati verificati.
+Gli smoke test del gioco in modalità classica e widescreen non sono stati
+eseguiti: in questo ambiente manca la cartella Data completa e mancano i
+salvataggi di prova richiesti. I test del runtime sopra usano servizi originali
+sostituiti da controlli isolati e non equivalgono a una prova della partita.
+
+Compilazione Windows x64 e controlli PE (versione, icona, sole dipendenze
+di sistema) superati. Codice della correzione: `d100f7d1`.
