@@ -35,11 +35,12 @@ ManifestDPIAware true
 !include "LogicLib.nsh"
 
 !define PRODUCT "CM 01/02: Gold Edition"
-; Keep the install folder, executable and registry keys stable so upgrades replace existing installs.
-!define FILE_NAME "CM 01-02 Bosman Edition"
+; Gold Edition is the visible name for new installs. Legacy saves/settings keep their stable data folder.
+!define FILE_NAME "CM 01-02 Gold Edition"
+!define LEGACY_PROGRAM "CM 01-02 Bosman Edition.exe"
 !define PROGRAM "${FILE_NAME}.exe"
-!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102BosmanEdition"
-!define APP_KEY "Software\CM0102BosmanEdition"
+!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102GoldEdition"
+!define APP_KEY "Software\CM0102GoldEdition"
 
 Name "${PRODUCT}"
 OutFile "${OUT_FILE}"
@@ -101,6 +102,7 @@ FunctionEnd
 Function CheckFolder
   ${If} ${FileExists} "$INSTDIR\game"
   ${AndIfNot} ${FileExists} "$INSTDIR\${PROGRAM}"
+  ${AndIfNot} ${FileExists} "$INSTDIR\${LEGACY_PROGRAM}"
     MessageBox MB_OK|MB_ICONSTOP "This folder already holds a folder called $\"game$\". Choose another folder." /SD IDOK
     Abort
   ${EndIf}
@@ -116,6 +118,7 @@ Section "Install"
 
   ; Only a folder of ours has a program in it. An update replaces the clean files as a whole.
   ${If} ${FileExists} "$INSTDIR\${PROGRAM}"
+  ${OrIf} ${FileExists} "$INSTDIR\${LEGACY_PROGRAM}"
     RMDir /r "$INSTDIR\game"
   ${EndIf}
   SetOutPath "$INSTDIR"
@@ -127,6 +130,14 @@ Section "Install"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   SetShellVarContext all
+  Delete "$SMPROGRAMS\CM 01-02 Bosman Edition.lnk"
+  Delete "$DESKTOP\CM 01-02 Bosman Edition.lnk"
+  ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102BosmanEdition" "InstallLocation"
+  ${If} $0 == "$INSTDIR"
+    DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102BosmanEdition"
+    DeleteRegKey HKLM "Software\CM0102BosmanEdition"
+  ${EndIf}
+  Delete "$INSTDIR\${LEGACY_PROGRAM}"
   CreateShortCut "$SMPROGRAMS\${FILE_NAME}.lnk" "$INSTDIR\${PROGRAM}" "" "$INSTDIR\${PROGRAM}" 0
   CreateShortCut "$DESKTOP\${FILE_NAME}.lnk" "$INSTDIR\${PROGRAM}" "" "$INSTDIR\${PROGRAM}" 0
 

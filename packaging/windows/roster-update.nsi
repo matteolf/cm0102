@@ -12,10 +12,11 @@ ManifestDPIAware true
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 !include "x64.nsh"
-!define PROGRAM "CM 01-02 Bosman Edition.exe"
+!define PROGRAM "CM 01-02 Gold Edition.exe"
+!define LEGACY_PROGRAM "CM 01-02 Bosman Edition.exe"
 Name "Gold Edition - Squad and startup update"
 OutFile "${OUT_FILE}"
-InstallDir "$PROGRAMFILES64\CM 01-02 Bosman Edition"
+InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckInstallation
 !insertmacro MUI_PAGE_DIRECTORY
@@ -28,13 +29,17 @@ Function .onInit
     Abort
   ${EndIf}
   SetRegView 64
-  ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102BosmanEdition" "InstallLocation"
+  ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102GoldEdition" "InstallLocation"
+  ${If} $0 == ""
+    ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102BosmanEdition" "InstallLocation"
+  ${EndIf}
   ${If} $0 != ""
     StrCpy $INSTDIR $0
   ${EndIf}
 FunctionEnd
 Function CheckInstallation
   ${IfNot} ${FileExists} "$INSTDIR\${PROGRAM}"
+  ${AndIfNot} ${FileExists} "$INSTDIR\${LEGACY_PROGRAM}"
     MessageBox MB_OK|MB_ICONSTOP "Select the folder of your existing Gold Edition installation."
     Abort
   ${EndIf}
@@ -51,7 +56,11 @@ Section "Experimental roster update"
   Call CheckInstallation
   SetOutPath "$INSTDIR"
   ClearErrors
-  CopyFiles /SILENT "$INSTDIR\${PROGRAM}" "$INSTDIR\${PROGRAM}.before-roster-update"
+  ${If} ${FileExists} "$INSTDIR\${PROGRAM}"
+    CopyFiles /SILENT "$INSTDIR\${PROGRAM}" "$INSTDIR\${PROGRAM}.before-roster-update"
+  ${Else}
+    CopyFiles /SILENT "$INSTDIR\${LEGACY_PROGRAM}" "$INSTDIR\${LEGACY_PROGRAM}.before-roster-update"
+  ${EndIf}
   ${If} ${Errors}
     MessageBox MB_OK|MB_ICONSTOP "Could not back up the current program. Close the game and try again."
     Abort

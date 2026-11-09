@@ -1,3 +1,9 @@
+# Setup completo Gold Edition
+
+Per questa versione usare il [pacchetto completo Gold Edition](https://github.com/matteolf/cm0102/archive/bda9d16dcfbe680d902ec874fe3387a6fe3bd201.zip) (circa 406 MB). **Estrarre tutto lo ZIP e avviare Setup.exe**, lasciando accanto la cartella data. Include tutti i file di base e non richiede download durante l'installazione. [Istruzioni e verifiche](Gold-Edition-Setup.md). I vecchi update sotto restano archiviati e non contengono queste ultime correzioni.
+
+Aggiornamento più recente per il blocco durante Continua e il terminatore del file cronologia: [Gold-Retirement-Update.exe](Gold-Retirement-Update.exe). [Istruzioni e limiti verificati](Gold-Retirement-Update.md). Include main fino alla PR #37.
+
 # Aggiornamento Gold Edition per Windows
 
 Chiudere il gioco e avviare Gold-Youth-Update.exe scegliendo la cartella della Gold Edition già installata. Richiede il gioco completo. Sostituisce il programma e conserva il backup .before-youth-update; non sostituisce database o salvataggi. Eseguibile e installer non sono firmati, come richiesto.

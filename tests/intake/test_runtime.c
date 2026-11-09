@@ -25,14 +25,19 @@ char win_game_dir[1024];
 #define CLUB 0x1400000u
 #define NATION 0x1500000u
 #define REGEN 0x1600000u
+#define STATS 0x1610000u
+#define REFS 0x1620000u
+static unsigned stats_created;
 static uint32_t allocation=0x1900000u;static int regen_calls,placed,fail_placement,unwind_regen,fallbacks;
 static int game_on=1;
 static const char *import_path;
 const char *player_import_pack_path(void){return import_path;}
+static const char *history_path;
+int win_existing_file(const char *p,char *out,size_t n){(void)p;if(!history_path)return 0;snprintf(out,n,"%s",history_path);return 1;}
 FILE *host_fopen(const char *path,const char *mode){return fopen(path,mode);}
 uint32_t rt_alloc(uint32_t n){uint32_t p=allocation;allocation+=(n+15)&~15u;return p;}
 void rt_free(uint32_t p){(void)p;}
-uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t out=rt_alloc(n);memcpy(g_mem+out,g_mem+p,3*52);return out;}
+uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t out=rt_alloc(n);memcpy(g_mem+out,g_mem+p,p==rd32(g_mem,STATS+0x30)?rd32(g_mem,STATS+0x34)*39u:3*52);return out;}
 void rt_fatal(const char *f,...){(void)f;abort();}
 int season_game_on(void){return game_on;}
 int season_change_is_creating(void){return 0;}
@@ -46,10 +51,17 @@ void o_007a6f10(void){fallbacks++;rt_ret_stdcall(0xabc,2);}
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
 {
  (void)n;
+ if(fn==0x7c5d80){
+  assert(cpu.ecx==STATS&&n==2&&args[1]==6);uint32_t id=rd32(g_mem,args[0]);
+  assert(id<rd32(g_mem,STATS+0x34));uint32_t row=rd32(g_mem,STATS+0x30)+39*id;
+  assert(rd32(g_mem,row+20)==UINT32_MAX);wr32(g_mem,row+20,100+stats_created++);return 0x1830000;
+ }
  if(fn==0x7abac0){
   assert(historical_intake_regenerating());assert(cpu.ecx==REGEN);regen_calls++;
   cpu.esp=0x1b00000;f_007a6f10();assert(cpu.esp==0x1b0000c&&cpu.eax==0&&!fallbacks);
   uint32_t s=args[0],pool=rd32(g_mem,REGEN+0x3c),id=rd32(g_mem,pool);
+  assert(id<rd32(g_mem,STATS+0x34)); /* before native regeneration can touch statistics */
+  uint32_t sr=rd32(g_mem,STATS+0x30)+id*39;wr32(g_mem,sr+20,UINT32_MAX);
   uint32_t state=STATE_BASE+rd32(g_mem,s)*79;
   assert(rd32(g_mem,state)==UINT32_MAX&&rd32(g_mem,state+4)==UINT32_MAX);
   assert(rd32(g_mem,REGEN+0x40)==1);assert(rd32(g_mem,pool+4)==0);
@@ -81,7 +93,7 @@ static void names(unsigned table,const char **strings,unsigned n)
 static void date(int year,int day){wr16(g_mem,0xae2c90,day);wr16(g_mem,0xae2c92,year);}
 static void setup(void)
 {
- memset(g_mem,0,0x2000000);wr32(g_mem,0xae23bc,STAFF_BASE);wr32(g_mem,0xae2364,40);wr32(g_mem,0xae23c4,PLAYER_BASE);wr32(g_mem,0xae236c,1);wr32(g_mem,0xae2d0c,STATE_BASE);wr32(g_mem,0xb7434c,REGEN);
+ memset(g_mem,0,0x2000000);wr32(g_mem,0xb74350,STATS);wr32(g_mem,STATS+0x30,REFS);wr32(g_mem,STATS+0x34,1);memset(g_mem+REFS,0xff,32);wr32(g_mem,0xae23bc,STAFF_BASE);wr32(g_mem,0xae2364,40);wr32(g_mem,0xae23c4,PLAYER_BASE);wr32(g_mem,0xae236c,1);wr32(g_mem,0xae2d0c,STATE_BASE);wr32(g_mem,0xb7434c,REGEN);
  wr32(g_mem,0xae23b4,CLUB);wr32(g_mem,0xae235c,1);wr32(g_mem,0xae2360,0);wr32(g_mem,CLUB,0);strcpy((char *)g_mem+CLUB+4,"AC Milan");strcpy((char *)g_mem+CLUB+56,"Milan");wr32(g_mem,CLUB+83,NATION);
  wr32(g_mem,0xae23a8,NATION);wr32(g_mem,0xae2350,1);wr32(g_mem,NATION,0);strcpy((char *)g_mem+NATION+4,"Italy");wr32(g_mem,NATION+0x88,20);wr32(g_mem,0xae1050,0x1800000);
  const char *first[]={"Francesco","Late","EX\315STING","Missing","Failure"};const char *last[]={"Camarda","July","Player","Club","Retry"};const char *common[]={""};names(0,first,5);names(1,last,5);names(2,common,1);
@@ -99,6 +111,26 @@ int main(int argc,char **argv)
  if(argc>1&&!strcmp(argv[1],"--corrupt"))rows[0]^=1;
  FILE *f=fdopen(fd,"wb");assert(f);assert(fwrite(header,1,24,f)==24);assert(fwrite(rows,1,sizeof rows,f)==sizeof rows);fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
  setup();
+ if(argc>1&&!strcmp(argv[1],"--stats-repair")){
+  char banpath[]="/tmp/bosman-ban-history-XXXXXX";int banfd=mkstemp(banpath);assert(banfd>=0);uint8_t content[48]={0};assert(write(banfd,content,48)==48);close(banfd);history_path=banpath;
+  uint32_t disc=0x1630000,dr=0x1640000,dl=0x1650000;wr32(g_mem,0xae28f0,disc);wr32(g_mem,disc+0x14,dr);wr32(g_mem,disc+0x18,dl);wr32(g_mem,dl,0x1660000);strcpy((char*)g_mem+0x1660000,"ban_history.tmp");
+  wr32(g_mem,disc+4,0x1670000);wr16(g_mem,disc+8,1);wr16(g_mem,disc+10,1);memset(g_mem+dr,0xff,40*29);
+  wr32(g_mem,dr+29+20,0);wr32(g_mem,dr+29+24,24);g_mem[dr+29]=1;wr32(g_mem,dr+29+1,0);
+  wr32(g_mem,dr+58+20,0xffff0000);wr32(g_mem,dr+58+24,0);g_mem[dr+58]=1;wr32(g_mem,dr+58+1,99);
+  wr32(g_mem,dr+87+24,777);wr32(g_mem,dr+87+1,777); /* empty entries ignore stale fields */
+  uint8_t valid[29],empty[29];memcpy(valid,g_mem+dr+29,29);memcpy(empty,g_mem+dr+87,29);
+  uint8_t original[39];memcpy(original,g_mem+REFS,39);memset(g_mem+REFS+39,0x5b,64);
+  wr32(g_mem,0xae236c,4);for(unsigned i=0;i<4;i++)wr32(g_mem,PLAYER_BASE+i*70,i);
+  historical_intake_loaded();uint32_t table=rd32(g_mem,STATS+0x30);
+  assert(table!=REFS&&rd32(g_mem,STATS+0x34)>=4&&stats_created==3);
+  assert(!memcmp(valid,g_mem+dr+29,29)&&!memcmp(empty,g_mem+dr+87,29));
+  assert(rd32(g_mem,dr+58+20)==UINT32_MAX&&rd32(g_mem,dr+58+24)==UINT32_MAX&&g_mem[dr+58]==255);
+  unlink(banpath);history_path=NULL;
+  assert(!memcmp(original,g_mem+table,39));for(unsigned i=0;i<64;i++)assert(g_mem[REFS+39+i]==0x5b);
+  for(unsigned i=1;i<4;i++){uint32_t row=table+i*39;for(unsigned j=0;j<8;j++)if(j!=5)assert(rd32(g_mem,row+j*4)==UINT32_MAX);for(unsigned j=32;j<39;j++)assert(!g_mem[row+j]);}
+  historical_intake_loaded();assert(stats_created==3&&rd32(g_mem,STATS+0x30)==table);
+  unlink(path);free(g_mem);puts("PASS short saved statistics table migrated, original rows/canary preserved, native category creation and idempotence");return 0;
+ }
  if(argc>1&&!strcmp(argv[1],"--manual-cache")){
   char folder[]="/tmp/bosman-manual-import-XXXXXX",seasons[256],legacy[320];assert(mkdtemp(folder));
   snprintf(win_game_dir,sizeof win_game_dir,"%s",folder);snprintf(seasons,sizeof seasons,"%s/Seasons",folder);assert(!mkdir(seasons,0700));

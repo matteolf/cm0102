@@ -1,0 +1,50 @@
+name: Gold Edition complete setup
+on:
+  push:
+    branches: [codex/fix-diagnostic-lock]
+    paths:
+      - 'downloads/Gold-Edition-Executable.zip'
+      - '.github/workflows/gold-complete-setup.yml'
+      - 'packaging/windows/installer.nsi'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  complete-setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packaging tools
+        run: sudo apt-get update && sudo apt-get install -y nsis squashfs-tools unzip
+      - name: Verify and unpack the Windows build
+        run: |
+          cd downloads
+          sha256sum --check Gold-Edition-Executable.zip.sha256
+          unzip Gold-Edition-Executable.zip -d ../windows-program
+      - name: Fetch and verify the complete base game assets
+        run: |
+          curl --fail --location --retry 3 --output base-game.AppImage https://github.com/maxevans60/cm0102-bosman-edition/releases/download/v0.6.1/CM0102-Bosman-Edition-0.6.1-x86_64.AppImage
+          echo 'cc5ad6bad585b7afd3ee332e23fac97f601c30961d17f05a4b0c0fcd4d4a8d7f  base-game.AppImage' | sha256sum --check
+          unsquashfs -o 944632 -d base-files base-game.AppImage usr/share/game
+      - name: Create the complete Gold Edition setup
+        run: |
+          mkdir -p dist
+          makensis -V4 -Oinstaller-log.txt -DVERSION=1.0.0 "-DEXE=$PWD/windows-program/CM 01-02 Gold Edition.exe" "-DGAME_DIR=$PWD/base-files/usr/share/game" "-DOUT_FILE=$PWD/dist/CM0102-Gold-Edition-1.0.0-Setup.exe" packaging/windows/installer.nsi
+          python tools/windows/check_installer.py 'windows-program/CM 01-02 Gold Edition.exe' dist/CM0102-Gold-Edition-1.0.0-Setup.exe --version 1.0.0
+          git rev-parse HEAD > dist/commit.txt
+          cp downloads/Gold-Edition-Setup.md dist/README.md
+          cd dist
+          sha256sum CM0102-Gold-Edition-1.0.0-Setup.exe > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gold-Edition-Complete-Setup
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish the complete setup download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="gold-edition-${GITHUB_SHA:0:8}"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Gold Edition — complete Windows setup' --notes-file downloads/Gold-Edition-Setup.md dist/CM0102-Gold-Edition-1.0.0-Setup.exe dist/SHA256SUMS.txt dist/commit.txt

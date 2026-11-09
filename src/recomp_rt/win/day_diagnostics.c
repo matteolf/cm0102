@@ -2,6 +2,8 @@
  * changing dates, consuming RNG, or altering the original CPU/stack result. */
 #include "win.h"
 #include "../host.h"
+#include "historical_capacity.h"
+#include "file_list_paths.h"
 static uint64_t now(void)
 {
 #ifdef GOLD_DIAGNOSTIC_LOG
@@ -12,6 +14,7 @@ static uint64_t now(void)
 }
 static uint64_t begin(const char *section)
 {
+ file_list_paths_check(section);
  int year=rd16(g_mem,0xae2c92u),day=(int16_t)rd16(g_mem,0xae2c90u)+1,month=1;
  static const int days[]={31,28,31,30,31,30,31,31,30,31,30,31};
  while(month<12){int n=days[month-1]+(month==2&&year%4==0&&(year%100!=0||year%400==0));if(day<=n)break;day-=n;month++;}
@@ -31,8 +34,32 @@ RT_WRAP(004c7ac0, diagnostic_daily_contracts)
 void o_00945b00(void);
 RT_WRAP(00945b00, diagnostic_original_fopen)
 {
- uint32_t path=rt_arg(0),mode=rt_arg(1);o_00945b00();
+ uint32_t path=rt_arg(0),mode=rt_arg(1),caller=rd32(g_mem,cpu.esp);file_list_paths_prepare_open(path,caller);o_00945b00();
  if(!rt_unwinding&&!cpu.eax&&mode){const char *m=win_str(mode);
-  if(strchr(m,'a')||strchr(m,'w')||strchr(m,'+'))fprintf(stderr,"recomp: FILE OPEN FAILED: original path=\"%s\" mode=\"%s\"\n",path?win_str(path):"(null)",m);
+  if(strchr(m,'a')||strchr(m,'w')||strchr(m,'+')){fprintf(stderr,"recomp: FILE OPEN FAILED: original path=\"%s\" mode=\"%s\"\n",path?win_str(path):"(null)",m);
+   fprintf(stderr,"recomp: FILE OPEN origin: caller=%08x path_at=%08x",caller,path);
+   if(path && !strncmp(win_str(path),"club cup history.tmp",20))fprintf(stderr," history_name_terminator=%02x",g_mem[path+20]);
+   fprintf(stderr,"\n");
+  }
  }
 }
+
+/* Day 250 (8 September 2001) runs the periodic retirement scan. Prune stale
+ * dummy entries before either processing or extending a loaded queue. */
+static void prune(uint32_t manager)
+{
+ uint32_t n=historical_retirements_prune(manager);
+ if(n)fprintf(stderr,"recomp: retirements: removed %u unused historical slots from the queue\n",n);
+}
+void o_007a5790(void);
+RT_WRAP(007a5790, diagnostic_retirement_scan)
+{uint32_t manager=cpu.ecx;uint64_t t=begin("original retirement scan");prune(manager);o_007a5790();end("original retirement scan",t);}
+void o_007a59e0(void);
+RT_WRAP(007a59e0, diagnostic_retirement_process)
+{uint32_t manager=cpu.ecx;uint64_t t=begin("original retirement processing");prune(manager);o_007a59e0();end("original retirement processing",t);}
+void o_0076b100(void);
+RT_WRAP(0076b100, diagnostic_daily_national_teams)
+{uint64_t t=begin("original national teams");o_0076b100();end("original national teams",t);}
+void o_0059b9c0(void);
+RT_WRAP(0059b9c0, diagnostic_daily_finances)
+{uint64_t t=begin("original finances");o_0059b9c0();end("original finances",t);}

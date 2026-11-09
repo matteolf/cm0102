@@ -291,3 +291,14 @@ INSNS[0x82849A] = (
     "mov eax, dword ptr [0xae2364]",
     "{ extern void rt_start_date_apply(uint32_t); SYNC(); rt_start_date_apply(eax); LOAD(); RT_AFTER_CALL(); } eax = R32(0xae2364u);",
 )
+
+# Empty historical reserve slots must not enter native retirement lists.
+INSNS[0x7A5806] = (
+    "cmp byte ptr [edi + 0x18], 0x1e",
+    "if (rt_historical_slot_unused(edi)) goto L_7a58ba; "
+    "ad = edi + 0x18u; t0 = R8(ad); t1 = 0x1eu; t2 = (t0 - t1) & 0xffu; SETF(K_SUB | SZ1, t0, t1, t2, 0);",
+)
+INSNS[0x7A594B] = (
+    "mov eax, dword ptr [esi]",
+    "if (rt_historical_slot_unused(esi)) goto L_7a599d; eax = R32(esi);",
+)
