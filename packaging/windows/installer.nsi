@@ -125,6 +125,10 @@ Section "Install"
   File "/oname=${PROGRAM}" "${EXE}"
   SetOutPath "$INSTDIR\game"
   File /r "${GAME_DIR}/*"
+!ifdef SEASON_ZIP
+  SetOutPath "$INSTDIR\game\Seasons"
+  File "/oname=3.9.68.zip" "${SEASON_ZIP}"
+!endif
   SetOutPath "$INSTDIR"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"

@@ -141,8 +141,10 @@ void youth_club_open(uint32_t club,unsigned team)
 uint32_t youth_club_heading(uint32_t original)
 {
     if(!drawing||!active)return original;
-    if(!heading_text)heading_text=win_static_alloc(384);
-    snprintf(win_str(heading_text),384,"%.300s - %s",win_str(original),club_team_name(active->team));
+    if(!heading_text)heading_text=win_static_alloc(512);
+    uint32_t name[]={active->club,0,heading_text+384,128,3,1};
+    invoke(0x542100u,6,name);if(rt_unwinding)return original;
+    snprintf(win_str(heading_text),384,"%.127s - %s",win_str(heading_text+384),club_team_name(active->team));
     return heading_text;
 }
 void youth_club_selector_prepare(void)

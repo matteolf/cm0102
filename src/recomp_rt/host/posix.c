@@ -413,3 +413,5 @@ int host_open_folder(const char *path)
 
 
 #include "diagnostics.inc"
+
+void host_debug_console(int enabled) { (void)enabled; }

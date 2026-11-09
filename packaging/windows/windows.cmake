@@ -28,6 +28,7 @@ add_custom_target(windows_roster_update
     COMMAND "${CMAKE_COMMAND}"
         "-DMAKENSIS=${MAKENSIS}"
         "-DEXE=$<TARGET_FILE:cm0102_recomp>"
+        "-DSEASON_ZIP=${CMAKE_SOURCE_DIR}/downloads/Seasons/3.9.68.zip"
         "-DOUT_FILE=${CMAKE_BINARY_DIR}/Gold-Roster-Update.exe"
         "-DSCRIPT=${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
         -P "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
@@ -42,6 +43,7 @@ add_custom_target(windows_installer
         -INPUTCHARSET UTF8
         "-DVERSION=${PROJECT_VERSION}"
         "-DEXE=$<TARGET_FILE:cm0102_recomp>"
+        "-DSEASON_ZIP=${CMAKE_SOURCE_DIR}/downloads/Seasons/3.9.68.zip"
         "-DGAME_DIR=${CM0102_GAME_DIR}"
         "-DOUT_FILE=${CMAKE_BINARY_DIR}/${CM0102_SETUP}"
         "-DICON=${CM0102_ICO}"

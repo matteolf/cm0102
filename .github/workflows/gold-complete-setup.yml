@@ -30,7 +30,7 @@ jobs:
       - name: Create the complete Gold Edition setup
         run: |
           mkdir -p dist
-          makensis -V4 -Oinstaller-log.txt -DVERSION=1.0.0 "-DEXE=$PWD/windows-program/CM 01-02 Gold Edition.exe" "-DGAME_DIR=$PWD/base-files/usr/share/game" "-DOUT_FILE=$PWD/dist/CM0102-Gold-Edition-1.0.0-Setup.exe" packaging/windows/installer.nsi
+          makensis -V4 -Oinstaller-log.txt -DVERSION=1.0.0 "-DSEASON_ZIP=$PWD/downloads/Seasons/3.9.68.zip" "-DEXE=$PWD/windows-program/CM 01-02 Gold Edition.exe" "-DGAME_DIR=$PWD/base-files/usr/share/game" "-DOUT_FILE=$PWD/dist/CM0102-Gold-Edition-1.0.0-Setup.exe" packaging/windows/installer.nsi
           python tools/windows/check_installer.py 'windows-program/CM 01-02 Gold Edition.exe' dist/CM0102-Gold-Edition-1.0.0-Setup.exe --version 1.0.0
           git rev-parse HEAD > dist/commit.txt
           cp downloads/Gold-Edition-Setup.md dist/README.md

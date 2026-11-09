@@ -31,9 +31,9 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
  case 0x7ff010:assert(a[0]<20);return slots[a[0]];
  case 0x7ff270:assert(a[0]<20);slots[a[0]]=a[1];return 1;
  case 0x55f990:assert(n==18 && a[0]==1 && a[7]==0x30 && !a[15]);return 1;
- case 0x55fba0:assert(n==11);return 1;
+ case 0x55fba0:assert(n==11);if(a[6]>1)assert(a[6]==20 && a[3]==475 && a[8]==1);return 1;
  case 0x8040a0:assert(n==11 && (a[9]==0x7d75 || a[9]==0x7d8b));if(a[9]==0x7d8b)play_value=a[10];buttons++;return 1;
- case 0x804100:assert(n==9);if(a[6]==3)names++;else if(win_str(a[8])[2]=='/')dates++;return 1;
+ case 0x804100:assert(n==9);if(win_str(a[8])[2]=='/')dates++;else if(!strncmp(win_str(a[8]),"Club ",5))names++;return 1;
  case 0x542100:assert(n==6);snprintf(win_str(a[2]),a[3],"Club %u",rd32(g_mem,a[0]));return 1;
  default:fprintf(stderr,"unexpected callback %x\n",fn);abort();
  }
@@ -54,8 +54,8 @@ int main(void)
  assert(youth_leagues_sync() && youth_leagues_season()==2026 && youth_leagues_count()==3 && youth_league_find(18)==YOUTH_NO_GROUP);
  wr16(g_mem,0xae2c90,181);
  assert(!youth_leagues_ui_build(CLUBS,CLUB_U20,0,100));
- assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==12 && names==24 && buttons==1);
- slots[14]=1;names=dates=buttons=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==4 && names==8 && buttons==1);
+ assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==16 && names==16 && buttons==0);
+ slots[14]=1;names=dates=buttons=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==16 && names==16 && buttons==0);
  slots[14]=999;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,3,100));assert(slots[14]==0);
  YouthFixture f;int got=0;for(unsigned p=0;p<5;p++)if(youth_league_fixture(0,CLUB_U20,0,p,&f)){got=1;break;}
  assert(got && youth_league_record(&f,2,0));assert(youth_leagues_sync());YouthStanding table[16];assert(youth_league_table(0,CLUB_U20,table)==9 && table[0].points==3);
@@ -65,8 +65,8 @@ int main(void)
   if(youth_league_fixture(0,CLUB_U20,round,pair,&own_fixture)&&(own_fixture.home==0||own_fixture.away==0)&&!own_fixture.played){own_found=1;break;}
  }
  assert(own_found&&youth_league_record(&own_fixture,0,0));slots[14]=0;dates=names=buttons=0;
- assert(youth_leagues_ui_build(CLUBS,CLUB_U20,4,100)&&dates==1&&names==2);
- dates=names=buttons=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,5,100)&&dates==12);
+ assert(youth_leagues_ui_build(CLUBS,CLUB_U20,4,100)&&dates==1&&names==1);
+ dates=names=buttons=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,5,100)&&dates==15);
  clock_date=youth_date(2026,12,1);slots[14]=0;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(play_value!=UINT32_MAX);
  assert(youth_leagues_ui_input(CLUBS,CLUB_U20,0x7d8b,play_value,0) && !play_calls);
  assert(youth_leagues_ui_input(CLUBS,CLUB_U20,0x7d8b,play_value,1) && play_calls==1);
@@ -85,10 +85,10 @@ int main(void)
  assert(youth_league_fixture(0,CLUB_U20,0,0,&f) && youth_league_record(&f,2,0));
  uint32_t bytes=youth_leagues_tail_size();uint8_t *saved=malloc(bytes);assert(saved);youth_leagues_tail_write(saved);youth_leagues_reset();assert(youth_leagues_tail_read(saved,bytes,0));free(saved);
  assert(youth_leagues_sync());names=dates=buttons=0;slots[14]=0;
- assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==1 && names==2 && buttons==0);
+ assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(dates==1 && names==1 && buttons==0);
  assert(youth_league_table(0,CLUB_U20,table)==2 && table[0].points==3);
  /* A new July creates next season's schedule, without phantom results. */
  wr16(g_mem,0xae2c92,2027);assert(youth_leagues_sync());assert(youth_league_table(0,CLUB_U20,table)==9 && !table[0].played);
  unwind_at=0x542100;assert(youth_leagues_ui_build(CLUBS,CLUB_U20,2,100));assert(rt_unwinding && cpu.esp==0x777 && cpu.eax==0xabc);
- youth_leagues_reset();free(g_mem);puts("youth calendar/table UI: database boundary, national groups, pagination, names, no phantom results, rollover and unwind passed");
+ youth_leagues_reset();free(g_mem);puts("youth calendar/table UI: database boundary, national groups, native scrolling, names, no phantom results, rollover and unwind passed");
 }

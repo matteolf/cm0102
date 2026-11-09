@@ -37,7 +37,11 @@ def database(people,fmt=2,club_name='F.C. Barcelona'):
         struct.pack_into('<hHIh',r,16,p.get('day',174),p.get('year',1987),0,p.get('age_field',0))
         struct.pack_into('<i',r,26,0);struct.pack_into('<i',r,57,p.get('club',0));r[61]=11
         struct.pack_into('<i',r,97 if fmt==2 else 145,i)
-        staff.append(r);q=bytearray(70);struct.pack_into('<i',q,0,i);q[20]=p.get('ability_marker',10);players.append(q)
+        r[0x56]=p.get('adaptability',0);r[0x58]=p.get('controversy',0)
+        staff.append(r);q=bytearray(70);struct.pack_into('<i',q,0,i);q[20]=p.get('ability_marker',10)
+        struct.pack_into('<hh',q,5,p.get('ca',0),p.get('pa',0))
+        for offset,value in p.get('skills',{}).items():q[offset]=value
+        players.append(q)
         for year,club in p.get('history',[]):history.append(struct.pack('<iiHi3B',len(history),i,year,club,0,0,0))
     staff=b''.join(staff);player=b''.join(players);hist=b''.join(history)
     tables={0:('club.dat',3,0,2),4:('nation.dat',2,0,2),6:('staff.dat',len(people),0,fmt),10:('staff.dat',len(people),len(staff),2),13:('first_names.dat',len(first),0,1),14:('second_names.dat',len(last),0,1),17:('staff_history.dat',len(history),0,1)}
@@ -67,6 +71,15 @@ class CatalogTests(unittest.TestCase):
         folder=self.root/'Data';folder.mkdir(exist_ok=True)
         for name,data in database(people or [{'first':'Baseline','last':'Keeper','year':1980}],club_name='FC Barcelona').items():(folder/name).write_bytes(data)
         return folder
+    def test_best_values_across_seasons(self):
+        person={'first':'Alpha','last':'Example','year':1987}
+        self.add('March 2008',[dict(person,ca=120,pa=180,skills={27:18,29:5,37:15,45:0},adaptability=12,controversy=13)],2008)
+        self.add('December 2011',[dict(person,ca=160,pa=170,skills={27:10,29:19,37:4,45:2},adaptability=18,controversy=3)],2011)
+        source,_=self.build();output=self.root/'best.bin';catalog.export_runtime(source,output);row=output.read_bytes()[24:]
+        self.assertEqual(struct.unpack_from('<hh',row,357),(160,180))
+        self.assertEqual(tuple(row[352+i] for i in (27,29,37,45)),(18,19,4,2))
+        self.assertEqual((row[422],row[424]),(18,3))
+
     def test_authoritative_metadata_and_dates(self):
         m=catalog.metadata();nov=[r for r in m.values() if r['name']=='November 2007'][0]
         self.assertEqual(nov['birth_shift'],6);self.assertEqual(nov['history_shift'],6)

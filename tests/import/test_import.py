@@ -33,6 +33,13 @@ def fixture(current=0, ca=100, career=None, born=2000, day=120, homonym=False):
         struct.pack_into('<hHI',staff,at+16,day if i==0 else 100,born if i==0 else (0 if homonym else 2001),1)
         struct.pack_into('<i',staff,at+26,0);struct.pack_into('<i',staff,at+57,current if i==0 else 0);struct.pack_into('<i',staff,at+97,i)
         struct.pack_into('<i',staff,220+i*70,i);struct.pack_into('<hh',staff,220+i*70+5,ca if i==0 else 80,180)
+        if i==0:
+            staff[220+0x1b]=19 if ca==100 else 9
+            staff[220+0x1d]=3 if ca==100 else 17
+            staff[220+0x25]=14 if ca==100 else 4
+            staff[220+0x2d]=0 if ca==100 else 2
+            staff[0x56]=16 if ca==100 else 8
+            staff[0x58]=13 if ca==100 else 3
     history=bytearray()
     if career is not None:
         cid,year=career;history=bytearray(17);struct.pack_into('<iiHi',history,0,0,0,year,cid)
@@ -84,7 +91,8 @@ def run():
             return path,data,{r[32:84].split(b'\0')[0].decode():r for r in rows}
 
         original,a,rows=invoke('forward',[0,1]);_,b,_=invoke('reverse',[1,0]);assert a==b
-        alpha=rows['Alpha'];assert alpha[196:248].split(b'\0')[0]==b'Alpha FC' and struct.unpack_from('<h',alpha,357)[0]==100
+        alpha=rows['Alpha'];assert (alpha[352+0x1b],alpha[352+0x1d],alpha[352+0x25],alpha[352+0x2d],alpha[422],alpha[424])==(19,17,4,2,16,3)
+        assert alpha[196:248].split(b'\0')[0]==b'Alpha FC' and struct.unpack_from('<h',alpha,357)[0]==120
         first,again,_=invoke('forward',[1,0]);assert again==a and first==original
         first.unlink();healed,recovered,_=invoke('forward',[0]);assert healed!=first and recovered==a
         damaged=bytearray(recovered);damaged[-1]^=1;healed.write_bytes(damaged)
@@ -97,7 +105,7 @@ def run():
         _,_,rows=invoke('missing-birthday',[8]);assert 'Alpha' not in rows
         _,_,rows=invoke('missing-birthday',[0]);assert 'Alpha' in rows
         _,_,rows=invoke('missing-earlier',[9]);assert 'Alpha' not in rows
-        _,_,rows=invoke('missing-earlier',[0]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC' and struct.unpack_from('<h',rows['Alpha'],357)[0]==50
+        _,_,rows=invoke('missing-earlier',[0]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC' and struct.unpack_from('<h',rows['Alpha'],357)[0]==100
         _,_,rows=invoke('conflicting-dob',[0,6]);assert 'Alpha' not in rows
         _,_,rows=invoke('ambiguous-current-club',[0,7]);assert 'Alpha' not in rows
         _,_,rows=invoke('ambiguous-current-club',[2]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC'
@@ -117,6 +125,11 @@ def run():
         token=(work/'reverse/current').read_text().strip();catalogue=work/'reverse'/('catalog-'+token+'.dat')
         damaged=bytearray(catalogue.read_bytes());damaged[-1]^=1;catalogue.write_bytes(damaged)
         invoke('reverse',[0],False);assert (work/'reverse/current').read_bytes()==prior
+        # Version-one catalogues discarded later skills. Selected archives must be
+        # rescanned under the new policy, not short-circuited by their old hashes.
+        pack,_,_=invoke('old-policy',[0,1]);current=(work/'old-policy/current').read_text().strip()
+        cat=work/'old-policy'/('catalog-'+current+'.dat');legacy=bytearray(cat.read_bytes());struct.pack_into('<I',legacy,8,1);cat.write_bytes(legacy)
+        _,_,migrated=invoke('old-policy',[0,1]);assert struct.unpack_from('<h',migrated['Alpha'],357)[0]==120
         print('Native ZIP import: order, first snapshot/career, deduplication, homonyms, DOB precision/conflicts and batch rollback passed')
 
 

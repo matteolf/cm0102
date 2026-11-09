@@ -10,8 +10,16 @@ int historical_attribute_relative(unsigned off)
 void historical_attributes_prepare(uint8_t out[70],const uint8_t database[70],const uint8_t resolved[70],int ca)
 {
     memcpy(out,database,70);
+    /* Right/left/centre are independent of the positional lines. A catalogue
+     * can omit all three; keep the native regen's resolved sides in that case.
+     * Explicit sides (and their zero alternatives) remain authoritative. */
+    int sides=0;
+    for(unsigned off=0x17;off<=0x19;off++)
+        if(database[off]>=1 && database[off]<=20)sides=1;
+    if(!sides)for(unsigned off=0x17;off<=0x19;off++)
+        out[off]=resolved[off]<=20?resolved[off]:0;
     /* Position zeros mean 'does not play there', not an unknown skill. */
-    for(unsigned off=0x1e;off<=0x44;off++){
+    for(unsigned off=0x1b;off<=0x44;off++){
         int value=(int8_t)database[off];
         if(value<1 || value>20){value=resolved[off];if(value<1 || value>20)value=1;}
         if(historical_attribute_relative(off)){

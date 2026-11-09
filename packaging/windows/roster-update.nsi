@@ -66,4 +66,8 @@ Section "Experimental roster update"
     Abort
   ${EndIf}
   File "/oname=${PROGRAM}" "${EXE}"
+!ifdef SEASON_ZIP
+  SetOutPath "$INSTDIR\game\Seasons"
+  File "/oname=3.9.68.zip" "${SEASON_ZIP}"
+!endif
 SectionEnd

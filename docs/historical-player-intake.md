@@ -96,3 +96,42 @@ Native tests exercise the actual importer with original services doubled: succes
 The review regressions link the actual file layer and saved-game wrapper. `historical_memory_files` reads the updated index and historical names over preexisting season overlays, including replacement at the 32-slot limit, existing handles, case variations and unchanged disk files. `historical_load_order` and its season-code-off variant load a club with all fifty fixed slots occupied and add its 51st player through real extended-roster storage; failed loads and unwinding skip intake and retain the original CPU result. Both regressions fail against the pre-fix implementations and pass with ASan/UBSan after the fixes.
 
 The full 11,747-function translation validates all added instruction sites and callbacks against the original. Modified generated shards and native integration sources pass C syntax checks. These checks do not replace an original-engine Windows play-through, which remains outstanding, including first intake, original search, training, transfers and repeated save/load.
+
+## Intake isolation and missing sides (November 2026)
+
+The July intake now snapshots the current player records and the personality
+bytes of staff before calling any insertion services, and restores the records
+of people already present when the batch finishes, including a failed batch or
+an unwind. This is a snapshot of live simulation values, not the selected Data
+files or the values at game creation: development between consecutive intakes
+remains intact. Appended players retain their initialization, contracts,
+statistics, team assignment and ledger entries. A changed existing player ID
+is treated as an invariant failure rather than silently repaired. This is a
+defensive boundary; it does not establish which native service caused a change
+reported in a user's save.
+
+Player position bytes +0x17, +0x18 and +0x19 are right, left and centre. When
+all three are absent from the catalogue, attribute preparation retains the
+sides resolved by the native regeneration call, instead of copying three zeros
+back over them. Explicit catalogue sides, including their zero alternatives,
+remain unchanged. No side is invented if both the source and native result
+omit it. Original code inspected: the new-game initializer adjusts positional
+bytes at 0x538604..0x5386fa; regeneration finishes its per-person normalization
+with 0x538ec0/0x538bc0 at 0x7acf9b/0x7acfa1. These are per-person calls; this
+change does not rerun initialization over the existing player table.
+
+Regression verification includes a native-service double that deliberately
+changes an existing player's ability, relative skill and personality during
+both failed and successful insertions, and checks that later development is
+preserved at the next annual intake. These tests do not reproduce a particular
+user's July 2001 errors. Those still require the error text/log and preferably
+a save immediately before intake. The four screenshots referenced by an old
+pasted conversation are not included in this checkout; visual parity of the
+Under and staff pages remains pending their availability.
+
+The callback registry now includes the pre-existing call to 0x7c5d80, verified
+against its original eight-byte signature. Its implementation reads the player
+ID at 0x7c5dc9, selects a statistics category at 0x7c5dd6..0x7c5e09 and allocates
+or returns the 32-byte category record at 0x7c5e3d..0x7c5f59. The full function
+returns with `ret 8`; the caller supplies the player record and category 6.
+This registry entry makes clean recompilation validate that intake service.

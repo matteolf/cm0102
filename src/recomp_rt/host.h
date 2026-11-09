@@ -21,6 +21,10 @@
 #define HOST_FOLDS_CASE 0
 #endif
 
+/* Show/hide the game-owned diagnostic console; persistent file logging is independent.
+ * A terminal inherited from the parent is never hidden. No-op on POSIX. */
+void host_debug_console(int enabled);
+
 /* A block of size bytes that reads as zero and that the program can write anywhere. Pages may come
  * on first use. NULL on failure. */
 void *host_reserve(size_t size);

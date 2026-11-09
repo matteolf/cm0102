@@ -84,7 +84,7 @@ static void build(void)
     invoke(0x75db00u, 0, 2, (uint32_t[]){4, 0});
     invoke(0x803f80u, SCREENS, 2, (uint32_t[]){text("Importa giocatori"), 0});
     label(145, 205, "Scegli uno o piu ZIP dei database. I giocatori vengono importati una sola volta.\n"
-          "Gli archivi gia importati vengono saltati; puoi aggiungerne altri in seguito.", 2);
+          "Per la stessa identita vengono usati i valori migliori tra tutte le stagioni.", 2);
     label(215, restart_required ? 390 : 405, status, 2);
     if (restart_required) label(392, 420, "Riavvia il gioco per usare i dati importati.", 2);
     if (!worker) {

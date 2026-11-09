@@ -302,3 +302,10 @@ INSNS[0x7A594B] = (
     "mov eax, dword ptr [esi]",
     "if (rt_historical_slot_unused(esi)) goto L_7a599d; eax = R32(esi);",
 )
+
+# Configuration person searches treat null names as wildcard matches. Reserved
+# future intake rows must not match international-retirement commands.
+INSNS[0x7A52FE] = (
+    "mov ecx, dword ptr [esp + 0x14]",
+    "if (rt_historical_slot_unused(esi)) goto L_7a5357; ecx = R32(esp + 0x14u);",
+)
