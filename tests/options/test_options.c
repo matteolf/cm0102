@@ -60,6 +60,7 @@ static int has_one_comment(const char *text, OptionId id)
 
 static void check_defaults(void)
 {
+    CHECK(options_bool(OPT_DEBUG_MODE) == 0);
     CHECK(options_enum(OPT_DISPLAY) == DISPLAY_DESKTOP);
     CHECK(options_bool(OPT_SPACE_TO_CONTINUE) == 1);
     CHECK(options_bool(OPT_FULLSCREEN) == 1);
@@ -555,6 +556,8 @@ int main(void)
     CHECK(options_set(OPT_PRESERVE_STARTING_PLAYERS, "on") == 1);
     options_load(path);
     CHECK(options_bool(OPT_PRESERVE_STARTING_PLAYERS));
+    put("debug_mode = on\n");options_load(path);CHECK(options_bool(OPT_DEBUG_MODE));
+    CHECK(options_set(OPT_DEBUG_MODE,"off")==1);options_load(path);CHECK(!options_bool(OPT_DEBUG_MODE));
     host_unlink(path);
     rmdir(dir);
     if (failures) printf("options_test: %d failures\n", failures);

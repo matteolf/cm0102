@@ -19,6 +19,8 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_DEBUG_MODE] = {"debug_mode", KIND_SWITCH, "off", NULL,
+        "debug_mode = on shows the diagnostic console immediately. off hides it; the diagnostic log file remains active."},
     [OPT_START_DATE] = {"start_date", KIND_TEXT, "auto", NULL,
         "start_date = auto uses the league date. MM-DD chooses that date in the selected season year; next:MM-DD chooses January-June of the following year. Set through Choose Season > Data iniziale. New games only."},
     [OPT_REMEMBER_SETUP] = {"remember_setup", KIND_SWITCH, "on", NULL,

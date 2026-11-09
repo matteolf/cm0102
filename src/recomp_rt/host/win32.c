@@ -22,14 +22,23 @@
 #include <sys/stat.h>
 #include <wchar.h>
 
-/* Always expose diagnostics on double-click, preserving valid redirected stdio. */
-static void __attribute__((constructor)) gold_startup_console(void)
+/* Allocate only on request. Hiding preserves stdout/stderr and file logging,
+ * so repeated On/Off never detaches streams or loses the console history. */
+void host_debug_console(int enabled)
 {
-    if (!GetConsoleWindow() && !AttachConsole(ATTACH_PARENT_PROCESS) && !AllocConsole()) return;
+    static HWND owned;
+    if (!enabled) { if (owned) ShowWindow(owned, SW_HIDE); return; }
+    if (owned) { ShowWindow(owned, SW_SHOWNOACTIVATE); return; }
+    /* A command-line launch may share its parent's console. Do not hide it. */
+    if (GetConsoleWindow() || !AllocConsole()) return;
+    owned = GetConsoleWindow();
     if (_fileno(stdout)<0 || _get_osfhandle(_fileno(stdout))<0) { FILE *f=freopen("CONOUT$","w",stdout); (void)f; }
     if (_fileno(stderr)<0 || _get_osfhandle(_fileno(stderr))<0) { FILE *f=freopen("CONOUT$","w",stderr); (void)f; }
     setvbuf(stdout,NULL,_IONBF,0);setvbuf(stderr,NULL,_IONBF,0);
     SetConsoleTitleW(L"CM 01-02 Gold Edition - Diagnostica");
+    /* The console's close button would terminate the game. Use Debug mode Off. */
+    HMENU menu = GetSystemMenu(owned,FALSE);
+    if(menu) DeleteMenu(menu,SC_CLOSE,MF_BYCOMMAND);
     fprintf(stderr,"recomp: diagnostic console enabled\n");
 }
 

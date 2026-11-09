@@ -1,3 +1,5 @@
+Aggiornamento successivo: [Debug mode — setup di aggiornamento](Gold-Debug-Update-1.0.0-Setup.exe). Aggiunge il controllo immediato della console in Gold Edition Options > Setup, ultima riga. [Istruzioni](Gold-Debug-Update.md). Il pacchetto completo sotto resta la base di installazione; applicare poi questo aggiornamento.
+
 # Setup completo Gold Edition
 
 Per questa versione usare il [pacchetto completo Gold Edition](https://github.com/matteolf/cm0102/archive/bda9d16dcfbe680d902ec874fe3387a6fe3bd201.zip) (circa 406 MB). **Estrarre tutto lo ZIP e avviare Setup.exe**, lasciando accanto la cartella data. Include tutti i file di base e non richiede download durante l'installazione. [Istruzioni e verifiche](Gold-Edition-Setup.md). I vecchi update sotto restano archiviati e non contengono queste ultime correzioni.

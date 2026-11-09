@@ -148,6 +148,7 @@ static const Row rows[] = {
     {3, OPT_STARTER_NO_UNPROTECTED, ROW_SWITCH, "No unprotected contracts", "Applies at the next start"},
     {3, OPT_STARTER_LOAD_ALL, ROW_SWITCH, "Load all players", "New games only\nNot full player search"},
     {3, OPT_STARTER_NO_WORK_PERMITS, ROW_SWITCH, "No work permits", "Foreign-player rules\nremain separate"},
+    {4, OPT_DEBUG_MODE, ROW_SWITCH, "Debug mode", "Show/hide log console\nApplies immediately"},
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
 
@@ -472,6 +473,7 @@ static void apply(const Row *r, int index, int value)
     fprintf(stderr, "recomp: option %s = %s (%d)\n", options_name(r->id), word, ok);
     if (r->id == OPT_SHARP_PICTURE) win_sharp_picture_changed();
     if (r->id == OPT_FULLSCREEN) win_fullscreen_changed();
+    if (r->id == OPT_DEBUG_MODE) host_debug_console(options_bool(OPT_DEBUG_MODE));
 }
 
 /* The input of the box: cdecl (s16 widget). Only the box's own widgets: the box covers the screen. */

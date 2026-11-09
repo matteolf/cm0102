@@ -35,6 +35,7 @@ void win_read_settings(void)
     char path[1100];
     snprintf(path, sizeof path, "%s/settings.txt", win_user_dir);
     options_load(path);
+    host_debug_console(options_bool(OPT_DEBUG_MODE));
     if (options_enum(OPT_DISPLAY) == DISPLAY_CLASSIC) {
         rt_screen_w = CLASSIC_W;
         rt_screen_h = CLASSIC_H;
