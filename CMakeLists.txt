@@ -375,9 +375,9 @@ if(NOT WIN32)
     set_tests_properties(season_club_editions PROPERTIES FIXTURES_REQUIRED rules_table)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
-        src/recomp_rt/win/season_change.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
+        src/recomp_rt/win/season_change.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
         src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c)
-    target_include_directories(season_part_test PRIVATE src/recomp_rt/win src/recomp_rt)
+    target_include_directories(season_part_test PRIVATE src/recomp_rt/win src/recomp_rt src/cm3)
     add_test(NAME season_part COMMAND season_part_test)
     add_executable(intake_ledger_test tests/intake/test_ledger.c src/recomp_rt/win/intake_ledger.c)
     target_include_directories(intake_ledger_test PRIVATE src/recomp_rt/win)
@@ -387,6 +387,7 @@ if(NOT WIN32)
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME historical_intake_runtime COMMAND historical_intake_test)
+    add_test(NAME historical_stats_repair COMMAND historical_intake_test --stats-repair)
     add_test(NAME historical_intake_bad_pack COMMAND historical_intake_test --corrupt)
     add_test(NAME historical_intake_unwind COMMAND historical_intake_test --unwind)
     add_test(NAME historical_intake_catchup COMMAND historical_intake_test --late-start)

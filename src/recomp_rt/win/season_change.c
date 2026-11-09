@@ -400,6 +400,17 @@ const char *season_change_data_name(uint32_t rec)
     return r ? r->original : win_str(rec + NAME_AT);
 }
 
+int key_comp_entry_count(void);
+uint32_t key_comp_entry(int i,int *slot,int *slot2);
+static int native_comp_name(const char *name)
+{
+ for(int i=0;i<key_comp_entry_count();i++){
+  int slot,other;uint32_t at=key_comp_entry(i,&slot,&other);
+  if(!strcasecmp(name,win_str(at)))return 1;
+ }
+ return 0;
+}
+
 void o_0060efd0(void);
 
 /* match_club_comp_key_id, cdecl (name, index): a renamed record is matched by its name in the data. The two
@@ -409,7 +420,11 @@ RT_WRAP(0060efd0, match_comp_key_id)
     uint32_t name = rt_arg(0), index;
     const SeasonRename *r = rename_count && readable(name) && record_index(name - NAME_AT, &index) ?
         rename_of(index) : NULL;
-    if (!r) {
+    /* A career can be saved in English after starting in another language.
+     * Its remembered original may still be Italian (e.g. "Serie A"). Keep
+     * an already recognized English key rather than replacing it with that
+     * untranslated original and losing ITALIAN_SERIE_A at the next load. */
+    if (!r || (native_comp_name(win_str(name)) && !native_comp_name(r->original))) {
         o_0060efd0();
         return;
     }

@@ -44,7 +44,11 @@ int rt_historical_slot_unused(uint32_t s)
 {
     uint32_t base=rd32(g_mem,0xae23bcu),n=rd32(g_mem,0xae2364u);
     if(!base || s<base || (s-base)%110u || (s-base)/110u>=n)return 0;
-    return rd32(g_mem,s)==(s-base)/110u && g_mem[s+0x5f]==6 && g_mem[s+0x6d]==0xbd &&
+    /* Older saves do not retain the marker. Their canonical empty rows also
+     * have no name, common name or job. Never infer this for a named person. */
+    int reserved=g_mem[s+0x6d]==0xbd || (!rd32(g_mem,s+4) && !rd32(g_mem,s+8) &&
+        !rd32(g_mem,s+12) && !g_mem[s+0x3d]);
+    return rd32(g_mem,s)==(s-base)/110u && g_mem[s+0x5f]==6 && reserved &&
            !rd32(g_mem,s+0x39) && !rd32(g_mem,s+0x61) && !rd32(g_mem,s+0x69);
 }
 

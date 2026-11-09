@@ -11,8 +11,9 @@ int main(void){
  g_mem=calloc(1,0x1000000);assert(g_mem);uint32_t base=0x10000,manager=0x2000,list=0x30000;
  wr32(g_mem,0xae23bc,base);wr32(g_mem,0xae2364,8);
  for(unsigned i=0;i<8;i++){uint32_t s=base+i*110;wr32(g_mem,s,i);g_mem[s+0x5f]=6;g_mem[s+0x6d]=0xbd;}
+ g_mem[base+0x6d]=0;assert(rt_historical_slot_unused(base));g_mem[base+0x6d]=0xbd;
  assert(rt_historical_slot_unused(base));assert(!rt_historical_slot_unused(base+1));
- g_mem[base+110+0x6d]=0; /* materialized real historical player */
+ g_mem[base+110+0x6d]=0;wr32(g_mem,base+110+4,0x60000); /* named real person, no legacy inference */
  wr32(g_mem,base+220+0x61,0x50000);wr32(g_mem,base+330+0x69,0x51000);
  wr32(g_mem,base+440+0x39,0x52000);g_mem[base+550+0x5f]=2;
  for(unsigned i=1;i<6;i++)assert(!rt_historical_slot_unused(base+i*110));

@@ -59,8 +59,8 @@ static void init(unsigned n,int variant){
  wr32(g_mem,0xae23bc,STAFF);wr32(g_mem,0xae2364,n);wr32(g_mem,0xae2d0c,META);
  wr32(g_mem,MGR+4,QUEUE);wr32(g_mem,MGR+12,n+1);wr16(g_mem,0xae2c90,250);wr16(g_mem,0xae2c92,2001);
  wr32(g_mem,0xde1f54,0x800000);
- for(unsigned i=0;i<n;i++){uint32_t s=STAFF+i*110;wr32(g_mem,s,i);g_mem[s+0x5f]=6;g_mem[s+0x6d]=i<n-16?0xbd:0;
-  if(variant==1)g_mem[s+0x6d]=0;
+ for(unsigned i=0;i<n;i++){uint32_t s=STAFF+i*110;wr32(g_mem,s,i);g_mem[s+0x5f]=6;g_mem[s+0x6d]=i<n-16?0xbd:0;if(i>=n-16)wr32(g_mem,s+4,0x700000);
+  if(variant==1){g_mem[s+0x6d]=0;wr32(g_mem,s+4,0x700000);}
   if(variant==2)g_mem[s+0x5f]=2;
   if(variant==3)wr32(g_mem,s+0x61,0x700000);
   if(variant==4)wr32(g_mem,s+0x69,0x700000);

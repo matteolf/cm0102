@@ -191,6 +191,77 @@ static int build_maps(void)
 }
 static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
 {Cpu saved=cpu;cpu.ecx=self;uint32_t result=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return result;}
+/* PlayerStats keeps one 39-byte reference row per player, separately from the
+ * reserved 70-byte player table. Original allocation/initialization:
+ * 0x7bffde..0x7c00d3. Regeneration 0x7abbf9 already accesses this table.
+ * Grow BEFORE exposing an appended player to the original lifecycle. */
+static int stats_reserve(uint32_t needed)
+{
+ uint32_t manager=rd32(g_mem,0xb74350u);
+ if(!manager)return 0;
+ uint32_t old=rd32(g_mem,manager+0x34),table=rd32(g_mem,manager+0x30);
+ if(needed<=old)return 1;
+ if(needed>1000000u||old>1000000u||(!table&&old))return 0;
+ uint32_t total=(needed+1023u)&~1023u;
+ uint32_t grown=rt_realloc(table,total*39u,0);if(!grown)return 0;
+ for(uint32_t i=old;i<total;i++){
+  uint32_t row=grown+i*39u;
+  memset(g_mem+row,0xff,32);memset(g_mem+row+32,0,7);
+ }
+ wr32(g_mem,manager+0x30,grown);wr32(g_mem,manager+0x34,total);
+ fprintf(stderr,"recomp: player stats references expanded: %u -> %u (%u players)\n",old,total,needed);
+ return 1;
+}
+static void stats_club_record(uint32_t player)
+{
+ uint32_t manager=rd32(g_mem,0xb74350u),id=rd32(g_mem,player);
+ uint32_t row=rd32(g_mem,manager+0x30)+id*39u;
+ if(rd32(g_mem,row+20)==UINT32_MAX){uint32_t args[]={player,6};call(0x7c5d80u,manager,2,args);}
+}
+/* Old versions wrote appended players beyond PlayerStats' reference table.
+ * Saved discipline references can already contain those unrelated bytes.
+ * Only migrate a save with the proven short-table signature; never call the
+ * native history remover on an invalid offset (it would follow corrupt data). */
+static void repair_legacy_discipline(void)
+{
+ uint32_t manager=rd32(g_mem,0xae28f0u);if(!manager)return;
+ uint32_t rows=rd32(g_mem,manager+0x14),list=rd32(g_mem,manager+0x18);
+ uint32_t n=rd32(g_mem,STAFF_N);if(!rows||!list||n>1000000u)return;
+ char path[1600];long length=-1;
+ if(win_existing_file(win_str(rd32(g_mem,list)),path,sizeof path)){
+  FILE *f=host_fopen(path,"rb");if(f){if(!fseek(f,0,SEEK_END))length=ftell(f);fclose(f);}
+ }
+ if(length<0||length%24)return;
+ uint32_t bans=rd32(g_mem,manager+4);unsigned used=rd16(g_mem,manager+0xa),cap=rd16(g_mem,manager+8);
+ if(used>cap||used>32000u)return;
+ unsigned histories=0,slots=0;
+ for(uint32_t i=0;i<n;i++){
+  uint32_t row=rows+i*29u;int32_t head=(int32_t)rd32(g_mem,row+20),tail=(int32_t)rd32(g_mem,row+24);
+  if(!(head==-1||(head>=0&&tail>=0&&head%24==0&&tail%24==0&&(int64_t)head+24<=length&&(int64_t)tail+24<=length))){
+   wr32(g_mem,row+20,UINT32_MAX);wr32(g_mem,row+24,UINT32_MAX);histories++;
+  }
+  for(unsigned j=0;j<4;j++){
+   uint32_t at=row+j*5;unsigned rule=g_mem[at];int32_t id=(int32_t)rd32(g_mem,at+1);
+   if(rule==255)continue;
+   if(rule>=43||id<0||(unsigned)id>=used||!bans){memset(g_mem+at,0xff,5);slots++;}
+  }
+ }
+ if(histories||slots)fprintf(stderr,"recomp: legacy discipline recovery: %u invalid history references, %u invalid ban slots removed; valid references retained\n",histories,slots);
+}
+static void stats_repair_loaded(void)
+{
+ uint32_t manager=rd32(g_mem,0xb74350u),n=rd32(g_mem,PLAYER_N);
+ if(!manager)return;
+ uint32_t old=rd32(g_mem,manager+0x34);
+ if(old<n)repair_legacy_discipline();
+ if(!stats_reserve(n))rt_fatal("cannot extend player statistics to %u players",n);
+ uint32_t players=rd32(g_mem,PLAYER);
+ for(uint32_t i=old;i<n&&!rt_unwinding;i++){
+  uint32_t player=players+i*70u;
+  if(rd32(g_mem,player)!=i)rt_fatal("invalid appended player statistics identity %u",i);
+  stats_club_record(player);
+ }
+}
 int historical_intake_regenerating(void){return regenerating;}
 void o_007a6f10(void);
 RT_WRAP(007a6f10,historical_regen_placement)
@@ -214,6 +285,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   if(g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==staff_cursor){s=at;id=staff_cursor++;break;}
  }
  if(!s)return 0;
+ if(!stats_reserve(pn+1)){staff_cursor=id;return 0;}
  uint32_t pdata=players+pn*70,state=states+id*79;uint8_t old_staff[110],old_state[79],old_player[70];
  memcpy(old_staff,g_mem+s,110);memcpy(old_state,g_mem+state,79);memcpy(old_player,g_mem+pdata,70);
  uint32_t private_pool=rt_alloc(16);if(!private_pool){staff_cursor=id;return 0;}
@@ -253,6 +325,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
    * report a failed placement. Name matching prevents another person next year. */
   if(contract||rd32(g_mem,s+0x39)){fprintf(stderr,"recomp: historical intake: incomplete placement of staff %u\n",id);return 0;}goto rollback;
  }
+ stats_club_record(pdata);if(rt_unwinding)return 0;
  if(!club_team_move(rd32(g_mem,club),id,youth_team_for_club(club,age),age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
  return 1;
 rollback:
@@ -283,7 +356,7 @@ static void intake(int initial)
 }
 void historical_intake_day(void){intake(0);}
 void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);if(!rt_unwinding)rt_attribute_audit("after-historical-intake");}
-void historical_intake_loaded(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}
+void historical_intake_loaded(void){stats_repair_loaded();if(rt_unwinding)return;player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
 {

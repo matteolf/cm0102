@@ -32,10 +32,11 @@ Cpu cpu;
 uint8_t *g_mem;
 int rt_unwinding;
 uint32_t rt_callback(uint32_t target, int nargs, const uint32_t *args) { (void)target, (void)nargs, (void)args; return 0; }
-uint32_t win_static_alloc(uint32_t size) { (void)size; return 0; }
+uint32_t win_static_alloc(uint32_t size) { (void)size; return 0x200000; }
 void o_005cc510(void) {}
 void o_005d5ae0(void) {}
-void o_0060efd0(void) {}
+static char matched_name[64];
+void o_0060efd0(void) {snprintf(matched_name,sizeof matched_name,"%s",win_str(rt_arg(0)));rt_ret_cdecl(0);}
 void o_0077bc80(void) {}
 void o_00782b70(void) {}
 void o_00784100(void) {}
@@ -339,6 +340,21 @@ static void intake_test(void)
  }
 }
 
+int key_comp_entry_count(void);
+uint32_t key_comp_entry(int i,int *slot,int *other);
+void f_0060efd0(void);
+static void translated_key_test(void)
+{
+ g_mem=calloc(1,0x1000000);int slot,other;uint32_t key=key_comp_entry(0,&slot,&other),rec=0x100000;
+ strcpy((char*)g_mem+key,"English Key");wr32(g_mem,0xae23d0,rec);wr32(g_mem,0xae2378,1);
+ strcpy((char*)g_mem+rec+4,"Nome italiano");season_change_rename(rec,"English Key");
+ cpu.esp=0x300000;wr32(g_mem,cpu.esp+4,rec+4);wr32(g_mem,cpu.esp+8,0);f_0060efd0();
+ check(!strcmp(matched_name,"English Key"),"English key survives a remembered Italian original on reload");
+ season_change_reset();strcpy((char*)g_mem+rec+4,"English Key");season_change_rename(rec,"Season display");
+ cpu.esp=0x300000;wr32(g_mem,cpu.esp+4,rec+4);f_0060efd0();
+ check(!strcmp(matched_name,"English Key")&&rd32(g_mem,0x300004)==rec+4,"renamed season competition still uses its original English key and restores the argument");
+ season_change_reset();free(g_mem);g_mem=NULL;
+}
 int main(void)
 {
     char text[200];
@@ -384,6 +400,7 @@ int main(void)
         season_change_reset();
         check(season_change_part_read(in, at, 2) == 0, "a news count larger than the part holds: damaged");
     }
+    translated_key_test();
     caps_test();
     goals_test();
     coaches_test();

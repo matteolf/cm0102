@@ -1,3 +1,7 @@
+# Setup completo Gold Edition
+
+Per questa versione usare il **setup completo** pubblicato nelle [release della repository](https://github.com/matteolf/cm0102/releases), dal workflow **Gold Edition complete setup**. [Contenuto e istruzioni](Gold-Edition-Setup.md). Installa anche i file di base; programma, cartella e collegamenti si chiamano Gold Edition. I vecchi update indicati sotto restano archiviati e non comprendono queste ultime correzioni.
+
 Aggiornamento più recente per il blocco durante Continua e il terminatore del file cronologia: [Gold-Retirement-Update.exe](Gold-Retirement-Update.exe). [Istruzioni e limiti verificati](Gold-Retirement-Update.md). Include main fino alla PR #37.
 
 # Aggiornamento Gold Edition per Windows
