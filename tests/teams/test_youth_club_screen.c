@@ -65,11 +65,12 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
         assert(n==5&&a[0]==CLUB&&!a[2]&&!a[3]&&!a[4]);
         uint32_t p[]={0x454900,0x4671f0,0,0x469da0,0};native_call(f_007fe600,5,p,0x453e3b);return 1;
     }
+    if(fn==0x542100){assert(n==6 && a[0]==CLUB && a[1]==0);snprintf(win_str(a[2]),a[3],"Milan");return 1;}
     if(fn==0x454900){
         assert(club_team_context(7)>=CLUB_U20);builds++;
         Cpu old=cpu;cpu.esp=STACK+0x800;wr32(g_mem,cpu.esp,rt_site_squad_selector_item);
         youth_club_selector_prepare();assert(rt_arg(15)==0x60&&rt_arg(16)==8&&!strcmp(win_str(rt_arg(13)),"Prima squadra"));cpu=old;
-        strcpy(win_str(ITEMS+0x2000),"Milan");uint32_t h[]={0,0,ITEMS+0x2000};native_call(f_00803f30,3,h,0x454eb0);
+        strcpy(win_str(ITEMS+0x2000),"Milan Reserves");uint32_t h[]={0,0,ITEMS+0x2000};native_call(f_00803f30,3,h,0x454eb0);
         for(unsigned i=0;i<10;i++){wr32(g_mem,ITEMS+i*0xd4+0xcc,0x1f);wr32(g_mem,ITEMS+i*0xd4+0xd0,i+1);}
         uint32_t tabs[]={ITEMS,10,slots[depth][4],0,0,1};native_call(f_005ed780,6,tabs,0x455248);
         if(slots[depth][4]==4)native_call(f_0045f380,0,NULL,0x456368);

@@ -19,6 +19,7 @@
  *
  * Best XI and comparisons read the game. Coach assignments change the training masks. */
 #include "win.h"
+#include "native_list.h"
 #include "draw.h"
 #include "views.h"
 #include "options.h"
@@ -172,7 +173,7 @@ static int tab_bar(int selected)
 #define COACH_TOGGLE_ID 0x7d70u
 #define COACH_PAGE_ID 0x7d71u
 #define COACH_PAGE_SLOT 12
-#define COACH_ROWS 12u
+#define COACH_ROWS 48u
 #define COACH_SQUAD_ID 0x7d97u
 static uint32_t coach_press=UINT32_MAX;
 
@@ -205,21 +206,24 @@ static void coach_assignments_build(uint32_t club,int top)
     }
     uint32_t page=node_slot(COACH_PAGE_SLOT),pages=(count+COACH_ROWS-1)/COACH_ROWS;
     if(page>=pages){page=pages-1;set_slot(COACH_PAGE_SLOT,page);}
-    static const char *const names[]={"Coach","Fitness","Tactics","Shooting","Skills","Goalkeeping","Squad"};
-    int header=coach_area(top+4,7);
-    for(int k=0;k<7;k++)coach_cell(header,k,names[k],0,0);
+    static const char *const names[]={"Coach","Fitness","Tactics","Shooting","Skills","GK","Squad"};
+    static const uint8_t weights[]={10,4,4,4,4,4,7};
+    uint32_t weight_at=scratch+TEXT_AT+VIEWS_TEXT_SIZE;
+    memcpy(g_mem+weight_at,weights,sizeof weights);
+    for(unsigned k=0;k<7;k++)native_list_header(display(),scratch+TEXT_AT,k,names[k],top+4,7,weights);
+    int grid=(int16_t)native_list_area(display(),weight_at,top+26,495,7,20);
     for(uint32_t row=0;row<COACH_ROWS && page*COACH_ROWS+row<count;row++) {
         uint32_t index=page*COACH_ROWS+row,staff=rt_training_coach_staff(club,index);
         uint32_t mask=rt_training_coach_mask(club,index),text=scratch+TEXT_AT;
         uint32_t args[]={staff,text,VIEWS_TEXT_SIZE,1};
         call(0x53dba0u,4,args);
         char name[VIEWS_TEXT_SIZE];snprintf(name,sizeof name,"%s",win_str(text));
-        int area=coach_area(top+32+(int)row*27,7);
-        coach_cell(area,0,name,0,0);
-        for(uint32_t k=0;k<5;k++)coach_cell(area,(int)k+1,(mask&(1u<<k))?"On":"Off",COACH_TOGGLE_ID,index*8+k);
+        int area=grid;
+        native_list_cell(scratch+TEXT_AT,area,0,row,name,0x7d7u,staff,3);
+        for(uint32_t k=0;k<5;k++)native_list_cell(scratch+TEXT_AT,area,k+1,row,(mask&(1u<<k))?"Yes":"-",COACH_TOGGLE_ID,index*8+k,3);
         unsigned assigned=club_staff_team(rd32(g_mem,club),rd32(g_mem,staff));
         uint32_t label=scratch+TEXT_AT;snprintf(win_str(label),VIEWS_TEXT_SIZE,"%s",club_team_name(assigned));
-        uint32_t button_args[]={ (uint32_t)area,6,0,1,0,1,1,node_slot(5),label,0,index };
+        uint32_t button_args[]={ (uint32_t)area,6,row,1,0,1,3,rd16(g_mem,0xae3184u),label,0,index };
         uint32_t button=call_this(0x8040a0u,SCREENS,11,button_args);
         uint32_t popup_args[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};
         uint32_t popup=call_this(AREA_CREATE,display(),11,popup_args);
@@ -242,21 +246,23 @@ static void coach_assignments_build(uint32_t club,int top)
 static uint32_t scout_press=UINT32_MAX;
 static void scout_assignments_build(uint32_t club,int top)
 {
-    uint32_t n=scout_assignment_count(club),page=node_slot(SCOUT_PAGE_SLOT),pages=n?(n+11)/12:1;
-    if(page>=pages){page=pages-1;set_slot(SCOUT_PAGE_SLOT,page);}
-    coach_cell(coach_area(top+4,1),0,"Scout assignments",0,0);
-    for(unsigned row=0;row<12 && page*12+row<n;row++) {
-        uint32_t index=page*12+row,staff=scout_assignment_staff(club,index),text=scratch+TEXT_AT;
+    uint32_t n=scout_assignment_count(club);
+    static const uint8_t weights[]={12,9};
+    uint32_t weight_at=scratch+TEXT_AT+VIEWS_TEXT_SIZE;
+    memcpy(g_mem+weight_at,weights,sizeof weights);
+    native_list_header(display(),scratch+TEXT_AT,0,"Scout",top+4,2,weights);
+    native_list_header(display(),scratch+TEXT_AT,1,"Assignment / results",top+4,2,weights);
+    uint32_t grid=native_list_area(display(),weight_at,top+26,495,2,20);
+    for(unsigned row=0;row<n && !rt_unwinding;row++) {
+        uint32_t staff=scout_assignment_staff(club,row),text=scratch+TEXT_AT;
         uint32_t args[]={staff,text,VIEWS_TEXT_SIZE,1};call(0x53dba0u,4,args);
         if(rt_unwinding)return;
         char name[VIEWS_TEXT_SIZE];snprintf(name,sizeof name,"%s",win_str(text));
-        int ar=coach_area(top+32+(int)row*27,2);
-        coach_cell(ar,0,name,0,0);coach_cell(ar,1,"Assignment / results",SCOUT_OPEN_ID,index);
+        native_list_cell(text,grid,0,row,name,0x7d7u,staff,3);
+        native_list_cell(text,grid,1,row,"Assignment / results",SCOUT_OPEN_ID,row,3);
     }
-    int ar=coach_area(510,3);
-    if(page)coach_cell(ar,0,"Previous",SCOUT_PAGE_ID,page-1);
-    char label[80];snprintf(label,sizeof label,"%u scouts - %u/%u",n,page+1,pages);coach_cell(ar,1,label,0,0);
-    if(page+1<pages)coach_cell(ar,2,"Next",SCOUT_PAGE_ID,page+1);
+    if(!n)coach_cell(coach_area(top+32,1),0,"No scouts employed at this club.",0,0);
+    char label[80];snprintf(label,sizeof label,"%u scouts",n);coach_cell(coach_area(510,1),0,label,0,0);
 }
 
 /* The build of the screen: cdecl, no arguments. */
@@ -435,13 +441,13 @@ void views_open(uint32_t club, uint32_t team)
 
 void scout_assignments_open(uint32_t club)
 {
-    views_open(club,1);
+    views_open(club,0);
     if(!rt_unwinding){set_slot(4,5);set_slot(SCOUT_PAGE_SLOT,0);}
 }
 
 void coach_assignments_open(uint32_t club)
 {
-    views_open(club,1);
+    views_open(club,0);
     if(!rt_unwinding){set_slot(4,3);set_slot(12,0);}
 }
 
@@ -452,7 +458,7 @@ void club_teams_open_category(uint32_t club,unsigned team)
 
 void club_teams_open(uint32_t club)
 {
-    views_open(club,1);
+    views_open(club,0);
     if(!rt_unwinding)set_slot(4,4);
 }
 
