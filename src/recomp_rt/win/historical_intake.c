@@ -385,6 +385,37 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
 rollback:
  memcpy(g_mem+s,old_staff,110);memcpy(g_mem+state,old_state,79);memcpy(g_mem+pdata,old_player,70);wr32(g_mem,PLAYER_N,pn);staff_cursor=id;return 0;
 }
+/* An intake may initialize new people only. Preserve the live values at this
+ * boundary, including development since game creation, rather than restoring
+ * a database or a start-of-game snapshot. Native services still run normally
+ * for contracts and statistics of the appended people. */
+static uint8_t *preserve_live_players(uint32_t pn,uint32_t sn)
+{
+ if(pn>1000000u||sn>2000000u)rt_fatal("historical intake: invalid live player count");
+ uint8_t *copy=malloc((size_t)pn*70u+(size_t)sn*8u+1u);
+ if(!copy)rt_fatal("historical intake: cannot preserve live player values");
+ memcpy(copy,g_mem+rd32(g_mem,PLAYER),(size_t)pn*70u);
+ uint32_t staff=rd32(g_mem,STAFF);
+ for(uint32_t i=0;i<sn;i++)memcpy(copy+(size_t)pn*70u+i*8u,g_mem+staff+i*110u+0x56,8);
+ return copy;
+}
+static void restore_live_players(uint8_t *copy,uint32_t pn,uint32_t sn)
+{
+ uint32_t players=rd32(g_mem,PLAYER),staff=rd32(g_mem,STAFF);unsigned changed=0;
+ for(uint32_t i=0;i<pn;i++){
+  uint32_t at=players+i*70u;
+  if(rd32(g_mem,at)!=get32(copy+i*70u))rt_fatal("historical intake: live player identity changed");
+  if(memcmp(g_mem+at,copy+i*70u,70)){memcpy(g_mem+at,copy+i*70u,70);changed++;}
+ }
+ for(uint32_t i=0;i<sn;i++){
+  uint32_t at=staff+i*110u,p=rd32(g_mem,at+0x61);
+  /* Previously dormant staff are now new players and keep their new values. */
+  if(p<players||(p-players)%70u||(p-players)/70u>=pn)continue;
+  memcpy(g_mem+at+0x56,copy+(size_t)pn*70u+i*8u,8);
+ }
+ free(copy);
+ if(changed)fprintf(stderr,"recomp: historical intake: preserved live attributes of %u existing players\n",changed);
+}
 static void intake(int initial)
 {
  if(rt_unwinding||season_change_is_creating()||!season_game_on()||!load_pack()||!count)return;
@@ -392,6 +423,8 @@ static void intake(int initial)
  if(year<1901||day<0||day>=365+leap(year)||(!initial&&day!=july)||(initial&&day<july)||(year==last_year&&day==last_day))return;
  last_year=year;last_day=day;staff_cursor=0;
  if(!build_maps()){fprintf(stderr,"recomp: historical intake: cannot index loaded world\n");return;}
+ uint32_t live_pn=rd32(g_mem,PLAYER_N),live_sn=rd32(g_mem,STAFF_N);
+ uint8_t *live_values=preserve_live_players(live_pn,live_sn);
  uint32_t added=0,existing=0,waiting=0,failed=0,ambiguous=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
   const uint8_t *r=pack+i*ROW;if(intake_ledger_find(r,NULL))continue;
@@ -406,6 +439,7 @@ static void intake(int initial)
    uint32_t id;intake_ledger_find(r,&id);pair_key(key,(char *)r+32,(char *)r+84);if(!map_put(&present,key,id+1))rt_fatal("historical intake: no identity memory");added++;
   }else failed++;
  }
+ restore_live_players(live_values,live_pn,live_sn);
  fprintf(stderr,"recomp: historical intake %d: %u inserted, %u already present, %u below 12, %u unresolved (%u ambiguous existing names)\n",year,added,existing,waiting,failed+ambiguous,ambiguous);
 }
 void historical_intake_day(void){intake(0);}

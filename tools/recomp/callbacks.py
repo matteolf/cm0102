@@ -42,6 +42,7 @@ CALLBACKS = {
     0x41C0D0: ("a15898980085c08b", "date picker background"),
     0x5442F0: ("8b4424040fbe5424", "fourth attribute column, scaled relative rating"),
     0x7ABAC0: ("83ec08568b742410", "historical intake, original regen initialization"),
+    0x7C5D80: ("8b44240481ec0002", "historical intake, original player statistics category creation"),
     0x7A6F10: ("64a1000000006aff", "historical intake, original placement and contract"),
     0x7AE390: ("6aff68eaf2950064", "player search constructor"),
     0x7AE570: ("8b44240481ec0002", "search owner"),

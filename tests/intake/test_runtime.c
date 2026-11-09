@@ -28,6 +28,7 @@ char win_game_dir[1024];
 #define STATS 0x1610000u
 #define REFS 0x1620000u
 static unsigned stats_created;
+static int mutate_existing;
 static uint32_t allocation=0x1900000u;static int regen_calls,placed,fail_placement,unwind_regen,fallbacks;
 static int game_on=1;
 static const char *import_path;
@@ -57,6 +58,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
   assert(rd32(g_mem,row+20)==UINT32_MAX);wr32(g_mem,row+20,100+stats_created++);return 0x1830000;
  }
  if(fn==0x7abac0){
+  if(mutate_existing){wr16(g_mem,PLAYER_BASE+5,1);g_mem[PLAYER_BASE+0x23]=99;g_mem[STAFF_BASE+0x56]=1;}
   assert(historical_intake_regenerating());assert(cpu.ecx==REGEN);regen_calls++;
   cpu.esp=0x1b00000;f_007a6f10();assert(cpu.esp==0x1b0000c&&cpu.eax==0&&!fallbacks);
   uint32_t s=args[0],pool=rd32(g_mem,REGEN+0x3c),id=rd32(g_mem,pool);
@@ -106,7 +108,8 @@ static void setup(void)
 int main(int argc,char **argv)
 {
  g_mem=calloc(1,0x2000000);assert(g_mem);char path[]="/tmp/bosman-intake-XXXXXX";int fd=mkstemp(path);assert(fd>=0);
- uint8_t rows[5*432],header[24]={0};record(rows,1,"Francesco","Camarda",2008,69,"AC Milan");record(rows+432,2,"Late","July",2008,183,"AC Milan");record(rows+864,3,"Existing","Player",2008,69,"AC Milan");record(rows+1296,4,"Missing","Club",2008,69,"Unmapped FC");record(rows+1728,5,"Failure","Retry",2008,69,"AC Milan");
+ int simulation_year=(argc>1&&!strcmp(argv[1],"--july-2001"))?2001:2020;
+ uint8_t rows[5*432],header[24]={0};record(rows,1,"Francesco","Camarda",simulation_year-12,69,"AC Milan");record(rows+432,2,"Late","July",simulation_year-12,183,"AC Milan");record(rows+864,3,"Existing","Player",simulation_year-12,69,"AC Milan");record(rows+1296,4,"Missing","Club",simulation_year-12,69,"Unmapped FC");record(rows+1728,5,"Failure","Retry",simulation_year-12,69,"AC Milan");
  if(argc>1&&!strcmp(argv[1],"--best-start")){
   uint8_t *r=rows+864; r[352+0x1b]=19;r[352+0x25]=4;r[352+0x2d]=3;r[422]=18;r[424]=2;
  }
@@ -189,16 +192,27 @@ int main(int argc,char **argv)
  if(argc>1&&!strcmp(argv[1],"--late-start")){
   date(2020,213);historical_intake_new_game();uint8_t id[32]={2};assert(placed==2&&!intake_ledger_find(id,NULL));unlink(path);free(g_mem);puts("PASS new-game catch-up honours age on 1 July");return 0;
  }
- date(2020,181);historical_intake_new_game();assert(!regen_calls); /* 30 June, leap year */
- date(2020,182);fail_placement=1;historical_intake_day();assert(regen_calls==2&&!placed);assert(rd32(g_mem,0xae236c)==1);assert(intake_ledger_count()==0); /* ambiguous existing name is not acknowledged */
+ uint8_t live[70];
+ if(argc>1&&(!strcmp(argv[1],"--preserve-live")||!strcmp(argv[1],"--july-2001"))){
+  mutate_existing=1;wr16(g_mem,PLAYER_BASE+5,143);g_mem[PLAYER_BASE+0x23]=27;g_mem[STAFF_BASE+0x56]=17;
+ }
+ memcpy(live,g_mem+PLAYER_BASE,70);
+ int july=simulation_year==2020?182:181;
+ date(simulation_year,july-1);historical_intake_new_game();assert(!regen_calls); /* 30 June */
+ date(simulation_year,july);fail_placement=1;historical_intake_day();assert(regen_calls==2&&!placed);assert(rd32(g_mem,0xae236c)==1);assert(intake_ledger_count()==0); /* ambiguous existing name is not acknowledged */
+ assert(!memcmp(live,g_mem+PLAYER_BASE,70));
  assert(rd32(g_mem,REGEN+0x3c)==0x1810000&&rd32(g_mem,REGEN+0x40)==7&&rd32(g_mem,REGEN+0x44)==9);assert(rd32(g_mem,NATION+0x88)==20);
  for(unsigned i=0;i<128;i++)assert(g_mem[0x1810000+i]==0x5a);
  historical_intake_reset();fail_placement=0;historical_intake_loaded();assert(placed==2);assert(rd32(g_mem,0xae236c)==3);assert(intake_ledger_count()==2);
+ assert(!memcmp(live,g_mem+PLAYER_BASE,70));
+ if(mutate_existing)assert(g_mem[STAFF_BASE+0x56]==17);
  unsigned team;uint8_t id[32]={1};uint32_t sid;assert(intake_ledger_find(id,&sid));assert(club_team_assigned(0,sid,&team)&&team==CLUB_U14);
- uint32_t s=STAFF_BASE+sid*110;assert(rd16(g_mem,s+0x12)==2008&&rd16(g_mem,s+0x18)==12);assert(!strcmp(win_str(rd32(g_mem,s+4)),"Francesco"));assert(rd16(g_mem,rd32(g_mem,s+0x61)+5)==30);assert(rd16(g_mem,rd32(g_mem,s+0x61)+7)==180);
+ uint32_t s=STAFF_BASE+sid*110;assert(rd16(g_mem,s+0x12)==simulation_year-12&&rd16(g_mem,s+0x18)==12);assert(!strcmp(win_str(rd32(g_mem,s+4)),"Francesco"));assert(rd16(g_mem,rd32(g_mem,s+0x61)+5)==30);assert(rd16(g_mem,rd32(g_mem,s+0x61)+7)==180);
  uint32_t n=intake_ledger_tail_size(),base;uint8_t *saved=malloc(n);intake_ledger_tail_write(saved);int before=placed;historical_intake_reset();intake_ledger_reset();assert(intake_ledger_tail_split(saved,n,&base)&&intake_ledger_tail_read(saved,n,base));historical_intake_loaded();assert(placed==before);
  /* Same identity stays consumed if its old staff slot later changes name. */
- wr32(g_mem,s+4,0);date(2021,181);historical_intake_day();assert(placed==before+1);id[0]=2;assert(intake_ledger_find(id,&sid));assert(club_team_assigned(0,sid,&team)&&team==CLUB_U14);
+ wr16(g_mem,PLAYER_BASE+5,151);memcpy(live,g_mem+PLAYER_BASE,70); /* intervening development survives the next intake */
+ wr32(g_mem,s+4,0);date(simulation_year+1,181);historical_intake_day();assert(placed==before+1);id[0]=2;assert(intake_ledger_find(id,&sid));assert(club_team_assigned(0,sid,&team)&&team==CLUB_U14);
+ assert(!memcmp(live,g_mem+PLAYER_BASE,70));
  id[0]=1;assert(intake_ledger_find(id,&sid));assert(club_team_current(0,sid,0,14)==CLUB_U16);
  cpu.esp=0x1b00000;f_007a6f10();assert(fallbacks==1&&cpu.eax==0xabc&&cpu.esp==0x1b0000c);
  historical_intake_reset();intake_ledger_reset();club_teams_reset();free(saved);unlink(path);free(g_mem);puts("PASS real-player runtime intake, July/age rules, rollback, canonical names, assignments, save deduplication");return 0;

@@ -42,9 +42,13 @@ int main(void){
  memset(raw,0,sizeof raw);memset(resolved,17,sizeof resolved);
  historical_attributes_prepare(expected,raw,resolved,100);
  assert(expected[0xf]==0 && expected[0x1a]==0); /* unused positions stay absent */
+ assert(expected[0x17]==17 && expected[0x18]==17 && expected[0x19]==17);
+ raw[0x13]=20;raw[0x18]=20; /* known left midfielder: never add other sides */
+ historical_attributes_prepare(expected,raw,resolved,100);
+ assert(expected[0x13]==20 && expected[0x17]==0 && expected[0x18]==20 && expected[0x19]==0);
  assert(expected[0x1b]==17 && expected[0x1c]==17 && expected[0x1d]==17);
  assert(expected[0x21]==17 && (int8_t)expected[0x23]==35);
- for(unsigned i=0;i<70;i++)assert(raw[i]==0);
+ for(unsigned i=0;i<70;i++)assert(raw[i]==((i==0x13 || i==0x18)?20:0));
  free(g_mem);printf("%u original startup conversion cases passed; missing skills resolved without changing absent positions\\n",cases);
 }
 '''
