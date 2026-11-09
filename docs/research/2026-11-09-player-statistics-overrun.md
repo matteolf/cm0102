@@ -54,8 +54,10 @@ migration test with allocation canaries, preservation of existing rows and valid
 ban/history references, idempotence, and tests for both translated and normal
 season-name lookup. The full Windows executable was rebuilt. The supplied career
 advanced from August 20 through August 25 and saved with result 1 without either
-reported error. Reload and September continuation are being checked before the
-complete setup is finalized. Linux SDL replay uses the translated original code;
+reported error. The repaired save reloaded successfully and advanced another 17 days, through
+September 11, saving again with result 1. With the marker-less legacy fix, the
+September 8 retirement scan completed in 0.302 seconds (the preceding build
+took 25.382 seconds and subsequently queued the empty rows). Linux SDL replay uses the translated original code;
 interactive Windows installation still requires verification on Windows.
 
 Packaging now uses Gold Edition for the Windows program, default install folder,
@@ -72,3 +74,14 @@ excluded from this inference. The translated scanner test retains byte-for-byte
 CPU/FPU/memory/RNG equivalence for five non-placeholder controls and reduces
 11,984 dummy retirements / 71,802,136 comparisons to zero. The marker-less legacy
 case is also covered by the queue-migration test.
+
+The final offline installer is 425,484,307 bytes, SHA-256
+`e4b020181126309431faab9b011bc6d6fd25873a479e685adaf4833862e65f98`.
+`check_installer.py` verified the PE/version/icon/system DLL imports, all 849
+base-asset hashes and exact NSIS log membership. GitHub Actions failed at startup
+without jobs, and Git LFS rejected upload because this repository's budget is
+exhausted. Delivery therefore uses an installer-only orphan branch with five
+Git-sized pieces and an NSIS launcher. The downloadable GitHub ZIP is complete
+and offline. The launcher assembles the pieces, verifies SHA-256, then runs the
+full installer; byte-identical reassembly was checked locally. Interactive
+Windows launcher/installation behavior remains to verify on Windows.

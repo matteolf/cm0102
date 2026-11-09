@@ -1,6 +1,6 @@
 # Setup completo Gold Edition
 
-Per questa versione usare il **setup completo** pubblicato nelle [release della repository](https://github.com/matteolf/cm0102/releases), dal workflow **Gold Edition complete setup**. [Contenuto e istruzioni](Gold-Edition-Setup.md). Installa anche i file di base; programma, cartella e collegamenti si chiamano Gold Edition. I vecchi update indicati sotto restano archiviati e non comprendono queste ultime correzioni.
+Per questa versione usare il [pacchetto completo Gold Edition](https://github.com/matteolf/cm0102/archive/bda9d16dcfbe680d902ec874fe3387a6fe3bd201.zip) (circa 406 MB). **Estrarre tutto lo ZIP e avviare Setup.exe**, lasciando accanto la cartella data. Include tutti i file di base e non richiede download durante l'installazione. [Istruzioni e verifiche](Gold-Edition-Setup.md). I vecchi update sotto restano archiviati e non contengono queste ultime correzioni.
 
 Aggiornamento più recente per il blocco durante Continua e il terminatore del file cronologia: [Gold-Retirement-Update.exe](Gold-Retirement-Update.exe). [Istruzioni e limiti verificati](Gold-Retirement-Update.md). Include main fino alla PR #37.
 
