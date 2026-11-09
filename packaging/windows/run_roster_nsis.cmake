@@ -12,6 +12,10 @@ foreach(name VERSION DISPLAY_VERSION)
         list(APPEND NSIS_VERSION_ARGS "-D${name}=${${name}}")
     endif()
 endforeach()
+if(DEFINED SEASON_ZIP)
+    file(TO_NATIVE_PATH "${SEASON_ZIP}" NSIS_SEASON_ZIP)
+    list(APPEND NSIS_VERSION_ARGS "-DSEASON_ZIP=${NSIS_SEASON_ZIP}")
+endif()
 execute_process(COMMAND "${MAKENSIS}" -V3 -INPUTCHARSET UTF8
     ${NSIS_VERSION_ARGS}
     "-DEXE=${NSIS_EXE}"

@@ -1,3 +1,5 @@
+Aggiornamento attuale: [Giocatori 3.9.68 e attributi migliori](Gold-Players-3968-1.0.0-Setup.exe). Include Debug mode, lo ZIP in `game/Seasons` e le correzioni precedenti. [Istruzioni per importare e aggiornare il vecchio catalogo](Gold-Players-3968.md).
+
 Aggiornamento successivo: [Debug mode — setup di aggiornamento](Gold-Debug-Update-1.0.0-Setup.exe). Aggiunge il controllo immediato della console in Gold Edition Options > Setup, ultima riga. [Istruzioni](Gold-Debug-Update.md). Il pacchetto completo sotto resta la base di installazione; applicare poi questo aggiornamento.
 
 # Setup completo Gold Edition

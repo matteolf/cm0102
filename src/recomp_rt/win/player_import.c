@@ -2,6 +2,7 @@
  * opens archives. The normal game reads its checked BOSINPK1 result.
  * Table offsets and date interpretation follow tools/intake/catalog.py. */
 #include "player_import.h"
+#include "historical_attributes.h"
 #include "seasons_zip.h"
 #include "seasons_db.h"
 #include "season_dates.h"
@@ -37,7 +38,7 @@
 #define INCOMPLETE 16u
 #define REVIEW (DOB_CONFLICT|HOMONYM|CLUB_CONFLICT|INCOMPLETE)
 typedef struct { uint8_t b[CROW]; } Person;
-typedef struct { Person *p; uint32_t n,cap; uint8_t *sources; uint32_t ns; } Catalog;
+typedef struct { Person *p; uint32_t n,cap; uint8_t *sources; uint32_t ns; int old_policy; } Catalog;
 typedef struct { uint8_t *p; size_t n; } Data;
 typedef struct { uint32_t n,off,size; int present; } Table;
 typedef struct { Data files[8]; Table t[22]; } Database;
@@ -102,13 +103,13 @@ static int load_catalog(const char *dir,Catalog *c)
 {
  char token[17],path[1800];int found=current(dir,token);if(found<=0)return found==0;
  snprintf(path,sizeof path,"%s/catalog-%s.dat",dir,token);FILE *f=host_fopen(path,"rb");if(!f)return 0;
- uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||u32(h+8)!=1||u32(h+20)!=CROW)goto done;
+ uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||(u32(h+8)!=1&&u32(h+8)!=2)||u32(h+20)!=CROW)goto done;
  uint32_t n=u32(h+12),ns=u32(h+16);if(n>MAX_IDENTITIES||ns>10000||!grow(c,n))goto done;
  c->sources=malloc((size_t)ns*32+1);if(!c->sources)goto done;
  if(fread(c->sources,32,ns,f)!=ns||fread(c->p,CROW,n,f)!=n||fgetc(f)!=EOF)goto done;
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)ns*32);crc=seasons_crc32(crc,c->p,(size_t)n*CROW);if(crc!=u32(h+24))goto done;
  for(uint32_t i=0;i<n;i++)if((i&&person_cmp(c->p+i-1,c->p+i)>=0)||u32(c->p[i].b+444)>31)goto done;
- c->n=n;c->ns=ns;ok=1;
+ c->n=n;c->old_policy=u32(h+8)==1;c->ns=c->old_policy?0:ns;ok=1;
 done:fclose(f);if(!ok)catalog_free(c);return ok;
 }
 static int flush_close(FILE *f){int ok=!fflush(f)&&!host_sync(f);if(fclose(f))ok=0;return ok;}
@@ -144,7 +145,7 @@ static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
  static uint64_t serial;uint64_t generation=host_unix_time_us()+(++serial);
  snprintf(token,sizeof token,"%016llx",(unsigned long long)generation);
  snprintf(cat,sizeof cat,"%s/catalog-%s.dat",dir,token);snprintf(pack,sizeof pack,"%s/players-%s.bin",dir,token);
- uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,1);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
+ uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,2);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);put32(h+24,crc);
  FILE *f=host_fopen(cat,"wb");if(!f)return 0;
  int ok=fwrite(h,1,32,f)==32&&fwrite(c->sources,32,c->ns,f)==c->ns&&fwrite(c->p,CROW,c->n,f)==c->n;
@@ -284,6 +285,8 @@ static uint8_t *homonyms(const Database *d)
 }
 static void merge_person(Person *a,const Person *b)
 {
+ uint8_t skills[70],personality[8];memcpy(skills,a->b+352,70);memcpy(personality,a->b+422,8);
+ historical_best_player(skills,b->b+352);historical_best_personality(personality,b->b+422);
  unsigned af=u32(a->b+444),bf=u32(b->b+444),flags=(af|bf)&(DOB_CONFLICT|HOMONYM|CAREER);int ay=(int)u16(a->b+188),by=(int)u16(b->b+188);
  if(ay&&by&&(ay!=by||(!u32(a->b+192)&&!u32(b->b+192)&&u16(a->b+190)!=u16(b->b+190))))flags|=DOB_CONFLICT;
  int usebirth=by&&(!ay||(u32(a->b+192)&&!u32(b->b+192))||(u32(a->b+192)==u32(b->b+192)&&memcmp(b->b+188,a->b+188,8)<0));
@@ -296,6 +299,8 @@ static void merge_person(Person *a,const Person *b)
  }else flags|=(better?bf:af)&CLUB_CONFLICT;
  const Person *chosen=better?b:a;memcpy(chosenclub,chosen->b+196,104);first=u32(chosen->b+436);clubtime=u32(chosen->b+440);
  if(u32(b->b+432)<u32(a->b+432)||(u32(b->b+432)==u32(a->b+432)&&memcmp(b->b,a->b,ROW)<0))memcpy(a->b,b->b,CROW);
+ memcpy(skills,a->b+352,5);skills[69]=a->b[421];
+ memcpy(a->b+352,skills,70);memcpy(a->b+422,personality,8);
  memcpy(a->b+188,dob,8);memcpy(a->b+196,chosenclub,104);put32(a->b+436,first);put32(a->b+440,clubtime);put32(a->b+444,flags);
  if(!u16(a->b+188))flags|=INCOMPLETE;
  if((flags&CAREER)&&u16(a->b+188)&&first<u16(a->b+188)+5u)flags|=CLUB_CONFLICT;
@@ -329,7 +334,7 @@ static int add_database(Catalog *c,const Database *d,char *err,size_t room)
   const uint8_t *nat=canonical(d,4,i32(s+26));if(!nat||!memchr(nat+4,0,51))continue;text(p.b+300,nat+4,50);if(!p.b[300])continue;
   First *f=first+i;int career=f->club>=0&&(!has_birth||f->year>=(int)u16(p.b+188)+5);int32_t cid=career?f->club:i32(s+57);
   if(!club(d,cid,p.b+196,p.b+248))continue;
-  put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));memcpy(p.b+352,attributes,70);
+  put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));memcpy(p.b+352,attributes,70);memcpy(p.b+422,s+0x56,8);historical_best_player(p.b+352,p.b+352);historical_best_personality(p.b+422,p.b+422);
   if(!grow(c,c->n+1)){free(first);free(ambiguous);message(err,room,"Limite di %u identita superato o memoria insufficiente.",MAX_IDENTITIES);return 0;}c->p[c->n++]=p;
  }
  free(first);free(ambiguous);
@@ -429,6 +434,6 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
  }
  if((imported||rebuild)&&!save_catalog(dir,&c,&ready)){message(report,room,"Impossibile salvare l'importazione. Il database precedente resta disponibile.");goto done;}
  if(!imported&&!rebuild)for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
- message(report,room,"Importazione completata: %u ZIP aggiunti, %u gia presenti.\n%u giocatori disponibili, %u identita da verificare.\nI giocatori entrano solo dai 12 anni compiuti.",imported,duplicates,ready,c.n-ready);ok=1;
+ message(report,room,"Importazione completata: %u ZIP aggiunti, %u gia presenti.\n%u giocatori disponibili, %u identita da verificare.\nI giocatori entrano solo dai 12 anni compiuti.%s",imported,duplicates,ready,c.n-ready,c.old_policy?"\nNuova regola attributi: riseleziona tutti i vecchi ZIP per recuperare i valori migliori delle altre fonti.":"");ok=1;
 done:catalog_free(&c);host_rmdir(staging);import_unlock(held);return ok;
 }

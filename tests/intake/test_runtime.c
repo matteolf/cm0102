@@ -32,8 +32,8 @@ static uint32_t allocation=0x1900000u;static int regen_calls,placed,fail_placeme
 static int game_on=1;
 static const char *import_path;
 const char *player_import_pack_path(void){return import_path;}
-static const char *history_path;
-int win_existing_file(const char *p,char *out,size_t n){(void)p;if(!history_path)return 0;snprintf(out,n,"%s",history_path);return 1;}
+static const char *history_path,*english_path;
+int win_existing_file(const char *p,char *out,size_t n){const char *path=!strcmp(p,"eng.lng")?english_path:history_path;if(!path)return 0;snprintf(out,n,"%s",path);return 1;}
 FILE *host_fopen(const char *path,const char *mode){return fopen(path,mode);}
 uint32_t rt_alloc(uint32_t n){uint32_t p=allocation;allocation+=(n+15)&~15u;return p;}
 void rt_free(uint32_t p){(void)p;}
@@ -107,6 +107,9 @@ int main(int argc,char **argv)
 {
  g_mem=calloc(1,0x2000000);assert(g_mem);char path[]="/tmp/bosman-intake-XXXXXX";int fd=mkstemp(path);assert(fd>=0);
  uint8_t rows[5*432],header[24]={0};record(rows,1,"Francesco","Camarda",2008,69,"AC Milan");record(rows+432,2,"Late","July",2008,183,"AC Milan");record(rows+864,3,"Existing","Player",2008,69,"AC Milan");record(rows+1296,4,"Missing","Club",2008,69,"Unmapped FC");record(rows+1728,5,"Failure","Retry",2008,69,"AC Milan");
+ if(argc>1&&!strcmp(argv[1],"--best-start")){
+  uint8_t *r=rows+864; r[352+0x1b]=19;r[352+0x25]=4;r[352+0x2d]=3;r[422]=18;r[424]=2;
+ }
  memcpy(header,"BOSINPK1",8);wr32(header,8,1);wr32(header,12,5);wr32(header,16,432);wr32(header,20,crc(rows,sizeof rows));
  if(argc>1&&!strcmp(argv[1],"--corrupt"))rows[0]^=1;
  FILE *f=fdopen(fd,"wb");assert(f);assert(fwrite(header,1,24,f)==24);assert(fwrite(rows,1,sizeof rows,f)==sizeof rows);fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
@@ -130,6 +133,24 @@ int main(int argc,char **argv)
   for(unsigned i=1;i<4;i++){uint32_t row=table+i*39;for(unsigned j=0;j<8;j++)if(j!=5)assert(rd32(g_mem,row+j*4)==UINT32_MAX);for(unsigned j=32;j<39;j++)assert(!g_mem[row+j]);}
   historical_intake_loaded();assert(stats_created==3&&rd32(g_mem,STATS+0x30)==table);
   unlink(path);free(g_mem);puts("PASS short saved statistics table migrated, original rows/canary preserved, native category creation and idempotence");return 0;
+ }
+ if(argc>1&&!strcmp(argv[1],"--best-start")){
+  assert(historical_intake_prepare("/test-data"));
+  wr32(g_mem,0xae23c8,0x1820000);wr32(g_mem,0xae2370,3);
+  for(unsigned i=0;i<40;i++){uint32_t at=STAFF_BASE+i*110;wr32(g_mem,at+4,UINT32_MAX);wr32(g_mem,at+8,UINT32_MAX);wr32(g_mem,at+0x61,UINT32_MAX);wr32(g_mem,at+0x39,UINT32_MAX);}
+  wr32(g_mem,STAFF_BASE+4,2);wr32(g_mem,STAFF_BASE+8,2);wr32(g_mem,STAFF_BASE+0x61,0);wr32(g_mem,PLAYER_BASE,0);
+  wr16(g_mem,PLAYER_BASE+5,90);wr16(g_mem,PLAYER_BASE+7,190);g_mem[PLAYER_BASE+0x1b]=10;g_mem[PLAYER_BASE+0x25]=12;g_mem[PLAYER_BASE+0x2d]=1;g_mem[STAFF_BASE+0x56]=12;g_mem[STAFF_BASE+0x58]=10;
+  historical_intake_before_id_pass();
+  assert(rd32(g_mem,PLAYER_BASE)==0&&rd16(g_mem,PLAYER_BASE+5)==120&&rd16(g_mem,PLAYER_BASE+7)==190);
+  assert(g_mem[PLAYER_BASE+0x1b]==19&&g_mem[PLAYER_BASE+0x25]==4&&g_mem[PLAYER_BASE+0x2d]==1&&g_mem[STAFF_BASE+0x56]==18&&g_mem[STAFF_BASE+0x58]==2);
+  uint8_t original[70];memcpy(original,g_mem+PLAYER_BASE,70);historical_intake_before_id_pass();assert(!memcmp(original,g_mem+PLAYER_BASE,70));
+  unlink(path);free(g_mem);puts("PASS best starting attributes merge in raw database scale before native conversion, IDs and known stronger values retained");return 0;
+ }
+ if(argc>1&&!strcmp(argv[1],"--localized")){
+  char english[]="/tmp/gold-english-lng-XXXXXX";int efd=mkstemp(english);assert(efd>=0);uint8_t lng[32+79+109]={0};wr32(lng,0,1);wr32(lng,12,1);strcpy((char*)lng+32,"AC Milan");strcpy((char*)lng+32+79,"Italy");assert(write(efd,lng,sizeof lng)==sizeof lng);close(efd);english_path=english;
+  strcpy((char*)g_mem+CLUB+4,"Nome Milan tradotto");strcpy((char*)g_mem+CLUB+56,"Milan locale");strcpy((char*)g_mem+NATION+4,"Italia");
+  assert(historical_intake_prepare(NULL));date(2020,182);historical_intake_new_game();assert(placed==2);
+  unlink(english);unlink(path);free(g_mem);puts("PASS English import club/nation aliases resolve in a localized live game");return 0;
  }
  if(argc>1&&!strcmp(argv[1],"--manual-cache")){
   char folder[]="/tmp/bosman-manual-import-XXXXXX",seasons[256],legacy[320];assert(mkdtemp(folder));

@@ -11,7 +11,7 @@ void historical_attributes_prepare(uint8_t out[70],const uint8_t database[70],co
 {
     memcpy(out,database,70);
     /* Position zeros mean 'does not play there', not an unknown skill. */
-    for(unsigned off=0x1e;off<=0x44;off++){
+    for(unsigned off=0x1b;off<=0x44;off++){
         int value=(int8_t)database[off];
         if(value<1 || value>20){value=resolved[off];if(value<1 || value>20)value=1;}
         if(historical_attribute_relative(off)){

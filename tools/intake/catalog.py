@@ -288,7 +288,8 @@ CREATE TABLE sources(id INTEGER PRIMARY KEY, filename TEXT, root TEXT, name TEXT
 CREATE TABLE observations(source INTEGER, staff_id INTEGER, player_id INTEGER, name_key TEXT,
  first_name TEXT, last_name TEXT, common_name TEXT, birth_date TEXT, birth_year INTEGER, precision TEXT,
  nation TEXT, current_club TEXT, first_club TEXT, club_nation TEXT, first_year INTEGER, club_evidence TEXT,
- raw_day INTEGER, raw_year INTEGER, raw_leap INTEGER, player BLOB, PRIMARY KEY(source,staff_id));
+ raw_day INTEGER, raw_year INTEGER, raw_leap INTEGER, player BLOB, personality BLOB, PRIMARY KEY(source,staff_id));
+CREATE TABLE best_attributes(name_key TEXT PRIMARY KEY, player BLOB, personality BLOB);
 CREATE TABLE players(identity TEXT PRIMARY KEY, name_key TEXT, first_name TEXT, last_name TEXT,
  common_name TEXT, birth_date TEXT, birth_year INTEGER, precision TEXT, eligible_on TEXT,
  nation TEXT, first_club TEXT, club_nation TEXT, first_year INTEGER, club_evidence TEXT,
@@ -339,13 +340,13 @@ def scan(db, meta, source, connection):
                 else:
                     club, nation, evidence = '', '', 'ambiguous_career'
             batch.append((source, i, player, person_key(first,last), first,last,common,born,born_year,precision,
-                db.nations.get(i32(row,0x1a),''),current[0],club,nation,first_year,evidence,day,year,leap,attributes))
+                db.nations.get(i32(row,0x1a),''),current[0],club,nation,first_year,evidence,day,year,leap,attributes,bytes(row[0x56:0x5e])))
         except (ValueError, struct.error) as error:
             bad.append((source,i,str(error)))
         if len(batch) >= 2000:
-            connection.executemany('INSERT INTO observations VALUES('+','.join('?'*20)+')', batch); batch=[]
+            connection.executemany('INSERT INTO observations VALUES('+','.join('?'*21)+')', batch); batch=[]
     if batch:
-        connection.executemany('INSERT INTO observations VALUES('+','.join('?'*20)+')', batch)
+        connection.executemany('INSERT INTO observations VALUES('+','.join('?'*21)+')', batch)
     connection.executemany('INSERT INTO issues VALUES(?,?,?)',bad)
 
 
@@ -373,12 +374,42 @@ def resolve_group(rows):
     return None,'unknown_birth_or_shift',None
 
 
+def best_player(a: bytes, b: bytes) -> bytes:
+    out=bytearray(a)
+    for off in range(5,14,2):
+        x,y=struct.unpack_from('<h',out,off)[0],struct.unpack_from('<h',b,off)[0]
+        rank=lambda v: 175 if v==-2 else 130 if v==-1 else v if 0<v<=200 else 0
+        xr,yr=(rank(x),rank(y)) if off==7 else (x,y)
+        limit=200 if off<=7 else 10000
+        if not 0<xr<=limit and not 0<yr<=limit:struct.pack_into('<h',out,off,0)
+        elif 0<yr<=limit and (not 0<xr<=limit or yr>xr or (off==7 and yr==xr and y>x)):struct.pack_into('<h',out,off,y)
+    for off in range(15,69):
+        x,y=out[off],b[off];minimum=0 if off<27 else 1
+        if not minimum<=y<=20:
+            if not minimum<=x<=20:out[off]=0
+        elif not minimum<=x<=20 or (y<x if off in (0x25,0x2d) else y>x):out[off]=y
+    return bytes(out)
+
+
+def best_personality(a: bytes, b: bytes) -> bytes:
+    out=bytearray(a)
+    for i,(x,y) in enumerate(zip(a,b)):
+        if not 1<=x<=20 and not 1<=y<=20:out[i]=0
+        elif 1<=y<=20 and (not 1<=x<=20 or (y<x if i==2 else y>x)):out[i]=y
+    return bytes(out)
+
+
 def finalize(connection):
     connection.execute('CREATE INDEX observation_names ON observations(name_key,source,staff_id)')
     connection.row_factory=sqlite3.Row
     query='SELECT o.*,s.season,s.snapshot,s.name AS source_name FROM observations o JOIN sources s ON s.id=o.source ORDER BY name_key,(s.snapshot IS NULL),s.snapshot,s.name,staff_id'
     for key, group in itertools.groupby(connection.execute(query),key=lambda r:r['name_key']):
         rows=list(group); chosen,reason,_=resolve_group(rows); example=rows[0]
+        attributes=best_player(example['player'],example['player']);personality=best_personality(example['personality'],example['personality'])
+        for observation in rows[1:]:
+            attributes=best_player(attributes,observation['player'])
+            personality=best_personality(personality,observation['personality'])
+        connection.execute('INSERT INTO best_attributes VALUES(?,?,?)',(key,attributes,personality))
         ready=chosen is not None
         career=[r for r in rows if r['club_evidence'] in ('career_history','ambiguous_career')]
         dated=career or [r for r in rows if r['first_club']]
@@ -537,8 +568,8 @@ def export_runtime(catalog: Path, output: Path) -> dict:
             staged = Path(temp) / 'historical-intake.bin'
             with staged.open('w+b') as stream:
                 stream.write(b'\0' * 24)
-                query = '''SELECT p.*,o.player FROM players p LEFT JOIN observations o
-                           ON o.source=p.source AND o.staff_id=p.staff_id
+                query = '''SELECT p.*,o.player,o.personality FROM players p LEFT JOIN best_attributes o
+                           ON o.name_key=p.name_key
                            WHERE p.status='ready' ORDER BY p.identity'''
                 for person in con.execute(query):
                     try:
@@ -568,7 +599,8 @@ def export_runtime(catalog: Path, output: Path) -> dict:
                                 raise ValueError('missing_' + field)
                             record[offset:offset+len(encoded)] = encoded
                         struct.pack_into('<HHI', record, 188, year, day, flags)
-                        record[352:422] = attributes
+                        record[352:422] = best_player(attributes,attributes)
+                        record[422:430] = best_personality(person['personality'],person['personality'])
                     except (ValueError, UnicodeError) as error:
                         rejected.append({'identity':person['identity'], 'error':str(error)})
                         continue

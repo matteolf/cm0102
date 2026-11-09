@@ -118,6 +118,30 @@ int historical_intake_prepare(const char *dir)
  if(n<0){fprintf(stderr,"recomp: historical intake names: %s\n",error);historical_capacity_prepare(0);return 0;}return 1;
 }
 uint32_t historical_intake_reserve_count(void){return historical_capacity_extra();}
+/* Apply imported database-scale maxima BEFORE CM resolves unknown skills and
+ * encodes CA-relative attributes. This also updates people already in Data. */
+static void merge_starting_attributes(void)
+{
+ Map live={0};uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N);
+ uint32_t first=rd32(g_mem,0xae23f0u),last=rd32(g_mem,0xae23f4u),nf=rd32(g_mem,0xae2398u),nl=rd32(g_mem,0xae239cu);
+ if(!map_init(&live,sn))rt_fatal("starting attribute index: no memory");
+ char key[416];
+ for(uint32_t i=0;i<sn;i++){
+  uint32_t at=staff+i*110,a=rd32(g_mem,at+4),b=rd32(g_mem,at+8),p=rd32(g_mem,at+0x61);
+  if(a>=nf||b>=nl||p>=pn||!string_at(first+a*60)||!string_at(last+b*60))continue;
+  pair_key(key,win_str(first+a*60),win_str(last+b*60));
+  if(!map_put(&live,key,i+1))rt_fatal("starting attribute index: no memory");
+ }
+ unsigned merged=0;
+ for(uint32_t i=0;i<count;i++){
+  const uint8_t *r=pack+i*ROW;pair_key(key,(char*)r+32,(char*)r+84);uint32_t found=map_get(&live,key);
+  if(!found||found==UINT32_MAX)continue;
+  uint32_t at=staff+(found-1)*110,id=rd32(g_mem,at+0x61),p=players+id*70;
+  if(rd32(g_mem,p)!=id)continue;
+  historical_best_player(g_mem+p,r+352);historical_best_personality(g_mem+at+0x56,r+422);merged++;
+ }
+ map_free(&live);fprintf(stderr,"recomp: best imported attributes applied to %u starting players before native initialization\n",merged);
+}
 void historical_intake_before_id_pass(void)
 {
  /* Preferences have their own allocation. At this boundary EVERY database
@@ -139,6 +163,7 @@ void historical_intake_before_id_pass(void)
   if(g_mem[s+0x5f]==6&&rd32(g_mem,s+0x61)==UINT32_MAX&&rd32(g_mem,s+0x39)==UINT32_MAX)
    wr32(g_mem,s+0x65,n+used++);
  }
+ merge_starting_attributes();
  preparing_data=0;
 }
 void historical_intake_after_load(void)
@@ -165,6 +190,34 @@ int historical_intake_reload(void)
  return 1;
 }
 uint32_t historical_intake_generation(void){return generation;}
+/* The UI translates nation and club names. Import catalogues retain the
+ * English database names; use eng.lng and the original club-row mapping to
+ * add aliases without guessing or changing live names. */
+static int english_aliases(uint32_t club,uint32_t nc,uint32_t natclubs,uint32_t nation,uint32_t nn)
+{
+ char path[1600];if(!win_existing_file("eng.lng",path,sizeof path))return 1;
+ FILE *f=host_fopen(path,"rb");if(!f)return 1;uint8_t header[32];
+ if(fread(header,1,32,f)!=32){fclose(f);return 1;}
+ uint32_t c=get32(header),continents=get32(header+4),comps=get32(header+8),nations_count=get32(header+12);
+ uint64_t na=32+(uint64_t)c*79+(uint64_t)continents*186+(uint64_t)comps*83,size=na+(uint64_t)nations_count*109;
+ if(c>100000||continents>2048||comps>100000||nations_count>2048||size>64u*1024u*1024u){fclose(f);return 1;}
+ uint8_t *data=malloc((size_t)size);if(!data){fclose(f);return 0;}memcpy(data,header,32);
+ if(fread(data+32,1,(size_t)size-32,f)!=(size_t)size-32){free(data);fclose(f);return 1;}fclose(f);
+ char key[416];int ok=1;uint32_t mapping=rd32(g_mem,0xae23fcu);
+ for(uint32_t i=0;i<nn&&i<nations_count&&ok;i++){
+  const char *name=(char*)data+na+i*109u;if(!memchr(name,0,51))continue;
+  normalize(key,name);if(*key)ok=map_put(&nations,key,nation+i*290);
+ }
+ for(uint32_t i=0;i<nc-natclubs&&ok;i++){
+  uint32_t at=club+i*581,old=mapping?rd32(g_mem,mapping+i*4):i,np=rd32(g_mem,at+83);
+  if((!mapping&&c!=nc)||old>=c||np<nation||(np-nation)%290||(np-nation)/290>=nations_count)continue;
+  const char *name=(char*)data+32+old*79u,*nation_name=(char*)data+na+(np-nation)/290*109u;
+  if(!memchr(name,0,51)||!memchr(nation_name,0,51))continue;
+  pair_key(key,name,nation_name);ok=map_put(&clubs,key,at);
+  if(ok&&memchr(name+52,0,26)&&name[52]){pair_key(key,name+52,nation_name);ok=map_put(&clubs,key,at);}
+ }
+ free(data);return ok;
+}
 static int build_maps(void)
 {
  uint32_t staff=rd32(g_mem,STAFF),ns=rd32(g_mem,STAFF_N),nc=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u);
@@ -187,7 +240,7 @@ static int build_maps(void)
   pair_key(key,win_str(c+4),win_str(n+4));if(!map_put(&clubs,key,c))return 0;
   if(string_at(c+56)&&*win_str(c+56)){pair_key(key,win_str(c+56),win_str(n+4));if(!map_put(&clubs,key,c))return 0;}
  }
- return intake_ledger_reserve(count)&&club_teams_reserve(count);
+ return english_aliases(club,nc,natclubs,nat,nn)&&intake_ledger_reserve(count)&&club_teams_reserve(count);
 }
 static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
 {Cpu saved=cpu;cpu.ecx=self;uint32_t result=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return result;}
@@ -315,6 +368,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  wr16(g_mem,pdata+5,(unsigned)(ca*scale/100)>0?(unsigned)(ca*scale/100):1);wr16(g_mem,pdata+7,pa);
  for(int off=9;off<=13;off+=2){int rep=(int16_t)rd16(g_mem,pdata+off);if(rep<1)rep=1;if(rep>10000)rep=10000;rep=rep*scale/100;wr16(g_mem,pdata+off,rep?rep:1);}
  wr32(g_mem,s+4,first);wr32(g_mem,s+8,last);wr32(g_mem,s+12,common);date_set(s+16,get16(r+188),birth_day);
+ for(unsigned i=0;i<8;i++)if(r[422+i]>=1&&r[422+i]<=20)g_mem[s+0x56+i]=r[422+i];
  wr16(g_mem,s+0x18,age);wr32(g_mem,s+0x1a,nation);wr32(g_mem,s+0x1e,0);g_mem[s+0x3d]=11;g_mem[s+0x6d]=0;
  call(0x538ec0u,0,1,&s);if(rt_unwinding)return 0;call(0x538bc0u,0,1,&s);if(rt_unwinding)return 0;
  /* No random club placement is suppressed now: request this exact parent club. */

@@ -37,7 +37,7 @@ jobs:
           python tests/training/check_training_coaches.py original/cm0102.exe
           cmake -S . -B build-tests
           cmake --build build-tests --target roster_slots_test dynamic_picker_test roster_screen_test club_teams_ui_test youth_runtime_test youth_matches_test youth_leagues_ui_test expanded_scouts_test under_menu_test starting_players_test options_test historical_load_order_test roster_lifecycle_test manager_teams_test club_teams_test historical_intake_test historical_names_test historical_memory_files_test setup_preset_test player_import_screen_test player_import_reload_test --parallel 2
-          ctest --test-dir build-tests -R '^(roster_slots|dynamic_picker|roster_screen|club_teams_ui|youth_runtime|youth_matches|youth_leagues_ui|expanded_scouts|under_menu|starting_players|options|historical_load_order|historical_load_order_code_off|roster_lifecycle|manager_teams|club_teams|historical_intake_runtime|historical_intake_unwind|historical_intake_catchup|historical_intake_bad_pack|historical_intake_names|historical_memory_files|setup_preset|player_import_screen|player_import_reload)$' --output-on-failure
+          ctest --test-dir build-tests -R '^(roster_slots|dynamic_picker|roster_screen|club_teams_ui|youth_runtime|youth_matches|youth_leagues_ui|expanded_scouts|under_menu|starting_players|options|historical_load_order|historical_load_order_code_off|roster_lifecycle|manager_teams|club_teams|historical_intake_runtime|historical_best_start|historical_localized_intake|historical_intake_unwind|historical_intake_catchup|historical_intake_bad_pack|historical_intake_names|historical_memory_files|setup_preset|player_import_screen|player_import_reload)$' --output-on-failure
       - name: Get SDL2 MinGW development files
         run: |
           curl --fail --location --retry 3 -o sdl2.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-2.32.0/SDL2-devel-2.32.0-mingw.tar.gz
@@ -54,10 +54,11 @@ jobs:
           python tests/recomp/test_dormant_languages.py build-win/recomp/gen build-dormant-languages
           python tests/recomp/test_dormant_shortlists.py build-win/recomp/gen original/cm0102.exe build-dormant-shortlists
           python tests/recomp/test_roster_join.py build-win/recomp/gen original/cm0102.exe build-roster-join
+          python tests/recomp/test_dormant_config_search.py build-win/recomp/gen original/cm0102.exe build-dormant-config
       - name: Create update installer
         run: |
           mkdir -p dist
-          makensis -V3 "-DEXE=$PWD/build-win/cm0102_recomp.exe" "-DOUT_FILE=$PWD/dist/Setup.exe" packaging/windows/roster-update.nsi
+          makensis -V3 "-DSEASON_ZIP=$PWD/downloads/Seasons/3.9.68.zip" "-DEXE=$PWD/build-win/cm0102_recomp.exe" "-DOUT_FILE=$PWD/dist/Setup.exe" packaging/windows/roster-update.nsi
           git rev-parse HEAD > dist/commit.txt
           sha256sum dist/Setup.exe > dist/SHA256SUMS.txt
           cp docs/extended-rosters-build.md dist/README.md
