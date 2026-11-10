@@ -9,6 +9,7 @@ on:
       - 'CMakeLists.txt'
       - 'packaging/windows/**'
       - '.github/workflows/windows-roster-setup.yml'
+      - 'docs/extended-rosters-build.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -58,13 +59,13 @@ jobs:
       - name: Create update installer
         run: |
           mkdir -p dist
-          makensis -V3 "-DSEASON_ZIP=$PWD/downloads/Seasons/3.9.68.zip" "-DEXE=$PWD/build-win/cm0102_recomp.exe" "-DOUT_FILE=$PWD/dist/Setup.exe" packaging/windows/roster-update.nsi
+          makensis -V3 "-DSEASON_ZIP=$PWD/downloads/Seasons/3.9.68.zip" "-DEXE=$PWD/build-win/cm0102_recomp.exe" "-DOUT_FILE=$PWD/dist/Gold-Rose-Attributi-2.0-Setup.exe" packaging/windows/roster-update.nsi
           git rev-parse HEAD > dist/commit.txt
-          sha256sum dist/Setup.exe > dist/SHA256SUMS.txt
+          sha256sum dist/Gold-Rose-Attributi-2.0-Setup.exe > dist/SHA256SUMS.txt
           cp docs/extended-rosters-build.md dist/README.md
       - uses: actions/upload-artifact@v4
         with:
-          name: experimental-roster-setup
+          name: gold-rose-attributi-2.0-setup
           path: dist/
           if-no-files-found: error
           retention-days: 14
