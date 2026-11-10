@@ -8,6 +8,8 @@
 #include "youth_runtime.h"
 #include "youth_settings.h"
 #include "youth_leagues_runtime.h"
+#include "ui_strings.h"
+#include "attribute_trends.h"
 #include <stdlib.h>
 #define S 0xb74450u
 #define MOVE_ID 0x7dc9u
@@ -139,11 +141,30 @@ static void destinations(uint32_t person,uint32_t popup)
     }
 }
 void o_00870700(void);
+static void squad_heading(uint32_t person)
+{
+    uint32_t club=person?rd32(g_mem,person+0x39):0;unsigned assigned;
+    if(!club || !club_team_assigned(rd32(g_mem,club),rd32(g_mem,person),&assigned))return;
+    assigned=club_team_current(rd32(g_mem,club),rd32(g_mem,person),assigned,(int16_t)rd16(g_mem,person+0x18));
+    static uint32_t text;if(!text)text=rt_alloc_zero(640);
+    uint32_t name[]={person,text,192,0};call(0x53dba0u,0,4,name);if(rt_unwinding)return;
+    uint32_t cn[]={club,0,text+192,192,3,1};call(0x542100u,0,6,cn);if(rt_unwinding)return;
+    snprintf(win_str(text+384),256,"%.100s (%.100s - %s)",win_str(text),win_str(text+192),ui_squad_name(assigned));
+    uint32_t d=display();unsigned n=rd16(g_mem,d+0x12e9a0u);
+    for(unsigned i=0;i<n && i<1200;i++){
+        uint32_t w=widget(d,i);const char *label=win_str(w+0x78);
+        if((int32_t)rd32(g_mem,w+0xc)>=(int)rt_screen_h/8 || !strchr(label,'(') || !strstr(label,win_str(text+192)))continue;
+        uint32_t args[]={i,text+384};call(0x801c70u,S,2,args);break;
+    }
+}
 RT_WRAP(00870700, player_actions_profile_build)
 {
+    attribute_trends_begin(0); /* tabs without attributes must not reuse old widget arrows */
     Context marker={0};Context *c=context(),*old=building;building=c?c:&marker;root_popup=NO_POPUP;root_button=NO_POPUP;
     o_00870700();if(rt_unwinding){building=old;return;}
     Cpu result=cpu;uint32_t popup=root_popup,button=root_button;
+    if(!c)squad_heading(slot(0));
+    if(rt_unwinding){building=old;return;}
     if(popup!=NO_POPUP)destinations(slot(0),popup);
     building=old;if(rt_unwinding)return;
     if(c&&popup!=NO_POPUP&&button<1200){

@@ -23,7 +23,7 @@ assert 'L_7a58ba:' in patched
 unemployed=function('007a8050')
 # Verify both patched instructions against the executable independently of the generator.
 cs=Cs(CS_ARCH_X86,CS_MODE_32)
-for pc in (0x7A5806,0x7A594B):
+for pc in (0x7A5806,0x7A594B,0x7A5852):
  i=next(cs.disasm(exe.read(pc,16),pc));assert f'{i.mnemonic} {i.op_str}'==INSNS[pc][0]
 refs=sorted(set(re.findall(r'\bf_([0-9a-f]{8})\(\)',base+unemployed)))
 known=sorted(int(x,16) for x in (root/'tools/recomp/functions.txt').read_text().split())
@@ -53,6 +53,7 @@ base=base.replace('    /* 7a5862:', '    comparisons++;\n    /* 7a5862:')
 patched=patched.replace('    /* 7a5862:', '    comparisons++;\n    /* 7a5862:')
 code=pre+function('005d6250')+unemployed+re.sub(r'void [fo]_007a5790', 'void original',base)+re.sub(r'void [fo]_007a5790','void patched',patched)
 code+='''
+static void indexed(void){historical_retirement_index_begin(cpu.ecx);patched();historical_retirement_index_end();}
 enum {SIZE=0x1000000,STAFF=0x10000,MGR=0x9000,QUEUE=0x400000,META=0x500000,STACK=0xa00000};
 static void init(unsigned n,int variant){
  memset(g_mem,0,SIZE);cpu=(Cpu){.esp=STACK,.ecx=MGR,.ebx=31,.edi=37};fpu=(Fpu){0};
@@ -79,6 +80,22 @@ int main(void){
  for(int v=1;v<=5;v++){
   init(128,v);original();Cpu wanted=cpu;Fpu fp=fpu;unsigned add=added,rng=randoms;memcpy(expected,g_mem,SIZE);
   init(128,v);patched();assert(!memcmp(&cpu,&wanted,sizeof cpu));assert(!memcmp(&fpu,&fp,sizeof fpu));assert(added==add && randoms==rng);assert(!memcmp(g_mem,expected,SIZE));
+ }
+ /* Real named people still trigger quadratic searches after the dormant-row
+  * guard. Cover existing duplicate IDs (first match), absent IDs, appends and
+  * repeated scans without retaining any cache between calls. */
+ for(unsigned trial=0;trial<3;trial++){
+  unsigned count=trial==2?20000:256,queued=count/2;
+  init(count,1);wr32(g_mem,MGR+8,queued);wr32(g_mem,MGR+12,count*2+1);
+  for(unsigned i=0;i<queued;i++)wr32(g_mem,QUEUE+i*26,(i/2)*2);
+  a=clock();patched();double slow=(double)(clock()-a)/CLOCKS_PER_SEC;
+  Cpu wanted=cpu;Fpu fp=fpu;unsigned add=added,rng=randoms;uint64_t searches=comparisons;memcpy(expected,g_mem,SIZE);
+  init(count,1);wr32(g_mem,MGR+8,queued);wr32(g_mem,MGR+12,count*2+1);
+  for(unsigned i=0;i<queued;i++)wr32(g_mem,QUEUE+i*26,(i/2)*2);
+  a=clock();indexed();double fast=(double)(clock()-a)/CLOCKS_PER_SEC;
+  assert(!memcmp(&cpu,&wanted,sizeof cpu));assert(!memcmp(&fpu,&fp,sizeof fpu));
+  assert(added==add && randoms==rng && !comparisons);assert(!memcmp(g_mem,expected,SIZE));
+  printf("Named staff %u: %llu linear comparisons (%.3fs), indexed zero (%.3fs); identical memory/CPU/FPU/RNG\\n",count,(unsigned long long)searches,slow,fast);
  }
  free(expected);free(g_mem);puts("Five non-placeholder variants retain all guest memory, CPU/FPU and RNG calls");
 }

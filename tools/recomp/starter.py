@@ -7,6 +7,15 @@ at every address below. Other Starter Kit options are NOT implemented here.
 """
 
 INSNS = {
+    # Nick's Patcher manageanyteam; checked original eligibility and job menu.
+    0x482A74: ("je 0x482d04", "if (!rt_starter_option(7u) && cc_e(F)) goto L_482d04;"),
+    0x5448AB: ("je 0x5448b2", "if (!rt_starter_option(7u) && cc_e(F)) goto L_5448b2;"),
+    0x482C9E: ("push edi",
+        "if (rt_starter_option(7u)) { esi = R32(esp + 0x1cu); "
+        "eax = esi ? R32(esi + 0xcfu) : 1u; "
+        "SETF(K_RES | SZ4,0,0,eax,0); "
+        "if (eax) goto L_482d04; goto L_482cb8; } "
+        "esp -= 4; W32(esp,edi);"),
     0x524CD2: ("push 0x7d1",
                "t0 = rt_starter_option(1u) ? 0x77d1u : 0x7d1u; esp -= 4; W32(esp, t0);"),
     0x8D1493: ("je 0x8d15a2",

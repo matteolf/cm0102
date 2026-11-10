@@ -23,13 +23,15 @@ target_link_options(cm0102_recomp PRIVATE -static -s "LINKER:--stack,0x10000000"
 target_link_libraries(cm0102_recomp PRIVATE SDL2::SDL2main SDL2::SDL2-static comdlg32)
 
 set(CM0102_GAME_DIR "" CACHE PATH "The folder of the clean files that the Windows installer holds")
+set(CM0102_INTRO_LOGO_RGN "" CACHE FILEPATH "Gold Edition intro logo to install as game/Data/bosman_logo.rgn")
 find_program(MAKENSIS makensis REQUIRED)
 add_custom_target(windows_roster_update
     COMMAND "${CMAKE_COMMAND}"
         "-DMAKENSIS=${MAKENSIS}"
         "-DEXE=$<TARGET_FILE:cm0102_recomp>"
         "-DSEASON_ZIP=${CMAKE_SOURCE_DIR}/downloads/Seasons/3.9.68.zip"
-        "-DOUT_FILE=${CMAKE_BINARY_DIR}/Gold-Roster-Update.exe"
+        "-DINTRO_LOGO_RGN=${CM0102_INTRO_LOGO_RGN}"
+        "-DOUT_FILE=${CMAKE_BINARY_DIR}/Gold-Rose-Attributi-2.0-Setup.exe"
         "-DSCRIPT=${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"
         -P "${CMAKE_CURRENT_LIST_DIR}/run_roster_nsis.cmake"
     DEPENDS cm0102_recomp "${CMAKE_CURRENT_LIST_DIR}/roster-update.nsi"

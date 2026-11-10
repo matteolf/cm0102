@@ -43,6 +43,8 @@ typedef enum {
     OPT_STARTER_JANUARY_EUROPE,
     OPT_STARTER_SEASON_TICKETS,
     OPT_STARTER_YOUTH_OFFERS,
+    OPT_STARTER_MANAGE_ANY_TEAM,
+    OPT_STARTER_FIVE_SUBS,
     OPT_FULLSCREEN,            /* switch, on: use the monitor desktop resolution */
     OPT_THREE_COLUMN_SQUADS,   /* switch, on: three original General squad groups */
     OPT_YOUTH_TEAMS,

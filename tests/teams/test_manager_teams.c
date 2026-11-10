@@ -9,6 +9,7 @@
 #include <stdio.h>
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 const uint32_t rt_site_manager_reserves_item=0x75ebbcu;
+const uint32_t rt_site_manager_first_item=0x75eb41u;
 static unsigned categories=4,created,opened,team_opened,coaches_opened,scouts_opened;
 static int playable=1,managed=1;
 static uint32_t ids[8],heap=0x90000;

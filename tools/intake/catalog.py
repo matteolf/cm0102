@@ -138,13 +138,23 @@ def eligible_on(born: str | None, year: int | None) -> str | None:
         anniversary=dt.date(d.year+12,d.month,min(d.day,calendar.monthrange(d.year+12,d.month)[1]))
     else:
         anniversary=dt.date(year+12,12,31)
-    intake_year=anniversary.year+(anniversary>dt.date(anniversary.year,7,1))
-    return dt.date(intake_year,7,1).isoformat() if intake_year<=9999 else None
+    return anniversary.isoformat()
 
 
-def next_intake(today: dt.date) -> str:
-    year=today.year+(today>dt.date(today.year,7,1))
-    return dt.date(year,7,1).isoformat()
+def intake_window(today: dt.date) -> bool:
+    return today.month == 6 or (today.month == 12 and today.day >= 15) or (today.month == 1 and today.day <= 15)
+
+
+def next_intake(today: dt.date, eligible_on: str | None = None) -> str:
+    if eligible_on and dt.date.fromisoformat(eligible_on) > today:
+        return eligible_on
+    if intake_window(today):
+        return today.isoformat()
+    if today < dt.date(today.year, 6, 1):
+        return dt.date(today.year, 6, 1).isoformat()
+    if today < dt.date(today.year, 12, 15):
+        return dt.date(today.year, 12, 15).isoformat()
+    return dt.date(today.year + 1, 6, 1).isoformat()
 
 
 def age_on(born: str | None, year: int, today: dt.date) -> int:
@@ -161,6 +171,16 @@ def team_for_age(age: int) -> str | None:
         if age < age_limit:
             return 'Under ' + str(age_limit)
     return 'Reserves'
+
+
+def possible_name_variant(a, b) -> bool:
+    if a['name_key'] == b['name_key'] or a['birth_date'] != b['birth_date']:
+        return False
+    if normalized(a['last_name']) != normalized(b['last_name']):
+        return False
+    a_first=set(normalized(a['first_name']).split())
+    b_first=set(normalized(b['first_name']).split())
+    return bool(a_first and b_first and (a_first <= b_first or b_first <= a_first))
 
 
 class Database:
@@ -436,6 +456,20 @@ def finalize(connection):
             example['nation'],first['first_club'],first['club_nation'],first['first_year'],first['club_evidence'],
             example['source'],example['staff_id'],example['player_id'],'ready' if ready else 'review',reason,len(rows)))
     connection.execute('CREATE INDEX players_names ON players(name_key)')
+    connection.row_factory=sqlite3.Row
+    dated=connection.execute(
+        'SELECT identity,name_key,first_name,last_name,birth_date,status,reason FROM players '
+        'WHERE birth_date IS NOT NULL ORDER BY birth_date,last_name,name_key').fetchall()
+    for _, group in itertools.groupby(dated,key=lambda r:(normalized(r['last_name']),r['birth_date'])):
+        rows=list(group)
+        for i,a in enumerate(rows):
+            for b in rows[i+1:]:
+                if possible_name_variant(a,b):
+                    for person in (a,b):
+                        reason=';'.join(filter(None,(person['reason'],'possible_name_variant')))
+                        connection.execute(
+                            "UPDATE players SET status='review',reason=? WHERE identity=?",
+                            (reason,person['identity']))
     connection.row_factory=None
 
 
@@ -482,6 +516,8 @@ def build(folder, output, root=ROOT):
                     'identities':connection.execute('SELECT count(*) FROM players').fetchone()[0],
                     'statuses':dict(connection.execute('SELECT status,count(*) FROM players GROUP BY status')),
                     'review_reasons':dict(connection.execute("SELECT reason,count(*) FROM players WHERE status='review' GROUP BY reason")),
+                    'possible_name_variant_records':connection.execute(
+                        "SELECT count(*) FROM players WHERE reason LIKE '%possible_name_variant%'").fetchone()[0],
                     'invalid_rows':connection.execute('SELECT count(*) FROM issues').fetchone()[0],'failures':failures,
                     'live_game_modified':False}
             connection.execute('INSERT INTO build_info VALUES(?,?)',('report',json.dumps(report,ensure_ascii=False,sort_keys=True)))
@@ -520,13 +556,13 @@ def plan(catalog, existing, date, output, ledger=None):
         if not isinstance(acknowledged,dict) or any(not re.fullmatch('[0-9a-f]{64}',k) or type(v) is not int or v<0 for k,v in acknowledged.items()):
             raise ValueError('Ledger must map 64-character identity IDs to nonnegative live staff IDs')
     con=sqlite3.connect(Path(catalog).resolve().as_uri()+'?mode=ro',uri=True);con.row_factory=sqlite3.Row
-    fields=['identity','first_name','last_name','birth_date','birth_year','eligible_on','intake_on','first_club','club_nation','club_evidence','source_name','staff_id','status','reason','club_id','team']
+    fields=['identity','first_name','last_name','birth_date','birth_year','eligible_on','intake_on','first_club','club_nation','club_evidence','source_name','staff_id','player_id','status','reason','club_id','team']
     counts=collections.Counter()
     try:
         with Path(output).open('w',newline='',encoding='utf-8-sig') as f:
             writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader()
             for p in con.execute('SELECT p.*,s.name source_name FROM players p JOIN sources s ON s.id=p.source ORDER BY p.identity'):
-                r={k:p[k] for k in fields if k in p.keys()};r.update(club_id='',team='',intake_on=max(p['eligible_on'],next_intake(today)) if p['eligible_on'] else '')
+                r={k:p[k] for k in fields if k in p.keys()};r.update(club_id='',team='',intake_on=next_intake(today,p['eligible_on']) if p['eligible_on'] else '')
                 if p['identity'] in acknowledged:
                     r.update(status='already_imported',reason='saved_identity_ledger')
                 elif p['name_key'] in present:
@@ -534,7 +570,8 @@ def plan(catalog, existing, date, output, ledger=None):
                              reason='existing_full_name' if len(present[p['name_key']])==1 and p['status']=='ready' else 'existing_full_name_needs_review')
                 elif p['status']=='ready':
                     if p['eligible_on']>date:r.update(status='not_due',reason='minimum_age_12')
-                    elif (today.month,today.day)!=(7,1):r.update(status='waiting_july',reason='annual_intake_window')
+                    elif today.isoformat()!=p['eligible_on'] and not intake_window(today):
+                        r.update(status='waiting_scheduled_batch',reason='outside_intake_window')
                     else:
                         ids=clubs.get((club_key(p['first_club']),normalized(p['club_nation'])),set())
                         if len(ids)!=1:r.update(status='review',reason='missing_or_ambiguous_club_in_current_game')
@@ -647,7 +684,28 @@ def main(argv=None):
         if args.command=='export':print(json.dumps(export_runtime(args.catalog,args.output),indent=2));return 0
         if args.command=='prepare':print(json.dumps(prepare_runtime(args.seasons,args.output),indent=2));return 0
         con=sqlite3.connect(args.catalog.resolve().as_uri()+'?mode=ro',uri=True);con.row_factory=sqlite3.Row
-        try:print(json.dumps([dict(r) for r in con.execute('SELECT p.*,s.name source_name FROM players p JOIN sources s ON s.id=p.source WHERE name_key=?',(person_key(args.first,args.last),))],ensure_ascii=False,indent=2))
+        try:
+            people=[]
+            for row in con.execute('SELECT p.*,s.name source_name FROM players p JOIN sources s ON s.id=p.source WHERE name_key=?',(person_key(args.first,args.last),)):
+                person=dict(row)
+                observation_query=(
+                    'SELECT s.name source_name,s.snapshot,o.staff_id,o.player_id,o.first_name,o.last_name,o.common_name,'
+                    'o.birth_date,o.birth_year,o.precision,o.nation,o.current_club,o.first_club '
+                    'FROM observations o JOIN sources s ON s.id=o.source WHERE o.name_key=? ORDER BY s.snapshot,s.name,o.staff_id')
+                person['observations']=[dict(o) for o in con.execute(observation_query,(person['name_key'],))]
+                candidates=con.execute(
+                    'SELECT identity,name_key,first_name,last_name,birth_date,status,reason FROM players '
+                    'WHERE birth_date=? ORDER BY name_key',
+                    (person['birth_date'],))
+                variants=[]
+                for other in candidates:
+                    if possible_name_variant(person,other):
+                        variant=dict(other)
+                        variant['observations']=[dict(o) for o in con.execute(observation_query,(variant['name_key'],))]
+                        variants.append(variant)
+                person['possible_name_variants']=variants
+                people.append(person)
+            print(json.dumps(people,ensure_ascii=False,indent=2))
         finally:con.close()
         return 0
     except (ValueError,OSError,sqlite3.Error) as error:

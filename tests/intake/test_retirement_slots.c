@@ -22,5 +22,23 @@ int main(void){
  assert(historical_retirements_prune(manager)==3);assert(rd32(g_mem,manager+8)==5 && rd32(g_mem,manager+12)==20 && rd32(g_mem,manager+4)==list);
  assert(!memcmp(keep,g_mem+list,sizeof keep));assert(!historical_retirements_prune(manager));
  wr32(g_mem,manager+8,21);assert(!historical_retirements_prune(manager));assert(rd32(g_mem,manager+8)==21);
- free(g_mem);puts("Retirement repair: reserved-only predicate, canonical identities, stable real records, preserved allocation and idempotence passed");
+ wr32(g_mem,manager+8,5);
+ assert(historical_retirement_index_find(manager,1)==-1);
+ historical_retirement_index_begin(manager);
+ for(unsigned i=1;i<=5;i++)assert(historical_retirement_index_find(manager,i)==(int)i-1);
+ assert(historical_retirement_index_find(manager,0)==5);
+ /* Relocation preserves row indexes, and new records are indexed once. */
+ memcpy(g_mem+0x40000,g_mem+list,5*26);wr32(g_mem,manager+4,0x40000);
+ wr32(g_mem,0x40000+5*26,1);wr32(g_mem,0x40000+6*26,0);wr32(g_mem,manager+8,7);
+ assert(historical_retirement_index_find(manager,1)==0);
+ assert(historical_retirement_index_find(manager,0)==6);
+ assert(historical_retirement_index_find(manager,7)==7);
+ assert(historical_retirement_index_find(manager,99)==-1);
+ assert(historical_retirement_index_find(manager+16,1)==-1);
+ wr32(g_mem,manager+8,1);assert(historical_retirement_index_find(manager,1)==-1);
+ historical_retirement_index_end();historical_retirement_index_begin(manager);
+ assert(historical_retirement_index_find(manager,1)==0);
+ wr32(g_mem,manager+8,21);assert(historical_retirement_index_find(manager,1)==-1);
+ historical_retirement_index_end();
+ free(g_mem);puts("Retirement repair and index: stable records, relocation, appends, first duplicate, invalid data and scan lifetime passed");
 }
