@@ -7,14 +7,22 @@
 #include "scout_assignments.h"
 #include "youth_settings.h"
 #include "youth_leagues_runtime.h"
+#include "ui_strings.h"
 extern const uint32_t rt_site_manager_reserves_item;
+extern const uint32_t rt_site_manager_first_item;
 #define UNDER_ID 0x7d90u
 #define COACH_ID 0x7d96u
 #define SCOUT_ID 0x7d98u
 static uint32_t item_args[18],item_display;
+static uint32_t squad_labels[2][2];
 int manager_teams_widget_before(void)
 {
-    if(rd32(g_mem,cpu.esp)!=rt_site_manager_reserves_item)return 0;
+    uint32_t ret=rd32(g_mem,cpu.esp);
+    if(ret!=rt_site_manager_reserves_item && ret!=rt_site_manager_first_item)return 0;
+    unsigned team=ret==rt_site_manager_first_item?CLUB_FIRST:CLUB_RESERVES,language=rd32(g_mem,0x9eb2dcu)==4;
+    if(!squad_labels[language][team])squad_labels[language][team]=rt_alloc_str(ui_squad_name(team));
+    wr32(g_mem,cpu.esp+4+13*4,squad_labels[language][team]);
+    if(team==CLUB_FIRST)return 0;
     for(unsigned i=0;i<18;i++)item_args[i]=rt_arg(i);
     item_display=cpu.ecx;
     return 1;
@@ -32,10 +40,10 @@ void manager_teams_widget_after(void)
         cpu.ecx=item_display;rt_callback(0x55f990u,18,args);rt_free(args[13]);
         if(rt_unwinding)return;
     }
-    args[13]=rt_alloc_str("Coach assignments");args[15]=COACH_ID;args[16]=club;
+    args[13]=rt_alloc_str(ui_text("Coach assignments","Assegnazioni preparatori"));args[15]=COACH_ID;args[16]=club;
     cpu.ecx=item_display;rt_callback(0x55f990u,18,args);rt_free(args[13]);
     if(rt_unwinding)return;
-    args[13]=rt_alloc_str("Scout assignments");args[15]=SCOUT_ID;args[16]=club;
+    args[13]=rt_alloc_str(ui_text("Scout assignments","Assegnazioni osservatori"));args[15]=SCOUT_ID;args[16]=club;
     cpu.ecx=item_display;rt_callback(0x55f990u,18,args);rt_free(args[13]);
     if(!rt_unwinding)cpu=saved;
 }

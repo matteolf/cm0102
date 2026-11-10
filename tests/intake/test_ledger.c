@@ -24,23 +24,32 @@ int main(void)
  identity(id,10001);assert(!intake_ledger_record(id,UINT32_MAX));
  memset(id,0,32);assert(!intake_ledger_record(id,1));
  assert(!intake_ledger_reserve(UINT32_MAX));
+ intake_ledger_backfill_start();
+ assert(intake_ledger_backfill_take(&staff)&&staff==0);
+ intake_ledger_backfill_complete();
+ assert(intake_ledger_backfill_take(&staff)&&staff==1);
  uint32_t n=intake_ledger_tail_size();uint8_t *data=malloc(n+13),*out=malloc(n),*copy=malloc(n);assert(data && out && copy);
  memset(data,0xa7,n+13);intake_ledger_tail_write(data);for(unsigned i=0;i<13;i++)assert(data[n+i]==0xa7);
  assert(intake_ledger_tail_split(data,n,&base) && base==0);
  intake_ledger_reset();assert(intake_ledger_tail_read(data,n,base) && intake_ledger_count()==10000);
+ assert(intake_ledger_backfill_take(&staff)&&staff==1);
  intake_ledger_tail_write(out);assert(!memcmp(data,out,n));
+ intake_ledger_backfill_complete();
  /* A recycled staff slot does not erase a historical identity. */
  identity(id,10001);assert(intake_ledger_record(id,12));identity(id,13);assert(intake_ledger_find(id,&staff) && staff==12);
  intake_ledger_reset();assert(intake_ledger_tail_read(data,n,0));
  memcpy(copy,data,n);copy[20]^=1;assert(!intake_ledger_tail_split(copy,n,&base));
  memcpy(copy,data,n);put32(copy+n-16,UINT32_MAX);assert(!intake_ledger_tail_split(copy,n,&base));
- memcpy(copy,data,n);put32(copy,2);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
+ memcpy(copy,data,n);put32(copy,3);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
  memcpy(copy,data,n);put32(copy+4,10001);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
- memcpy(copy,data,n);memcpy(copy+8+36,copy+8,32);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
- memcpy(copy,data,n);put32(copy+40,UINT32_MAX);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
- memcpy(copy,data,n);memset(copy+8,0,32);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
+ memcpy(copy,data,n);memcpy(copy+20+36,copy+20,32);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
+ memcpy(copy,data,n);put32(copy+52,UINT32_MAX);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
+ memcpy(copy,data,n);memset(copy+20,0,32);resign(copy,n);assert(!intake_ledger_tail_read(copy,n,0));
  assert(intake_ledger_count()==10000); /* failed parse is transactional */
- uint8_t legacy[24]={0};assert(intake_ledger_tail_split(legacy,sizeof legacy,&base) && base==sizeof legacy);
+ uint8_t legacy[24]={0};put32(legacy,1);put32(legacy+8,8);memcpy(legacy+16,"BOSINTAK",8);resign(legacy,sizeof legacy);
+ assert(intake_ledger_tail_split(legacy,sizeof legacy,&base) && base==0);
  assert(intake_ledger_tail_read(legacy,sizeof legacy,base) && !intake_ledger_count());
+ intake_ledger_backfill_start();
+ assert(intake_ledger_backfill_take(&staff)&&staff==0);
  free(data);free(out);free(copy);intake_ledger_reset();puts("PASS: historical intake ledger");return 0;
 }

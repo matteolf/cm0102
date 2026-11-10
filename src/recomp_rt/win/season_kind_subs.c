@@ -28,6 +28,7 @@
 #include "season_change.h"
 #include "season_rules.h"
 #include "season_subs_rule.h"
+#include "options.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -92,6 +93,9 @@ static int lookup(const char *file, int season, int *used, int *bench)
 /* The competition's own fields, before the original packs them into a fixture. */
 static void apply(uint32_t comp)
 {
+    if(readable(comp) && options_bool(OPT_STARTER_FIVE_SUBS)){
+        wr8(g_mem,comp+COMP_NAMED,9);wr8(g_mem,comp+COMP_USED,5);return;
+    }
     if (!active() || !readable(comp)) return;
     const char *file = season_change_file(comp);
     if (!strcmp(file, "?")) return;
@@ -142,6 +146,9 @@ RT_WRAP(005ea3d0, gre_cup_set_fixture_subs)
 {
     uint32_t comp = cpu.ecx, fixture = rd32(g_mem, cpu.esp + 4);
     o_005ea3d0();
+    if(!rt_unwinding && readable(fixture) && options_bool(OPT_STARTER_FIVE_SUBS)){
+        wr16(g_mem,fixture+0x4d,(rd16(g_mem,fixture+0x4d)&0xff00u)|0x59u);return;
+    }
     if (rt_unwinding || !active() || !readable(comp) || !readable(fixture)) return;
     const char *file = season_change_file(comp);
     int used = 0, bench = 0;

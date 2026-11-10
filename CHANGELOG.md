@@ -2,6 +2,14 @@
 
 CM 01/02 Gold Edition uses semantic versioning. A patch release (0.1.1) fixes bugs. A minor release (0.2.0) adds features. A major release (1.0.0 and later) can break saved games or settings. Releases below 1.0.0 are test releases.
 
+## 2.0.0 — Gold Edition
+
+- Historical intake now processes the first backfill in 30 resumable daily batches, then checks the scheduled June and December–January windows. New players enter on their twelfth birthday; no per-player intake date is stored.
+- Each intake batch writes a dedicated `historical-intake.log` in the configured save folder, with player identity, names, birth date, club/nation mapping, outcome and reason when a player is not added.
+- Players introduced by historical intake receive a two-year contract from the intake date.
+- The update installer restores the Gold Edition intro logo instead of leaving the Bosman Edition logo in place.
+- Includes the Rose/attribute update and the roster, youth-team, substitute and original-game fixes from the supplied source update.
+
 ## Unreleased — Gold Edition 1.0 updates
 
 - Under categories have direct links in the squad selector and Assistant, including empty squads; disabled categories and non-playable clubs are explained in Club teams.
@@ -10,7 +18,7 @@ CM 01/02 Gold Edition uses semantic versioning. A patch release (0.1.1) fixes bu
 
 - Setup Game has an **Importa giocatori** action with multiple ZIP selection. Imported historical identities are merged into a persistent local catalogue; ordinary builds, installers and startup no longer activate a distributed historical pack automatically.
 - Import validates and saves a complete generation before replacing its manifest. Repeated archives are skipped; new games reload any retained pre-import database tables. Installed database signatures have a persistent, invalidated cache.
-- Under-12 player records are hidden from club/youth lists, search, profiles and selection until their twelfth birthday. Imported people still enter at the eligible July intake.
+- Under-12 player records are hidden from club/youth lists, search, profiles and selection until their twelfth birthday. Imported people now enter on that birthday.
 - New-game construction caches extended rosters even while original contract indices are being initialized. Completed games return to strict contract validation, including loan-parent membership.
 
 

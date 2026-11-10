@@ -108,6 +108,7 @@ RT_WRAP(005ee590, widget_draw)
         hashed[i] = 1;
     }
     views_widget_drawn(drawn_widget);
+    {extern void attribute_trends_draw(uint32_t);attribute_trends_draw(drawn_widget);}
     drawn_widget = outer;
 }
 

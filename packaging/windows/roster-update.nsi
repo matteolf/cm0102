@@ -5,6 +5,9 @@
 !ifndef OUT_FILE
   !error "Give OUT_FILE"
 !endif
+!ifndef INTRO_LOGO_RGN
+  !error "Give INTRO_LOGO_RGN"
+!endif
 ; ZIPs are imported manually from the start screen and stored in the user database.
 Unicode true
 SetCompressor /SOLID lzma
@@ -14,7 +17,7 @@ ManifestDPIAware true
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !define LEGACY_PROGRAM "CM 01-02 Bosman Edition.exe"
-Name "Gold Edition - Squad and startup update"
+Name "Gold Edition 2.0 - Aggiornamento rose e attributi"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
@@ -52,7 +55,7 @@ Function CheckInstallation
     Abort
   ${EndIf}
 FunctionEnd
-Section "Experimental roster update"
+Section "Gold Edition update"
   Call CheckInstallation
   SetOutPath "$INSTDIR"
   ClearErrors
@@ -66,6 +69,8 @@ Section "Experimental roster update"
     Abort
   ${EndIf}
   File "/oname=${PROGRAM}" "${EXE}"
+  SetOutPath "$INSTDIR\game\Data"
+  File "/oname=bosman_logo.rgn" "${INTRO_LOGO_RGN}"
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"

@@ -87,16 +87,20 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(catalog.birthday(174,1981,0,6),('1987-06-24',1987,'day'))
         self.assertEqual(catalog.birthday(59,1984,1,6)[0],'1990-02-28')
         self.assertEqual(catalog.birthday(0,1981,0,6),(None,1987,'year_only'))
-        self.assertEqual(catalog.eligible_on(None,1987),'2000-07-01')
+        self.assertEqual(catalog.eligible_on(None,1987),'1999-12-31')
         self.assertIsNone(catalog.eligible_on(None,None))
 
         self.assertEqual(catalog.age_on('2088-02-29',2088,dt.date(2100,2,28)),12)
-        self.assertEqual(catalog.eligible_on('2008-03-10',2008),'2020-07-01')
-        self.assertEqual(catalog.team_for_age(catalog.age_on('2008-03-10',2008,dt.date(2020,7,1))),'Under 14')
-        self.assertEqual(catalog.team_for_age(catalog.age_on('2008-03-10',2008,dt.date(2022,7,1))),'Under 16')
-        self.assertEqual(catalog.eligible_on('2008-07-02',2008),'2021-07-01')
+        self.assertEqual(catalog.eligible_on('2008-03-10',2008),'2020-03-10')
+        self.assertEqual(catalog.team_for_age(catalog.age_on('2008-03-10',2008,dt.date(2020,3,10))),'Under 14')
+        self.assertEqual(catalog.team_for_age(catalog.age_on('2008-03-10',2008,dt.date(2022,3,10))),'Under 16')
+        self.assertEqual(catalog.eligible_on('2008-07-02',2008),'2020-07-02')
         self.assertEqual(catalog.eligible_on('2008-07-01',2008),'2020-07-01')
         self.assertEqual(catalog.person_key("Jean-Pierre","O’Neil"),catalog.person_key('Jean Pierre','ONeil'))
+        self.assertEqual(catalog.next_intake(dt.date(2001,8,1),'2001-08-15'),'2001-08-15')
+        self.assertEqual(catalog.next_intake(dt.date(2001,8,1),'1999-06-24'),'2001-12-15')
+        self.assertTrue(catalog.intake_window(dt.date(2002,1,15)))
+        self.assertFalse(catalog.intake_window(dt.date(2002,1,16)))
         for age,team in [(11,None),(12,'Under 14'),(14,'Under 16'),(16,'Under 18'),(18,'Under 20'),(20,'Reserves')]:self.assertEqual(catalog.team_for_age(age),team)
     def test_additional_import_sources(self):
         sources=catalog.metadata()
@@ -117,23 +121,23 @@ class CatalogTests(unittest.TestCase):
         shutil.copy(a,self.seasons/'Copy.ZIP')
         out,report=self.build();self.assertEqual((report['archives_found'],report['databases_scanned'],report['duplicate_databases']),(4,3,1))
         c=sqlite3.connect(out);c.row_factory=sqlite3.Row;p=c.execute('select * from players').fetchone()
-        self.assertEqual(p['observations'],3);self.assertEqual(p['birth_date'],'1987-06-24');self.assertEqual(p['eligible_on'],'1999-07-01')
+        self.assertEqual(p['observations'],3);self.assertEqual(p['birth_date'],'1987-06-24');self.assertEqual(p['eligible_on'],'1999-06-24')
         self.assertEqual((p['first_club'],p['first_year']),('F.C. Barcelona',2002));self.assertEqual(p['status'],'ready')
         raw=c.execute('select player from observations where source=? and staff_id=?',(p['source'],p['staff_id'])).fetchone()[0];self.assertEqual(raw[20],10);c.close()
         original=a.read_bytes();baseline=self.baseline();plan=self.root/'plan.csv'
-        result=catalog.plan(out,baseline,'2001-07-01',plan);self.assertEqual(result,{'due':1})
+        result=catalog.plan(out,baseline,'2001-06-30',plan);self.assertEqual(result,{'due':1})
         with plan.open(encoding='utf-8-sig') as f:rows=list(__import__('csv').DictReader(f))
         self.assertEqual((rows[0]['club_id'],rows[0]['team']),('0','Under 16'))
         self.assertEqual(original,a.read_bytes())
         # Planning never marks an import. A verified external ledger suppresses it.
-        self.assertEqual(catalog.plan(out,baseline,'2001-07-01',plan),result)
-        self.assertEqual(catalog.plan(out,baseline,'2001-08-01',plan),{'waiting_july':1})
+        self.assertEqual(catalog.plan(out,baseline,'2001-06-30',plan),result)
+        self.assertEqual(catalog.plan(out,baseline,'2001-08-01',plan),{'waiting_scheduled_batch':1})
         ledger=self.root/'ledger.json';ledger.write_text(json.dumps({rows[0]['identity']:123}))
-        self.assertEqual(catalog.plan(out,baseline,'2001-07-01',plan,ledger),{'already_imported':1})
+        self.assertEqual(catalog.plan(out,baseline,'2001-06-30',plan,ledger),{'already_imported':1})
         (baseline/'staff.dat').write_bytes(database([{'first':'LIONEL','last':'MESSI','year':1987}],club_name='FC Barcelona')['staff.dat'])
         # Replace all tables consistently for a valid existing database.
         self.baseline([{'first':'LIONEL','last':'MESSI','year':1987}])
-        self.assertEqual(catalog.plan(out,baseline,'2001-07-01',plan),{'already_present':1})
+        self.assertEqual(catalog.plan(out,baseline,'2001-06-30',plan),{'already_present':1})
     def test_month_order_transfers_and_original_format_one(self):
         self.add('November 2007',[{'first':'One','last':'Player','year':1981,'club':0,'history':[(1996,0)]}],2007,6,fmt=1)
         self.add('February 2008',[{'first':'One','last':'Player','year':1981,'club':1,'history':[(1996,0)]}],2007,6)
@@ -144,8 +148,31 @@ class CatalogTests(unittest.TestCase):
         self.add('November 2007',[{'first':'John','last':'Smith','year':1982}],2007,6)
         out,report=self.build();self.assertEqual(report['review_reasons']['homonymous_name'],1);self.assertEqual(report['review_reasons']['conflicting_birth_dates'],1)
         c=sqlite3.connect(out);self.assertEqual(c.execute("select status from players where name_key='no|date'").fetchone()[0],'review');c.close()
-        result=catalog.plan(out,self.baseline(),'2003-06-30',self.root/'p.csv');self.assertEqual(result['not_due'],1)
-        result=catalog.plan(out,self.root/'Data','2003-07-01',self.root/'p.csv');self.assertEqual(result['due'],1)
+        result=catalog.plan(out,self.baseline(),'2001-06-30',self.root/'p.csv');self.assertEqual(result['not_due'],1)
+        result=catalog.plan(out,self.root/'Data','2003-06-30',self.root/'p.csv');self.assertEqual(result['due'],1)
+    def test_middle_name_variants_are_quarantined_with_source_ids_preserved(self):
+        self.add('October 2003',[
+            {'first':'Lionel','last':'Messi','year':1987,'day':174},
+            {'first':'Lionel Andres','last':'Messi','year':1987,'day':174},
+        ],2003)
+        out,report=self.build();c=sqlite3.connect(out);c.row_factory=sqlite3.Row
+        try:
+            people=c.execute('SELECT name_key,status,reason,source,staff_id,player_id FROM players ORDER BY name_key').fetchall()
+            self.assertEqual(len(people),2)
+            self.assertTrue(all(p['status']=='review' and 'possible_name_variant' in p['reason'] for p in people))
+            observations=c.execute(
+                'SELECT name_key,staff_id,player_id FROM observations ORDER BY name_key').fetchall()
+            self.assertEqual([(o['staff_id'],o['player_id']) for o in observations],[(1,1),(0,0)])
+            self.assertEqual(report['possible_name_variant_records'],2)
+            output=io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(catalog.main(['inspect','--catalog',str(out),'--first','Lionel','--last','Messi']),0)
+            inspected=json.loads(output.getvalue())
+            self.assertEqual(len(inspected),1)
+            self.assertEqual(inspected[0]['possible_name_variants'][0]['first_name'],'Lionel Andres')
+            self.assertEqual([(o['staff_id'],o['player_id']) for o in inspected[0]['observations']],[(0,0)])
+        finally:
+            c.close()
     def test_career_club_wins_and_missing_career_uses_earliest_current_club(self):
         self.add('October 2003',[{'first':'Career','last':'Player','year':1987,'club':1},
                                 {'first':'Unknown','last':'Club','year':1987}],2003)
@@ -154,7 +181,7 @@ class CatalogTests(unittest.TestCase):
         out,_=self.build();c=sqlite3.connect(out)
         self.assertEqual(c.execute("select first_club,club_evidence,status from players where name_key='career|player'").fetchone(),('F.C. Barcelona','career_history','ready'))
         self.assertEqual(c.execute("select first_club,status,reason from players where name_key='unknown|club'").fetchone(),('F.C. Barcelona','ready','current_club_fallback'))
-        self.assertEqual(c.execute("select birth_date,eligible_on from players where name_key='unknown|club'").fetchone(),('1987-06-24','1999-07-01'));c.close()
+        self.assertEqual(c.execute("select birth_date,eligible_on from players where name_key='unknown|club'").fetchone(),('1987-06-24','1999-06-24'));c.close()
     def test_ambiguous_earliest_career_is_not_replaced_by_a_later_club(self):
         self.add('October 2003',[{'first':'Career','last':'Clash','year':1987,'history':[(2002,0),(2002,1)]}],2003)
         self.add('November 2007',[{'first':'Career','last':'Clash','year':1981,'history':[(1997,1)]}],2007,6)

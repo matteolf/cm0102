@@ -58,9 +58,11 @@ Each feature is a line in `settings.txt` in the save folder and can be switched 
 
 Saved games are in `~/Library/Application Support/cm0102` on a Mac, `%APPDATA%\cm0102` on Windows and `~/.local/share/cm0102` on Linux. A new version does not touch them. The Open folder button on Load Game opens this folder, and so does the one on the Save folder row of the Gold Edition Options box, which also shows its full path.
 
+To share Windows saves between computers, choose the same network folder in **Gold Edition Options > Game > Save folder** on each computer. That setting is stored locally in `%APPDATA%\cm0102\settings.txt`, not beside the saves, so another computer will not discover the share automatically. Prefer the network share's UNC path (for example, `\\server\share\cm0102`) over a mapped drive letter that may differ between computers. Changing the folder does not move saves already stored elsewhere.
+
 ## Roadmap
 
-The current release is **1.0.0**, the first stable release of the Gold Edition. It includes the season selection and changing-rules features described below, along with the fixes and improvements from 0.6.1.
+The planned **2.0.0** update adds the revised historical-player intake, roster and attribute improvements.
 
 The 0.6.0 release added Choose Season: any season from 2001/02 to 2025/26 with its own squads, leagues, cups and rules, and rules that change each July in a long game. The [test report](docs/release/0.6.0-test-report.md) says how it was tested.
 

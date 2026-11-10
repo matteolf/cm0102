@@ -25,6 +25,8 @@
 #include "win.h"
 #include "options.h"
 #include "groups_layout.h"
+#include "ui_strings.h"
+#include "attribute_trends.h"
 
 #include <string.h>
 
@@ -57,6 +59,7 @@ static struct {
     uint32_t distribution_count; /* includes the Patcher's unrendered padding cell */
     int blank_value;             /* the next value label of the profile gets an empty text */
 } groups = {0, 0, 0, TABLE + VALUE, CELLS, CELLS, 0};
+static char attribute_names[32][100];
 
 static uint32_t call_cdecl(uint32_t fn, int n, const uint32_t *args)
 {
@@ -101,7 +104,7 @@ static void hidden_cell(uint32_t to, int k, uint32_t viewer, uint32_t staff)
 {
     uint32_t data = rd32(g_mem, staff + 0x61);
     memset(g_mem + to, 0, CELL);
-    win_put_str(to, groups_hidden_name(k), VALUE - 1);
+    win_put_str(to, ui_attribute_label(groups_hidden_name(k)), VALUE - 1);
     uint32_t known[3] = {viewer, staff, k == CELL_ONE_ON_ONES ? 32u : 33u};
     uint8_t value;
     if (!data) value = 0;
@@ -118,7 +121,7 @@ static void hidden_cell(uint32_t to, int k, uint32_t viewer, uint32_t staff)
 static void patcher_cell(uint32_t to, int k, uint32_t staff)
 {
     memset(g_mem + to, 0, CELL);
-    win_put_str(to, groups_hidden_name(k), VALUE - 1);
+    win_put_str(to, ui_attribute_label(groups_hidden_name(k)), VALUE - 1);
     uint32_t data = staff ? rd32(g_mem, staff + 0x61) : 0;
     uint32_t source = data, offset = 0, rating = 0;
     switch (k) {
@@ -151,6 +154,14 @@ static void patcher_cell(uint32_t to, int k, uint32_t staff)
  * (0x87a74a..0x87a754, one push deeper). Returns the count of cells. */
 uint32_t rt_groups_cells(uint32_t esp)
 {
+    uint32_t staff_for_trends=rd32(g_mem,esp+0x20);
+    attribute_trends_begin(staff_for_trends);
+    uint32_t saved_stack=cpu.esp;cpu.esp=esp-64;
+    for(unsigned k=1;k<=31 && !rt_unwinding;k++){
+        uint32_t a[]={k,SCRATCH,100,0};call_cdecl(ATTRIBUTE_NAME,4,a);
+        snprintf(attribute_names[k],100,"%s",win_str(SCRATCH));
+    }
+    cpu.esp=saved_stack;
     groups.first = TABLE + VALUE;
     groups.count = CELLS;
     groups.distribution_count = CELLS;
@@ -190,7 +201,7 @@ uint32_t rt_groups_cells(uint32_t esp)
                 const char *h = groups_heading(k);
                 memset(g_mem + to, 0, CELL);
                 wr8(g_mem, to, MARK);
-                if (h) win_put_str(to + 1, h, VALUE - 2);
+                if (h) win_put_str(to + 1, ui_attribute_label(h), VALUE - 2);
             }
         groups.first = groups.table + VALUE;
         groups.count = columns * GROUP_ROWS;
@@ -240,6 +251,9 @@ void groups_label_before(void)
     if (ret == rt_site_profile_name) {
         uint32_t m = text;   /* the build prints the name as "  %s" (format 0x987ff0) */
         while (m && rd8(g_mem, m) == ' ') m++;
+        unsigned k=0;
+        if(m)for(unsigned i=1;i<=31;i++)if(!strcmp(win_str(m),attribute_names[i])){k=i;break;}
+        attribute_trends_select(k);
         groups.blank_value = m && rd8(g_mem, m) == MARK;
         if (groups.blank_value) {
             memmove(g_mem + m, g_mem + m + 1, strlen(win_str(m + 1)) + 1);
@@ -248,5 +262,6 @@ void groups_label_before(void)
     } else if (ret == rt_site_profile_value && groups.blank_value) {
         if (text) wr8(g_mem, text, 0);
         groups.blank_value = 0;
+        attribute_trends_select(0);
     }
 }

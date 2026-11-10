@@ -53,7 +53,7 @@ static void prune(uint32_t manager)
 }
 void o_007a5790(void);
 RT_WRAP(007a5790, diagnostic_retirement_scan)
-{uint32_t manager=cpu.ecx;uint64_t t=begin("original retirement scan");prune(manager);o_007a5790();end("original retirement scan",t);}
+{uint32_t manager=cpu.ecx;uint64_t t=begin("original retirement scan");prune(manager);historical_retirement_index_begin(manager);o_007a5790();historical_retirement_index_end();end("original retirement scan",t);}
 void o_007a59e0(void);
 RT_WRAP(007a59e0, diagnostic_retirement_process)
 {uint32_t manager=cpu.ecx;uint64_t t=begin("original retirement processing");prune(manager);o_007a59e0();end("original retirement processing",t);}

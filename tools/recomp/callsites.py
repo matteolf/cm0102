@@ -16,6 +16,7 @@ CALL_SITES = {
     "profile_background": (0x55F436, 0x5E3FD0),
     "youth_club_tabs": (0x455243, 0x5ED780),
     "manager_reserves_item": (0x75EBB7, 0x55F990),
+    "manager_first_item": (0x75EB3C, 0x55F990),
     # Attribute colours (#19): the label create 0x804100 of an attribute number.
     "profile_value": (0x87AC15, 0x804100),       # player profile, every value cell (0x87a510)
     "squad_attribute": (0x45C7CA, 0x804100),     # squad list, View Attributes (0x456900)

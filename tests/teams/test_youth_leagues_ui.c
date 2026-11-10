@@ -32,7 +32,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
  case 0x7ff270:assert(a[0]<20);slots[a[0]]=a[1];return 1;
  case 0x55f990:assert(n==18 && a[0]==1 && a[7]==0x30 && !a[15]);return 1;
  case 0x55fba0:assert(n==11);if(a[6]>1)assert(a[6]==20 && a[3]==475 && a[8]==1);return 1;
- case 0x8040a0:assert(n==11 && (a[9]==0x7d75 || a[9]==0x7d8b));if(a[9]==0x7d8b)play_value=a[10];buttons++;return 1;
+ case 0x8040a0:assert(n==11 && (a[9]==0x7d75 || a[9]==0x7d8b || a[9]==0x7d5));if(a[9]==0x7d5){if(!strncmp(win_str(a[8]),"Club ",5))names++;return 1;}if(a[9]==0x7d8b)play_value=a[10];buttons++;return 1;
  case 0x804100:assert(n==9);if(win_str(a[8])[2]=='/')dates++;else if(!strncmp(win_str(a[8]),"Club ",5))names++;return 1;
  case 0x542100:assert(n==6);snprintf(win_str(a[2]),a[3],"Club %u",rd32(g_mem,a[0]));return 1;
  default:fprintf(stderr,"unexpected callback %x\n",fn);abort();

@@ -293,6 +293,15 @@ INSNS[0x82849A] = (
 )
 
 # Empty historical reserve slots must not enter native retirement lists.
+INSNS[0x7A5852] = (
+    "mov edx, dword ptr [ebp + 8]",
+    "edx = R32(ebp + 8u); { extern int32_t historical_retirement_index_find(uint32_t,uint32_t); "
+    "int32_t row_ = historical_retirement_index_find(ebp,esi); "
+    "if (row_ >= 0 && (int32_t)edx > 0) { "
+    "eax = (uint32_t)row_; ecx = R32(ebp + 4u) + (eax < edx ? eax : edx - 1u) * 26u; "
+    "if (eax < edx) { t0 = R32(ecx); SETF(K_SUB | SZ4,t0,esi,t0 - esi,0); goto L_7a58ba; } "
+    "SETF(K_SUB | SZ4,eax,edx,eax - edx,0); goto L_7a586e; } }",
+)
 INSNS[0x7A5806] = (
     "cmp byte ptr [edi + 0x18], 0x1e",
     "if (rt_historical_slot_unused(edi)) goto L_7a58ba; "

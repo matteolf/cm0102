@@ -82,6 +82,7 @@ RT_WRAP(006b7f20, match_subs_test)
         if (getenv("RECOMP_CLUB_LOG")) atexit(matches_at_exit);
     }
     uint32_t fixture = rt_arg(0);
+    {extern void starter_fixture_subs(uint32_t);starter_fixture_subs(fixture);}
     matches++;
     /* A fixture made before the MLS fix (an older save's round table, season_mls.c) still holds flag 0x20 at +0x38
      * (the run-in shootout, period_completed 0x6bdb1c): in a season game it plays as extra time and penalties. */
