@@ -1,5 +1,17 @@
 name: Experimental roster Windows setup
 on:
+  push:
+    branches:
+      - 'codex/fix-windows-roster-installer'
+    paths:
+      - 'src/**'
+      - 'tools/recomp/**'
+      - 'tests/roster/**'
+      - 'tests/picker/**'
+      - 'CMakeLists.txt'
+      - 'packaging/windows/**'
+      - '.github/workflows/windows-roster-setup.yml'
+      - 'docs/extended-rosters-build.md'
   pull_request:
     paths:
       - 'src/**'
