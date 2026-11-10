@@ -1,14 +1,18 @@
 # Experimental extended-roster update
 
-The Windows setup workflow builds the modified game and packages `Setup.exe` as
-an Actions artifact named `experimental-roster-setup`. It never publishes a
-release. A successful build is required before an installer is available.
+The Windows setup workflow builds the modified game and packages
+`Gold-Rose-Attributi-2.0-Setup.exe` as an Actions artifact named
+`gold-rose-attributi-2.0-setup`. It never publishes a release. A successful
+build is required before an installer is available.
 
 This is an **update for an existing complete Gold Edition installation**.
-Select its installation folder. The setup checks for the Bosman executable,
-`game/cm0102.exe` and `game/Data/club.dat`, backs up the previous executable with
-the suffix `.before-roster-update`, and replaces the Bosman executable. It does
-not bundle or replace the game data, season databases, settings or saved games.
+Select its installation folder. The setup checks for the Gold Edition
+executable, `game/cm0102.exe` and `game/Data/club.dat`, backs up the previous
+executable with the suffix `.before-roster-update`, and replaces the Gold
+Edition executable. It also installs season database `3.9.68.zip`. It does
+not bundle or replace the game data, other season databases, settings or saved
+games. It leaves the existing `game/Data/bosman_logo.rgn` untouched because
+the source logo artwork is distributed separately from the Git repository.
 It cannot install into the original Windows CM 01/02 folder by itself.
 
 The source changes replace playing-club admission, join/leave slot storage,
