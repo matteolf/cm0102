@@ -13,6 +13,9 @@ L'installer non cancella né sposta salvataggi, impostazioni o `PlayerImports`. 
 
 ## ZIP e CSV
 
+**Aggiornamento CSV completo:** per aggiungere, modificare o eliminare giocatori usare il nuovo `database.csv` esportato da **Esporta database CSV**. Il vecchio `correzioni.csv` resta un report selettivo degli errori ZIP. Vedere la [guida completa con esempi ed errori](guida-csv-database.md).
+
+
 Selezionare gli ZIP: lo storico distingue importazioni complete e righe ancora da correggere. Uno ZIP non leggibile o non sicuro viene registrato e non annulla gli altri ZIP della selezione. Lo stesso contenuto SHA-256 non viene importato due volte, anche cambiando nome.
 
 **Esporta CSV da correggere** rigenera `correzioni.csv`; **Apri cartella CSV** apre `PlayerImports`. Su Windows il percorso predefinito è `%APPDATA%\cm0102\PlayerImports`. `riepilogo.txt` contiene l'elenco completo degli archivi e i conteggi, anche quando la schermata li abbrevia.

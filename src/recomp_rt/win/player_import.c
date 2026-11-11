@@ -111,21 +111,21 @@ static int load_catalog(const char *dir,Catalog *c)
 {
  char token[17],path[1800];int found=current(dir,token);if(found<=0)return found==0;
  snprintf(path,sizeof path,"%s/catalog-%s.dat",dir,token);FILE *f=host_fopen(path,"rb");if(!f)return 0;
- uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||(u32(h+8)<1||u32(h+8)>3)||u32(h+20)!=CROW)goto done;
+ uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||(u32(h+8)<1||u32(h+8)>4)||u32(h+20)!=CROW)goto done;
  uint32_t n=u32(h+12),ns=u32(h+16);if(n>MAX_IDENTITIES||ns>10000||!grow(c,n))goto done;
  c->sources=malloc((size_t)ns*32+1);if(!c->sources)goto done;
- if(fread(c->sources,32,ns,f)!=ns||fread(c->p,CROW,n,f)!=n)goto done;
+ if(fread(c->sources,32,ns,f)!=ns||(n&&fread(c->p,CROW,n,f)!=n))goto done;
  c->meta=calloc(ns?ns:1,sizeof *c->meta);if(!c->meta)goto done;
- uint32_t ni=u32(h+28);if(u32(h+8)==3){
+ uint32_t ni=u32(h+28);if(u32(h+8)>=3){
   if(ni>MAX_IDENTITIES*4u)goto done;
   c->issues=calloc(ni?ni:1,sizeof *c->issues);if(!c->issues)goto done;
   if(fread(c->meta,sizeof *c->meta,ns,f)!=ns||fread(c->issues,sizeof *c->issues,ni,f)!=ni)goto done;
   c->ni=ni;c->issue_cap=ni;
   for(uint32_t i=0;i<ns;i++)if(!memchr(c->meta[i].filename,0,1024))goto done;
-  for(uint32_t i=0;i<ni;i++)if(!memchr(c->issues[i].database,0,260)||!memchr(c->issues[i].reason,0,48)||!memchr(c->issues[i].detail,0,256)||!memchr(c->issues[i].source_values,0,160)||u32(c->issues[i].state)>3)goto done;
+  for(uint32_t i=0;i<ni;i++)if(!memchr(c->issues[i].database,0,260)||!memchr(c->issues[i].reason,0,48)||!memchr(c->issues[i].detail,0,256)||!memchr(c->issues[i].source_values,0,160)||u32(c->issues[i].state)>4)goto done;
  }else for(uint32_t i=0;i<ns;i++){memcpy(c->meta[i].digest,c->sources+32*i,32);strcpy((char *)c->meta[i].filename,"ZIP precedente: riseleziona per dettagli");}
  if(fgetc(f)!=EOF)goto done;
- uint32_t crc=seasons_crc32(0,c->sources,(size_t)ns*32);crc=seasons_crc32(crc,c->p,(size_t)n*CROW);if(u32(h+8)==3){crc=seasons_crc32(crc,c->meta,(size_t)ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);}if(crc!=u32(h+24))goto done;
+ uint32_t crc=seasons_crc32(0,c->sources,(size_t)ns*32);crc=seasons_crc32(crc,c->p,(size_t)n*CROW);if(u32(h+8)>=3){crc=seasons_crc32(crc,c->meta,(size_t)ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);}if(crc!=u32(h+24))goto done;
  for(uint32_t i=0;i<n;i++)if((i&&person_cmp(c->p+i-1,c->p+i)>=0)||u32(c->p[i].b+444)>63)goto done;
  c->n=n;c->old_policy=u32(h+8)<3;c->ns=c->old_policy?0:ns;ok=1;
 done:fclose(f);if(!ok)catalog_free(c);return ok;
@@ -163,7 +163,7 @@ static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
  static uint64_t serial;uint64_t generation=host_unix_time_us()+(++serial);
  snprintf(token,sizeof token,"%016llx",(unsigned long long)generation);
  snprintf(cat,sizeof cat,"%s/catalog-%s.dat",dir,token);snprintf(pack,sizeof pack,"%s/players-%s.bin",dir,token);
- uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,3);put32(h+28,c->ni);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
+ uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,4);put32(h+28,c->ni);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);crc=seasons_crc32(crc,c->meta,(size_t)c->ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);put32(h+24,crc);
  FILE *f=host_fopen(cat,"wb");if(!f)return 0;
  int ok=fwrite(h,1,32,f)==32&&(!c->ns||fwrite(c->sources,32,c->ns,f)==c->ns)&&(!c->n||fwrite(c->p,CROW,c->n,f)==c->n)&&(!c->ns||fwrite(c->meta,sizeof *c->meta,c->ns,f)==c->ns)&&(!c->ni||fwrite(c->issues,sizeof *c->issues,c->ni,f)==c->ni);

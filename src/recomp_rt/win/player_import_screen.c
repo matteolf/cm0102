@@ -100,7 +100,7 @@ static void build(void)
     else label_at(460,785,43,145,420,history,2);
     if (!worker) {
         uint32_t item = scratch + 1600;
-        static const char *const labels[]={"Seleziona ZIP","Prepara database","Controlla database","Impostazioni","Esporta CSV da correggere","Re-importa CSV","Apri cartella CSV"};
+        static const char *const labels[]={"Seleziona ZIP","Prepara database","Controlla database","Impostazioni","Esporta database CSV","Re-importa CSV","CSV e guida errori"};
         static const uint32_t ids[]={CHOOSE_ID,PREPARE_ID,CHECK_ID,SETTINGS_ID,EXPORT_ID,CSV_ID,FOLDER_ID};
         memset(g_mem + item, 0, 7*ITEM_SIZE);
         for(unsigned i=0;i<7;i++){

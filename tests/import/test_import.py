@@ -201,6 +201,60 @@ def run():
         invoke('rollback',[0]);token=(work/'rollback/current').read_bytes();csv_before=(work/'rollback/correzioni.csv').read_bytes()
         (work/'rollback/current.tmp').mkdir();invoke('rollback',[8],False)
         assert (work/'rollback/current').read_bytes()==token and (work/'rollback/correzioni.csv').read_bytes()==csv_before
+        # Complete CSV synchronization: omissions delete, new rows add, precise counts.
+        def db_read(label):
+            target=work/label/'database.csv'
+            with target.open(encoding='utf-8-sig',newline='') as f:
+                meta=f.readline().rstrip('\r\n');reader=csv.DictReader(f,delimiter=';')
+                return meta,list(reader),reader.fieldnames
+        def db_write(label,meta,rows,columns):
+            target=work/(label+'-database-edited.csv')
+            with target.open('w',encoding='utf-8-sig',newline='') as f:
+                # Excel pads the control row to the same column count.
+                csv.writer(f,delimiter=';').writerow(meta.split(';'))
+                writer=csv.DictWriter(f,fieldnames=columns,delimiter=';');writer.writeheader();writer.writerows(rows)
+            return target
+        invoke('sync',[0]);command('sync','--export');meta,full,cols=db_read('sync')
+        assert len(full)==2 and all(r['tipo']=='giocatore' for r in full)
+        assert 'NAME_MISSING' in (work/'sync/GUIDA-CSV.txt').read_text(encoding='utf-8-sig')
+        unchanged=command('sync','--csv',work/'sync/database.csv');assert '0 aggiunti, 0 aggiornati, 0 eliminati' in unchanged.stdout
+        alpha=next(dict(r) for r in full if r['nome']=='Alpha');alpha['data_nascita']='28/02/1999'
+        new={k:'' for k in cols};new.update(tipo='nuovo',nome='Gamma',cognome='Nuovo',data_nascita='2000-01-31',nazione='England',club='Alpha FC',nazione_club='England',abilita_attuale='60',abilita_potenziale='120',ruolo='MC')
+        changed_file=db_write('sync',meta,[alpha,new],cols)
+        outcome=command('sync','--csv',changed_file);assert '1 aggiunti, 1 aggiornati, 1 eliminati' in outcome.stdout
+        assert '1 aggiunti' in (work/'sync/risultato-CSV.txt').read_text()
+        _,_,people=invoke('sync',[1]);assert set(people)=={'Alpha','Gamma'} and struct.unpack_from('<H',people['Alpha'],188)[0]==1999
+        assert struct.unpack_from('<h',people['Gamma'],357)[0]==60 and people['Gamma'][352+19]==20
+        # A stale snapshot cannot silently delete a changed catalogue.
+        previous=(work/'sync/current').read_bytes();command('sync','--csv',changed_file,success=False);assert (work/'sync/current').read_bytes()==previous
+        command('sync','--export');meta,full,cols=db_read('sync')
+        for field,value in [('chiave','f'*64),('data_nascita','2001-02-29'),('nazione','Invented'),('azione','oops')]:
+            bad=[dict(r) for r in full];bad[0][field]=value
+            result=command('sync','--csv',db_write('sync',meta,bad,cols),success=False)
+            assert '0 aggiunti, 0 aggiornati, 0 eliminati' in result.stdout
+            assert (work/'sync/current').read_bytes()==previous
+        duplicate=dict(new);duplicate['nome']='Alpha';duplicate['cognome']='Example'
+        command('sync','--csv',db_write('sync',meta,full+[duplicate],cols),success=False)
+        assert (work/'sync/current').read_bytes()==previous
+        # Rename is persistent and does not let future ZIP merges resurrect the old name.
+        renamed=[dict(r) for r in full];next(r for r in renamed if r['nome']=='Alpha')['nome']='Delta'
+        command('sync','--csv',db_write('sync',meta,renamed,cols));_,_,people=invoke('sync',[2]);assert set(people)=={'Delta','Gamma'}
+        command('sync','--export');meta,full,cols=db_read('sync')
+        # Failed manifest publication rolls back deletions and manual additions together.
+        previous=(work/'sync/current').read_bytes();(work/'sync/current.tmp').mkdir()
+        command('sync','--csv',db_write('sync',meta,[],cols),success=False);assert (work/'sync/current').read_bytes()==previous
+        (work/'sync/current.tmp').rmdir()
+        command('sync','--csv',db_write('sync',meta,[],cols));_,_,people=invoke('sync',[3]);assert not people
+        command('sync','--export');meta,full,cols=db_read('sync');assert not full
+        restore=dict(new);restore['abilita_attuale']='70'
+        command('sync','--csv',db_write('sync',meta,[restore],cols));_,_,people=invoke('sync',[0]);assert set(people)=={'Gamma'} and struct.unpack_from('<h',people['Gamma'],357)[0]==70
+        # Early exclusions can be repaired in the full CSV without touching unchanged errors.
+        invoke('sync-errors',[10]);command('sync-errors','--export');meta,full,cols=db_read('sync-errors')
+        assert len(full)==2 and all(r['tipo']=='escluso' for r in full)
+        full[0]['nome']='Recovered';edited=db_write('sync-errors',meta,full,cols);direct=work/'sync-errors/database.csv';direct.write_bytes(edited.read_bytes());outcome=command('sync-errors','--csv',direct);assert '1 aggiunti' in outcome.stdout
+        command('sync-errors','--export');meta,full,cols=db_read('sync-errors')
+        player=next(r for r in full if r['tipo']=='giocatore')
+        command('sync-errors','--csv',db_write('sync-errors',meta,[player],cols));assert not csv_rows('sync-errors')
         # Corrupt a selected archive; an earlier good member in the same batch
         # must not replace the committed catalogue when a later ZIP fails.
         archives[6].write_bytes(b'not a zip');prior=(work/'reverse/current').read_bytes();invoke('reverse',[5,6],True)
@@ -218,7 +272,7 @@ def run():
         pack,_,_=invoke('old-policy',[0,1]);current=(work/'old-policy/current').read_text().strip()
         cat=work/'old-policy'/('catalog-'+current+'.dat');legacy=bytearray(cat.read_bytes());n,ns=struct.unpack_from('<II',legacy,12);legacy=legacy[:32+ns*32+n*448];struct.pack_into('<I',legacy,8,1);struct.pack_into('<I',legacy,28,0);struct.pack_into('<I',legacy,24,zlib.crc32(legacy[32:]));cat.write_bytes(legacy)
         _,_,migrated=invoke('old-policy',[0,1]);assert struct.unpack_from('<h',migrated['Alpha'],357)[0]==120
-        print('Native ZIP import: order, first snapshot/career, deduplication, homonyms, DOB precision/conflicts and batch rollback passed')
+        print('Native ZIP/CSV: UTF-8, error guidance, full sync add/update/delete, exact counters, stale/duplicate protection, persistent deletions and atomic rollback passed')
 
 
 if __name__=='__main__':run()
