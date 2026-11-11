@@ -104,6 +104,10 @@ static int load_pack(void)
   if(!any||year<1901||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(i&&memcmp(r-ROW,r,32)>=0)){free(p);goto bad;}
   const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=0&&k!=2&&!(free_agent(r)&&(k==3||k==4))&&!r[offsets[k]])){free(p);goto bad;}
  }
+ /* Filter legacy packs too, after validating their entire CRC and layout. */
+ uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(get16(p+i*ROW+188)>=PLAYER_IMPORT_MIN_BIRTH_YEAR){if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
+ if(kept<n){uint8_t *smaller=realloc(p,kept?(size_t)kept*ROW:1);if(smaller)p=smaller;}
+ n=kept;
  fclose(f);pack=p;count=n;fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
 bad:fclose(f);fprintf(stderr,"recomp: historical intake: rejected damaged player pack %s\n",path);return 0;
 }
@@ -515,7 +519,8 @@ void historical_intake_loaded(void){stats_repair_loaded();if(rt_unwinding)return
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
 {
- if(!load_pack() || !count){snprintf(report,room,"Nessun catalogo importato da preparare. Importa gli ZIP prima.");return 0;}
+ if(!load_pack()){snprintf(report,room,"Nessun catalogo importato da preparare. Importa gli ZIP prima.");return 0;}
+ if(!count){snprintf(report,room,"Database preparato: 0 giocatori idonei dopo il filtro 01-01-1980.");return 1;}
  HistoricalNameRequest *r=calloc(count,sizeof *r);
  if(!r){snprintf(report,room,"Memoria insufficiente per la preparazione.");return 0;}
  for(uint32_t i=0;i<count;i++){uint8_t *p=pack+i*ROW;r[i]=(HistoricalNameRequest){(char *)p+32,(char *)p+84,(char *)p+136};}

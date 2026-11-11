@@ -119,7 +119,12 @@ static int import_worker(void *unused)
 {
     (void)unused;
     if(operation==1){
-        import_ok=historical_intake_prebuild(prepare_dir,worker_report,sizeof worker_report);
+        char cleaned[480],prepared[600],compact[600];
+        player_import_compact(compact,sizeof compact); /* free disk before the new generation */
+        import_ok=player_import_prepare_catalog(cleaned,sizeof cleaned);
+        if(!import_ok){snprintf(worker_report,sizeof worker_report,"%.600s\n%.600s",cleaned,compact);SDL_AtomicSet(&completed,1);return 0;}
+        import_ok=historical_intake_prebuild(prepare_dir,prepared,sizeof prepared);
+        snprintf(worker_report,sizeof worker_report,"%.430s\n%.460s\n%.460s",cleaned,prepared,compact);
         SDL_AtomicSet(&completed,1);return 0;
     }
     if(operation==2){
@@ -176,10 +181,13 @@ static void input(void)
     if(id==FOLDER_ID){char dir[1600];if(!player_import_folder(dir,sizeof dir)||!host_open_folder(dir))snprintf(status,sizeof status,"Impossibile aprire la cartella CSV. Esporta prima il CSV.");rt_ret_cdecl(REBUILD);return;}
     if(id==PREPARE_ID || id==CHECK_ID || id==EXPORT_ID || id==COMPACT_ID){
         operation=id==COMPACT_ID?5:id==PREPARE_ID?1:id==CHECK_ID?2:3;if(operation!=5)restart_required=0;
+        if(operation==1&&!historical_intake_reload()){
+            restart_required=1;snprintf(status,sizeof status,"Riavvia il gioco prima della pulizia e preparazione.");rt_ret_cdecl(REBUILD);return;
+        }
         const char *dir=win_data_set_dir();
         if(dir&&*dir)snprintf(prepare_dir,sizeof prepare_dir,"%s",dir);
         else snprintf(prepare_dir,sizeof prepare_dir,"%s/Data",win_game_dir);
-        snprintf(status,sizeof status,operation==5?"Compressione dei file importati in corso. Catalogo e backup vengono conservati.":"Preparazione e controlli in corso. Puoi attendere qui prima di creare la partita.");
+        snprintf(status,sizeof status,operation==5?"Compressione dei file importati in corso. Catalogo e backup vengono conservati.":"Preparazione in corso: pulizia dei nati prima del 01-01-1980, database e riduzione spazio.");
         SDL_AtomicSet(&completed,0);worker=SDL_CreateThread(import_worker,"player-import",NULL);
         if(!worker)snprintf(status,sizeof status,"Impossibile avviare la preparazione: %s",SDL_GetError());
         rt_ret_cdecl(REBUILD);return;

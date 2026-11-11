@@ -15,7 +15,22 @@ static int player_quality(const Person *a,const Person *b)
 }
 static int automatic_catalog(Catalog *c,PolicyResult *result)
 {
- memset(result,0,sizeof *result);uint32_t nd=0;
+ memset(result,0,sizeof *result);
+ /* Apply to corrected real dates, never raw unrecognized season dates. Keep
+  * deletion markers so a modern homonym cannot undo an explicit deletion. */
+ uint32_t kept=0;
+ for(uint32_t i=0;i<c->ni;i++){
+  ImportIssue *v=c->issues+i;unsigned state=u32(v->state);const Person *p=state==1?&v->corrected:&v->original;
+  unsigned year=u16(p->b+188);
+  if(state!=4&&(u32(v->id)!=UINT32_MAX||state==1)&&(state==1||u32(p->b+432))&&year&&year<PLAYER_IMPORT_MIN_BIRTH_YEAR){result->changed=1;continue;}
+  c->issues[kept++]=*v;
+ }c->ni=kept;
+ kept=0;for(uint32_t i=0;i<c->n;i++){
+  unsigned year=u16(c->p[i].b+188);
+  if(year&&year<PLAYER_IMPORT_MIN_BIRTH_YEAR){result->removed++;result->changed=1;continue;}
+  c->p[kept++]=c->p[i];
+ }c->n=kept;
+ uint32_t nd=0;
  for(uint32_t i=0;i<c->ni;i++)if(u32(c->issues[i].state)==4)nd++;
  uint8_t *removed=nd?malloc((size_t)nd*32):NULL;if(nd&&!removed)return 0;uint32_t di=0;
  for(uint32_t i=0;i<c->ni;i++)if(u32(c->issues[i].state)==4)memcpy(removed+32*di++,c->issues[i].corrected.b,32);

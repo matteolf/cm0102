@@ -275,6 +275,7 @@ int player_import_csv(const char *path,char *report,size_t room)
   if(!fields[14][0])memset(p.b+32,0,52);
   why="surname non valido o mancante: massimo 50 caratteri CP1252, senza formule";if(!from_utf8(fields[15],p.b+84))goto invalid;
   why="birth_date non valida: usa una data reale AAAA-MM-GG";if(!parse_birth(fields[16],&p))goto invalid;
+  why="Nati prima del 01-01-1980 esclusi: il filtro e permanente";if(u16(p.b+188)<PLAYER_IMPORT_MIN_BIRTH_YEAR)goto invalid;
   why="nationality mancante o non leggibile";if(!from_utf8(fields[17],p.b+300))goto invalid;
   why="club e club_nation mancanti o non leggibili";if(!fields[18][0]&&!fields[19][0]){memset(p.b+196,0,104);p.b[430]='F';p.b[431]='A';}else if(!from_utf8(fields[18],p.b+196)||!from_utf8(fields[19],p.b+248))goto invalid;
   why="Nome/cognome non validi oppure nazione/coppia club-nazione non presenti nel catalogo";if(!identity(&p)||!mapping_known(&c,&p))goto invalid;
@@ -368,4 +369,21 @@ int player_import_compact(char *report,size_t room)
  double mib=1024.0*1024.0;uint64_t saved=before>after?before-after:0;
  message(report,room,"Riduzione spazio: %u file compressi, %.1f MiB liberati.\nSpazio su disco: %.1f -> %.1f MiB.\n%u non supportati, %u non completati.\nLa colonna Dimensione di Windows resta invariata: controlla Dimensioni su disco. Catalogo e backup conservati.%s%s",compressed,(double)saved/mib,(double)before/mib,(double)after/mib,unsupported,failed,*first_error?"\nFile non completato: ":"",first_error);
  return !failed&&!unsupported;
+}
+
+int player_import_prepare_catalog(char *report,size_t room)
+{
+ char dir[1600],lock[1800];Catalog c={0};if(!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Cartella importazioni non accessibile.");return 0;}
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");return 0;}
+ int ok=0;uint32_t ready=0;PolicyResult policy;
+ if(!load_catalog(dir,&c)){message(report,room,"Catalogo non leggibile: nessuna pulizia applicata.");goto done;}
+ if(!c.ns&&!c.n&&!c.ni){message(report,room,"Importa gli ZIP prima di preparare il database.");goto done;}
+ uint32_t before=c.n,records=c.ni;
+ if(!automatic_catalog(&c,&policy)||!reconcile_issues(&c)){message(report,room,"Pulizia non completata: catalogo precedente conservato.");goto done;}
+ if(policy.changed||!valid_pack(&c)){
+  if(!save_catalog(dir,&c,&ready)){message(report,room,"Pulizia non salvata: %s",save_error);goto done;}
+ }else for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
+ if(!export_catalog_csv(dir,&c)||!export_database_csv(dir,&c)){message(report,room,"Catalogo pulito e salvato; CSV non aggiornati: riprova la preparazione.");goto done;}
+ message(report,room,"Pulizia: %u persone e %u record esclusi rimossi; %u disponibili. Filtro permanente: nascita dal 01-01-1980.",before>c.n?before-c.n:0,records>c.ni?records-c.ni:0,ready);ok=1;
+done:catalog_free(&c);import_unlock(held);return ok;
 }

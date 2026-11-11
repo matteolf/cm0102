@@ -174,6 +174,8 @@ static void run_worker(void)
     pending->result = pending->fn(pending->data); pending->ran = 1;
 }
 
+static int clean_calls;
+int player_import_prepare_catalog(char *report,size_t room){assert(pending&&!pending->ran);clean_calls++;snprintf(report,room,"Pulizia 01-01-1980 completata.");return 1;}
 static int compact_calls;
 int player_import_compact(char *report,size_t room){assert(pending&&!pending->ran);compact_calls++;snprintf(report,room,"Riduzione spazio: 2 file compressi.");return 1;}
 
@@ -224,20 +226,20 @@ int main(void)
     game_on=0;reload_ok=1;
     press(0x7d44,(uint32_t)-4);assert(settings==1);
     press(0x7d42,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
-    assert(prepares==1 && reloads==3);frame(1,1);assert(strstr(visible_report,"Database preparato"));
+    assert(prepares==1 && reloads==4&&clean_calls==1&&compact_calls==1);frame(1,1);assert(strstr(visible_report,"Database preparato"));
     press(0x7d43,0xfffffff5u);run_worker();press(0,0xfffffff5u);
-    assert(preflights==1 && reloads==3);frame(1,1);
+    assert(preflights==1 && reloads==4);frame(1,1);
     press(0x7d45,0xfffffff5u);assert(pending);run_worker();press(0,0xfffffff5u);
     frame(1,1);assert(exports==1&&strstr(visible_report,"CSV esportato"));
     pick_result=0;press(0x7d46,0xfffffff5u);assert(!pending);
     pick_result=1;press(0x7d46,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
-    frame(1,1);assert(csv_imports==1&&strstr(visible_report,"CSV corretto")&&reloads==4);
+    frame(1,1);assert(csv_imports==1&&strstr(visible_report,"CSV corretto")&&reloads==5);
     press(0x7d47,0xfffffff5u);assert(folder_opens==1);
     press(0x7d48,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
-    frame(1,1);assert(compact_calls==1&&strstr(visible_report,"Riduzione spazio")&&reloads==4);
+    frame(1,1);assert(compact_calls==2&&strstr(visible_report,"Riduzione spazio")&&reloads==5);
     reload_ok=0;press(CHOOSE,0xfffffff5u);run_worker();press(0,0xfffffff5u);
     press(0x7d48,0xfffffff5u);run_worker();press(0,0xfffffff5u);frame(1,1);
-    assert(compact_calls==2&&strstr(visible_report,"Riduzione spazio")&&strstr(visible_report,"Riavvia il gioco"));
+    assert(compact_calls==3&&strstr(visible_report,"Riduzione spazio")&&strstr(visible_report,"Riavvia il gioco"));
     free(g_mem);
     puts("Import screen: deferred worker, pending input, cancel/failure, reports, preflight, reload and live-game guard passed");
     return 0;

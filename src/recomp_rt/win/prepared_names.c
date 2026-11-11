@@ -62,7 +62,7 @@ int prepared_names_write(const char key[65],unsigned changed,int added,
   if(errno!=EEXIST)return 0;
  }
  if(fd<0)return 0;host_close(fd);
- FILE *f=host_fopen(temp,"wb");if(!f){host_unlink(temp);return 0;}
+ FILE *f=host_fopen(temp,"wb");if(!f){host_unlink(temp);return 0;}host_compress_file(temp,NULL,NULL);
  unsigned char header[96]={0};memcpy(header,"GLDPREP1",8);memcpy(header+8,key,64);
  put32(header+72,changed);put32(header+76,(unsigned)added);
  for(unsigned i=0;i<4;i++){if(sizes[i]>UINT32_MAX){fclose(f);host_unlink(temp);return 0;}put32(header+80+i*4,(unsigned)sizes[i]);}

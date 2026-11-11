@@ -386,6 +386,7 @@ if(NOT WIN32)
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME historical_intake_birth_cutoff COMMAND historical_intake_test --birth-cutoff)
     add_test(NAME historical_intake_free_agents COMMAND historical_intake_test --free-agents)
     add_test(NAME historical_intake_daily_windows COMMAND historical_intake_test --daily-windows)
     add_test(NAME historical_intake_runtime COMMAND historical_intake_test)
@@ -411,6 +412,11 @@ if(NOT WIN32)
         src/recomp_rt/win/player_visibility.c src/recomp_rt/win/playersearch.c src/recomp_rt/win/roster_selection.c)
     target_include_directories(player_visibility_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME player_visibility COMMAND player_visibility_test)
+    add_executable(player_import_prepare_test tests/import/test_prepare_cleanup.c
+        src/recomp_rt/win/seasons_zip.c src/recomp_rt/win/seasons_table.c
+        src/recomp_rt/win/season_dates_table.c src/recomp_rt/host/posix.c)
+    target_include_directories(player_import_prepare_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME player_import_prepare COMMAND player_import_prepare_test)
     add_executable(player_import_compact_test tests/import/test_compact.c
         src/recomp_rt/win/seasons_zip.c src/recomp_rt/win/seasons_table.c
         src/recomp_rt/win/season_dates_table.c src/recomp_rt/host/posix.c)

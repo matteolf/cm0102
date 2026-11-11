@@ -1,3 +1,4 @@
+#include "player_import.h"
 #include "historical_capacity.h"
 #include "../rt.h"
 #include <stdlib.h>
@@ -5,7 +6,7 @@
 static uint32_t extra;
 int historical_capacity_prepare(uint32_t count)
 {
-    if (count > 400000u) return 0;
+    if (count > PLAYER_IMPORT_MAX_PLAYERS) return 0;
     extra = count;
     rt_historical_spare = 1325u + count;
     return 1;

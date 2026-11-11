@@ -133,10 +133,12 @@ int main(int argc,char **argv)
   wr16(rows+432,190,181); /* 30 June 2008: becomes twelve on final June day */
  }
  if(free_agents){memset(rows+32,0,52);memset(rows+196,0,104);rows[430]='F';rows[431]='A';}
+ if(argc>1&&!strcmp(argv[1],"--birth-cutoff")){wr16(rows,188,1979);wr16(rows,190,364);wr16(rows+432,188,1980);wr16(rows+432,190,0);}
  memcpy(header,"BOSINPK1",8);wr32(header,8,1);wr32(header,12,5);wr32(header,16,432);wr32(header,20,crc(rows,free_agents?432:sizeof rows));if(free_agents)wr32(header,12,1);
  if(argc>1&&!strcmp(argv[1],"--corrupt"))rows[0]^=1;
  FILE *f=fdopen(fd,"wb");assert(f);assert(fwrite(header,1,24,f)==24);assert(fwrite(rows,1,free_agents?432:sizeof rows,f)==(free_agents?432:sizeof rows));fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
  setup();
+ if(argc>1&&!strcmp(argv[1],"--birth-cutoff")){assert(historical_intake_prepare(NULL));assert(historical_intake_reserve_count()==4);assert(historical_capacity_prepare(400001));game_on=0;assert(historical_intake_reload());assert(historical_intake_prepare(NULL));assert(historical_intake_reserve_count()==4);unlink(path);puts("PASS: legacy pack cutoff keeps 01-01-1980 and excludes 31-12-1979 after reload");return 0;}
  if(free_agents){
   assert(historical_intake_prepare(NULL));date(2020,181);historical_intake_loaded();
   uint8_t id[32]={1};uint32_t sid;assert(intake_ledger_find(id,&sid));uint32_t person=STAFF_BASE+sid*110,state=STATE_BASE+sid*79;

@@ -428,6 +428,7 @@ static int add_database(Catalog *c,const Database *d,const uint8_t *source,const
   if(!first_ok)memset(p.b+32,0,52);
   if(!last_ok||!identity(&p))reason="NAME_MISSING";
   int has_birth=birth(&p,s,sh,(int)(date/10000))&&!u32(p.b+192);
+  if(u16(p.b+188)&&u16(p.b+188)<PLAYER_IMPORT_MIN_BIRTH_YEAR)continue;
   if(!has_birth&&!reason)reason=u16(s+18)?"BIRTH_DATE_INVALID":"BIRTH_DATE_MISSING";
   if(d->t[15].present&&!name(d,15,i32(s+12),p.b+136,1))memset(p.b+136,0,52);
   const uint8_t *nat=canonical(d,4,i32(s+26));

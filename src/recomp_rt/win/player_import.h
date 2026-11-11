@@ -2,6 +2,7 @@
 #define GOLD_PLAYER_IMPORT_H
 #include <stddef.h>
 /* Shared persisted-pack limit; independent of active players in a career. */
+#define PLAYER_IMPORT_MIN_BIRTH_YEAR 1980u
 #define PLAYER_IMPORT_MAX_PLAYERS 2000000u
 /* NULL until an explicit import has committed a catalogue. Never scans Seasons. */
 const char *player_import_pack_path(void);
@@ -13,6 +14,7 @@ int player_import_archives(const char *const *paths, size_t count,
 int player_import_csv(const char *path,char *report,size_t room);
 int player_import_export_csv(char *report,size_t room);
 int player_import_folder(char *out,size_t room);
+int player_import_prepare_catalog(char *report,size_t room);
 int player_import_compact(char *report,size_t room);
 void player_import_history(char *out,size_t room);
 #endif

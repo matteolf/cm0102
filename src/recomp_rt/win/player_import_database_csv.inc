@@ -77,6 +77,7 @@ static const char *db_make_person(const Catalog *c,const Person *old,char fields
  if(!fields[2][0])memset(p->b+32,0,52);
  if(!from_utf8(fields[3],p->b+84))return "cognome mancante o non valido: massimo 50 caratteri CP1252, senza formule";
  if(!db_birth(fields[4],p))return "data_nascita non valida: usa AAAA-MM-GG, per esempio 2005-03-21";
+ if(u16(p->b+188)<PLAYER_IMPORT_MIN_BIRTH_YEAR)return "Nati prima del 01-01-1980 esclusi: il filtro e permanente";
  if(!from_utf8(fields[5],p->b+300))return "nazione mancante: copia il nome esatto da una riga valida";
  int unemployed=!fields[6][0]&&!fields[7][0];
  if(unemployed){memset(p->b+196,0,104);p->b[430]='F';p->b[431]='A';}
