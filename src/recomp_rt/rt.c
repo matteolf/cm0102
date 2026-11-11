@@ -208,10 +208,11 @@ void rt_fatal(const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
-    fprintf(stderr, "recomp: ");
-    vfprintf(stderr, fmt, ap);
-    fprintf(stderr, "\n");
+    /* One formatted call reaches both stderr and the persistent logger.
+     * vfprintf bypassed gold_log_fprintf and lost the actual fatal reason. */
+    char reason[4096];vsnprintf(reason,sizeof reason,fmt,ap);
     va_end(ap);
+    fprintf(stderr, "recomp: FATAL: %s\n",reason);
     if (rt_on_fatal) rt_on_fatal();
     exit(70);
 }

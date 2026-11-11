@@ -172,6 +172,8 @@ if(NOT WIN32)
     target_include_directories(diagnostics_test PRIVATE src/recomp_rt)
     target_compile_definitions(diagnostics_test PRIVATE GOLD_DIAGNOSTIC_LOG=1)
     add_test(NAME diagnostics COMMAND diagnostics_test)
+    add_test(NAME fatal_diagnostic_log COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/host/check_fatal_log.py")
+    set_tests_properties(fatal_diagnostic_log PROPERTIES ENVIRONMENT "CC=${CMAKE_C_COMPILER}")
     add_test(NAME loading_progress COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/diagnostics/test_loading_progress.py")
     add_executable(player_actions_test tests/teams/test_player_actions.c
         src/recomp_rt/win/player_actions.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/display.c)

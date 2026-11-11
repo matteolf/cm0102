@@ -261,7 +261,7 @@ static int training_reserve(uint32_t needed)
  uint32_t table=rd32(g_mem,manager+0x651d);
  if(!table)return 1;
  uint32_t bytes=rt_block_size(table);
- if(needed>1000000u || bytes%6u)return 0;
+ if(needed>1000000u || bytes%6u){fprintf(stderr,"recomp: training reference capacity invalid: needed=%u bytes=%u table=%#x manager=%#x\n",needed,bytes,table,manager);return 0;}
  if(bytes/6u>=needed)return 1;
  uint32_t total=(needed+1023u)&~1023u,grown=rt_realloc(table,total*6u,0);
  if(!grown)return 0;
@@ -532,9 +532,12 @@ void historical_intake_loaded(void)
  deferred_year=deferred_days=0;
  if(last_day>=0&&last_day<31){deferred_year=last_year;deferred_start=0;deferred_days=31;}
  else if(last_day>=doy(last_year,6,1)&&last_day<doy(last_year,7,1)){deferred_year=last_year;deferred_start=doy(last_year,6,1);deferred_days=30;}
+ fprintf(stderr,"recomp: load restore: statistics BEGIN; players=%u staff=%u date=%d/%d; intake suppressed\n",rd32(g_mem,PLAYER_N),rd32(g_mem,STAFF_N),last_year,last_day);
  stats_repair_loaded();if(rt_unwinding)return;
+ fprintf(stderr,"recomp: load restore: statistics OK; training BEGIN\n");
  if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
  player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
+ fprintf(stderr,"recomp: load restore: training OK; no intake executed\n");
 }
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
