@@ -25,7 +25,7 @@
 #include <unistd.h>
 #endif
 
-#define MAX_PLAYERS 400000u
+#define MAX_PLAYERS PLAYER_IMPORT_MAX_PLAYERS
 #define MAX_IDENTITIES 2000000u
 #define MAX_FILE (256u*1024u*1024u)
 #define MAX_DATABASE (512u*1024u*1024u)
@@ -158,30 +158,70 @@ static void prune_generations(const char *dir,const char *now,const char *previo
   HostStat st;if(!host_stat(path,&st)&&!st.is_dir)host_unlink(path);
  }host_closedir(d);
 }
+static char save_error[2200];
+static void save_failure(const char *stage,const char *path)
+{
+ int code=errno;
+#ifdef _WIN32
+ unsigned long windows=GetLastError();
+ snprintf(save_error,sizeof save_error,"%s: %s (errno %d; Windows %lu). Percorso: %s",stage,code?strerror(code):"errore di scrittura",code,windows,path);
+#else
+ snprintf(save_error,sizeof save_error,"%s: %s (errno %d). Percorso: %s",stage,code?strerror(code):"errore di scrittura",code,path);
+#endif
+ fprintf(stderr,"recomp: player import save failed: %s\n",save_error);
+}
+static int replace_manifest(const char *from,const char *to)
+{
+#ifdef _WIN32
+ /* Antivirus and readers can briefly deny replacement even in a writable
+  * directory. Retry only transient sharing/locking failures, never delete it. */
+ for(unsigned attempt=0;attempt<6;attempt++){
+  if(!host_replace(from,to))return 0;
+  DWORD error=GetLastError();
+  if(attempt==5||(error!=ERROR_SHARING_VIOLATION&&error!=ERROR_LOCK_VIOLATION&&error!=ERROR_ACCESS_DENIED))return -1;
+  Sleep(50);
+ }
+ return -1;
+#else
+ return host_replace(from,to);
+#endif
+}
 static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
 {
+ save_error[0]=0;*ready=0;
+ uint32_t available=0;for(uint32_t i=0;i<c->n;i++)if(!(u32(c->p[i].b+444)&REVIEW))available++;
+ if(available>MAX_PLAYERS){snprintf(save_error,sizeof save_error,"Il catalogo contiene %u giocatori disponibili, oltre il limite supportato di %u. Nessun giocatore e stato scartato.",available,MAX_PLAYERS);return 0;}
  char token[17],previous[17]={0},path[1800],cat[1800],pack[1800],temp[1800],target[1800];current(dir,previous);
  static uint64_t serial;uint64_t generation=host_unix_time_us()+(++serial);
  snprintf(token,sizeof token,"%016llx",(unsigned long long)generation);
  snprintf(cat,sizeof cat,"%s/catalog-%s.dat",dir,token);snprintf(pack,sizeof pack,"%s/players-%s.bin",dir,token);
+ const char *stage="Creazione catalogo",*failed_path=cat;
  uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,5);put32(h+28,c->ni);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);crc=seasons_crc32(crc,c->meta,(size_t)c->ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);put32(h+24,crc);
- FILE *f=host_fopen(cat,"wb");if(!f)return 0;
+ FILE *f=host_fopen(cat,"wb");if(!f){save_failure(stage,failed_path);return 0;}
+ stage="Scrittura catalogo (verifica spazio libero e permessi)";
  int ok=fwrite(h,1,32,f)==32&&(!c->ns||fwrite(c->sources,32,c->ns,f)==c->ns)&&(!c->n||fwrite(c->p,CROW,c->n,f)==c->n)&&(!c->ns||fwrite(c->meta,sizeof *c->meta,c->ns,f)==c->ns)&&(!c->ni||fwrite(c->issues,sizeof *c->issues,c->ni,f)==c->ni);
  if(!flush_close(f)||!ok)goto fail;
- f=host_fopen(pack,"wb");if(!f)goto fail;memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;*ready=0;
+ stage="Creazione pack giocatori";failed_path=pack;
+ f=host_fopen(pack,"wb");if(!f)goto fail;memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;
+ stage="Scrittura pack giocatori (verifica spazio libero e permessi)";
  for(uint32_t i=0;i<c->n&&ok;i++)if(!(u32(c->p[i].b+444)&REVIEW)){
-  if(*ready>=MAX_PLAYERS){ok=0;break;}
   ok=fwrite(c->p[i].b,1,ROW,f)==ROW;crc=seasons_crc32(crc,c->p[i].b,ROW);++*ready;
  }
  memcpy(h,"BOSINPK1",8);put32(h+8,1);put32(h+12,*ready);put32(h+16,ROW);put32(h+20,crc);
  if(fseek(f,0,SEEK_SET)||fwrite(h,1,24,f)!=24)ok=0;
  if(!flush_close(f)||!ok)goto fail;
  snprintf(temp,sizeof temp,"%s/current.tmp",dir);snprintf(target,sizeof target,"%s/current",dir);
- f=host_fopen(temp,"wb");if(!f)goto fail;ok=fprintf(f,"%s\n",token)==17;if(!flush_close(f)||!ok){host_unlink(temp);goto fail;}
- if(host_replace(temp,target)){host_unlink(temp);goto fail;}
+ stage="Creazione indice temporaneo";failed_path=temp;
+ f=host_fopen(temp,"wb");if(!f)goto fail;ok=fprintf(f,"%s\n",token)==17;
+ stage="Scrittura indice temporaneo";
+ if(!flush_close(f)||!ok)goto fail_temp;
+ stage="Conferma atomica indice (file bloccato o permessi insufficienti)";failed_path=target;
+ if(replace_manifest(temp,target))goto fail_temp;
  prune_generations(dir,token,previous);return 1;
-fail:snprintf(path,sizeof path,"%s",cat);host_unlink(path);host_unlink(pack);return 0;
+fail_temp:save_failure(stage,failed_path);host_unlink(temp);goto cleanup;
+fail:save_failure(stage,failed_path);
+cleanup:snprintf(path,sizeof path,"%s",cat);host_unlink(path);host_unlink(pack);return 0;
 }
 static void db_free(Database *d){for(int i=0;i<8;i++)free(d->files[i].p);memset(d,0,sizeof *d);}
 static const uint8_t *row(const Database *d,int table,int32_t id)
@@ -575,7 +615,7 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
  PolicyResult policy;if(!automatic_catalog(&c,&policy)){message(report,room,"Impossibile applicare la pulizia automatica. Catalogo precedente conservato.");goto done;}
  if(policy.changed)rebuild=1;
  if(!reconcile_issues(&c)){message(report,room,"Correzioni in conflitto. Database precedente conservato.");goto done;}
- if((imported||rebuild)&&!save_catalog(dir,&c,&ready)){message(report,room,"Impossibile salvare l'importazione. Il database precedente resta disponibile.");goto done;}
+ if((imported||rebuild)&&!save_catalog(dir,&c,&ready)){message(report,room,"Impossibile salvare l'importazione. %s\nIl database precedente resta disponibile.",save_error);goto done;}
  if(!imported&&!rebuild)for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
  message(report,room,"Importazione completata: %u ZIP registrati, %u gia presenti.\n%u giocatori disponibili, %u identita da verificare.\nI giocatori entrano solo dai 12 anni compiuti.%s",imported,duplicates,ready,c.n-ready,c.old_policy?"\nCatalogo precedente: riseleziona tutti i vecchi ZIP per recuperare motivi ed esclusi.":"");ok=1;
  unsigned pending=0;for(uint32_t i=0;i<c.ni;i++)if(!u32(c.issues[i].state))pending++;

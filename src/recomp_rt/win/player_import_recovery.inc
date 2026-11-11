@@ -297,7 +297,7 @@ int player_import_csv(const char *path,char *report,size_t room)
  if(result<0)goto invalid;
  if(f){fclose(f);f=NULL;}
  if(!changed){message(report,room,"CSV letto: 0 aggiunti, 0 aggiornati, 0 eliminati. Nessuna modifica richiesta. Usa database.csv per modifiche automatiche; per correzioni.csv compila action.");ok=1;goto done;}
- uint32_t ready;if(!save_catalog(dir,&c,&ready)){message(report,room,"Scrittura fallita: catalogo e database precedenti conservati.");goto done;}
+ uint32_t ready;if(!save_catalog(dir,&c,&ready)){message(report,room,"Scrittura fallita: %s\nCatalogo e database precedenti conservati.",save_error);goto done;}
  message(report,room,"CSV riuscito: %u aggiunti, %u aggiornati, 0 eliminati. %u esclusioni confermate; %u giocatori disponibili. Carriere salvate invariate.",added,updated,skipped,ready);ok=1;
  if(!export_catalog_csv(dir,&c))message(report,room,"Correzioni salvate. CSV non aggiornato: riprova Esporta CSV.");
  goto done;
@@ -308,11 +308,12 @@ int player_import_export_csv(char *report,size_t room)
 {
  char dir[1600],lock[1800];Catalog c={0};if(!folder(dir,sizeof dir)||!mkdirs(dir))return 0;
  snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");return 0;}
- int ok=load_catalog(dir,&c);PolicyResult policy={0};uint32_t ready;
+ save_error[0]=0;int ok=load_catalog(dir,&c);PolicyResult policy={0};uint32_t ready;
  if(ok)ok=automatic_catalog(&c,&policy)&&reconcile_issues(&c);
  if(ok&&policy.changed)ok=save_catalog(dir,&c,&ready);
  if(ok)ok=export_catalog_csv(dir,&c)&&export_database_csv(dir,&c);
  message(report,room,ok?"CSV esportati in %s\nModifica database.csv: righe tolte = eliminazioni, righe nuovo = aggiunte.\nGUIDA-CSV.txt spiega errori e correzioni; correzioni.csv conserva il report ZIP.":"Impossibile esportare il CSV da %s.",dir);
+ if(!ok&&save_error[0])message(report,room,"Esportazione non salvata: %s\nCatalogo precedente conservato.",save_error);
  catalog_free(&c);import_unlock(held);return ok;
 }
 int player_import_folder(char *out,size_t room){return folder(out,room);}

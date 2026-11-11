@@ -1,6 +1,8 @@
 #ifndef GOLD_PLAYER_IMPORT_H
 #define GOLD_PLAYER_IMPORT_H
 #include <stddef.h>
+/* Shared persisted-pack limit; independent of active players in a career. */
+#define PLAYER_IMPORT_MAX_PLAYERS 2000000u
 /* NULL until an explicit import has committed a catalogue. Never scans Seasons. */
 const char *player_import_pack_path(void);
 /* Successful and rejected source outcomes commit together. Invalid ZIPs do not

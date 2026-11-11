@@ -197,7 +197,7 @@ static int import_database_csv(const char *path,char *report,size_t room)
   if(!db_add_source(&c,source,path)){why="Impossibile registrare la provenienza CSV";goto invalid;}
   if(wanted.p){free(c.p);c.p=wanted.p;c.n=wanted.n;c.cap=wanted.cap;wanted.p=NULL;wanted.n=wanted.cap=0;}
   if(!automatic_catalog(&c,&policy)||!reconcile_issues(&c)){why="Pulizia automatica non riuscita";goto invalid;}added+=policy.added;removed+=policy.removed;
-  uint32_t ready;if(!save_catalog(dir,&c,&ready)){why="Scrittura fallita: il database precedente resta disponibile";goto invalid;}
+  uint32_t ready;if(!save_catalog(dir,&c,&ready)){why=save_error;goto invalid;}
   unsigned pending=0;DeletedIndex active={0};if(deleted_index(&c,&active)){for(uint32_t i=0;i<c.ni;i++)if(!u32(c.issues[i].state)&&!deleted_person(&active,&c.issues[i].original))pending++;free(active.keys);}
   message(report,room,"CSV riuscito: %u aggiunti, %u aggiornati, %u eliminati.\n%u righe escluse rimosse; %u da correggere. %u giocatori disponibili.\nDatabase locale aggiornato; carriere gia salvate invariate.",added,updated,removed,skipped,pending,ready);ok=1;
   if(!export_catalog_csv(dir,&c)||!export_database_csv(dir,&c)){size_t used=report?strlen(report):0;if(report&&used<room)snprintf(report+used,room-used,"\nCSV non rigenerato: riprova Esporta database CSV.");}

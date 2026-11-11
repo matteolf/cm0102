@@ -18,7 +18,7 @@
 #include <stdlib.h>
 
 #define ROW 432u
-#define LIMIT 400000u
+#define LIMIT PLAYER_IMPORT_MAX_PLAYERS
 #define STAFF 0xae23bcu
 #define STAFF_N 0xae2364u
 #define PLAYER 0xae23c4u
