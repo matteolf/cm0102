@@ -136,6 +136,29 @@ def run():
         def csv_rows(label):
             data=(work/label/'correzioni.csv').read_bytes();assert data.startswith(b'\xef\xbb\xbf')
             return list(csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';'))
+        # ZIP packaging must not change database identity or reject repeated
+        # directory entries. Mixed separators and ./ are common repackaging.
+        _,layout_expected,_=invoke('layout-reference',[0])
+        for label,prefix in [('root-layout',''),('windows-layout','Bundle\\Data\\'),('dot-layout','./Bundle//Data/')]:
+            path=work/(label+'.zip')
+            with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
+                if prefix:
+                    import warnings
+                    with warnings.catch_warnings():
+                        warnings.simplefilter('ignore',UserWarning)
+                        z.writestr(prefix,b'');z.writestr(prefix,b'')
+                for number,(name,data) in enumerate(fixtures[0][1].items()):
+                    z.writestr(prefix+('./' if number%2 else '')+name.upper(),data)
+            result=command(label,path)
+            assert Path(result.stdout.splitlines()[-1]).read_bytes()==layout_expected
+        ambiguous_zip=work/'ambiguous-layout.zip'
+        with zipfile.ZipFile(ambiguous_zip,'w') as z:
+            for name,data in fixtures[0][1].items():z.writestr('Data/'+name,data)
+            z.writestr('./Data//STAFF.DAT',fixtures[0][1]['staff.dat'])
+        for _ in range(2):
+            result=command('retry-layout',ambiguous_zip)
+            assert '0 gia presenti' in result.stdout and 'Nomi duplicati' in result.stdout
+            assert len(csv_rows('retry-layout'))==1
         def edit(label,rows):
             target=work/(label+'-edited.csv')
             with target.open('w',encoding='utf-8-sig',newline='') as f:
@@ -183,10 +206,16 @@ def run():
         unknown=fixture(ca=177);up=work/'unknown.zip'
         with zipfile.ZipFile(up,'w') as z:
             for name,data in unknown.items():z.writestr('Data/'+name,data)
-        command('unknown',up);assert len(csv_rows('unknown'))==2 and csv_rows('unknown')[0]['reason_code']=='DATABASE_NOT_RECOGNIZED'
+        command('unknown',up);assert len(csv_rows('unknown'))==3 and csv_rows('unknown')[0]['reason_code']=='DATABASE_NOT_RECOGNIZED'
+        assert 'firma non censita' in (work/'unknown/riepilogo.txt').read_text()
+        nested=work/'bundle.zip'
+        with zipfile.ZipFile(nested,'w') as z:z.writestr('Database.zip',archives[0].read_bytes())
+        result=command('bundle',nested)
+        assert 'archivi ZIP interni' in result.stdout
         incomplete=work/'incomplete.zip'
         with zipfile.ZipFile(incomplete,'w') as z:z.writestr('Data/index.dat',b'incomplete')
         command('incomplete',incomplete);assert csv_rows('incomplete')[0]['reason_code']=='DATABASE_INCOMPLETE'
+        assert 'staff.dat' in (work/'incomplete/riepilogo.txt').read_text()
         command('unreadable',work/'missing.zip',archives[0]);assert csv_rows('unreadable')[0]['reason_code']=='ZIP_UNREADABLE'
         assert 'missing.zip' in (work/'unreadable/riepilogo.txt').read_text()
         # Every early exclusion survives a large report and process restart.

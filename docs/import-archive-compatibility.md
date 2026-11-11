@@ -26,3 +26,22 @@ Verification:
 - Python catalogue tests, including metadata/header consistency.
 - `python3 tests/import/check_uploaded_databases.py <3.9.60.zip> <3.9.68.zip> <October-2026.zip>`: real ZIP import, both record formats, named birth-year/club checks, sorted pack identities/CRC, filename independence, repeated/combined import and unknown-version rollback.
 - Windows cross-build and unsigned NSIS update installer. Full interactive game loading remains to be checked on the installed Windows game.
+
+## Aggiornamento 11 novembre 2026: percorsi e diagnosi
+
+L'importatore ora normalizza `\\`, `/`, componenti `./` e separatori ripetuti. Le voci di cartella duplicate sono ammesse; due file con lo stesso percorso normalizzato restano rifiutati per non scegliere una tabella arbitraria. I percorsi assoluti e `..` restano rifiutati.
+
+Gli ZIP rifiutati interamente per struttura possono essere riselezionati: non vengono piu saltati come gia presenti. Il tentativo aggiorna la diagnosi senza duplicare la fonte o il record di errore; un errore non cancella altri database importati.
+
+La schermata di esito e `riepilogo.txt` distinguono:
+
+- tabelle obbligatorie mancanti, elencate per nome nella cartella di `index.dat`;
+- `index.dat` incoerente con numero, formato o dimensione dei record;
+- struttura leggibile ma firma non censita, con dimensioni di `staff.dat`, `club.dat` e record staff;
+- assenza di `index.dat`, compreso il caso di pacchetti contenenti altri ZIP. Questi ultimi vanno estratti prima di selezionare gli ZIP dei singoli database.
+
+Non si deduce la correzione delle date dal nome dell'archivio: per aggiungere una firma sconosciuta occorre esaminare lo ZIP reale.
+
+Verifiche eseguite: suite nativa ZIP/CSV con ASan/UBSan, formati staff sintetici da 110 byte, layout alla radice/in cartelle/Windows/misti, cartelle duplicate, collisioni tra alias rifiutate, ritentativo senza duplicazione, archivi annidati segnalati e dettagli delle tabelle mancanti. Importazione reale del 3.9.68 da 157 byte/record: 96.034 giocatori disponibili, 4.248 identita da verificare, zero ZIP rifiutati. Gli altri ZIP dell'utente non sono presenti in questo workspace e non sono stati verificati in questa sessione.
+
+Installer: `downloads/Gold-ZIP-Compatibility-1.0.0-x64-Setup.exe`. Chiudi il gioco, seleziona l'installazione Gold Edition esistente e poi riprova gli ZIP rifiutati. Backup del precedente eseguibile con suffisso `.before-zip-compatibility`; i salvataggi non vengono riscritti. Include le regole automatiche giocatori e il database CSV degli aggiornamenti precedenti. Compilazione Windows x64 e NSIS completate; nessuna partita interattiva completa su Windows verificata.
