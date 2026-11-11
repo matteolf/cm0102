@@ -4,7 +4,7 @@ Test project /workspace/cm0102/work/build-tests
     Start 86: zip_picker
 2/9 Test #86: zip_picker .......................   Passed    0.01 sec
     Start 89: player_import_native
-3/9 Test #89: player_import_native .............   Passed    3.85 sec
+3/9 Test #89: player_import_native .............   Passed    3.88 sec
     Start 90: save_locations
 4/9 Test #90: save_locations ...................   Passed    0.00 sec
     Start 91: save_locations_custom
@@ -20,4 +20,4 @@ Test project /workspace/cm0102/work/build-tests
 
 100% tests passed out of 9
 
-Total Test time (real) =   3.89 sec
+Total Test time (real) =   3.91 sec

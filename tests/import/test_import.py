@@ -72,6 +72,8 @@ def run():
         accented=fixture(born=0);accented['first_names.dat']=b'Jos\xe9'.ljust(51,b'\0')+accented['first_names.dat'][51:]
         fixtures.append(('December 2011',accented))
         french=fixture();french['nation.dat'][4:12]=b'France\0\0';fixtures.append(('March 2008',french))
+        bad_attributes=fixture();bad_attributes['first_names.dat']=bytes(120);struct.pack_into('<i',bad_attributes['staff.dat'],97,999)
+        fixtures.append(('March 2008',bad_attributes))
         signatures=[];shifts=[];archives=[]
         for i,(name,files) in enumerate(fixtures):
             path=work/f'{i}.zip';archives.append(path)
@@ -151,6 +153,8 @@ def run():
         command('accented','--csv',edit('accented',accent));assert not csv_rows('accented')
         invoke('nationality-conflict',[0,14]);conflicts=csv_rows('nationality-conflict')
         assert conflicts and all(v['reason_code']=='NATIONALITY_CONFLICT' for v in conflicts)
+        invoke('bad-attributes',[15]);badattrs=csv_rows('bad-attributes');badattrs[0]['first_name']='Alpha';badattrs[0]['action']='apply'
+        command('bad-attributes','--csv',edit('bad-attributes',badattrs),success=False)
         # Existing review identity requires an explicit guarded replacement.
         invoke('repair',[8]);issues=csv_rows('repair');assert issues[0]['reason_code']=='BIRTH_DATE_MISSING'
         issues[0]['birth_date']='2000-02-29';issues[0]['action']='apply';bad=edit('repair',issues)

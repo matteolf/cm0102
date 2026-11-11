@@ -186,7 +186,7 @@ int player_import_csv(const char *path,char *report,size_t room)
   if(u32(v->state))goto invalid; /* stale file cannot overwrite newer corrections */
   if(!strcmp(fields[7],"skip")){put32(v->state,2);changed++;continue;}
   int replace=!strcmp(fields[7],"replace_review");if(strcmp(fields[7],"apply")&&!replace)goto invalid;
-  if(u32(v->id)==UINT32_MAX||!strcmp((char *)v->reason,"DATABASE_NOT_RECOGNIZED")||!strcmp((char *)v->reason,"IDENTITY_INCOMPLETE"))goto invalid;
+  if(!u32(v->recoverable)||u32(v->id)==UINT32_MAX||!strcmp((char *)v->reason,"DATABASE_NOT_RECOGNIZED")||!strcmp((char *)v->reason,"IDENTITY_INCOMPLETE"))goto invalid;
   Person p=v->original;
   if(!from_utf8(fields[14],p.b+32)||!from_utf8(fields[15],p.b+84)||!parse_birth(fields[16],&p)||!from_utf8(fields[17],p.b+300)||!from_utf8(fields[18],p.b+196)||!from_utf8(fields[19],p.b+248)||!identity(&p)||!mapping_known(&c,&p))goto invalid;
   unsigned year=u16(p.b+188),snap=u32(p.b+432)/10000;if(snap&&(year>snap||snap-year>100))goto invalid;

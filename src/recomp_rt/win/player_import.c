@@ -42,7 +42,7 @@ typedef struct { uint8_t b[CROW]; } Person;
 /* Fixed byte arrays make generation files independent of host ABI/endian. */
 typedef struct { uint8_t digest[32], filename[1024], time[8]; } ImportSource;
 typedef struct {
- uint8_t key[32], source[32], database[260], id[4], reason[48], state[4];
+ uint8_t key[32], source[32], database[260], id[4], reason[48], state[4], recoverable[4];
  uint8_t detail[256], source_values[160];
  Person original, corrected;
 } ImportIssue;
@@ -333,27 +333,33 @@ static int issue_add(Catalog *c,const uint8_t *source,const char *db,uint32_t id
  ImportIssue *v=c->issues+c->ni++;memset(v,0,sizeof *v);memcpy(v->source,source,32);
  snprintf((char *)v->database,260,"%s",db);put32(v->id,id);snprintf((char *)v->reason,48,"%s",reason);
  snprintf((char *)v->detail,256,"%s",reason);
- if(p)v->original=v->corrected=*p;
+ if(p){v->original=v->corrected=*p;put32(v->recoverable,1);}
  SeasonsSha sha;seasons_sha_init(&sha);seasons_sha_update(&sha,source,32);seasons_sha_update(&sha,db,strlen(db));seasons_sha_update(&sha,v->id,4);hex_digest(&sha,v->key);return 1;
 }
 static const char *review_reason(unsigned flags)
 {
  return flags&NATIONALITY_CONFLICT?"NATIONALITY_CONFLICT":flags&DOB_CONFLICT?"BIRTH_DATE_CONFLICT":flags&HOMONYM?"HOMONYM":flags&CLUB_CONFLICT?"CLUB_AMBIGUOUS":"BIRTH_DATE_MISSING";
 }
-static int add_database(Catalog *c,const Database *d,const uint8_t *source,const char *db,char *err,size_t room)
+static int unknown_database(Catalog *c,const Database *d,const uint8_t *source,const char *db)
 {
- const SeasonKnownDb *k=known(d);if(!k){
  for(uint32_t i=0;i<d->t[6].n;i++){
-  const uint8_t *st=row(d,6,(int32_t)i);int32_t pid=i32(st+(d->t[6].size==110?0x61:0x91));if(pid<0)continue;
+  const uint8_t *st=row(d,6,(int32_t)i);int32_t pid=i32(st+(d->t[6].size==110?0x61:0x91));if(pid==-1)continue;
   Person p={0};name(d,13,i32(st+4),p.b+32,0);name(d,14,i32(st+8),p.b+84,0);
   put16(p.b+188,u16(st+18));put16(p.b+190,u16(st+16));
+  const uint8_t *nat=canonical(d,4,i32(st+26));if(nat&&memchr(nat+4,0,51))text(p.b+300,nat+4,50);
+  club(d,i32(st+57),p.b+196,p.b+248);
   if(!issue_add(c,source,db,i,"DATABASE_NOT_RECOGNIZED",&p))return 0;
- }
- message(err,room,"Database valido ma versione non ancora censita (club.dat: %llu byte, staff.dat: %llu byte). Nessuna data e stata modificata.",(unsigned long long)d->files[2].n,(unsigned long long)d->files[1].n);return 1;}
+  ImportIssue *v=c->issues+c->ni-1;put32(v->recoverable,0);
+  snprintf((char *)v->source_values,160,"staff_id=%d; first_id=%d; surname_id=%d; birth_year=%u; birth_day=%d; nation_id=%d; club_id=%d; player_id=%d",i32(st),i32(st+4),i32(st+8),u16(st+18),(int16_t)u16(st+16),i32(st+26),i32(st+57),pid);
+ }return 1;
+}
+static int add_database(Catalog *c,const Database *d,const uint8_t *source,const char *db,char *err,size_t room)
+{
+ const SeasonKnownDb *k=known(d);if(!k)return unknown_database(c,d,source,db);
  const SeasonDateShifts *sh=NULL;for(int i=0;i<season_date_shifts_count;i++)if(!strcmp(season_date_shifts[i].name,k->name)){sh=season_date_shifts+i;break;}
  for(unsigned i=0;i<sizeof player_import_sources/sizeof *player_import_sources;i++)
   if(k==&player_import_sources[i].database){sh=&player_import_sources[i].dates;break;}
- uint32_t date=snapshot(k);if(!sh||!date){message(err,room,"Metadati mancanti per %s.",k->name);return 0;}
+ uint32_t date=snapshot(k);if(!sh||!date)return unknown_database(c,d,source,db);
  fprintf(stderr,"recomp: player import: recognized %s; staff format %u bytes; birth shift %+d; career shift %+d\n",k->name,d->t[6].size,sh->birth,sh->staff_history);
  uint32_t ns=d->t[6].n;First *first=calloc(ns?ns:1,sizeof *first);if(!first)return 0;
  uint8_t *ambiguous=homonyms(d);if(!ambiguous){free(first);return 0;}
@@ -385,6 +391,7 @@ static int add_database(Catalog *c,const Database *d,const uint8_t *source,const
   put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));if(attributes)memcpy(p.b+352,attributes,70);memcpy(p.b+422,s+0x56,8);historical_best_player(p.b+352,p.b+352);historical_best_personality(p.b+422,p.b+422);
   if(!reason&&(u32(p.b+444)&REVIEW))reason=review_reason(u32(p.b+444));
   if(!issue_add(c,source,db,i,reason?reason:"",&p)){free(first);free(ambiguous);return 0;}
+  put32(c->issues[c->ni-1].recoverable,attributes&&i32(s)==(int32_t)i);
   snprintf((char *)c->issues[c->ni-1].source_values,160,"staff_id=%d; first_id=%d; surname_id=%d; birth_year=%u; birth_day=%d; nation_id=%d; club_id=%d; player_id=%d",i32(s),i32(s+4),i32(s+8),u16(s+18),(int16_t)u16(s+16),i32(s+26),i32(s+57),pid);
   if(!reason)put32(c->issues[c->ni-1].state,3);
   if(reason&&strcmp(reason,"BIRTH_DATE_MISSING")&&strcmp(reason,"BIRTH_DATE_INVALID")&&strcmp(reason,"HOMONYM")&&strcmp(reason,"CLUB_AMBIGUOUS"))continue;
