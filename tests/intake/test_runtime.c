@@ -133,6 +133,7 @@ int main(int argc,char **argv)
   wr16(rows+432,190,181); /* 30 June 2008: becomes twelve on final June day */
  }
  if(free_agents){memset(rows+32,0,52);memset(rows+196,0,104);rows[430]='F';rows[431]='A';}
+ if(argc>1&&!strncmp(argv[1],"--load-",7))wr16(rows,188,2007);
  if(argc>1&&!strcmp(argv[1],"--birth-cutoff")){wr16(rows,188,1979);wr16(rows,190,364);wr16(rows+432,188,1980);wr16(rows+432,190,0);}
  memcpy(header,"BOSINPK1",8);wr32(header,8,1);wr32(header,12,5);wr32(header,16,432);wr32(header,20,crc(rows,free_agents?432:sizeof rows));if(free_agents)wr32(header,12,1);
  if(argc>1&&!strcmp(argv[1],"--corrupt"))rows[0]^=1;
@@ -140,7 +141,7 @@ int main(int argc,char **argv)
  setup();
  if(argc>1&&!strcmp(argv[1],"--birth-cutoff")){assert(historical_intake_prepare(NULL));assert(historical_intake_reserve_count()==4);assert(historical_capacity_prepare(400001));game_on=0;assert(historical_intake_reload());assert(historical_intake_prepare(NULL));assert(historical_intake_reserve_count()==4);unlink(path);puts("PASS: legacy pack cutoff keeps 01-01-1980 and excludes 31-12-1979 after reload");return 0;}
  if(free_agents){
-  assert(historical_intake_prepare(NULL));date(2020,181);historical_intake_loaded();
+  assert(historical_intake_prepare(NULL));date(2020,181);historical_intake_loaded();assert(!regen_calls);historical_intake_day();assert(!regen_calls);date(2020,182);historical_intake_day();
   uint8_t id[32]={1};uint32_t sid;assert(intake_ledger_find(id,&sid));uint32_t person=STAFF_BASE+sid*110,state=STATE_BASE+sid*79;
   assert(regen_calls==1&&!placed&&!stats_created&&!rd32(g_mem,person+0x39));
   assert(!rd32(g_mem,person+4)&&rd32(g_mem,person+8)==0x1701000); /* surname only, NULL first name */
@@ -218,6 +219,15 @@ int main(int argc,char **argv)
  wr32(g_mem,STAFF_BASE+110+0x69,0xdeadbeef);assert(historical_capacity_detach_unused()==1);
  assert(!rd32(g_mem,STAFF_BASE+110+0x69));
  historical_intake_after_load();
+ if(argc>1&&!strncmp(argv[1],"--load-",7)){
+  int saved=!strcmp(argv[1],"--load-jan-start")?0:!strcmp(argv[1],"--load-jan-end")?30:!strcmp(argv[1],"--load-jun-start")?152:181;
+  date(2020,saved);historical_intake_loading(1);historical_intake_day();assert(!regen_calls);
+  historical_intake_loaded();assert(!regen_calls);historical_intake_loading(0);
+  historical_intake_day();historical_intake_day();assert(!regen_calls&&!intake_ledger_count());
+  date(2020,saved+1);historical_intake_day();assert(regen_calls>0&&intake_ledger_count()>0);
+  int before=regen_calls;historical_intake_day();assert(regen_calls==before);
+  unlink(path);free(g_mem);puts("PASS: no intake during/after load or same-day ticks; next-day cumulative catch-up, including window end");return 0;
+ }
  if(daily_windows){
   uint8_t id[32]={1};
   for(int d=0;d<31;d++){
@@ -267,7 +277,7 @@ int main(int argc,char **argv)
  assert(!memcmp(live,g_mem+PLAYER_BASE,70));
  assert(rd32(g_mem,REGEN+0x3c)==0x1810000&&rd32(g_mem,REGEN+0x40)==7&&rd32(g_mem,REGEN+0x44)==9);assert(rd32(g_mem,NATION+0x88)==20);
  for(unsigned i=0;i<128;i++)assert(g_mem[0x1810000+i]==0x5a);
- historical_intake_reset();fail_placement=0;historical_intake_loaded();assert(placed==2);assert(rd32(g_mem,0xae236c)==3);assert(intake_ledger_count()==2);
+ historical_intake_reset();fail_placement=0;historical_intake_loaded();assert(!placed);historical_intake_day();assert(!placed);date(simulation_year,july);historical_intake_day();assert(placed==2);assert(rd32(g_mem,0xae236c)==3);assert(intake_ledger_count()==2);
  assert(!memcmp(live,g_mem+PLAYER_BASE,70));
  if(mutate_existing)assert(g_mem[STAFF_BASE+0x56]==17);
  unsigned team;uint8_t id[32]={1};uint32_t sid;assert(intake_ledger_find(id,&sid));assert(club_team_assigned(0,sid,&team)&&team==CLUB_U14);

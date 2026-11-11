@@ -32,6 +32,8 @@ typedef struct {Key *rows;size_t mask;} Map;
 static uint8_t *pack;
 static uint32_t count,player_end,staff_cursor,generation;
 static int attempted,regenerating,last_year,last_day=-1,preparing_data;
+static int deferred_year,deferred_start,deferred_days,loading;
+void historical_intake_loading(int active){loading=active!=0;}
 static Map present,names[3],clubs,nations;
 
 static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
@@ -181,7 +183,7 @@ void historical_intake_after_load(void)
 void historical_intake_reset(void)
 {
  map_free(&present);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
- staff_cursor=0;last_year=0;last_day=-1;regenerating=0;
+ staff_cursor=0;last_year=0;last_day=-1;regenerating=0;deferred_year=deferred_days=0;
  /* The immutable pack and allocation proof survive create_game's reset. */
 }
 int historical_intake_reload(void)
@@ -470,13 +472,20 @@ static void restore_live_players(uint8_t *copy,uint32_t pn,uint32_t sn)
 }
 static void intake(int initial)
 {
- if(rt_unwinding||season_change_is_creating()||!season_game_on()||!load_pack()||!count)return;
+ if(loading||rt_unwinding||season_change_is_creating()||!season_game_on())return;
  int year=rd16(g_mem,DATE+2),day=(int16_t)rd16(g_mem,DATE),july=doy(year,7,1);
  if(year<1901||year>9987||day<0||day>=365+leap(year)||(year==last_year&&day==last_day))return;
+ if(!load_pack()||!count)return;
  int window_start=0,window_days=31;
  if(initial){if(day<july)return;}
  else if(day>=doy(year,6,1)&&day<july){window_start=doy(year,6,1);window_days=30;}
- else if(day>=31)return;
+ else if(day>=31){
+  if(year!=deferred_year||!deferred_days)return;
+  window_start=deferred_start;window_days=deferred_days;
+ }
+ int eligible_day=day;
+ if(!initial&&eligible_day>window_start+window_days-1)eligible_day=window_start+window_days-1;
+ deferred_year=deferred_days=0;
  /* Every January and June starts afresh over the immutable full catalogue.
   * Due buckets are cumulative: birthdays, failed placements and mid-window
   * loads are retried. Only successful acknowledgements live in the save ledger.
@@ -486,7 +495,7 @@ static void intake(int initial)
   for(uint32_t i=0;i<count&&!any;i++){
    const uint8_t *r=pack+i*ROW;int bd;
    if(get32(r)%(uint32_t)window_days>(uint32_t)(day-window_start)||intake_ledger_find(r,NULL))continue;
-   if(born_age(r,year,day,&bd)>=12)any=1;
+   if(born_age(r,year,eligible_day,&bd)>=12)any=1;
   }
   if(!any){last_year=year;last_day=day;return;}
  }
@@ -502,7 +511,7 @@ static void intake(int initial)
   char key[416];pair_key(key,(char *)r+32,(char *)r+84);uint32_t found=map_get(&present,key);
   if(found){if(found==UINT32_MAX)ambiguous++;else{intake_ledger_record(r,found-1);existing++;}continue;}
   int birth_day,age=born_age(r,year,day,&birth_day);int admission_day;
-  if(born_age(r,year,initial?july:day,&admission_day)<12){waiting++;continue;}
+  if(born_age(r,year,initial?july:eligible_day,&admission_day)<12){waiting++;continue;}
   pair_key(key,(char *)r+196,(char *)r+248);uint32_t club=free_agent(r)?0:map_get(&clubs,key);normalize(key,(char *)r+300);uint32_t nation=map_get(&nations,key);
   if((!free_agent(r)&&(!club||club==UINT32_MAX))||!nation||nation==UINT32_MAX){failed++;continue;}
   if(get32(r+192)&1u)age=year-(int)get16(r+188); /* oldest possible age for strict category caps */
@@ -515,7 +524,18 @@ static void intake(int initial)
 }
 void historical_intake_day(void){intake(0);}
 void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);if(!rt_unwinding)rt_attribute_audit("after-historical-intake");}
-void historical_intake_loaded(void){stats_repair_loaded();if(rt_unwinding)return;if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}
+void historical_intake_loaded(void)
+{
+ /* Loading is restoration, never an intake event. Suppress all ticks on the
+  * restored date; the next real day catches up cumulatively, even Feb 1/Jul 1. */
+ last_year=rd16(g_mem,DATE+2);last_day=(int16_t)rd16(g_mem,DATE);
+ deferred_year=deferred_days=0;
+ if(last_day>=0&&last_day<31){deferred_year=last_year;deferred_start=0;deferred_days=31;}
+ else if(last_day>=doy(last_year,6,1)&&last_day<doy(last_year,7,1)){deferred_year=last_year;deferred_start=doy(last_year,6,1);deferred_days=30;}
+ stats_repair_loaded();if(rt_unwinding)return;
+ if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
+ player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
+}
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
 {

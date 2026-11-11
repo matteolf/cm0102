@@ -43,10 +43,12 @@ void season_dates_forget(void) {}
 void caps_wide_reset(void) {}
 void season_change_reset(void) {}
 void season_change_loaded(void) {}
+static int intake_loading;
 int historical_intake_prepare(const char *dir) { (void)dir; return 1; }
 
 void o_0082a9c0(void)
 {
+    assert(intake_loading);
     original_calls++;
     /* Existing player pointers stand in for the completed original load. */
     for (uint32_t i = 0; i < 50; i++) {
@@ -59,9 +61,10 @@ void o_0082a9c0(void)
     returned = cpu;
 }
 
+void historical_intake_loading(int active){intake_loading=active;}
 void historical_intake_loaded(void)
 {
-    assert(!rt_unwinding && cpu.eax && original_calls);
+    assert(intake_loading&&!rt_unwinding && cpu.eax && original_calls);
     /* An intake while frozen observes the fixed cache and cannot grow it. */
     uint32_t data = rt_club_roster_data(CLUB, 1);
     assert(data != CLUB + 0xd7);
@@ -137,19 +140,19 @@ int main(int argc, char **argv)
 
     fixture();
     f_0082a9c0();
-    assert(imported == 1 && original_calls == 1);
+    assert(!intake_loading&&imported == 1 && original_calls == 1);
     assert(!memcmp(&cpu, &returned, sizeof cpu));
     assert(rt_club_roster_count(CLUB) == 51);
     assert(rd32(g_mem, STAFF + 50 * 110 + 0x39) == CLUB);
 
     fixture(); load_result = 0;
     f_0082a9c0();
-    assert(imported == 1 && original_calls == 2);
+    assert(!intake_loading&&imported == 1 && original_calls == 2);
     assert(!memcmp(&cpu, &returned, sizeof cpu));
 
     fixture(); load_result = 1; load_unwind = 1;
     f_0082a9c0();
-    assert(imported == 1 && original_calls == 3 && rt_unwinding);
+    assert(!intake_loading&&imported == 1 && original_calls == 3 && rt_unwinding);
     assert(!memcmp(&cpu, &returned, sizeof cpu));
     /* Unwinding must still balance the roster freeze before returning. */
     rt_unwinding = 0;

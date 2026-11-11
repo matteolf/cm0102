@@ -267,7 +267,7 @@ static void fit_front(const char *s, int width, char *out, size_t room)
 
 /* The folder of the saved games: the folder of the next start when the player chose another one in this run, else
  * the folder in use. */
-static const char *shown_folder(void) { return picked[0] ? picked : win_save_folder(); }
+static const char *shown_folder(void) { const char *actual=win_last_save_folder();return picked[0]?picked:actual?actual:win_save_folder(); }
 
 /* The whole path of that folder in code page 1252, as the system writes it: "\" between the parts on Windows. */
 static void folder_text(char *out, size_t room)
@@ -281,7 +281,7 @@ static void folder_text(char *out, size_t room)
 /* Opens the save folder in the file manager. 1 when the file manager started. */
 static int open_save_folder(const char *dir)
 {
-    int ok = host_open_folder(dir);
+    int ok = picked[0]?host_open_folder(dir):win_open_save_locations();
     fprintf(stderr, "recomp: open folder %s: %s\n", dir, ok ? "started" : "failed");
     return ok;
 }

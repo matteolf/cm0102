@@ -29,10 +29,10 @@ jobs:
       - name: Test native import, CSV, buttons, saves and regressions
         run: |
           cmake -S . -B build-tests
-          cmake --build build-tests --target player_import_screen_test player_import_reload_test save_locations_test options_test zip_picker_test historical_memory_files_test --parallel 2
+          cmake --build build-tests --target player_import_screen_test player_import_reload_test player_import_capacity_test player_import_compact_test player_import_prepare_test save_locations_test visible_external_save_test historical_intake_test historical_load_order_test options_test zip_picker_test historical_memory_files_test --parallel 2
           mkdir -p dist
           set -o pipefail
-          ctest --test-dir build-tests -R '^(player_import|save_locations|options|zip_picker|historical_memory_files)' --output-on-failure | tee dist/test-results.txt
+          ctest --test-dir build-tests -R '^(player_import|save_locations|visible_external_save|historical_intake_load_|historical_load_order|options|zip_picker|historical_memory_files)' --output-on-failure | tee dist/test-results.txt
       - name: Get SDL2 MinGW development files
         run: |
           curl --fail --location --retry 3 -o sdl2.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-2.32.0/SDL2-devel-2.32.0-mingw.tar.gz

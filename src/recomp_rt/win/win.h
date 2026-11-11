@@ -27,6 +27,7 @@ static inline void win_put_str(uint32_t dst, const char *s, uint32_t room)
 /* Settings of the run (main.c). */
 extern char win_game_dir[1024];        /* host folder of the original: cwd, registry Location */
 extern char win_user_dir[1024];        /* host folder of every write: ~/Library/Application Support/cm0102 */
+const char *win_last_save_folder(void);
 int win_open_save_locations(void); /* Explorer uses physical folders, not the virtual game path. */
 const char *win_save_folder(void);   /* files.c: the folder of the saved games (save_folder or the user folder) */
 int win_game_date(int *year, int *month, int *day);   /* savename.c: the game date, month and day from 1; 0 when unknown */
