@@ -23,11 +23,11 @@ Esporta una copia nuova prima di ogni operazione. Conserva le prime due righe di
 
 | Colonna | Esempio | Regola |
 | --- | --- | --- |
-| `nome` | Mario | Obbligatorio, fino a 50 caratteri nel formato CP1252 del gioco. |
+| `nome` | Mario | Facoltativo, fino a 50 caratteri nel formato CP1252 del gioco. |
 | `cognome` | Rossi | Obbligatorio; nome e cognome non devono duplicare una persona già presente. |
 | `data_nascita` | 2005-03-21 | AAAA-MM-GG; è accettato anche GG/MM/AAAA, usato da Excel italiano. |
 | `nazione` | Italy | Copia il nome esatto da una riga valida del catalogo. |
-| `club` | AC Milan | Copia una coppia club/nazione_club presente nei dati importati. |
+| `club` | AC Milan | Copia una coppia club/nazione_club presente nei dati importati, oppure lascia entrambi vuoti per uno svincolato senza contratto. |
 | `nazione_club` | Italy | Va insieme al club; non usare una sigla o traduzione diversa. |
 | `ruolo` | MC | Obbligatorio per un nuovo giocatore; codici nella tabella seguente. |
 | `abilita_attuale` | 60 | 1–200; per un nuovo giocatore, vuota = 50. |
@@ -82,3 +82,9 @@ Il gioco non completa automaticamente informazioni sconosciute per dichiarare ri
 Cambiano il **catalogo locale PlayerImports** e il pack usato per gli ingressi futuri. Le copie originali nei file ZIP e i database originali del gioco non vengono riscritti. Le carriere già salvate non vengono ripulite o modificate retroattivamente: un giocatore già entrato in una carriera non viene cancellato da quella carriera modificando il CSV.
 
 Il catalogo v4 legge i cataloghi v1–v3 e conserva l'audit delle fonti, le correzioni e le esclusioni esplicite. Catalogo e pack vengono scritti in una nuova generazione prima del cambio atomico di `current`; rimane una generazione precedente. Le versioni vecchie del programma possono non leggere il nuovo formato v4.
+
+## Regole automatiche
+
+Premi **Esporta database CSV** per applicare le regole anche al catalogo gia importato. I giocatori senza data di nascita completa vengono esclusi automaticamente. Il solo cognome e valido: il nome puo restare vuoto. I giocatori esplicitamente senza squadra entrano come svincolati, senza contratto; il contratto di due anni si applica ai nuovi giocatori con squadra.
+
+I duplicati con identita, data di nascita e nazionalita compatibili vengono accorpati conservando i migliori attributi. Per omonimi con dati discordanti rimane una sola riga da verificare, proposta in base ai migliori attributi. Tutte le fonti originali restano registrate nell’audit. Le correzioni e le eliminazioni esplicite restano prioritarie; le carriere salvate non vengono riscritte.

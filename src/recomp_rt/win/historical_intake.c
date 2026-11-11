@@ -83,6 +83,7 @@ static int map_put(Map *m,const char *key,uint32_t value)
 }
 static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_t i=hash(key)&m->mask;while(m->rows[i].key){if(!strcmp(m->rows[i].key,key))return m->rows[i].value;i=(i+1)&m->mask;}return 0;}
 static int string_at(uint32_t p){return p && p < 0xef000000u-51u && memchr(g_mem+p,0,51)!=NULL;}
+static int free_agent(const uint8_t *r){return r[430]=='F'&&r[431]=='A';}
 static int load_pack(void)
 {
  if(attempted)return pack!=NULL;
@@ -101,7 +102,7 @@ static int load_pack(void)
  for(uint32_t i=0;i<n;i++){
   uint8_t *r=p+i*ROW;unsigned year=get16(r+188),day=get16(r+190);uint8_t any=0;for(int k=0;k<32;k++)any|=r[k];
   if(!any||year<1901||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(i&&memcmp(r-ROW,r,32)>=0)){free(p);goto bad;}
-  const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=2&&!r[offsets[k]])){free(p);goto bad;}
+  const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=0&&k!=2&&!(free_agent(r)&&(k==3||k==4))&&!r[offsets[k]])){free(p);goto bad;}
  }
  fclose(f);pack=p;count=n;fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
 bad:fclose(f);fprintf(stderr,"recomp: historical intake: rejected damaged player pack %s\n",path);return 0;
@@ -230,8 +231,8 @@ static int build_maps(void)
   for(uint32_t i=0;i<n;i++){uint32_t p=base+i*60;if(!string_at(p))return 0;if(*win_str(p)&&!map_get(names+k,win_str(p))&&!map_put(names+k,win_str(p),p))return 0;}
  }
  char key[416];for(uint32_t i=0;i<ns;i++){
-  uint32_t s=staff+i*110,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8);if(!string_at(a)||!string_at(b)||!*win_str(a)||!*win_str(b))continue;
-  pair_key(key,win_str(a),win_str(b));if(!map_put(&present,key,i+1))return 0;
+  uint32_t s=staff+i*110,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8);if((a&&!string_at(a))||!string_at(b)||!*win_str(b))continue;
+  pair_key(key,a?win_str(a):"",win_str(b));if(!map_put(&present,key,i+1))return 0;
  }
  uint32_t nat=rd32(g_mem,0xae23a8u);if(!nat&&nn)return 0;
  for(uint32_t i=0;i<nn;i++){uint32_t p=nat+i*290;if(!string_at(p+4))return 0;normalize(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return 0;}
@@ -353,7 +354,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
 {
  uint32_t first=map_get(names,(char *)r+32),last=map_get(names+1,(char *)r+84),common=r[136]?map_get(names+2,(char *)r+136):0;
  uint32_t self=rd32(g_mem,REGEN),states=rd32(g_mem,STATES),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N),staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N);
- if(!first||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=player_end||sn<16)return 0;
+ if((r[32]&&!first)||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=player_end||sn<16)return 0;
  uint32_t s=0,id=0;for(;staff_cursor<sn-16;staff_cursor++){
   uint32_t at=staff+staff_cursor*110;
   if(g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==staff_cursor){s=at;id=staff_cursor++;break;}
@@ -398,6 +399,15 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  for(unsigned i=0;i<8;i++)if(r[422+i]>=1&&r[422+i]<=20)g_mem[s+0x56+i]=r[422+i];
  wr16(g_mem,s+0x18,age);wr32(g_mem,s+0x1a,nation);wr32(g_mem,s+0x1e,0);g_mem[s+0x3d]=11;g_mem[s+0x6d]=0;
  call(0x538ec0u,0,1,&s);if(rt_unwinding)return 0;call(0x538bc0u,0,1,&s);if(rt_unwinding)return 0;
+ if(free_agent(r)){
+  /* Native regeneration had its random placement disabled. A free agent must
+   * retain absent contract indexes, no squad and no synthetic club history. */
+  uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return 0;
+  if(rd32(g_mem,s+0x39)||contract){fprintf(stderr,"recomp: historical intake: free agent %u has unexpected employment\n",id);return 0;}
+  wr32(g_mem,state,UINT32_MAX);wr32(g_mem,state+4,UINT32_MAX);date_set(s+0x46,1900,0);
+  if(!intake_ledger_record(r,id))rt_fatal("historical intake: cannot record free agent");
+  return 1;
+ }
  /* No random club placement is suppressed now: request this exact parent club. */
  uint32_t args[]={s,club};uint32_t result=call(0x7a6f10u,self,2,args);if(rt_unwinding)return 0;
  uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return 0;
@@ -489,8 +499,8 @@ static void intake(int initial)
   if(found){if(found==UINT32_MAX)ambiguous++;else{intake_ledger_record(r,found-1);existing++;}continue;}
   int birth_day,age=born_age(r,year,day,&birth_day);int admission_day;
   if(born_age(r,year,initial?july:day,&admission_day)<12){waiting++;continue;}
-  pair_key(key,(char *)r+196,(char *)r+248);uint32_t club=map_get(&clubs,key);normalize(key,(char *)r+300);uint32_t nation=map_get(&nations,key);
-  if(!club||club==UINT32_MAX||!nation||nation==UINT32_MAX){failed++;continue;}
+  pair_key(key,(char *)r+196,(char *)r+248);uint32_t club=free_agent(r)?0:map_get(&clubs,key);normalize(key,(char *)r+300);uint32_t nation=map_get(&nations,key);
+  if((!free_agent(r)&&(!club||club==UINT32_MAX))||!nation||nation==UINT32_MAX){failed++;continue;}
   if(get32(r+192)&1u)age=year-(int)get16(r+188); /* oldest possible age for strict category caps */
   if(insert_player(r,club,nation,age,birth_day)){
    uint32_t id;intake_ledger_find(r,&id);pair_key(key,(char *)r+32,(char *)r+84);if(!map_put(&present,key,id+1))rt_fatal("historical intake: no identity memory");added++;

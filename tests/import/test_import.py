@@ -32,7 +32,7 @@ def fixture(current=0, ca=100, career=None, born=2000, day=120, homonym=False):
     for i in range(2):
         at=i*110
         struct.pack_into('<iiii',staff,at,i,i,i,-1)
-        struct.pack_into('<hHI',staff,at+16,day if i==0 else 100,born if i==0 else (0 if homonym else 2001),1)
+        struct.pack_into('<hHI',staff,at+16,day if i==0 else 100,born if i==0 else (2002 if homonym else 2001),1)
         struct.pack_into('<i',staff,at+26,0);struct.pack_into('<i',staff,at+57,current if i==0 else 0);struct.pack_into('<i',staff,at+97,i)
         struct.pack_into('<i',staff,220+i*70,i);struct.pack_into('<hh',staff,220+i*70+5,ca if i==0 else 80,180)
         if i==0:
@@ -65,15 +65,18 @@ def run():
                   ('March 2008',fixture(current=1,ca=101)),
                   ('December 2011',fixture(born=0)),
                   ('June 2007',fixture(current=1,ca=50,born=0))]
-        missing_name=fixture();missing_name['first_names.dat']=bytes(120)
+        missing_name=fixture();missing_name['second_names.dat']=bytes(120)
         missing_nation=fixture();struct.pack_into('<i',missing_nation['staff.dat'],26,999)
         missing_club=fixture(current=999)
         fixtures.extend([('March 2008',missing_name),('March 2008',missing_nation),('March 2008',missing_club)])
-        accented=fixture(born=0);accented['first_names.dat']=b'Jos\xe9'.ljust(51,b'\0')+accented['first_names.dat'][51:]
+        accented=fixture(current=999);accented['first_names.dat']=b'Jos\xe9'.ljust(51,b'\0')+accented['first_names.dat'][51:]
         fixtures.append(('December 2011',accented))
         french=fixture();french['nation.dat'][4:12]=b'France\0\0';fixtures.append(('March 2008',french))
         bad_attributes=fixture();bad_attributes['first_names.dat']=bytes(120);struct.pack_into('<i',bad_attributes['staff.dat'],97,999)
         fixtures.append(('March 2008',bad_attributes))
+        unemployed=fixture(current=-1);nickname=fixture();nickname['first_names.dat']=bytes(120)
+        exact=fixture(homonym=True);struct.pack_into('<hHI',exact['staff.dat'],126,120,2000,1)
+        fixtures.extend([('March 2008',unemployed),('March 2008',nickname),('March 2008',exact)])
         signatures=[];shifts=[];archives=[]
         for i,(name,files) in enumerate(fixtures):
             path=work/f'{i}.zip';archives.append(path)
@@ -111,12 +114,12 @@ def run():
         _,a,rows=invoke('forward',[2]);_,b,_=invoke('reverse',[2]);assert a==b and rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC'
         _,a,rows=invoke('forward',[3]);_,b,_=invoke('reverse',[3]);assert a==b and rows['Alpha'][196:248].split(b'\0')[0]==b'Alpha FC'
         _,_,rows=invoke('homonym',[4]);assert 'Alpha' not in rows
-        _,_,rows=invoke('unknown-birthday',[5]);assert struct.unpack_from('<HHI',rows['Alpha'],188)==(2000,365,1)
+        _,_,rows=invoke('unknown-birthday',[5]);assert 'Alpha' not in rows
         _,_,rows=invoke('unknown-birthday',[0]);assert struct.unpack_from('<HHI',rows['Alpha'],188)==(2000,120,0)
         _,_,rows=invoke('missing-birthday',[8]);assert 'Alpha' not in rows
         _,_,rows=invoke('missing-birthday',[0]);assert 'Alpha' in rows
         _,_,rows=invoke('missing-earlier',[9]);assert 'Alpha' not in rows
-        _,_,rows=invoke('missing-earlier',[0]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC' and struct.unpack_from('<h',rows['Alpha'],357)[0]==100
+        _,_,rows=invoke('missing-earlier',[0]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Alpha FC' and struct.unpack_from('<h',rows['Alpha'],357)[0]==100
         _,_,rows=invoke('conflicting-dob',[0,6]);assert 'Alpha' not in rows
         _,_,rows=invoke('ambiguous-current-club',[0,7]);assert 'Alpha' not in rows
         _,_,rows=invoke('ambiguous-current-club',[2]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC'
@@ -149,14 +152,14 @@ def run():
         corrected=edit('early11',issues);command('early11','--csv',corrected)
         _,_,rows=invoke('early11',[11]);assert 'Alpha' in rows and not csv_rows('early11')
         invoke('accented',[13]);accent=csv_rows('accented');assert accent[0]['first_name']=='José'
-        accent[0]['birth_date']='2000-01-01';accent[0]['action']='replace_review'
+        accent[0]['club']='Alpha FC';accent[0]['club_nation']='England';accent[0]['action']='apply'
         command('accented','--csv',edit('accented',accent));assert not csv_rows('accented')
         invoke('nationality-conflict',[0,14]);conflicts=csv_rows('nationality-conflict')
         assert conflicts and all(v['reason_code']=='NATIONALITY_CONFLICT' for v in conflicts)
         invoke('bad-attributes',[15]);badattrs=csv_rows('bad-attributes');badattrs[0]['first_name']='Alpha';badattrs[0]['action']='apply'
         command('bad-attributes','--csv',edit('bad-attributes',badattrs),success=False)
         # Existing review identity requires an explicit guarded replacement.
-        invoke('repair',[8]);issues=csv_rows('repair');assert issues[0]['reason_code']=='BIRTH_DATE_MISSING'
+        invoke('repair',[4]);issues=csv_rows('repair');assert issues[0]['reason_code']=='BIRTH_DATE_CONFLICT'
         issues[0]['birth_date']='2000-02-29';issues[0]['action']='apply';bad=edit('repair',issues)
         previous=(work/'repair/current').read_bytes();command('repair','--csv',bad,success=False)
         assert (work/'repair/current').read_bytes()==previous
@@ -164,7 +167,7 @@ def run():
         _,_,rows=invoke('repair',[0]);assert struct.unpack_from('<HH',rows['Alpha'],188)==(2000,59)
         command('repair','--csv',bad,success=False) # stale rows
         # Entire CSV rolls back for bad key, duplicate row, formula, date, mapping or action.
-        invoke('badcsv',[8]);base=csv_rows('badcsv');previous=(work/'badcsv/current').read_bytes()
+        invoke('badcsv',[4]);base=csv_rows('badcsv');previous=(work/'badcsv/current').read_bytes()
         for field,value in [('identity_key','0'*64),('source_sha256','f'*64),('source_id','999'),('birth_date','2001-02-29'),('nationality','Unknown'),('action','delete'),('first_name','=1+1')]:
             rows=[dict(base[0])];rows[0]['birth_date']='2000-01-01';rows[0]['action']='replace_review';rows[0][field]=value
             command('badcsv','--csv',edit('badcsv',rows),success=False)
@@ -172,7 +175,7 @@ def run():
         rows=[dict(base[0]),dict(base[0])];rows[0]['action']='skip';command('badcsv','--csv',edit('badcsv',rows),success=False)
         rows=[dict(base[0])];rows[0]['action']='skip';command('badcsv','--csv',edit('badcsv',rows));assert not csv_rows('badcsv')
         # Persistence after process restart, quoted filename, UTF-8 and Excel formula safety.
-        weird=work/'=é;"quoted".zip';weird.write_bytes(archives[8].read_bytes())
+        weird=work/'=é;"quoted".zip';weird.write_bytes(archives[4].read_bytes())
         command('utf8',weird);issues=csv_rows('utf8');assert issues[0]['source_zip'].startswith("'=é;")
         command('utf8','--export');assert len(csv_rows('utf8'))==1
         assert 'da correggere' in command('utf8','--history').stdout
@@ -251,10 +254,17 @@ def run():
         # Early exclusions can be repaired in the full CSV without touching unchanged errors.
         invoke('sync-errors',[10]);command('sync-errors','--export');meta,full,cols=db_read('sync-errors')
         assert len(full)==2 and all(r['tipo']=='escluso' for r in full)
-        full[0]['nome']='Recovered';edited=db_write('sync-errors',meta,full,cols);direct=work/'sync-errors/database.csv';direct.write_bytes(edited.read_bytes());outcome=command('sync-errors','--csv',direct);assert '1 aggiunti' in outcome.stdout
+        full[0]['nome']='Recovered';full[0]['cognome']='RecoveredLast';edited=db_write('sync-errors',meta,full,cols);direct=work/'sync-errors/database.csv';direct.write_bytes(edited.read_bytes());outcome=command('sync-errors','--csv',direct);assert '1 aggiunti' in outcome.stdout
         command('sync-errors','--export');meta,full,cols=db_read('sync-errors')
         player=next(r for r in full if r['tipo']=='giocatore')
         command('sync-errors','--csv',db_write('sync-errors',meta,[player],cols));assert not csv_rows('sync-errors')
+        _,data,people=invoke('free-agents',[16]);assert people['Alpha'][430:432]==b'FA' and not people['Alpha'][196]
+        _,data,people=invoke('nicknames',[17]);assert struct.unpack_from('<I',data,12)[0]==2
+        assert all(not data[24+i*432+32] and data[24+i*432+84] for i in range(2))
+        _,data,people=invoke('exact-homonyms',[18]);assert set(people)=={'Alpha'} and not csv_rows('exact-homonyms')
+        assert struct.unpack_from('<h',people['Alpha'],357)[0]==100 and people['Alpha'][352+0x1b]==19
+        assert len(csv_rows('homonym'))==1
+        invoke('automatic-missing',[8]);assert not csv_rows('automatic-missing')
         # Corrupt a selected archive; an earlier good member in the same batch
         # must not replace the committed catalogue when a later ZIP fails.
         archives[6].write_bytes(b'not a zip');prior=(work/'reverse/current').read_bytes();invoke('reverse',[5,6],True)

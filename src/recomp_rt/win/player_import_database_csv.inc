@@ -24,7 +24,7 @@ static int db_fields_changed(const Person *p,char fields[DB_COLS][2048])
  return strcmp(old[15],fields[15])||strcmp(old[16],fields[16]);
 }
 static int db_orphan(const Catalog *c,const DeletedIndex *deleted,const ImportIssue *v)
-{return !u32(v->state)&&!deleted_person(deleted,&v->original)&&(!c->n||!bsearch(&v->original,c->p,c->n,sizeof *c->p,person_cmp));}
+{return !u32(v->state)&&!deleted_person(deleted,&v->corrected)&&(!c->n||!bsearch(&v->corrected,c->p,c->n,sizeof *c->p,person_cmp));}
 static int export_database_csv(const char *dir,const Catalog *c)
 {
  char path[1800],temp[1800],token[17]="0000000000000000";int found=current(dir,token);if(found<0)return 0;
@@ -73,11 +73,14 @@ static int db_birth(const char *s,Person *p)
 static const char *db_make_person(const Catalog *c,const Person *old,char fields[DB_COLS][2048],Person *p)
 {
  if(old)*p=*old;else{memset(p,0,sizeof *p);memset(p->b+352+27,10,42);memset(p->b+422,10,8);}
- if(!from_utf8(fields[2],p->b+32))return "nome mancante o non valido: massimo 50 caratteri CP1252, senza formule";
+ if(fields[2][0]&&!from_utf8(fields[2],p->b+32))return "nome mancante o non valido: massimo 50 caratteri CP1252, senza formule";
+ if(!fields[2][0])memset(p->b+32,0,52);
  if(!from_utf8(fields[3],p->b+84))return "cognome mancante o non valido: massimo 50 caratteri CP1252, senza formule";
  if(!db_birth(fields[4],p))return "data_nascita non valida: usa AAAA-MM-GG, per esempio 2005-03-21";
  if(!from_utf8(fields[5],p->b+300))return "nazione mancante: copia il nome esatto da una riga valida";
- if(!from_utf8(fields[6],p->b+196)||!from_utf8(fields[7],p->b+248))return "club e nazione_club sono obbligatori: copia la coppia esatta da una riga valida";
+ int unemployed=!fields[6][0]&&!fields[7][0];
+ if(unemployed){memset(p->b+196,0,104);p->b[430]='F';p->b[431]='A';}
+ else if(!from_utf8(fields[6],p->b+196)||!from_utf8(fields[7],p->b+248))return "club e nazione_club sono obbligatori: copia la coppia esatta da una riga valida";
  if(!identity(p))return "nome e cognome non formano un'identita valida";
  if(!mapping_known(c,p))return "nazione o coppia club/nazione_club non presenti nel catalogo: non usare sigle o traduzioni diverse";
  if(fields[15][0]&&!hex_bytes(fields[15],p->b+352,70))return "attributi non validi: conserva i 140 caratteri esportati, oppure lascia vuoto per un nuovo giocatore";
@@ -91,7 +94,8 @@ static const char *db_make_person(const Catalog *c,const Person *old,char fields
  unsigned year=u16(p->b+188),snap=u32(p->b+432)/10000;
  if(!old){put32(p->b+432,(year+12)*10000+701);put32(p->b+436,year+12);put32(p->b+440,u32(p->b+432));}
  else if(snap&&(year>snap||snap-year>100))return "data_nascita incompatibile con la data del database originale: controlla anno e versione della fonte";
- unsigned flags=old?(u32(old->b+444)&CAREER):0;
+ unsigned flags=(old&&!unemployed)?(u32(old->b+444)&CAREER):0;
+ if(unemployed)flags|=FREE_AGENT;else p->b[430]=p->b[431]=0;
  if((flags&CAREER)&&u32(p->b+436)<year+5u)return "data_nascita incompatibile con l'anno del primo club: correggi la fonte senza inventare una data";
  put32(p->b+444,flags);return NULL;
 }
@@ -147,8 +151,9 @@ static int import_database_csv(const char *path,char *report,size_t room)
  while(row_line=line,(result=csv_row_columns(f,fields,DB_COLS,&line))>0){
   int empty=1;for(int i=0;i<DB_COLS;i++)if(fields[i][0])empty=0;if(empty)continue;
   rows++;why="azione non riconosciuta: lascia vuoto oppure usa conferma o elimina";
-  int remove=!strcmp(fields[17],"elimina"),confirm=!strcmp(fields[17],"conferma");if(fields[17][0]&&!remove&&!confirm)goto invalid;
+  int remove=!strcmp(fields[17],"elimina")||!fields[4][0],confirm=!strcmp(fields[17],"conferma");if(fields[17][0]&&strcmp(fields[17],"elimina")&&!confirm)goto invalid;
   Person p;const Person *old=NULL;uint32_t issue=UINT32_MAX;int manual=!strcmp(fields[0],"nuovo")||(!fields[0][0]&&!fields[1][0]);
+  if(manual&&!fields[4][0]){skipped++;change=1;continue;}
   if(manual){why="Una riga nuovo deve avere chiave vuota";if(fields[1][0]||remove)goto invalid;}
   else{
    uint8_t key[32];why="Chiave sconosciuta o duplicata: non modificarla e non duplicare righe esistenti";if(!decode_key(fields[1],key))goto invalid;
@@ -186,9 +191,12 @@ static int import_database_csv(const char *path,char *report,size_t room)
  for(uint32_t i=0;i<base_n;i++)if(!seen[i]){if(!db_delete(&c,source,c.p+i)){why="Memoria insufficiente";goto invalid;}removed++;change=1;}
  for(uint32_t i=0;i<base_ni;i++)if(!issue_seen[i]&&db_orphan(&c,&deleted,c.issues+i)){put32(c.issues[i].state,2);skipped++;change=1;}
  fclose(f);f=NULL;
+ if(!change){free(c.p);c.p=wanted.p;c.n=wanted.n;c.cap=wanted.cap;wanted.p=NULL;wanted.n=wanted.cap=0;}
+ PolicyResult policy;if(!change){if(!automatic_catalog(&c,&policy)||!reconcile_issues(&c)){why="Pulizia automatica non riuscita";goto invalid;}if(policy.changed){change=1;added+=policy.added;removed+=policy.removed;}}
  if(change){
   if(!db_add_source(&c,source,path)){why="Impossibile registrare la provenienza CSV";goto invalid;}
-  free(c.p);c.p=wanted.p;c.n=wanted.n;c.cap=wanted.cap;wanted.p=NULL;wanted.n=wanted.cap=0;
+  if(wanted.p){free(c.p);c.p=wanted.p;c.n=wanted.n;c.cap=wanted.cap;wanted.p=NULL;wanted.n=wanted.cap=0;}
+  if(!automatic_catalog(&c,&policy)||!reconcile_issues(&c)){why="Pulizia automatica non riuscita";goto invalid;}added+=policy.added;removed+=policy.removed;
   uint32_t ready;if(!save_catalog(dir,&c,&ready)){why="Scrittura fallita: il database precedente resta disponibile";goto invalid;}
   unsigned pending=0;DeletedIndex active={0};if(deleted_index(&c,&active)){for(uint32_t i=0;i<c.ni;i++)if(!u32(c.issues[i].state)&&!deleted_person(&active,&c.issues[i].original))pending++;free(active.keys);}
   message(report,room,"CSV riuscito: %u aggiunti, %u aggiornati, %u eliminati.\n%u righe escluse rimosse; %u da correggere. %u giocatori disponibili.\nDatabase locale aggiornato; carriere gia salvate invariate.",added,updated,removed,skipped,pending,ready);ok=1;

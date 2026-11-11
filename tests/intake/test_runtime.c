@@ -33,6 +33,7 @@ uint32_t rt_block_size(uint32_t p){assert(p==rd32(g_mem,0x1680000+0x651d));retur
 static int mutate_existing;
 static uint32_t allocation=0x1900000u;static int regen_calls,placed,fail_placement,unwind_regen,fallbacks;
 static int game_on=1;
+static int free_agents;
 static int daily_windows;static unsigned fixed_contracts;
 static const char *import_path;
 const char *player_import_pack_path(void){return import_path;}
@@ -89,7 +90,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
   if(fail_placement)return 0;
   placed++;wr32(g_mem,args[0]+0x39,CLUB);wr32(g_mem,0x1800000,rd32(g_mem,args[0]));wr32(g_mem,0x1800004,rd32(g_mem,CLUB));return 1;
  }
- if(fn==0x4cf5a0)return fail_placement?0:0x1800000;
+ if(fn==0x4cf5a0)return (fail_placement||free_agents)?0:0x1800000;
  assert(0);return 0;
 }
 static uint32_t crc(const uint8_t *p,size_t n){uint32_t c=~0u;while(n--){c^=*p++;for(int i=0;i<8;i++)c=(c>>1)^(0xedb88320u&-(c&1));}return ~c;}
@@ -120,6 +121,7 @@ static void setup(void)
 int main(int argc,char **argv)
 {
  g_mem=calloc(1,0x2000000);assert(g_mem);char path[]="/tmp/bosman-intake-XXXXXX";int fd=mkstemp(path);assert(fd>=0);
+ free_agents=argc>1&&!strcmp(argv[1],"--free-agents");
  daily_windows=argc>1&&!strcmp(argv[1],"--daily-windows");
  int simulation_year=(argc>1&&!strcmp(argv[1],"--july-2001"))?2001:2020;
  uint8_t rows[5*432],header[24]={0};record(rows,1,"Francesco","Camarda",simulation_year-12,69,"AC Milan");record(rows+432,2,"Late","July",simulation_year-12,183,"AC Milan");record(rows+864,3,"Existing","Player",simulation_year-12,69,"AC Milan");record(rows+1296,4,"Missing","Club",simulation_year-12,69,"Unmapped FC");record(rows+1728,5,"Failure","Retry",simulation_year-12,69,"AC Milan");
@@ -130,10 +132,21 @@ int main(int argc,char **argv)
   wr16(rows,188,2007);wr16(rows+1728,188,2008);wr16(rows+1728,190,30); /* 31 January birthday */wr16(rows+1296,188,2007);
   wr16(rows+432,190,181); /* 30 June 2008: becomes twelve on final June day */
  }
- memcpy(header,"BOSINPK1",8);wr32(header,8,1);wr32(header,12,5);wr32(header,16,432);wr32(header,20,crc(rows,sizeof rows));
+ if(free_agents){memset(rows+32,0,52);memset(rows+196,0,104);rows[430]='F';rows[431]='A';}
+ memcpy(header,"BOSINPK1",8);wr32(header,8,1);wr32(header,12,5);wr32(header,16,432);wr32(header,20,crc(rows,free_agents?432:sizeof rows));if(free_agents)wr32(header,12,1);
  if(argc>1&&!strcmp(argv[1],"--corrupt"))rows[0]^=1;
- FILE *f=fdopen(fd,"wb");assert(f);assert(fwrite(header,1,24,f)==24);assert(fwrite(rows,1,sizeof rows,f)==sizeof rows);fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
+ FILE *f=fdopen(fd,"wb");assert(f);assert(fwrite(header,1,24,f)==24);assert(fwrite(rows,1,free_agents?432:sizeof rows,f)==(free_agents?432:sizeof rows));fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
  setup();
+ if(free_agents){
+  assert(historical_intake_prepare(NULL));date(2020,181);historical_intake_loaded();
+  uint8_t id[32]={1};uint32_t sid;assert(intake_ledger_find(id,&sid));uint32_t person=STAFF_BASE+sid*110,state=STATE_BASE+sid*79;
+  assert(regen_calls==1&&!placed&&!stats_created&&!rd32(g_mem,person+0x39));
+  assert(!rd32(g_mem,person+4)&&rd32(g_mem,person+8)==0x1701000); /* surname only, NULL first name */
+  assert(rd32(g_mem,state)==UINT32_MAX&&rd32(g_mem,state+4)==UINT32_MAX);
+  unsigned team;assert(!club_team_assigned(0,sid,&team));historical_intake_day();assert(regen_calls==1);
+  historical_intake_reset();historical_intake_loaded();assert(regen_calls==1);unlink(path);free(g_mem);
+  puts("PASS surname-only free agent has no club, contract or squad; save reload does not duplicate");return 0;
+ }
  if(argc>1&&!strcmp(argv[1],"--stats-repair")){
   char banpath[]="/tmp/bosman-ban-history-XXXXXX";int banfd=mkstemp(banpath);assert(banfd>=0);uint8_t content[48]={0};assert(write(banfd,content,48)==48);close(banfd);history_path=banpath;
   uint32_t disc=0x1630000,dr=0x1640000,dl=0x1650000;wr32(g_mem,0xae28f0,disc);wr32(g_mem,disc+0x14,dr);wr32(g_mem,disc+0x18,dl);wr32(g_mem,dl,0x1660000);strcpy((char*)g_mem+0x1660000,"ban_history.tmp");

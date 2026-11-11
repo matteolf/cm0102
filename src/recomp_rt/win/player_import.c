@@ -37,6 +37,7 @@
 #define CAREER 8u
 #define INCOMPLETE 16u
 #define NATIONALITY_CONFLICT 32u
+#define FREE_AGENT 64u
 #define REVIEW (DOB_CONFLICT|HOMONYM|CLUB_CONFLICT|INCOMPLETE|NATIONALITY_CONFLICT)
 typedef struct { uint8_t b[CROW]; } Person;
 /* Fixed byte arrays make generation files independent of host ABI/endian. */
@@ -111,7 +112,7 @@ static int load_catalog(const char *dir,Catalog *c)
 {
  char token[17],path[1800];int found=current(dir,token);if(found<=0)return found==0;
  snprintf(path,sizeof path,"%s/catalog-%s.dat",dir,token);FILE *f=host_fopen(path,"rb");if(!f)return 0;
- uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||(u32(h+8)<1||u32(h+8)>4)||u32(h+20)!=CROW)goto done;
+ uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||(u32(h+8)<1||u32(h+8)>5)||u32(h+20)!=CROW)goto done;
  uint32_t n=u32(h+12),ns=u32(h+16);if(n>MAX_IDENTITIES||ns>10000||!grow(c,n))goto done;
  c->sources=malloc((size_t)ns*32+1);if(!c->sources)goto done;
  if(fread(c->sources,32,ns,f)!=ns||(n&&fread(c->p,CROW,n,f)!=n))goto done;
@@ -126,7 +127,7 @@ static int load_catalog(const char *dir,Catalog *c)
  }else for(uint32_t i=0;i<ns;i++){memcpy(c->meta[i].digest,c->sources+32*i,32);strcpy((char *)c->meta[i].filename,"ZIP precedente: riseleziona per dettagli");}
  if(fgetc(f)!=EOF)goto done;
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)ns*32);crc=seasons_crc32(crc,c->p,(size_t)n*CROW);if(u32(h+8)>=3){crc=seasons_crc32(crc,c->meta,(size_t)ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);}if(crc!=u32(h+24))goto done;
- for(uint32_t i=0;i<n;i++)if((i&&person_cmp(c->p+i-1,c->p+i)>=0)||u32(c->p[i].b+444)>63)goto done;
+ for(uint32_t i=0;i<n;i++)if((i&&person_cmp(c->p+i-1,c->p+i)>=0)||u32(c->p[i].b+444)>127)goto done;
  c->n=n;c->old_policy=u32(h+8)<3;c->ns=c->old_policy?0:ns;ok=1;
 done:fclose(f);if(!ok)catalog_free(c);return ok;
 }
@@ -163,7 +164,7 @@ static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
  static uint64_t serial;uint64_t generation=host_unix_time_us()+(++serial);
  snprintf(token,sizeof token,"%016llx",(unsigned long long)generation);
  snprintf(cat,sizeof cat,"%s/catalog-%s.dat",dir,token);snprintf(pack,sizeof pack,"%s/players-%s.bin",dir,token);
- uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,4);put32(h+28,c->ni);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
+ uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,5);put32(h+28,c->ni);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);crc=seasons_crc32(crc,c->meta,(size_t)c->ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);put32(h+24,crc);
  FILE *f=host_fopen(cat,"wb");if(!f)return 0;
  int ok=fwrite(h,1,32,f)==32&&(!c->ns||fwrite(c->sources,32,c->ns,f)==c->ns)&&(!c->n||fwrite(c->p,CROW,c->n,f)==c->n)&&(!c->ns||fwrite(c->meta,sizeof *c->meta,c->ns,f)==c->ns)&&(!c->ni||fwrite(c->issues,sizeof *c->issues,c->ni,f)==c->ni);
@@ -236,7 +237,7 @@ static size_t normalized(char *out,const uint8_t *in)
 static int same_text(const uint8_t *a,const uint8_t *b){char x[208],y[208];normalized(x,a);normalized(y,b);return !strcmp(x,y);}
 static int identity(Person *p)
 {
- char key[416];size_t n=normalized(key,p->b+32);if(!n)return 0;key[n++]='|';size_t last=normalized(key+n,p->b+84);if(!last)return 0;
+ char key[416];size_t n=normalized(key,p->b+32);key[n++]='|';size_t last=normalized(key+n,p->b+84);if(!last)return 0;
  SeasonsSha sha;seasons_sha_init(&sha);seasons_sha_update(&sha,"historical-player-v1",21);seasons_sha_update(&sha,key,n+last);hex_digest(&sha,p->b);return 1;
 }
 static int birth(Person *p,const uint8_t *staff,const SeasonDateShifts *shifts,int snapshot_year)
@@ -294,7 +295,7 @@ static uint8_t *homonyms(const Database *d)
  SourceIdentity *ids=malloc((size_t)(n?n:1)*sizeof *ids);if(!ambiguous||!ids){free(ambiguous);free(ids);return NULL;}
  for(uint32_t i=0;i<n;i++){
   const uint8_t *s=canonical(d,6,(int32_t)i);if(!s||!canonical(d,10,i32(s+(d->t[6].size==110?0x61:0x91))))continue;
-  Person p;memset(&p,0,sizeof p);if(!name(d,13,i32(s+4),p.b+32,0)||!name(d,14,i32(s+8),p.b+84,0)||!identity(&p))continue;
+  Person p;memset(&p,0,sizeof p);if(!name(d,13,i32(s+4),p.b+32,1)||!name(d,14,i32(s+8),p.b+84,0)||!identity(&p))continue;
   memcpy(ids[used].identity,p.b,32);ids[used++].staff=i;
  }
  qsort(ids,used,sizeof *ids,person_cmp);
@@ -321,7 +322,8 @@ static void merge_person(Person *a,const Person *b)
  if(u32(b->b+432)<u32(a->b+432)||(u32(b->b+432)==u32(a->b+432)&&memcmp(b->b,a->b,ROW)<0))memcpy(a->b,b->b,CROW);
  memcpy(skills,a->b+352,5);skills[69]=a->b[421];
  memcpy(a->b+352,skills,70);memcpy(a->b+422,personality,8);
- memcpy(a->b+188,dob,8);memcpy(a->b+196,chosenclub,104);put32(a->b+436,first);put32(a->b+440,clubtime);put32(a->b+444,flags);
+ memcpy(a->b+188,dob,8);memcpy(a->b+196,chosenclub,104);
+ if(!chosenclub[0]){flags=(flags&~CAREER)|FREE_AGENT;a->b[430]='F';a->b[431]='A';}else{flags&=~FREE_AGENT;a->b[430]=a->b[431]=0;}put32(a->b+436,first);put32(a->b+440,clubtime);put32(a->b+444,flags);
  if(!u16(a->b+188))flags|=INCOMPLETE;
  if((flags&CAREER)&&u16(a->b+188)&&first<u16(a->b+188)+5u)flags|=CLUB_CONFLICT;
  put32(a->b+444,flags);
@@ -377,22 +379,25 @@ static int add_database(Catalog *c,const Database *d,const uint8_t *source,const
   if(pid==-1)continue; /* non-player staff, not an excluded player */
   const uint8_t *attributes=canonical(d,10,pid);
   Person p;memset(&p,0,sizeof p);const char *reason=NULL;
-  int first_ok=name(d,13,i32(s+4),p.b+32,0),last_ok=name(d,14,i32(s+8),p.b+84,0);
-  if(!first_ok||!last_ok||!identity(&p))reason="NAME_MISSING";
-  int has_birth=birth(&p,s,sh,(int)(date/10000));
+  int first_ok=name(d,13,i32(s+4),p.b+32,1),last_ok=name(d,14,i32(s+8),p.b+84,0);
+  if(!first_ok)memset(p.b+32,0,52);
+  if(!last_ok||!identity(&p))reason="NAME_MISSING";
+  int has_birth=birth(&p,s,sh,(int)(date/10000))&&!u32(p.b+192);
   if(!has_birth&&!reason)reason=u16(s+18)?"BIRTH_DATE_INVALID":"BIRTH_DATE_MISSING";
-  if(d->t[15].present&&!name(d,15,i32(s+12),p.b+136,1)&&!reason)reason="NAME_MISSING";
+  if(d->t[15].present&&!name(d,15,i32(s+12),p.b+136,1))memset(p.b+136,0,52);
   const uint8_t *nat=canonical(d,4,i32(s+26));
   if(nat&&memchr(nat+4,0,51))text(p.b+300,nat+4,50);
   if(!p.b[300]&&!reason)reason="NATIONALITY_MISSING";
-  First *f=first+i;int career=f->club>=0&&(!has_birth||f->year>=(int)u16(p.b+188)+5);int32_t cid=career?f->club:i32(s+57);
-  if(!club(d,cid,p.b+196,p.b+248)&&!reason)reason="CLUB_MISSING";
+  First *f=first+i;int unemployed=i32(s+57)==-1;int career=!unemployed&&f->club>=0&&(!has_birth||f->year>=(int)u16(p.b+188)+5);int32_t cid=career?f->club:i32(s+57);
+  if(!unemployed&&!club(d,cid,p.b+196,p.b+248)&&!reason)reason="CLUB_MISSING";
   if((!attributes||i32(s)!=(int32_t)i)&&!reason)reason="IDENTITY_INCOMPLETE";
-  put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));if(attributes)memcpy(p.b+352,attributes,70);memcpy(p.b+422,s+0x56,8);historical_best_player(p.b+352,p.b+352);historical_best_personality(p.b+422,p.b+422);
+  put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(unemployed?FREE_AGENT:0)|(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));if(attributes)memcpy(p.b+352,attributes,70);memcpy(p.b+422,s+0x56,8);historical_best_player(p.b+352,p.b+352);historical_best_personality(p.b+422,p.b+422);
+  if(unemployed){p.b[430]='F';p.b[431]='A';}
   if(!reason&&(u32(p.b+444)&REVIEW))reason=review_reason(u32(p.b+444));
   if(!issue_add(c,source,db,i,reason?reason:"",&p)){free(first);free(ambiguous);return 0;}
   put32(c->issues[c->ni-1].recoverable,attributes&&i32(s)==(int32_t)i);
   snprintf((char *)c->issues[c->ni-1].source_values,160,"staff_id=%d; first_id=%d; surname_id=%d; birth_year=%u; birth_day=%d; nation_id=%d; club_id=%d; player_id=%d",i32(s),i32(s+4),i32(s+8),u16(s+18),(int16_t)u16(s+16),i32(s+26),i32(s+57),pid);
+  if(!has_birth){put32(c->issues[c->ni-1].state,2);continue;}
   if(!reason)put32(c->issues[c->ni-1].state,3);
   if(reason&&strcmp(reason,"BIRTH_DATE_MISSING")&&strcmp(reason,"BIRTH_DATE_INVALID")&&strcmp(reason,"HOMONYM")&&strcmp(reason,"CLUB_AMBIGUOUS"))continue;
   if(!grow(c,c->n+1)){free(first);free(ambiguous);message(err,room,"Limite di %u identita superato o memoria insufficiente.",MAX_IDENTITIES);return 0;}c->p[c->n++]=p;
@@ -474,6 +479,7 @@ static void import_unlock(intptr_t lock)
  close((int)lock);
 #endif
 }
+#include "player_import_policy.inc"
 #include "player_import_recovery.inc"
 
 int player_import_archives(const char *const *paths,size_t n,char *report,size_t room)
@@ -515,6 +521,8 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
   memcpy(c.sources+c.ns++*32,digest,32);imported++;
 
  }
+ PolicyResult policy;if(!automatic_catalog(&c,&policy)){message(report,room,"Impossibile applicare la pulizia automatica. Catalogo precedente conservato.");goto done;}
+ if(policy.changed)rebuild=1;
  if(!reconcile_issues(&c)){message(report,room,"Correzioni in conflitto. Database precedente conservato.");goto done;}
  if((imported||rebuild)&&!save_catalog(dir,&c,&ready)){message(report,room,"Impossibile salvare l'importazione. Il database precedente resta disponibile.");goto done;}
  if(!imported&&!rebuild)for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
