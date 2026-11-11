@@ -406,6 +406,15 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
    * report a failed placement. Name matching prevents another person next year. */
   if(contract||rd32(g_mem,s+0x39)){fprintf(stderr,"recomp: historical intake: incomplete placement of staff %u\n",id);return 0;}goto rollback;
  }
+ /* STAFF_CONTRACT expiry is Date +0x2d (0x85fa00 / 0x85e954),
+  * type 2 is the fixed-term contract generated at 0x85ed7f..0x85ed95. */
+ int contract_year=rd16(g_mem,DATE+2),contract_day=(int16_t)rd16(g_mem,DATE),cm,cd;
+ month_day(contract_year,contract_day,&cm,&cd);
+ if(cd>month_days(contract_year+2,cm))cd=month_days(contract_year+2,cm);
+ date_set(contract+0x25,contract_year,contract_day);
+ date_set(contract+0x2d,contract_year+2,doy(contract_year+2,cm,cd));
+ memcpy(g_mem+s+0x46,g_mem+contract+0x2d,8);
+ g_mem[contract+0x35]=(uint8_t)((g_mem[contract+0x35]&0xc0u)|2u);
  stats_club_record(pdata);if(rt_unwinding)return 0;
  unsigned team=youth_team_for_club(club,age);
  if(team==CLUB_RESERVES){uint32_t args[]={club};if(!call(0x542740u,0,1,args))team=CLUB_FIRST;if(rt_unwinding)return 0;}
@@ -449,18 +458,37 @@ static void intake(int initial)
 {
  if(rt_unwinding||season_change_is_creating()||!season_game_on()||!load_pack()||!count)return;
  int year=rd16(g_mem,DATE+2),day=(int16_t)rd16(g_mem,DATE),july=doy(year,7,1);
- if(year<1901||day<0||day>=365+leap(year)||(!initial&&day!=july)||(initial&&day<july)||(year==last_year&&day==last_day))return;
+ if(year<1901||year>9987||day<0||day>=365+leap(year)||(year==last_year&&day==last_day))return;
+ int window_start=0,window_days=31;
+ if(initial){if(day<july)return;}
+ else if(day>=doy(year,6,1)&&day<july){window_start=doy(year,6,1);window_days=30;}
+ else if(day>=31)return;
+ /* Every January and June starts afresh over the immutable full catalogue.
+  * Due buckets are cumulative: birthdays, failed placements and mid-window
+  * loads are retried. Only successful acknowledgements live in the save ledger.
+  * No cursor or unpersisted queue can strand a player after saving/restarting. */
+ if(!initial){
+  int any=0;
+  for(uint32_t i=0;i<count&&!any;i++){
+   const uint8_t *r=pack+i*ROW;int bd;
+   if(get32(r)%(uint32_t)window_days>(uint32_t)(day-window_start)||intake_ledger_find(r,NULL))continue;
+   if(born_age(r,year,day,&bd)>=12)any=1;
+  }
+  if(!any){last_year=year;last_day=day;return;}
+ }
  last_year=year;last_day=day;staff_cursor=0;
  if(!build_maps()){fprintf(stderr,"recomp: historical intake: cannot index loaded world\n");return;}
  uint32_t live_pn=rd32(g_mem,PLAYER_N),live_sn=rd32(g_mem,STAFF_N);
  uint8_t *live_values=preserve_live_players(live_pn,live_sn);
  uint32_t added=0,existing=0,waiting=0,failed=0,ambiguous=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
-  const uint8_t *r=pack+i*ROW;if(intake_ledger_find(r,NULL))continue;
+  const uint8_t *r=pack+i*ROW;
+  if(!initial&&get32(r)%(uint32_t)window_days>(uint32_t)(day-window_start))continue;
+  if(intake_ledger_find(r,NULL))continue;
   char key[416];pair_key(key,(char *)r+32,(char *)r+84);uint32_t found=map_get(&present,key);
   if(found){if(found==UINT32_MAX)ambiguous++;else{intake_ledger_record(r,found-1);existing++;}continue;}
   int birth_day,age=born_age(r,year,day,&birth_day);int admission_day;
-  if(born_age(r,year,july,&admission_day)<12){waiting++;continue;}
+  if(born_age(r,year,initial?july:day,&admission_day)<12){waiting++;continue;}
   pair_key(key,(char *)r+196,(char *)r+248);uint32_t club=map_get(&clubs,key);normalize(key,(char *)r+300);uint32_t nation=map_get(&nations,key);
   if(!club||club==UINT32_MAX||!nation||nation==UINT32_MAX){failed++;continue;}
   if(get32(r+192)&1u)age=year-(int)get16(r+188); /* oldest possible age for strict category caps */
@@ -469,7 +497,7 @@ static void intake(int initial)
   }else failed++;
  }
  restore_live_players(live_values,live_pn,live_sn);
- fprintf(stderr,"recomp: historical intake %d: %u inserted, %u already present, %u below 12, %u unresolved (%u ambiguous existing names)\n",year,added,existing,waiting,failed+ambiguous,ambiguous);
+ fprintf(stderr,"recomp: historical intake %d day %d: %u inserted, %u already present, %u below 12, %u unresolved (%u ambiguous existing names)\n",year,day+1,added,existing,waiting,failed+ambiguous,ambiguous);
 }
 void historical_intake_day(void){intake(0);}
 void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);if(!rt_unwinding)rt_attribute_audit("after-historical-intake");}

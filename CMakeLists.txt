@@ -386,6 +386,7 @@ if(NOT WIN32)
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME historical_intake_daily_windows COMMAND historical_intake_test --daily-windows)
     add_test(NAME historical_intake_runtime COMMAND historical_intake_test)
     add_test(NAME historical_intake_preserve_live COMMAND historical_intake_test --preserve-live)
     add_test(NAME historical_intake_july_2001 COMMAND historical_intake_test --july-2001)
