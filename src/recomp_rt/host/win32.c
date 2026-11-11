@@ -8,6 +8,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <winioctl.h>
 #include <shlobj.h>
 #include <shellapi.h>
 #include <commdlg.h>
@@ -529,3 +530,31 @@ int host_open_folder(const char *path)
 
 
 #include "diagnostics.inc"
+
+/* NTFS performs compression in place and preserves logical bytes/CRC. This
+ * also enables compression on empty newly-created files before large writes. */
+int host_compress_file(const char *path,uint64_t *before,uint64_t *after)
+{
+ wchar_t wide[WPATH];if(before)*before=0;if(after)*after=0;
+ if(!to_wide(path,wide,WPATH))return -1;
+ HANDLE file=CreateFileW(wide,GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,NULL);
+ if(file==INVALID_HANDLE_VALUE)return -1;
+ BY_HANDLE_FILE_INFORMATION info;int result=-1;
+ if(!GetFileInformationByHandle(file,&info))goto done;
+ if(info.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)){result=0;goto done;}
+ DWORD high=0;SetLastError(NO_ERROR);DWORD low=GetCompressedFileSizeW(wide,&high);
+ if(low==INVALID_FILE_SIZE&&GetLastError()!=NO_ERROR)goto done;
+ uint64_t allocated=((uint64_t)high<<32)|low;if(before)*before=allocated;
+ if(!(info.dwFileAttributes&FILE_ATTRIBUTE_COMPRESSED)){
+  USHORT format=COMPRESSION_FORMAT_DEFAULT;DWORD returned=0;
+  if(!DeviceIoControl(file,FSCTL_SET_COMPRESSION,&format,sizeof format,NULL,0,&returned,NULL)){
+   DWORD code=GetLastError();
+   result=(code==ERROR_INVALID_FUNCTION||code==ERROR_NOT_SUPPORTED||code==ERROR_INVALID_PARAMETER)?0:-1;
+   goto done;
+  }
+ }
+ high=0;SetLastError(NO_ERROR);low=GetCompressedFileSizeW(wide,&high);
+ if(low==INVALID_FILE_SIZE&&GetLastError()!=NO_ERROR)goto done;
+ if(after)*after=((uint64_t)high<<32)|low;result=1;
+done:CloseHandle(file);return result;
+}

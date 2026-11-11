@@ -50,6 +50,10 @@ int host_rename(const char *from, const char *to);
 int host_replace(const char *from, const char *to);
 /* Flushes the file to the disk. 0 on success. Call fflush first. */
 int host_sync(FILE *f);
+/* Transparent filesystem compression: 1 supported/success, 0 unsupported,
+ * -1 failed. Optional byte counters report physical allocation, not length.
+ * File contents and names stay unchanged. */
+int host_compress_file(const char *path,uint64_t *before,uint64_t *after);
 
 /* Folder listing: each name, "." and ".." included, then NULL. */
 typedef struct HostDir HostDir;

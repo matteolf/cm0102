@@ -134,7 +134,7 @@ static int export_catalog_csv(const char *dir,const Catalog *c)
  char path[1800],temp[1800];snprintf(path,sizeof path,"%s/correzioni.csv",dir);snprintf(temp,sizeof temp,"%s/correzioni.csv.tmp",dir);
  DeletedIndex deleted;if(!deleted_index(c,&deleted))return 0;
  uint8_t *show=NULL;uint32_t *groups=NULL;if(!compact_issues(c,&show,&groups)){free(deleted.keys);return 0;}
- FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}fputs("\xef\xbb\xbf",f);fprintf(f,"%s\r\n",csv_header);
+ FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}host_compress_file(temp,NULL,NULL);fputs("\xef\xbb\xbf",f);fprintf(f,"%s\r\n",csv_header);
  for(uint32_t i=0;i<c->ni;i++){
   const ImportIssue *v=c->issues+i;if(u32(v->state)||!show[i]||deleted_person(&deleted,&v->corrected))continue;
   char key[65],sha[65],id[32],values[12][160],explanation[768];digest_text(v->key,key);digest_text(v->source,sha);snprintf(id,sizeof id,"%u",u32(v->id));
@@ -337,4 +337,35 @@ void player_import_history(char *out,size_t room)
   if(!shown&&used<room)used+=(size_t)snprintf(out+used,room-used,"Nessuno ZIP\n");
  }
  free(deleted.keys);catalog_free(&c);
+}
+
+/* Only files owned by the import subsystem, including its retained previous
+ * generation. No catalogue load, no ZIP scan and no career/save modification. */
+static int compact_name(const char *name)
+{
+ if(!strcmp(name,"database.csv")||!strcmp(name,"correzioni.csv")||!strcmp(name,"riepilogo.txt")||!strcmp(name,"GUIDA-CSV.txt")||!strcmp(name,"risultato-CSV.txt"))return 1;
+ if(strlen(name)!=28)return 0;
+ if(!((!strncmp(name,"catalog-",8)&&!strcmp(name+24,".dat"))||(!strncmp(name,"players-",8)&&!strcmp(name+24,".bin"))))return 0;
+ for(unsigned i=8;i<24;i++)if(!((name[i]>='0'&&name[i]<='9')||(name[i]>='a'&&name[i]<='f')))return 0;
+ return 1;
+}
+int player_import_compact(char *report,size_t room)
+{
+ char dir[1600],lock[1800];if(!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Cartella importazioni non accessibile.");return 0;}
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso: riprova al termine.");return 0;}
+ HostDir *entries=host_opendir(dir);if(!entries){import_unlock(held);message(report,room,"Impossibile leggere la cartella importazioni.");return 0;}
+ const char *name;unsigned found=0,compressed=0,unsupported=0,failed=0;uint64_t before=0,after=0;char first_error[260]="";
+ while((name=host_readdir(entries)))if(compact_name(name)){
+  char path[1800];HostStat st;if((size_t)snprintf(path,sizeof path,"%s/%s",dir,name)>=sizeof path||host_stat(path,&st)||st.is_dir)continue;
+  found++;uint64_t a=0,b=0;int result=host_compress_file(path,&a,&b);
+  if(result>0){compressed++;before+=a;after+=b;}
+  else if(!result)unsupported++;
+  else {failed++;if(!*first_error)snprintf(first_error,sizeof first_error,"%s",name);}
+ }
+ host_closedir(entries);import_unlock(held);
+ if(!found){message(report,room,"Nessun catalogo o CSV da comprimere. Importa prima i giocatori.");return 1;}
+ if(!compressed&&!failed){message(report,room,"Compressione non disponibile su questo disco. Occorre un volume Windows NTFS compatibile. File conservati integralmente.");return 0;}
+ double mib=1024.0*1024.0;uint64_t saved=before>after?before-after:0;
+ message(report,room,"Riduzione spazio: %u file compressi, %.1f MiB liberati.\nSpazio su disco: %.1f -> %.1f MiB.\n%u non supportati, %u non completati.\nLa colonna Dimensione di Windows resta invariata: controlla Dimensioni su disco. Catalogo e backup conservati.%s%s",compressed,(double)saved/mib,(double)before/mib,(double)after/mib,unsupported,failed,*first_error?"\nFile non completato: ":"",first_error);
+ return !failed&&!unsupported;
 }

@@ -199,11 +199,12 @@ static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
  uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,5);put32(h+28,c->ni);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);crc=seasons_crc32(crc,c->meta,(size_t)c->ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);put32(h+24,crc);
  FILE *f=host_fopen(cat,"wb");if(!f){save_failure(stage,failed_path);return 0;}
+ host_compress_file(cat,NULL,NULL); /* optional; never abort a valid import */
  stage="Scrittura catalogo (verifica spazio libero e permessi)";
  int ok=fwrite(h,1,32,f)==32&&(!c->ns||fwrite(c->sources,32,c->ns,f)==c->ns)&&(!c->n||fwrite(c->p,CROW,c->n,f)==c->n)&&(!c->ns||fwrite(c->meta,sizeof *c->meta,c->ns,f)==c->ns)&&(!c->ni||fwrite(c->issues,sizeof *c->issues,c->ni,f)==c->ni);
  if(!flush_close(f)||!ok)goto fail;
  stage="Creazione pack giocatori";failed_path=pack;
- f=host_fopen(pack,"wb");if(!f)goto fail;memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;
+ f=host_fopen(pack,"wb");if(!f)goto fail;host_compress_file(pack,NULL,NULL);memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;
  stage="Scrittura pack giocatori (verifica spazio libero e permessi)";
  for(uint32_t i=0;i<c->n&&ok;i++)if(!(u32(c->p[i].b+444)&REVIEW)){
   ok=fwrite(c->p[i].b,1,ROW,f)==ROW;crc=seasons_crc32(crc,c->p[i].b,ROW);++*ready;

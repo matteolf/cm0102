@@ -21,6 +21,7 @@
 #define CHECK_ID 0x7d43u
 #define SETTINGS_ID 0x7d44u
 #define EXPORT_ID 0x7d45u
+#define COMPACT_ID 0x7d48u
 #define CSV_ID 0x7d46u
 #define FOLDER_ID 0x7d47u
 #define HEADING_RED 0xae31a8u
@@ -100,15 +101,15 @@ static void build(void)
     else label_at(460,785,43,145,420,history,2);
     if (!worker) {
         uint32_t item = scratch + 1600;
-        static const char *const labels[]={"Seleziona ZIP","Prepara database","Controlla database","Impostazioni","Esporta database CSV","Re-importa CSV","CSV e guida errori"};
-        static const uint32_t ids[]={CHOOSE_ID,PREPARE_ID,CHECK_ID,SETTINGS_ID,EXPORT_ID,CSV_ID,FOLDER_ID};
-        memset(g_mem + item, 0, 7*ITEM_SIZE);
-        for(unsigned i=0;i<7;i++){
+        static const char *const labels[]={"Seleziona ZIP","Prepara database","Controlla database","Impostazioni","Esporta database CSV","Re-importa CSV","CSV e guida errori","Riduci spazio"};
+        static const uint32_t ids[]={CHOOSE_ID,PREPARE_ID,CHECK_ID,SETTINGS_ID,EXPORT_ID,CSV_ID,FOLDER_ID,COMPACT_ID};
+        memset(g_mem + item, 0, 8*ITEM_SIZE);
+        for(unsigned i=0;i<8;i++){
             uint32_t row=item+i*ITEM_SIZE;wr16(g_mem,row,0xffff);
             win_put_str(row+4,labels[i],0xc8);wr32(g_mem,row+0xcc,ids[i]);
         }
         invoke(0x5ed300u, 0, 11, (uint32_t[]){120, 425, 445, 540, 2, 2, 3, 4, item, 0, 0});
-        invoke(0x5ed300u, 0, 11, (uint32_t[]){460, 425, 785, 540, 2, 2, 3, 3, item+4*ITEM_SIZE, 0, 0});
+        invoke(0x5ed300u, 0, 11, (uint32_t[]){460, 425, 785, 540, 2, 2, 3, 4, item+4*ITEM_SIZE, 0, 0});
     }
     invoke(0x5edcc0u, 0, 2, (uint32_t[]){worker ? 0u : 1u, 0});
     rt_ret_cdecl(0);
@@ -127,6 +128,10 @@ static int import_worker(void *unused)
     }
     if(operation==3){
         import_ok=player_import_export_csv(worker_report,sizeof worker_report);
+        SDL_AtomicSet(&completed,1);return 0;
+    }
+    if(operation==5){
+        import_ok=player_import_compact(worker_report,sizeof worker_report);
         SDL_AtomicSet(&completed,1);return 0;
     }
     if(operation==4){
@@ -152,13 +157,13 @@ static void input(void)
             SDL_WaitThread(worker, NULL);
             worker = NULL;
             snprintf(status, sizeof status, "%s", worker_report);
-            restart_required = (operation==0||operation==4) && import_ok && !historical_intake_reload();
+            if(operation!=5)restart_required = (operation==0||operation==4) && import_ok && !historical_intake_reload();
             if (restart_required) {
                 size_t n = strlen(status);
                 if (n < sizeof status - 2)
                     snprintf(status + n, sizeof status - n, "\nRiavvia il gioco per usare i dati importati.");
             }
-            player_import_history(history,sizeof history);
+            if(operation!=5)player_import_history(history,sizeof history);
             fprintf(stderr, "recomp: manual player import: %s\n", status);
             rt_ret_cdecl(REBUILD);
         } else rt_ret_cdecl(0);
@@ -169,12 +174,12 @@ static void input(void)
                     ? rd16(g_mem, WIDGETS + (uint32_t)clicked * 0x18c + 8) : 0;
     if(id==SETTINGS_ID){options_screen_open(1);rt_ret_cdecl((uint32_t)-4);return;}
     if(id==FOLDER_ID){char dir[1600];if(!player_import_folder(dir,sizeof dir)||!host_open_folder(dir))snprintf(status,sizeof status,"Impossibile aprire la cartella CSV. Esporta prima il CSV.");rt_ret_cdecl(REBUILD);return;}
-    if(id==PREPARE_ID || id==CHECK_ID || id==EXPORT_ID){
-        operation=id==PREPARE_ID?1:id==CHECK_ID?2:3;restart_required=0;
+    if(id==PREPARE_ID || id==CHECK_ID || id==EXPORT_ID || id==COMPACT_ID){
+        operation=id==COMPACT_ID?5:id==PREPARE_ID?1:id==CHECK_ID?2:3;if(operation!=5)restart_required=0;
         const char *dir=win_data_set_dir();
         if(dir&&*dir)snprintf(prepare_dir,sizeof prepare_dir,"%s",dir);
         else snprintf(prepare_dir,sizeof prepare_dir,"%s/Data",win_game_dir);
-        snprintf(status,sizeof status,"Preparazione e controlli in corso. Puoi attendere qui prima di creare la partita.");
+        snprintf(status,sizeof status,operation==5?"Compressione dei file importati in corso. Catalogo e backup vengono conservati.":"Preparazione e controlli in corso. Puoi attendere qui prima di creare la partita.");
         SDL_AtomicSet(&completed,0);worker=SDL_CreateThread(import_worker,"player-import",NULL);
         if(!worker)snprintf(status,sizeof status,"Impossibile avviare la preparazione: %s",SDL_GetError());
         rt_ret_cdecl(REBUILD);return;
@@ -207,7 +212,7 @@ static void input(void)
 void player_import_screen_open(void)
 {
     if (season_game_on()) return;
-    if (!scratch) scratch = win_static_alloc(1600 + 7*ITEM_SIZE);
+    if (!scratch) scratch = win_static_alloc(1600 + 8*ITEM_SIZE);
     if (!worker)
         snprintf(status, sizeof status, "I dati vengono conservati nel database locale.\n"
                  "Nelle partite i giocatori restano nascosti fino all'eta minima di 12 anni.\n"

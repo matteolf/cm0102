@@ -411,6 +411,11 @@ if(NOT WIN32)
         src/recomp_rt/win/player_visibility.c src/recomp_rt/win/playersearch.c src/recomp_rt/win/roster_selection.c)
     target_include_directories(player_visibility_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME player_visibility COMMAND player_visibility_test)
+    add_executable(player_import_compact_test tests/import/test_compact.c
+        src/recomp_rt/win/seasons_zip.c src/recomp_rt/win/seasons_table.c
+        src/recomp_rt/win/season_dates_table.c src/recomp_rt/host/posix.c)
+    target_include_directories(player_import_compact_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME player_import_compact COMMAND player_import_compact_test)
     add_executable(player_import_capacity_test tests/import/test_save_capacity.c
         src/recomp_rt/win/seasons_zip.c src/recomp_rt/win/seasons_table.c
         src/recomp_rt/win/season_dates_table.c src/recomp_rt/host/posix.c)

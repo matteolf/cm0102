@@ -36,7 +36,7 @@ static SDL_Thread *pending;
 int season_game_on(void) { return game_on; }
 uint32_t win_static_alloc(uint32_t bytes)
 {
-    assert(bytes == 1600 + 7*0xd4); allocations++; return SCRATCH;
+    assert(bytes == 1600 + 8*0xd4); allocations++; return SCRATCH;
 }
 uint32_t rt_host_fn(const char *name, RtFn fn)
 {
@@ -72,7 +72,7 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
         break;
     case 0x5ed300:
         assert(count == 11 && args[4] == 2 && args[5] == 2 && (args[7] == 4||args[7]==3));
-        if(args[7]==3){assert(rd32(g_mem,args[8]+0xcc)==0x7d45);assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d46);assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d47);menu_count++;break;}
+        if(args[0]==460){assert(rd32(g_mem,args[8]+0xcc)==0x7d45);assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d46);assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d47);assert(rd32(g_mem,args[8]+3*0xd4+0xcc)==0x7d48);menu_count++;break;}
         assert(!strcmp(win_str(args[8] + 4), "Seleziona ZIP"));
         assert(rd32(g_mem, args[8] + 0xcc) == CHOOSE);
         assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d42);
@@ -174,6 +174,9 @@ static void run_worker(void)
     pending->result = pending->fn(pending->data); pending->ran = 1;
 }
 
+static int compact_calls;
+int player_import_compact(char *report,size_t room){assert(pending&&!pending->ran);compact_calls++;snprintf(report,room,"Riduzione spazio: 2 file compressi.");return 1;}
+
 int main(void)
 {
     g_mem = calloc(1, 0x1000000); assert(g_mem);
@@ -230,6 +233,11 @@ int main(void)
     pick_result=1;press(0x7d46,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
     frame(1,1);assert(csv_imports==1&&strstr(visible_report,"CSV corretto")&&reloads==4);
     press(0x7d47,0xfffffff5u);assert(folder_opens==1);
+    press(0x7d48,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
+    frame(1,1);assert(compact_calls==1&&strstr(visible_report,"Riduzione spazio")&&reloads==4);
+    reload_ok=0;press(CHOOSE,0xfffffff5u);run_worker();press(0,0xfffffff5u);
+    press(0x7d48,0xfffffff5u);run_worker();press(0,0xfffffff5u);frame(1,1);
+    assert(compact_calls==2&&strstr(visible_report,"Riduzione spazio")&&strstr(visible_report,"Riavvia il gioco"));
     free(g_mem);
     puts("Import screen: deferred worker, pending input, cancel/failure, reports, preflight, reload and live-game guard passed");
     return 0;

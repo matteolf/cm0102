@@ -34,7 +34,7 @@ static int export_database_csv(const char *dir,const Catalog *c)
  IssueKey *sources=malloc((size_t)(c->ni?c->ni:1)*sizeof *sources);if(!sources){free(deleted.keys);return 0;}uint32_t ns=0;
  for(uint32_t i=0;i<c->ni;i++)if(u32(c->issues[i].state)!=4){const Person *p=u32(c->issues[i].state)==1?&c->issues[i].corrected:&c->issues[i].original;memcpy(sources[ns].key,p->b,32);sources[ns++].index=i;}
  qsort(sources,ns,sizeof *sources,person_cmp);
- FILE *f=host_fopen(temp,"wb");if(!f){free(sources);free(deleted.keys);return 0;}
+ FILE *f=host_fopen(temp,"wb");if(!f){free(sources);free(deleted.keys);return 0;}host_compress_file(temp,NULL,NULL);
  fprintf(f,"\xef\xbb\xbf%sg:%s",db_marker,token);for(int i=2;i<DB_COLS;i++)fputc(';',f);fprintf(f,"\r\n%s\r\n",db_header);
  for(uint32_t i=0;i<c->n+c->ni;i++){
   const Person *p;const ImportIssue *v=NULL;const char *type,*code;char key[65],id[32]="",values[DB_COLS][192];

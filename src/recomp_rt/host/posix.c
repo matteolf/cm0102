@@ -429,3 +429,7 @@ int host_open_folder(const char *path)
 #include "diagnostics.inc"
 
 void host_debug_console(int enabled) { (void)enabled; }
+
+/* NTFS compression is optional; other hosts keep ordinary files. */
+int host_compress_file(const char *path,uint64_t *before,uint64_t *after)
+{(void)path;if(before)*before=0;if(after)*after=0;return 0;}
