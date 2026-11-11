@@ -140,12 +140,16 @@ void o_004aeaf0(void);
 
 RT_WRAP(004aeaf0, comp_text)
 {
+    uint32_t object=cpu.ecx,original=object?rd32(g_mem,object):0;
+    uint32_t heading=player_actions_linked_heading(original);
+    if(heading!=original)wr32(g_mem,object,heading);
     if (rt_screen_w != CLASSIC_W) {
         uint32_t a = cpu.esp + 4;
         wr32(g_mem, a + 4, scale(rd32(g_mem, a + 4), rt_screen_w, CLASSIC_W, 0));
         wr32(g_mem, a + 8, scale(rd32(g_mem, a + 8), rt_screen_w, CLASSIC_W, 1));
     }
     o_004aeaf0();
+    if(heading!=original)wr32(g_mem,object,original); /* original object owns its buffer */
 }
 
 /* 1 when the widget create comes from 0x4aeaf0: its x values are screen pixels already. */

@@ -154,6 +154,28 @@ uint32_t player_actions_heading(uint32_t original)
     snprintf(win_str(text+384),256,"%.100s (%.100s - %s)",win_str(text),win_str(text+192),ui_squad_name(assigned));
     return text+384;
 }
+/* Player/club headings use comp_text, not the plain 0x803f30 path above.
+ * Replace only the suffix after the club link; keep native player/club tokens,
+ * jersey number and link metadata intact. The renderer borrows this string. */
+uint32_t player_actions_linked_heading(uint32_t original)
+{
+    uint32_t ret=rd32(g_mem,cpu.esp);
+    if(ret!=0x870cdeu&&ret!=0x870d37u&&ret!=0x870e29u&&ret!=0x870f67u)return original;
+    if(!original||!memchr(g_mem+original,0,1536))return original;
+    const char *source=win_str(original),*club_link=strstr(source," - club>");
+    if(!club_link)return original;
+    const char *marker=NULL,*at=club_link;
+    while((at=strstr(at,"{}"))){marker=at;at+=2;}
+    if(!marker)return original;
+    const char *close=strchr(marker+2,')');if(!close)return original;
+    uint32_t person=slot(0),club=person?rd32(g_mem,person+0x39):0;unsigned team;
+    if(!club||!player(person)||!club_team_assigned(rd32(g_mem,club),rd32(g_mem,person),&team))return original;
+    team=club_team_current(rd32(g_mem,club),rd32(g_mem,person),team,(int16_t)rd16(g_mem,person+0x18));
+    static uint32_t text;if(!text)text=rt_alloc_zero(2048);if(!text)return original;
+    size_t prefix=(size_t)(marker+2-source);
+    snprintf(win_str(text),2048,"%.*s%s%s%s",(int)prefix,source,team==CLUB_FIRST?"":" ",team==CLUB_FIRST?"":ui_squad_name(team),close);
+    return text;
+}
 RT_WRAP(00870700, player_actions_profile_build)
 {
     attribute_trends_begin(0); /* tabs without attributes must not reuse old widget arrows */
