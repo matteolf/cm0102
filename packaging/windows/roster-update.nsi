@@ -14,7 +14,7 @@ ManifestDPIAware true
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !define LEGACY_PROGRAM "CM 01-02 Bosman Edition.exe"
-Name "Gold Edition - Squad and startup update"
+Name "Gold Edition - Aggiornamento rose e attributi"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
@@ -52,7 +52,7 @@ Function CheckInstallation
     Abort
   ${EndIf}
 FunctionEnd
-Section "Experimental roster update"
+Section "Gold Edition update"
   Call CheckInstallation
   SetOutPath "$INSTDIR"
   ClearErrors

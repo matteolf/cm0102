@@ -6,6 +6,7 @@
 #include "youth_leagues_ui.h"
 #include "youth_matches.h"
 #include "youth_settings.h"
+#include "ui_strings.h"
 #include <stdio.h>
 #define STACK 0xb74450u
 static uint32_t scratch,last_club,last_team,last_mode,last_season,message_club,message_team;
@@ -43,13 +44,13 @@ int youth_leagues_ui_build(uint32_t club,unsigned team,unsigned mode,int top)
  if(mode!=2 && mode!=3 && mode!=4 && mode!=5)return 0;
  last_club=club;last_team=team;last_mode=mode;
  if(!scratch)scratch=rt_alloc_zero(272);
- if(team<CLUB_U20){cell(area(top+57,1,NULL),0,"Use the original fixtures and table screens for First team and Reserves.",0,0,1);return 1;}
- if(!youth_category_enabled(team) || !youth_club_playable(club)){cell(area(top+57,1,NULL),0,"Youth competition unavailable for this club or category.",0,0,1);return 1;}
- if(!youth_leagues_sync()){cell(area(top+57,1,NULL),0,"Youth competition unavailable for this club.",0,0,1);return 1;}
+ if(team<CLUB_U20){cell(area(top+57,1,NULL),0,"Use the original fixtures and table screens for First team and Reserves.",0,0,2);return 1;}
+ if(!youth_category_enabled(team) || !youth_club_playable(club)){cell(area(top+57,1,NULL),0,ui_text("Youth competition unavailable for this club or category.","Campionato non disponibile per questa squadra o categoria."),0,0,2);return 1;}
+ if(!youth_leagues_sync()){cell(area(top+57,1,NULL),0,ui_text("Youth competition unavailable for this club.","Campionato Under non disponibile per questa squadra."),0,0,2);return 1;}
  if(last_season!=youth_leagues_season())message=NULL;
  last_season=youth_leagues_season();
  uint32_t g=youth_league_find(rd32(g_mem,club));const YouthLeague *l=youth_league(g);
- if(!l){cell(area(top+57,1,NULL),0,"No youth competition found for this club.",0,0,1);return 1;}
+ if(!l){cell(area(top+57,1,NULL),0,"No youth competition found for this club.",0,0,2);return 1;}
  uint32_t owner[]={club,0,1};int managed=invoke(0x600c90u,0,3,owner)!=0;
  YouthFixture fixtures[30];YouthStanding table[16];unsigned count=0;
  int fixture_mode=mode!=3;
@@ -58,36 +59,50 @@ int youth_leagues_ui_build(uint32_t club,unsigned team,unsigned mode,int top)
    YouthFixture f;if(youth_league_fixture(g,team,r,p,&f) && (mode!=4 || f.played) && (mode!=5 || !f.played) && (f.played || opponents_playable(&f)) && (f.home==rd32(g_mem,club) || f.away==rd32(g_mem,club)) && count<30)fixtures[count++]=f;
   }
  }else count=youth_league_table(g,team,table);
+ /* Next match is the nearest pending fixture, not another full calendar. */
+ if(mode==5 && count){unsigned next=0;for(unsigned i=1;i<count;i++)if(fixtures[i].date<fixtures[next].date)next=i;fixtures[0]=fixtures[next];count=1;}
+
  /* Use one native scrolling grid, as the senior fixtures panel does. */
  put(14,0);
- static const uint8_t fw[]={5,12,2,4,7},tw[]={12,2,2,2,2,2,2,2};
- const uint8_t *weights=fixture_mode?fw:tw;unsigned cols=fixture_mode?5:8;
- static const char *const fh[]={"Date","Opposition","Venue","Result","Competition"},*const th[]={"Club","P","W","D","L","GF","GA","Pts"};
- for(unsigned i=0;i<cols;i++)native_list_header(display(),scratch,i,fixture_mode?fh[i]:th[i],top+57,cols,weights);
+ static const uint8_t fw[]={5,12,2,4,7},tw[]={2,14,2,2,2,2,2,2,2};
+ const uint8_t *weights=fixture_mode?fw:tw;unsigned cols=fixture_mode?5:9;
+ const char *fh[]={ui_text("Date","Data"),ui_text("Opposition","Avversario"),ui_text("Venue","Campo"),ui_text("Result","Risultato"),ui_text("Competition","Competizione")};
+ const char *th[]={"",ui_text("Club","Squadra"),ui_text("P","G"),ui_text("W","V"),ui_text("D","N"),ui_text("L","P"),"GF",ui_text("GA","GS"),ui_text("Pts","Pt")};
  memcpy(g_mem+scratch+256,weights,cols);
+ uint32_t header=native_list_area(display(),scratch+256,top+57,top+78,cols,1);
+ for(unsigned i=0;i<cols;i++){
+  snprintf(win_str(scratch),128,"%s",fixture_mode?fh[i]:th[i]);
+  uint32_t a[]={header,i,0,0x30,rd16(g_mem,0xae3192u),i==1?1u:0xcu,2,rd16(g_mem,0xae3184u),scratch};
+  invoke(0x804100u,STACK,9,a);
+ }
  uint32_t grid=native_list_area(display(),scratch+256,top+79,475,cols,20);
  for(unsigned row=0;row<count && !rt_unwinding;row++){
   char label[128];
   if(fixture_mode){
    YouthFixture *f=fixtures+row;unsigned y,m,d;youth_date_parts(f->date,&y,&m,&d);
-   snprintf(label,sizeof label,"%02u/%02u/%u",d,m,y);native_list_cell(scratch,grid,0,row,label,0,0,3);
+   snprintf(label,sizeof label,"%02u/%02u/%u",d,m,y);native_list_cell(scratch,grid,0,row,label,0,0,2);
    int home=f->home==rd32(g_mem,club);club_name(home?f->away:f->home,label);
-   native_list_cell(scratch,grid,1,row,label,0,0,3);
-   native_list_cell(scratch,grid,2,row,home?"H":"A",0,0,3);
+   native_list_cell(scratch,grid,1,row,label,0x7d5u,rd32(g_mem,0xae23b4u)+(home?f->away:f->home)*581u,2);
+   native_list_cell(scratch,grid,2,row,home?ui_text("H","C"):ui_text("A","T"),0,0,2);
    int playable=!f->played && f->date<=youth_matches_today() && managed;
    if(f->played)snprintf(label,sizeof label,"%d - %d",home?f->home_goals:f->away_goals,home?f->away_goals:f->home_goals);
-   else snprintf(label,sizeof label,"%s",playable?"Play":"-");
-   native_list_cell(scratch,grid,3,row,label,playable?PLAY_ID:0,f->round*8+f->pair,3);
-   snprintf(label,sizeof label,"%s League",club_team_name(team));native_list_cell(scratch,grid,4,row,label,0,0,3);
+   else snprintf(label,sizeof label,"%s",playable?ui_text("Play","Gioca"):"-");
+   native_list_cell(scratch,grid,3,row,label,playable?PLAY_ID:0,f->round*8+f->pair,2);
+   snprintf(label,sizeof label,"%s %s",ui_text("League","Campionato"),club_team_name(team));native_list_cell(scratch,grid,4,row,label,0,0,2);
   }else{
-   YouthStanding *r=table+row;club_name(r->club,label);native_list_cell(scratch,grid,0,row,label,0,0,3);
+   YouthStanding *r=table+row;snprintf(label,sizeof label,"%u",row+1);native_list_cell(scratch,grid,0,row,label,0,0,2);
+   club_name(r->club,label);native_list_cell(scratch,grid,1,row,label,0x7d5u,rd32(g_mem,0xae23b4u)+r->club*581u,2);
    uint32_t values[]={r->played,r->won,r->drawn,r->lost,r->goals_for,r->goals_against,r->points};
-   for(unsigned j=0;j<7;j++){snprintf(label,sizeof label,"%u",values[j]);native_list_cell(scratch,grid,j+1,row,label,0,0,3);}
+   for(unsigned j=0;j<7;j++){
+    snprintf(win_str(scratch),128,"%u",values[j]);
+    uint32_t a[]={grid,j+2,row,2,0,0xcu,2,rd16(g_mem,r->club==rd32(g_mem,club)?0xaebdecu:0xae3184u),scratch};
+    invoke(0x804100u,STACK,9,a);
+   }
   }
  }
- if(!count)cell(area(top+57,1,NULL),0,mode==4?"Ancora nessuna partita disputata.":mode==5?"Nessuna prossima partita.":"No opponents available in this national group.",0,0,1);
+ if(!count)cell(area(top+57,1,NULL),0,mode==4?"Ancora nessuna partita disputata.":mode==5?"Nessuna prossima partita.":"No opponents available in this national group.",0,0,2);
  char title[128];snprintf(title,sizeof title,"%s - %u/%02u",club_team_name(team),youth_leagues_season(),(youth_leagues_season()+1)%100);
- cell(area(484,1,NULL),0,message && message_club==club && message_team==team?message:title,0,0,1);
+ cell(area(484,1,NULL),0,message && message_club==club && message_team==team?message:title,0,0,2);
  return 1;
 }
 
@@ -99,6 +114,6 @@ int youth_leagues_ui_input(uint32_t club,unsigned team,uint32_t id,uint32_t valu
  if(!youth_league_fixture(g,team,value/8,value%8,&f) || !opponents_playable(&f) || (f.home!=rd32(g_mem,club) && f.away!=rd32(g_mem,club)))return 1;
  int result=youth_matches_play(&f);if(rt_unwinding)return 1;
  message_club=club;message_team=team;
- message=result==YOUTH_MATCH_PLAYED?"Match completed.":result==YOUTH_MATCH_SHORT?"Both squads need eleven eligible assigned players.":result==YOUTH_MATCH_BUSY?"A match is active or a youth team has already played today.":result==YOUTH_MATCH_FAILED?"Youth match could not finish; no result was recorded.":"The fixture is already played or not yet due.";
+ message=result==YOUTH_MATCH_PLAYED?ui_text("Match completed.","Partita completata."):result==YOUTH_MATCH_SHORT?ui_text("Both squads need eleven eligible assigned players.","Servono undici giocatori idonei per squadra."):result==YOUTH_MATCH_BUSY?"A match is active or a youth team has already played today.":result==YOUTH_MATCH_FAILED?"Youth match could not finish; no result was recorded.":"The fixture is already played or not yet due.";
  return 1;
 }

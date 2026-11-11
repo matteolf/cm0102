@@ -14,6 +14,7 @@
 #include "season_change.h"
 #include "win.h"
 #include "../host.h"
+#include "../rt_host.h"
 #include <stdlib.h>
 
 #define ROW 432u
@@ -244,6 +245,26 @@ static int build_maps(void)
 }
 static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
 {Cpu saved=cpu;cpu.ecx=self;uint32_t result=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return result;}
+/* Original 0x8b3c50 allocates six training bytes per PLAYER_N, without spare
+ * rows. Native profile/training updates index this allocation by player ID. */
+static int training_reserve(uint32_t needed)
+{
+ uint32_t manager=rd32(g_mem,0xde1f44u);
+ if(!manager)return 1; /* new-game intake may precede training construction */
+ uint32_t table=rd32(g_mem,manager+0x651d);
+ if(!table)return 1;
+ uint32_t bytes=rt_block_size(table);
+ if(needed>1000000u || bytes%6u)return 0;
+ if(bytes/6u>=needed)return 1;
+ uint32_t total=(needed+1023u)&~1023u,grown=rt_realloc(table,total*6u,0);
+ if(!grown)return 0;
+ memset(g_mem+grown+bytes,0,total*6u-bytes);
+ uint32_t players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N);
+ for(uint32_t i=bytes/6u;i<needed;i++)g_mem[grown+i*6u]=(i<pn && g_mem[players+i*70u+0xf]>=15)?6:1;
+ wr32(g_mem,manager+0x651d,grown);
+ fprintf(stderr,"recomp: training references expanded: %u -> %u players\n",bytes/6u,total);
+ return 1;
+}
 /* PlayerStats keeps one 39-byte reference row per player, separately from the
  * reserved 70-byte player table. Original allocation/initialization:
  * 0x7bffde..0x7c00d3. Regeneration 0x7abbf9 already accesses this table.
@@ -338,7 +359,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   if(g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==staff_cursor){s=at;id=staff_cursor++;break;}
  }
  if(!s)return 0;
- if(!stats_reserve(pn+1)){staff_cursor=id;return 0;}
+ if(!stats_reserve(pn+1)||!training_reserve(pn+1)){staff_cursor=id;return 0;}
  uint32_t pdata=players+pn*70,state=states+id*79;uint8_t old_staff[110],old_state[79],old_player[70];
  memcpy(old_staff,g_mem+s,110);memcpy(old_state,g_mem+state,79);memcpy(old_player,g_mem+pdata,70);
  uint32_t private_pool=rt_alloc(16);if(!private_pool){staff_cursor=id;return 0;}
@@ -353,6 +374,10 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   * so a zero-initialized dormant row cannot refer to another person's row 0. */
  wr32(g_mem,state,UINT32_MAX);wr32(g_mem,state+4,UINT32_MAX);
  g_mem[state+0xb]=(uint8_t)((g_mem[state+0xb]&~0x80u)|0x30u);
+ /* Native cleanup in 0x7abac0 queries the old nation before initializing
+  * the replacement. A fresh dormant row has none: supply the verified nation
+  * before cleanup can call database_get_national_team with NULL. */
+ wr32(g_mem,s+0x1a,nation);
  regenerating=1;call(0x7abac0u,self,1,&s);regenerating=0;
  wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);
  if(rt_unwinding)return 0;
@@ -365,6 +390,8 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  int scale=age>=20?100:25+(age-12)*75/8;
  int scaled_ca=ca*scale/100;if(scaled_ca<1)scaled_ca=1;
  historical_attributes_prepare(g_mem+pdata,r+352,resolved,scaled_ca);wr32(g_mem,pdata,pn);
+ {uint32_t tm=rd32(g_mem,0xde1f44u),tr=tm?rd32(g_mem,tm+0x651d):0;
+  if(tr){memset(g_mem+tr+pn*6u,0,6);g_mem[tr+pn*6u]=g_mem[pdata+0xf]>=15?6:1;}}
  wr16(g_mem,pdata+5,(unsigned)(ca*scale/100)>0?(unsigned)(ca*scale/100):1);wr16(g_mem,pdata+7,pa);
  for(int off=9;off<=13;off+=2){int rep=(int16_t)rd16(g_mem,pdata+off);if(rep<1)rep=1;if(rep>10000)rep=10000;rep=rep*scale/100;wr16(g_mem,pdata+off,rep?rep:1);}
  wr32(g_mem,s+4,first);wr32(g_mem,s+8,last);wr32(g_mem,s+12,common);date_set(s+16,get16(r+188),birth_day);
@@ -380,7 +407,9 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   if(contract||rd32(g_mem,s+0x39)){fprintf(stderr,"recomp: historical intake: incomplete placement of staff %u\n",id);return 0;}goto rollback;
  }
  stats_club_record(pdata);if(rt_unwinding)return 0;
- if(!club_team_move(rd32(g_mem,club),id,youth_team_for_club(club,age),age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
+ unsigned team=youth_team_for_club(club,age);
+ if(team==CLUB_RESERVES){uint32_t args[]={club};if(!call(0x542740u,0,1,args))team=CLUB_FIRST;if(rt_unwinding)return 0;}
+ if(!club_team_move(rd32(g_mem,club),id,team,age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
  return 1;
 rollback:
  memcpy(g_mem+s,old_staff,110);memcpy(g_mem+state,old_state,79);memcpy(g_mem+pdata,old_player,70);wr32(g_mem,PLAYER_N,pn);staff_cursor=id;return 0;
@@ -444,7 +473,7 @@ static void intake(int initial)
 }
 void historical_intake_day(void){intake(0);}
 void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);if(!rt_unwinding)rt_attribute_audit("after-historical-intake");}
-void historical_intake_loaded(void){stats_repair_loaded();if(rt_unwinding)return;player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}
+void historical_intake_loaded(void){stats_repair_loaded();if(rt_unwinding)return;if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
 {

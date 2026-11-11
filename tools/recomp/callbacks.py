@@ -11,7 +11,7 @@ such check, so a wrong address would only fail at run time. This list closes the
 import os
 import re
 
-CALLBACK_FILES = ("youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
+CALLBACK_FILES = ("attribute_trends.c", "youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
                   "tactics.c", "groups.c", "compare.c", "compare_screen.c", "names.c", "pdf.c", "dbfolders.c",
                   "foreign.c", "season.c", "season_dates.c", "season_history.c",
                   "season_change.c", "season_kind_club_world.c", "season_comps.c", "season_bra_states.c",
@@ -24,6 +24,8 @@ CALLBACK_FILES = ("youth_club_screen.c", "start_date.c", "start_date_screen.c", 
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x542740: ("81ec00020000568b", "intake reserve-side availability, original B-team/nation policy"),
+    0x8B37C0: ("81ec080200005557", "profile training trend, original Training screen getter"),
     0x8A2C60: ("566a00b95044b700", "original youth screen close without senior mutation"),
     0x8A2D70: ("566a00b95044b700", "original youth screen close without senior mutation"),
     0x453D60: ("6aff68bb57950064", "original youth club/tactics/training screen routing"),

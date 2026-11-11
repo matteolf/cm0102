@@ -493,7 +493,7 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team,
         return -1;
     }
     unsigned category=club_team_context(rd32(g_mem,club));
-    if(!category)category=team>=CLUB_U20?team:(team?CLUB_FIRST:CLUB_RESERVES);
+    if(!category)category=team>=CLUB_U20?team:(team?CLUB_RESERVES:CLUB_FIRST);
     int n = 0;
     for (size_t i = 0; i < count; i++) {
         if(rt_unwinding){free(staffs);free(c);free(out);return -1;}

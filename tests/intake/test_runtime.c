@@ -28,6 +28,8 @@ char win_game_dir[1024];
 #define STATS 0x1610000u
 #define REFS 0x1620000u
 static unsigned stats_created;
+static uint32_t training_bytes;
+uint32_t rt_block_size(uint32_t p){assert(p==rd32(g_mem,0x1680000+0x651d));return training_bytes;}
 static int mutate_existing;
 static uint32_t allocation=0x1900000u;static int regen_calls,placed,fail_placement,unwind_regen,fallbacks;
 static int game_on=1;
@@ -38,7 +40,7 @@ int win_existing_file(const char *p,char *out,size_t n){const char *path=!strcmp
 FILE *host_fopen(const char *path,const char *mode){return fopen(path,mode);}
 uint32_t rt_alloc(uint32_t n){uint32_t p=allocation;allocation+=(n+15)&~15u;return p;}
 void rt_free(uint32_t p){(void)p;}
-uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t out=rt_alloc(n);memcpy(g_mem+out,g_mem+p,p==rd32(g_mem,STATS+0x30)?rd32(g_mem,STATS+0x34)*39u:3*52);return out;}
+uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t out=rt_alloc(n);uint32_t size=p==rd32(g_mem,STATS+0x30)?rd32(g_mem,STATS+0x34)*39u:p==rd32(g_mem,0x1680000+0x651d)?training_bytes:3*52;memcpy(g_mem+out,g_mem+p,size);if(p==rd32(g_mem,0x1680000+0x651d))training_bytes=n;return out;}
 void rt_fatal(const char *f,...){(void)f;abort();}
 int season_game_on(void){return game_on;}
 int season_change_is_creating(void){return 0;}
@@ -59,6 +61,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
  }
  if(fn==0x7abac0){
   if(mutate_existing){wr16(g_mem,PLAYER_BASE+5,1);g_mem[PLAYER_BASE+0x23]=99;g_mem[STAFF_BASE+0x56]=1;}
+  assert(rd32(g_mem,args[0]+0x1a)==NATION);
   assert(historical_intake_regenerating());assert(cpu.ecx==REGEN);regen_calls++;
   cpu.esp=0x1b00000;f_007a6f10();assert(cpu.esp==0x1b0000c&&cpu.eax==0&&!fallbacks);
   uint32_t s=args[0],pool=rd32(g_mem,REGEN+0x3c),id=rd32(g_mem,pool);
@@ -71,6 +74,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
   wr32(g_mem,s+0x61,PLAYER_BASE+id*70);g_mem[s+0x5f]=2;wr32(g_mem,s+0x69,0);return 0;
  }
  if(fn==0x538ec0||fn==0x538bc0)return 0;
+ if(fn==0x542740)return 1;
  if(fn==0x544380)return 10;
  if(fn==0x7a6f10){
   assert(!historical_intake_regenerating());assert(args[1]==CLUB);
@@ -195,6 +199,8 @@ int main(int argc,char **argv)
  uint8_t live[70];
  if(argc>1&&(!strcmp(argv[1],"--preserve-live")||!strcmp(argv[1],"--july-2001"))){
   mutate_existing=1;wr16(g_mem,PLAYER_BASE+5,143);g_mem[PLAYER_BASE+0x23]=27;g_mem[STAFF_BASE+0x56]=17;
+  wr32(g_mem,0xde1f44,0x1680000);wr32(g_mem,0x1680000+0x651d,0x1690000);training_bytes=6;
+  memset(g_mem+0x1690000,0xa5,6);memset(g_mem+0x1690000+6,0x5b,32);
  }
  memcpy(live,g_mem+PLAYER_BASE,70);
  int july=simulation_year==2020?182:181;
@@ -215,5 +221,6 @@ int main(int argc,char **argv)
  assert(!memcmp(live,g_mem+PLAYER_BASE,70));
  id[0]=1;assert(intake_ledger_find(id,&sid));assert(club_team_current(0,sid,0,14)==CLUB_U16);
  cpu.esp=0x1b00000;f_007a6f10();assert(fallbacks==1&&cpu.eax==0xabc&&cpu.esp==0x1b0000c);
- historical_intake_reset();intake_ledger_reset();club_teams_reset();free(saved);unlink(path);free(g_mem);puts("PASS real-player runtime intake, July/age rules, rollback, canonical names, assignments, save deduplication");return 0;
+ if(mutate_existing){uint32_t tr=rd32(g_mem,0x1680000+0x651d);assert(training_bytes>=rd32(g_mem,0xae236c)*6u);for(unsigned i=0;i<6;i++)assert(g_mem[tr+i]==0xa5);for(unsigned i=0;i<32;i++)assert(g_mem[0x1690000+6+i]==0x5b);}
+ historical_intake_reset();intake_ledger_reset();club_teams_reset();free(saved);unlink(path);free(g_mem);puts("PASS real-player runtime intake, training growth, July/age rules, rollback, canonical names, assignments, save deduplication");return 0;
 }

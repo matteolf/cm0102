@@ -148,6 +148,8 @@ static const Row rows[] = {
     {3, OPT_STARTER_NO_UNPROTECTED, ROW_SWITCH, "No unprotected contracts", "Applies at the next start"},
     {3, OPT_STARTER_LOAD_ALL, ROW_SWITCH, "Load all players", "New games only\nNot full player search"},
     {3, OPT_STARTER_NO_WORK_PERMITS, ROW_SWITCH, "No work permits", "Foreign-player rules\nremain separate"},
+    {3, OPT_STARTER_MANAGE_ANY_TEAM, ROW_SWITCH, "Manage any team", "Includes background leagues"},
+    {3, OPT_STARTER_FIVE_SUBS, ROW_SWITCH, "9 on bench / 5 changes", "Upcoming fixtures"},
     {4, OPT_DEBUG_MODE, ROW_SWITCH, "Debug mode", "Show/hide log console\nApplies immediately"},
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
@@ -398,6 +400,7 @@ static void options_build(void)
     int y = 176;
     int row_height = tab == 1 ? 28 : 32;
     int row_step = tab == 1 ? 31 : 35;
+    if(tab==3){row_height=25;row_step=28;} /* eleven Starter Kit rows above Close */
     for (int i = 0; i < ROW_COUNT; i++) {
         if (rows[i].tab != tab) continue;
         build_row(&rows[i], i, y, y + row_height, green, light);

@@ -517,9 +517,10 @@ int main(void)
     const OptionId starter[] = {
         OPT_STARTER_HIDE_BIDS, OPT_STARTER_NO_UNPROTECTED, OPT_STARTER_LOAD_ALL,
         OPT_STARTER_NO_WORK_PERMITS, OPT_STARTER_JANUARY_EUROPE,
-        OPT_STARTER_SEASON_TICKETS, OPT_STARTER_YOUTH_OFFERS
+        OPT_STARTER_SEASON_TICKETS, OPT_STARTER_YOUTH_OFFERS,
+        OPT_STARTER_MANAGE_ANY_TEAM, OPT_STARTER_FIVE_SUBS
     };
-    put("# keep my settings\nsound = off\ndisplay = classic\n");
+    put("# keep my settings\nsound = off\ndisplay = classic\nstarter_manage_any_team = off\nstarter_five_substitutes = off\n");
     options_load(path);
     for (unsigned i = 0; i < sizeof starter / sizeof *starter; i++) {
         CHECK(!rt_starter_option(i));
@@ -530,7 +531,7 @@ int main(void)
         CHECK(options_enum(OPT_DISPLAY) == DISPLAY_CLASSIC && !options_bool(OPT_SOUND));
         CHECK(strstr(get(), "# keep my settings\n") == get());
     }
-    CHECK(!rt_starter_option(UINT32_MAX) && !rt_starter_option(7));
+    CHECK(!rt_starter_option(UINT32_MAX) && !rt_starter_option(9));
     for (unsigned i = 0; i < sizeof starter / sizeof *starter; i++) {
         CHECK(options_set(starter[i], "off") == 1);
         options_load(path);

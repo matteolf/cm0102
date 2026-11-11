@@ -313,7 +313,7 @@ RT_WRAP(004cbd20, youth_original_squad_move)
  uint32_t q[]={person,club};uint32_t status=invoke(0x4cc130u,rd32(g_mem,0xae1050u),2,q);
  if(rt_unwinding)return;
  clear_player(club,person);if(rt_unwinding)return;
- if(!club_team_move(rd32(g_mem,club),rd32(g_mem,person),status==1?CLUB_RESERVES:CLUB_FIRST,(int16_t)rd16(g_mem,person+0x18)))rt_fatal("cannot retain original squad move");
+ if(!club_team_move(rd32(g_mem,club),rd32(g_mem,person),status==2?CLUB_RESERVES:CLUB_FIRST,(int16_t)rd16(g_mem,person+0x18)))rt_fatal("cannot retain original squad move");
 }
 int club_team_move_guest(uint32_t club,uint32_t person,unsigned team)
 {
@@ -326,11 +326,11 @@ int club_team_move_guest(uint32_t club,uint32_t person,unsigned team)
  if(team<CLUB_U20){
   uint32_t q[]={person,club};uint32_t current=invoke(0x4cc130u,rd32(g_mem,0xae1050u),2,q);
   if(rt_unwinding)return 0;
-  if(current!=(team==CLUB_FIRST?2u:1u)){
+  if(current!=(team==CLUB_FIRST?1u:2u)){
    uint32_t move[]={person,club,0};uint32_t ok=invoke(0x4cbd20u,rd32(g_mem,0xae1050u),3,move);
    if(rt_unwinding || !ok)return 0;
    current=invoke(0x4cc130u,rd32(g_mem,0xae1050u),2,q);
-   if(rt_unwinding || current!=(team==CLUB_FIRST?2u:1u))return 0;
+   if(rt_unwinding || current!=(team==CLUB_FIRST?1u:2u))return 0;
   }
  }
  clear_player(club,person);if(rt_unwinding)return 0;

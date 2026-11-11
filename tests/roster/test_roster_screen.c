@@ -172,14 +172,14 @@ static void filters(void)
 
 static void youth_membership(void)
 {
-    fixture(50);club_teams_reset();args_saved[1]=1;
+    fixture(50);club_teams_reset();args_saved[1]=0;
     assert(club_team_move(0,0,CLUB_U20,18));
     run();assert(!original_calls && output_count==49);
     assert(club_team_move(0,0,CLUB_FIRST,18));
     run();assert(output_count==50);
     assert(club_team_move(0,0,CLUB_RESERVES,18));
     run();assert(output_count==49);
-    args_saved[1]=0;run();assert(output_count==50);
+    args_saved[1]=1;run();assert(output_count==50);
     assert(club_team_move(0,0,CLUB_U20,18));
     assert(club_team_context_push(0,UINT32_MAX,CLUB_U20));
     run();assert(output_count==1);
