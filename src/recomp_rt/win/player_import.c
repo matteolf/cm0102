@@ -36,9 +36,17 @@
 #define CLUB_CONFLICT 4u
 #define CAREER 8u
 #define INCOMPLETE 16u
-#define REVIEW (DOB_CONFLICT|HOMONYM|CLUB_CONFLICT|INCOMPLETE)
+#define NATIONALITY_CONFLICT 32u
+#define REVIEW (DOB_CONFLICT|HOMONYM|CLUB_CONFLICT|INCOMPLETE|NATIONALITY_CONFLICT)
 typedef struct { uint8_t b[CROW]; } Person;
-typedef struct { Person *p; uint32_t n,cap; uint8_t *sources; uint32_t ns; int old_policy; } Catalog;
+/* Fixed byte arrays make generation files independent of host ABI/endian. */
+typedef struct { uint8_t digest[32], filename[1024], time[8]; } ImportSource;
+typedef struct {
+ uint8_t key[32], source[32], database[260], id[4], reason[48], state[4];
+ uint8_t detail[256], source_values[160];
+ Person original, corrected;
+} ImportIssue;
+typedef struct { Person *p; uint32_t n,cap; uint8_t *sources; uint32_t ns; int old_policy; ImportSource *meta; ImportIssue *issues; uint32_t ni, issue_cap; } Catalog;
 typedef struct { uint8_t *p; size_t n; } Data;
 typedef struct { uint32_t n,off,size; int present; } Table;
 typedef struct { Data files[8]; Table t[22]; } Database;
@@ -88,7 +96,7 @@ const char *player_import_pack_path(void)
  if((size_t)snprintf(path,sizeof path,"%s/players-%s.bin",dir,token)>=sizeof path)return NULL;
  return path;
 }
-static void catalog_free(Catalog *c){free(c->p);free(c->sources);memset(c,0,sizeof *c);}
+static void catalog_free(Catalog *c){free(c->p);free(c->sources);free(c->meta);free(c->issues);memset(c,0,sizeof *c);}
 static int grow(Catalog *c,uint32_t count)
 {
  /* One new snapshot can overlap every existing identity. Leave merge room,
@@ -103,13 +111,23 @@ static int load_catalog(const char *dir,Catalog *c)
 {
  char token[17],path[1800];int found=current(dir,token);if(found<=0)return found==0;
  snprintf(path,sizeof path,"%s/catalog-%s.dat",dir,token);FILE *f=host_fopen(path,"rb");if(!f)return 0;
- uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||(u32(h+8)!=1&&u32(h+8)!=2)||u32(h+20)!=CROW)goto done;
+ uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||(u32(h+8)<1||u32(h+8)>3)||u32(h+20)!=CROW)goto done;
  uint32_t n=u32(h+12),ns=u32(h+16);if(n>MAX_IDENTITIES||ns>10000||!grow(c,n))goto done;
  c->sources=malloc((size_t)ns*32+1);if(!c->sources)goto done;
- if(fread(c->sources,32,ns,f)!=ns||fread(c->p,CROW,n,f)!=n||fgetc(f)!=EOF)goto done;
- uint32_t crc=seasons_crc32(0,c->sources,(size_t)ns*32);crc=seasons_crc32(crc,c->p,(size_t)n*CROW);if(crc!=u32(h+24))goto done;
- for(uint32_t i=0;i<n;i++)if((i&&person_cmp(c->p+i-1,c->p+i)>=0)||u32(c->p[i].b+444)>31)goto done;
- c->n=n;c->old_policy=u32(h+8)==1;c->ns=c->old_policy?0:ns;ok=1;
+ if(fread(c->sources,32,ns,f)!=ns||fread(c->p,CROW,n,f)!=n)goto done;
+ c->meta=calloc(ns?ns:1,sizeof *c->meta);if(!c->meta)goto done;
+ uint32_t ni=u32(h+28);if(u32(h+8)==3){
+  if(ni>MAX_IDENTITIES*4u)goto done;
+  c->issues=calloc(ni?ni:1,sizeof *c->issues);if(!c->issues)goto done;
+  if(fread(c->meta,sizeof *c->meta,ns,f)!=ns||fread(c->issues,sizeof *c->issues,ni,f)!=ni)goto done;
+  c->ni=ni;c->issue_cap=ni;
+  for(uint32_t i=0;i<ns;i++)if(!memchr(c->meta[i].filename,0,1024))goto done;
+  for(uint32_t i=0;i<ni;i++)if(!memchr(c->issues[i].database,0,260)||!memchr(c->issues[i].reason,0,48)||!memchr(c->issues[i].detail,0,256)||!memchr(c->issues[i].source_values,0,160)||u32(c->issues[i].state)>3)goto done;
+ }else for(uint32_t i=0;i<ns;i++){memcpy(c->meta[i].digest,c->sources+32*i,32);strcpy((char *)c->meta[i].filename,"ZIP precedente: riseleziona per dettagli");}
+ if(fgetc(f)!=EOF)goto done;
+ uint32_t crc=seasons_crc32(0,c->sources,(size_t)ns*32);crc=seasons_crc32(crc,c->p,(size_t)n*CROW);if(u32(h+8)==3){crc=seasons_crc32(crc,c->meta,(size_t)ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);}if(crc!=u32(h+24))goto done;
+ for(uint32_t i=0;i<n;i++)if((i&&person_cmp(c->p+i-1,c->p+i)>=0)||u32(c->p[i].b+444)>63)goto done;
+ c->n=n;c->old_policy=u32(h+8)<3;c->ns=c->old_policy?0:ns;ok=1;
 done:fclose(f);if(!ok)catalog_free(c);return ok;
 }
 static int flush_close(FILE *f){int ok=!fflush(f)&&!host_sync(f);if(fclose(f))ok=0;return ok;}
@@ -145,10 +163,10 @@ static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
  static uint64_t serial;uint64_t generation=host_unix_time_us()+(++serial);
  snprintf(token,sizeof token,"%016llx",(unsigned long long)generation);
  snprintf(cat,sizeof cat,"%s/catalog-%s.dat",dir,token);snprintf(pack,sizeof pack,"%s/players-%s.bin",dir,token);
- uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,2);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
- uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);put32(h+24,crc);
+ uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,3);put32(h+28,c->ni);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
+ uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);crc=seasons_crc32(crc,c->meta,(size_t)c->ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);put32(h+24,crc);
  FILE *f=host_fopen(cat,"wb");if(!f)return 0;
- int ok=fwrite(h,1,32,f)==32&&fwrite(c->sources,32,c->ns,f)==c->ns&&fwrite(c->p,CROW,c->n,f)==c->n;
+ int ok=fwrite(h,1,32,f)==32&&(!c->ns||fwrite(c->sources,32,c->ns,f)==c->ns)&&(!c->n||fwrite(c->p,CROW,c->n,f)==c->n)&&(!c->ns||fwrite(c->meta,sizeof *c->meta,c->ns,f)==c->ns)&&(!c->ni||fwrite(c->issues,sizeof *c->issues,c->ni,f)==c->ni);
  if(!flush_close(f)||!ok)goto fail;
  f=host_fopen(pack,"wb");if(!f)goto fail;memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;*ready=0;
  for(uint32_t i=0;i<c->n&&ok;i++)if(!(u32(c->p[i].b+444)&REVIEW)){
@@ -287,7 +305,9 @@ static void merge_person(Person *a,const Person *b)
 {
  uint8_t skills[70],personality[8];memcpy(skills,a->b+352,70);memcpy(personality,a->b+422,8);
  historical_best_player(skills,b->b+352);historical_best_personality(personality,b->b+422);
- unsigned af=u32(a->b+444),bf=u32(b->b+444),flags=(af|bf)&(DOB_CONFLICT|HOMONYM|CAREER);int ay=(int)u16(a->b+188),by=(int)u16(b->b+188);
+ unsigned af=u32(a->b+444),bf=u32(b->b+444),flags=(af|bf)&(DOB_CONFLICT|HOMONYM|CAREER|NATIONALITY_CONFLICT);
+ if(!same_text(a->b+300,b->b+300))flags|=NATIONALITY_CONFLICT;
+ int ay=(int)u16(a->b+188),by=(int)u16(b->b+188);
  if(ay&&by&&(ay!=by||(!u32(a->b+192)&&!u32(b->b+192)&&u16(a->b+190)!=u16(b->b+190))))flags|=DOB_CONFLICT;
  int usebirth=by&&(!ay||(u32(a->b+192)&&!u32(b->b+192))||(u32(a->b+192)==u32(b->b+192)&&memcmp(b->b+188,a->b+188,8)<0));
  uint8_t dob[8];memcpy(dob,usebirth?b->b+188:a->b+188,8);
@@ -306,9 +326,30 @@ static void merge_person(Person *a,const Person *b)
  if((flags&CAREER)&&u16(a->b+188)&&first<u16(a->b+188)+5u)flags|=CLUB_CONFLICT;
  put32(a->b+444,flags);
 }
-static int add_database(Catalog *c,const Database *d,char *err,size_t room)
+static int issue_add(Catalog *c,const uint8_t *source,const char *db,uint32_t id,const char *reason,const Person *p)
 {
- const SeasonKnownDb *k=known(d);if(!k){message(err,room,"Database valido ma versione non ancora censita (club.dat: %llu byte, staff.dat: %llu byte). Nessuna data e stata modificata.",(unsigned long long)d->files[2].n,(unsigned long long)d->files[1].n);return 0;}
+ if(c->ni>=MAX_IDENTITIES*4u)return 0;
+ if(c->ni==c->issue_cap){uint32_t cap=c->issue_cap?c->issue_cap*2:1024;if(cap>MAX_IDENTITIES*4u)cap=MAX_IDENTITIES*4u;ImportIssue *next=realloc(c->issues,(size_t)cap*sizeof *next);if(!next)return 0;c->issues=next;c->issue_cap=cap;}
+ ImportIssue *v=c->issues+c->ni++;memset(v,0,sizeof *v);memcpy(v->source,source,32);
+ snprintf((char *)v->database,260,"%s",db);put32(v->id,id);snprintf((char *)v->reason,48,"%s",reason);
+ snprintf((char *)v->detail,256,"%s",reason);
+ if(p)v->original=v->corrected=*p;
+ SeasonsSha sha;seasons_sha_init(&sha);seasons_sha_update(&sha,source,32);seasons_sha_update(&sha,db,strlen(db));seasons_sha_update(&sha,v->id,4);hex_digest(&sha,v->key);return 1;
+}
+static const char *review_reason(unsigned flags)
+{
+ return flags&NATIONALITY_CONFLICT?"NATIONALITY_CONFLICT":flags&DOB_CONFLICT?"BIRTH_DATE_CONFLICT":flags&HOMONYM?"HOMONYM":flags&CLUB_CONFLICT?"CLUB_AMBIGUOUS":"BIRTH_DATE_MISSING";
+}
+static int add_database(Catalog *c,const Database *d,const uint8_t *source,const char *db,char *err,size_t room)
+{
+ const SeasonKnownDb *k=known(d);if(!k){
+ for(uint32_t i=0;i<d->t[6].n;i++){
+  const uint8_t *st=row(d,6,(int32_t)i);int32_t pid=i32(st+(d->t[6].size==110?0x61:0x91));if(pid<0)continue;
+  Person p={0};name(d,13,i32(st+4),p.b+32,0);name(d,14,i32(st+8),p.b+84,0);
+  put16(p.b+188,u16(st+18));put16(p.b+190,u16(st+16));
+  if(!issue_add(c,source,db,i,"DATABASE_NOT_RECOGNIZED",&p))return 0;
+ }
+ message(err,room,"Database valido ma versione non ancora censita (club.dat: %llu byte, staff.dat: %llu byte). Nessuna data e stata modificata.",(unsigned long long)d->files[2].n,(unsigned long long)d->files[1].n);return 1;}
  const SeasonDateShifts *sh=NULL;for(int i=0;i<season_date_shifts_count;i++)if(!strcmp(season_date_shifts[i].name,k->name)){sh=season_date_shifts+i;break;}
  for(unsigned i=0;i<sizeof player_import_sources/sizeof *player_import_sources;i++)
   if(k==&player_import_sources[i].database){sh=&player_import_sources[i].dates;break;}
@@ -326,22 +367,35 @@ static int add_database(Catalog *c,const Database *d,char *err,size_t room)
  }
  uint32_t start=c->n;
  for(uint32_t i=0;i<ns;i++){
-  const uint8_t *s=canonical(d,6,(int32_t)i);if(!s)continue;int32_t pid=i32(s+(d->t[6].size==110?0x61:0x91));const uint8_t *attributes=canonical(d,10,pid);if(!attributes)continue;
-  Person p;memset(&p,0,sizeof p);
-  if(!name(d,13,i32(s+4),p.b+32,0)||!name(d,14,i32(s+8),p.b+84,0)||!identity(&p))continue;
+  const uint8_t *s=row(d,6,(int32_t)i);int32_t pid=i32(s+(d->t[6].size==110?0x61:0x91));
+  if(pid==-1)continue; /* non-player staff, not an excluded player */
+  const uint8_t *attributes=canonical(d,10,pid);
+  Person p;memset(&p,0,sizeof p);const char *reason=NULL;
+  int first_ok=name(d,13,i32(s+4),p.b+32,0),last_ok=name(d,14,i32(s+8),p.b+84,0);
+  if(!first_ok||!last_ok||!identity(&p))reason="NAME_MISSING";
   int has_birth=birth(&p,s,sh,(int)(date/10000));
-  if(d->t[15].present&&!name(d,15,i32(s+12),p.b+136,1))continue;
-  const uint8_t *nat=canonical(d,4,i32(s+26));if(!nat||!memchr(nat+4,0,51))continue;text(p.b+300,nat+4,50);if(!p.b[300])continue;
+  if(!has_birth&&!reason)reason=u16(s+18)?"BIRTH_DATE_INVALID":"BIRTH_DATE_MISSING";
+  if(d->t[15].present&&!name(d,15,i32(s+12),p.b+136,1)&&!reason)reason="NAME_MISSING";
+  const uint8_t *nat=canonical(d,4,i32(s+26));
+  if(nat&&memchr(nat+4,0,51))text(p.b+300,nat+4,50);
+  if(!p.b[300]&&!reason)reason="NATIONALITY_MISSING";
   First *f=first+i;int career=f->club>=0&&(!has_birth||f->year>=(int)u16(p.b+188)+5);int32_t cid=career?f->club:i32(s+57);
-  if(!club(d,cid,p.b+196,p.b+248))continue;
-  put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));memcpy(p.b+352,attributes,70);memcpy(p.b+422,s+0x56,8);historical_best_player(p.b+352,p.b+352);historical_best_personality(p.b+422,p.b+422);
+  if(!club(d,cid,p.b+196,p.b+248)&&!reason)reason="CLUB_MISSING";
+  if((!attributes||i32(s)!=(int32_t)i)&&!reason)reason="IDENTITY_INCOMPLETE";
+  put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));if(attributes)memcpy(p.b+352,attributes,70);memcpy(p.b+422,s+0x56,8);historical_best_player(p.b+352,p.b+352);historical_best_personality(p.b+422,p.b+422);
+  if(!reason&&(u32(p.b+444)&REVIEW))reason=review_reason(u32(p.b+444));
+  if(!issue_add(c,source,db,i,reason?reason:"",&p)){free(first);free(ambiguous);return 0;}
+  snprintf((char *)c->issues[c->ni-1].source_values,160,"staff_id=%d; first_id=%d; surname_id=%d; birth_year=%u; birth_day=%d; nation_id=%d; club_id=%d; player_id=%d",i32(s),i32(s+4),i32(s+8),u16(s+18),(int16_t)u16(s+16),i32(s+26),i32(s+57),pid);
+  if(!reason)put32(c->issues[c->ni-1].state,3);
+  if(reason&&strcmp(reason,"BIRTH_DATE_MISSING")&&strcmp(reason,"BIRTH_DATE_INVALID")&&strcmp(reason,"HOMONYM")&&strcmp(reason,"CLUB_AMBIGUOUS"))continue;
   if(!grow(c,c->n+1)){free(first);free(ambiguous);message(err,room,"Limite di %u identita superato o memoria insufficiente.",MAX_IDENTITIES);return 0;}c->p[c->n++]=p;
  }
  free(first);free(ambiguous);
  /* Detect same-snapshot homonyms before merging previous snapshots. */
- qsort(c->p+start,c->n-start,sizeof *c->p,person_cmp);
+ if(c->n>start)qsort(c->p+start,c->n-start,sizeof *c->p,person_cmp);
  for(uint32_t i=start+1;i<c->n;i++)if(!person_cmp(c->p+i-1,c->p+i)){put32(c->p[i-1].b+444,u32(c->p[i-1].b+444)|HOMONYM);put32(c->p[i].b+444,u32(c->p[i].b+444)|HOMONYM);}
- qsort(c->p,c->n,sizeof *c->p,person_cmp);uint32_t out=0;
+ if(c->n)qsort(c->p,c->n,sizeof *c->p,person_cmp);
+ uint32_t out=0;
  for(uint32_t i=0;i<c->n;i++){if(out&&!person_cmp(c->p+out-1,c->p+i))merge_person(c->p+out-1,c->p+i);else c->p[out++]=c->p[i];}c->n=out;
  if(c->n>MAX_IDENTITIES){message(err,room,"Limite di %u identita superato.",MAX_IDENTITIES);return 0;}
  return 1;
@@ -358,9 +412,9 @@ static int equal_case(const char *a,const char *b)
   if(tolower((int)x)!=tolower((int)y))return 0;
  }return !*a&&!*b;
 }
-static int import_zip(Catalog *c,const char *path,const char *temp,char *err,size_t room)
+static int import_zip(Catalog *c,const char *path,const char *temp,const uint8_t *source,char *err,size_t room)
 {
- SeasonsZip z;if(seasons_zip_open(&z,path,err,room))return 0;int ok=0,found=0;
+ SeasonsZip z;if(seasons_zip_open(&z,path,err,room))return 0;int ok=0,found=0;uint32_t issue_start=c->ni;
  if(z.count>10000){message(err,room,"Troppi elementi nello ZIP.");goto done;}
  for(int i=0;i<z.count;i++){
   if(!safe_member(z.e[i].name)){message(err,room,"Percorso non valido nello ZIP.");goto done;}
@@ -375,7 +429,7 @@ static int import_zip(Catalog *c,const char *path,const char *temp,char *err,siz
    for(int i=0;i<z.count;i++){char normalized[260];snprintf(normalized,sizeof normalized,"%s",z.e[i].name);for(char *p=normalized;*p;p++)if(*p=='\\')*p='/';if(equal_case(wanted,normalized)){indices[f]=i;break;}}
    if(indices[f]<0){if(f<6)complete=0;continue;}total+=z.e[indices[f]].size;if(z.e[indices[f]].size>MAX_FILE){message(err,room,"File database troppo grande.");goto done;}
   }
-  if(!complete)continue;
+  if(!complete){if(!issue_add(c,source,member,UINT32_MAX,"DATABASE_INCOMPLETE",NULL))goto done;continue;}
   if(total>MAX_DATABASE){message(err,room,"Database troppo grande.");goto done;}
   Database d;memset(&d,0,sizeof d);int extracted=1;
   for(int f=0;f<8;f++)if(indices[f]>=0){
@@ -385,10 +439,12 @@ static int import_zip(Catalog *c,const char *path,const char *temp,char *err,siz
    if(!in||!d.files[f].p){if(in)fclose(in);extracted=0;host_unlink(target);break;}
    int read_ok=fread(d.files[f].p,1,bytes,in)==bytes&&!ferror(in);fclose(in);host_unlink(target);if(!read_ok){extracted=0;break;}
   }
-  if(!extracted||!db_tables(&d)||!add_database(c,&d,err,room)){db_free(&d);if(!*err)message(err,room,"Tabelle database non valide.");goto done;}
+  if(!extracted){db_free(&d);if(!*err)message(err,room,"Estrazione database fallita.");goto done;}
+  if(!db_tables(&d)){db_free(&d);if(!issue_add(c,source,member,UINT32_MAX,"DATABASE_INCOMPLETE",NULL))goto done;continue;}
+  if(!add_database(c,&d,source,member,err,room)){db_free(&d);goto done;}
   db_free(&d);++found;
  }
- if(!found){message(err,room,"Lo ZIP non contiene un database originale completo.");goto done;}ok=1;
+ if(!found){message(err,room,"Lo ZIP non contiene un database originale completo.");if(c->ni==issue_start&&!issue_add(c,source,"",UINT32_MAX,"DATABASE_INCOMPLETE",NULL))goto done;}ok=1;
 done:seasons_zip_close(&z);return ok;
 }
 /* Advisory locks are released by the OS even after a crash. The persistent
@@ -411,29 +467,53 @@ static void import_unlock(intptr_t lock)
  close((int)lock);
 #endif
 }
+#include "player_import_recovery.inc"
+
 int player_import_archives(const char *const *paths,size_t n,char *report,size_t room)
 {
  if(report&&room)*report=0;
  if(!paths||!n||n>1000){message(report,room,"Seleziona da 1 a 1000 archivi ZIP.");return 0;}
  char dir[1600],lock[1800],staging[1800],err[512]={0};if(!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Impossibile creare la cartella delle importazioni.");return 0;}
  snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso oppure cartella non accessibile.");return 0;}
- Catalog c={0};int ok=0;uint32_t imported=0,duplicates=0,ready=0;
+ Catalog c={0};int ok=0;uint32_t imported=0,duplicates=0,ready=0,failed=0;
  snprintf(staging,sizeof staging,"%s/staging",dir);if(host_mkdir(staging)&&errno!=EEXIST){message(report,room,"Impossibile creare la cartella temporanea.");goto done;}
  if(!load_catalog(dir,&c)){message(report,room,"Archivio importazioni danneggiato. Il database precedente non e stato modificato.");goto done;}
  int rebuild=!valid_pack(&c);
  for(size_t i=0;i<n;i++){
-  char hex[65];uint64_t size;uint8_t digest[32];if(!paths[i]||!seasons_sha_file(paths[i],&size,hex)){message(report,room,"Impossibile leggere lo ZIP selezionato.");goto done;}
+  char hex[65];uint64_t size;uint8_t digest[32];if(!paths[i]){message(report,room,"Percorso ZIP non valido.");goto done;}
+  int readable=seasons_sha_file(paths[i],&size,hex);
+  if(!readable){SeasonsSha sha;seasons_sha_init(&sha);seasons_sha_update(&sha,"unreadable:",11);seasons_sha_update(&sha,paths[i],strlen(paths[i]));seasons_sha_hex(&sha,hex);}
   for(int j=0;j<32;j++){char x[3]={hex[j*2],hex[j*2+1],0};digest[j]=(uint8_t)strtoul(x,NULL,16);}
   int exists=0;for(uint32_t j=0;j<c.ns;j++)if(!memcmp(c.sources+j*32,digest,32)){exists=1;break;}if(exists){duplicates++;continue;}
   if(c.ns>=10000){message(report,room,"Troppi archivi importati.");goto done;}
-  if(!import_zip(&c,paths[i],staging,err,sizeof err)){
-   const char *base=paths[i];for(const char *p=paths[i];*p;p++)if(*p=='/'||*p=='\\')base=p+1;
-   message(report,room,"Importazione annullata (%s): %s",base,*err?err:"memoria o spazio insufficiente.");goto done;
+  Catalog backup={0};backup.n=c.n;backup.ns=c.ns;backup.ni=c.ni;backup.cap=c.n;backup.issue_cap=c.ni;backup.old_policy=c.old_policy;
+  backup.p=malloc((size_t)c.n*sizeof *c.p+1);backup.sources=malloc((size_t)c.ns*32+1);backup.meta=malloc((size_t)c.ns*sizeof *c.meta+1);backup.issues=malloc((size_t)c.ni*sizeof *c.issues+1);
+  if(!backup.p||!backup.sources||!backup.meta||!backup.issues){catalog_free(&backup);goto done;}
+  if(c.n)memcpy(backup.p,c.p,(size_t)c.n*sizeof *c.p);
+  if(c.ns){memcpy(backup.sources,c.sources,(size_t)c.ns*32);memcpy(backup.meta,c.meta,(size_t)c.ns*sizeof *c.meta);}
+  if(c.ni)memcpy(backup.issues,c.issues,(size_t)c.ni*sizeof *c.issues);
+  err[0]=0;
+  if(!readable||!import_zip(&c,paths[i],staging,digest,err,sizeof err)){
+   catalog_free(&c);c=backup;memset(&backup,0,sizeof backup);failed++;
+   if(!issue_add(&c,digest,"",UINT32_MAX,readable?"ZIP_INVALID":"ZIP_UNREADABLE",NULL))goto done;
+   snprintf((char *)c.issues[c.ni-1].detail,256,"%.255s",readable?err:"Impossibile leggere lo ZIP selezionato.");
   }
-  uint8_t *sources=realloc(c.sources,(size_t)(c.ns+1)*32);if(!sources){message(report,room,"Memoria insufficiente.");goto done;}c.sources=sources;memcpy(c.sources+c.ns++*32,digest,32);imported++;
+  catalog_free(&backup);
+  uint8_t *sources=realloc(c.sources,(size_t)(c.ns+1)*32);if(!sources){message(report,room,"Memoria insufficiente.");goto done;}c.sources=sources;
+  ImportSource *meta=realloc(c.meta,(size_t)(c.ns+1)*sizeof *meta);if(!meta)goto done;c.meta=meta;
+  memset(c.meta+c.ns,0,sizeof *meta);memcpy(c.meta[c.ns].digest,digest,32);
+  const char *base=paths[i];for(const char *p=paths[i];*p;p++)if(*p=='/'||*p=='\\')base=p+1;
+  snprintf((char *)c.meta[c.ns].filename,1024,"%s",base);
+  uint64_t time=host_unix_time_us();put32(c.meta[c.ns].time,(uint32_t)time);put32(c.meta[c.ns].time+4,(uint32_t)(time>>32));
+  memcpy(c.sources+c.ns++*32,digest,32);imported++;
+
  }
+ if(!reconcile_issues(&c)){message(report,room,"Correzioni in conflitto. Database precedente conservato.");goto done;}
  if((imported||rebuild)&&!save_catalog(dir,&c,&ready)){message(report,room,"Impossibile salvare l'importazione. Il database precedente resta disponibile.");goto done;}
  if(!imported&&!rebuild)for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
- message(report,room,"Importazione completata: %u ZIP aggiunti, %u gia presenti.\n%u giocatori disponibili, %u identita da verificare.\nI giocatori entrano solo dai 12 anni compiuti.%s",imported,duplicates,ready,c.n-ready,c.old_policy?"\nNuova regola attributi: riseleziona tutti i vecchi ZIP per recuperare i valori migliori delle altre fonti.":"");ok=1;
+ message(report,room,"Importazione completata: %u ZIP registrati, %u gia presenti.\n%u giocatori disponibili, %u identita da verificare.\nI giocatori entrano solo dai 12 anni compiuti.%s",imported,duplicates,ready,c.n-ready,c.old_policy?"\nCatalogo precedente: riseleziona tutti i vecchi ZIP per recuperare motivi ed esclusi.":"");ok=1;
+ unsigned pending=0;for(uint32_t i=0;i<c.ni;i++)if(!u32(c.issues[i].state))pending++;
+ size_t used=report?strlen(report):0;if(report&&used<room)snprintf(report+used,room-used,"\n%u record esclusi/da correggere; %u ZIP rifiutati. Dettagli: correzioni.csv e riepilogo.txt.",pending,failed);
+ if(!export_catalog_csv(dir,&c))message(report,room,"Catalogo salvato; impossibile aggiornare il CSV. Usa Esporta CSV per riprovare.");
 done:catalog_free(&c);host_rmdir(staging);import_unlock(held);return ok;
 }

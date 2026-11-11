@@ -1,0 +1,56 @@
+name: Player import recovery Windows x64
+on:
+  pull_request:
+    paths:
+      - 'src/recomp_rt/**'
+      - 'tests/import/**'
+      - 'tests/host/**'
+      - 'tests/savename/**'
+      - 'CMakeLists.txt'
+      - 'packaging/windows/player-import-update.nsi'
+      - '.github/workflows/player-import-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-mingw-w64-x86-64 nsis libsdl2-dev
+          python -m pip install capstone==5.0.6
+      - name: Test native import, CSV, buttons, saves and regressions
+        run: |
+          cmake -S . -B build-tests
+          cmake --build build-tests --target player_import_screen_test player_import_reload_test save_locations_test options_test zip_picker_test historical_memory_files_test --parallel 2
+          mkdir -p dist
+          set -o pipefail
+          ctest --test-dir build-tests -R '^(player_import|save_locations|options|zip_picker|historical_memory_files)' --output-on-failure | tee dist/test-results.txt
+      - name: Get SDL2 MinGW development files
+        run: |
+          curl --fail --location --retry 3 -o sdl2.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-2.32.0/SDL2-devel-2.32.0-mingw.tar.gz
+          tar -xzf sdl2.tar.gz
+      - name: Build Windows x64 executable
+        run: |
+          cmake -S . -B build-win -DCMAKE_TOOLCHAIN_FILE=packaging/windows/mingw-w64-x86_64.cmake -DSDL2_DIR="$PWD/SDL2-2.32.0/x86_64-w64-mingw32/lib/cmake/SDL2" -DCM0102_EXE="$PWD/original/cm0102.exe"
+          cmake --build build-win --target cm0102_recomp --parallel 2
+      - name: Package and inspect update installer
+        run: |
+          makensis -V3 "-DSEASON_ZIP=$PWD/downloads/Seasons/3.9.68.zip" "-DEXE=$PWD/build-win/cm0102_recomp.exe" "-DOUT_FILE=$PWD/dist/Gold-Import-Recovery-1.0.0-x64-Setup.exe" packaging/windows/player-import-update.nsi
+          python tools/windows/check_installer.py build-win/cm0102_recomp.exe dist/Gold-Import-Recovery-1.0.0-x64-Setup.exe --version 1.0.0
+          git rev-parse HEAD > dist/commit.txt
+          cp docs/player-import-recovery.md dist/INSTALLAZIONE.md
+          sha256sum dist/Gold-Import-Recovery-1.0.0-x64-Setup.exe > dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gold-Import-Recovery-Windows-x64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30

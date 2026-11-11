@@ -90,6 +90,7 @@ int host_pick_folder(const char *title, char *out, size_t room);
  * are allocated on success and must be released with host_free_paths. Returns
  * 1 on success, 0 on cancel, -1 on failure (including an unavailable picker).
  * On cancel/failure *paths is NULL and *count is zero. */
+int host_pick_csv_file(const char *title, char ***paths, size_t *count);
 int host_pick_zip_files(const char *title, char ***paths, size_t *count);
 void host_free_paths(char **paths, size_t count);
 /* Opens a folder in the computer's file manager (0.6.1 item 5, the Open folder buttons of the options box and

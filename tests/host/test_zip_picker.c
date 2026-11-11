@@ -51,6 +51,13 @@ int main(void)
     char args[4096] = {0}; assert(fread(args, 1, sizeof args - 1, f)); fclose(f);
     assert(strstr(args, title));
 
+    assert(!setenv("PICKER_OUTPUT","/tmp/Corrections é.csv\n",1));
+    assert(host_pick_csv_file("Re-importa CSV",&paths,&count)==1);
+    assert(count==1&&!strcmp(paths[0],"/tmp/Corrections é.csv"));host_free_paths(paths,count);
+    f=fopen(arguments,"rb");assert(f);memset(args,0,sizeof args);assert(fread(args,1,sizeof args-1,f));fclose(f);
+#ifndef __APPLE__
+    assert(strstr(args,"*.csv")&&!strstr(args,"--multiple"));
+#endif
     /* Cancellation discards any partial output and clears both out parameters. */
     assert(!setenv("PICKER_EXIT", "1", 1)); check_empty(0);
     assert(!setenv("PICKER_EXIT", "2", 1)); check_empty(-1);

@@ -336,6 +336,20 @@ int host_pick_zip_files(const char *title, char ***paths, size_t *count)
     return result == -2 ? -1 : result;
 }
 
+int host_pick_csv_file(const char *title,char ***paths,size_t *count)
+{
+ *paths=NULL;*count=0;
+#ifdef __APPLE__
+ char *argv[]={"osascript","-e","on run argv\nset picked to choose file with prompt (item 1 of argv) of type {\"public.comma-separated-values-text\"}\nreturn POSIX path of picked\nend run",(char *)title,NULL};
+ int result=pick_zip_program(argv,paths,count);
+#else
+ char *argv[]={"zenity","--file-selection","--file-filter=CSV | *.csv *.CSV","--title",(char *)title,NULL};
+ int result=pick_zip_program(argv,paths,count);
+ if(result==-2){char *fallback[]={"kdialog","--getopenfilename",".","*.csv *.CSV|CSV","--title",(char *)title,NULL};result=pick_zip_program(fallback,paths,count);}
+#endif
+ return result==-2?-1:result;
+}
+
 /* Open folder: "open <folder>" on a Mac, "xdg-open <folder>" on Linux, started with posix_spawn and its own
  * argument list, so a path with spaces or quotes needs no shell. The program is looked up on PATH first, so a
  * computer without it gives 0: posix_spawnp does not report a program it cannot run on every system (glibc in the

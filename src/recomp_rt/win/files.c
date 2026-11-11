@@ -120,6 +120,21 @@ const char *win_save_folder(void)
     return d ? d : win_user_dir;
 }
 
+/* The original file dialog shows a union of physical directories. Explorer
+ * cannot display that union. Open the primary write directory and any legacy
+ * installation directory contributing saves, using the same physical paths. */
+int win_open_save_locations(void)
+{
+ const char *primary=win_save_folder();int ok=host_open_folder(primary);
+ if(!save_dir()&&strcmp(primary,win_game_dir)){
+  HostDir *d=host_opendir(win_game_dir);int legacy=0;
+  if(d){const char *n;while((n=host_readdir(d))){size_t len=strlen(n);if(len>4&&!strcasecmp(n+len-4,".sav")){legacy=1;break;}}host_closedir(d);}
+  if(legacy)ok=host_open_folder(win_game_dir)&&ok;
+ }
+ fprintf(stderr,"recomp: physical save folder: %s; legacy source: %s\n",primary,win_game_dir);
+ return ok;
+}
+
 static int has_sav_ending(const char *name)
 {
     size_t n = strlen(name);

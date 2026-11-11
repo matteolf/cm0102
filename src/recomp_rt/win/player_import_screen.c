@@ -7,6 +7,7 @@
 #include "historical_intake.h"
 #include "seasons_db.h"
 #include "season.h"
+#include "cp1252.h"
 #include "win.h"
 #include "../host.h"
 #include <SDL.h>
@@ -19,12 +20,16 @@
 #define PREPARE_ID 0x7d42u
 #define CHECK_ID 0x7d43u
 #define SETTINGS_ID 0x7d44u
+#define EXPORT_ID 0x7d45u
+#define CSV_ID 0x7d46u
+#define FOLDER_ID 0x7d47u
 #define HEADING_RED 0xae31a8u
 #define TEXT_LIGHT 0xae3184u
 #define REBUILD 0xfffffff5u
 
 static uint32_t scratch;
 static char status[1400];
+static char history[1800];
 static char worker_report[1400];
 static char **selected;
 static size_t selected_count;
@@ -44,20 +49,21 @@ static uint32_t invoke(uint32_t fn, uint32_t self, int n, const uint32_t *args)
 
 static uint32_t text(const char *s)
 {
-    win_put_str(scratch, s, 1600);
+    char converted[1600];cp1252_from_utf8(converted,sizeof converted,s);
+    win_put_str(scratch, converted, 1600);
     return scratch;
 }
 
-static void label(int y1, int y2, const char *s, uint32_t font)
+static void label_at(int left,int right,int width,int y1, int y2, const char *s, uint32_t font)
 {
     /* 0x5ee373..0x5ee3a2 copies text into the widget's fixed 256-byte
      * buffer without a bound. Wrap host reports into small original labels. */
     for (int y = y1; *s && y + 22 <= y2; y += 23) {
         char line[101];
         size_t n = strcspn(s, "\n");
-        if (n > 100) {
-            n = 100;
-            for (size_t i = n; i > 65; --i)
+        if (n > (size_t)width) {
+            n = (size_t)width;
+            for (size_t i = n; i > (size_t)(width*2/3); --i)
                 if (s[i] == ' ') { n = i; break; }
         }
         memcpy(line, s, n);
@@ -67,11 +73,13 @@ static void label(int y1, int y2, const char *s, uint32_t font)
         while (*s == ' ') ++s;
         if (*s && y + 45 > y2)
             snprintf(line, sizeof line, "Altri dettagli nel log del gioco.");
-        uint32_t a[] = {120, (uint32_t)y, 770, (uint32_t)(y + 22), 1, 0, 1, font,
+        uint32_t a[] = {(uint32_t)left, (uint32_t)y, (uint32_t)right, (uint32_t)(y + 22), 1, 0, 1, font,
                         rd16(g_mem, TEXT_LIGHT), text(line), 0};
         invoke(0x803fd0u, SCREENS, 11, a);
     }
 }
+
+static void label(int y1,int y2,const char *s,uint32_t font){label_at(120,445,46,y1,y2,s,font);}
 
 static void build(void)
 {
@@ -87,16 +95,20 @@ static void build(void)
           "Per la stessa identita vengono usati i valori migliori tra tutte le stagioni.", 2);
     label(215, restart_required ? 390 : 405, status, 2);
     if (restart_required) label(392, 420, "Riavvia il gioco per usare i dati importati.", 2);
+    const char *partial=strstr(history,"In parte - da correggere");
+    if(partial){char complete[1800];size_t n=(size_t)(partial-history);if(n>=sizeof complete)n=sizeof complete-1;memcpy(complete,history,n);complete[n]=0;label_at(460,785,43,145,260,complete,2);label_at(460,785,43,275,420,partial,2);}
+    else label_at(460,785,43,145,420,history,2);
     if (!worker) {
         uint32_t item = scratch + 1600;
-        static const char *const labels[]={"Seleziona ZIP","Prepara database","Controlla database","Impostazioni"};
-        static const uint32_t ids[]={CHOOSE_ID,PREPARE_ID,CHECK_ID,SETTINGS_ID};
-        memset(g_mem + item, 0, 4*ITEM_SIZE);
-        for(unsigned i=0;i<4;i++){
+        static const char *const labels[]={"Seleziona ZIP","Prepara database","Controlla database","Impostazioni","Esporta CSV da correggere","Re-importa CSV","Apri cartella CSV"};
+        static const uint32_t ids[]={CHOOSE_ID,PREPARE_ID,CHECK_ID,SETTINGS_ID,EXPORT_ID,CSV_ID,FOLDER_ID};
+        memset(g_mem + item, 0, 7*ITEM_SIZE);
+        for(unsigned i=0;i<7;i++){
             uint32_t row=item+i*ITEM_SIZE;wr16(g_mem,row,0xffff);
             win_put_str(row+4,labels[i],0xc8);wr32(g_mem,row+0xcc,ids[i]);
         }
-        invoke(0x5ed300u, 0, 11, (uint32_t[]){140, 425, 750, 515, 2, 2, 3, 4, item, 0, 0});
+        invoke(0x5ed300u, 0, 11, (uint32_t[]){120, 425, 445, 540, 2, 2, 3, 4, item, 0, 0});
+        invoke(0x5ed300u, 0, 11, (uint32_t[]){460, 425, 785, 540, 2, 2, 3, 3, item+4*ITEM_SIZE, 0, 0});
     }
     invoke(0x5edcc0u, 0, 2, (uint32_t[]){worker ? 0u : 1u, 0});
     rt_ret_cdecl(0);
@@ -111,6 +123,15 @@ static int import_worker(void *unused)
     }
     if(operation==2){
         seasons_db_preflight(worker_report,sizeof worker_report);import_ok=1;
+        SDL_AtomicSet(&completed,1);return 0;
+    }
+    if(operation==3){
+        import_ok=player_import_export_csv(worker_report,sizeof worker_report);
+        SDL_AtomicSet(&completed,1);return 0;
+    }
+    if(operation==4){
+        import_ok=player_import_csv(selected[0],worker_report,sizeof worker_report);
+        host_free_paths(selected,selected_count);selected=NULL;selected_count=0;
         SDL_AtomicSet(&completed,1);return 0;
     }
     /* Import validates the chosen archives itself. Scanning every installed
@@ -131,12 +152,13 @@ static void input(void)
             SDL_WaitThread(worker, NULL);
             worker = NULL;
             snprintf(status, sizeof status, "%s", worker_report);
-            restart_required = operation==0 && import_ok && !historical_intake_reload();
+            restart_required = (operation==0||operation==4) && import_ok && !historical_intake_reload();
             if (restart_required) {
                 size_t n = strlen(status);
                 if (n < sizeof status - 2)
                     snprintf(status + n, sizeof status - n, "\nRiavvia il gioco per usare i dati importati.");
             }
+            player_import_history(history,sizeof history);
             fprintf(stderr, "recomp: manual player import: %s\n", status);
             rt_ret_cdecl(REBUILD);
         } else rt_ret_cdecl(0);
@@ -146,8 +168,9 @@ static void input(void)
     uint32_t id = clicked >= 0 && clicked < 1200
                     ? rd16(g_mem, WIDGETS + (uint32_t)clicked * 0x18c + 8) : 0;
     if(id==SETTINGS_ID){options_screen_open(1);rt_ret_cdecl((uint32_t)-4);return;}
-    if(id==PREPARE_ID || id==CHECK_ID){
-        operation=id==PREPARE_ID?1:2;restart_required=0;
+    if(id==FOLDER_ID){char dir[1600];if(!player_import_folder(dir,sizeof dir)||!host_open_folder(dir))snprintf(status,sizeof status,"Impossibile aprire la cartella CSV. Esporta prima il CSV.");rt_ret_cdecl(REBUILD);return;}
+    if(id==PREPARE_ID || id==CHECK_ID || id==EXPORT_ID){
+        operation=id==PREPARE_ID?1:id==CHECK_ID?2:3;restart_required=0;
         const char *dir=win_data_set_dir();
         if(dir&&*dir)snprintf(prepare_dir,sizeof prepare_dir,"%s",dir);
         else snprintf(prepare_dir,sizeof prepare_dir,"%s/Data",win_game_dir);
@@ -156,9 +179,9 @@ static void input(void)
         if(!worker)snprintf(status,sizeof status,"Impossibile avviare la preparazione: %s",SDL_GetError());
         rt_ret_cdecl(REBUILD);return;
     }
-    if (id == CHOOSE_ID) {
-        operation=0;
-        int picked = host_pick_zip_files("Importa giocatori", &selected, &selected_count);
+    if (id == CHOOSE_ID || id==CSV_ID) {
+        operation=id==CSV_ID?4:0;
+        int picked = operation==4 ? host_pick_csv_file("Re-importa CSV", &selected, &selected_count) : host_pick_zip_files("Importa giocatori", &selected, &selected_count);
         if (picked > 0) {
             restart_required = 0;
             SDL_AtomicSet(&completed, 0);
@@ -184,12 +207,13 @@ static void input(void)
 void player_import_screen_open(void)
 {
     if (season_game_on()) return;
-    if (!scratch) scratch = win_static_alloc(1600 + 4*ITEM_SIZE);
+    if (!scratch) scratch = win_static_alloc(1600 + 7*ITEM_SIZE);
     if (!worker)
         snprintf(status, sizeof status, "I dati vengono conservati nel database locale.\n"
                  "Nelle partite i giocatori restano nascosti fino all'eta minima di 12 anni.\n"
                  "Usa Prepara database prima di iniziare: la copia preparata resta su disco.\n"
                  "Impostazioni e controlli sono disponibili qui prima della partita.");
+    if(!worker)player_import_history(history,sizeof history);
     uint32_t a[] = {rt_host_fn("player_import_build", build), rt_host_fn("player_import_input", input), 0, 0, 0};
     invoke(0x7fe600u, SCREENS, 5, a);
 }

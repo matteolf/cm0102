@@ -454,7 +454,7 @@ void host_free_paths(char **paths, size_t count)
     free(paths);
 }
 
-int host_pick_zip_files(const char *title, char ***paths, size_t *count)
+static int pick_import_files(const char *title, char ***paths, size_t *count,int csv)
 {
     enum { SELECTION_ROOM = 65536, MAX_SELECTION = 1024 };
     *paths = NULL;
@@ -468,10 +468,10 @@ int host_pick_zip_files(const char *title, char ***paths, size_t *count)
     ofn.lStructSize = sizeof ofn;
     ofn.hwndOwner = GetActiveWindow();
     ofn.lpstrTitle = wtitle;
-    ofn.lpstrFilter = L"Database ZIP (*.zip)\0*.zip\0\0";
+    ofn.lpstrFilter = csv ? L"Correzioni CSV (*.csv)\0*.csv\0\0" : L"Database ZIP (*.zip)\0*.zip\0\0";
     ofn.lpstrFile = selected;
     ofn.nMaxFile = SELECTION_ROOM;
-    ofn.Flags = OFN_EXPLORER | OFN_ALLOWMULTISELECT | OFN_FILEMUSTEXIST |
+    ofn.Flags = OFN_EXPLORER | (csv?0:OFN_ALLOWMULTISELECT) | OFN_FILEMUSTEXIST |
                 OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
     if (!GetOpenFileNameW(&ofn)) {
         int result = CommDlgExtendedError() ? -1 : 0;
@@ -511,6 +511,9 @@ fail:
     host_free_paths(chosen, used);
     return -1;
 }
+
+int host_pick_zip_files(const char *title,char ***paths,size_t *count){return pick_import_files(title,paths,count,0);}
+int host_pick_csv_file(const char *title,char ***paths,size_t *count){return pick_import_files(title,paths,count,1);}
 
 /* Open folder: the shell's "open" verb on the folder, which opens it in an Explorer window. Explorer wants a
  * backslash between the parts. ShellExecuteW gives a value above 32 on success. */

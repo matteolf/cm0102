@@ -1,0 +1,23 @@
+Test project /workspace/cm0102/work/build-tests
+    Start  8: options
+1/9 Test  #8: options ..........................   Passed    0.01 sec
+    Start 86: zip_picker
+2/9 Test #86: zip_picker .......................   Passed    0.01 sec
+    Start 89: player_import_native
+3/9 Test #89: player_import_native .............   Passed    3.85 sec
+    Start 90: save_locations
+4/9 Test #90: save_locations ...................   Passed    0.00 sec
+    Start 91: save_locations_custom
+5/9 Test #91: save_locations_custom ............   Passed    0.00 sec
+    Start 92: player_import_screen
+6/9 Test #92: player_import_screen .............   Passed    0.00 sec
+    Start 93: player_import_reload
+7/9 Test #93: player_import_reload .............   Passed    0.00 sec
+    Start 94: player_import_reload_code_off
+8/9 Test #94: player_import_reload_code_off ....   Passed    0.00 sec
+    Start 97: historical_memory_files
+9/9 Test #97: historical_memory_files ..........   Passed    0.00 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   3.89 sec

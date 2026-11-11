@@ -4,6 +4,8 @@
 The small signature table is generated from these fixtures; production still
 accepts only the authoritative signatures and corrections committed in source.
 """
+import csv
+import io
 import hashlib
 import itertools
 import os
@@ -63,6 +65,13 @@ def run():
                   ('March 2008',fixture(current=1,ca=101)),
                   ('December 2011',fixture(born=0)),
                   ('June 2007',fixture(current=1,ca=50,born=0))]
+        missing_name=fixture();missing_name['first_names.dat']=bytes(120)
+        missing_nation=fixture();struct.pack_into('<i',missing_nation['staff.dat'],26,999)
+        missing_club=fixture(current=999)
+        fixtures.extend([('March 2008',missing_name),('March 2008',missing_nation),('March 2008',missing_club)])
+        accented=fixture(born=0);accented['first_names.dat']=b'Jos\xe9'.ljust(51,b'\0')+accented['first_names.dat'][51:]
+        fixtures.append(('December 2011',accented))
+        french=fixture();french['nation.dat'][4:12]=b'France\0\0';fixtures.append(('March 2008',french))
         signatures=[];shifts=[];archives=[]
         for i,(name,files) in enumerate(fixtures):
             path=work/f'{i}.zip';archives.append(path)
@@ -80,7 +89,7 @@ def run():
         subprocess.run(command,check=True)
 
         def invoke(label,indices,success=True):
-            env={**os.environ,'RECOMP_PLAYER_IMPORT_DIR':str(work/label),'ASAN_OPTIONS':'detect_leaks=0'}
+            env={**os.environ,'RECOMP_PLAYER_IMPORT_DIR':str(work/label),'ASAN_OPTIONS':'detect_leaks=0','UBSAN_OPTIONS':'halt_on_error=1'}
             result=subprocess.run([str(binary),*[str(archives[i]) for i in indices]],env=env,capture_output=True,text=True)
             assert (result.returncode==0)==success,(result.stdout,result.stderr)
             if not success:return result
@@ -114,10 +123,85 @@ def run():
         for number,order in enumerate(itertools.permutations(range(4))):
             _,data,_=invoke('permutation'+str(number),order);assert data==a
         invoke('forward',[0,6,5],True)
+        def command(label,*args,success=True):
+            env={**os.environ,'RECOMP_PLAYER_IMPORT_DIR':str(work/label),'ASAN_OPTIONS':'detect_leaks=0','UBSAN_OPTIONS':'halt_on_error=1'}
+            r=subprocess.run([str(binary),*map(str,args)],env=env,capture_output=True,text=True)
+            assert (r.returncode==0)==success,(args,r.stdout,r.stderr)
+            return r
+        def csv_rows(label):
+            data=(work/label/'correzioni.csv').read_bytes();assert data.startswith(b'\xef\xbb\xbf')
+            return list(csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';'))
+        def edit(label,rows):
+            target=work/(label+'-edited.csv')
+            with target.open('w',encoding='utf-8-sig',newline='') as f:
+                writer=csv.DictWriter(f,fieldnames=rows[0].keys(),delimiter=';');writer.writeheader();writer.writerows(rows)
+            return target
+        # All early exclusions retain source row IDs even without identity hashes.
+        for idx,reason in [(10,'NAME_MISSING'),(11,'NATIONALITY_MISSING'),(12,'CLUB_MISSING')]:
+            label='early'+str(idx);invoke(label,[idx]);issues=csv_rows(label)
+            assert issues and all(r['reason_code']==reason for r in issues)
+            assert issues[0]['source_id']=='0' and issues[0]['source_zip']==str(idx)+'.zip'
+            assert issues[0]['source_sha256']==hashlib.sha256(archives[idx].read_bytes()).hexdigest()
+        # Repair an identity which never existed. Existing Beta is never overwritten.
+        issues=csv_rows('early11');issues[0]['nationality']='England';issues[0]['action']='apply'
+        corrected=edit('early11',issues);command('early11','--csv',corrected)
+        _,_,rows=invoke('early11',[11]);assert 'Alpha' in rows and not csv_rows('early11')
+        invoke('accented',[13]);accent=csv_rows('accented');assert accent[0]['first_name']=='José'
+        accent[0]['birth_date']='2000-01-01';accent[0]['action']='replace_review'
+        command('accented','--csv',edit('accented',accent));assert not csv_rows('accented')
+        invoke('nationality-conflict',[0,14]);conflicts=csv_rows('nationality-conflict')
+        assert conflicts and all(v['reason_code']=='NATIONALITY_CONFLICT' for v in conflicts)
+        # Existing review identity requires an explicit guarded replacement.
+        invoke('repair',[8]);issues=csv_rows('repair');assert issues[0]['reason_code']=='BIRTH_DATE_MISSING'
+        issues[0]['birth_date']='2000-02-29';issues[0]['action']='apply';bad=edit('repair',issues)
+        previous=(work/'repair/current').read_bytes();command('repair','--csv',bad,success=False)
+        assert (work/'repair/current').read_bytes()==previous
+        issues[0]['action']='replace_review';command('repair','--csv',edit('repair',issues))
+        _,_,rows=invoke('repair',[0]);assert struct.unpack_from('<HH',rows['Alpha'],188)==(2000,59)
+        command('repair','--csv',bad,success=False) # stale rows
+        # Entire CSV rolls back for bad key, duplicate row, formula, date, mapping or action.
+        invoke('badcsv',[8]);base=csv_rows('badcsv');previous=(work/'badcsv/current').read_bytes()
+        for field,value in [('identity_key','0'*64),('source_sha256','f'*64),('source_id','999'),('birth_date','2001-02-29'),('nationality','Unknown'),('action','delete'),('first_name','=1+1')]:
+            rows=[dict(base[0])];rows[0]['birth_date']='2000-01-01';rows[0]['action']='replace_review';rows[0][field]=value
+            command('badcsv','--csv',edit('badcsv',rows),success=False)
+            assert (work/'badcsv/current').read_bytes()==previous
+        rows=[dict(base[0]),dict(base[0])];rows[0]['action']='skip';command('badcsv','--csv',edit('badcsv',rows),success=False)
+        rows=[dict(base[0])];rows[0]['action']='skip';command('badcsv','--csv',edit('badcsv',rows));assert not csv_rows('badcsv')
+        # Persistence after process restart, quoted filename, UTF-8 and Excel formula safety.
+        weird=work/'=é;"quoted".zip';weird.write_bytes(archives[8].read_bytes())
+        command('utf8',weird);issues=csv_rows('utf8');assert issues[0]['source_zip'].startswith("'=é;")
+        command('utf8','--export');assert len(csv_rows('utf8'))==1
+        assert 'da correggere' in command('utf8','--history').stdout
+        # Unknown complete database and incomplete database are durable issues.
+        unknown=fixture(ca=177);up=work/'unknown.zip'
+        with zipfile.ZipFile(up,'w') as z:
+            for name,data in unknown.items():z.writestr('Data/'+name,data)
+        command('unknown',up);assert len(csv_rows('unknown'))==2 and csv_rows('unknown')[0]['reason_code']=='DATABASE_NOT_RECOGNIZED'
+        incomplete=work/'incomplete.zip'
+        with zipfile.ZipFile(incomplete,'w') as z:z.writestr('Data/index.dat',b'incomplete')
+        command('incomplete',incomplete);assert csv_rows('incomplete')[0]['reason_code']=='DATABASE_INCOMPLETE'
+        command('unreadable',work/'missing.zip',archives[0]);assert csv_rows('unreadable')[0]['reason_code']=='ZIP_UNREADABLE'
+        assert 'missing.zip' in (work/'unreadable/riepilogo.txt').read_text()
+        # Every early exclusion survives a large report and process restart.
+        many=work/'many.zip'
+        with zipfile.ZipFile(many,'w',zipfile.ZIP_DEFLATED) as z:
+            for i in range(80):
+                for name,data in missing_name.items():z.writestr(f'Data{i}/'+name,data)
+        command('many',many);assert len(csv_rows('many'))==160
+        command('many','--export');assert len(csv_rows('many'))==160
+        # Structural ZIP traversal/duplicate members are rejected durably.
+        unsafe=work/'unsafe.zip'
+        with zipfile.ZipFile(unsafe,'w') as z:z.writestr('../index.dat',b'bad')
+        command('unsafe',unsafe);assert csv_rows('unsafe')[0]['reason_code']=='ZIP_INVALID'
+        # Manifest replacement failure preserves the authoritative generation and CSV.
+        invoke('rollback',[0]);token=(work/'rollback/current').read_bytes();csv_before=(work/'rollback/correzioni.csv').read_bytes()
+        (work/'rollback/current.tmp').mkdir();invoke('rollback',[8],False)
+        assert (work/'rollback/current').read_bytes()==token and (work/'rollback/correzioni.csv').read_bytes()==csv_before
         # Corrupt a selected archive; an earlier good member in the same batch
         # must not replace the committed catalogue when a later ZIP fails.
-        archives[6].write_bytes(b'not a zip');prior=(work/'reverse/current').read_bytes();invoke('reverse',[5,6],False)
-        assert (work/'reverse/current').read_bytes()==prior
+        archives[6].write_bytes(b'not a zip');prior=(work/'reverse/current').read_bytes();invoke('reverse',[5,6],True)
+        assert (work/'reverse/current').read_bytes()!=prior
+        prior=(work/'reverse/current').read_bytes()
         assert len(list((work/'forward').glob('catalog-*.dat')))<=2
         assert len(list((work/'forward').glob('players-*.bin')))<=2
         # A damaged authoritative catalogue cannot be silently discarded even
@@ -128,7 +212,7 @@ def run():
         # Version-one catalogues discarded later skills. Selected archives must be
         # rescanned under the new policy, not short-circuited by their old hashes.
         pack,_,_=invoke('old-policy',[0,1]);current=(work/'old-policy/current').read_text().strip()
-        cat=work/'old-policy'/('catalog-'+current+'.dat');legacy=bytearray(cat.read_bytes());struct.pack_into('<I',legacy,8,1);cat.write_bytes(legacy)
+        cat=work/'old-policy'/('catalog-'+current+'.dat');legacy=bytearray(cat.read_bytes());n,ns=struct.unpack_from('<II',legacy,12);legacy=legacy[:32+ns*32+n*448];struct.pack_into('<I',legacy,8,1);struct.pack_into('<I',legacy,28,0);struct.pack_into('<I',legacy,24,zlib.crc32(legacy[32:]));cat.write_bytes(legacy)
         _,_,migrated=invoke('old-policy',[0,1]);assert struct.unpack_from('<h',migrated['Alpha'],357)[0]==120
         print('Native ZIP import: order, first snapshot/career, deduplication, homonyms, DOB precision/conflicts and batch rollback passed')
 
