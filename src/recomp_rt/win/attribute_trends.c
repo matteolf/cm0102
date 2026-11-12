@@ -4,11 +4,12 @@
 #include "../rt_host.h"
 #include "draw.h"
 #include "attribute_trends.h"
+#include "historical_attributes.h"
 static uint32_t person,node,build,selected;
 static struct {uint32_t address;int sign;} arrows[32];
 static unsigned count;
 static uint32_t top(void){unsigned c=rd16(g_mem,0xb77c7au);return c<16?rd32(g_mem,0xb74450u+0x7e2u+c*0x300u):0;}
-void attribute_trends_begin(uint32_t staff){person=staff;node=top();build=node?rd32(g_mem,node):0;selected=count=0;}
+void attribute_trends_begin(uint32_t staff){rt_attribute_audit("profile-open");person=staff;node=top();build=node?rd32(g_mem,node):0;selected=count=0;}
 void attribute_trends_select(unsigned attribute){selected=attribute<=31?attribute:0;}
 void attribute_trends_label(uint32_t widget)
 {

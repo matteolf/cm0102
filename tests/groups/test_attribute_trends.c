@@ -1,3 +1,4 @@
+void rt_attribute_audit(const char *stage){(void)stage;}
 /* Real profile trend service and renderer, with only native training simulated. */
 #include "win.h"
 #include "attribute_trends.h"

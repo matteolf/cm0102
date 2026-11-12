@@ -526,7 +526,7 @@ static void intake(int initial)
  restore_live_players(live_values,live_pn,live_sn);
  fprintf(stderr,"recomp: historical intake %d day %d: %u inserted, %u already present, %u below 12, %u unresolved (%u ambiguous existing names)\n",year,day+1,added,existing,waiting,failed+ambiguous,ambiguous);
 }
-void historical_intake_day(void){intake(0);}
+void historical_intake_day(void){rt_attribute_audit("before-intake");intake(0);if(!rt_unwinding)rt_attribute_audit("after-intake");}
 void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);if(!rt_unwinding)rt_attribute_audit("after-historical-intake");}
 void historical_intake_loaded(void)
 {
@@ -542,6 +542,7 @@ void historical_intake_loaded(void)
  if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
  player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
  fprintf(stderr,"recomp: load restore: training OK; no intake executed\n");
+ rt_attribute_audit("after-load");
 }
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
