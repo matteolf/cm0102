@@ -1,3 +1,4 @@
+#include "player_import.h"
 /* Canonical name storage must be allocated before the original resolves pointers (0x528540).
  * Original 0x529f07..0x529f37 carves all three 60-byte tables out of one contiguous allocation.
  * Original 0x52a9d3 reserves names for the last sixteen human-manager rows. New historical names
@@ -73,7 +74,7 @@ static int insert_name(uint32_t *slots,size_t mask,uint8_t *data,uint32_t *count
 static int prepare(const char *dir,const HistoricalNameRequest *requests,size_t count,char *error,size_t room,int publish)
 {
     static const char *files[]={"first_names.dat","second_names.dat","common_names.dat"};
-    if(count>400000u||(!requests&&count)||!dir)return failure(error,room,"invalid historical name request");
+    if(count>PLAYER_IMPORT_MAX_PLAYERS||(!requests&&count)||!dir)return failure(error,room,"invalid historical name request");
     historical_names_release();cache_hit=cache_ready=0;if(!count)return 0;
     index_data=read_input(dir,"index.dat",&index_size);
     if(!index_data||index_size<8+22*67)return failure(error,room,"missing historical name index");

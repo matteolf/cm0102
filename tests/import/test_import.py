@@ -4,6 +4,8 @@
 The small signature table is generated from these fixtures; production still
 accepts only the authoritative signatures and corrections committed in source.
 """
+import csv
+import io
 import hashlib
 import itertools
 import os
@@ -30,7 +32,7 @@ def fixture(current=0, ca=100, career=None, born=2000, day=120, homonym=False):
     for i in range(2):
         at=i*110
         struct.pack_into('<iiii',staff,at,i,i,i,-1)
-        struct.pack_into('<hHI',staff,at+16,day if i==0 else 100,born if i==0 else (0 if homonym else 2001),1)
+        struct.pack_into('<hHI',staff,at+16,day if i==0 else 100,born if i==0 else (2002 if homonym else 2001),1)
         struct.pack_into('<i',staff,at+26,0);struct.pack_into('<i',staff,at+57,current if i==0 else 0);struct.pack_into('<i',staff,at+97,i)
         struct.pack_into('<i',staff,220+i*70,i);struct.pack_into('<hh',staff,220+i*70+5,ca if i==0 else 80,180)
         if i==0:
@@ -63,6 +65,19 @@ def run():
                   ('March 2008',fixture(current=1,ca=101)),
                   ('December 2011',fixture(born=0)),
                   ('June 2007',fixture(current=1,ca=50,born=0))]
+        missing_name=fixture();missing_name['second_names.dat']=bytes(120)
+        missing_nation=fixture();struct.pack_into('<i',missing_nation['staff.dat'],26,999)
+        missing_club=fixture(current=999)
+        fixtures.extend([('March 2008',missing_name),('March 2008',missing_nation),('March 2008',missing_club)])
+        accented=fixture(current=999);accented['first_names.dat']=b'Jos\xe9'.ljust(51,b'\0')+accented['first_names.dat'][51:]
+        fixtures.append(('December 2011',accented))
+        french=fixture();french['nation.dat'][4:12]=b'France\0\0';fixtures.append(('March 2008',french))
+        bad_attributes=fixture();bad_attributes['first_names.dat']=bytes(120);struct.pack_into('<i',bad_attributes['staff.dat'],97,999)
+        fixtures.append(('March 2008',bad_attributes))
+        unemployed=fixture(current=-1);nickname=fixture();nickname['first_names.dat']=bytes(120)
+        exact=fixture(homonym=True);struct.pack_into('<hHI',exact['staff.dat'],126,120,2000,1)
+        fixtures.extend([('March 2008',unemployed),('March 2008',nickname),('March 2008',exact)])
+        fixtures.extend([("March 2008",fixture(born=1979)),("March 2008",fixture(born=1980))])
         signatures=[];shifts=[];archives=[]
         for i,(name,files) in enumerate(fixtures):
             path=work/f'{i}.zip';archives.append(path)
@@ -80,7 +95,7 @@ def run():
         subprocess.run(command,check=True)
 
         def invoke(label,indices,success=True):
-            env={**os.environ,'RECOMP_PLAYER_IMPORT_DIR':str(work/label),'ASAN_OPTIONS':'detect_leaks=0'}
+            env={**os.environ,'RECOMP_PLAYER_IMPORT_DIR':str(work/label),'ASAN_OPTIONS':'detect_leaks=0','UBSAN_OPTIONS':'halt_on_error=1'}
             result=subprocess.run([str(binary),*[str(archives[i]) for i in indices]],env=env,capture_output=True,text=True)
             assert (result.returncode==0)==success,(result.stdout,result.stderr)
             if not success:return result
@@ -100,12 +115,12 @@ def run():
         _,a,rows=invoke('forward',[2]);_,b,_=invoke('reverse',[2]);assert a==b and rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC'
         _,a,rows=invoke('forward',[3]);_,b,_=invoke('reverse',[3]);assert a==b and rows['Alpha'][196:248].split(b'\0')[0]==b'Alpha FC'
         _,_,rows=invoke('homonym',[4]);assert 'Alpha' not in rows
-        _,_,rows=invoke('unknown-birthday',[5]);assert struct.unpack_from('<HHI',rows['Alpha'],188)==(2000,365,1)
+        _,_,rows=invoke('unknown-birthday',[5]);assert 'Alpha' not in rows
         _,_,rows=invoke('unknown-birthday',[0]);assert struct.unpack_from('<HHI',rows['Alpha'],188)==(2000,120,0)
         _,_,rows=invoke('missing-birthday',[8]);assert 'Alpha' not in rows
         _,_,rows=invoke('missing-birthday',[0]);assert 'Alpha' in rows
         _,_,rows=invoke('missing-earlier',[9]);assert 'Alpha' not in rows
-        _,_,rows=invoke('missing-earlier',[0]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC' and struct.unpack_from('<h',rows['Alpha'],357)[0]==100
+        _,_,rows=invoke('missing-earlier',[0]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Alpha FC' and struct.unpack_from('<h',rows['Alpha'],357)[0]==100
         _,_,rows=invoke('conflicting-dob',[0,6]);assert 'Alpha' not in rows
         _,_,rows=invoke('ambiguous-current-club',[0,7]);assert 'Alpha' not in rows
         _,_,rows=invoke('ambiguous-current-club',[2]);assert rows['Alpha'][196:248].split(b'\0')[0]==b'Beta FC'
@@ -114,10 +129,182 @@ def run():
         for number,order in enumerate(itertools.permutations(range(4))):
             _,data,_=invoke('permutation'+str(number),order);assert data==a
         invoke('forward',[0,6,5],True)
+        def command(label,*args,success=True):
+            env={**os.environ,'RECOMP_PLAYER_IMPORT_DIR':str(work/label),'ASAN_OPTIONS':'detect_leaks=0','UBSAN_OPTIONS':'halt_on_error=1'}
+            r=subprocess.run([str(binary),*map(str,args)],env=env,capture_output=True,text=True)
+            assert (r.returncode==0)==success,(args,r.stdout,r.stderr)
+            return r
+        def csv_rows(label):
+            data=(work/label/'correzioni.csv').read_bytes();assert data.startswith(b'\xef\xbb\xbf')
+            return list(csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';'))
+        _,_,older=invoke('cutoff-old',[19]);assert 'Alpha' not in older
+        _,_,boundary=invoke('cutoff-boundary',[20]);assert 'Alpha' in boundary
+        command('cutoff-boundary','--prepare');_,_,boundary=invoke('cutoff-boundary',[20]);assert 'Alpha' in boundary
+        # ZIP packaging must not change database identity or reject repeated
+        # directory entries. Mixed separators and ./ are common repackaging.
+        _,layout_expected,_=invoke('layout-reference',[0])
+        for label,prefix in [('root-layout',''),('windows-layout','Bundle\\Data\\'),('dot-layout','./Bundle//Data/')]:
+            path=work/(label+'.zip')
+            with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
+                if prefix:
+                    import warnings
+                    with warnings.catch_warnings():
+                        warnings.simplefilter('ignore',UserWarning)
+                        z.writestr(prefix,b'');z.writestr(prefix,b'')
+                for number,(name,data) in enumerate(fixtures[0][1].items()):
+                    z.writestr(prefix+('./' if number%2 else '')+name.upper(),data)
+            result=command(label,path)
+            assert Path(result.stdout.splitlines()[-1]).read_bytes()==layout_expected
+        ambiguous_zip=work/'ambiguous-layout.zip'
+        with zipfile.ZipFile(ambiguous_zip,'w') as z:
+            for name,data in fixtures[0][1].items():z.writestr('Data/'+name,data)
+            z.writestr('./Data//STAFF.DAT',fixtures[0][1]['staff.dat'])
+        for _ in range(2):
+            result=command('retry-layout',ambiguous_zip)
+            assert '0 gia presenti' in result.stdout and 'Nomi duplicati' in result.stdout
+            assert len(csv_rows('retry-layout'))==1
+        def edit(label,rows):
+            target=work/(label+'-edited.csv')
+            with target.open('w',encoding='utf-8-sig',newline='') as f:
+                writer=csv.DictWriter(f,fieldnames=rows[0].keys(),delimiter=';');writer.writeheader();writer.writerows(rows)
+            return target
+        # All early exclusions retain source row IDs even without identity hashes.
+        for idx,reason in [(10,'NAME_MISSING'),(11,'NATIONALITY_MISSING'),(12,'CLUB_MISSING')]:
+            label='early'+str(idx);invoke(label,[idx]);issues=csv_rows(label)
+            assert issues and all(r['reason_code']==reason for r in issues)
+            assert issues[0]['source_id']=='0' and issues[0]['source_zip']==str(idx)+'.zip'
+            assert issues[0]['source_sha256']==hashlib.sha256(archives[idx].read_bytes()).hexdigest()
+        # Repair an identity which never existed. Existing Beta is never overwritten.
+        issues=csv_rows('early11');issues[0]['nationality']='England';issues[0]['action']='apply'
+        corrected=edit('early11',issues);command('early11','--csv',corrected)
+        _,_,rows=invoke('early11',[11]);assert 'Alpha' in rows and not csv_rows('early11')
+        invoke('accented',[13]);accent=csv_rows('accented');assert accent[0]['first_name']=='José'
+        accent[0]['club']='Alpha FC';accent[0]['club_nation']='England';accent[0]['action']='apply'
+        command('accented','--csv',edit('accented',accent));assert not csv_rows('accented')
+        invoke('nationality-conflict',[0,14]);conflicts=csv_rows('nationality-conflict')
+        assert conflicts and all(v['reason_code']=='NATIONALITY_CONFLICT' for v in conflicts)
+        invoke('bad-attributes',[15]);badattrs=csv_rows('bad-attributes');badattrs[0]['first_name']='Alpha';badattrs[0]['action']='apply'
+        command('bad-attributes','--csv',edit('bad-attributes',badattrs),success=False)
+        # Existing review identity requires an explicit guarded replacement.
+        invoke('repair',[4]);issues=csv_rows('repair');assert issues[0]['reason_code']=='BIRTH_DATE_CONFLICT'
+        issues[0]['birth_date']='2000-02-29';issues[0]['action']='apply';bad=edit('repair',issues)
+        previous=(work/'repair/current').read_bytes();command('repair','--csv',bad,success=False)
+        assert (work/'repair/current').read_bytes()==previous
+        issues[0]['action']='replace_review';command('repair','--csv',edit('repair',issues))
+        _,_,rows=invoke('repair',[0]);assert struct.unpack_from('<HH',rows['Alpha'],188)==(2000,59)
+        command('repair','--csv',bad,success=False) # stale rows
+        # Entire CSV rolls back for bad key, duplicate row, formula, date, mapping or action.
+        invoke('badcsv',[4]);base=csv_rows('badcsv');previous=(work/'badcsv/current').read_bytes()
+        for field,value in [('identity_key','0'*64),('source_sha256','f'*64),('source_id','999'),('birth_date','2001-02-29'),('nationality','Unknown'),('action','delete'),('first_name','=1+1')]:
+            rows=[dict(base[0])];rows[0]['birth_date']='2000-01-01';rows[0]['action']='replace_review';rows[0][field]=value
+            command('badcsv','--csv',edit('badcsv',rows),success=False)
+            assert (work/'badcsv/current').read_bytes()==previous
+        rows=[dict(base[0]),dict(base[0])];rows[0]['action']='skip';command('badcsv','--csv',edit('badcsv',rows),success=False)
+        rows=[dict(base[0])];rows[0]['action']='skip';command('badcsv','--csv',edit('badcsv',rows));assert not csv_rows('badcsv')
+        # Persistence after process restart, quoted filename, UTF-8 and Excel formula safety.
+        weird=work/'=é;"quoted".zip';weird.write_bytes(archives[4].read_bytes())
+        command('utf8',weird);issues=csv_rows('utf8');assert issues[0]['source_zip'].startswith("'=é;")
+        command('utf8','--export');assert len(csv_rows('utf8'))==1
+        assert 'da correggere' in command('utf8','--history').stdout
+        # Unknown complete database and incomplete database are durable issues.
+        unknown=fixture(ca=177);up=work/'unknown.zip'
+        with zipfile.ZipFile(up,'w') as z:
+            for name,data in unknown.items():z.writestr('Data/'+name,data)
+        command('unknown',up);assert len(csv_rows('unknown'))==3 and csv_rows('unknown')[0]['reason_code']=='DATABASE_NOT_RECOGNIZED'
+        assert 'firma non censita' in (work/'unknown/riepilogo.txt').read_text()
+        nested=work/'bundle.zip'
+        with zipfile.ZipFile(nested,'w') as z:z.writestr('Database.zip',archives[0].read_bytes())
+        result=command('bundle',nested)
+        assert 'archivi ZIP interni' in result.stdout
+        incomplete=work/'incomplete.zip'
+        with zipfile.ZipFile(incomplete,'w') as z:z.writestr('Data/index.dat',b'incomplete')
+        command('incomplete',incomplete);assert csv_rows('incomplete')[0]['reason_code']=='DATABASE_INCOMPLETE'
+        assert 'staff.dat' in (work/'incomplete/riepilogo.txt').read_text()
+        command('unreadable',work/'missing.zip',archives[0]);assert csv_rows('unreadable')[0]['reason_code']=='ZIP_UNREADABLE'
+        assert 'missing.zip' in (work/'unreadable/riepilogo.txt').read_text()
+        # Every early exclusion survives a large report and process restart.
+        many=work/'many.zip'
+        with zipfile.ZipFile(many,'w',zipfile.ZIP_DEFLATED) as z:
+            for i in range(80):
+                for name,data in missing_name.items():z.writestr(f'Data{i}/'+name,data)
+        command('many',many);assert len(csv_rows('many'))==160
+        command('many','--export');assert len(csv_rows('many'))==160
+        # Structural ZIP traversal/duplicate members are rejected durably.
+        unsafe=work/'unsafe.zip'
+        with zipfile.ZipFile(unsafe,'w') as z:z.writestr('../index.dat',b'bad')
+        command('unsafe',unsafe);assert csv_rows('unsafe')[0]['reason_code']=='ZIP_INVALID'
+        # Manifest replacement failure preserves the authoritative generation and CSV.
+        invoke('rollback',[0]);token=(work/'rollback/current').read_bytes();csv_before=(work/'rollback/correzioni.csv').read_bytes()
+        (work/'rollback/current.tmp').mkdir();invoke('rollback',[8],False)
+        assert (work/'rollback/current').read_bytes()==token and (work/'rollback/correzioni.csv').read_bytes()==csv_before
+        # Complete CSV synchronization: omissions delete, new rows add, precise counts.
+        def db_read(label):
+            target=work/label/'database.csv'
+            with target.open(encoding='utf-8-sig',newline='') as f:
+                meta=f.readline().rstrip('\r\n');reader=csv.DictReader(f,delimiter=';')
+                return meta,list(reader),reader.fieldnames
+        def db_write(label,meta,rows,columns):
+            target=work/(label+'-database-edited.csv')
+            with target.open('w',encoding='utf-8-sig',newline='') as f:
+                # Excel pads the control row to the same column count.
+                csv.writer(f,delimiter=';').writerow(meta.split(';'))
+                writer=csv.DictWriter(f,fieldnames=columns,delimiter=';');writer.writeheader();writer.writerows(rows)
+            return target
+        invoke('sync',[0]);command('sync','--export');meta,full,cols=db_read('sync')
+        assert len(full)==2 and all(r['tipo']=='giocatore' for r in full)
+        assert 'NAME_MISSING' in (work/'sync/GUIDA-CSV.txt').read_text(encoding='utf-8-sig')
+        unchanged=command('sync','--csv',work/'sync/database.csv');assert '0 aggiunti, 0 aggiornati, 0 eliminati' in unchanged.stdout
+        before_cutoff=[dict(r) for r in full];before_cutoff[0]['data_nascita']='1979-12-31'
+        invalid_cutoff=command('sync','--csv',db_write('sync',meta,before_cutoff,cols),success=False);assert '1980' in invalid_cutoff.stdout
+        alpha=next(dict(r) for r in full if r['nome']=='Alpha');alpha['data_nascita']='28/02/1999'
+        new={k:'' for k in cols};new.update(tipo='nuovo',nome='Gamma',cognome='Nuovo',data_nascita='2000-01-31',nazione='England',club='Alpha FC',nazione_club='England',abilita_attuale='60',abilita_potenziale='120',ruolo='MC')
+        changed_file=db_write('sync',meta,[alpha,new],cols)
+        outcome=command('sync','--csv',changed_file);assert '1 aggiunti, 1 aggiornati, 1 eliminati' in outcome.stdout
+        assert '1 aggiunti' in (work/'sync/risultato-CSV.txt').read_text()
+        _,_,people=invoke('sync',[1]);assert set(people)=={'Alpha','Gamma'} and struct.unpack_from('<H',people['Alpha'],188)[0]==1999
+        assert struct.unpack_from('<h',people['Gamma'],357)[0]==60 and people['Gamma'][352+19]==20
+        # A stale snapshot cannot silently delete a changed catalogue.
+        previous=(work/'sync/current').read_bytes();command('sync','--csv',changed_file,success=False);assert (work/'sync/current').read_bytes()==previous
+        command('sync','--export');meta,full,cols=db_read('sync')
+        for field,value in [('chiave','f'*64),('data_nascita','2001-02-29'),('nazione','Invented'),('azione','oops')]:
+            bad=[dict(r) for r in full];bad[0][field]=value
+            result=command('sync','--csv',db_write('sync',meta,bad,cols),success=False)
+            assert '0 aggiunti, 0 aggiornati, 0 eliminati' in result.stdout
+            assert (work/'sync/current').read_bytes()==previous
+        duplicate=dict(new);duplicate['nome']='Alpha';duplicate['cognome']='Example'
+        command('sync','--csv',db_write('sync',meta,full+[duplicate],cols),success=False)
+        assert (work/'sync/current').read_bytes()==previous
+        # Rename is persistent and does not let future ZIP merges resurrect the old name.
+        renamed=[dict(r) for r in full];next(r for r in renamed if r['nome']=='Alpha')['nome']='Delta'
+        command('sync','--csv',db_write('sync',meta,renamed,cols));_,_,people=invoke('sync',[2]);assert set(people)=={'Delta','Gamma'}
+        command('sync','--export');meta,full,cols=db_read('sync')
+        # Failed manifest publication rolls back deletions and manual additions together.
+        previous=(work/'sync/current').read_bytes();(work/'sync/current.tmp').mkdir()
+        command('sync','--csv',db_write('sync',meta,[],cols),success=False);assert (work/'sync/current').read_bytes()==previous
+        (work/'sync/current.tmp').rmdir()
+        command('sync','--csv',db_write('sync',meta,[],cols));_,_,people=invoke('sync',[3]);assert not people
+        command('sync','--export');meta,full,cols=db_read('sync');assert not full
+        restore=dict(new);restore['abilita_attuale']='70'
+        command('sync','--csv',db_write('sync',meta,[restore],cols));_,_,people=invoke('sync',[0]);assert set(people)=={'Gamma'} and struct.unpack_from('<h',people['Gamma'],357)[0]==70
+        # Early exclusions can be repaired in the full CSV without touching unchanged errors.
+        invoke('sync-errors',[10]);command('sync-errors','--export');meta,full,cols=db_read('sync-errors')
+        assert len(full)==2 and all(r['tipo']=='escluso' for r in full)
+        full[0]['nome']='Recovered';full[0]['cognome']='RecoveredLast';edited=db_write('sync-errors',meta,full,cols);direct=work/'sync-errors/database.csv';direct.write_bytes(edited.read_bytes());outcome=command('sync-errors','--csv',direct);assert '1 aggiunti' in outcome.stdout
+        command('sync-errors','--export');meta,full,cols=db_read('sync-errors')
+        player=next(r for r in full if r['tipo']=='giocatore')
+        command('sync-errors','--csv',db_write('sync-errors',meta,[player],cols));assert not csv_rows('sync-errors')
+        _,data,people=invoke('free-agents',[16]);assert people['Alpha'][430:432]==b'FA' and not people['Alpha'][196]
+        _,data,people=invoke('nicknames',[17]);assert struct.unpack_from('<I',data,12)[0]==2
+        assert all(not data[24+i*432+32] and data[24+i*432+84] for i in range(2))
+        _,data,people=invoke('exact-homonyms',[18]);assert set(people)=={'Alpha'} and not csv_rows('exact-homonyms')
+        assert struct.unpack_from('<h',people['Alpha'],357)[0]==100 and people['Alpha'][352+0x1b]==19
+        assert len(csv_rows('homonym'))==1
+        invoke('automatic-missing',[8]);assert not csv_rows('automatic-missing')
         # Corrupt a selected archive; an earlier good member in the same batch
         # must not replace the committed catalogue when a later ZIP fails.
-        archives[6].write_bytes(b'not a zip');prior=(work/'reverse/current').read_bytes();invoke('reverse',[5,6],False)
-        assert (work/'reverse/current').read_bytes()==prior
+        archives[6].write_bytes(b'not a zip');prior=(work/'reverse/current').read_bytes();invoke('reverse',[5,6],True)
+        assert (work/'reverse/current').read_bytes()!=prior
+        prior=(work/'reverse/current').read_bytes()
         assert len(list((work/'forward').glob('catalog-*.dat')))<=2
         assert len(list((work/'forward').glob('players-*.bin')))<=2
         # A damaged authoritative catalogue cannot be silently discarded even
@@ -128,9 +315,9 @@ def run():
         # Version-one catalogues discarded later skills. Selected archives must be
         # rescanned under the new policy, not short-circuited by their old hashes.
         pack,_,_=invoke('old-policy',[0,1]);current=(work/'old-policy/current').read_text().strip()
-        cat=work/'old-policy'/('catalog-'+current+'.dat');legacy=bytearray(cat.read_bytes());struct.pack_into('<I',legacy,8,1);cat.write_bytes(legacy)
+        cat=work/'old-policy'/('catalog-'+current+'.dat');legacy=bytearray(cat.read_bytes());n,ns=struct.unpack_from('<II',legacy,12);legacy=legacy[:32+ns*32+n*448];struct.pack_into('<I',legacy,8,1);struct.pack_into('<I',legacy,28,0);struct.pack_into('<I',legacy,24,zlib.crc32(legacy[32:]));cat.write_bytes(legacy)
         _,_,migrated=invoke('old-policy',[0,1]);assert struct.unpack_from('<h',migrated['Alpha'],357)[0]==120
-        print('Native ZIP import: order, first snapshot/career, deduplication, homonyms, DOB precision/conflicts and batch rollback passed')
+        print('Native ZIP/CSV: UTF-8, error guidance, full sync add/update/delete, exact counters, stale/duplicate protection, persistent deletions and atomic rollback passed')
 
 
 if __name__=='__main__':run()

@@ -36,7 +36,7 @@ static SDL_Thread *pending;
 int season_game_on(void) { return game_on; }
 uint32_t win_static_alloc(uint32_t bytes)
 {
-    assert(bytes == 1600 + 4*0xd4); allocations++; return SCRATCH;
+    assert(bytes == 1600 + 8*0xd4); allocations++; return SCRATCH;
 }
 uint32_t rt_host_fn(const char *name, RtFn fn)
 {
@@ -58,20 +58,21 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
     case 0x803f80:
         assert(count == 2 && !strcmp(win_str(args[0]), "Importa giocatori")); break;
     case 0x803fd0:
-        assert(count == 11 && args[0] == 120 && args[2] == 770);
+        assert(count == 11 && ((args[0] == 120 && args[2] == 445)||(args[0]==460&&args[2]==785)));
         /* Original 0x5ee373..0x5ee3a2 copies this text without a bound into
          * widget+0x80; the next fields start at +0x180. Enforce that real ABI
          * limit rather than letting a permissive mock hide memory corruption. */
         assert(strlen(win_str(args[9])) <= 255);
-        assert(args[1] > last_label_bottom && args[3] <= 420);
-        last_label_bottom = args[3];
-        if (args[1] >= 215) {
+        assert(args[3] <= 420);
+        if(args[0]==120){assert(args[1]>last_label_bottom);last_label_bottom=args[3];}
+        if (args[0]==120 && args[1] >= 215) {
             assert(strlen(visible_report) + strlen(win_str(args[9])) < sizeof visible_report);
-            strcat(visible_report, win_str(args[9]));
+            strcat(visible_report, win_str(args[9]));strcat(visible_report," ");
         }
         break;
     case 0x5ed300:
-        assert(count == 11 && args[4] == 2 && args[5] == 2 && args[7] == 4);
+        assert(count == 11 && args[4] == 2 && args[5] == 2 && (args[7] == 4||args[7]==3));
+        if(args[0]==460){assert(rd32(g_mem,args[8]+0xcc)==0x7d45);assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d46);assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d47);assert(rd32(g_mem,args[8]+3*0xd4+0xcc)==0x7d48);menu_count++;break;}
         assert(!strcmp(win_str(args[8] + 4), "Seleziona ZIP"));
         assert(rd32(g_mem, args[8] + 0xcc) == CHOOSE);
         assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d42);
@@ -101,7 +102,7 @@ int host_pick_zip_files(const char *title, char ***paths, size_t *count)
 }
 void host_free_paths(char **paths, size_t count)
 {
-    assert(paths && count == 2); frees++;
+    assert(paths && (count == 1||count==2)); frees++;
     for (size_t i = 0; i < count; i++) free(paths[i]);
     free(paths);
 }
@@ -115,6 +116,18 @@ int player_import_archives(const char *const *paths, size_t count, char *report,
     else snprintf(report, room, "%s", import_result ? "Importati 2 archivi." : "Archivio non valido.");
     return import_result;
 }
+static int csv_imports,exports,folder_opens;
+int host_pick_csv_file(const char *title,char ***paths,size_t *count)
+{
+ assert(!strcmp(title,"Re-importa CSV"));*paths=NULL;*count=0;
+ if(pick_result==1){*paths=calloc(1,sizeof **paths);(*paths)[0]=strdup("/tmp/correzioni.csv");*count=1;}
+ return pick_result;
+}
+int player_import_csv(const char *path,char *report,size_t room){assert(pending&&!pending->ran);assert(!strcmp(path,"/tmp/correzioni.csv"));csv_imports++;snprintf(report,room,"CSV corretto.");return 1;}
+int player_import_export_csv(char *report,size_t room){assert(pending&&!pending->ran);exports++;snprintf(report,room,"CSV esportato.");return 1;}
+int player_import_folder(char *out,size_t room){snprintf(out,room,"/tmp/PlayerImports");return 1;}
+void player_import_history(char *out,size_t room){snprintf(out,room,"Importati completamente\nNessuno ZIP\nIn parte - da correggere\nTest.zip: 2");}
+int host_open_folder(const char *path){assert(!strcmp(path,"/tmp/PlayerImports"));folder_opens++;return 1;}
 int seasons_db_preflight(char *report, size_t room)
 {
     preflights++; snprintf(report, room, "Controlli database completati."); return 1;
@@ -148,7 +161,7 @@ static void frame(int expected_menu, int expected_back)
     menu_count = 0; back_enabled = -1; visible_report[0] = 0; last_label_bottom = 0;
     reset_cpu(); screen_build();
     assert(cpu.eax == 0 && cpu.esp == STACK + 4 && cpu.ecx == 23 && cpu.ebx == 31);
-    assert(menu_count == expected_menu && back_enabled == expected_back);
+    assert(menu_count == expected_menu*2 && back_enabled == expected_back);
 }
 static void press(uint32_t id, uint32_t expected_return)
 {
@@ -160,6 +173,11 @@ static void run_worker(void)
     assert(pending && !pending->ran);
     pending->result = pending->fn(pending->data); pending->ran = 1;
 }
+
+static int clean_calls;
+int player_import_prepare_catalog(char *report,size_t room){assert(pending&&!pending->ran);clean_calls++;snprintf(report,room,"Pulizia 01-01-1980 completata.");return 1;}
+static int compact_calls;
+int player_import_compact(char *report,size_t room){assert(pending&&!pending->ran);compact_calls++;snprintf(report,room,"Riduzione spazio: 2 file compressi.");return 1;}
 
 int main(void)
 {
@@ -192,7 +210,7 @@ int main(void)
 
     import_result = 0; press(CHOOSE, 0xfffffff5u); run_worker(); press(0, 0xfffffff5u);
     assert(imports == 2 && preflights == 0 && reloads == 1 && joins == 2 && frees == 3);
-    frame(1, 1); assert(!strcmp(visible_report, "Archivio non valido."));
+    frame(1, 1); assert(strstr(visible_report, "Archivio non valido."));
 
     import_result = 1; reload_ok = 0; press(CHOOSE, 0xfffffff5u); run_worker(); press(0, 0xfffffff5u);
     frame(1, 1); assert(strstr(visible_report, "Riavvia il gioco"));
@@ -208,9 +226,20 @@ int main(void)
     game_on=0;reload_ok=1;
     press(0x7d44,(uint32_t)-4);assert(settings==1);
     press(0x7d42,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
-    assert(prepares==1 && reloads==3);frame(1,1);assert(strstr(visible_report,"Database preparato"));
+    assert(prepares==1 && reloads==4&&clean_calls==1&&compact_calls==1);frame(1,1);assert(strstr(visible_report,"Database preparato"));
     press(0x7d43,0xfffffff5u);run_worker();press(0,0xfffffff5u);
-    assert(preflights==1 && reloads==3);frame(1,1);
+    assert(preflights==1 && reloads==4);frame(1,1);
+    press(0x7d45,0xfffffff5u);assert(pending);run_worker();press(0,0xfffffff5u);
+    frame(1,1);assert(exports==1&&strstr(visible_report,"CSV esportato"));
+    pick_result=0;press(0x7d46,0xfffffff5u);assert(!pending);
+    pick_result=1;press(0x7d46,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
+    frame(1,1);assert(csv_imports==1&&strstr(visible_report,"CSV corretto")&&reloads==5);
+    press(0x7d47,0xfffffff5u);assert(folder_opens==1);
+    press(0x7d48,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
+    frame(1,1);assert(compact_calls==2&&strstr(visible_report,"Riduzione spazio")&&reloads==5);
+    reload_ok=0;press(CHOOSE,0xfffffff5u);run_worker();press(0,0xfffffff5u);
+    press(0x7d48,0xfffffff5u);run_worker();press(0,0xfffffff5u);frame(1,1);
+    assert(compact_calls==3&&strstr(visible_report,"Riduzione spazio")&&strstr(visible_report,"Riavvia il gioco"));
     free(g_mem);
     puts("Import screen: deferred worker, pending input, cancel/failure, reports, preflight, reload and live-game guard passed");
     return 0;

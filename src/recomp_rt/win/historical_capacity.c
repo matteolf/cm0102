@@ -1,10 +1,12 @@
+#include "player_import.h"
 #include "historical_capacity.h"
 #include "../rt.h"
+#include <stdlib.h>
 
 static uint32_t extra;
 int historical_capacity_prepare(uint32_t count)
 {
-    if (count > 400000u) return 0;
+    if (count > PLAYER_IMPORT_MAX_PLAYERS) return 0;
     extra = count;
     rt_historical_spare = 1325u + count;
     return 1;
@@ -69,4 +71,43 @@ uint32_t historical_retirements_prune(uint32_t manager)
     }
     if(out!=n)wr32(g_mem,manager+8,out);
     return n-out;
+}
+
+/* Original 0x7a5852..0x7a586c searches the entire retirement queue for every
+ * eligible person. During this scan 0x7a8510 only appends (it can relocate the
+ * allocation); sorting happens after the scan at 0x7a58d5. Keep the FIRST row
+ * for each canonical ID, incrementally indexing appended records. The index
+ * exists for one synchronous scan only and never changes guest data or RNG. */
+static uint32_t *retirement_rows;
+static uint32_t retirement_manager,retirement_staff_count,retirement_indexed;
+void historical_retirement_index_end(void)
+{
+    free(retirement_rows);retirement_rows=NULL;
+    retirement_manager=retirement_staff_count=retirement_indexed=0;
+}
+void historical_retirement_index_begin(uint32_t manager)
+{
+    historical_retirement_index_end();
+    uint32_t n=rd32(g_mem,0xae2364u);
+    if(!manager || !n || n>2000000u)return;
+    retirement_rows=malloc((size_t)n*sizeof *retirement_rows);
+    if(!retirement_rows)return;
+    memset(retirement_rows,0xff,(size_t)n*sizeof *retirement_rows);
+    retirement_manager=manager;retirement_staff_count=n;
+}
+int32_t historical_retirement_index_find(uint32_t manager,uint32_t id)
+{
+    if(!retirement_rows || manager!=retirement_manager ||
+       rd32(g_mem,0xae2364u)!=retirement_staff_count || id>=retirement_staff_count)return -1;
+    uint32_t n=rd32(g_mem,manager+8),data=rd32(g_mem,manager+4),cap=rd32(g_mem,manager+12);
+    if(n<retirement_indexed || n>cap || n>INT32_MAX || (!data&&n) ||
+       (uint64_t)data+(uint64_t)n*26>UINT32_MAX){
+        historical_retirement_index_end();return -1;
+    }
+    for(;retirement_indexed<n;retirement_indexed++){
+        uint32_t member=rd32(g_mem,data+retirement_indexed*26);
+        if(member<retirement_staff_count && retirement_rows[member]==UINT32_MAX)
+            retirement_rows[member]=retirement_indexed;
+    }
+    return retirement_rows[id]==UINT32_MAX?(int32_t)n:(int32_t)retirement_rows[id];
 }

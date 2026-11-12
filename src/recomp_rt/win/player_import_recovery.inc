@@ -1,0 +1,389 @@
+/* Recovery belongs to the native importer and shares its lock and manifest.
+ * Only generated source keys are actionable. A CSV never creates an arbitrary
+ * player or modifies a career/save. All corrections commit in one generation. */
+static void digest_text(const uint8_t *p,char out[65])
+{static const char h[]="0123456789abcdef";for(int i=0;i<32;i++){out[2*i]=h[p[i]>>4];out[2*i+1]=h[p[i]&15];}out[64]=0;}
+static const unsigned cp1252_extra[32]={0x20ac,0x81,0x201a,0x192,0x201e,0x2026,0x2020,0x2021,0x2c6,0x2030,0x160,0x2039,0x152,0x8d,0x17d,0x8f,0x90,0x2018,0x2019,0x201c,0x201d,0x2022,0x2013,0x2014,0x2dc,0x2122,0x161,0x203a,0x153,0x9d,0x17e,0x178};
+static void utf8_text(const uint8_t *p,char out[160])
+{
+ size_t n=0;for(size_t i=0;i<51&&p[i];i++){
+  unsigned v=p[i];if(v>=128&&v<160)v=cp1252_extra[v-128];
+  if(v<128)out[n++]=(char)v;else if(v<2048){out[n++]=(char)(192|(v>>6));out[n++]=(char)(128|(v&63));}
+  else{out[n++]=(char)(224|(v>>12));out[n++]=(char)(128|((v>>6)&63));out[n++]=(char)(128|(v&63));}
+ }out[n]=0;
+}
+static int from_utf8(const char *s,uint8_t out[52])
+{
+ size_t n=0;memset(out,0,52);
+ while(*s){unsigned v=(unsigned char)*s++;if(v>=128){
+  unsigned count=v>=0xe0&&v<=0xef?2:v>=0xc2&&v<=0xdf?1:0;if(!count)return 0;
+  v&=count==2?15:31;for(unsigned i=0;i<count;i++){unsigned b=(unsigned char)*s++;if((b&192)!=128)return 0;v=(v<<6)|(b&63);}
+  if((count==2&&v<2048)||(count==1&&v<128)||(v>=0xd800&&v<=0xdfff))return 0;
+ }
+ if(v>=128&&v<160)return 0;
+ if(v>255){int found=0;for(int i=0;i<32;i++)if(cp1252_extra[i]==v){v=128u+(unsigned)i;found=1;break;}if(!found)return 0;}
+ if(v==61||v==64||v<32||v==127||n>=50)return 0;
+ out[n++]=(uint8_t)v;
+ }return n!=0;
+}
+static void birth_text(const Person *p,char out[32])
+{
+ int y=(int)u16(p->b+188),day=(int)u16(p->b+190),m=1;if(y<1901||day>=365+leap(y)){out[0]=0;return;}
+ while(m<12&&day>=mdays(y,m)){day-=mdays(y,m);m++;}snprintf(out,32,"%04d-%02d-%02d",y,m,day+1);
+}
+static int parse_birth(const char *s,Person *p)
+{
+ if(strlen(s)!=10)return 0;
+ for(int i=0;i<10;i++)if(i!=4&&i!=7&&(s[i]<'0'||s[i]>'9'))return 0;
+ int y,m,d;char tail;if(strlen(s)!=10||sscanf(s,"%4d-%2d-%2d%c",&y,&m,&d,&tail)!=3||s[4]!='-'||s[7]!='-'||y<1901||y>9987||m<1||m>12||d<1||d>mdays(y,m))return 0;
+ int day=d-1;for(int i=1;i<m;i++)day+=mdays(y,i);put16(p->b+188,(unsigned)y);put16(p->b+190,(unsigned)day);put32(p->b+192,0);return 1;
+}
+static const char *source_name(const Catalog *c,const uint8_t *digest)
+{for(uint32_t i=0;i<c->ns;i++)if(!memcmp(c->meta[i].digest,digest,32))return (const char *)c->meta[i].filename;return "Fonte precedente";}
+typedef struct {const char *code,*meaning,*fix;} CsvReason;
+static const CsvReason csv_reasons[]={
+ {"NAME_MISSING","Cognome mancante/non leggibile","Compila surname (cognome in database.csv); first_name/nome puo restare vuoto. Massimo 50 caratteri CP1252, senza formule."},
+ {"BIRTH_DATE_MISSING","Data di nascita assente","Inserisci la data reale completa in formato AAAA-MM-GG: esempio 2005-03-21. Non usare la data della stagione."},
+ {"BIRTH_DATE_INVALID","Data di nascita non valida","Correggi anno, mese e giorno; 2001-02-29 non esiste. Leggi i valori originali in source_values."},
+ {"BIRTH_DATE_CONFLICT","Le fonti indicano date di nascita diverse","Verifica che si tratti della stessa persona e scegli la data reale. Nel CSV errori usa replace_review per confermare; nel database.csv usa azione=conferma."},
+ {"NATIONALITY_MISSING","Nazionalita mancante o non riconosciuta","Copia il nome esatto di una nazione presente nel catalogo, per esempio England. Non usare sigle o traduzioni inventate."},
+ {"NATIONALITY_CONFLICT","Le fonti indicano nazionalita discordanti","Verifica la persona e conferma la nazionalita corretta, usando un valore gia presente nel catalogo."},
+ {"CLUB_MISSING","Club di destinazione non riconosciuto","Compila club e club_nation (nazione_club in database.csv) copiando la coppia esatta da una riga valida. B e C sono club distinti."},
+ {"CLUB_AMBIGUOUS","Piu club possibili alla stessa data","Verifica il club reale di ingresso e la sua nazione. Conferma la scelta con replace_review o azione=conferma, senza scegliere a caso."},
+ {"HOMONYM","Stesso nome e cognome per piu record","Confronta date, nazioni e fonti. Se sono duplicati conserva la riga corretta. Se sono persone diverse non unirle o inventare dati."},
+ {"IDENTITY_INCOMPLETE","Riferimenti al giocatore incompleti o danneggiati","Correggi il database/ZIP originale: cambiare soltanto il nome non ricostruisce gli attributi mancanti."},
+ {"DATABASE_NOT_RECOGNIZED","Versione del database non identificata","Occorrono versione e metadati delle date. Non inventare una data per aggirare il problema; importa uno ZIP riconosciuto o escludi la riga."},
+ {"DATABASE_INCOMPLETE","Tabelle del database mancanti o incoerenti","Recupera lo ZIP completo e corretto. Non e un errore risolvibile correggendo il nome di un giocatore."},
+ {"ZIP_INVALID","Archivio ZIP non valido o non sicuro","Leggi reason per il dettaglio del parser e usa un archivio integro, senza percorsi o nomi duplicati non validi."},
+ {"ZIP_UNREADABLE","File ZIP non leggibile","Controlla che il file esista e sia accessibile; poi riselezionalo."},
+ {"OK","Giocatore presente nel catalogo","Modifica i dati per aggiornarlo; togli tutta la riga da database.csv per eliminarlo dal catalogo e dall'intake futuro."}
+};
+static const CsvReason *csv_reason(const char *code)
+{for(unsigned i=0;i<sizeof csv_reasons/sizeof *csv_reasons;i++)if(!strcmp(code,csv_reasons[i].code))return csv_reasons+i;return NULL;}
+static const char *remedy(const ImportIssue *v)
+{const CsvReason *r=csv_reason((const char *)v->reason);return r?r->fix:"Controlla i dati originali e la provenienza; non scegliere valori a caso.";}
+static const char *reason_meaning(const char *code)
+{const CsvReason *r=csv_reason(code);return r?r->meaning:code;}
+typedef struct {uint8_t *keys;uint32_t n;} DeletedIndex;
+static int deleted_index(const Catalog *c,DeletedIndex *d)
+{
+ memset(d,0,sizeof *d);for(uint32_t i=0;i<c->ni;i++)if(u32(c->issues[i].state)==4)d->n++;
+ if(!d->n)return 1;
+ d->keys=malloc((size_t)d->n*32);if(!d->keys)return 0;uint32_t j=0;
+ for(uint32_t i=0;i<c->ni;i++)if(u32(c->issues[i].state)==4)memcpy(d->keys+32*j++,c->issues[i].corrected.b,32);
+ qsort(d->keys,d->n,32,person_cmp);return 1;
+}
+static int deleted_person(const DeletedIndex *d,const Person *p)
+{return d->n&&bsearch(p->b,d->keys,d->n,32,person_cmp)!=NULL;}
+static int export_csv_guide(const char *dir)
+{
+ char path[1800],temp[1800];snprintf(path,sizeof path,"%s/GUIDA-CSV.txt",dir);snprintf(temp,sizeof temp,"%s/GUIDA-CSV.txt.tmp",dir);
+ FILE *f=host_fopen(temp,"wb");if(!f)return 0;
+ fputs("\xef\xbb\xbfGUIDA CSV - CM 01/02 Gold Edition\r\n\r\n"
+ "DATABASE.CSV = copia COMPLETA del catalogo locale. Esporta un file nuovo prima di ogni modifica.\r\n"
+ "1. Mantieni le prime due righe (identificazione/versione e intestazione).\r\n"
+ "2. Una riga giocatore presente aggiorna quel giocatore se ne modifichi i dati.\r\n"
+ "3. Una riga giocatore tolta dal file elimina il giocatore dal catalogo e dal pack per l'intake futuro. Non usare un file filtrato o parziale per sincronizzare.\r\n"
+ "4. Per un giocatore nuovo aggiungi una riga: tipo=nuovo, chiave vuota; compila cognome, data_nascita, nazione e ruolo. Nome facoltativo; club e nazione_club entrambi vuoti = svincolato senza contratto.\r\n"
+ "5. CA e PA: 1..200, PA almeno CA; per nuovi giocatori vuote = CA 50 e PA 100. Attributi e personalita vuoti per nuovi giocatori = valori neutri 10, non casuali. PA -1 e -2 mantengono i codici speciali delle fonti.\r\n"
+ "6. Ruoli: GK, SW, DC, DL, DR, DMC, MC, ML, MR, AMC, AML, AMR, SC. Piu ruoli separati da /. Per righe esistenti DA_DATI conserva i ruoli originali.\r\n"
+ "7. Nome nazione e coppia club/nazione_club devono gia esistere nel catalogo: copia i valori esatti da una riga valida.\r\n"
+ "8. azione vuota = applica automaticamente solo le modifiche. conferma = conferma i dati di una riga in revisione. elimina = elimina esplicitamente quella riga.\r\n"
+ "9. Le righe escluso invariate restano da correggere. Modificale e completa i dati per tentare il recupero. Una versione ZIP non riconosciuta o attributi corrotti richiedono la fonte corretta.\r\n"
+ "10. Salva come CSV UTF-8 con separatore ;. Le date AAAA-MM-GG oppure GG/MM/AAAA sono accettate in database.csv. Non cambiare chiavi, colonne, prima riga o provenienza. Non riusare una vecchia esportazione dopo una modifica del catalogo.\r\n"
+ "11. correzioni.csv contiene soltanto gli errori ZIP e conserva il formato precedente apply/replace_review/skip. Per aggiunte e cancellazioni tramite righe usa database.csv.\r\n"
+ "12. Il riepilogo dice quanti giocatori sono stati aggiunti, aggiornati, eliminati e quanti restano esclusi. Un file non valido non modifica nulla.\r\n"
+ "13. Senza data di nascita completa: esclusione automatica. Duplicati compatibili: accorpati; omonimi ambigui: una riga proposta con attributi migliori, da verificare. Le fonti restano registrate.\r\n"
+ "14. Le carriere gia salvate e i database originali non vengono riscritti; cambia il catalogo locale e l'intake futuro. Una generazione precedente resta su disco.\r\n\r\nERRORI: SIGNIFICATO E COSA CORREGGERE\r\n",f);
+ for(unsigned i=0;i<sizeof csv_reasons/sizeof *csv_reasons;i++)fprintf(f,"\r\n%s: %s\r\nCosa correggere: %s\r\n",csv_reasons[i].code,csv_reasons[i].meaning,csv_reasons[i].fix);
+ int ok=!ferror(f);if(!flush_close(f)||!ok){host_unlink(temp);return 0;}if(host_replace(temp,path)){host_unlink(temp);return 0;}return 1;
+}
+static void csv_field(FILE *f,const char *s)
+{
+ /* Prefix formula-like strings with an apostrophe for Excel. The reader removes
+  * this escape only for those exact prefixes, including leading whitespace. */
+ const char *q=s;while(*q==' '||*q=='\t'||*q=='\r'||*q=='\n')q++;
+ fputc('"',f);if(strchr("=+-@",*q)&&*q)fputc('\'',f);
+ for(;*s;s++){if(*s=='"')fputc('"',f);fputc((unsigned char)*s,f);}fputc('"',f);
+}
+static const char csv_header[]="identity_key;source_sha256;source_zip;database;source_id;reason_code;how_to_fix;action;original_first_name;original_surname;original_birth_date;original_nationality;original_club;original_club_nation;first_name;surname;birth_date;nationality;club;club_nation;reason;source_values";
+static unsigned issue_count(const Catalog *c,const uint8_t *source,unsigned *rows,unsigned *resolved,const DeletedIndex *deleted)
+{
+ unsigned pending=0;*rows=*resolved=0;
+ for(uint32_t i=0;i<c->ni;i++)if(!memcmp(source,c->issues[i].source,32)){
+  if(u32(c->issues[i].id)!=UINT32_MAX)++*rows;
+  if(!u32(c->issues[i].state)&&!deleted_person(deleted,&c->issues[i].original))pending++;else if(u32(c->issues[i].state)!=3)++*resolved;
+ }return pending;
+}
+static int export_summary(const char *dir,const Catalog *c)
+{
+ char path[1800],temp[1800];snprintf(path,sizeof path,"%s/riepilogo.txt",dir);snprintf(temp,sizeof temp,"%s/riepilogo.txt.tmp",dir);
+ DeletedIndex deleted;if(!deleted_index(c,&deleted))return 0;
+ FILE *f=host_fopen(temp,"wb");if(!f){free(deleted.keys);return 0;}fputs("Importazioni locali - nessun salvataggio modificato\r\n",f);
+ for(uint32_t i=0;i<c->ns;i++){
+  unsigned rows,resolved,pending=issue_count(c,c->meta[i].digest,&rows,&resolved,&deleted);
+  fprintf(f,"%s: %s; %u record giocatore, %u da correggere, %u correzioni/esclusioni confermate\r\n",c->meta[i].filename,pending?"IN PARTE / RIFIUTATO":"COMPLETO",rows,pending,resolved);
+  for(uint32_t j=0;j<c->ni;j++)if(!memcmp(c->meta[i].digest,c->issues[j].source,32)&&!u32(c->issues[j].state)&&u32(c->issues[j].id)==UINT32_MAX)
+   fprintf(f,"  %s: %s\r\n",c->issues[j].database,c->issues[j].detail);
+ }
+ free(deleted.keys);
+ int ok=!ferror(f);if(!flush_close(f)||!ok){host_unlink(temp);return 0;}if(host_replace(temp,path)){host_unlink(temp);return 0;}return 1;
+}
+static int export_catalog_csv(const char *dir,const Catalog *c)
+{
+ char path[1800],temp[1800];snprintf(path,sizeof path,"%s/correzioni.csv",dir);snprintf(temp,sizeof temp,"%s/correzioni.csv.tmp",dir);
+ DeletedIndex deleted;if(!deleted_index(c,&deleted))return 0;
+ uint8_t *show=NULL;uint32_t *groups=NULL;if(!compact_issues(c,&show,&groups)){free(deleted.keys);return 0;}
+ FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}host_compress_file(temp,NULL,NULL);fputs("\xef\xbb\xbf",f);fprintf(f,"%s\r\n",csv_header);
+ for(uint32_t i=0;i<c->ni;i++){
+  const ImportIssue *v=c->issues+i;if(u32(v->state)||!show[i]||deleted_person(&deleted,&v->corrected))continue;
+  char key[65],sha[65],id[32],values[12][160],explanation[768];digest_text(v->key,key);digest_text(v->source,sha);snprintf(id,sizeof id,"%u",u32(v->id));
+  const unsigned offsets[]={32,84,0,300,196,248};
+  for(int j=0;j<12;j++){const Person *p=j<6?&v->original:&v->corrected;if(j%6==2)birth_text(p,values[j]);else utf8_text(p->b+offsets[j%6],values[j]);}
+  snprintf(explanation,sizeof explanation,"%s%s%s",reason_meaning((char *)v->reason),v->detail[0]&&strcmp((char *)v->detail,(char *)v->reason)?". ":"",v->detail[0]&&strcmp((char *)v->detail,(char *)v->reason)?(char *)v->detail:"");
+  if(groups[i]>1){size_t used=strlen(explanation);snprintf(explanation+used,sizeof explanation-used," Gruppo compatto: %u record fonte; proposta con attributi migliori. Le fonti complete restano registrate.",groups[i]);}
+  const char *fields[]={key,sha,source_name(c,v->source),(char *)v->database,id,(char *)v->reason,remedy(v),"",values[0],values[1],values[2],values[3],values[4],values[5],values[6],values[7],values[8],values[9],values[10],values[11],explanation,(char *)v->source_values};
+  for(int j=0;j<22;j++){if(j)fputc(';',f);csv_field(f,fields[j]);}fputs("\r\n",f);
+ }
+ free(show);free(groups);free(deleted.keys);
+ int ok=!ferror(f);if(!flush_close(f)||!ok){host_unlink(temp);return 0;}
+ if(host_replace(temp,path)){host_unlink(temp);return 0;}return export_summary(dir,c)&&export_csv_guide(dir);
+}
+/* Refresh late conflicts from source snapshots. User corrections are overlays;
+ * later ZIP imports cannot erase an accepted correction. */
+static int reconcile_issues(Catalog *c)
+{
+ for(uint32_t i=0;i<c->ni;i++){
+  ImportIssue *v=c->issues+i;if(u32(v->state)!=1)continue;
+  Person *target=c->n?bsearch(&v->corrected,c->p,c->n,sizeof *c->p,person_cmp):NULL;
+  if(target)*target=v->corrected;
+ }
+ for(uint32_t i=0;i<c->ni;i++){
+  ImportIssue *v=c->issues+i;unsigned state=u32(v->state);if(state!=0&&state!=3)continue;
+  Person *merged=c->n?bsearch(&v->original,c->p,c->n,sizeof *c->p,person_cmp):NULL;
+  if(!merged)continue;
+  if(state==3&&(u32(merged->b+444)&REVIEW)){
+   put32(v->state,0);snprintf((char *)v->reason,48,"%s",review_reason(u32(merged->b+444)));
+   snprintf((char *)v->detail,256,"%s: confrontare le righe originali con lo stesso nome.",v->reason);
+  }else if(state==0&&!(u32(merged->b+444)&REVIEW)&&
+   (!strcmp((char *)v->reason,"BIRTH_DATE_MISSING")||!strcmp((char *)v->reason,"BIRTH_DATE_INVALID")||!strcmp((char *)v->reason,"BIRTH_DATE_CONFLICT")||!strcmp((char *)v->reason,"CLUB_AMBIGUOUS")||!strcmp((char *)v->reason,"HOMONYM")||!strcmp((char *)v->reason,"NATIONALITY_CONFLICT")))put32(v->state,3);
+ }
+ DeletedIndex deleted;if(!deleted_index(c,&deleted))return 0;uint32_t out=0;
+ for(uint32_t i=0;i<c->n;i++)if(!deleted_person(&deleted,c->p+i))c->p[out++]=c->p[i];
+ c->n=out;free(deleted.keys);
+ return 1;
+}
+/* RFC-style quoted fields, CRLF, embedded newlines and strict field counts.
+ * Bound each field/record rather than truncating an arbitrarily large report. */
+static int csv_row_columns(FILE *f,char fields[][2048],unsigned columns,unsigned *line)
+{
+ memset(fields,0,columns*2048);int ch=fgetc(f);
+ while(ch=='\n'||ch=='\r'){if(ch=='\r'){ch=fgetc(f);if(ch!='\n')return -1;}++*line;ch=fgetc(f);}
+ if(ch==EOF)return ferror(f)?-1:0;
+ for(int col=0;col<(int)columns;col++){
+  size_t n=0;int quoted=ch=='"',closed=0;if(quoted)ch=fgetc(f);
+  for(;;){
+   if(ch==EOF){if(quoted&&!closed)return -1;break;}
+   if(quoted&&!closed&&ch=='"'){int next=fgetc(f);if(next=='"')ch='"';else{closed=1;ch=next;continue;}}
+   else if((!quoted||closed)&&(ch==';'||ch=='\r'||ch=='\n'))break;
+   else if(closed)return -1;
+   if(!ch||n>=2047)return -1;
+   if(ch=='\n')++*line;
+   fields[col][n++]=(char)ch;ch=fgetc(f);
+  }
+  char *p=fields[col];if(*p=='\''){const char *q=p+1;while(*q==' '||*q=='\t'||*q=='\r'||*q=='\n')q++;if(*q&&strchr("=+-@",*q))memmove(p,p+1,strlen(p));}
+  if(col<(int)columns-1){if(ch!=';')return -1;ch=fgetc(f);}else{
+   if(ch==';')return -1;
+   if(ch=='\r'){ch=fgetc(f);if(ch!='\n')return -1;}
+   if(ch=='\n')++*line;
+   return 1;
+  }
+ }return -1;
+}
+static int csv_row(FILE *f,char fields[22][2048],unsigned *line){return csv_row_columns(f,fields,22,line);}
+static int mapping_known(const Catalog *c,const Person *p)
+{
+ int nat=0,club_ok=0;
+ for(uint32_t i=0;i<c->n;i++){
+  if(same_text(p->b+300,c->p[i].b+300))nat=1;
+  if(same_text(p->b+196,c->p[i].b+196)&&same_text(p->b+248,c->p[i].b+248))club_ok=1;
+ }
+ for(uint32_t i=0;i<c->ni;i++){
+  const Person *v=&c->issues[i].original;
+  if(v->b[300]&&same_text(p->b+300,v->b+300))nat=1;
+  if(v->b[196]&&v->b[248]&&same_text(p->b+196,v->b+196)&&same_text(p->b+248,v->b+248))club_ok=1;
+ }
+ return nat&&(club_ok||(!p->b[196]&&!p->b[248]));
+}
+typedef struct {uint8_t key[32];uint32_t index;} IssueKey;
+static int decode_key(const char *s,uint8_t key[32])
+{
+ if(strlen(s)!=64)return 0;
+ for(int i=0;i<32;i++){
+  unsigned a=(unsigned char)s[2*i],b=(unsigned char)s[2*i+1];
+  if(a>='0'&&a<='9')a-='0';else if(a>='a'&&a<='f')a=a-'a'+10;else return 0;
+  if(b>='0'&&b<='9')b-='0';else if(b>='a'&&b<='f')b=b-'a'+10;else return 0;
+  key[i]=(uint8_t)((a<<4)|b);
+ }return 1;
+}
+#include "player_import_database_csv.inc"
+
+int player_import_csv(const char *path,char *report,size_t room)
+{
+ if(report&&room)*report=0;
+ FILE *probe=host_fopen(path,"rb");if(probe){char first[128]={0};fgets(first,sizeof first,probe);fclose(probe);const char *p=first;if(!memcmp(p,"\xef\xbb\xbf",3))p+=3;if(!strncmp(p,"#CM0102_DATABASE_CSV_V1;",23))return import_database_csv(path,report,room);}
+
+ char dir[1600],lock[1800];Catalog c={0};int ok=0;uint8_t *seen=NULL;FILE *f=NULL;unsigned line=1,changed=0,added=0,updated=0,skipped=0;const char *why="Intestazione o struttura CSV non valida";DeletedIndex deleted={0};IssueKey *keys=NULL;
+ if(!folder(dir,sizeof dir)||!mkdirs(dir))return 0;
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");return 0;}
+ if(!load_catalog(dir,&c)){message(report,room,"Catalogo danneggiato: nessuna modifica.");goto done;}
+ if(!deleted_index(&c,&deleted))goto done;
+ f=host_fopen(path,"rb");if(!f){message(report,room,"Impossibile aprire il CSV.");goto done;}
+ unsigned char bom[3];if(fread(bom,1,3,f)!=3)goto invalid;if(memcmp(bom,"\xef\xbb\xbf",3)&&fseek(f,0,SEEK_SET))goto invalid;
+ char header[1024];if(!fgets(header,sizeof header,f))goto invalid;header[strcspn(header,"\r\n")]=0;if(strcmp(header,csv_header))goto invalid;line=2;
+ seen=calloc(c.ni?c.ni:1,1);keys=malloc((size_t)(c.ni?c.ni:1)*sizeof *keys);if(!seen||!keys)goto done;
+ for(uint32_t i=0;i<c.ni;i++){memcpy(keys[i].key,c.issues[i].key,32);keys[i].index=i;}
+ qsort(keys,c.ni,sizeof *keys,person_cmp);
+ char fields[22][2048];int result;
+ while((result=csv_row(f,fields,&line))>0){
+  why="Chiave sconosciuta o duplicata: non modificare identity_key";
+  char sha[65],id[32];uint8_t key[32];if(!decode_key(fields[0],key))goto invalid;
+  IssueKey *entry=bsearch(key,keys,c.ni,sizeof *keys,person_cmp);if(!entry)goto invalid;
+  uint32_t index=entry->index;
+  if(index==c.ni||seen[index]++)goto invalid;
+  ImportIssue *v=c.issues+index;
+  digest_text(v->source,sha);snprintf(id,sizeof id,"%u",u32(v->id));
+  why="Provenienza modificata: conserva source_sha256, database e source_id";
+  if(strcmp(sha,fields[1])||strcmp((char *)v->database,fields[3])||strcmp(id,fields[4]))goto invalid;
+  if(!fields[7][0])continue;
+  why="Giocatore eliminato dal catalogo: per ripristinarlo aggiungi una riga nuovo in database.csv";if(deleted_person(&deleted,&v->original))goto invalid;
+  why="File obsoleto: esporta un nuovo CSV per non sovrascrivere correzioni gia salvate";
+  if(u32(v->state))goto invalid; /* stale file cannot overwrite newer corrections */
+  if(!strcmp(fields[7],"skip")){
+   Person group=v->corrected;int grouped=identity(&group);put32(v->state,2);changed++;skipped++;
+   if(grouped)for(uint32_t j=0;j<c.ni;j++)if(!u32(c.issues[j].state)){
+    Person candidate=c.issues[j].corrected;if(identity(&candidate)&&!person_cmp(&group,&candidate))put32(c.issues[j].state,2);
+   }continue;
+  }
+  why="action non valida: apply, replace_review oppure skip";
+  int replace=!strcmp(fields[7],"replace_review");if(strcmp(fields[7],"apply")&&!replace)goto invalid;
+  why=remedy(v);
+  if(!u32(v->recoverable)||u32(v->id)==UINT32_MAX||!strcmp((char *)v->reason,"DATABASE_NOT_RECOGNIZED")||!strcmp((char *)v->reason,"IDENTITY_INCOMPLETE"))goto invalid;
+  why="Nome, cognome, data AAAA-MM-GG o coppia club/nazione non validi: consulta how_to_fix e GUIDA-CSV.txt";
+  Person p=v->original;
+  why="first_name non valido o mancante: massimo 50 caratteri CP1252, senza formule";if(fields[14][0]&&!from_utf8(fields[14],p.b+32))goto invalid;
+  if(!fields[14][0])memset(p.b+32,0,52);
+  why="surname non valido o mancante: massimo 50 caratteri CP1252, senza formule";if(!from_utf8(fields[15],p.b+84))goto invalid;
+  why="birth_date non valida: usa una data reale AAAA-MM-GG";if(!parse_birth(fields[16],&p))goto invalid;
+  why="Nati prima del 01-01-1980 esclusi: il filtro e permanente";if(u16(p.b+188)<PLAYER_IMPORT_MIN_BIRTH_YEAR)goto invalid;
+  why="nationality mancante o non leggibile";if(!from_utf8(fields[17],p.b+300))goto invalid;
+  why="club e club_nation mancanti o non leggibili";if(!fields[18][0]&&!fields[19][0]){memset(p.b+196,0,104);p.b[430]='F';p.b[431]='A';}else if(!from_utf8(fields[18],p.b+196)||!from_utf8(fields[19],p.b+248))goto invalid;
+  why="Nome/cognome non validi oppure nazione/coppia club-nazione non presenti nel catalogo";if(!identity(&p)||!mapping_known(&c,&p))goto invalid;
+  unsigned year=u16(p.b+188),snap=u32(p.b+432)/10000;if(snap&&(year>snap||snap-year>100))goto invalid;
+  unsigned flags=(!p.b[196]&&!p.b[248])?FREE_AGENT:(u32(p.b+444)&CAREER);
+  if(!(flags&FREE_AGENT))p.b[430]=p.b[431]=0;
+  if((flags&CAREER)&&u32(p.b+436)<u16(p.b+188)+5u)goto invalid;
+  put32(p.b+444,flags);
+  Person *target=c.n?bsearch(&p,c.p,c.n,sizeof *c.p,person_cmp):NULL;
+  if(target){
+   why="Identita gia presente: replace_review vale solo per righe in revisione. Per aggiornare giocatori validi usa database.csv";
+   if(!replace||!(u32(target->b+444)&REVIEW)||memcmp(target->b,v->original.b,32))goto invalid;
+   *target=p;updated++;
+  }else{
+   if(!grow(&c,c.n+1))goto done;
+   c.p[c.n++]=p;added++;qsort(c.p,c.n,sizeof *c.p,person_cmp);
+  }
+  v->corrected=p;put32(v->state,1);changed++;
+ }
+ if(result<0)goto invalid;
+ if(f){fclose(f);f=NULL;}
+ if(!changed){message(report,room,"CSV letto: 0 aggiunti, 0 aggiornati, 0 eliminati. Nessuna modifica richiesta. Usa database.csv per modifiche automatiche; per correzioni.csv compila action.");ok=1;goto done;}
+ uint32_t ready;if(!save_catalog(dir,&c,&ready)){message(report,room,"Scrittura fallita: %s\nCatalogo e database precedenti conservati.",save_error);goto done;}
+ message(report,room,"CSV riuscito: %u aggiunti, %u aggiornati, 0 eliminati. %u esclusioni confermate; %u giocatori disponibili. Carriere salvate invariate.",added,updated,skipped,ready);ok=1;
+ if(!export_catalog_csv(dir,&c))message(report,room,"Correzioni salvate. CSV non aggiornato: riprova Esporta CSV.");
+ goto done;
+invalid:message(report,room,"CSV riga %u: %s. 0 aggiunti, 0 aggiornati, 0 eliminati: nessuna modifica salvata.",line>2?line-1:line,why);
+done:csv_result_file(dir,room?report:NULL);if(f)fclose(f);free(seen);free(keys);free(deleted.keys);catalog_free(&c);import_unlock(held);return ok;
+}
+int player_import_export_csv(char *report,size_t room)
+{
+ char dir[1600],lock[1800];Catalog c={0};if(!folder(dir,sizeof dir)||!mkdirs(dir))return 0;
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");return 0;}
+ save_error[0]=0;int ok=load_catalog(dir,&c);PolicyResult policy={0};uint32_t ready;
+ if(ok)ok=automatic_catalog(&c,&policy)&&reconcile_issues(&c);
+ if(ok&&policy.changed)ok=save_catalog(dir,&c,&ready);
+ if(ok)ok=export_catalog_csv(dir,&c)&&export_database_csv(dir,&c);
+ message(report,room,ok?"CSV esportati in %s\nModifica database.csv: righe tolte = eliminazioni, righe nuovo = aggiunte.\nGUIDA-CSV.txt spiega errori e correzioni; correzioni.csv conserva il report ZIP.":"Impossibile esportare il CSV da %s.",dir);
+ if(!ok&&save_error[0])message(report,room,"Esportazione non salvata: %s\nCatalogo precedente conservato.",save_error);
+ catalog_free(&c);import_unlock(held);return ok;
+}
+int player_import_folder(char *out,size_t room){return folder(out,room);}
+void player_import_history(char *out,size_t room)
+{
+ if(!out||!room)return;
+ out[0]=0;char dir[1600];Catalog c={0};
+ if(!folder(dir,sizeof dir)||!load_catalog(dir,&c)){message(out,room,"Storico non disponibile.");return;}
+ DeletedIndex deleted;if(!deleted_index(&c,&deleted)){catalog_free(&c);return;}
+ size_t used=0;
+ if(c.old_policy)used=(size_t)snprintf(out,room,"Catalogo precedente: riseleziona ZIP per recuperare gli esclusi.\n");
+ for(int partial=0;partial<2;partial++){
+  if(used<room)used+=(size_t)snprintf(out+used,room-used,"%s\n",partial?"In parte - da correggere":"Importati completamente");
+  unsigned shown=0;
+  for(uint32_t i=0;i<c.ns;i++){
+   unsigned pending=0;for(uint32_t j=0;j<c.ni;j++)if(!memcmp(c.meta[i].digest,c.issues[j].source,32)&&!u32(c.issues[j].state)&&!deleted_person(&deleted,&c.issues[j].original))pending++;
+   if((pending!=0)!=partial)continue;
+   shown++;
+   if(used<room)used+=(size_t)snprintf(out+used,room-used,"%.65s: %u da correggere\n",c.meta[i].filename,pending);
+  }
+  if(!shown&&used<room)used+=(size_t)snprintf(out+used,room-used,"Nessuno ZIP\n");
+ }
+ free(deleted.keys);catalog_free(&c);
+}
+
+/* Only files owned by the import subsystem, including its retained previous
+ * generation. No catalogue load, no ZIP scan and no career/save modification. */
+static int compact_name(const char *name)
+{
+ if(!strcmp(name,"database.csv")||!strcmp(name,"correzioni.csv")||!strcmp(name,"riepilogo.txt")||!strcmp(name,"GUIDA-CSV.txt")||!strcmp(name,"risultato-CSV.txt"))return 1;
+ if(strlen(name)!=28)return 0;
+ if(!((!strncmp(name,"catalog-",8)&&!strcmp(name+24,".dat"))||(!strncmp(name,"players-",8)&&!strcmp(name+24,".bin"))))return 0;
+ for(unsigned i=8;i<24;i++)if(!((name[i]>='0'&&name[i]<='9')||(name[i]>='a'&&name[i]<='f')))return 0;
+ return 1;
+}
+int player_import_compact(char *report,size_t room)
+{
+ char dir[1600],lock[1800];if(!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Cartella importazioni non accessibile.");return 0;}
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso: riprova al termine.");return 0;}
+ HostDir *entries=host_opendir(dir);if(!entries){import_unlock(held);message(report,room,"Impossibile leggere la cartella importazioni.");return 0;}
+ const char *name;unsigned found=0,compressed=0,unsupported=0,failed=0;uint64_t before=0,after=0;char first_error[260]="";
+ while((name=host_readdir(entries)))if(compact_name(name)){
+  char path[1800];HostStat st;if((size_t)snprintf(path,sizeof path,"%s/%s",dir,name)>=sizeof path||host_stat(path,&st)||st.is_dir)continue;
+  found++;uint64_t a=0,b=0;int result=host_compress_file(path,&a,&b);
+  if(result>0){compressed++;before+=a;after+=b;}
+  else if(!result)unsupported++;
+  else {failed++;if(!*first_error)snprintf(first_error,sizeof first_error,"%s",name);}
+ }
+ host_closedir(entries);import_unlock(held);
+ if(!found){message(report,room,"Nessun catalogo o CSV da comprimere. Importa prima i giocatori.");return 1;}
+ if(!compressed&&!failed){message(report,room,"Compressione non disponibile su questo disco. Occorre un volume Windows NTFS compatibile. File conservati integralmente.");return 0;}
+ double mib=1024.0*1024.0;uint64_t saved=before>after?before-after:0;
+ message(report,room,"Riduzione spazio: %u file compressi, %.1f MiB liberati.\nSpazio su disco: %.1f -> %.1f MiB.\n%u non supportati, %u non completati.\nLa colonna Dimensione di Windows resta invariata: controlla Dimensioni su disco. Catalogo e backup conservati.%s%s",compressed,(double)saved/mib,(double)before/mib,(double)after/mib,unsupported,failed,*first_error?"\nFile non completato: ":"",first_error);
+ return !failed&&!unsupported;
+}
+
+int player_import_prepare_catalog(char *report,size_t room)
+{
+ char dir[1600],lock[1800];Catalog c={0};if(!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Cartella importazioni non accessibile.");return 0;}
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");return 0;}
+ int ok=0;uint32_t ready=0;PolicyResult policy;
+ if(!load_catalog(dir,&c)){message(report,room,"Catalogo non leggibile: nessuna pulizia applicata.");goto done;}
+ if(!c.ns&&!c.n&&!c.ni){message(report,room,"Importa gli ZIP prima di preparare il database.");goto done;}
+ uint32_t before=c.n,records=c.ni;
+ if(!automatic_catalog(&c,&policy)||!reconcile_issues(&c)){message(report,room,"Pulizia non completata: catalogo precedente conservato.");goto done;}
+ if(policy.changed||!valid_pack(&c)){
+  if(!save_catalog(dir,&c,&ready)){message(report,room,"Pulizia non salvata: %s",save_error);goto done;}
+ }else for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
+ if(!export_catalog_csv(dir,&c)||!export_database_csv(dir,&c)){message(report,room,"Catalogo pulito e salvato; CSV non aggiornati: riprova la preparazione.");goto done;}
+ message(report,room,"Pulizia: %u persone e %u record esclusi rimossi; %u disponibili. Filtro permanente: nascita dal 01-01-1980.",before>c.n?before-c.n:0,records>c.ni?records-c.ni:0,ready);ok=1;
+done:catalog_free(&c);import_unlock(held);return ok;
+}

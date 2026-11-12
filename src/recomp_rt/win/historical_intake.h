@@ -18,5 +18,6 @@ void historical_intake_reset(void);
 void historical_intake_day(void);
 void historical_intake_new_game(void);
 void historical_intake_loaded(void);
+void historical_intake_loading(int active);
 int historical_intake_regenerating(void);
 #endif

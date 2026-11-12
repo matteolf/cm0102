@@ -545,14 +545,17 @@ static void roster_load_game_body(void)
  * membership until the entire load, including contract tables, has returned. */
 RT_WRAP(0082a9c0, load_game)
 {
+    historical_intake_loading(1);
     rt_club_roster_reset();
     rt_club_roster_freeze(1);
     roster_load_game_body();
+    fprintf(stderr,"recomp: load native returned: result=%u unwind=%d; releasing roster cache\n",cpu.eax,rt_unwinding);
     rt_club_roster_freeze(0);
     rt_club_roster_reset();
-    /* Intake can grow an already full roster. It must run after the fixed
-     * cache used during load has been unfrozen and discarded. */
+    /* Repair restored references after roster caches are released. Loading
+     * must never insert people; the first actual date advance resumes intake. */
     if (!rt_unwinding && cpu.eax) historical_intake_loaded();
+    historical_intake_loading(0);
 }
 
 void o_00828110(void);

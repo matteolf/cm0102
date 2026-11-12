@@ -14,10 +14,11 @@
 #include "season_change.h"
 #include "win.h"
 #include "../host.h"
+#include "../rt_host.h"
 #include <stdlib.h>
 
 #define ROW 432u
-#define LIMIT 400000u
+#define LIMIT PLAYER_IMPORT_MAX_PLAYERS
 #define STAFF 0xae23bcu
 #define STAFF_N 0xae2364u
 #define PLAYER 0xae23c4u
@@ -31,6 +32,8 @@ typedef struct {Key *rows;size_t mask;} Map;
 static uint8_t *pack;
 static uint32_t count,player_end,staff_cursor,generation;
 static int attempted,regenerating,last_year,last_day=-1,preparing_data;
+static int deferred_year,deferred_start,deferred_days,loading;
+void historical_intake_loading(int active){loading=active!=0;}
 static Map present,names[3],clubs,nations;
 
 static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
@@ -82,6 +85,7 @@ static int map_put(Map *m,const char *key,uint32_t value)
 }
 static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_t i=hash(key)&m->mask;while(m->rows[i].key){if(!strcmp(m->rows[i].key,key))return m->rows[i].value;i=(i+1)&m->mask;}return 0;}
 static int string_at(uint32_t p){return p && p < 0xef000000u-51u && memchr(g_mem+p,0,51)!=NULL;}
+static int free_agent(const uint8_t *r){return r[430]=='F'&&r[431]=='A';}
 static int load_pack(void)
 {
  if(attempted)return pack!=NULL;
@@ -100,8 +104,12 @@ static int load_pack(void)
  for(uint32_t i=0;i<n;i++){
   uint8_t *r=p+i*ROW;unsigned year=get16(r+188),day=get16(r+190);uint8_t any=0;for(int k=0;k<32;k++)any|=r[k];
   if(!any||year<1901||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(i&&memcmp(r-ROW,r,32)>=0)){free(p);goto bad;}
-  const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=2&&!r[offsets[k]])){free(p);goto bad;}
+  const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=0&&k!=2&&!(free_agent(r)&&(k==3||k==4))&&!r[offsets[k]])){free(p);goto bad;}
  }
+ /* Filter legacy packs too, after validating their entire CRC and layout. */
+ uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(get16(p+i*ROW+188)>=PLAYER_IMPORT_MIN_BIRTH_YEAR){if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
+ if(kept<n){uint8_t *smaller=realloc(p,kept?(size_t)kept*ROW:1);if(smaller)p=smaller;}
+ n=kept;
  fclose(f);pack=p;count=n;fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
 bad:fclose(f);fprintf(stderr,"recomp: historical intake: rejected damaged player pack %s\n",path);return 0;
 }
@@ -175,7 +183,7 @@ void historical_intake_after_load(void)
 void historical_intake_reset(void)
 {
  map_free(&present);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
- staff_cursor=0;last_year=0;last_day=-1;regenerating=0;
+ staff_cursor=0;last_year=0;last_day=-1;regenerating=0;deferred_year=deferred_days=0;
  /* The immutable pack and allocation proof survive create_game's reset. */
 }
 int historical_intake_reload(void)
@@ -229,8 +237,8 @@ static int build_maps(void)
   for(uint32_t i=0;i<n;i++){uint32_t p=base+i*60;if(!string_at(p))return 0;if(*win_str(p)&&!map_get(names+k,win_str(p))&&!map_put(names+k,win_str(p),p))return 0;}
  }
  char key[416];for(uint32_t i=0;i<ns;i++){
-  uint32_t s=staff+i*110,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8);if(!string_at(a)||!string_at(b)||!*win_str(a)||!*win_str(b))continue;
-  pair_key(key,win_str(a),win_str(b));if(!map_put(&present,key,i+1))return 0;
+  uint32_t s=staff+i*110,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8);if((a&&!string_at(a))||!string_at(b)||!*win_str(b))continue;
+  pair_key(key,a?win_str(a):"",win_str(b));if(!map_put(&present,key,i+1))return 0;
  }
  uint32_t nat=rd32(g_mem,0xae23a8u);if(!nat&&nn)return 0;
  for(uint32_t i=0;i<nn;i++){uint32_t p=nat+i*290;if(!string_at(p+4))return 0;normalize(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return 0;}
@@ -244,6 +252,26 @@ static int build_maps(void)
 }
 static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
 {Cpu saved=cpu;cpu.ecx=self;uint32_t result=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return result;}
+/* Original 0x8b3c50 allocates six training bytes per PLAYER_N, without spare
+ * rows. Native profile/training updates index this allocation by player ID. */
+static int training_reserve(uint32_t needed)
+{
+ uint32_t manager=rd32(g_mem,0xde1f44u);
+ if(!manager)return 1; /* new-game intake may precede training construction */
+ uint32_t table=rd32(g_mem,manager+0x651d);
+ if(!table)return 1;
+ uint32_t bytes=rt_block_size(table);
+ if(needed>1000000u || bytes%6u){fprintf(stderr,"recomp: training reference capacity invalid: needed=%u bytes=%u table=%#x manager=%#x\n",needed,bytes,table,manager);return 0;}
+ if(bytes/6u>=needed)return 1;
+ uint32_t total=(needed+1023u)&~1023u,grown=rt_realloc(table,total*6u,0);
+ if(!grown)return 0;
+ memset(g_mem+grown+bytes,0,total*6u-bytes);
+ uint32_t players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N);
+ for(uint32_t i=bytes/6u;i<needed;i++)g_mem[grown+i*6u]=(i<pn && g_mem[players+i*70u+0xf]>=15)?6:1;
+ wr32(g_mem,manager+0x651d,grown);
+ fprintf(stderr,"recomp: training references expanded: %u -> %u players\n",bytes/6u,total);
+ return 1;
+}
 /* PlayerStats keeps one 39-byte reference row per player, separately from the
  * reserved 70-byte player table. Original allocation/initialization:
  * 0x7bffde..0x7c00d3. Regeneration 0x7abbf9 already accesses this table.
@@ -332,13 +360,13 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
 {
  uint32_t first=map_get(names,(char *)r+32),last=map_get(names+1,(char *)r+84),common=r[136]?map_get(names+2,(char *)r+136):0;
  uint32_t self=rd32(g_mem,REGEN),states=rd32(g_mem,STATES),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N),staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N);
- if(!first||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=player_end||sn<16)return 0;
+ if((r[32]&&!first)||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=player_end||sn<16)return 0;
  uint32_t s=0,id=0;for(;staff_cursor<sn-16;staff_cursor++){
   uint32_t at=staff+staff_cursor*110;
   if(g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==staff_cursor){s=at;id=staff_cursor++;break;}
  }
  if(!s)return 0;
- if(!stats_reserve(pn+1)){staff_cursor=id;return 0;}
+ if(!stats_reserve(pn+1)||!training_reserve(pn+1)){staff_cursor=id;return 0;}
  uint32_t pdata=players+pn*70,state=states+id*79;uint8_t old_staff[110],old_state[79],old_player[70];
  memcpy(old_staff,g_mem+s,110);memcpy(old_state,g_mem+state,79);memcpy(old_player,g_mem+pdata,70);
  uint32_t private_pool=rt_alloc(16);if(!private_pool){staff_cursor=id;return 0;}
@@ -353,6 +381,10 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   * so a zero-initialized dormant row cannot refer to another person's row 0. */
  wr32(g_mem,state,UINT32_MAX);wr32(g_mem,state+4,UINT32_MAX);
  g_mem[state+0xb]=(uint8_t)((g_mem[state+0xb]&~0x80u)|0x30u);
+ /* Native cleanup in 0x7abac0 queries the old nation before initializing
+  * the replacement. A fresh dormant row has none: supply the verified nation
+  * before cleanup can call database_get_national_team with NULL. */
+ wr32(g_mem,s+0x1a,nation);
  regenerating=1;call(0x7abac0u,self,1,&s);regenerating=0;
  wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);
  if(rt_unwinding)return 0;
@@ -365,12 +397,23 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  int scale=age>=20?100:25+(age-12)*75/8;
  int scaled_ca=ca*scale/100;if(scaled_ca<1)scaled_ca=1;
  historical_attributes_prepare(g_mem+pdata,r+352,resolved,scaled_ca);wr32(g_mem,pdata,pn);
+ {uint32_t tm=rd32(g_mem,0xde1f44u),tr=tm?rd32(g_mem,tm+0x651d):0;
+  if(tr){memset(g_mem+tr+pn*6u,0,6);g_mem[tr+pn*6u]=g_mem[pdata+0xf]>=15?6:1;}}
  wr16(g_mem,pdata+5,(unsigned)(ca*scale/100)>0?(unsigned)(ca*scale/100):1);wr16(g_mem,pdata+7,pa);
  for(int off=9;off<=13;off+=2){int rep=(int16_t)rd16(g_mem,pdata+off);if(rep<1)rep=1;if(rep>10000)rep=10000;rep=rep*scale/100;wr16(g_mem,pdata+off,rep?rep:1);}
  wr32(g_mem,s+4,first);wr32(g_mem,s+8,last);wr32(g_mem,s+12,common);date_set(s+16,get16(r+188),birth_day);
  for(unsigned i=0;i<8;i++)if(r[422+i]>=1&&r[422+i]<=20)g_mem[s+0x56+i]=r[422+i];
  wr16(g_mem,s+0x18,age);wr32(g_mem,s+0x1a,nation);wr32(g_mem,s+0x1e,0);g_mem[s+0x3d]=11;g_mem[s+0x6d]=0;
  call(0x538ec0u,0,1,&s);if(rt_unwinding)return 0;call(0x538bc0u,0,1,&s);if(rt_unwinding)return 0;
+ if(free_agent(r)){
+  /* Native regeneration had its random placement disabled. A free agent must
+   * retain absent contract indexes, no squad and no synthetic club history. */
+  uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return 0;
+  if(rd32(g_mem,s+0x39)||contract){fprintf(stderr,"recomp: historical intake: free agent %u has unexpected employment\n",id);return 0;}
+  wr32(g_mem,state,UINT32_MAX);wr32(g_mem,state+4,UINT32_MAX);date_set(s+0x46,1900,0);
+  if(!intake_ledger_record(r,id))rt_fatal("historical intake: cannot record free agent");
+  return 1;
+ }
  /* No random club placement is suppressed now: request this exact parent club. */
  uint32_t args[]={s,club};uint32_t result=call(0x7a6f10u,self,2,args);if(rt_unwinding)return 0;
  uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return 0;
@@ -379,8 +422,19 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
    * report a failed placement. Name matching prevents another person next year. */
   if(contract||rd32(g_mem,s+0x39)){fprintf(stderr,"recomp: historical intake: incomplete placement of staff %u\n",id);return 0;}goto rollback;
  }
+ /* STAFF_CONTRACT expiry is Date +0x2d (0x85fa00 / 0x85e954),
+  * type 2 is the fixed-term contract generated at 0x85ed7f..0x85ed95. */
+ int contract_year=rd16(g_mem,DATE+2),contract_day=(int16_t)rd16(g_mem,DATE),cm,cd;
+ month_day(contract_year,contract_day,&cm,&cd);
+ if(cd>month_days(contract_year+2,cm))cd=month_days(contract_year+2,cm);
+ date_set(contract+0x25,contract_year,contract_day);
+ date_set(contract+0x2d,contract_year+2,doy(contract_year+2,cm,cd));
+ memcpy(g_mem+s+0x46,g_mem+contract+0x2d,8);
+ g_mem[contract+0x35]=(uint8_t)((g_mem[contract+0x35]&0xc0u)|2u);
  stats_club_record(pdata);if(rt_unwinding)return 0;
- if(!club_team_move(rd32(g_mem,club),id,youth_team_for_club(club,age),age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
+ unsigned team=youth_team_for_club(club,age);
+ if(team==CLUB_RESERVES){uint32_t args[]={club};if(!call(0x542740u,0,1,args))team=CLUB_FIRST;if(rt_unwinding)return 0;}
+ if(!club_team_move(rd32(g_mem,club),id,team,age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
  return 1;
 rollback:
  memcpy(g_mem+s,old_staff,110);memcpy(g_mem+state,old_state,79);memcpy(g_mem+pdata,old_player,70);wr32(g_mem,PLAYER_N,pn);staff_cursor=id;return 0;
@@ -418,37 +472,78 @@ static void restore_live_players(uint8_t *copy,uint32_t pn,uint32_t sn)
 }
 static void intake(int initial)
 {
- if(rt_unwinding||season_change_is_creating()||!season_game_on()||!load_pack()||!count)return;
+ if(loading||rt_unwinding||season_change_is_creating()||!season_game_on())return;
  int year=rd16(g_mem,DATE+2),day=(int16_t)rd16(g_mem,DATE),july=doy(year,7,1);
- if(year<1901||day<0||day>=365+leap(year)||(!initial&&day!=july)||(initial&&day<july)||(year==last_year&&day==last_day))return;
+ if(year<1901||year>9987||day<0||day>=365+leap(year)||(year==last_year&&day==last_day))return;
+ if(!load_pack()||!count)return;
+ int window_start=0,window_days=31;
+ if(initial){if(day<july)return;}
+ else if(day>=doy(year,6,1)&&day<july){window_start=doy(year,6,1);window_days=30;}
+ else if(day>=31){
+  if(year!=deferred_year||!deferred_days)return;
+  window_start=deferred_start;window_days=deferred_days;
+ }
+ int eligible_day=day;
+ if(!initial&&eligible_day>window_start+window_days-1)eligible_day=window_start+window_days-1;
+ deferred_year=deferred_days=0;
+ /* Every January and June starts afresh over the immutable full catalogue.
+  * Due buckets are cumulative: birthdays, failed placements and mid-window
+  * loads are retried. Only successful acknowledgements live in the save ledger.
+  * No cursor or unpersisted queue can strand a player after saving/restarting. */
+ if(!initial){
+  int any=0;
+  for(uint32_t i=0;i<count&&!any;i++){
+   const uint8_t *r=pack+i*ROW;int bd;
+   if(get32(r)%(uint32_t)window_days>(uint32_t)(day-window_start)||intake_ledger_find(r,NULL))continue;
+   if(born_age(r,year,eligible_day,&bd)>=12)any=1;
+  }
+  if(!any){last_year=year;last_day=day;return;}
+ }
  last_year=year;last_day=day;staff_cursor=0;
  if(!build_maps()){fprintf(stderr,"recomp: historical intake: cannot index loaded world\n");return;}
  uint32_t live_pn=rd32(g_mem,PLAYER_N),live_sn=rd32(g_mem,STAFF_N);
  uint8_t *live_values=preserve_live_players(live_pn,live_sn);
  uint32_t added=0,existing=0,waiting=0,failed=0,ambiguous=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
-  const uint8_t *r=pack+i*ROW;if(intake_ledger_find(r,NULL))continue;
+  const uint8_t *r=pack+i*ROW;
+  if(!initial&&get32(r)%(uint32_t)window_days>(uint32_t)(day-window_start))continue;
+  if(intake_ledger_find(r,NULL))continue;
   char key[416];pair_key(key,(char *)r+32,(char *)r+84);uint32_t found=map_get(&present,key);
   if(found){if(found==UINT32_MAX)ambiguous++;else{intake_ledger_record(r,found-1);existing++;}continue;}
   int birth_day,age=born_age(r,year,day,&birth_day);int admission_day;
-  if(born_age(r,year,july,&admission_day)<12){waiting++;continue;}
-  pair_key(key,(char *)r+196,(char *)r+248);uint32_t club=map_get(&clubs,key);normalize(key,(char *)r+300);uint32_t nation=map_get(&nations,key);
-  if(!club||club==UINT32_MAX||!nation||nation==UINT32_MAX){failed++;continue;}
+  if(born_age(r,year,initial?july:eligible_day,&admission_day)<12){waiting++;continue;}
+  pair_key(key,(char *)r+196,(char *)r+248);uint32_t club=free_agent(r)?0:map_get(&clubs,key);normalize(key,(char *)r+300);uint32_t nation=map_get(&nations,key);
+  if((!free_agent(r)&&(!club||club==UINT32_MAX))||!nation||nation==UINT32_MAX){failed++;continue;}
   if(get32(r+192)&1u)age=year-(int)get16(r+188); /* oldest possible age for strict category caps */
   if(insert_player(r,club,nation,age,birth_day)){
    uint32_t id;intake_ledger_find(r,&id);pair_key(key,(char *)r+32,(char *)r+84);if(!map_put(&present,key,id+1))rt_fatal("historical intake: no identity memory");added++;
   }else failed++;
  }
  restore_live_players(live_values,live_pn,live_sn);
- fprintf(stderr,"recomp: historical intake %d: %u inserted, %u already present, %u below 12, %u unresolved (%u ambiguous existing names)\n",year,added,existing,waiting,failed+ambiguous,ambiguous);
+ fprintf(stderr,"recomp: historical intake %d day %d: %u inserted, %u already present, %u below 12, %u unresolved (%u ambiguous existing names)\n",year,day+1,added,existing,waiting,failed+ambiguous,ambiguous);
 }
 void historical_intake_day(void){intake(0);}
 void historical_intake_new_game(void){player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;intake(1);if(!rt_unwinding)rt_attribute_audit("after-historical-intake");}
-void historical_intake_loaded(void){stats_repair_loaded();if(rt_unwinding)return;player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;historical_intake_day();}
+void historical_intake_loaded(void)
+{
+ /* Loading is restoration, never an intake event. Suppress all ticks on the
+  * restored date; the next real day catches up cumulatively, even Feb 1/Jul 1. */
+ last_year=rd16(g_mem,DATE+2);last_day=(int16_t)rd16(g_mem,DATE);
+ deferred_year=deferred_days=0;
+ if(last_day>=0&&last_day<31){deferred_year=last_year;deferred_start=0;deferred_days=31;}
+ else if(last_day>=doy(last_year,6,1)&&last_day<doy(last_year,7,1)){deferred_year=last_year;deferred_start=doy(last_year,6,1);deferred_days=30;}
+ fprintf(stderr,"recomp: load restore: statistics BEGIN; players=%u staff=%u date=%d/%d; intake suppressed\n",rd32(g_mem,PLAYER_N),rd32(g_mem,STAFF_N),last_year,last_day);
+ stats_repair_loaded();if(rt_unwinding)return;
+ fprintf(stderr,"recomp: load restore: statistics OK; training BEGIN\n");
+ if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
+ player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
+ fprintf(stderr,"recomp: load restore: training OK; no intake executed\n");
+}
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
 {
- if(!load_pack() || !count){snprintf(report,room,"Nessun catalogo importato da preparare. Importa gli ZIP prima.");return 0;}
+ if(!load_pack()){snprintf(report,room,"Nessun catalogo importato da preparare. Importa gli ZIP prima.");return 0;}
+ if(!count){snprintf(report,room,"Database preparato: 0 giocatori idonei dopo il filtro 01-01-1980.");return 1;}
  HistoricalNameRequest *r=calloc(count,sizeof *r);
  if(!r){snprintf(report,room,"Memoria insufficiente per la preparazione.");return 0;}
  for(uint32_t i=0;i<count;i++){uint8_t *p=pack+i*ROW;r[i]=(HistoricalNameRequest){(char *)p+32,(char *)p+84,(char *)p+136};}

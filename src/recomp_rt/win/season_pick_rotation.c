@@ -91,8 +91,9 @@ void o_005acbe0(void);
 
 RT_WRAP(005acbe0, pick_rotation_next)
 {
-    uint32_t ret = rd32(g_mem, cpu.esp), self = no_rotation_pick;
+    uint32_t ret = rd32(g_mem, cpu.esp), self = no_rotation_pick,list=rt_arg(5);
     o_005acbe0();
+    if(!rt_unwinding){extern void starter_fixture_list(uint32_t);starter_fixture_list(list);}
     if (rt_unwinding || !self || ret != NEXT_SEARCH_RET || !(cpu.eax & 0xffff)) return;
     uint32_t fixture = rd32(g_mem, self + 0x37), club = rd32(g_mem, self + 0x2f), rec = rd32(g_mem, fixture + 0x14);
     fprintf(stderr, "recomp: pick rotation: %.30s keeps its players for the %.30s match on day %d of %d: %d players can "

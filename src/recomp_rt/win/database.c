@@ -160,7 +160,8 @@ RT_WRAP(00803f30, heading)
         }
         wr32(g_mem, cpu.esp + 4 + 4 * 2, title);
     }
-    wr32(g_mem,cpu.esp+12,youth_club_heading(rt_arg(2)));
+    extern uint32_t player_actions_heading(uint32_t);
+    wr32(g_mem,cpu.esp+12,player_actions_heading(youth_club_heading(rt_arg(2))));
     o_00803f30();
 }
 

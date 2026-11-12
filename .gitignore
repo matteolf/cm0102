@@ -19,3 +19,6 @@ build-*/
 
 # Claude workflow files (skills, hooks, settings) live outside the repo.
 .claude/
+
+# Local build tools and verification scratch.
+work/

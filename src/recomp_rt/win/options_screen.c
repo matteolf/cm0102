@@ -148,6 +148,8 @@ static const Row rows[] = {
     {3, OPT_STARTER_NO_UNPROTECTED, ROW_SWITCH, "No unprotected contracts", "Applies at the next start"},
     {3, OPT_STARTER_LOAD_ALL, ROW_SWITCH, "Load all players", "New games only\nNot full player search"},
     {3, OPT_STARTER_NO_WORK_PERMITS, ROW_SWITCH, "No work permits", "Foreign-player rules\nremain separate"},
+    {3, OPT_STARTER_MANAGE_ANY_TEAM, ROW_SWITCH, "Manage any team", "Includes background leagues"},
+    {3, OPT_STARTER_FIVE_SUBS, ROW_SWITCH, "9 on bench / 5 changes", "Upcoming fixtures"},
     {4, OPT_DEBUG_MODE, ROW_SWITCH, "Debug mode", "Show/hide log console\nApplies immediately"},
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
@@ -265,7 +267,7 @@ static void fit_front(const char *s, int width, char *out, size_t room)
 
 /* The folder of the saved games: the folder of the next start when the player chose another one in this run, else
  * the folder in use. */
-static const char *shown_folder(void) { return picked[0] ? picked : win_save_folder(); }
+static const char *shown_folder(void) { const char *actual=win_last_save_folder();return picked[0]?picked:actual?actual:win_save_folder(); }
 
 /* The whole path of that folder in code page 1252, as the system writes it: "\" between the parts on Windows. */
 static void folder_text(char *out, size_t room)
@@ -279,7 +281,7 @@ static void folder_text(char *out, size_t room)
 /* Opens the save folder in the file manager. 1 when the file manager started. */
 static int open_save_folder(const char *dir)
 {
-    int ok = host_open_folder(dir);
+    int ok = picked[0]?host_open_folder(dir):win_open_save_locations();
     fprintf(stderr, "recomp: open folder %s: %s\n", dir, ok ? "started" : "failed");
     return ok;
 }
@@ -398,6 +400,7 @@ static void options_build(void)
     int y = 176;
     int row_height = tab == 1 ? 28 : 32;
     int row_step = tab == 1 ? 31 : 35;
+    if(tab==3){row_height=25;row_step=28;} /* eleven Starter Kit rows above Close */
     for (int i = 0; i < ROW_COUNT; i++) {
         if (rows[i].tab != tab) continue;
         build_row(&rows[i], i, y, y + row_height, green, light);
@@ -533,8 +536,8 @@ RT_WRAP(0058f7c0, file_dialog_build)
     o_0058f7c0();
     if (rt_unwinding || !is_load_dialog()) return;
     Cpu saved = cpu;
-    int a = area(190, 517, 360, 547, 1, NULL, 1, 0);
-    win_put_str(BUTTON_TEXT_BUFFER, "Open folder", 0x40);
+    int a = area(190, 517, 390, 547, 1, NULL, 1, 0);
+    win_put_str(BUTTON_TEXT_BUFFER, "Cartelle salvataggi", 0x40);
     uint32_t b[11] = {(uint32_t)a, 0, 0, 0x30, colour16(BUTTON_COLOUR), 0xc, 3, colour16(BUTTON_TEXT),
                       BUTTON_TEXT_BUFFER, LOAD_OPEN_ID, 0};
     call_this(CELL_BUTTON, SCREENS, 11, b);
@@ -549,7 +552,7 @@ RT_WRAP(0058ff80, file_dialog_input)
     if (w >= 0 && w < 1200 && rd16(g_mem, display() + WIDGETS + 8 + (uint32_t)w * WIDGET_SIZE) == LOAD_OPEN_ID) {
         if (win_press_count() != load_handled_press) {     /* a held button repeats: one press, one window */
             load_handled_press = win_press_count();
-            open_save_folder(win_save_folder());
+            win_open_save_locations();
         }
         rt_ret_cdecl(0);
         return;

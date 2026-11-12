@@ -35,6 +35,7 @@
  * See docs/research/2026-10-14-columns-and-colours-inventory.md. */
 #include "win.h"
 #include "options.h"
+#include "attribute_trends.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -461,6 +462,7 @@ RT_WRAP(00804100, label_create)
 {
     groups_label_before();
     uint32_t ret = rd32(g_mem, cpu.esp);
+    int trend_value=ret==rt_site_profile_value && rt_arg(8) && attribute_colour(win_str(rt_arg(8)));
     if ((ret == rt_site_profile_value || ret == rt_site_squad_attribute) && options_bool(OPT_ATTRIBUTE_COLOURS)) {
         uint32_t text = rt_arg(8);
         uint32_t colour = text ? attribute_colour(win_str(text)) : 0;
@@ -478,4 +480,6 @@ RT_WRAP(00804100, label_create)
     if (ret == rt_site_profile_value && getenv("RECOMP_COLOUR_LOG") && rt_arg(8))
         fprintf(stderr, "recomp: profile value \"%s\" colour %#x\n", win_str(rt_arg(8)), rt_arg(7) & 0xffff);
     o_00804100();
+    if(!rt_unwinding && trend_value)attribute_trends_label(cpu.eax&0xffffu);
+    else if(ret==rt_site_profile_value)attribute_trends_select(0);
 }

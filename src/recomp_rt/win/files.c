@@ -14,6 +14,9 @@
  * it is opened for update). A folder is created in U. A delete or rename acts on U only. A file search
  * lists U and H, U winning on equal names. A path outside the game folder maps to U/_outside/<path>.
  *
+ * Explicit .sav paths outside the game folder use their physical destination;
+ * legacy _outside copies are recovered there without replacing other saves.
+ *
  * Saved games: when the option save_folder names a folder, a file *.sav in the game folder maps to that
  * folder (save_dir) and not to U, and a search of the game folder lists the *.sav files of that folder
  * only. The game writes temp_save_file.sav and renames it to the name of the player, so both stay in
@@ -120,6 +123,28 @@ const char *win_save_folder(void)
     return d ? d : win_user_dir;
 }
 
+/* The original file dialog shows a union of physical directories. Explorer
+ * cannot display that union. Open the primary write directory and any legacy
+ * installation directory contributing saves, using the same physical paths. */
+static char actual_save_path[2048];
+const char *win_last_save_folder(void)
+{
+ static char folder[2048];if(!actual_save_path[0])return NULL;
+ snprintf(folder,sizeof folder,"%s",actual_save_path);char *end=strrchr(folder,'/');if(!end)return NULL;*end=0;return folder;
+}
+int win_open_save_locations(void)
+{
+ if(actual_save_path[0]){char folder[2048];snprintf(folder,sizeof folder,"%s",actual_save_path);char *end=strrchr(folder,'/');if(end){*end=0;fprintf(stderr,"recomp: opening actual save folder: %s\n",folder);return host_open_folder(folder);}}
+ const char *primary=win_save_folder();int ok=host_open_folder(primary);
+ if(!save_dir()&&strcmp(primary,win_game_dir)){
+  HostDir *d=host_opendir(win_game_dir);int legacy=0;
+  if(d){const char *n;while((n=host_readdir(d))){size_t len=strlen(n);if(len>4&&!strcasecmp(n+len-4,".sav")){legacy=1;break;}}host_closedir(d);}
+  if(legacy)ok=host_open_folder(win_game_dir)&&ok;
+ }
+ fprintf(stderr,"recomp: physical save folder: %s; legacy source: %s\n",primary,win_game_dir);
+ return ok;
+}
+
 static int has_sav_ending(const char *name)
 {
     size_t n = strlen(name);
@@ -214,8 +239,9 @@ static int temp_save_beside(const char *u)
 static int save_backup(const char *h, const char *u, int copy)
 {
     size_t gl = strlen(win_game_dir);
-    if (!options_bool(OPT_SAVE_BACKUPS) || !in_game_dir(h, gl)) return 0;
-    const char *rel = h + gl;
+    if (!options_bool(OPT_SAVE_BACKUPS)) return 0;
+    const char *rel = in_game_dir(h,gl)?h+gl:strrchr(h,'/');
+    if(!rel)return 0;
     if (rel[0] != '/' || strchr(rel + 1, '/') || !has_sav_ending(rel + 1)) return 0;
     if (!strcasecmp(rel + 1, "temp_save_file.sav") || !exists(u) || is_dir(u)) return 0;
     const char *slash = strrchr(u, '/');
@@ -452,9 +478,15 @@ static void intro_logo_swap(char *h, size_t room)
 }
 
 /* Both host forms of a Windows path: H in the game folder, U in the user folder. */
+#include "files_visible_saves.inc"
+
 static int win_paths(const char *name, char *h, char *u, size_t room)
 {
     if (!win_host_path(name, h, room) || !user_form(h, u, room)) return 0;
+    if(has_sav_ending(h)&&!in_game_dir(h,strlen(win_game_dir))){
+        if(!visible_external_save(h,u,room))return 0;
+        snprintf(h,room,"%s",u); /* one physical path for reads, writes and rename checks */
+    }
     data_dir_swap(h, room);
     intro_logo_swap(h, room);
     return 1;
@@ -469,6 +501,7 @@ int win_existing_file(const char *name, char *out, size_t room)
     const char *p = exists(u) ? u : exists(h) ? h : NULL;
     if (!p || is_dir(p) || strlen(p) >= room) return 0;
     snprintf(out, room, "%s", p);
+    remember_visible_save(p);
     return 1;
 }
 
@@ -656,6 +689,7 @@ RT_IMPORT(CreateFileA)
         rt_ret_stdcall(INVALID_HANDLE, 7);
         return;
     }
+    remember_visible_save(target);
     for (uint32_t i = 0; i < MAX_FILES; i++) {
         if (!fd_used[i]) {
             fd_used[i] = 1;
@@ -932,6 +966,7 @@ RT_IMPORT(MoveFileA)
         win_error_from_errno();
         ok = 0;
     }
+    if(ok)remember_visible_save(tu);
     WIN_TRACE("MoveFileA(%s, %s) = %d\n", win_str(rt_arg(0)), win_str(rt_arg(1)), ok);
     rt_ret_stdcall((uint32_t)ok, 2);
 }
@@ -1130,6 +1165,9 @@ static void find_add_dir(Find *f, const char *host, const char *mask, int is_roo
     while ((name = host_readdir(d))) {
         if (is_root && (!strcmp(name, ".") || !strcmp(name, ".."))) continue;
         if (!wild_match(mask, name)) continue;
+        if(has_sav_ending(name)&&!strncmp(host,win_user_dir,strlen(win_user_dir))&&strstr(host+strlen(win_user_dir),"/_outside/")){
+            char migrated[2400];snprintf(migrated,sizeof migrated,"%s/%s.visible",host,name);if(exists(migrated))continue;
+        }
         if (find_hidden && find_hidden(name)) continue;
         if ((sav == SAV_SKIP && has_sav_ending(name)) || (sav == SAV_ONLY && !has_sav_ending(name))) continue;
         int dup = 0;
@@ -1163,6 +1201,7 @@ RT_IMPORT(FindFirstFileA)
         rt_ret_stdcall(INVALID_HANDLE, 2);
         return;
     }
+    recover_visible_folder(h,u);
     f->used = 1;
     int is_root = strlen(dirpart) <= 3;
     const char *sd = save_dir();
@@ -1213,6 +1252,7 @@ int win_list_files(const char *folder, const char *mask, void (*each)(const char
 {
     char h[2048], u[2048];
     if (!win_paths(folder, h, u, sizeof h)) return -1;
+    recover_visible_folder(h,u);
     Find f;
     memset(&f, 0, sizeof f);
     find_add_dir(&f, u, mask, 0, SAV_ALL);      /* as FindFirstFileA: the user folder first */

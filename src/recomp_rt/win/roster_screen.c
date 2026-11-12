@@ -206,7 +206,7 @@ RT_WRAP(004841d0, dynamic_club_squad_list)
     tc(0x90d4f0u, rd32(g_mem, 0xde2f70u), 1, one);
     if (rt_unwinding) return;
 
-    if(!category)category=a.team?CLUB_FIRST:CLUB_RESERVES;
+    if(!category)category=a.team?CLUB_RESERVES:CLUB_FIRST;
     if (!data || capacity > (UINT32_MAX - 4) / 4) rt_fatal("roster screen: invalid vector size");
     uint32_t vector = rt_alloc((capacity + 1) * 4), count = 0;
     for (uint32_t i = 0; i < capacity; i++) {

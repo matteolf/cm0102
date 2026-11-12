@@ -135,7 +135,9 @@ void youth_club_open(uint32_t club,unsigned team)
     if(!club||team>=CLUB_TEAMS||!youth_category_enabled(team)||(team>=CLUB_U20&&!youth_club_playable(club)))return;
     uint32_t old=opening_club;unsigned old_team=opening_team;
     opening_club=team>=CLUB_U20?club:0;opening_team=team;
-    uint32_t args[]={club,team==CLUB_RESERVES?0u:1u,0,0,0};
+    /* open_club_squad_screen's second argument is reserves: 0 first, 1 reserves.
+     * Under screens reuse its reserves view under their isolated context. */
+    uint32_t args[]={club,team==CLUB_FIRST?0u:1u,0,0,0};
     invoke(0x453d60u,5,args);opening_club=old;opening_team=old_team;
 }
 uint32_t youth_club_heading(uint32_t original)

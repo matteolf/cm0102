@@ -20,6 +20,8 @@ static uint32_t widget(unsigned i){return D+0xba95eu+8+i*0x18c;}
 static uint32_t area(unsigned i){return D+4+i*0xbf1;}
 uint32_t rt_host_fn(const char *name,RtFn f){assert(!strcmp(name,"player_actions_open"));hook=f;return 0x63000000;}
 uint32_t win_press_count(void){return press;}
+void attribute_trends_begin(uint32_t p){(void)p;}
+uint32_t rt_alloc_zero(uint32_t n){uint32_t p=heap;heap+=n;memset(g_mem+p,0,n);return p;}
 uint32_t rt_alloc_str(const char *s){uint32_t p=heap;strcpy(win_str(p),s);heap+=(uint32_t)strlen(s)+1;return p;}
 int player_is_visible(uint32_t p){return p==PERSON;}
 int options_enum(OptionId id){assert(id==OPT_YOUTH_TEAMS);return categories;}
@@ -52,6 +54,8 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
 {
  if(fn==0x7ff010){assert(n==1);return slots[a[0]];}
  if(fn==0x8702a0){assert(n==5&&a[0]==PERSON);wr32(g_mem,S+0x7e2+rd16(g_mem,S+0x382a)*0x300,NODE);slots[0]=PERSON;return 1;}
+ if(fn==0x53dba0){strcpy(win_str(a[1]),"Test Player");return a[1];}
+ if(fn==0x542100){strcpy(win_str(a[2]),"Milan");return a[2];}
  if(fn==0x600c90){assert(n==3&&a[0]==CLUB);return owner;}
  if(fn==0x55f990){assert(n==18);assert(items<32);item_ids[items]=a[15];item_data[items++]=a[16];return 8;}
  if(fn==0x55fba0){assert(n==11&&a[8]==0x130&&a[10]==(full_menu?7:8));wr32(g_mem,area(2)+0x18,0x130);return 2;}
@@ -73,6 +77,15 @@ static void open(void)
  uint32_t draw[]={UINT32_MAX,UINT32_MAX,UINT32_MAX,UINT32_MAX};args(4,draw,0x40000000);f_0055f300();assert(cpu.esp==STACK+20);
 }
 static void input(uint32_t id,uint32_t data){wr16(g_mem,widget(5),(uint16_t)id);wr32(g_mem,widget(5)+0x40,data);uint32_t a[]={5};args(1,a,0x40000000);f_00888260();}
+static uint32_t heading_object;
+void f_004aeaf0(void);
+void o_004aeaf0(void)
+{
+ assert(cpu.ecx==heading_object);
+ const char *h=win_str(rd32(g_mem,heading_object));
+ assert(strstr(h,"Under 18")&&!strstr(h,"Riserve")&&strstr(h,"<29 - squad number>")&&strstr(h,"<Milan - club>"));
+ rt_ret_stdcall(42,8);
+}
 int main(void)
 {
  g_mem=calloc(1,0x1000000);assert(g_mem);prepare(0);
@@ -95,5 +108,29 @@ int main(void)
  prepare(0);owner=0;open();assert(items==2);input(0x7dc9,CLUB_U14);assert(cpu.eax==0xfffffffeu);owner=1;
  prepare(0);playable=0;open();assert(items==5);wr32(g_mem,D,0);uint32_t a[]={UINT32_MAX};args(1,a,0x40000000);f_00888260();assert(cpu.eax==0xfffffffeu);
  prepare(0);playable=1;categories=0;open();assert(items==5);args(0,NULL,0x40000000);f_0088b8a0();assert(leaves==1);
+ prepare(0);slots[0]=PERSON;wr32(g_mem,CLUB,123);wr32(g_mem,0x9eb2dc,4);
+ for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
+  age=t==CLUB_U20?19:t==CLUB_U18?17:t==CLUB_U16?15:13;wr16(g_mem,PERSON+0x18,age);
+  assert(club_team_move(123,7,t,age));args(0,NULL,0x871005);
+  uint32_t h=player_actions_heading(0);assert(strstr(win_str(h),club_team_name(t))&&!strstr(win_str(h),"Riserve"));
+ }
+ /* Exercise the rich heading call sites used by ordinary contracted players,
+  * the path missed by the old plain-heading-only regression. */
+ uint32_t original=rt_alloc_str("<29 - squad number>. <Massimo De Martin - player> ({}<Milan - club>{} Riserve)");
+ const uint32_t sites[]={0x870cde,0x870d37,0x870e29,0x870f67};
+ for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
+  age=t==CLUB_U20?19:t==CLUB_U18?17:t==CLUB_U16?15:13;wr16(g_mem,PERSON+0x18,age);assert(club_team_move(123,7,t,age));
+  for(unsigned j=0;j<4;j++){
+   args(0,NULL,sites[j]);uint32_t h=player_actions_linked_heading(original);
+   assert(h!=original&&strstr(win_str(h),club_team_name(t))&&!strstr(win_str(h),"Riserve"));
+   assert(!strncmp(win_str(h),"<29 - squad number>. <Massimo De Martin - player> ({}<Milan - club>{}",65));
+   assert(strstr(win_str(original),"Riserve"));
+  }
+ }
+ age=17;wr16(g_mem,PERSON+0x18,age);assert(club_team_move(123,7,CLUB_U18,age));
+ heading_object=0x18000;wr32(g_mem,heading_object,original);uint32_t draw_args[8]={0,100,790,0,7,0,3,0};args(8,draw_args,sites[0]);cpu.ecx=heading_object;
+ f_004aeaf0();assert(cpu.eax==42&&cpu.esp==STACK+36&&rd32(g_mem,heading_object)==original&&strstr(win_str(original),"Riserve"));
+ assert(club_team_move(123,7,CLUB_FIRST,age));args(0,NULL,sites[0]);uint32_t first_heading=player_actions_linked_heading(original);assert(strstr(win_str(first_heading),"club>{})")&&!strstr(win_str(first_heading),"Under"));
+ args(0,NULL,0x40000000);assert(player_actions_linked_heading(original)==original);
  free(g_mem);puts("Player Actions: native commands, right-click overlay, explicit squad moves, age/options/ownership, cancellation and network channel passed");
 }
