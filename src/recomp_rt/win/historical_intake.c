@@ -356,6 +356,21 @@ static int born_age(const uint8_t *r,int year,int today,int *birth_day)
  return year-by-(today<doy(year,m,d));
 }
 
+/* After pointer/ID round-trips an absent name can refer to a canonical
+ * empty name-table row. A non-null pointer alone does not establish identity. */
+static int empty_name(uint32_t p,unsigned table)
+{
+ static const uint32_t bases[]={0xae23f0u,0xae23f4u,0xae23f8u},counts[]={0xae2398u,0xae239cu,0xae23a0u};
+ if(!p||p==0xfffffffeu)return 1;
+ uint32_t base=rd32(g_mem,bases[table]),n=rd32(g_mem,counts[table]);
+ return base&&p>=base&&(p-base)%60u==0&&(p-base)/60u<n&&!g_mem[p];
+}
+static int free_staff(uint32_t at,uint32_t id)
+{
+ return g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==id&&
+        empty_name(rd32(g_mem,at+4),0)&&empty_name(rd32(g_mem,at+8),1)&&empty_name(rd32(g_mem,at+12),2);
+}
+
 static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,int birth_day)
 {
  uint32_t first=map_get(names,(char *)r+32),last=map_get(names+1,(char *)r+84),common=r[136]?map_get(names+2,(char *)r+136):0;
@@ -363,11 +378,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  if((r[32]&&!first)||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=player_end||sn<16)return 0;
  uint32_t s=0,id=0;for(;staff_cursor<sn-16;staff_cursor++){
   uint32_t at=staff+staff_cursor*110;
-  /* Inactive people can still own an identity. Only unnamed reserved rows
-   * are free; the native unused-name sentinel is 0xfffffffe. */
-  uint32_t a=rd32(g_mem,at+4),b=rd32(g_mem,at+8),c=rd32(g_mem,at+12);
-  if((!a||a==0xfffffffeu)&&(!b||b==0xfffffffeu)&&(!c||c==0xfffffffeu)&&
-     g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==staff_cursor){s=at;id=staff_cursor++;break;}
+  if(free_staff(at,staff_cursor)){s=at;id=staff_cursor++;break;}
  }
  if(!s)return 0;
  if(!stats_reserve(pn+1)||!training_reserve(pn+1)){staff_cursor=id;return 0;}
@@ -506,6 +517,10 @@ static void intake(int initial)
  last_year=year;last_day=day;staff_cursor=0;
  if(!build_maps()){fprintf(stderr,"recomp: historical intake: cannot index loaded world\n");return;}
  uint32_t live_pn=rd32(g_mem,PLAYER_N),live_sn=rd32(g_mem,STAFF_N);
+ {uint32_t base=rd32(g_mem,STAFF),available=0;
+  for(uint32_t i=0;i+16<live_sn;i++)available+=free_staff(base+i*110u,i);
+  fprintf(stderr,"recomp: historical intake capacity: free_staff=%u players=%u limit=%u\n",available,live_pn,player_end);
+ }
  uint8_t *live_values=preserve_live_players(live_pn,live_sn);
  uint32_t added=0,existing=0,waiting=0,failed=0,ambiguous=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){

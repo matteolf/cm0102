@@ -6,6 +6,8 @@
  * returns an error instead of an exception on a reserved page. */
 #include "../host.h"
 
+#include "../rt.h"
+
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <winioctl.h>
@@ -58,6 +60,8 @@ static int commit(const void *p, size_t n)
     return VirtualAlloc(block + lo, hi - lo, MEM_COMMIT, PAGE_READWRITE) != NULL;
 }
 
+static LONG WINAPI on_unhandled(EXCEPTION_POINTERS *e);
+static LPTOP_LEVEL_EXCEPTION_FILTER previous_exception_filter;
 static LONG CALLBACK on_fault(EXCEPTION_POINTERS *e)
 {
     EXCEPTION_RECORD *r = e->ExceptionRecord;
@@ -76,6 +80,9 @@ void *host_reserve(size_t size)
     block = m;
     block_size = size;
     AddVectoredExceptionHandler(1, on_fault);
+    {LPTOP_LEVEL_EXCEPTION_FILTER old=SetUnhandledExceptionFilter(on_unhandled);
+     if(old!=on_unhandled)previous_exception_filter=old;}
+    {ULONG guarantee=32768;SetThreadStackGuarantee(&guarantee);}
     return m;
 }
 
@@ -557,4 +564,40 @@ int host_compress_file(const char *path,uint64_t *before,uint64_t *after)
  if(low==INVALID_FILE_SIZE&&GetLastError()!=NO_ERROR)goto done;
  if(after)*after=((uint64_t)high<<32)|low;result=1;
 done:CloseHandle(file);return result;
+}
+
+/* Last-chance report uses a fixed stack buffer and raw WriteFile: the CRT
+ * logger may be locked or its heap unusable when Windows calls this filter.
+ * Demand-commit faults handled above never reach this filter. */
+static LONG WINAPI on_unhandled(EXCEPTION_POINTERS *e)
+{
+#ifdef GOLD_DIAGNOSTIC_LOG
+    static volatile LONG reporting;
+    if(!InterlockedExchange(&reporting,1) && diagnostic_file){
+        EXCEPTION_RECORD *r=e->ExceptionRecord;CONTEXT *c=e->ContextRecord;
+        MEMORY_BASIC_INFORMATION mi={0};VirtualQuery(r->ExceptionAddress,&mi,sizeof mi);
+        uintptr_t module=(uintptr_t)mi.AllocationBase;
+        char text[4096];int n=snprintf(text,sizeof text,
+            "\nrecomp: WINDOWS UNHANDLED EXCEPTION code=%08lx address=%p module=%p rva=%llx rip=%llx rsp=%llx thread=%lu\n"
+            "recomp: last synchronized guest CPU eax=%08x ecx=%08x edx=%08x ebx=%08x esp=%08x ebp=%08x esi=%08x edi=%08x\n",
+            (unsigned long)r->ExceptionCode,r->ExceptionAddress,mi.AllocationBase,
+            (unsigned long long)((uintptr_t)r->ExceptionAddress-module),(unsigned long long)c->Rip,(unsigned long long)c->Rsp,
+            (unsigned long)GetCurrentThreadId(),cpu.eax,cpu.ecx,cpu.edx,cpu.ebx,cpu.esp,cpu.ebp,cpu.esi,cpu.edi);
+        if(n<0)n=0;
+        if(r->NumberParameters>=2 && n<(int)sizeof text-150)
+            n+=snprintf(text+n,sizeof text-(size_t)n,"recomp: exception operation=%llu fault_address=%llx\n",
+                (unsigned long long)r->ExceptionInformation[0],(unsigned long long)r->ExceptionInformation[1]);
+        uint32_t stack[32];SIZE_T got=0;
+        if(block && (uint64_t)cpu.esp+sizeof stack<=block_size &&
+           ReadProcessMemory(GetCurrentProcess(),block+cpu.esp,stack,sizeof stack,&got) && got==sizeof stack){
+            n+=snprintf(text+n,sizeof text-(size_t)n,"recomp: guest stack:");
+            for(unsigned i=0;i<32 && n<(int)sizeof text-16;i++)
+                n+=snprintf(text+n,sizeof text-(size_t)n," %08x",stack[i]);
+            n+=snprintf(text+n,sizeof text-(size_t)n,"\n");
+        }
+        HANDLE h=(HANDLE)_get_osfhandle(_fileno(diagnostic_file));DWORD written;
+        if(h!=INVALID_HANDLE_VALUE){WriteFile(h,text,(DWORD)n,&written,NULL);FlushFileBuffers(h);}
+    }
+#endif
+    return previous_exception_filter?previous_exception_filter(e):EXCEPTION_CONTINUE_SEARCH;
 }

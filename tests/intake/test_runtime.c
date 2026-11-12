@@ -139,6 +139,17 @@ int main(int argc,char **argv)
  if(argc>1&&!strcmp(argv[1],"--corrupt"))rows[0]^=1;
  FILE *f=fdopen(fd,"wb");assert(f);assert(fwrite(header,1,24,f)==24);assert(fwrite(rows,1,free_agents?432:sizeof rows,f)==(free_agents?432:sizeof rows));fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
  setup();
+ if(argc>1&&!strcmp(argv[1],"--canonical-blank-names")){
+  /* The common-name table starts with an empty string. Native ID resolution
+   * turns common-name ID 0 into a non-null pointer to this row. */
+  for(unsigned i=1;i<24;i++)wr32(g_mem,STAFF_BASE+i*110+12,0x1702000);
+  date(2020,182);historical_intake_new_game();
+  assert(placed==2&&intake_ledger_count()==2);
+  uint8_t key[32]={1};uint32_t sid;assert(intake_ledger_find(key,&sid)&&sid==1);
+  /* Named inactive identities are protected even beside empty name rows. */
+  assert(rd32(g_mem,STAFF_BASE+30*110+8)==0x1701000+2*60);
+  unlink(path);free(g_mem);puts("PASS intake accepts canonical empty name rows after native ID resolution");return 0;
+ }
  if(argc>1&&!strcmp(argv[1],"--occupied-staff")){
   uint8_t original[4][110];
   /* Named inactive people, surname-only and common-name-only identities,

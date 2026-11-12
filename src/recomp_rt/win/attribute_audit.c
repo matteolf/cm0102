@@ -16,9 +16,9 @@ static int tracked(uint32_t surname)
 }
 static void row(const char *kind,uint32_t id,const uint8_t *p)
 {
- fprintf(stderr,"recomp: player audit %s id=%u CA=%d PA=%d bytes=",kind,id,(int16_t)rd16(p,5),(int16_t)rd16(p,7));
- for(unsigned k=0;k<70;k++)fprintf(stderr,"%02x",p[k]);
- fputc('\n',stderr);
+ static const char hex[]="0123456789abcdef";char bytes[141];
+ for(unsigned k=0;k<70;k++){bytes[k*2]=hex[p[k]>>4];bytes[k*2+1]=hex[p[k]&15];}bytes[140]=0;
+ fprintf(stderr,"recomp: player audit %s id=%u CA=%d PA=%d bytes=%s\n",kind,id,(int16_t)rd16(p,5),(int16_t)rd16(p,7),bytes);
 }
 void rt_attribute_audit(const char *stage)
 {
@@ -26,7 +26,7 @@ void rt_attribute_audit(const char *stage)
  uint32_t players=rd32(g_mem,0xae23c4u),pn=rd32(g_mem,0xae236cu);
  if(sn>2000000u||pn>1000000u||!range(staff,(uint64_t)sn*110)||!range(players,(uint64_t)pn*70))return;
  unsigned seq=++sequence;
- fprintf(stderr,"recomp: player audit #%u stage=%s date=%u/%d staff=%u players=%u bases=%08x/%08x build=state-audit-1\n",seq,stage,rd16(g_mem,0xae2c92u),(int16_t)rd16(g_mem,0xae2c90u)+1,sn,pn,staff,players);
+ fprintf(stderr,"recomp: player audit #%u stage=%s date=%u/%d staff=%u players=%u bases=%08x/%08x build=state-audit-2\n",seq,stage,rd16(g_mem,0xae2c92u),(int16_t)rd16(g_mem,0xae2c90u)+1,sn,pn,staff,players);
  unsigned changed=0,abilities=0,skills=0,bad_ids=0,bad_links=0,shown=0;
  int compare=previous&&previous_base==players&&strcmp(stage,"after-load");
  for(uint32_t i=0;i<pn;i++){
