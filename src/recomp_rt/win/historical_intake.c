@@ -363,7 +363,11 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  if((r[32]&&!first)||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=player_end||sn<16)return 0;
  uint32_t s=0,id=0;for(;staff_cursor<sn-16;staff_cursor++){
   uint32_t at=staff+staff_cursor*110;
-  if(g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==staff_cursor){s=at;id=staff_cursor++;break;}
+  /* Inactive people can still own an identity. Only unnamed reserved rows
+   * are free; the native unused-name sentinel is 0xfffffffe. */
+  uint32_t a=rd32(g_mem,at+4),b=rd32(g_mem,at+8),c=rd32(g_mem,at+12);
+  if((!a||a==0xfffffffeu)&&(!b||b==0xfffffffeu)&&(!c||c==0xfffffffeu)&&
+     g_mem[at+0x5f]==6&&!rd32(g_mem,at+0x39)&&!rd32(g_mem,at+0x61)&&rd32(g_mem,at)==staff_cursor){s=at;id=staff_cursor++;break;}
  }
  if(!s)return 0;
  if(!stats_reserve(pn+1)||!training_reserve(pn+1)){staff_cursor=id;return 0;}

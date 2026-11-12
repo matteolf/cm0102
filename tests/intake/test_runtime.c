@@ -139,6 +139,23 @@ int main(int argc,char **argv)
  if(argc>1&&!strcmp(argv[1],"--corrupt"))rows[0]^=1;
  FILE *f=fdopen(fd,"wb");assert(f);assert(fwrite(header,1,24,f)==24);assert(fwrite(rows,1,free_agents?432:sizeof rows,f)==(free_agents?432:sizeof rows));fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
  setup();
+ if(argc>1&&!strcmp(argv[1],"--occupied-staff")){
+  uint8_t original[4][110];
+  /* Named inactive people, surname-only and common-name-only identities,
+   * plus an unnamed person who still has a club must all remain untouched. */
+  for(unsigned i=0;i<4;i++){
+   uint32_t at=STAFF_BASE+(i+2)*110;
+   if(i<3)wr32(g_mem,at+4+i*4,0x1700000);
+   else wr32(g_mem,at+0x39,CLUB);
+   memcpy(original[i],g_mem+at,110);
+  }
+  date(2020,182);historical_intake_new_game();
+  assert(placed==2&&intake_ledger_count()==2);
+  for(unsigned i=0;i<4;i++)assert(!memcmp(original[i],g_mem+STAFF_BASE+(i+2)*110,110));
+  uint8_t key[32]={1};uint32_t sid;assert(intake_ledger_find(key,&sid)&&sid==1);
+  key[0]=5;assert(intake_ledger_find(key,&sid)&&sid==6);
+  unlink(path);free(g_mem);puts("PASS intake skips occupied inactive people and accepts native unnamed slots");return 0;
+ }
  if(argc>1&&!strcmp(argv[1],"--birth-cutoff")){assert(historical_intake_prepare(NULL));assert(historical_intake_reserve_count()==4);assert(historical_capacity_prepare(400001));game_on=0;assert(historical_intake_reload());assert(historical_intake_prepare(NULL));assert(historical_intake_reserve_count()==4);unlink(path);puts("PASS: legacy pack cutoff keeps 01-01-1980 and excludes 31-12-1979 after reload");return 0;}
  if(free_agents){
   assert(historical_intake_prepare(NULL));date(2020,181);historical_intake_loaded();assert(!regen_calls);historical_intake_day();assert(!regen_calls);date(2020,182);historical_intake_day();
