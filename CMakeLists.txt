@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 1.0.0 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 

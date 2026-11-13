@@ -22,3 +22,9 @@ build-*/
 
 # Local build tools and verification scratch.
 work/
+
+# Reconstructed installer payload; source parts remain versioned.
+packaging/player-data/PlayerImports/*.dat
+packaging/player-data/PlayerImports/*.bin
+packaging/player-data/PlayerImports/current
+packaging/player-data/PreparedDatabases/*.bin
