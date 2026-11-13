@@ -514,17 +514,17 @@ void historical_intake_new_game(void)
  int year=rd16(g_mem,DATE+2),day=(int16_t)rd16(g_mem,DATE);
  if(year<1901||year>9987||day<0||day>=365+leap(year))return;
  intake_ledger_seal();
- if(!load_pack()||!count){historical_intake_progress(3,3);return;}
- historical_intake_progress(1,count+3);
+ if(!load_pack()||!count){historical_intake_progress(1000,1000);return;}
+ historical_intake_progress(20,1000);
  if(rt_unwinding)return;
  if(!build_maps())rt_fatal("cannot index the new-game player database");
- historical_intake_progress(2,count+3);
+ historical_intake_progress(30,1000);
  if(rt_unwinding)return;
  uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);player_end=pn+rt_historical_spare;staff_cursor=0;
  if(count>player_end-pn||!stats_reserve(pn+count)||!training_reserve(pn+count))rt_fatal("cannot reserve the new-game player database");
  uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
-  if(!(i%512u)){historical_intake_progress(i+2,count+3);if(rt_unwinding)break;}
+  if(!(i%512u)){historical_intake_progress(100+(uint32_t)((uint64_t)i*899u/count),1000);if(rt_unwinding)break;}
   const uint8_t *r=pack+i*ROW;char key[416];pair_key(key,(char*)r+32,(char*)r+84);
   if(map_get(&present,key)){existing++;continue;}
   normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
@@ -546,7 +546,7 @@ void historical_intake_new_game(void)
  }
  if(rt_unwinding){free(live);return;}
  restore_live_players(live,pn,sn);
- historical_intake_progress(count+3,count+3);
+ historical_intake_progress(1000,1000);
  fprintf(stderr,"recomp: new-game player files: %u active, %u pending twelfth birthday, %u existing excluded, %u unresolved; career roster sealed\n",active,pending,existing,failed);
  if(!rt_unwinding)rt_attribute_audit("after-new-game-player-files");
 }

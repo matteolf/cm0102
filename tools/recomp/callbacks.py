@@ -3,7 +3,7 @@
 RT_WRAP and RT_REPLACE stop the build when their function is missing. A plain rt_callback call has no
 such check, so a wrong address would only fail at run time. This list closes the gap in two ways:
 
-- Each address below must be a translated function that starts with the bytes written here (its first
+- Each address below must be a translated or natively replaced function that starts with the bytes written here (its first
   eight bytes in cm0102.exe 3.9.68).
 - Each address of code that a file in CALLBACK_FILES writes in C code (not in a comment) must be in this
   list. So a new call needs a line here, with the bytes from the original.
@@ -262,11 +262,11 @@ CALLBACKS = {
 
 
 def check(image, funcs, win_dir):
-    """The problems of the list, as strings. funcs: the translated function addresses."""
+    """The problems of the list, as strings. funcs: translated and natively replaced callable addresses."""
     problems = []
     for addr, (head, name) in sorted(CALLBACKS.items()):
         if addr not in funcs:
-            problems.append("%#x (%s) is not a translated function" % (addr, name))
+            problems.append("%#x (%s) is not a callable translated/replaced function" % (addr, name))
         elif image.read(addr, 8).hex() != head:
             problems.append("%#x (%s) starts with %s, not %s" % (addr, name, image.read(addr, 8).hex(), head))
     for fname in CALLBACK_FILES:

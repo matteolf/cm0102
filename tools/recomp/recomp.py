@@ -333,7 +333,9 @@ def main(argv):
         lost = sorted(set(wrapped) - set(funcs))
         if lost:
             raise SystemExit("RT_WRAP of a function that was not translated: " + ", ".join("%#x" % a for a in lost))
-        bad = callbacks.check(image, set(funcs), os.path.join(RUNTIME, "win"))
+        # Native replacements are callable through the same generated table.
+        # Keep signature checks for those entries as well as translations.
+        bad = callbacks.check(image, set(funcs) | set(replaced), os.path.join(RUNTIME, "win"))
         if bad:
             raise SystemExit("callbacks.py: " + "; ".join(bad))
 

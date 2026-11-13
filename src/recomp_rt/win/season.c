@@ -581,12 +581,12 @@ RT_WRAP(00828110, create_game)
     rt_club_roster_creating(0);
     season_change_creating(0);
     if (!rt_unwinding && cpu.eax) {
-        historical_intake_progress(0,3);
+        historical_intake_progress(0,1000);
         if(rt_unwinding)return;
         STARTUP_PHASE("restore starting players", starting_players_restore());
         starting_players_reset();
         game_on = 1;
-        historical_intake_progress(1,3);
+        historical_intake_progress(1,1000);
         if(rt_unwinding)return;
         STARTUP_PHASE("season rules", season_change_new_game());
         if (!rt_unwinding) STARTUP_PHASE("historical player intake", historical_intake_new_game());
