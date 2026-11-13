@@ -12,6 +12,8 @@ docs/research/2026-10-13-screen-stack-inventory.md section 6a.
 
 # name: (address of the call, called function)
 CALL_SITES = {
+    "intake_preference_append_sort": (0x7C6BDA, 0x945333),
+    "intake_preference_empty_cleanup": (0x7ABDDD, 0x7C6BF0),
     "club_history_file_list": (0x442CA6, 0x58E280),
     "profile_background": (0x55F436, 0x5E3FD0),
     "youth_club_tabs": (0x455243, 0x5ED780),

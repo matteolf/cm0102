@@ -7,6 +7,7 @@
 #include "historical_names.h"
 #include "player_import.h"
 #include "intake_ledger.h"
+#include "intake_preference_sort.h"
 #include "club_teams.h"
 #include "youth_leagues_runtime.h"
 #include "roster_slots.h"
@@ -407,6 +408,12 @@ RT_WRAP(007a6f10,historical_regen_placement)
 {
  if(regenerating){rt_ret_stdcall(0,2);return;}o_007a6f10();
 }
+void o_007c6bf0(void);
+RT_WRAP(007c6bf0,historical_empty_preference_cleanup)
+{
+ if(regenerating&&intake_preference_delete_empty(rt_arg(0),rt_arg(1),rd32(g_mem,cpu.esp))){rt_ret_stdcall(0,2);return;}
+ o_007c6bf0();
+}
 static int born_age(const uint8_t *r,int year,int today,int *birth_day)
 {
  int by=get16(r+188),m,d;month_day(by,get16(r+190),&m,&d);*birth_day=doy(by,m,d);
@@ -458,7 +465,9 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   * the replacement. A fresh dormant row has none: supply the verified nation
   * before cleanup can call database_get_national_team with NULL. */
  wr32(g_mem,s+0x1a,nation);
+ intake_preference_sort_scope(s);
  regenerating=1;call(0x7abac0u,self,1,&s);regenerating=0;
+ intake_preference_sort_scope(0);
  wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);
  if(rt_unwinding)return 0;
  if(rd32(g_mem,s+0x61)!=pdata||g_mem[s+0x5f]!=2)goto rollback;
@@ -566,6 +575,7 @@ void historical_intake_new_game(void)
  if(rt_unwinding)return;
  uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);player_end=pn+rt_historical_spare;staff_cursor=0;
  if(count>player_end-pn||!stats_reserve(pn+count)||!training_reserve(pn+count)||!contracts_reserve(count))rt_fatal("cannot reserve the new-game player database");
+ intake_preference_sort_begin(rd32(g_mem,0xb74350u),sn);
  uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0,partial=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
   if(!(i%512u)){historical_intake_progress(100+(uint32_t)((uint64_t)i*899u/count),1000);if(rt_unwinding)break;}
@@ -590,6 +600,7 @@ void historical_intake_new_game(void)
   }else active++;
   pair_key(key,(char*)r+32,(char*)r+84);if(!map_put(&present,key,id+1))rt_fatal("cannot index the new-game player identity");
  }
+ intake_preference_sort_end();
  if(rt_unwinding){free(live);return;}
  restore_live_players(live,pn,sn);
  historical_intake_progress(1000,1000);

@@ -56,6 +56,9 @@ int historical_names_prebuild(const char *p,const HistoricalNameRequest *r,size_
 int historical_names_cache_hit(void){return 0;}
 void historical_names_release(void){}
 void f_007a6f10(void);
+static unsigned preference_fallbacks;
+void f_007c6bf0(void);
+void o_007c6bf0(void){preference_fallbacks++;rt_ret_stdcall(7,2);}
 void o_007a6f10(void){fallbacks++;rt_ret_stdcall(0xabc,2);}
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
 {
@@ -78,6 +81,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
   if(mutate_existing){wr16(g_mem,PLAYER_BASE+5,1);g_mem[PLAYER_BASE+0x23]=99;g_mem[STAFF_BASE+0x56]=1;}
   assert(rd32(g_mem,args[0]+0x1a)==NATION);
   assert(historical_intake_regenerating());assert(cpu.ecx==REGEN);regen_calls++;
+  {Cpu before=cpu;uint32_t stack=0x1b01000;cpu.esp=stack;wr32(g_mem,stack,0x7abde2);wr32(g_mem,stack+4,args[0]);wr32(g_mem,stack+8,1);f_007c6bf0();assert(cpu.esp==stack+12&&!cpu.eax&&!preference_fallbacks);cpu=before;}
   cpu.esp=0x1b00000;f_007a6f10();assert(cpu.esp==0x1b0000c&&cpu.eax==0&&!fallbacks);
   uint32_t s=args[0],pool=rd32(g_mem,REGEN+0x3c),id=rd32(g_mem,pool);
   assert(id<rd32(g_mem,STATS+0x34)); /* before native regeneration can touch statistics */
