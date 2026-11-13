@@ -1,4 +1,3 @@
-c6d0b6228712a693c5f7655342416120c61537c720fcda959a6ba08b71295ac1  CM0102-Gold-Edition-2.0.0-Setup.exe (ricomposto da installer-data)
 4f31733c2c709358e0ac5c4995dff04a696f422f903311f4e70c15c0ac4727a0  README.txt
 90e98a4ce8a24e2af5edaaff5dbf08af0b8206b7dcc44e3dbd08fc7dbccf8c36  SOURCE-COMMIT.txt
 7513d1cf33948c47a39e41f70fb97f47750eb7093d33c23fa5f5eafca3424534  Setup.exe
