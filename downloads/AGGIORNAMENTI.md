@@ -33,3 +33,9 @@ Aggiorna il preparatore mantenendo il gioco 06. **Invia alla repo** esporta i da
 Include il gioco ricompilato: il controllo delle categorie usa il byte basso come il remover originale, così i byte superiori residui non disabilitano il salto delle ricerche vuote. Include il preparatore 07 con invio repo e correzioni CSV. Mantiene salvataggi e dati giocatori installati. Chiudere gioco e preparatore prima dell'installazione. Dettagli in `docs/release/intake-category-byte-08.md`.
 
 Nel preparatore 08 le correzioni modificate e valide vengono applicate senza compilare `action`, anche per identità esistenti; quelle ancora non valide sono segnalate senza scartare le altre. Non serve `database.csv`. Il CSV selezionato resta conservato in `CSVBackup`.
+
+## 13 novembre 2026 — 09 — Correzioni nelle colonne originali
+
+[Scarica aggiornamento 09](Gold-Update-2026-11-13-09-CSV-Columns-1.0.0-x64-Setup.exe)
+
+Le modifiche alle colonne original_* non bloccano più il file: vengono usate se il corrispondente valore proposto è invariato; se entrambi cambiano prevale la proposta. Non occorre action. Gioco e preparatore aggiornati, con tutte le correzioni 08. Si può reimportare il CSV modificato già conservato in CSVBackup. Dettagli in `docs/release/csv-columns-09.md`.
