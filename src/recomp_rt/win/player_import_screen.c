@@ -92,7 +92,7 @@ static void build(void)
            (uint32_t[]){rd16(g_mem, HEADING_RED), rd16(g_mem, TEXT_LIGHT), text("Championship Manager: Gold Edition")});
     invoke(0x75db00u, 0, 2, (uint32_t[]){4, 0});
     invoke(0x803f80u, SCREENS, 2, (uint32_t[]){text("Importa giocatori"), 0});
-    label(145, 205, "Esegui Gold-Prepara-Giocatori prima di aprire il gioco. Gli ZIP vengono elaborati esternamente.\n"
+    label(145, 205, "Avvia il preparatore da questo menu. Gli ZIP vengono elaborati esternamente.\n"
           "Solo i mancanti entrano nelle nuove partite. Le carriere salvate mantengono il proprio elenco.", 2);
     label(215, restart_required ? 390 : 405, status, 2);
     if (restart_required) label(392, 420, "Riavvia il gioco per usare i dati importati.", 2);
@@ -101,7 +101,7 @@ static void build(void)
     else label_at(460,785,43,145,420,history,2);
     if (!worker) {
         uint32_t item = scratch + 1600;
-        static const char *const labels[]={"Preparazione esterna","Pulisci e prepara","Controlla database","Impostazioni","Esporta database CSV","Re-importa CSV","CSV e guida errori","Riduci spazio"};
+        static const char *const labels[]={"Avvia preparatore","Pulisci e prepara","Controlla database","Impostazioni","Esporta database CSV","Re-importa CSV","CSV e guida errori","Riduci spazio"};
         static const uint32_t ids[]={CHOOSE_ID,PREPARE_ID,CHECK_ID,SETTINGS_ID,EXPORT_ID,CSV_ID,FOLDER_ID,COMPACT_ID};
         memset(g_mem + item, 0, 8*ITEM_SIZE);
         for(unsigned i=0;i<8;i++){
@@ -118,6 +118,14 @@ static void build(void)
 static int import_worker(void *unused)
 {
     (void)unused;
+    if(operation==6){
+        char program[1800];
+        int result=(size_t)snprintf(program,sizeof program,"%s/add from downloaded database.exe",win_game_dir)<sizeof program
+            ?host_run_player_preparer(program,prepare_dir):-1;
+        import_ok=result==1;
+        snprintf(worker_report,sizeof worker_report,result<0?"Impossibile avviare game/add from downloaded database.exe. Installa l'aggiornamento Windows.":result==2?"Preparazione annullata. Nessuna importazione avviata.":result==0?"Preparazione esterna non completata. Controlla il riepilogo nella finestra del preparatore.":"Preparatore chiuso. Dati elaborati aggiornati per le nuove partite; controlla il riepilogo delle importazioni.");
+        SDL_AtomicSet(&completed,1);return 0;
+    }
     if(operation==1){
         char cleaned[480],prepared[600],compact[600];
         player_import_compact(compact,sizeof compact); /* free disk before the new generation */
@@ -164,7 +172,7 @@ static void input(void)
             SDL_WaitThread(worker, NULL);
             worker = NULL;
             snprintf(status, sizeof status, "%s", worker_report);
-            if(operation!=5)restart_required = (operation==0||operation==4) && import_ok && !historical_intake_reload();
+            if(operation!=5)restart_required = (operation==0||operation==4||operation==6) && import_ok && !historical_intake_reload();
             if (restart_required) {
                 size_t n = strlen(status);
                 if (n < sizeof status - 2)
@@ -179,7 +187,17 @@ static void input(void)
     int clicked = (int16_t)rt_arg(0);
     uint32_t id = clicked >= 0 && clicked < 1200
                     ? rd16(g_mem, WIDGETS + (uint32_t)clicked * 0x18c + 8) : 0;
-    if(id==CHOOSE_ID){snprintf(status,sizeof status,"Chiudi il gioco ed esegui:\nGold-Prepara-Giocatori.exe\nnella cartella Gold Edition. Legge gli ZIP da game/Seasons e prepara i file per le nuove carriere.");rt_ret_cdecl(REBUILD);return;}
+    if(id==CHOOSE_ID){
+        if(season_game_on()){rt_ret_cdecl(REBUILD);return;}
+        operation=6;restart_required=0;
+        const char *dir=win_data_set_dir();
+        if(dir&&*dir)snprintf(prepare_dir,sizeof prepare_dir,"%s",dir);
+        else snprintf(prepare_dir,sizeof prepare_dir,"%s/Data",win_game_dir);
+        snprintf(status,sizeof status,"Preparatore aperto in una finestra separata. Seleziona la cartella ZIP e attendi il riepilogo. Chiudi il preparatore per tornare a questo menu.");
+        SDL_AtomicSet(&completed,0);worker=SDL_CreateThread(import_worker,"player-import",NULL);
+        if(!worker)snprintf(status,sizeof status,"Impossibile avviare il preparatore: %s",SDL_GetError());
+        rt_ret_cdecl(REBUILD);return;
+    }
     if(id==SETTINGS_ID){options_screen_open(1);rt_ret_cdecl((uint32_t)-4);return;}
     if(id==FOLDER_ID){char dir[1600];if(!player_import_folder(dir,sizeof dir)||!host_open_folder(dir))snprintf(status,sizeof status,"Impossibile aprire la cartella CSV. Esporta prima il CSV.");rt_ret_cdecl(REBUILD);return;}
     if(id==PREPARE_ID || id==CHECK_ID || id==EXPORT_ID || id==COMPACT_ID){
@@ -228,7 +246,7 @@ void player_import_screen_open(void)
     if (!worker)
         snprintf(status, sizeof status, "I dati vengono conservati nel database locale.\n"
                  "Nelle partite i giocatori restano nascosti fino all'eta minima di 12 anni.\n"
-                 "Esegui Gold-Prepara-Giocatori.exe prima di aprire il gioco: la copia preparata resta su disco.\n"
+                 "Avvia preparatore apre game/add from downloaded database.exe: i dati elaborati restano su disco.\n"
                  "Impostazioni e controlli sono disponibili qui prima della partita.");
     if(!worker)player_import_history(history,sizeof history);
     uint32_t a[] = {rt_host_fn("player_import_build", build), rt_host_fn("player_import_input", input), 0, 0, 0};

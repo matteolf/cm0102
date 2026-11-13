@@ -79,22 +79,17 @@ static int export_csv_guide(const char *dir)
 {
  char path[1800],temp[1800];snprintf(path,sizeof path,"%s/GUIDA-CSV.txt",dir);snprintf(temp,sizeof temp,"%s/GUIDA-CSV.txt.tmp",dir);
  FILE *f=host_fopen(temp,"wb");if(!f)return 0;
- fputs("\xef\xbb\xbfGUIDA CSV - CM 01/02 Gold Edition\r\n\r\n"
- "DATABASE.CSV = copia COMPLETA del catalogo locale. Esporta un file nuovo prima di ogni modifica.\r\n"
- "1. Mantieni le prime due righe (identificazione/versione e intestazione).\r\n"
- "2. Una riga giocatore presente aggiorna quel giocatore se ne modifichi i dati.\r\n"
- "3. Una riga giocatore tolta dal file elimina il giocatore dal catalogo e dal pack per l'intake futuro. Non usare un file filtrato o parziale per sincronizzare.\r\n"
- "4. Per un giocatore nuovo aggiungi una riga: tipo=nuovo, chiave vuota; compila cognome, data_nascita, nazione e ruolo. Nome facoltativo; club e nazione_club entrambi vuoti = svincolato senza contratto.\r\n"
- "5. CA e PA: 1..200, PA almeno CA; per nuovi giocatori vuote = CA 50 e PA 100. Attributi e personalita vuoti per nuovi giocatori = valori neutri 10, non casuali. PA -1 e -2 mantengono i codici speciali delle fonti.\r\n"
- "6. Ruoli: GK, SW, DC, DL, DR, DMC, MC, ML, MR, AMC, AML, AMR, SC. Piu ruoli separati da /. Per righe esistenti DA_DATI conserva i ruoli originali.\r\n"
- "7. Nome nazione e coppia club/nazione_club devono gia esistere nel catalogo: copia i valori esatti da una riga valida.\r\n"
- "8. azione vuota = applica automaticamente solo le modifiche. conferma = conferma i dati di una riga in revisione. elimina = elimina esplicitamente quella riga.\r\n"
- "9. Le righe escluso invariate restano da correggere. Modificale e completa i dati per tentare il recupero. Una versione ZIP non riconosciuta o attributi corrotti richiedono la fonte corretta.\r\n"
- "10. Salva come CSV UTF-8 con separatore ;. Le date AAAA-MM-GG oppure GG/MM/AAAA sono accettate in database.csv. Non cambiare chiavi, colonne, prima riga o provenienza. Non riusare una vecchia esportazione dopo una modifica del catalogo.\r\n"
- "11. correzioni.csv contiene soltanto gli errori ZIP e conserva il formato precedente apply/replace_review/skip. Per aggiunte e cancellazioni tramite righe usa database.csv.\r\n"
- "12. Il riepilogo dice quanti giocatori sono stati aggiunti, aggiornati, eliminati e quanti restano esclusi. Un file non valido non modifica nulla.\r\n"
- "13. Senza data di nascita completa: esclusione automatica. Duplicati compatibili: accorpati; omonimi ambigui: una riga proposta con attributi migliori, da verificare. Le fonti restano registrate.\r\n"
- "14. Le carriere gia salvate e i database originali non vengono riscritti; cambia il catalogo locale e l'intake futuro. Una generazione precedente resta su disco.\r\n\r\nERRORI: SIGNIFICATO E COSA CORREGGERE\r\n",f);
+ fputs("\xef\xbb\xbfGUIDA CORREZIONI - PACCHETTO CONSOLIDATO\r\n\r\n"
+ "correzioni.csv contiene solo gli errori ancora aperti, una proposta per identita.\r\n"
+ "Non cambiare identity_key, SHA, ZIP, database o source_id. Modifica i dati proposti e action.\r\n"
+ "apply recupera una riga incompleta; replace_review conferma un'identita in revisione; skip esclude la proposta.\r\n"
+ "Date reali AAAA-MM-GG, solo dal 01-01-1980. Nome facoltativo, cognome obbligatorio.\r\n"
+ "Club e club_nation entrambi vuoti indicano uno svincolato senza contratto.\r\n"
+ "Salva in CSV UTF-8 con separatore ; e usa Reimporta correzioni CSV nel preparatore.\r\n"
+ "Il pacchetto conserva profili consolidati e decisioni manuali, non milioni di copie delle fonti.\r\n"
+ "Nuovi ZIP aggiornano CA/PA e profili esistenti; solo nuove persone possono aumentare il numero di righe.\r\n"
+ "Compatta pacchetto converte il catalogo esistente senza rileggere ZIP. Pulisci file elaborati elimina solo gli obsoleti dopo verifica CRC.\r\n"
+ "Gli ZIP originali restano la fonte completa da consultare per i casi dubbi.\r\n\r\n",f);
  for(unsigned i=0;i<sizeof csv_reasons/sizeof *csv_reasons;i++)fprintf(f,"\r\n%s: %s\r\nCosa correggere: %s\r\n",csv_reasons[i].code,csv_reasons[i].meaning,csv_reasons[i].fix);
  int ok=!ferror(f);if(!flush_close(f)||!ok){host_unlink(temp);return 0;}if(host_replace(temp,path)){host_unlink(temp);return 0;}return 1;
 }
@@ -134,7 +129,7 @@ static int export_catalog_csv(const char *dir,const Catalog *c)
  char path[1800],temp[1800];snprintf(path,sizeof path,"%s/correzioni.csv",dir);snprintf(temp,sizeof temp,"%s/correzioni.csv.tmp",dir);
  DeletedIndex deleted;if(!deleted_index(c,&deleted))return 0;
  uint8_t *show=NULL;uint32_t *groups=NULL;if(!compact_issues(c,&show,&groups)){free(deleted.keys);return 0;}
- FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}host_compress_file(temp,NULL,NULL);fputs("\xef\xbb\xbf",f);fprintf(f,"%s\r\n",csv_header);
+ FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}fputs("\xef\xbb\xbf",f);fprintf(f,"%s\r\n",csv_header);
  for(uint32_t i=0;i<c->ni;i++){
   const ImportIssue *v=c->issues+i;if(u32(v->state)||!show[i]||deleted_person(&deleted,&v->corrected))continue;
   char key[65],sha[65],id[32],values[12][160],explanation[768];digest_text(v->key,key);digest_text(v->source,sha);snprintf(id,sizeof id,"%u",u32(v->id));
@@ -383,7 +378,7 @@ int player_import_prepare_catalog(char *report,size_t room)
  if(policy.changed||!valid_pack(&c)){
   if(!save_catalog(dir,&c,&ready)){message(report,room,"Pulizia non salvata: %s",save_error);goto done;}
  }else for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
- if(!export_catalog_csv(dir,&c)||!export_database_csv(dir,&c)){message(report,room,"Catalogo pulito e salvato; CSV non aggiornati: riprova la preparazione.");goto done;}
+ if(!export_catalog_csv(dir,&c)){message(report,room,"Catalogo pulito e salvato; CSV non aggiornati: riprova la preparazione.");goto done;}
  message(report,room,"Pulizia: %u persone e %u record esclusi rimossi; %u disponibili. Filtro permanente: nascita dal 01-01-1980.",before>c.n?before-c.n:0,records>c.ni?records-c.ni:0,ready);ok=1;
 done:catalog_free(&c);import_unlock(held);return ok;
 }

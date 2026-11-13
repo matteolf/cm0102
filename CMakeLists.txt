@@ -433,6 +433,7 @@ if(NOT WIN32)
         src/recomp_rt/win/season_dates_table.c src/recomp_rt/host/posix.c)
     target_include_directories(player_import_capacity_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME player_import_capacity COMMAND player_import_capacity_test)
+    add_test(NAME player_import_consolidated COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/import/test_consolidated.py")
     add_test(NAME player_import_native COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/import/test_import.py")
     set_tests_properties(player_import_native PROPERTIES ENVIRONMENT "CC=${CMAKE_C_COMPILER}")
     add_executable(player_import_sample_test tests/import/test_import_sample.c
@@ -757,15 +758,22 @@ if(EXISTS "${CM0102_EXE}")
     # Every call of the original is a host call: give the main thread a deep stack.
     if(WIN32)
         include(packaging/windows/windows.cmake)
-        add_executable(gold_prepare_players tools/players/prepare_players.c
+        add_executable(gold_prepare_players tools/players/prepare_players.c tools/players/clean_zips.c
             src/recomp_rt/win/player_import.c src/recomp_rt/win/seasons_zip.c
             src/recomp_rt/win/seasons_table.c src/recomp_rt/win/season_dates_table.c
             src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c
             src/recomp_rt/host/win32.c)
         target_include_directories(gold_prepare_players PRIVATE src/recomp_rt src/recomp_rt/win)
+        # The offline importer scans and verifies multi-GB source histories.
+        # Keep it optimized even in single-config builds without BUILD_TYPE.
+        target_compile_options(gold_prepare_players PRIVATE -O2 -fno-strict-aliasing -fwrapv)
         target_link_options(gold_prepare_players PRIVATE -static -s)
-        target_link_libraries(gold_prepare_players PRIVATE comdlg32 shell32 ole32)
-        set_target_properties(gold_prepare_players PROPERTIES OUTPUT_NAME "Gold-Prepara-Giocatori")
+        target_link_libraries(gold_prepare_players PRIVATE comdlg32 shell32 ole32 uuid)
+        set_target_properties(gold_prepare_players PROPERTIES OUTPUT_NAME "add from downloaded database")
+        configure_file(packaging/windows/preparer.rc.in "${CMAKE_BINARY_DIR}/preparer.rc" @ONLY)
+        set_source_files_properties("${CMAKE_BINARY_DIR}/preparer.rc" PROPERTIES OBJECT_DEPENDS "${CM0102_ICO}")
+        target_sources(gold_prepare_players PRIVATE "${CMAKE_BINARY_DIR}/preparer.rc")
+
 
     else()
         if(APPLE)

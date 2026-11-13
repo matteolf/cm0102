@@ -103,6 +103,10 @@ void host_free_paths(char **paths, size_t count);
  * does not wait for the file manager. The test variable RECOMP_OPEN_FOLDER_PROGRAM names another program to start
  * with the folder as its one argument (Mac and Linux). */
 int host_open_folder(const char *path);
+/* Explicit import-menu action only. Run the separate Windows preparer with a
+ * native folder picker, waiting on the caller's worker thread. 1 on successful
+ * exit, 2 on cancellation, 0 on failed preparation, -1 if not launched. */
+int host_run_player_preparer(const char *program,const char *base_dir);
 
 /* Time. */
 void host_gmtime(time_t t, struct tm *out);

@@ -14,7 +14,10 @@ ManifestDPIAware true
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !define LEGACY_PROGRAM "CM 01-02 Bosman Edition.exe"
-Name "Gold Edition - Giocatori locali per nuove carriere"
+!ifndef UPDATE_TITLE
+  !define UPDATE_TITLE "Giocatori locali per nuove carriere"
+!endif
+Name "Gold Edition - ${UPDATE_TITLE}"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
@@ -52,7 +55,7 @@ Function CheckInstallation
     Abort
   ${EndIf}
 FunctionEnd
-Section "Local player files (Windows x64)"
+Section "Aggiornamento Gold Edition (Windows x64)"
   Call CheckInstallation
   SetOutPath "$INSTDIR"
   ClearErrors
@@ -66,8 +69,15 @@ Section "Local player files (Windows x64)"
     Abort
   ${EndIf}
   File "/oname=${PROGRAM}" "${EXE}"
-  File "/oname=Gold-Prepara-Giocatori.exe" "${PREPARER}"
-  CreateShortCut "$INSTDIR\Prepara giocatori.lnk" "$INSTDIR\Gold-Prepara-Giocatori.exe"
+  Delete "$INSTDIR\Gold-Prepara-Giocatori.exe"
+  Delete "$INSTDIR\Prepara giocatori.lnk"
+  Delete "$INSTDIR\add from downloaded database.exe"
+  Delete "$INSTDIR\add from downloaded database.lnk"
+  Delete "$INSTDIR\Pulisci ZIP.lnk"
+  SetOutPath "$INSTDIR\game"
+  File "/oname=add from downloaded database.exe" "${PREPARER}"
+  CreateShortCut "$INSTDIR\game\add from downloaded database.lnk" "$INSTDIR\game\add from downloaded database.exe"
+  CreateShortCut "$INSTDIR\game\Pulisci ZIP.lnk" "$INSTDIR\game\add from downloaded database.exe" "--clean-zips"
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"

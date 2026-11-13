@@ -2,6 +2,7 @@
 #include "../host.h"
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <errno.h>
 #include <fcntl.h>
 
@@ -33,7 +34,7 @@ int prepared_names_read(const char key[65],unsigned *changed,int *added,
  if(!f&&!getenv("RECOMP_PREPARED_DIR")){
   char exe[1400];if(host_program_path(exe,sizeof exe)){
    char *slash=strrchr(exe,'/');if(!slash)slash=strrchr(exe,'\\');
-   if(slash){*slash=0;if(snprintf(path,sizeof path,"%s/game/PlayerData/PreparedDatabases/names-v1-%s.bin",exe,key)<(int)sizeof path)f=host_fopen(path,"rb");}
+   if(slash){int helper=!strcasecmp(slash+1,"add from downloaded database.exe");*slash=0;if(snprintf(path,sizeof path,"%s/%sPlayerData/PreparedDatabases/names-v1-%s.bin",exe,helper?"":"game/",key)<(int)sizeof path)f=host_fopen(path,"rb");}
   }
  }
  if(!f)return 0;

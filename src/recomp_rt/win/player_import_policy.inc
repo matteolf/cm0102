@@ -15,26 +15,30 @@ static int player_quality(const Person *a,const Person *b)
 }
 static int automatic_catalog(Catalog *c,PolicyResult *result)
 {
- memset(result,0,sizeof *result);
+ memset(result,0,sizeof *result);fprintf(stderr,"recomp: fase 1/5 filtro date: %u persone, %u errori\n",c->n,c->ni);
  /* Apply to corrected real dates, never raw unrecognized season dates. Keep
   * deletion markers so a modern homonym cannot undo an explicit deletion. */
  uint32_t kept=0;
+ uint64_t progress_tick=host_unix_time_us();
  for(uint32_t i=0;i<c->ni;i++){
+  if(!(i%32768u)){uint64_t now=host_unix_time_us();if(now-progress_tick>=2000000u){fprintf(stderr,"recomp: filtro date: %u/%u\n",i,c->ni);progress_tick=now;}}
   ImportIssue *v=c->issues+i;unsigned state=u32(v->state);const Person *p=state==1?&v->corrected:&v->original;
   unsigned year=u16(p->b+188);
   if(state!=4&&(u32(v->id)!=UINT32_MAX||state==1)&&(state==1||u32(p->b+432))&&year&&year<PLAYER_IMPORT_MIN_BIRTH_YEAR){result->changed=1;continue;}
-  c->issues[kept++]=*v;
+  if(kept!=i)c->issues[kept]=*v;kept++;
  }c->ni=kept;
  kept=0;for(uint32_t i=0;i<c->n;i++){
   unsigned year=u16(c->p[i].b+188);
   if(year&&year<PLAYER_IMPORT_MIN_BIRTH_YEAR){result->removed++;result->changed=1;continue;}
-  c->p[kept++]=c->p[i];
+  if(kept!=i)c->p[kept]=c->p[i];kept++;
  }c->n=kept;
+ fprintf(stderr,"recomp: fase 2/5 esclusioni manuali\n");
  uint32_t nd=0;
  for(uint32_t i=0;i<c->ni;i++)if(u32(c->issues[i].state)==4)nd++;
  uint8_t *removed=nd?malloc((size_t)nd*32):NULL;if(nd&&!removed)return 0;uint32_t di=0;
  for(uint32_t i=0;i<c->ni;i++)if(u32(c->issues[i].state)==4)memcpy(removed+32*di++,c->issues[i].corrected.b,32);
  if(nd)qsort(removed,nd,32,person_cmp);
+ fprintf(stderr,"recomp: fase 3/5 indicizzazione errori\n");
  PolicySource *sources=malloc((size_t)(c->ni?c->ni:1)*sizeof *sources);if(!sources){free(removed);return 0;}uint32_t n=0;
  for(uint32_t i=0;i<c->ni;i++){
   ImportIssue *v=c->issues+i;unsigned state=u32(v->state);if(state==2||state==4||u32(v->id)==UINT32_MAX)continue;
@@ -54,7 +58,9 @@ static int automatic_catalog(Catalog *c,PolicyResult *result)
   if(memcmp(&v->corrected,&p,sizeof p)){v->corrected=p;result->changed=1;}
   memcpy(sources[n].key,p.b,32);sources[n++].issue=i;
  }
+ fprintf(stderr,"recomp: fase 4/5 ordinamento di %u indici\n",n);
  qsort(sources,n,sizeof *sources,person_cmp);Catalog added={0};
+ fprintf(stderr,"recomp: fase 5/5 unione duplicati\n");
  for(uint32_t start=0;start<n;){
   uint32_t end=start+1;while(end<n&&!memcmp(sources[start].key,sources[end].key,32))end++;
   Person merged=c->issues[sources[start].issue].corrected,best=merged;int compatible=1;
@@ -70,7 +76,9 @@ static int automatic_catalog(Catalog *c,PolicyResult *result)
   Person *target=c->n?bsearch(&merged,c->p,c->n,sizeof *c->p,person_cmp):NULL;
   int corrected=0;for(uint32_t j=start;j<end;j++)if(u32(c->issues[sources[j].issue].state)==1)corrected=1;
   if(target&&corrected)merged=*target;
-  if(target){if(memcmp(target,&merged,sizeof merged)){*target=merged;result->changed=1;}}
+  if(target){
+   if(!corrected){Person prior=*target;merge_person(&prior,&merged);if(compatible&&!memcmp(target->b+188,merged.b+188,4)&&same_text(target->b+300,merged.b+300))put32(prior.b+444,u32(prior.b+444)&~HOMONYM);merged=prior;}
+   if(memcmp(target,&merged,sizeof merged)){*target=merged;result->changed=1;}}
   else {if(!grow(&added,added.n+1)){free(sources);free(removed);catalog_free(&added);return 0;}added.p[added.n++]=merged;result->added++;result->changed=1;}
   for(uint32_t j=start;j<end;j++){
    ImportIssue *v=c->issues+sources[j].issue;if(u32(v->state)==1)continue;
@@ -79,6 +87,7 @@ static int automatic_catalog(Catalog *c,PolicyResult *result)
    if(!state&&strcmp((char *)v->reason,review_reason(u32(merged.b+444)))){snprintf((char *)v->reason,48,"%s",review_reason(u32(merged.b+444)));result->changed=1;}
   }
   start=end;
+  if(!(start%4096u)||start==n){uint64_t now=host_unix_time_us();if(start==n||now-progress_tick>=2000000u){fprintf(stderr,"recomp: unione duplicati: %u/%u\n",start,n);progress_tick=now;}}
  }
  free(sources);free(removed);
  if(added.n){if(!grow(c,c->n+added.n)){catalog_free(&added);return 0;}memcpy(c->p+c->n,added.p,(size_t)added.n*sizeof *c->p);c->n+=added.n;qsort(c->p,c->n,sizeof *c->p,person_cmp);}catalog_free(&added);
