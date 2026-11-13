@@ -30,6 +30,8 @@
 typedef struct {char *key;uint32_t value;} Key;
 typedef struct {Key *rows;size_t mask;} Map;
 static uint8_t *pack;
+static uint32_t *contract_owners,contract_owner_count;
+static unsigned placement_warnings;
 static uint32_t count,player_end,staff_cursor,generation;
 static int attempted,regenerating,last_year,last_day=-1,preparing_data;
 static int deferred_year,deferred_start,deferred_days,loading;
@@ -184,6 +186,7 @@ void historical_intake_after_load(void)
 }
 void historical_intake_reset(void)
 {
+ free(contract_owners);contract_owners=NULL;contract_owner_count=0;
  map_free(&present);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
  staff_cursor=0;last_year=0;last_day=-1;regenerating=0;deferred_year=deferred_days=0;
  /* The immutable pack and allocation proof survive create_game's reset. */
@@ -292,6 +295,40 @@ static int training_reserve(uint32_t needed)
   for(uint32_t i=pn;i<initialize_end;i++)g_mem[grown+i*6u]=1;
  }
  return 1;
+}
+/* Native 0x4c79a0 grows the 80-byte contract bank by only 200 rows.
+ * Reserve once before any native callback holds a pointer into that bank. */
+static int contracts_reserve(uint32_t additional)
+{
+ uint32_t manager=rd32(g_mem,CONTRACTS);
+ if(!manager)return 1;
+ uint32_t table=rd32(g_mem,manager),capacity=rd32(g_mem,manager+4),used=rd32(g_mem,manager+8);
+ if(used>capacity||capacity>2000000u||additional>2000000u-used||(!table&&capacity))return 0;
+ if(used+additional<=capacity)return 1;
+ if(table&&rt_block_size(table)<(uint64_t)capacity*80u)return 0;
+ uint32_t total=(used+additional+4095u)&~4095u;
+ uint32_t grown=rt_realloc(table,total*80u,0);if(!grown)return 0;
+ memset(g_mem+grown+capacity*80u,0,(total-capacity)*80u);
+ for(uint32_t i=capacity;i<total;i++)wr32(g_mem,grown+i*80u,UINT32_MAX);
+ wr32(g_mem,manager,grown);wr32(g_mem,manager+4,total);
+ fprintf(stderr,"recomp: new-game contract capacity reserved: %u -> %u rows; existing contracts unchanged\n",capacity,total);
+ return 1;
+}
+/* Match the original contract constructor 0x85ea42..0x85ea6d: a B/C
+ * club can keep the player while its parent owns the main contract. */
+static uint32_t contract_club(uint32_t club)
+{
+ uint32_t base=rd32(g_mem,0xae23b4u),nc=rd32(g_mem,0xae235cu),index=UINT32_MAX;
+ if(base&&club>=base&&(club-base)%581u==0&&(club-base)/581u<nc)index=(club-base)/581u;
+ if(!contract_owners&&nc<=1000000u){contract_owners=calloc(nc,sizeof *contract_owners);if(contract_owners)contract_owner_count=nc;}
+ if(index<contract_owner_count&&contract_owners[index])return contract_owners[index];
+ static uint32_t flag;
+ if(!flag)flag=win_static_alloc(4);
+ wr32(g_mem,flag,0);
+ uint32_t args[]={club,flag,1},parent=call(0x540a50u,0,3,args);
+ uint32_t owner=parent&&!rd32(g_mem,flag)?parent:club;
+ if(!rt_unwinding&&index<contract_owner_count)contract_owners[index]=owner;
+ return owner;
 }
 /* PlayerStats keeps one 39-byte reference row per player, separately from the
  * reserved 70-byte player table. Original allocation/initialization:
@@ -427,6 +464,9 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  if(rd32(g_mem,s+0x61)!=pdata||g_mem[s+0x5f]!=2)goto rollback;
  uint8_t resolved[70];memcpy(resolved,g_mem+pdata,70);
  for(unsigned off=0x1e;off<=0x44;off++)if(historical_attribute_relative(off)){
+  /* Explicit database values win in historical_attributes_prepare. Resolve
+   * only missing values: the native getter reads CA/raw, never consumes RNG. */
+  int imported=(int8_t)r[352+off];if(imported>=1&&imported<=20)continue;
   uint32_t rating[]={pdata,(uint32_t)(int32_t)(int8_t)g_mem[pdata+off]};
   resolved[off]=(uint8_t)call(0x544380u,0,2,rating);if(rt_unwinding)return 0;
  }
@@ -451,12 +491,15 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   return 1;
  }
  /* No random club placement is suppressed now: request this exact parent club. */
+ uint32_t owner=contract_club(club);if(rt_unwinding)return 0;
  uint32_t args[]={s,club};uint32_t result=call(0x7a6f10u,self,2,args);if(rt_unwinding)return 0;
  uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return 0;
- if(!(result&255u)||rd32(g_mem,s+0x39)!=club||!contract||rd32(g_mem,contract)!=id||rd32(g_mem,contract+4)!=rd32(g_mem,club)){
+ if(!(result&255u)||rd32(g_mem,s+0x39)!=club||!contract||rd32(g_mem,contract)!=id||rd32(g_mem,contract+4)!=rd32(g_mem,owner)){
   /* Never destroy a partially created contract: preserve the live person and
    * report a failed placement. Name matching prevents another person next year. */
-  if(contract||rd32(g_mem,s+0x39)){fprintf(stderr,"recomp: historical intake: incomplete placement of staff %u\n",id);return 0;}goto rollback;
+  if(contract||rd32(g_mem,s+0x39)){if(placement_warnings++<16)fprintf(stderr,"recomp: historical intake: incomplete placement staff=%u name=%.51s %.51s requested_club=%u contract_owner=%u actual_club=%#x result=%u contract=%#x contract_staff=%u contract_club=%u; identity retained\n",id,(char*)r+32,(char*)r+84,rd32(g_mem,club),rd32(g_mem,owner),rd32(g_mem,s+0x39),result,contract,contract?rd32(g_mem,contract):UINT32_MAX,contract?rd32(g_mem,contract+4):UINT32_MAX);
+   if(!intake_ledger_record(r,id))rt_fatal("cannot retain partially placed player identity");
+   return 2;}goto rollback;
  }
  /* STAFF_CONTRACT expiry is Date +0x2d (0x85fa00 / 0x85e954),
   * type 2 is the fixed-term contract generated at 0x85ed7f..0x85ed95. */
@@ -513,6 +556,7 @@ void historical_intake_new_game(void)
  if(loading||rt_unwinding||!season_game_on())return;
  int year=rd16(g_mem,DATE+2),day=(int16_t)rd16(g_mem,DATE);
  if(year<1901||year>9987||day<0||day>=365+leap(year))return;
+ placement_warnings=0;
  intake_ledger_seal();
  if(!load_pack()||!count){historical_intake_progress(1000,1000);return;}
  historical_intake_progress(20,1000);
@@ -521,8 +565,8 @@ void historical_intake_new_game(void)
  historical_intake_progress(30,1000);
  if(rt_unwinding)return;
  uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);player_end=pn+rt_historical_spare;staff_cursor=0;
- if(count>player_end-pn||!stats_reserve(pn+count)||!training_reserve(pn+count))rt_fatal("cannot reserve the new-game player database");
- uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0;
+ if(count>player_end-pn||!stats_reserve(pn+count)||!training_reserve(pn+count)||!contracts_reserve(count))rt_fatal("cannot reserve the new-game player database");
+ uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0,partial=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
   if(!(i%512u)){historical_intake_progress(100+(uint32_t)((uint64_t)i*899u/count),1000);if(rt_unwinding)break;}
   const uint8_t *r=pack+i*ROW;char key[416];pair_key(key,(char*)r+32,(char*)r+84);
@@ -533,7 +577,9 @@ void historical_intake_new_game(void)
   if(club==UINT32_MAX)club=0; /* unknown initial club: retain the person as a free agent */
   int bd,age=born_age(r,year,day,&bd);uint8_t seed[ROW];memcpy(seed,r,ROW);
   if(age<12||!club){memset(seed+196,0,104);seed[430]='F';seed[431]='A';}
-  if(!insert_player(seed,age<12?0:club,nation,age<12?12:age,bd)){failed++;continue;}
+  int inserted=insert_player(seed,age<12?0:club,nation,age<12?12:age,bd);
+  if(!inserted){failed++;continue;}
+  if(inserted==2)partial++;
   uint32_t id;if(!intake_ledger_find(r,&id))rt_fatal("new-game player identity was not recorded");
   uint32_t person=rd32(g_mem,STAFF)+id*110u,player=rd32(g_mem,person+0x61);
   if(age<12){
@@ -547,7 +593,7 @@ void historical_intake_new_game(void)
  if(rt_unwinding){free(live);return;}
  restore_live_players(live,pn,sn);
  historical_intake_progress(1000,1000);
- fprintf(stderr,"recomp: new-game player files: %u active, %u pending twelfth birthday, %u existing excluded, %u unresolved; career roster sealed\n",active,pending,existing,failed);
+ fprintf(stderr,"recomp: new-game player files: %u active, %u pending twelfth birthday, %u existing excluded, %u unresolved, %u retained partial placements; career roster sealed\n",active,pending,existing,failed,partial);
  if(!rt_unwinding)rt_attribute_audit("after-new-game-player-files");
 }
 void historical_intake_day(void)
