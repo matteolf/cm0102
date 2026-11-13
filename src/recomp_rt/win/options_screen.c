@@ -101,10 +101,9 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 #define REBUILD 0xfffffff5u         /* -0xb: build the box again */
 #define CLOSE 0xfffffff7u           /* -9: close the box, as Ok and Cancel of Game Settings (0x8259a0) */
 
-#define ROWS 10
 #define TEXT_SIZE 0x200u
 
-typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH } RowKind;
+typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW } RowKind;
 
 typedef struct {
     int tab;                        /* 1 Graphics, 2 Game */
@@ -120,6 +119,7 @@ static const Row rows[] = {
     {4, OPT_PRESERVE_STARTING_PLAYERS, ROW_SWITCH, "Keep database players", "New games; real intake only"},
     {4, OPT_YOUTH_TEAMS, ROW_YOUTH, "Under teams", "Playable clubs only"},
     {4, OPT_YOUTH_LEAGUES, ROW_SWITCH, "Youth leagues", "After game creation"},
+    {1, OPT_FULLSCREEN, ROW_WINDOW, "Visualizzazione", "Modifica immediata\nFinestra riducibile a icona"},
     {1, OPT_DISPLAY, ROW_DISPLAY, "Display mode", "Applies at the next start"},
     {1, OPT_SHARP_PICTURE, ROW_SWITCH, "Sharp picture", ""},
     {1, OPT_REMEMBER_WINDOW, ROW_SWITCH, "Remember window", ""},
@@ -140,7 +140,6 @@ static const Row rows[] = {
     {2, OPT_CHANGING_RULES, ROW_SWITCH, "Changing rules", "Default for a new game\nSetup Game sets each game"},
     {2, OPT_SAVE_FOLDER, ROW_PATH, "Save folder", "Applies at the next start\nOld saves do not move"},
     {3, OPT_THREE_COLUMN_SQUADS, ROW_SWITCH, "Three-column squads", "When the squad screen\nopens next"},
-    {3, OPT_FULLSCREEN, ROW_SWITCH, "Full screen", "Use the monitor resolution"},
     {3, OPT_STARTER_JANUARY_EUROPE, ROW_SWITCH, "January transfers in Europe", "Other registration rules\nstill apply"},
     {3, OPT_STARTER_SEASON_TICKETS, ROW_SWITCH, "First-year season tickets", "Enable before starting\na new game"},
     {3, OPT_STARTER_YOUTH_OFFERS, ROW_SWITCH, "Under-18 offer fix", "Players may still reject\nfor other reasons"},
@@ -155,6 +154,7 @@ static const Row rows[] = {
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
 
 static const char *const switch_text[] = {"On", "Off"}, *const switch_word[] = {"on", "off"};
+static const char *const window_text[] = {"Schermo intero", "Finestra"};
 static const char *const display_text[] = {"1280x800", "Classic", "Desktop"};
 static const char *const display_word[] = {"widescreen", "classic", "desktop"};
 
@@ -289,7 +289,7 @@ static int open_save_folder(const char *dir)
 /* The index of the current value of a row: 0 or 1. */
 static int current_index(const Row *r)
 {
-    if (r->kind == ROW_SWITCH) return options_bool(r->id) ? 0 : 1;
+    if (r->kind == ROW_SWITCH || r->kind == ROW_WINDOW) return options_bool(r->id) ? 0 : 1;
     if (r->kind == ROW_DISPLAY || r->kind == ROW_YOUTH) return options_enum(r->id);
     return 0;
 }
@@ -297,6 +297,7 @@ static int current_index(const Row *r)
 /* Column weights: the label, three values and the note, as wide as the original's columns allow (Game
  * Settings: 3, 1, 1, 1, 1 at 0x8239ad). A switch row has two values, so its note starts in the third value
  * column. */
+static const uint8_t weights_window[] = {32, 26, 20, 42};
 static const uint8_t weights_two[] = {38, 17, 17, 48};
 static const uint8_t weights_display[] = {30, 18, 16, 18, 38};
 static const uint8_t weights_path[] = {38, 17, 22, 43};
@@ -354,11 +355,11 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
     int count = r->kind == ROW_YOUTH ? 5 : r->kind == ROW_DISPLAY ? 3 : 2;
     static const uint8_t weights_youth[] = {30,9,9,9,9,9,45};
     static const char *const youth_words[] = {"0","1","2","3","4"};
-    const uint8_t *weights = count == 5 ? weights_youth : count == 3 ? weights_display : weights_two;
+    const uint8_t *weights = count == 5 ? weights_youth : count == 3 ? weights_display : r->kind == ROW_WINDOW ? weights_window : weights_two;
     int a = area(ROW_X1, y1, ROW_X2, y2, count + 2, weights, 1, 0);
     plain(a, 0, r->label, 3, light);
     for (int i = 0; i < count; i++) {
-        const char *s = r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
+        const char *s = r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
         if (i == cur) current(a, i + 1, s);
         else choice(a, i + 1, s, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
     }
@@ -400,7 +401,7 @@ static void options_build(void)
     int y = 176;
     int row_height = tab == 1 ? 28 : 32;
     int row_step = tab == 1 ? 31 : 35;
-    if(tab==3){row_height=25;row_step=28;} /* eleven Starter Kit rows above Close */
+    if(tab==1||tab==3){row_height=25;row_step=28;} /* eleven Graphics rows above Close */
     for (int i = 0; i < ROW_COUNT; i++) {
         if (rows[i].tab != tab) continue;
         build_row(&rows[i], i, y, y + row_height, green, light);
@@ -458,7 +459,7 @@ static void apply(const Row *r, int index, int value)
         return;
     }
     const char *word = NULL;
-    if (r->kind == ROW_SWITCH && value < 2) word = switch_word[value];
+    if ((r->kind == ROW_SWITCH || r->kind == ROW_WINDOW) && value >= 0 && value < 2) word = switch_word[value];
     if (r->kind == ROW_DISPLAY && value < 3) word = display_word[value];
     static const char *const youth_words[] = {"0","1","2","3","4"};
     if (r->kind == ROW_YOUTH && value >= 0 && value < 5) word = youth_words[value];

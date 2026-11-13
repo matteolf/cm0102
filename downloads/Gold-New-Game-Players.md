@@ -50,3 +50,8 @@ Il preparatore Windows viene compilato con ottimizzazione `-O2` anche quando la 
 Il setup installa `add from downloaded database.exe`, `add from downloaded database.lnk` e `Pulisci ZIP.lnk` dentro `game`, rimuovendo le precedenti copie dalla cartella principale. Il preparatore trova `Data`, `Seasons` e gli eventuali pacchetti inclusi in `PlayerData` accanto al proprio eseguibile.
 
 Dalla schermata **Importa giocatori**, **Avvia preparatore** apre il programma separato con il database base selezionato nel gioco. Il gioco resta responsivo mentre attende la chiusura del preparatore; gli altri comandi della schermata rimangono sospesi per evitare operazioni concorrenti sul catalogo. Alla riuscita viene ricaricato il catalogo per le nuove partite; se lo stato corrente non consente di ricaricarlo compare la richiesta di riavvio. L'annullamento non ricarica i dati. La funzione è disponibile prima di iniziare una carriera.
+
+
+## Schermo intero o finestra
+
+Apri **Gold Edition Options → Graphics → Visualizzazione** e scegli **Schermo intero** oppure **Finestra**. Il cambio è immediato e viene salvato nelle impostazioni. In finestra sono disponibili barra del titolo e pulsanti Windows per ridurre a icona, ingrandire e chiudere; la finestra è ridimensionabile. Il comando è stato spostato dalla scheda Starter Kit a Graphics. Su Windows resta disponibile anche **F11** per passare tra schermo intero e finestra quando le scorciatoie sono abilitate.
