@@ -36,7 +36,7 @@ static SDL_Thread *pending;
 int season_game_on(void) { return game_on; }
 uint32_t win_static_alloc(uint32_t bytes)
 {
-    assert(bytes == 1600 + 8*0xd4); allocations++; return SCRATCH;
+    assert(bytes == 1600 + 0xd4); allocations++; return SCRATCH;
 }
 uint32_t rt_host_fn(const char *name, RtFn fn)
 {
@@ -58,7 +58,7 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
     case 0x803f80:
         assert(count == 2 && !strcmp(win_str(args[0]), "Importa giocatori")); break;
     case 0x803fd0:
-        assert(count == 11 && ((args[0] == 120 && args[2] == 445)||(args[0]==460&&args[2]==785)));
+        assert(count == 11 && (args[0] == 120 && args[2] == 785));
         /* Original 0x5ee373..0x5ee3a2 copies this text without a bound into
          * widget+0x80; the next fields start at +0x180. Enforce that real ABI
          * limit rather than letting a permissive mock hide memory corruption. */
@@ -71,13 +71,9 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
         }
         break;
     case 0x5ed300:
-        assert(count == 11 && args[4] == 2 && args[5] == 2 && (args[7] == 4||args[7]==3));
-        if(args[0]==460){assert(rd32(g_mem,args[8]+0xcc)==0x7d45);assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d46);assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d47);assert(rd32(g_mem,args[8]+3*0xd4+0xcc)==0x7d48);menu_count++;break;}
-        assert(!strcmp(win_str(args[8] + 4), "Avvia preparatore"));
-        assert(rd32(g_mem, args[8] + 0xcc) == CHOOSE);
-        assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d42);
-        assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d43);
-        assert(rd32(g_mem,args[8]+3*0xd4+0xcc)==0x7d44);menu_count++; break;
+        assert(count == 11 && args[7] == 1);
+        assert(!strcmp(win_str(args[8]+4),"Avvia preparatore"));
+        assert(rd32(g_mem,args[8]+0xcc)==CHOOSE);menu_count++;break;
     case 0x5edcc0: assert(count == 2 && !args[1]); back_enabled = (int)args[0]; break;
     case 0x7615d0: assert(count == 1); sidebar_calls++; result = sidebar_handled; break;
     case 0x7643d0: assert(count == 1); game_input_calls++; result = returned_game_input; break;
@@ -126,7 +122,7 @@ int host_pick_csv_file(const char *title,char ***paths,size_t *count)
 int player_import_csv(const char *path,char *report,size_t room){assert(pending&&!pending->ran);assert(!strcmp(path,"/tmp/correzioni.csv"));csv_imports++;snprintf(report,room,"CSV corretto.");return 1;}
 int player_import_export_csv(char *report,size_t room){assert(pending&&!pending->ran);exports++;snprintf(report,room,"CSV esportato.");return 1;}
 int player_import_folder(char *out,size_t room){snprintf(out,room,"/tmp/PlayerImports");return 1;}
-void player_import_history(char *out,size_t room){snprintf(out,room,"Importati completamente\nNessuno ZIP\nIn parte - da correggere\nTest.zip: 2");}
+void player_import_history(char *out,size_t room){(void)out;(void)room;assert(!"catalogue history must never be read by launcher");}
 int host_open_folder(const char *path){assert(!strcmp(path,"/tmp/PlayerImports"));folder_opens++;return 1;}
 int seasons_db_preflight(char *report, size_t room)
 {
@@ -135,7 +131,7 @@ int seasons_db_preflight(char *report, size_t room)
 int historical_intake_reload(void) { assert(!pending); reloads++; return reload_ok; }
 SDL_Thread *SDL_CreateThread(int (*fn)(void *), const char *name, void *data)
 {
-    assert(!strcmp(name, "player-import") && !pending); creates++;
+    assert(!strcmp(name, "player-preparer") && !pending); creates++;
     if (create_fail) return NULL;
     pending = calloc(1, sizeof *pending); assert(pending);
     pending->fn = fn; pending->data = data; return pending;
@@ -161,7 +157,7 @@ static void frame(int expected_menu, int expected_back)
     menu_count = 0; back_enabled = -1; visible_report[0] = 0; last_label_bottom = 0;
     reset_cpu(); screen_build();
     assert(cpu.eax == 0 && cpu.esp == STACK + 4 && cpu.ecx == 23 && cpu.ebx == 31);
-    assert(menu_count == expected_menu*2 && back_enabled == expected_back);
+    assert(menu_count == expected_menu && back_enabled == expected_back);
 }
 static void press(uint32_t id, uint32_t expected_return)
 {
@@ -191,28 +187,22 @@ int host_run_player_preparer(const char *program,const char *base)
 int main(void)
 {
  g_mem=calloc(1,0x1000000);assert(g_mem);
- game_on=1;player_import_screen_open();assert(!allocations&&!pushes);
- game_on=0;reset_cpu();player_import_screen_open();assert(allocations==1&&pushes==1);frame(1,1);
- int old_picker=picker_calls;
- /* The game remains responsive while a separate process performs preparation.
-  * Only successful completion refreshes the new-career catalogue. */
- int before_reload=reloads;
- press(CHOOSE,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);frame(1,1);
- assert(external_calls==1&&!imports&&picker_calls==old_picker&&reloads==before_reload+1);
- assert(strstr(visible_report,"Dati elaborati aggiornati"));
+ game_on=1;player_import_screen_open();assert(!allocations&&!pushes&&!pending);
+ game_on=0;reset_cpu();player_import_screen_open();
+ assert(allocations==1&&pushes==1&&pending&&external_calls==0);
+ frame(0,0);press(0,0);assert(external_calls==0);
+ run_worker();press(0,0xfffffff5u);frame(1,1);
+ assert(external_calls==1&&!imports&&!picker_calls&&!reloads);
+ assert(strstr(visible_report,"Riavvia"));
  for(int result=-1;result<=2;result++){
-  if(result==1)continue;external_result=result;before_reload=reloads;
+  external_result=result;
   press(CHOOSE,0xfffffff5u);frame(0,0);run_worker();press(0,0xfffffff5u);frame(1,1);
-  assert(reloads==before_reload&&!imports&&picker_calls==old_picker);
-  assert(strstr(visible_report,result<0?"Impossibile avviare":result==2?"annullata":"non completata"));
+  assert(!reloads&&!imports&&!picker_calls);
+  assert(strstr(visible_report,result<0?"Impossibile avviare":result==2?"annullata":result==0?"non completata":"Riavvia"));
  }
- external_result=1;reload_ok=0;
- press(CHOOSE,0xfffffff5u);run_worker();press(0,0xfffffff5u);frame(1,1);assert(strstr(visible_report,"Riavvia"));reload_ok=1;
- /* Existing prepared data can be cleaned on demand, without opening ZIPs. */
- press(0x7d42,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);frame(1,1);
- assert(prepares==1&&clean_calls==1&&compact_calls==1&&!imports&&picker_calls==old_picker);
- press(0x7d43,0xfffffff5u);run_worker();press(0,0xfffffff5u);assert(preflights==1);
- press(0x7d44,(uint32_t)-4);assert(settings==1);
+ create_fail=1;press(CHOOSE,0xfffffff5u);frame(1,1);
+ assert(!pending&&strstr(visible_report,"thread unavailable"));create_fail=0;
+ press(0,9);assert(sidebar_calls==1&&game_input_calls==1);
  game_on=1;int before=pushes;player_import_screen_open();assert(pushes==before);
- free(g_mem);puts("PASS import screen never parses ZIPs; external process success/failure/cancel, catalogue refresh, prepared catalogue cleanup, preflight and live-game guard");return 0;
+ free(g_mem);puts("PASS immediate deferred external launch, responsive pending frames, success/failure/cancel, retry, thread failure, navigation and live-game guard; no legacy import or catalogue reload");return 0;
 }
