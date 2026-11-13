@@ -34,6 +34,7 @@ ManifestDPIAware true
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "LogicLib.nsh"
+!include "${__FILEDIR__}/player-tools.nsh"
 
 !define PRODUCT "CM 01/02: Gold Edition"
 ; Gold Edition is the visible name for new installs. Legacy saves/settings keep their stable data folder.
@@ -135,6 +136,7 @@ Section "Install"
   Delete "$INSTDIR\Pulisci ZIP.lnk"
   SetOutPath "$INSTDIR\game"
   File "/oname=add from downloaded database.exe" "${PREPARER}"
+  !insertmacro InstallPlayerTools
   CreateShortCut "$INSTDIR\game\add from downloaded database.lnk" "$INSTDIR\game\add from downloaded database.exe"
   CreateShortCut "$INSTDIR\game\Pulisci ZIP.lnk" "$INSTDIR\game\add from downloaded database.exe" "--clean-zips"
 !endif

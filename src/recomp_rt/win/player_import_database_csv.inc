@@ -66,6 +66,11 @@ static int db_role(Person *p,const char *s)
 }
 static int db_birth(const char *s,Person *p)
 {
+ /* Excel may localize ISO dates on save. Slash dates are explicitly Italian
+  * day/month/year; never infer US order or invent missing birth dates. */
+ char text[64];size_t n=strlen(s);while(n&&(s[n-1]==' '||s[n-1]=='\t'))n--;
+ while(n&&(*s==' '||*s=='\t')){s++;n--;}
+ if(n>=sizeof text)return 0;memcpy(text,s,n);text[n]=0;s=text;
  if(parse_birth(s,p))return 1;
  int d,m,y;char extra;if(sscanf(s,"%d/%d/%d%c",&d,&m,&y,&extra)!=3||y<1901||y>9987||m<1||m>12||d<1||d>mdays(y,m))return 0;
  char iso[32];snprintf(iso,sizeof iso,"%04d-%02d-%02d",y,m,d);return parse_birth(iso,p);

@@ -1,11 +1,15 @@
 param(
     [string]$Destination = (Join-Path $PSScriptRoot "../../packaging/player-data"),
     [switch]$RepositoryParts,
-    [string]$UploadDestination = (Join-Path $PSScriptRoot "../../packaging/player-data-upload")
+    [string]$UploadDestination = (Join-Path $PSScriptRoot "../../packaging/player-data-upload"),
+    [string]$SourceRoot = ""
 )
 $ErrorActionPreference = "Stop"
-$source = Join-Path $env:APPDATA "cm0102"
+$source = if ($SourceRoot) { [System.IO.Path]::GetFullPath($SourceRoot) } else { Join-Path $env:APPDATA "cm0102" }
 $imports = Join-Path $source "PlayerImports"
+# The native importer uses the same exclusive lock. Keep one coherent generation.
+$exportLock = [System.IO.File]::Open((Join-Path $imports "import.lock"), [System.IO.FileMode]::OpenOrCreate, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+try {
 $token = (Get-Content -LiteralPath (Join-Path $imports "current") -Raw).Trim()
 if ($token -notmatch '^[0-9a-f]{16}$') { throw "Generazione non valida. Esegui prima add from downloaded database.exe." }
 $target = Join-Path $Destination "PlayerImports"
@@ -50,7 +54,19 @@ if ($RepositoryParts) {
             Copy-Item -LiteralPath (Join-Path $target $name) -Destination $payloadImports
         }
         Get-ChildItem -LiteralPath $names -Filter "names-v1-*.bin" -File | Copy-Item -Destination $payloadNames
-        [System.IO.Compression.ZipFile]::CreateFromDirectory($payload, $archive, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+        # Stable order and timestamps: the same data must not create a new commit.
+        $zipStream = [System.IO.File]::Create($archive)
+        $zip = [System.IO.Compression.ZipArchive]::new($zipStream, [System.IO.Compression.ZipArchiveMode]::Create, $false)
+        try {
+            foreach ($file in (Get-ChildItem -LiteralPath $payload -Recurse -File | Sort-Object FullName)) {
+                $relative = $file.FullName.Substring($payload.Length + 1).Replace('\', '/')
+                $entry = $zip.CreateEntry($relative, [System.IO.Compression.CompressionLevel]::Optimal)
+                $entry.LastWriteTime = [DateTimeOffset]::new(1980, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+                $inputFile = $file.OpenRead()
+                $entryStream = $entry.Open()
+                try { $inputFile.CopyTo($entryStream) } finally { $entryStream.Dispose(); $inputFile.Dispose() }
+            }
+        } finally { $zip.Dispose(); $zipStream.Dispose() }
         New-Item -ItemType Directory -Force -Path $UploadDestination | Out-Null
         $parts = @()
         $inputStream = [System.IO.File]::OpenRead($archive)
@@ -69,11 +85,11 @@ if ($RepositoryParts) {
                 $outputStream = [System.IO.File]::Create("$path.tmp")
                 try { $outputStream.Write($buffer, 0, $count) } finally { $outputStream.Dispose() }
                 Move-Item -LiteralPath "$path.tmp" -Destination $path -Force
-                $parts += @{ name = $name; bytes = $count }
+                $parts += [ordered]@{ name = $name; bytes = $count }
                 $index++
             }
         } finally { $inputStream.Dispose() }
-        $manifest = @{ version = 1; generation = $token; sha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLower(); parts = $parts }
+        $manifest = [ordered]@{ version = 1; generation = $token; sha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLower(); parts = $parts }
         $json = $manifest | ConvertTo-Json -Depth 5
         [System.IO.File]::WriteAllText((Join-Path $UploadDestination "manifest.json.tmp"), $json, [System.Text.UTF8Encoding]::new($false))
         Move-Item -LiteralPath (Join-Path $UploadDestination "manifest.json.tmp") -Destination (Join-Path $UploadDestination "manifest.json") -Force
@@ -82,3 +98,5 @@ if ($RepositoryParts) {
         Write-Host "CARICA nella repo packaging/player-data-upload TUTTI i file di: $UploadDestination"
     } finally { Remove-Item -LiteralPath $stage -Recurse -Force }
 }
+
+} finally { $exportLock.Dispose() }

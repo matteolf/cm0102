@@ -19,3 +19,9 @@ Chiudere gioco e preparatore, installare nella cartella Gold Edition esistente e
 [Scarica aggiornamento 02](Gold-Update-2026-11-13-02-Compact-Package-1.0.0-x64-Setup.exe)
 
 Aggiorna il preparatore offline senza sostituire il gioco. Dopo l'installazione avvia **game/Compatta pacchetto giocatori**: converte i dati esistenti, senza rileggere gli ZIP, e ripulisce vecchie generazioni, CSV completo e temporanei. Il menu offre anche **Pulisci file elaborati**. Mantiene profili consolidati, CA/PA, errori e decisioni manuali; esclude non giocatori e nati prima del 1980. Dettagli in `docs/release/compact-player-package-02.md`.
+
+## 13 novembre 2026 — 07 — Invio repo e correzioni CSV
+
+[Scarica aggiornamento 07](Gold-Update-2026-11-13-07-Repo-Upload-CSV-1.0.0-x64-Setup.exe)
+
+Aggiorna il preparatore mantenendo il gioco 06. **Invia alla repo** esporta i dati elaborati, li divide in parti da 20 MiB e li carica su origin/main tramite un clone temporaneo, senza cambiare branch o modifiche locali. Il reimport CSV conserva una copia dell'input, segnala action mancanti e accetta anche le date italiane GG/MM/AAAA. Usare **Reimporta correzioni CSV** nel preparatore aggiornato. Dettagli in `docs/release/preparer-repo-upload-07.md`.

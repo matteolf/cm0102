@@ -16,6 +16,7 @@
 #include <shobjidl.h>
 #include <shlobj.h>
 #include <shellapi.h>
+#include <wchar.h>
 #endif
 Cpu cpu;Fpu fpu;uint8_t *g_mem;int rt_unwinding;
 char win_game_dir[1024];
@@ -39,7 +40,7 @@ static int prepare_names(const char *base)
 #ifdef _WIN32
 /* Explorer-style folder picker, initialized to the installation's Seasons
  * directory. Cancellation returns before any importer or catalogue write. */
-static int select_source_folder(char *out,size_t room)
+static int select_folder(char *out,size_t room,const wchar_t *title,const wchar_t *button)
 {
  HRESULT init=CoInitializeEx(NULL,COINIT_APARTMENTTHREADED|COINIT_DISABLE_OLE1DDE);
  if(FAILED(init)&&init!=RPC_E_CHANGED_MODE)return -1;
@@ -49,8 +50,8 @@ static int select_source_folder(char *out,size_t room)
  if(SUCCEEDED(hr)){
   FILEOPENDIALOGOPTIONS flags=0;hr=IFileOpenDialog_GetOptions(dialog,&flags);
   if(SUCCEEDED(hr))hr=IFileOpenDialog_SetOptions(dialog,flags|FOS_PICKFOLDERS|FOS_FORCEFILESYSTEM|FOS_PATHMUSTEXIST|FOS_NOCHANGEDIR);
-  IFileOpenDialog_SetTitle(dialog,L"add from downloaded database");
-  IFileOpenDialog_SetOkButtonLabel(dialog,L"Seleziona cartella ZIP");
+  IFileOpenDialog_SetTitle(dialog,title);
+  IFileOpenDialog_SetOkButtonLabel(dialog,button);
   wchar_t initial[1800];
   if(MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,out,-1,initial,1800)){
    IShellItem *start=NULL;
@@ -69,9 +70,11 @@ static int select_source_folder(char *out,size_t room)
  if(result<0)fprintf(stderr,"Impossibile selezionare la cartella ZIP (Windows %08lx).\n",(unsigned long)hr);
  return result;
 }
+static int select_source_folder(char *out,size_t room){return select_folder(out,room,L"add from downloaded database",L"Seleziona cartella ZIP");}
 #endif
 
 #include "manage_players.inc"
+#include "upload_players.inc"
 static int run(int argc,char **argv)
 {
  char root[1800],source[1800],base[1800],report[3000];
@@ -80,10 +83,20 @@ static int run(int argc,char **argv)
  int interactive=argc==1||(clean_only&&argc==2)||from_game;
  if(!host_program_path(root,sizeof root))return 1;
  char *slash=strrchr(root,'/');if(!slash)slash=strrchr(root,'\\');if(slash)*slash=0;else strcpy(root,".");
- int action=argc>1&&!strcmp(argv[1],"--compact")?2:argc>1&&!strcmp(argv[1],"--prune")?3:argc>1&&!strcmp(argv[1],"--csv")?4:1;
+ int action=argc>1&&!strcmp(argv[1],"--send-repo")?6:argc>1&&!strcmp(argv[1],"--compact")?2:argc>1&&!strcmp(argv[1],"--prune")?3:argc>1&&!strcmp(argv[1],"--csv")?4:1;
 #ifdef _WIN32
  if(interactive&&!clean_only){action=management_choice();if(!action)return 2;}
 #endif
+ if(action==6){
+#ifdef _WIN32
+  char repository[1800]="C:/cm0102";
+  if(argc>2&&!interactive)snprintf(repository,sizeof repository,"%s",argv[2]);
+  else {int selected=select_folder(repository,sizeof repository,L"Invia alla repo - seleziona il clone Git",L"Usa questa repo");if(selected<=0)return selected==0?2:1;}
+  return send_ready_to_repo(root,repository);
+#else
+  fputs("Invio dal preparatore disponibile su Windows.\n",stderr);return 1;
+#endif
+ }
  if(action!=1){
   if(!from_game&&argc>3){
 #ifdef _WIN32
@@ -172,7 +185,7 @@ int main(int argc,char **argv)
 #endif
  int result=run(argc,argv);
 #ifdef _WIN32
- if((argc==1||(argc==2&&(!strcmp(argv[1],"--clean-zips")||!strcmp(argv[1],"--compact")||!strcmp(argv[1],"--prune")||!strcmp(argv[1],"--csv")))||(argc==3&&!strcmp(argv[1],"--from-game")))&&result!=2){puts(result?"Preparazione non completata. Premi Invio per chiudere.":"Premi Invio per chiudere.");getchar();}
+ if((argc==1||(argc==2&&(!strcmp(argv[1],"--clean-zips")||!strcmp(argv[1],"--compact")||!strcmp(argv[1],"--prune")||!strcmp(argv[1],"--csv")||!strcmp(argv[1],"--send-repo")))||(argc==3&&!strcmp(argv[1],"--from-game")))&&result!=2){puts(result?"Operazione non completata. Premi Invio per chiudere.":"Premi Invio per chiudere.");getchar();}
 #endif
  int code=result==2?(argc==3&&!strcmp(argv[1],"--from-game")?2:0):result;
 #ifdef _WIN32
