@@ -19,3 +19,11 @@ Il test del runtime verifica anche il wrapper della pulizia, lo stack, le assegn
 Chiudere gioco e preparatore, eseguire `Gold-Update-2026-11-13-06-Incremental-Intake-1.0.0-x64-Setup.exe` selezionando la Gold Edition esistente. Include tutte le modifiche precedenti e il preparatore consolidato. Aggiorna anche l'eventuale eseguibile con il vecchio nome Bosman per evitare che un collegamento precedente avvii un programma non aggiornato; salva i programmi precedenti come `.before-update-06` e crea `Avvia Gold Edition.lnk` nella cartella del gioco.
 
 Le modifiche riguardano l'inserimento delle nuove carriere. Non aggiungono persone caricando un salvataggio e non spostano i file di partita. L'inclusione del catalogo privato nel setup resta predisposta, ma nella repo al momento di questa build non erano presenti manifest e parti esportate dell'utente.
+
+## Correzione successiva alla review
+
+Il chiamante della pulizia scrive solo un byte nello slot dello stack poi letto come DWORD. Il remover originale usa soltanto quel byte. Il controllo dell'ottimizzazione ora maschera `type & 0xff` prima di verificare l'intervallo 1..64: i byte superiori residui non disabilitano più il salto delle ricerche vuote. Restano necessari il chiamante verificato, lo stesso staff e l'assenza di preferenze.
+
+Il test passa categorie pulite, categorie con prefisso `0x01800000` (incluso `0x01800001`) e `0xffffff00`, verificando anche byte bassi 0/65/255, staff/caller errati e preferenze esistenti. ASan/UBSan superati; 300 confronti byte per byte contro qsort6 e 57.600 chiamate vuote accettate nei tre gruppi sintetici. Questi controlli non misurano il tempo di una carriera reale.
+
+Questa correzione è nei sorgenti della PR; i setup già pubblicati 06 e 07 non vengono sostituiti e non la contengono nel gioco. Il setup 07 aggiorna soltanto il preparatore.

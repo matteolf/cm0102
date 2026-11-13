@@ -23,8 +23,17 @@ int main(void)
  qsort6_stack stack={g_mem,0x80000,BASE,0,0,0,0,0x7c6d40};
  for(unsigned i=0;i<ADDED;i++){
   unsigned id=i*2+1,n=INITIAL+i+1;wr32(g_mem,STAFF,id);intake_preference_sort_scope(STAFF);
-  for(unsigned type=1;type<=64;type++)assert(intake_preference_delete_empty(STAFF,type,0x7abde2));
-  assert(!intake_preference_delete_empty(STAFF,1,0x1234));
+  /* The native caller leaves the old staff pointer's upper bytes in the slot. */
+  for(unsigned type=1;type<=64;type++){
+   assert(intake_preference_delete_empty(STAFF,type,0x7abde2));
+   assert(intake_preference_delete_empty(STAFF,0x01800000u|type,0x7abde2));
+   assert(intake_preference_delete_empty(STAFF,0xffffff00u|type,0x7abde2));
+  }
+  assert(!intake_preference_delete_empty(STAFF,0x01800000u,0x7abde2));
+  assert(!intake_preference_delete_empty(STAFF,0x01800041u,0x7abde2));
+  assert(!intake_preference_delete_empty(STAFF,0xffffffffu,0x7abde2));
+  assert(!intake_preference_delete_empty(STAFF,0x01800001u,0x1234));
+  assert(!intake_preference_delete_empty(STAFF+4,0x01800001u,0x7abde2));
   row(g_mem+BASE+(n-1)*6,id,1);row(reference+(n-1)*6,id,1);wr32(g_mem,MANAGER+0x44,n);
   assert(!intake_preference_sort_append(BASE,n,5,0x7c6bdf));
   assert(!intake_preference_sort_append(BASE,n,6,0x1234));
@@ -32,7 +41,7 @@ int main(void)
   t=seconds();qsort6(reference,n,6,&stack);native_time+=seconds()-t;
   assert(!memcmp(reference,g_mem+BASE,n*6));
  }
- wr32(g_mem,STAFF,0);intake_preference_sort_scope(STAFF);assert(!intake_preference_delete_empty(STAFF,1,0x7abde2));
+ wr32(g_mem,STAFF,0);intake_preference_sort_scope(STAFF);assert(!intake_preference_delete_empty(STAFF,0x01800001u,0x7abde2));
  intake_preference_sort_end();assert(!intake_preference_sort_append(BASE,INITIAL+ADDED,6,0x7c6bdf));
  /* Wildcard/duplicate/unsorted input must retain the original implementation. */
  for(unsigned bad=0;bad<3;bad++){
@@ -42,6 +51,6 @@ int main(void)
   uint8_t before[18];memcpy(before,g_mem+BASE,18);
   assert(!intake_preference_sort_append(BASE,3,6,0x7c6bdf)&&!memcmp(before,g_mem+BASE,18));intake_preference_sort_end();
  }
- printf("PASS %u exact matches against original-compatible qsort6; %u absent searches avoided; incremental %.6fs versus full sorts %.6fs (synthetic only)\n",ADDED,ADDED*64,fast_time,native_time);
+ printf("PASS %u exact matches against original-compatible qsort6; %u absent searches avoided; incremental %.6fs versus full sorts %.6fs (synthetic only)\n",ADDED,ADDED*64*3,fast_time,native_time);
  free(reference);free(g_mem);
 }

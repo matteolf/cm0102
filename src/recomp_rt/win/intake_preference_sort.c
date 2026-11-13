@@ -44,6 +44,9 @@ void intake_preference_sort_scope(uint32_t staff)
 int intake_preference_delete_empty(uint32_t staff,uint32_t type,uint32_t caller)
 {
  /* CALL_SITES verifies original 0x7abddd -> 0x7c6bf0 at generation time. */
+ /* The caller writes only the category byte into a reused DWORD stack slot;
+  * original 0x7c6c0e consumes only that byte. Upper bits are not category data. */
+ type&=0xffu;
  if(!enabled||!empty_scope||!scope_staff||staff!=scope_staff||rd32(g_mem,staff)!=scope_id||type<1||type>64||caller!=0x7abde2u)return 0;
  deletes_avoided++;return 1;
 }
