@@ -433,6 +433,7 @@ if(NOT WIN32)
         src/recomp_rt/win/season_dates_table.c src/recomp_rt/host/posix.c)
     target_include_directories(player_import_capacity_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME player_import_capacity COMMAND player_import_capacity_test)
+    add_test(NAME player_import_consolidated COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/import/test_consolidated.py")
     add_test(NAME player_import_native COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/import/test_import.py")
     set_tests_properties(player_import_native PROPERTIES ENVIRONMENT "CC=${CMAKE_C_COMPILER}")
     add_executable(player_import_sample_test tests/import/test_import_sample.c

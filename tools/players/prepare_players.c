@@ -70,6 +70,8 @@ static int select_source_folder(char *out,size_t room)
  return result;
 }
 #endif
+
+#include "manage_players.inc"
 static int run(int argc,char **argv)
 {
  char root[1800],source[1800],base[1800],report[3000];
@@ -78,6 +80,34 @@ static int run(int argc,char **argv)
  int interactive=argc==1||(clean_only&&argc==2)||from_game;
  if(!host_program_path(root,sizeof root))return 1;
  char *slash=strrchr(root,'/');if(!slash)slash=strrchr(root,'\\');if(slash)*slash=0;else strcpy(root,".");
+ int action=argc>1&&!strcmp(argv[1],"--compact")?2:argc>1&&!strcmp(argv[1],"--prune")?3:argc>1&&!strcmp(argv[1],"--csv")?4:1;
+#ifdef _WIN32
+ if(interactive&&!clean_only){action=management_choice();if(!action)return 2;}
+#endif
+ if(action!=1){
+  if(!from_game&&argc>3){
+#ifdef _WIN32
+   _putenv_s("RECOMP_PLAYER_IMPORT_DIR",argv[3]);
+#else
+   setenv("RECOMP_PLAYER_IMPORT_DIR",argv[3],1);
+#endif
+  }
+  if(action==3){int ok=player_import_prune_obsolete(report,sizeof report);puts(report);return ok?0:1;}
+  if(action==4){
+   char **paths=NULL;size_t count=0;
+   if(argc>2&&!interactive){paths=calloc(1,sizeof *paths);paths[0]=strdup(argv[2]);count=1;}
+   else if(host_pick_csv_file("Correzioni giocatori",&paths,&count)!=1)return 2;
+   int ok=count==1&&player_import_csv(paths[0],report,sizeof report);host_free_paths(paths,count);puts(report);
+   if(ok){ok=player_import_consolidate(report,sizeof report);puts(report);}
+   if(ok){snprintf(base,sizeof base,"%s",from_game?argv[2]:"");if(!*base)snprintf(base,sizeof base,"%s/Data",root);ok=player_import_remove_existing(base,report,sizeof report);puts(report);if(ok)ok=prepare_names(base);if(ok){ok=player_import_prune_obsolete(report,sizeof report);puts(report);}}
+   return ok?0:1;
+  }
+  int ok=player_import_consolidate(report,sizeof report);puts(report);if(!ok)return 1;
+  snprintf(base,sizeof base,"%s",from_game?argv[2]:argc>2?argv[2]:"");if(!*base)snprintf(base,sizeof base,"%s/Data",root);
+  if(!player_import_remove_existing(base,report,sizeof report)){puts(report);fputs("Pacchetto consolidato; ripetere la preparazione con il database base corretto.\n",stderr);return 1;}puts(report);
+  if(!prepare_names(base))return 1;
+  ok=player_import_prune_obsolete(report,sizeof report);puts(report);return ok?0:1;
+ }
  if(clean_only&&argc>2)snprintf(source,sizeof source,"%s",argv[2]);
  else if(!clean_only&&!from_game&&argc>1)snprintf(source,sizeof source,"%s",argv[1]);else snprintf(source,sizeof source,"%s/Seasons",root);
 #ifdef _WIN32
@@ -142,7 +172,7 @@ int main(int argc,char **argv)
 #endif
  int result=run(argc,argv);
 #ifdef _WIN32
- if((argc==1||(argc==2&&!strcmp(argv[1],"--clean-zips"))||(argc==3&&!strcmp(argv[1],"--from-game")))&&result!=2){puts(result?"Preparazione non completata. Premi Invio per chiudere.":"Premi Invio per chiudere.");getchar();}
+ if((argc==1||(argc==2&&(!strcmp(argv[1],"--clean-zips")||!strcmp(argv[1],"--compact")||!strcmp(argv[1],"--prune")||!strcmp(argv[1],"--csv")))||(argc==3&&!strcmp(argv[1],"--from-game")))&&result!=2){puts(result?"Preparazione non completata. Premi Invio per chiudere.":"Premi Invio per chiudere.");getchar();}
 #endif
  int code=result==2?(argc==3&&!strcmp(argv[1],"--from-game")?2:0):result;
 #ifdef _WIN32

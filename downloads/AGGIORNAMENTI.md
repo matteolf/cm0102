@@ -13,3 +13,9 @@ Le frecce già implementate nei profili sono verificate nei sorgenti e nei test:
 Questo setup è cumulativo: include finestra/schermo intero nelle impostazioni Graphics, preparatore e collegamenti dentro game, avvio del preparatore dal menu e scrittura cataloghi a blocchi da 1 MiB con avanzamento e compressione esplicita.
 
 Chiudere gioco e preparatore, installare nella cartella Gold Edition esistente e riaprire il profilo. Le frecce usano lo storico del salvataggio: non richiedono una nuova carriera. Test del renderer e dei gruppi superati; l'esecuzione interattiva su Windows non è stata verificata in questo ambiente.
+
+## 13 novembre 2026 — 02 — Pacchetto consolidato e pulizia
+
+[Scarica aggiornamento 02](Gold-Update-2026-11-13-02-Compact-Package-1.0.0-x64-Setup.exe)
+
+Aggiorna il preparatore offline senza sostituire il gioco. Dopo l'installazione avvia **game/Compatta pacchetto giocatori**: converte i dati esistenti, senza rileggere gli ZIP, e ripulisce vecchie generazioni, CSV completo e temporanei. Il menu offre anche **Pulisci file elaborati**. Mantiene profili consolidati, CA/PA, errori e decisioni manuali; esclude non giocatori e nati prima del 1980. Dettagli in `docs/release/compact-player-package-02.md`.
