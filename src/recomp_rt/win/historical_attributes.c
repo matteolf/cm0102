@@ -3,9 +3,7 @@
 int historical_attribute_relative(unsigned off)
 {
     /* Original 0x53a610 vector entries 14..31 (0x5389f3..0x538a4b). */
-    static const uint8_t offsets[]={0x1e,0x23,0x24,0x26,0x27,0x2a,0x2b,0x31,0x32,0x33,0x35,0x37,0x38,0x39,0x3a,0x3e,0x41,0x43};
-    for(unsigned i=0;i<sizeof offsets;i++)if(offsets[i]==off)return 1;
-    return 0;
+    return off>=0x1e && off<=0x43 && ((UINT64_C(0x291eb83361)>>(off-0x1e))&1u);
 }
 void historical_attributes_prepare(uint8_t out[70],const uint8_t database[70],const uint8_t resolved[70],int ca)
 {

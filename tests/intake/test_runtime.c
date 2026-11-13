@@ -2,6 +2,7 @@
 #include "win.h"
 #include "historical_intake.h"
 #include "historical_names.h"
+#include "historical_attributes.h"
 #include "historical_capacity.h"
 #include "intake_ledger.h"
 #include "club_teams.h"
@@ -28,9 +29,11 @@ char win_game_dir[1024];
 #define STATS 0x1610000u
 #define REFS 0x1620000u
 static unsigned stats_created,progress_calls,progress_complete;
-uint32_t win_static_alloc(uint32_t bytes){assert(bytes==64);return 0x1690000u;}
+static int b_team,complete_attributes,partial_mode;
+static unsigned rating_calls,parent_calls;
+uint32_t win_static_alloc(uint32_t bytes){assert(bytes==64||bytes==4);return bytes==64?0x1690000u:0x1690040u;}
 static uint32_t training_bytes;
-uint32_t rt_block_size(uint32_t p){assert(p==rd32(g_mem,0x1680000+0x651d));return training_bytes;}
+uint32_t rt_block_size(uint32_t p){if(p==rd32(g_mem,0x1688000))return rd32(g_mem,0x1688004)*80u;assert(p==rd32(g_mem,0x1680000+0x651d));return training_bytes;}
 static int mutate_existing;
 static uint32_t allocation=0x1900000u;static int regen_calls,placed,fail_placement,unwind_regen,fallbacks;
 static int game_on=1;
@@ -43,7 +46,7 @@ int win_existing_file(const char *p,char *out,size_t n){const char *path=!strcmp
 FILE *host_fopen(const char *path,const char *mode){return fopen(path,mode);}
 uint32_t rt_alloc(uint32_t n){uint32_t p=allocation;allocation+=(n+15)&~15u;return p;}
 void rt_free(uint32_t p){(void)p;}
-uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t out=rt_alloc(n);uint32_t size=p==rd32(g_mem,STATS+0x30)?rd32(g_mem,STATS+0x34)*39u:p==rd32(g_mem,0x1680000+0x651d)?training_bytes:3*52;memcpy(g_mem+out,g_mem+p,size);if(p==rd32(g_mem,0x1680000+0x651d))training_bytes=n;return out;}
+uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t out=rt_alloc(n);uint32_t size=p==rd32(g_mem,0x1688000)?rd32(g_mem,0x1688004)*80u:p==rd32(g_mem,STATS+0x30)?rd32(g_mem,STATS+0x34)*39u:p==rd32(g_mem,0x1680000+0x651d)?training_bytes:3*52;memcpy(g_mem+out,g_mem+p,size);if(p==rd32(g_mem,0x1680000+0x651d))training_bytes=n;return out;}
 void rt_fatal(const char *f,...){(void)f;abort();}
 int season_game_on(void){return game_on;}
 int season_change_is_creating(void){return 0;}
@@ -58,6 +61,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
 {
  (void)n;
  if(fn==0x5e76f0){assert(n==3&&!strcmp(win_str(args[0]),"Inserimento Giocatori")&&args[1]<=args[2]);progress_calls++;progress_complete=args[1]==args[2];return 1;}
+ if(fn==0x540a50){parent_calls++;assert(n==3&&args[0]==CLUB);wr32(g_mem,args[1],0);return b_team?CLUB+581u:0;}
  if(fn==0x7c5d80){
   if(daily_windows){
    uint32_t c=0x1800000;int year=rd16(g_mem,0xae2c92),day=rd16(g_mem,0xae2c90);
@@ -86,11 +90,11 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
  }
  if(fn==0x538ec0||fn==0x538bc0)return 0;
  if(fn==0x542740)return 1;
- if(fn==0x544380)return 10;
+ if(fn==0x544380){rating_calls++;return 10;}
  if(fn==0x7a6f10){
   assert(!historical_intake_regenerating());assert(args[1]==CLUB);
   if(fail_placement)return 0;
-  placed++;wr32(g_mem,args[0]+0x39,CLUB);wr32(g_mem,0x1800000,rd32(g_mem,args[0]));wr32(g_mem,0x1800004,rd32(g_mem,CLUB));return 1;
+  placed++;wr32(g_mem,args[0]+0x39,CLUB);wr32(g_mem,0x1800000,rd32(g_mem,args[0]));wr32(g_mem,0x1800004,partial_mode?17u:rd32(g_mem,b_team?CLUB+581u:CLUB));return 1;
  }
  if(fn==0x4cf5a0)return rd32(g_mem,args[0]+0x39)?0x1800000:0;
  assert(0);return 0;
@@ -100,6 +104,7 @@ static void record(uint8_t *r,unsigned id,const char *first,const char *last,int
 {
  memset(r,0,432);r[0]=id;strcpy((char *)r+32,first);strcpy((char *)r+84,last);
  wr16(r,188,year);wr16(r,190,day);strcpy((char *)r+196,club);strcpy((char *)r+248,"Italy");strcpy((char *)r+300,"Italy");
+ if(complete_attributes)for(unsigned off=0x1e;off<=0x44;off++)if(historical_attribute_relative(off))r[352+off]=15;
  wr16(r,352+5,120);wr16(r,352+7,180);wr16(r,352+9,5000);wr16(r,352+11,5000);wr16(r,352+13,5000);
 }
 static void names(unsigned table,const char **strings,unsigned n)
@@ -112,7 +117,7 @@ static void setup(void)
 {
  memset(g_mem,0,0x2000000);wr32(g_mem,0xb74350,STATS);wr32(g_mem,STATS+0x30,REFS);wr32(g_mem,STATS+0x34,1);memset(g_mem+REFS,0xff,32);wr32(g_mem,0xae23bc,STAFF_BASE);wr32(g_mem,0xae2364,40);wr32(g_mem,0xae23c4,PLAYER_BASE);wr32(g_mem,0xae236c,1);wr32(g_mem,0xae2d0c,STATE_BASE);wr32(g_mem,0xb7434c,REGEN);
  wr32(g_mem,0xae23b4,CLUB);wr32(g_mem,0xae235c,1);wr32(g_mem,0xae2360,0);wr32(g_mem,CLUB,0);strcpy((char *)g_mem+CLUB+4,"AC Milan");strcpy((char *)g_mem+CLUB+56,"Milan");wr32(g_mem,CLUB+83,NATION);
- wr32(g_mem,0xae23a8,NATION);wr32(g_mem,0xae2350,1);wr32(g_mem,NATION,0);strcpy((char *)g_mem+NATION+4,"Italy");wr32(g_mem,NATION+0x88,20);wr32(g_mem,0xae1050,0x1800000);
+ wr32(g_mem,0xae23a8,NATION);wr32(g_mem,0xae2350,1);wr32(g_mem,NATION,0);strcpy((char *)g_mem+NATION+4,"Italy");wr32(g_mem,NATION+0x88,20);wr32(g_mem,0xae1050,0x1688000);wr32(g_mem,0x1688000,0x16a0000);wr32(g_mem,0x1688004,4);wr32(g_mem,0x1688008,3);
  const char *first[]={"Francesco","Late","EX\315STING","Missing","Failure"};const char *last[]={"Camarda","July","Player","Club","Retry"};const char *common[]={""};names(0,first,5);names(1,last,5);names(2,common,1);
  for(unsigned i=0;i<40;i++){wr32(g_mem,STAFF_BASE+i*110,i);g_mem[STAFF_BASE+i*110+0x5f]=6;}
  wr32(g_mem,STAFF_BASE+4,0x1700000+2*60);wr32(g_mem,STAFF_BASE+8,0x1701000+2*60);g_mem[STAFF_BASE+0x5f]=2;wr32(g_mem,STAFF_BASE+0x61,PLAYER_BASE);
@@ -123,7 +128,11 @@ static void setup(void)
 int main(int argc,char **argv)
 {
  int leap_case=argc>1&&!strcmp(argv[1],"--leap-birthday");
+ b_team=argc>1&&!strcmp(argv[1],"--b-team");
+ complete_attributes=argc>1&&!strcmp(argv[1],"--complete-attributes");
+ partial_mode=argc>1&&!strcmp(argv[1],"--partial-placement");
  g_mem=calloc(1,0x2000000);assert(g_mem);setup();
+ if(b_team){wr32(g_mem,0xae235c,2);wr32(g_mem,CLUB+581,1);strcpy((char*)g_mem+CLUB+581+4,"Parent Club");wr32(g_mem,CLUB+581+83,NATION);}
  /* Occupied inactive identities remain protected, including a common name. */
  wr32(g_mem,STAFF_BASE+2*110+12,0x1700000);
  for(unsigned i=1;i<24;i++)if(i!=2)wr32(g_mem,STAFF_BASE+i*110+12,0x1702000);
@@ -139,11 +148,19 @@ int main(int argc,char **argv)
  memcpy(header,"BOSINPK1",8);wr32(header,8,1);wr32(header,12,5);wr32(header,16,432);wr32(header,20,crc(rows,sizeof rows));
  char path[]="/tmp/new-game-players-XXXXXX";int fd=mkstemp(path);assert(fd>=0);FILE *f=fdopen(fd,"wb");assert(f);
  assert(fwrite(header,1,24,f)==24&&fwrite(rows,1,sizeof rows,f)==sizeof rows);fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
+ memset(g_mem+0x16a0000,0xa5,3*80);
  date(year,0);historical_intake_new_game();
+ assert(rd32(g_mem,0x1688004)>=8);
+ for(unsigned i=0;i<3*80;i++)assert(g_mem[rd32(g_mem,0x1688000)+i]==0xa5);
+ if(!partial_mode)assert(rd16(g_mem,0x1800000+0x27)==year&&rd16(g_mem,0x1800000+0x2f)==year+2);
+ if(partial_mode){uint8_t key[32]={2};uint32_t id;assert(intake_ledger_find(key,&id));assert(rd32(g_mem,STAFF_BASE+id*110)==id&&rd32(g_mem,STAFF_BASE+id*110+0x61));partial_mode=0;}
  assert(progress_calls>=4&&progress_complete);
+ assert(parent_calls==1);
+ if(complete_attributes)assert(!rating_calls);
  assert(intake_ledger_sealed()&&regen_calls==4&&rd32(g_mem,0xae236c)==5&&intake_ledger_count()==4);
  assert(!memcmp(original,g_mem+PLAYER_BASE,70)&&rd32(g_mem,STAFF_BASE+2*110+12)==0x1700000);
  uint8_t key[32]={1};uint32_t child;assert(intake_ledger_find(key,&child));uint32_t child_at=STAFF_BASE+child*110,child_player=rd32(g_mem,child_at+0x61);
+ if(complete_attributes)assert((int8_t)g_mem[child_player+0x1e]==60);
  assert(g_mem[child_at+0x5f]==6&&!rd32(g_mem,child_at+0x1a)&&!rd32(g_mem,child_at+0x39));
  assert(rd16(g_mem,child_at+0x12)==(unsigned)(leap_case?2088:1989)&&rd16(g_mem,child_at+0x10)==(unsigned)(leap_case?59:69));
  uint32_t bytes=intake_ledger_tail_size(),base;uint8_t *saved=malloc(bytes);assert(saved);intake_ledger_tail_write(saved);

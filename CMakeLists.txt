@@ -406,6 +406,9 @@ if(NOT WIN32)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME new_game_player_snapshot COMMAND historical_intake_test)
     add_test(NAME new_game_player_leap_birthday COMMAND historical_intake_test --leap-birthday)
+    add_test(NAME new_game_player_b_team_contract COMMAND historical_intake_test --b-team)
+    add_test(NAME new_game_player_complete_attributes COMMAND historical_intake_test --complete-attributes)
+    add_test(NAME new_game_player_partial_identity COMMAND historical_intake_test --partial-placement)
     add_executable(starting_profile_merge_test tests/intake/test_starting_profile_merge.c
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
