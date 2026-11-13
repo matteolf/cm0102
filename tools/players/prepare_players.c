@@ -1,6 +1,7 @@
 /* Offline executable: ZIP parsing and persistent preparation never run in the
  * game's startup path. Uses the same importer as the original import screen. */
 #include "player_import.h"
+#include "clean_zips.h"
 #include "historical_names.h"
 #include "season_records.h"
 #include "win.h"
@@ -10,7 +11,10 @@
 #include <string.h>
 #include <strings.h>
 #ifdef _WIN32
+#define COBJMACROS
 #include <windows.h>
+#include <shobjidl.h>
+#include <shlobj.h>
 #endif
 Cpu cpu;Fpu fpu;uint8_t *g_mem;int rt_unwinding;
 char win_game_dir[1024];
@@ -31,12 +35,60 @@ static int prepare_names(const char *base)
  if(result<0)fprintf(stderr,"Preparazione nomi: %s\n",error);
  free(rows);free(names);return result>=0;
 }
+#ifdef _WIN32
+/* Explorer-style folder picker, initialized to the installation's Seasons
+ * directory. Cancellation returns before any importer or catalogue write. */
+static int select_source_folder(char *out,size_t room)
+{
+ HRESULT init=CoInitializeEx(NULL,COINIT_APARTMENTTHREADED|COINIT_DISABLE_OLE1DDE);
+ if(FAILED(init)&&init!=RPC_E_CHANGED_MODE)return -1;
+ IFileOpenDialog *dialog=NULL;IShellItem *item=NULL;PWSTR chosen=NULL;
+ HRESULT hr=CoCreateInstance(&CLSID_FileOpenDialog,NULL,CLSCTX_INPROC_SERVER,&IID_IFileOpenDialog,(void**)&dialog);
+ int result=-1;
+ if(SUCCEEDED(hr)){
+  FILEOPENDIALOGOPTIONS flags=0;hr=IFileOpenDialog_GetOptions(dialog,&flags);
+  if(SUCCEEDED(hr))hr=IFileOpenDialog_SetOptions(dialog,flags|FOS_PICKFOLDERS|FOS_FORCEFILESYSTEM|FOS_PATHMUSTEXIST|FOS_NOCHANGEDIR);
+  IFileOpenDialog_SetTitle(dialog,L"add from downloaded database");
+  IFileOpenDialog_SetOkButtonLabel(dialog,L"Seleziona cartella ZIP");
+  wchar_t initial[1800];
+  if(MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,out,-1,initial,1800)){
+   IShellItem *start=NULL;
+   if(SUCCEEDED(SHCreateItemFromParsingName(initial,NULL,&IID_IShellItem,(void**)&start))){IFileOpenDialog_SetFolder(dialog,start);IShellItem_Release(start);}
+  }
+  if(SUCCEEDED(hr))hr=IFileOpenDialog_Show(dialog,GetConsoleWindow());
+  if(hr==HRESULT_FROM_WIN32(ERROR_CANCELLED))result=0;
+  else if(SUCCEEDED(hr)){
+   hr=IFileOpenDialog_GetResult(dialog,&item);
+   if(SUCCEEDED(hr))hr=IShellItem_GetDisplayName(item,SIGDN_FILESYSPATH,&chosen);
+   if(SUCCEEDED(hr)&&WideCharToMultiByte(CP_UTF8,0,chosen,-1,out,(int)room,NULL,NULL)>0)result=1;
+  }
+ }
+ if(chosen)CoTaskMemFree(chosen);if(item)IShellItem_Release(item);if(dialog)IFileOpenDialog_Release(dialog);
+ if(SUCCEEDED(init))CoUninitialize();
+ if(result<0)fprintf(stderr,"Impossibile selezionare la cartella ZIP (Windows %08lx).\n",(unsigned long)hr);
+ return result;
+}
+#endif
 static int run(int argc,char **argv)
 {
  char root[1800],source[1800],base[1800],report[3000];
+ int clean_only=argc>1&&!strcmp(argv[1],"--clean-zips");
+ int interactive=argc==1||(clean_only&&argc==2);
  if(!host_program_path(root,sizeof root))return 1;
  char *slash=strrchr(root,'/');if(!slash)slash=strrchr(root,'\\');if(slash)*slash=0;else strcpy(root,".");
- if(argc>1)snprintf(source,sizeof source,"%s",argv[1]);else snprintf(source,sizeof source,"%s/game/Seasons",root);
+ if(clean_only&&argc>2)snprintf(source,sizeof source,"%s",argv[2]);
+ else if(!clean_only&&argc>1)snprintf(source,sizeof source,"%s",argv[1]);else snprintf(source,sizeof source,"%s/game/Seasons",root);
+#ifdef _WIN32
+ if(interactive){int selected=select_source_folder(source,sizeof source);if(selected<=0)return selected==0?2:1;}
+#endif
+ if(clean_only){char cleaned[1800];return player_zip_clean_folder(source,cleaned,sizeof cleaned)?0:1;}
+#ifdef _WIN32
+ if(interactive){
+  int choice=MessageBoxW(GetConsoleWindow(),L"Vuoi pulire gli ZIP dai file non necessari prima della preparazione?\n\nSì: crea copie in ZIP-alleggeriti e usa quelle.\nNo: prepara dai file selezionati.\nGli originali vengono conservati.",L"Pulisci ZIP",MB_YESNOCANCEL|MB_ICONQUESTION|MB_DEFBUTTON2);
+  if(choice==IDCANCEL)return 2;
+  if(choice==IDYES){char cleaned[1800];if(!player_zip_clean_folder(source,cleaned,sizeof cleaned))return 1;snprintf(source,sizeof source,"%s",cleaned);}
+ }
+#endif
  if(argc>2)snprintf(base,sizeof base,"%s",argv[2]);else snprintf(base,sizeof base,"%s/game/Data",root);
  if(argc>3){
 #ifdef _WIN32
@@ -61,14 +113,20 @@ static int run(int argc,char **argv)
  /* Policy reconciliation can recover archived sources: exclude existing
   * identities again before sealing the processed source for new careers. */
  ok=player_import_remove_existing(base,report,sizeof report);puts(report);if(!ok||!prepare_names(base))return 1;
+ if(!player_import_prune_obsolete(report,sizeof report)){puts(report);return 1;}puts(report);
  printf("COMPLETATO. File elaborato: %s\nOra puoi aprire Gold Edition e creare una NUOVA PARTITA.\n",player_import_pack_path());
  return 0;
 }
 int main(int argc,char **argv)
 {
+#ifdef _WIN32
+ SetConsoleTitleW(L"add from downloaded database");
+ HWND window=GetConsoleWindow();HICON icon=LoadIconW(GetModuleHandleW(NULL),MAKEINTRESOURCEW(1));
+ if(window&&icon){SendMessageW(window,WM_SETICON,ICON_BIG,(LPARAM)icon);SendMessageW(window,WM_SETICON,ICON_SMALL,(LPARAM)icon);}
+#endif
  int result=run(argc,argv);
 #ifdef _WIN32
- if(argc==1){puts(result?"Preparazione non completata. Premi Invio per chiudere.":"Premi Invio per chiudere.");getchar();}
+ if((argc==1||(argc==2&&!strcmp(argv[1],"--clean-zips")))&&result!=2){puts(result?"Preparazione non completata. Premi Invio per chiudere.":"Premi Invio per chiudere.");getchar();}
 #endif
- return result;
+ return result==2?0:result;
 }

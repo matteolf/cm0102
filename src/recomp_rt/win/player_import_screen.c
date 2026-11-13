@@ -92,7 +92,7 @@ static void build(void)
            (uint32_t[]){rd16(g_mem, HEADING_RED), rd16(g_mem, TEXT_LIGHT), text("Championship Manager: Gold Edition")});
     invoke(0x75db00u, 0, 2, (uint32_t[]){4, 0});
     invoke(0x803f80u, SCREENS, 2, (uint32_t[]){text("Importa giocatori"), 0});
-    label(145, 205, "Esegui Gold-Prepara-Giocatori prima di aprire il gioco. Gli ZIP vengono elaborati esternamente.\n"
+    label(145, 205, "Esegui add from downloaded database prima di aprire il gioco. Gli ZIP vengono elaborati esternamente.\n"
           "Solo i mancanti entrano nelle nuove partite. Le carriere salvate mantengono il proprio elenco.", 2);
     label(215, restart_required ? 390 : 405, status, 2);
     if (restart_required) label(392, 420, "Riavvia il gioco per usare i dati importati.", 2);
@@ -179,7 +179,7 @@ static void input(void)
     int clicked = (int16_t)rt_arg(0);
     uint32_t id = clicked >= 0 && clicked < 1200
                     ? rd16(g_mem, WIDGETS + (uint32_t)clicked * 0x18c + 8) : 0;
-    if(id==CHOOSE_ID){snprintf(status,sizeof status,"Chiudi il gioco ed esegui:\nGold-Prepara-Giocatori.exe\nnella cartella Gold Edition. Legge gli ZIP da game/Seasons e prepara i file per le nuove carriere.");rt_ret_cdecl(REBUILD);return;}
+    if(id==CHOOSE_ID){snprintf(status,sizeof status,"Chiudi il gioco ed esegui:\nadd from downloaded database.exe\nnella cartella Gold Edition. Legge gli ZIP da game/Seasons e prepara i file per le nuove carriere.");rt_ret_cdecl(REBUILD);return;}
     if(id==SETTINGS_ID){options_screen_open(1);rt_ret_cdecl((uint32_t)-4);return;}
     if(id==FOLDER_ID){char dir[1600];if(!player_import_folder(dir,sizeof dir)||!host_open_folder(dir))snprintf(status,sizeof status,"Impossibile aprire la cartella CSV. Esporta prima il CSV.");rt_ret_cdecl(REBUILD);return;}
     if(id==PREPARE_ID || id==CHECK_ID || id==EXPORT_ID || id==COMPACT_ID){
@@ -228,7 +228,7 @@ void player_import_screen_open(void)
     if (!worker)
         snprintf(status, sizeof status, "I dati vengono conservati nel database locale.\n"
                  "Nelle partite i giocatori restano nascosti fino all'eta minima di 12 anni.\n"
-                 "Esegui Gold-Prepara-Giocatori.exe prima di aprire il gioco: la copia preparata resta su disco.\n"
+                 "Esegui add from downloaded database.exe prima di aprire il gioco: la copia preparata resta su disco.\n"
                  "Impostazioni e controlli sono disponibili qui prima della partita.");
     if(!worker)player_import_history(history,sizeof history);
     uint32_t a[] = {rt_host_fn("player_import_build", build), rt_host_fn("player_import_input", input), 0, 0, 0};

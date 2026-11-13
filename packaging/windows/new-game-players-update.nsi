@@ -66,8 +66,11 @@ Section "Local player files (Windows x64)"
     Abort
   ${EndIf}
   File "/oname=${PROGRAM}" "${EXE}"
-  File "/oname=Gold-Prepara-Giocatori.exe" "${PREPARER}"
-  CreateShortCut "$INSTDIR\Prepara giocatori.lnk" "$INSTDIR\Gold-Prepara-Giocatori.exe"
+  Delete "$INSTDIR\Gold-Prepara-Giocatori.exe"
+  Delete "$INSTDIR\Prepara giocatori.lnk"
+  File "/oname=add from downloaded database.exe" "${PREPARER}"
+  CreateShortCut "$INSTDIR\add from downloaded database.lnk" "$INSTDIR\add from downloaded database.exe"
+  CreateShortCut "$INSTDIR\Pulisci ZIP.lnk" "$INSTDIR\add from downloaded database.exe" "--clean-zips"
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"

@@ -582,6 +582,45 @@ static void import_unlock(intptr_t lock)
  close((int)lock);
 #endif
 }
+/* Offline post-success cleanup: validate current files by streaming, never
+ * allocate another multi-GB catalogue merely to remove obsolete generations. */
+static int generation_crc(const char *path,int catalog)
+{
+ FILE *f=host_fopen(path,"rb");if(!f)return 0;
+ uint8_t h[32],block[65536];size_t header=catalog?32:24;int ok=0;
+ if(fread(h,1,header,f)!=header)goto done;
+ uint64_t expected;uint32_t checksum;
+ if(catalog){
+  uint32_t version=u32(h+8),n=u32(h+12),ns=u32(h+16),ni=u32(h+28);
+  if(memcmp(h,"GLDIMP01",8)||version<1||version>5||u32(h+20)!=CROW||n>MAX_IDENTITIES||ns>10000||ni>MAX_IDENTITIES*4u)goto done;
+  expected=(uint64_t)ns*32+(uint64_t)n*CROW;
+  if(version>=3)expected+=(uint64_t)ns*sizeof(ImportSource)+(uint64_t)ni*sizeof(ImportIssue);
+  checksum=u32(h+24);
+ }else{
+  if(memcmp(h,"BOSINPK1",8)||u32(h+8)!=1||u32(h+16)!=ROW||u32(h+12)>MAX_IDENTITIES)goto done;
+  expected=(uint64_t)u32(h+12)*ROW;checksum=u32(h+20);
+ }
+ uint64_t bytes=0;uint32_t crc=0;size_t n;
+ while((n=fread(block,1,sizeof block,f))){bytes+=n;if(bytes>expected)goto done;crc=seasons_crc32(crc,block,n);}
+ ok=!ferror(f)&&bytes==expected&&crc==checksum;
+done:fclose(f);return ok;
+}
+int player_import_prune_obsolete(char *report,size_t room)
+{
+ char dir[1600],lock[1800],token[17],path[1800];
+ if(!folder(dir,sizeof dir))return 0;
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);
+ if(held==-1){message(report,room,"Pulizia rinviata: importazione in corso.");return 0;}
+ int ok=0;
+ if(current(dir,token)!=1)goto done;
+ snprintf(path,sizeof path,"%s/catalog-%s.dat",dir,token);if(!generation_crc(path,1))goto done;
+ snprintf(path,sizeof path,"%s/players-%s.bin",dir,token);if(!generation_crc(path,0))goto done;
+ prune_generations(dir,token,NULL);ok=1;
+done:
+ import_unlock(held);
+ message(report,room,ok?"Pulizia generazioni obsolete completata; conservati catalogo corrente, CSV e correzioni.":"Pulizia sospesa: dati correnti non verificati; nessun file eliminato.");
+ return ok;
+}
 #include "player_import_policy.inc"
 #include "player_import_recovery.inc"
 

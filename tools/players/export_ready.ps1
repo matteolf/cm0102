@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 $source = Join-Path $env:APPDATA "cm0102"
 $imports = Join-Path $source "PlayerImports"
 $token = (Get-Content -LiteralPath (Join-Path $imports "current") -Raw).Trim()
-if ($token -notmatch '^[0-9a-f]{16}$') { throw "Generazione non valida. Esegui prima Gold-Prepara-Giocatori.exe." }
+if ($token -notmatch '^[0-9a-f]{16}$') { throw "Generazione non valida. Esegui prima add from downloaded database.exe." }
 $target = Join-Path $Destination "PlayerImports"
 $names = Join-Path $Destination "PreparedDatabases"
 New-Item -ItemType Directory -Force -Path $target, $names | Out-Null
@@ -21,4 +21,9 @@ if (Test-Path -LiteralPath $prepared) {
 # Publish the generation selector after both immutable generation files.
 [System.IO.File]::WriteAllText((Join-Path $target "current.tmp"), "$token`n", [System.Text.Encoding]::ASCII)
 Move-Item -LiteralPath (Join-Path $target "current.tmp") -Destination (Join-Path $target "current") -Force
+# Remove obsolete generation pairs only after publishing the new selector.
+Get-ChildItem -LiteralPath $target -File | Where-Object {
+    $_.Name -match '^(catalog-[0-9a-f]{16}\.dat|players-[0-9a-f]{16}\.bin)$' -and
+    $_.Name -ne "catalog-$token.dat" -and $_.Name -ne "players-$token.bin"
+} | Remove-Item -Force
 Write-Host "Dati elaborati esportati in $Destination"
