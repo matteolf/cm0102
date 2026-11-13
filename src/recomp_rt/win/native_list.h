@@ -28,4 +28,15 @@ static inline uint32_t native_list_cell(uint32_t text,uint32_t area,unsigned col
  uint32_t a[]={area,column,row,1,0,1,font,rd16(g_mem,0xae3184u),text,id,data};
  return native_list_call(id?0x8040a0u:0x804100u,0xb74450u,id?11:9,a);
 }
+/* The same cell styles used by native fixture dates, rank and points columns.
+ * A zero background remains a transparent native label; links keep their ID. */
+static inline uint32_t native_list_styled_cell(uint32_t text,uint32_t area,unsigned column,unsigned row,
+ const char *label,uint32_t id,uint32_t data,unsigned font,uint32_t background,uint32_t ink)
+{
+ if(rt_unwinding)return 0;
+ snprintf(win_str(text),128,"%s",label);
+ uint32_t a[]={area,column,row,background?0x30u:1u,background,background?0xcu:1u,font,ink,text,id,data};
+ return native_list_call(id?0x8040a0u:0x804100u,0xb74450u,id?11:9,a);
+}
+
 #endif

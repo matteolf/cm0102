@@ -21,6 +21,9 @@
 #include "win.h"
 #include "cp1252.h"
 #include "pdf.h"
+#include "club_teams.h"
+#include "youth_club_screen.h"
+#include "youth_leagues_ui.h"
 #include "../host.h"
 
 #include <stdio.h>
@@ -83,7 +86,15 @@ RT_WRAP(007d4460, club_printout)
     uint32_t club = rt_arg(0);
     note(club, 0x38, kind_of(rt_arg(2) & 0xff, 1, kinds));
     if (!name[0]) cp1252_file_name(name, sizeof name, (const char *)(g_mem + club + 4), NAME_CHARS);
-    o_007d4460();
+    unsigned team=youth_club_screen_team(club);
+    if(team>=CLUB_U20&&team<CLUB_TEAMS&&(rt_arg(2)&8u)){
+        uint32_t flags=rt_arg(2),at=cpu.esp+12;
+        youth_under_calendar_print(club,team);
+        if(!rt_unwinding){
+            if(flags&7u){wr32(g_mem,at,flags&~8u);o_007d4460();wr32(g_mem,at,flags);}
+            else rt_ret_cdecl(1);
+        }
+    }else o_007d4460();
     kind[0] = name[0] = 0;
 }
 

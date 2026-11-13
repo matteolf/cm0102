@@ -19,7 +19,9 @@ static RtFn hosts[16];static char host_names[16][32];static unsigned nh,depths[1
 static uint32_t all_callbacks[16][32][5],all_slots[16][32][60],heap=0x700000;
 #define callbacks all_callbacks[channel()]
 #define slots all_slots[channel()]
-static unsigned builds,inputs,calendars,mode,closed,unwind_at;
+static unsigned builds,inputs,calendars,mode,closed,unwind_at,competitions;
+void youth_competition_open_fixture(uint32_t c,unsigned t,uint32_t key){(void)c;(void)t;(void)key;}
+void youth_competition_open(uint32_t c,unsigned t){assert(c==CLUB&&t==CLUB_U18);competitions++;}
 static char heading[384];
 void f_007fe600(void);void f_007fe4a0(void);void f_00803f30(void);void f_005ed780(void);void f_0045f380(void);void f_0045ccf0(void);
 int options_enum(OptionId id){assert(id==OPT_YOUTH_TEAMS);return categories;}
@@ -123,8 +125,8 @@ int main(void)
     wr16(g_mem,CHANNEL,3);frame(0,0);assert(!strcmp(heading,"Milan - Under 14"));pop();wr16(g_mem,CHANNEL,0);
     /* Native Campionato and Risultati tabs dispatch youth data, preserving
      * the original node's own slot 14 rather than clobbering club state. */
-    uint32_t w=DISPLAY+0xba95eu+8;wr16(g_mem,w,0x7dc1);frame(1,0);frame(0,0);assert(mode==3&&calendars==1&&slots[1][14]==123);
-    wr16(g_mem,w,0x7dc0);frame(1,0);frame(0,0);assert(mode==4&&slots[1][14]==123);
+    uint32_t w=DISPLAY+0xba95eu+8;wr16(g_mem,w,0x7dc1);frame(1,0);frame(0,0);assert(competitions==1&&calendars==0&&slots[1][14]==123);
+    wr16(g_mem,w,0x7dc0);frame(1,0);frame(0,0);assert(mode==6&&slots[1][14]==123);
     wr16(g_mem,w,1000);frame(1,0);wr16(g_mem,w,0);
     frame(1,102);assert(callbacks[depth][0]==0x123456);wr32(g_mem,TOP,rd32(g_mem,rd32(g_mem,TOP)+0x1f4));depth--;
     unwind_at=0x454900;frame(0,0);assert(rt_unwinding&&!club_team_context(7));rt_unwinding=0;unwind_at=0;

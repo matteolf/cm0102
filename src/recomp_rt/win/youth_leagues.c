@@ -124,21 +124,24 @@ static int standing_cmp(const void *a,const void *b)
  if(x->goals_for!=y->goals_for)return x->goals_for>y->goals_for?-1:1;
  return x->club<y->club?-1:x->club>y->club;
 }
-unsigned youth_league_table(uint32_t g,unsigned t,YouthStanding out[YOUTH_GROUP_SIZE])
+unsigned youth_league_table_view(uint32_t g,unsigned t,unsigned venue,YouthStanding out[YOUTH_GROUP_SIZE])
 {
- const YouthLeague *l=youth_league(g);if(!l || t<CLUB_U20 || t>=CLUB_TEAMS || !out)return 0;
+ const YouthLeague *l=youth_league(g);if(!l || t<CLUB_U20 || t>=CLUB_TEAMS || venue>2 || !out)return 0;
  memset(out,0,YOUTH_GROUP_SIZE*sizeof *out);for(unsigned i=0;i<l->count;i++)out[i].club=l->clubs[i];
  for(unsigned r=0;r<youth_league_rounds(g);r++)for(unsigned p=0;p<(l->count+1)/2;p++){
   YouthFixture f;if(!youth_league_fixture(g,t,r,p,&f) || !f.played)continue;
   YouthStanding *h=NULL,*a=NULL;
   for(unsigned i=0;i<l->count;i++){if(out[i].club==f.home)h=out+i;if(out[i].club==f.away)a=out+i;}
   if(!h || !a)return 0;
-  h->played++;a->played++;h->goals_for+=(unsigned)f.home_goals;h->goals_against+=(unsigned)f.away_goals;a->goals_for+=(unsigned)f.away_goals;a->goals_against+=(unsigned)f.home_goals;
-  if(f.home_goals==f.away_goals){h->drawn++;a->drawn++;h->points++;a->points++;}
-  else if(f.home_goals>f.away_goals){h->won++;h->points+=3;a->lost++;}else{a->won++;a->points+=3;h->lost++;}
+  if(venue!=2){h->played++;h->goals_for+=(unsigned)f.home_goals;h->goals_against+=(unsigned)f.away_goals;
+   if(f.home_goals==f.away_goals){h->drawn++;h->points++;}else if(f.home_goals>f.away_goals){h->won++;h->points+=3;}else h->lost++;}
+  if(venue!=1){a->played++;a->goals_for+=(unsigned)f.away_goals;a->goals_against+=(unsigned)f.home_goals;
+   if(f.home_goals==f.away_goals){a->drawn++;a->points++;}else if(f.away_goals>f.home_goals){a->won++;a->points+=3;}else a->lost++;}
  }
  qsort(out,l->count,sizeof *out,standing_cmp);return l->count;
 }
+unsigned youth_league_table(uint32_t g,unsigned t,YouthStanding out[YOUTH_GROUP_SIZE])
+{return youth_league_table_view(g,t,0,out);}
 static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
 static void put32(uint8_t *p,uint32_t v){for(unsigned i=0;i<4;i++)p[i]=(uint8_t)(v>>(i*8));}
 static uint32_t hash(const uint8_t *p,uint32_t n){uint32_t h=2166136261u;while(n--)h=(h^*p++)*16777619u;return h;}

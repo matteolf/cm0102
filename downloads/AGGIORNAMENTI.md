@@ -39,3 +39,9 @@ Nel preparatore 08 le correzioni modificate e valide vengono applicate senza com
 [Scarica aggiornamento 09](Gold-Update-2026-11-13-09-CSV-Columns-1.0.0-x64-Setup.exe)
 
 Le modifiche alle colonne original_* non bloccano più il file: vengono usate se il corrispondente valore proposto è invariato; se entrambi cambiano prevale la proposta. Non occorre action. Gioco e preparatore aggiornati, con tutte le correzioni 08. Si può reimportare il CSV modificato già conservato in CSVBackup. Dettagli in `docs/release/csv-columns-09.md`.
+
+## 13 novembre 2026 — 10 — Schermate Under native
+
+[Scarica aggiornamento 10](Gold-Update-2026-11-13-10-Native-Under-1.0.0-x64-Setup.exe)
+
+Cornice del campionato Under con nove schede native, calendari/risultati completi del gruppo, filtri Totale/Casa/Trasferta, link nella stessa categoria, stampa e dettaglio partita. Ripristinato Ultima Partita e uniformati colori, intestazioni e griglie a prima squadra/riserve. Mantiene tutte le correzioni 09. I dati Under non registrati restano vuoti; Organizza amichevoli resta disattivato. Audit dei comandi e limiti in `docs/release/native-under-10.md`.
