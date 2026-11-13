@@ -85,7 +85,9 @@ static void input(void)
     if(entered&&r->build==0x454900u&&clicked>=0&&clicked<1200){
         uint32_t d=rd32(g_mem,0xb74c4cu+(uint32_t)(int32_t)(int16_t)rd16(g_mem,0xb77c7au)*0x300u);
         uint32_t w=d+0xba95eu+8+(uint32_t)clicked*0x18cu,id=rd16(g_mem,w),v=rd32(g_mem,w+0x40);
-        if(id==TABLE_ID||id==RESULTS_ID){r->view=id==TABLE_ID?3:2;r->page=0;put(4,4);handled=1;}
+        if(id==TABLE_ID){youth_competition_open(r->club,r->team);handled=1;}
+        else if(id==RESULTS_ID){r->view=2;r->page=0;put(4,4);handled=1;}
+        else if(id==0x7de3u){youth_competition_open_fixture(r->club,r->team,v);handled=1;}
         else if(id==0x7d75u){r->page=v;handled=1;}
         else if(id==0x7d8bu){handled=youth_leagues_ui_input(r->club,r->team,id,v,own(r->club));}
         else for(unsigned i=0;i<5;i++)if(id==r->tabs[i]&&v==r->values[i]){r->view=0;r->page=0;break;}
@@ -162,7 +164,7 @@ RT_WRAP(005ed780, youth_club_tabs)
     if(active&&active->build==0x454900u&&rd32(g_mem,cpu.esp)==rt_site_youth_club_tabs&&rt_arg(1)==10){
         uint32_t items=rt_arg(0);
         for(unsigned i=0;i<5;i++){active->tabs[i]=rd32(g_mem,items+i*0xd4+0xcc);active->values[i]=rd32(g_mem,items+i*0xd4+0xd0);}
-        snprintf(win_str(items+7*0xd4+4),0xc8,"Risultati %s",club_team_name(active->team));
+        snprintf(win_str(items+7*0xd4+4),0xc8,"Ultima Partita");
         wr32(g_mem,items+7*0xd4+0xcc,RESULTS_ID);wr32(g_mem,items+7*0xd4+0xd0,8);
         wr32(g_mem,items+8*0xd4+0xcc,TABLE_ID);wr32(g_mem,items+8*0xd4+0xd0,9);
         snprintf(win_str(items+8*0xd4+4),0xc8,"Campionato %s",club_team_name(active->team));
@@ -174,7 +176,7 @@ static int calendar(int next)
 {
     if(!active||active->build!=0x454900u)return 0;
     uint32_t old=slot(14);put(14,active->page);
-    youth_leagues_ui_build(active->club,active->team,active->view==3?3:active->view==2?4:next?5:2,95);
+    youth_leagues_ui_build(active->club,active->team,active->view==3?3:active->view==2?6:next?5:2,95);
     if(!rt_unwinding){active->page=slot(14);put(14,old);rt_ret_cdecl(0);}return 1;
 }
 void o_0045f380(void);
