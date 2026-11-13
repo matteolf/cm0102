@@ -15,7 +15,7 @@
  * lists U and H, U winning on equal names. A path outside the game folder maps to U/_outside/<path>.
  *
  * Explicit .sav paths outside the game folder use their physical destination;
- * legacy _outside copies are recovered there without replacing other saves.
+ * legacy _outside copies are never recovered or copied automatically.
  *
  * Saved games: when the option save_folder names a folder, a file *.sav in the game folder maps to that
  * folder (save_dir) and not to U, and a search of the game folder lists the *.sav files of that folder
@@ -100,9 +100,7 @@ static const char *save_dir(void)
         host_mkdir(path);
     }
     if (!is_dir(path)) {
-        fprintf(stderr, "cm0102_recomp: option save_folder: cannot create the folder %s, "
-                        "so the saved games stay in %s.\n", path, win_user_dir);
-        return NULL;
+        fprintf(stderr, "cm0102_recomp: option save_folder: cannot create selected folder %s; saves will report an error, without redirection.\n", path);
     }
     snprintf(dir, sizeof dir, "%s", path);
     return dir;
@@ -484,8 +482,7 @@ static int win_paths(const char *name, char *h, char *u, size_t room)
 {
     if (!win_host_path(name, h, room) || !user_form(h, u, room)) return 0;
     if(has_sav_ending(h)&&!in_game_dir(h,strlen(win_game_dir))){
-        if(!visible_external_save(h,u,room))return 0;
-        snprintf(h,room,"%s",u); /* one physical path for reads, writes and rename checks */
+        snprintf(u,room,"%s",h); /* exact physical destination; no overlay recovery */
     }
     data_dir_swap(h, room);
     intro_logo_swap(h, room);
@@ -1165,9 +1162,6 @@ static void find_add_dir(Find *f, const char *host, const char *mask, int is_roo
     while ((name = host_readdir(d))) {
         if (is_root && (!strcmp(name, ".") || !strcmp(name, ".."))) continue;
         if (!wild_match(mask, name)) continue;
-        if(has_sav_ending(name)&&!strncmp(host,win_user_dir,strlen(win_user_dir))&&strstr(host+strlen(win_user_dir),"/_outside/")){
-            char migrated[2400];snprintf(migrated,sizeof migrated,"%s/%s.visible",host,name);if(exists(migrated))continue;
-        }
         if (find_hidden && find_hidden(name)) continue;
         if ((sav == SAV_SKIP && has_sav_ending(name)) || (sav == SAV_ONLY && !has_sav_ending(name))) continue;
         int dup = 0;
@@ -1201,12 +1195,11 @@ RT_IMPORT(FindFirstFileA)
         rt_ret_stdcall(INVALID_HANDLE, 2);
         return;
     }
-    recover_visible_folder(h,u);
     f->used = 1;
     int is_root = strlen(dirpart) <= 3;
     const char *sd = save_dir();
     int game_dir = sd && (HOST_FOLDS_CASE ? !strcasecmp(h, win_game_dir) : !strcmp(h, win_game_dir));
-    find_add_dir(f, u, mask, is_root, game_dir ? SAV_SKIP : SAV_ALL);   /* the user folder first: it wins on equal names */
+    if(in_game_dir(h,strlen(win_game_dir))) find_add_dir(f, u, mask, is_root, game_dir ? SAV_SKIP : SAV_ALL);   /* the user folder first: it wins on equal names */
     find_add_dir(f, h, mask, is_root, game_dir ? SAV_SKIP : SAV_ALL);
     if (game_dir) find_add_dir(f, sd, mask, 0, SAV_ONLY);       /* the saved games of the save folder */
     WIN_TRACE("FindFirstFileA(%s) in %s + %s: %d matches\n", pattern, u, h, f->count);
@@ -1252,10 +1245,9 @@ int win_list_files(const char *folder, const char *mask, void (*each)(const char
 {
     char h[2048], u[2048];
     if (!win_paths(folder, h, u, sizeof h)) return -1;
-    recover_visible_folder(h,u);
     Find f;
     memset(&f, 0, sizeof f);
-    find_add_dir(&f, u, mask, 0, SAV_ALL);      /* as FindFirstFileA: the user folder first */
+    if(in_game_dir(h,strlen(win_game_dir))) find_add_dir(&f, u, mask, 0, SAV_ALL);      /* as FindFirstFileA: the user folder first */
     find_add_dir(&f, h, mask, 0, SAV_ALL);
     int n = f.count;
     for (int i = 0; i < n; i++) each(f.names[i], f.paths[i], ctx);

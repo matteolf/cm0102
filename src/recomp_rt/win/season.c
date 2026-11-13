@@ -554,7 +554,6 @@ RT_WRAP(0082a9c0, load_game)
     rt_club_roster_reset();
     rt_club_roster_freeze(1);
     roster_load_game_body();
-    fprintf(stderr,"recomp: load native returned: result=%u unwind=%d; releasing roster cache\n",cpu.eax,rt_unwinding);
     rt_club_roster_freeze(0);
     rt_club_roster_reset();
     /* Repair restored references after roster caches are released. Loading
@@ -581,9 +580,13 @@ RT_WRAP(00828110, create_game)
     rt_club_roster_creating(0);
     season_change_creating(0);
     if (!rt_unwinding && cpu.eax) {
+        historical_intake_progress(0,1000);
+        if(rt_unwinding)return;
         STARTUP_PHASE("restore starting players", starting_players_restore());
         starting_players_reset();
         game_on = 1;
+        historical_intake_progress(1,1000);
+        if(rt_unwinding)return;
         STARTUP_PHASE("season rules", season_change_new_game());
         if (!rt_unwinding) STARTUP_PHASE("historical player intake", historical_intake_new_game());
         if (!rt_unwinding) STARTUP_PHASE("youth leagues", (void)youth_leagues_sync());

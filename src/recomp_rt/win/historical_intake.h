@@ -21,4 +21,7 @@ void historical_intake_new_game(void);
 void historical_intake_loaded(void);
 void historical_intake_loading(int active);
 int historical_intake_regenerating(void);
+/* Native new-career loading panel, using the original progress renderer. */
+void historical_intake_progress(uint32_t step, uint32_t total);
+
 #endif

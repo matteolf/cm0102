@@ -105,6 +105,7 @@ void season_change_creating(int on){creating_now=on;}
 void starting_players_restore(void){assert(created && !creating_now);restores++;}
 void starting_players_reset(void){assert(restores==snapshot_resets+1);snapshot_resets++;}
 void season_change_new_game(void){assert(restores==1 && snapshot_resets==1);}
+void historical_intake_progress(uint32_t step,uint32_t total){assert(step<=total&&total==1000);}
 void historical_intake_new_game(void){assert(restores==1 && snapshot_resets==1);intake_new++;}
 int youth_leagues_sync(void){assert(intake_new==1);return 1;}
 void o_00828110(void){assert(creating_now);created++;cpu.eax=(uint32_t)create_result;cpu.esp+=4;rt_unwinding=create_unwind;}

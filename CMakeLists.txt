@@ -393,6 +393,13 @@ if(NOT WIN32)
     add_executable(intake_ledger_test tests/intake/test_ledger.c src/recomp_rt/win/intake_ledger.c)
     target_include_directories(intake_ledger_test PRIVATE src/recomp_rt/win)
     add_test(NAME intake_ledger COMMAND intake_ledger_test)
+    if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" AND NOT APPLE)
+        add_executable(training_capacity_test tests/intake/test_training_capacity.c)
+        target_include_directories(training_capacity_test PRIVATE src/recomp_rt src/recomp_rt/win)
+        target_compile_options(training_capacity_test PRIVATE -ffunction-sections -fdata-sections)
+        target_link_options(training_capacity_test PRIVATE -Wl,--gc-sections)
+        add_test(NAME training_capacity COMMAND training_capacity_test)
+    endif()
     add_executable(historical_intake_test tests/intake/test_runtime.c
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
