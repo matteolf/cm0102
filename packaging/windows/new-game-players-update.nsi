@@ -14,7 +14,10 @@ ManifestDPIAware true
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !define LEGACY_PROGRAM "CM 01-02 Bosman Edition.exe"
-Name "Gold Edition - Giocatori locali per nuove carriere"
+!ifndef UPDATE_TITLE
+  !define UPDATE_TITLE "Giocatori locali per nuove carriere"
+!endif
+Name "Gold Edition - ${UPDATE_TITLE}"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
@@ -52,7 +55,7 @@ Function CheckInstallation
     Abort
   ${EndIf}
 FunctionEnd
-Section "Local player files (Windows x64)"
+Section "Aggiornamento Gold Edition (Windows x64)"
   Call CheckInstallation
   SetOutPath "$INSTDIR"
   ClearErrors
