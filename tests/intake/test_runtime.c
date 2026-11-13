@@ -15,8 +15,9 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
-/* Isolated intake test: model a playable club with all four categories. */
-unsigned youth_team_for_club(unsigned club,int age){(void)club;return age<14?CLUB_U14:age<16?CLUB_U16:age<18?CLUB_U18:age<20?CLUB_U20:CLUB_RESERVES;}
+/* Isolated intake test: model playable and unavailable youth squads. */
+static int youth_playable=1;
+unsigned youth_team_for_club(unsigned club,int age){(void)club;if(!youth_playable)return CLUB_FIRST;return age<14?CLUB_U14:age<16?CLUB_U16:age<18?CLUB_U18:age<20?CLUB_U20:CLUB_RESERVES;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;uint32_t rt_historical_spare=1325,rt_historical_kept;
 void rt_attribute_audit(const char *stage){(void)stage;}
 char win_game_dir[1024];
@@ -81,7 +82,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
   if(mutate_existing){wr16(g_mem,PLAYER_BASE+5,1);g_mem[PLAYER_BASE+0x23]=99;g_mem[STAFF_BASE+0x56]=1;}
   assert(rd32(g_mem,args[0]+0x1a)==NATION);
   assert(historical_intake_regenerating());assert(cpu.ecx==REGEN);regen_calls++;
-  {Cpu before=cpu;uint32_t stack=0x1b01000;cpu.esp=stack;wr32(g_mem,stack,0x7abde2);wr32(g_mem,stack+4,args[0]);wr32(g_mem,stack+8,1);f_007c6bf0();assert(cpu.esp==stack+12&&!cpu.eax&&!preference_fallbacks);cpu=before;}
+  {Cpu before=cpu;uint32_t stack=0x1b01000;cpu.esp=stack;wr32(g_mem,stack,0x7abde2);wr32(g_mem,stack+4,args[0]);wr32(g_mem,stack+8,(args[0]&0xffffff00u)|1u);f_007c6bf0();assert(cpu.esp==stack+12&&!cpu.eax&&!preference_fallbacks);cpu=before;}
   cpu.esp=0x1b00000;f_007a6f10();assert(cpu.esp==0x1b0000c&&cpu.eax==0&&!fallbacks);
   uint32_t s=args[0],pool=rd32(g_mem,REGEN+0x3c),id=rd32(g_mem,pool);
   assert(id<rd32(g_mem,STATS+0x34)); /* before native regeneration can touch statistics */
@@ -171,11 +172,15 @@ int main(int argc,char **argv)
  assert(intake_ledger_tail_split(saved,bytes,&base)&&base==0);intake_ledger_reset();assert(!intake_ledger_sealed());
  assert(intake_ledger_tail_read(saved,bytes,base)&&intake_ledger_sealed());
  /* Remove external files: loading/advancing the saved career must not need them. */
- unlink(path);historical_intake_reset();historical_intake_loaded();
+ unlink(path);historical_intake_reset();
+ uint8_t late_key[32]={2};uint32_t late_id;assert(intake_ledger_find(late_key,&late_id));
+ assert(club_team_move(0,late_id,CLUB_U14,13));youth_playable=0;historical_intake_loaded();
+ unsigned repaired;assert(club_team_assigned(0,late_id,&repaired)&&repaired==CLUB_FIRST);
  date(year,7);historical_intake_day();assert(g_mem[child_at+0x5f]==6&&regen_calls==4);
  date(year,8);historical_intake_day();assert(regen_calls==4&&rd32(g_mem,0xae236c)==5);
  date(year,leap_case?57:68);historical_intake_day();assert(g_mem[child_at+0x5f]==6);
  date(year,leap_case?58:69);historical_intake_day();assert(g_mem[child_at+0x5f]==2&&rd32(g_mem,child_at+0x1a)==NATION);
+ assert(club_team_assigned(0,child,&repaired)&&repaired==CLUB_FIRST);
  assert(rd32(g_mem,child_at+0x61)==child_player&&rd32(g_mem,child_at+0x39)==CLUB&&rd32(g_mem,0xae236c)==5&&regen_calls==4);
  unsigned before=placed;historical_intake_day();assert(placed==before);assert(!memcmp(original,g_mem+PLAYER_BASE,70));
  saved[bytes-12]^=1;assert(!intake_ledger_tail_read(saved,bytes,base));free(saved);

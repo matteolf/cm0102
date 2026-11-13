@@ -21,7 +21,7 @@ int youth_club_playable(unsigned club)
 }
 unsigned youth_team_for_club(unsigned club,int age)
 {
- if(!youth_club_playable(club))return CLUB_RESERVES;
+ if(!options_bool(OPT_YOUTH_LEAGUES)||!youth_club_playable(club))return CLUB_FIRST;
  unsigned n=(unsigned)options_enum(OPT_YOUTH_TEAMS),t=CLUB_RESERVES;
  for(unsigned i=0;i<n && i<4;i++)if(club_team_eligible(CLUB_U20+i,age))t=CLUB_U20+i;
  return t;

@@ -5,7 +5,7 @@ static int send_ready_to_repo(const char *root,const char *repository)
 {
  char script_path[2200],source_path[1800];HostStat st;
  if((size_t)snprintf(script_path,sizeof script_path,"%s/PlayerTools/upload_ready.ps1",root)>=sizeof script_path||host_stat(script_path,&st)||st.is_dir){
-  fputs("Manca game/PlayerTools/upload_ready.ps1. Installa l'aggiornamento 07.\n",stderr);return 1;
+  fputs("Manca game/PlayerTools/upload_ready.ps1. Installa l'aggiornamento 08.\n",stderr);return 1;
  }
  if(!host_user_dir(source_path,sizeof source_path))return 1;
  wchar_t program[512],script[4096],repo[4096],source[4096],command[14000];

@@ -185,12 +185,9 @@ def run():
         rows[0]['club']='Alpha FC';rows[0]['club_nation']='England'
         edited=edit('blank-action',rows);direct=work/'blank-action/correzioni.csv';direct.write_bytes(edited.read_bytes())
         edited_bytes=direct.read_bytes();previous=(work/'blank-action/current').read_bytes()
-        rejected=command('blank-action','--csv',direct,success=False)
-        assert 'senza action' in rejected.stdout and direct.read_bytes()==edited_bytes
-        assert (work/'blank-action/current').read_bytes()==previous
-        backups=list((work/'blank-action/CSVBackup').glob('*.csv'));assert backups and any(p.read_bytes()==edited_bytes for p in backups)
-        rows[0]['action']='apply';direct.write_bytes(edit('blank-action',rows).read_bytes())
         outcome=command('blank-action','--csv',direct);assert '1 aggiunti' in outcome.stdout
+        assert (work/'blank-action/current').read_bytes()!=previous
+        backups=list((work/'blank-action/CSVBackup').glob('*.csv'));assert backups and any(p.read_bytes()==edited_bytes for p in backups)
         command('blank-action','--consolidate')
         assert not csv_rows('blank-action')
         _,_,fixed=invoke('blank-action',[12]);assert 'Alpha' in fixed
@@ -224,14 +221,24 @@ def run():
         assert conflicts and all(v['reason_code']=='NATIONALITY_CONFLICT' for v in conflicts)
         invoke('bad-attributes',[15]);badattrs=csv_rows('bad-attributes');badattrs[0]['first_name']='Alpha';badattrs[0]['action']='apply'
         command('bad-attributes','--csv',edit('bad-attributes',badattrs),success=False)
-        # Existing review identity requires an explicit guarded replacement.
+        # Existing identities accept edited valid proposals without action.
+        # Keep the selected attributes rather than an issue's older source values.
         invoke('repair',[4]);issues=csv_rows('repair');assert issues[0]['reason_code']=='BIRTH_DATE_CONFLICT'
-        issues[0]['birth_date']='2000-02-29';issues[0]['action']='apply';bad=edit('repair',issues)
-        previous=(work/'repair/current').read_bytes();command('repair','--csv',bad,success=False)
-        assert (work/'repair/current').read_bytes()==previous
-        issues[0]['action']='replace_review';command('repair','--csv',edit('repair',issues))
+        issues[0]['birth_date']='2000-02-29';issues[0]['action']=''
+        corrected=edit('repair',issues);outcome=command('repair','--csv',corrected);assert '1 aggiornati' in outcome.stdout
         _,_,rows=invoke('repair',[0]);assert struct.unpack_from('<HH',rows['Alpha'],188)==(2000,59)
-        command('repair','--csv',bad,success=False) # stale rows
+        command('repair','--csv',corrected) # identical replay is a no-op
+        issues[0]['birth_date']='2000-03-01';command('repair','--csv',edit('repair',issues),success=False)
+        # Legacy apply remains accepted for identities already in the catalogue.
+        invoke('legacy-apply',[4]);issues=csv_rows('legacy-apply');issues[0].update(birth_date='2000-02-29',action='apply')
+        assert '1 aggiornati' in command('legacy-apply','--csv',edit('legacy-apply',issues)).stdout
+        # One invalid edited row does not discard another valid correction.
+        invoke('partial-csv',[12,13]);issues=csv_rows('partial-csv');assert len(issues)>=2
+        for row in issues:
+            if row['first_name']=='Alpha':row.update(club='Alpha FC',club_nation='England')
+            else:row.update(club='Alpha FC',club_nation='England',birth_date='31/02/2000')
+        outcome=command('partial-csv','--csv',edit('partial-csv',issues))
+        assert '1 aggiunti' in outcome.stdout and '1 righe ancora non valide' in outcome.stdout
         # Entire CSV rolls back for bad key, duplicate row, formula, date, mapping or action.
         invoke('badcsv',[4]);base=csv_rows('badcsv');previous=(work/'badcsv/current').read_bytes()
         for field,value in [('identity_key','0'*64),('source_sha256','f'*64),('source_id','999'),('birth_date','2001-02-29'),('nationality','Unknown'),('action','delete'),('first_name','=1+1')]:
