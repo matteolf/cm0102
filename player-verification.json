@@ -1,0 +1,26 @@
+[
+  {
+    "file": "catalog-00066027229eb6b5.dat",
+    "records": 395477,
+    "bytes": 343648424,
+    "crc": "ok"
+  },
+  {
+    "file": "players-00066027229eb6b5.bin",
+    "records": 312444,
+    "bytes": 134975832,
+    "crc": "ok"
+  },
+  {
+    "file": "new-players.bin",
+    "records": 296614,
+    "bytes": 128137272,
+    "crc": "ok"
+  },
+  {
+    "file": "base-updates.bin",
+    "records": 15830,
+    "bytes": 6838584,
+    "crc": "ok"
+  }
+]

@@ -1,0 +1,15 @@
+ok    version is 2.0.0
+ok    PE32+ for x86-64
+ok    version resource exists
+ok    fixed version block exists
+ok    fixed file version is 2.0.0
+ok    FileVersion is 2.0.0
+ok    ProductVersion is 2.0.0
+ok    icon resource and icon group exist
+ok    imports only Windows system DLLs
+ok    setup file name holds the version: CM0102-Gold-Edition-2.0.0-Setup.exe
+ok    setup file exists and has content
+ok    manifest has 851 files, the season tables and the season zips among them
+ok    the packed game folder matches the manifest
+ok    the installer packs the 851 files of the manifest
+all checks passed
