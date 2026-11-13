@@ -27,7 +27,8 @@ char win_game_dir[1024];
 #define REGEN 0x1600000u
 #define STATS 0x1610000u
 #define REFS 0x1620000u
-static unsigned stats_created;
+static unsigned stats_created,progress_calls,progress_complete;
+uint32_t win_static_alloc(uint32_t bytes){assert(bytes==64);return 0x1690000u;}
 static uint32_t training_bytes;
 uint32_t rt_block_size(uint32_t p){assert(p==rd32(g_mem,0x1680000+0x651d));return training_bytes;}
 static int mutate_existing;
@@ -56,6 +57,7 @@ void o_007a6f10(void){fallbacks++;rt_ret_stdcall(0xabc,2);}
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
 {
  (void)n;
+ if(fn==0x5e76f0){assert(n==3&&!strcmp(win_str(args[0]),"Inserimento Giocatori")&&args[1]<=args[2]);progress_calls++;progress_complete=args[1]==args[2];return 1;}
  if(fn==0x7c5d80){
   if(daily_windows){
    uint32_t c=0x1800000;int year=rd16(g_mem,0xae2c92),day=rd16(g_mem,0xae2c90);
@@ -138,6 +140,7 @@ int main(int argc,char **argv)
  char path[]="/tmp/new-game-players-XXXXXX";int fd=mkstemp(path);assert(fd>=0);FILE *f=fdopen(fd,"wb");assert(f);
  assert(fwrite(header,1,24,f)==24&&fwrite(rows,1,sizeof rows,f)==sizeof rows);fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
  date(year,0);historical_intake_new_game();
+ assert(progress_calls>=4&&progress_complete);
  assert(intake_ledger_sealed()&&regen_calls==4&&rd32(g_mem,0xae236c)==5&&intake_ledger_count()==4);
  assert(!memcmp(original,g_mem+PLAYER_BASE,70)&&rd32(g_mem,STAFF_BASE+2*110+12)==0x1700000);
  uint8_t key[32]={1};uint32_t child;assert(intake_ledger_find(key,&child));uint32_t child_at=STAFF_BASE+child*110,child_player=rd32(g_mem,child_at+0x61);

@@ -24,6 +24,7 @@ CALLBACK_FILES = ("attribute_trends.c", "youth_club_screen.c", "start_date.c", "
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x5E76F0: ("a10cbeae005385c0", "native new-career player insertion progress panel"),
     0x542740: ("81ec00020000568b", "intake reserve-side availability, original B-team/nation policy"),
     0x8B37C0: ("81ec080200005557", "profile training trend, original Training screen getter"),
     0x8A2C60: ("566a00b95044b700", "original youth screen close without senior mutation"),

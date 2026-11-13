@@ -254,6 +254,15 @@ static int build_maps(void)
 }
 static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
 {Cpu saved=cpu;cpu.ecx=self;uint32_t result=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return result;}
+/* Use the same native loading panel and message pump as original phases. */
+void historical_intake_progress(uint32_t step,uint32_t total)
+{
+ static uint32_t caption;
+ if(rt_unwinding)return;
+ if(!caption){caption=win_static_alloc(64);win_put_str(caption,"Inserimento Giocatori",64);}
+ uint32_t args[]={caption,step,total};
+ call(0x5e76f0u,0,3,args);
+}
 /* Original 0x8b3c50 allocates six training bytes per PLAYER_N, without spare
  * rows. Native profile/training updates index this allocation by player ID. */
 static int training_reserve(uint32_t needed)
@@ -262,16 +271,26 @@ static int training_reserve(uint32_t needed)
  if(!manager)return 1; /* new-game intake may precede training construction */
  uint32_t table=rd32(g_mem,manager+0x651d);
  if(!table)return 1;
- uint32_t bytes=rt_block_size(table);
- if(needed>1000000u || bytes%6u){fprintf(stderr,"recomp: training reference capacity invalid: needed=%u bytes=%u table=%#x manager=%#x\n",needed,bytes,table,manager);return 0;}
- if(bytes/6u>=needed)return 1;
- uint32_t total=(needed+1023u)&~1023u,grown=rt_realloc(table,total*6u,0);
- if(!grown)return 0;
- memset(g_mem+grown+bytes,0,total*6u-bytes);
- uint32_t players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N);
- for(uint32_t i=bytes/6u;i<needed;i++)g_mem[grown+i*6u]=(i<pn && g_mem[players+i*70u+0xf]>=15)?6:1;
- wr32(g_mem,manager+0x651d,grown);
- fprintf(stderr,"recomp: training references expanded: %u -> %u players\n",bytes/6u,total);
+ uint32_t bytes=rt_block_size(table),pn=rd32(g_mem,PLAYER_N);
+ /* The original allocator can round pn*6 up (97706 players: 586240
+  * bytes, including four padding bytes). Allocation size is not a row
+  * count: validate the live rows, then initialize from the logical end. */
+ if(needed>1000000u || pn>1000000u || (uint64_t)pn*6u>bytes){fprintf(stderr,"recomp: training reference capacity invalid: needed=%u players=%u bytes=%u table=%#x manager=%#x\n",needed,pn,bytes,table,manager);return 0;}
+ uint32_t total=bytes/6u,grown=table,initialize_end=needed;
+ if(total<needed){
+  total=(needed+1023u)&~1023u;
+  initialize_end=total;
+  grown=rt_realloc(table,total*6u,0);
+  if(!grown)return 0;
+  wr32(g_mem,manager+0x651d,grown);
+  fprintf(stderr,"recomp: training references expanded: %u -> %u players\n",pn,total);
+ }
+ /* Clear padding as well as new rows, including spare rows for later
+  * inserts. Preserve all six bytes of each already existing player. */
+ if(initialize_end>pn){
+  memset(g_mem+grown+pn*6u,0,(initialize_end-pn)*6u);
+  for(uint32_t i=pn;i<initialize_end;i++)g_mem[grown+i*6u]=1;
+ }
  return 1;
 }
 /* PlayerStats keeps one 39-byte reference row per player, separately from the
@@ -495,12 +514,17 @@ void historical_intake_new_game(void)
  int year=rd16(g_mem,DATE+2),day=(int16_t)rd16(g_mem,DATE);
  if(year<1901||year>9987||day<0||day>=365+leap(year))return;
  intake_ledger_seal();
- if(!load_pack()||!count)return;
+ if(!load_pack()||!count){historical_intake_progress(3,3);return;}
+ historical_intake_progress(1,count+3);
+ if(rt_unwinding)return;
  if(!build_maps())rt_fatal("cannot index the new-game player database");
+ historical_intake_progress(2,count+3);
+ if(rt_unwinding)return;
  uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);player_end=pn+rt_historical_spare;staff_cursor=0;
  if(count>player_end-pn||!stats_reserve(pn+count)||!training_reserve(pn+count))rt_fatal("cannot reserve the new-game player database");
  uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
+  if(!(i%512u)){historical_intake_progress(i+2,count+3);if(rt_unwinding)break;}
   const uint8_t *r=pack+i*ROW;char key[416];pair_key(key,(char*)r+32,(char*)r+84);
   if(map_get(&present,key)){existing++;continue;}
   normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
@@ -522,6 +546,7 @@ void historical_intake_new_game(void)
  }
  if(rt_unwinding){free(live);return;}
  restore_live_players(live,pn,sn);
+ historical_intake_progress(count+3,count+3);
  fprintf(stderr,"recomp: new-game player files: %u active, %u pending twelfth birthday, %u existing excluded, %u unresolved; career roster sealed\n",active,pending,existing,failed);
  if(!rt_unwinding)rt_attribute_audit("after-new-game-player-files");
 }
