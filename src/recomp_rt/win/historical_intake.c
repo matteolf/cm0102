@@ -589,12 +589,9 @@ void historical_intake_loaded(void)
   * a saved birthday due today; no external player file is consulted. */
  last_year=0;last_day=-1;
  deferred_year=deferred_days=0;
- fprintf(stderr,"recomp: load restore: statistics BEGIN; players=%u staff=%u date=%d/%d; intake suppressed\n",rd32(g_mem,PLAYER_N),rd32(g_mem,STAFF_N),rd16(g_mem,DATE+2),(int16_t)rd16(g_mem,DATE));
  stats_repair_loaded();if(rt_unwinding)return;
- fprintf(stderr,"recomp: load restore: statistics OK; training BEGIN\n");
  if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
  player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
- fprintf(stderr,"recomp: load restore: training OK; career player list restored; no external player files consulted\n");
  rt_attribute_audit("after-load");
 }
 

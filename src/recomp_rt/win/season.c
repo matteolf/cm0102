@@ -554,7 +554,6 @@ RT_WRAP(0082a9c0, load_game)
     rt_club_roster_reset();
     rt_club_roster_freeze(1);
     roster_load_game_body();
-    fprintf(stderr,"recomp: load native returned: result=%u unwind=%d; releasing roster cache\n",cpu.eax,rt_unwinding);
     rt_club_roster_freeze(0);
     rt_club_roster_reset();
     /* Repair restored references after roster caches are released. Loading

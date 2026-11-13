@@ -6,7 +6,7 @@ Il controllo verifica ora che tutte le righe esistenti siano contenute nel blocc
 
 La barra originale del caricamento mostra **Inserimento Giocatori** anche nella fase successiva all'inizializzazione originale. Durante l'inserimento si aggiorna ogni 512 record esaminati e arriva al totale; usa il pannello e la gestione eventi originali. Le fasi preliminari di ripristino attributi iniziali e regole stagione sono coperte dalla stessa barra.
 
-Ritirato il vecchio audit degli attributi: nessun controllo nominativo Shevchenko/Samuel/Delvecchio/Tsigalko, snapshot o dump associato nel log. La diagnostica essenziale degli errori resta.
+Ritirato il vecchio audit degli attributi: nessun controllo nominativo Shevchenko/Samuel/Delvecchio/Tsigalko, snapshot o dump associato nel log. Rimossi anche i messaggi dettagliati di ripristino al caricamento dei salvataggi; la diagnostica essenziale degli errori resta.
 
 ## Salvataggi
 
