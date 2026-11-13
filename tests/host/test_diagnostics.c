@@ -24,7 +24,7 @@ int main(void) {
     char path[]="/tmp/gold-diagnostic-XXXXXX";int fd=mkstemp(path);assert(fd>=0);close(fd);
     assert(gold_log_open_file(path));fprintf(stderr,"persistent first\n");gold_log_close_file();
     FILE *log=fopen(path,"rb");assert(log);char text[1024]={0};assert(fread(text,1,sizeof text-1,log)>0);fclose(log);
-    assert(text[0]=='['&&strstr(text,"persistent first"));
+    assert(text[0]=='['&&strstr(text,"persistent first")&&strstr(text,"closed through normal cleanup"));
     assert(gold_log_open_file(path));fprintf(stderr,"persistent second\n");gold_log_close_file();
     char previous[256];snprintf(previous,sizeof previous,"%s.previous",path);log=fopen(previous,"rb");assert(log);memset(text,0,sizeof text);assert(fread(text,1,sizeof text-1,log)>0);fclose(log);assert(strstr(text,"persistent first"));unlink(path);unlink(previous);
     fclose(normal); fclose(capture); puts("diagnostics: timestamps, totals, fragments, multiline, long lines and ordinary files passed");

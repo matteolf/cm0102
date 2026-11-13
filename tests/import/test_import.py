@@ -34,7 +34,7 @@ def fixture(current=0, ca=100, career=None, born=2000, day=120, homonym=False):
         struct.pack_into('<iiii',staff,at,i,i,i,-1)
         struct.pack_into('<hHI',staff,at+16,day if i==0 else 100,born if i==0 else (2002 if homonym else 2001),1)
         struct.pack_into('<i',staff,at+26,0);struct.pack_into('<i',staff,at+57,current if i==0 else 0);struct.pack_into('<i',staff,at+97,i)
-        struct.pack_into('<i',staff,220+i*70,i);struct.pack_into('<hh',staff,220+i*70+5,ca if i==0 else 80,180)
+        struct.pack_into('<i',staff,220+i*70,i);struct.pack_into('<hh',staff,220+i*70+5,ca if i==0 else 80,200 if i==0 and ca==100 else 180)
         if i==0:
             staff[220+0x1b]=19 if ca==100 else 9
             staff[220+0x1d]=3 if ca==100 else 17
@@ -78,6 +78,9 @@ def run():
         exact=fixture(homonym=True);struct.pack_into('<hHI',exact['staff.dat'],126,120,2000,1)
         fixtures.extend([('March 2008',unemployed),('March 2008',nickname),('March 2008',exact)])
         fixtures.extend([("March 2008",fixture(born=1979)),("March 2008",fixture(born=1980))])
+        tie_a=fixture(ca=120);tie_b=fixture(ca=120)
+        tie_b['staff.dat'][220+0x1b]=15
+        fixtures.extend([('March 2008',tie_a),('November 2008',tie_b)])
         signatures=[];shifts=[];archives=[]
         for i,(name,files) in enumerate(fixtures):
             path=work/f'{i}.zip';archives.append(path)
@@ -105,9 +108,11 @@ def run():
             assert [r[:32] for r in rows]==sorted(set(r[:32] for r in rows))
             return path,data,{r[32:84].split(b'\0')[0].decode():r for r in rows}
 
+        _,tie_forward,_=invoke('equal-ca-forward',[21,22]);_,tie_reverse,_=invoke('equal-ca-reverse',[22,21]);assert tie_forward==tie_reverse
         original,a,rows=invoke('forward',[0,1]);_,b,_=invoke('reverse',[1,0]);assert a==b
-        alpha=rows['Alpha'];assert (alpha[352+0x1b],alpha[352+0x1d],alpha[352+0x25],alpha[352+0x2d],alpha[422],alpha[424])==(19,17,4,2,16,3)
+        alpha=rows['Alpha'];assert (alpha[352+0x1b],alpha[352+0x1d],alpha[352+0x25],alpha[352+0x2d],alpha[422],alpha[424])==(9,17,4,2,16,3)
         assert alpha[196:248].split(b'\0')[0]==b'Alpha FC' and struct.unpack_from('<h',alpha,357)[0]==120
+        assert struct.unpack_from('<h',alpha,359)[0]==200  # maximum PA comes from the lower-CA source
         first,again,_=invoke('forward',[1,0]);assert again==a and first==original
         first.unlink();healed,recovered,_=invoke('forward',[0]);assert healed!=first and recovered==a
         damaged=bytearray(recovered);damaged[-1]^=1;healed.write_bytes(damaged)

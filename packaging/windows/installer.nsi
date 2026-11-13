@@ -123,8 +123,14 @@ Section "Install"
   ${EndIf}
   SetOutPath "$INSTDIR"
   File "/oname=${PROGRAM}" "${EXE}"
+!ifdef PREPARER
+  File "/oname=Gold-Prepara-Giocatori.exe" "${PREPARER}"
+  CreateShortCut "$INSTDIR\Prepara giocatori.lnk" "$INSTDIR\Gold-Prepara-Giocatori.exe"
+!endif
   SetOutPath "$INSTDIR\game"
   File /r "${GAME_DIR}/*"
+  SetOutPath "$INSTDIR\game\PlayerData"
+  File /r /x .gitkeep "${__FILEDIR__}/../player-data/*"
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"

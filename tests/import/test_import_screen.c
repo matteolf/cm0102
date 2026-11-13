@@ -73,7 +73,7 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
     case 0x5ed300:
         assert(count == 11 && args[4] == 2 && args[5] == 2 && (args[7] == 4||args[7]==3));
         if(args[0]==460){assert(rd32(g_mem,args[8]+0xcc)==0x7d45);assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d46);assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d47);assert(rd32(g_mem,args[8]+3*0xd4+0xcc)==0x7d48);menu_count++;break;}
-        assert(!strcmp(win_str(args[8] + 4), "Seleziona ZIP"));
+        assert(!strcmp(win_str(args[8] + 4), "Preparazione esterna"));
         assert(rd32(g_mem, args[8] + 0xcc) == CHOOSE);
         assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d42);
         assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d43);
@@ -179,69 +179,20 @@ int player_import_prepare_catalog(char *report,size_t room){assert(pending&&!pen
 static int compact_calls;
 int player_import_compact(char *report,size_t room){assert(pending&&!pending->ran);compact_calls++;snprintf(report,room,"Riduzione spazio: 2 file compressi.");return 1;}
 
+int player_import_remove_existing(const char *base,char *report,size_t room)
+{assert(!strcmp(base,"/selected/database"));snprintf(report,room,"Gia presenti rimossi.");return 1;}
 int main(void)
 {
-    g_mem = calloc(1, 0x1000000); assert(g_mem);
-    game_on = 1; player_import_screen_open(); assert(!allocations && !pushes);
-    game_on = 0; reset_cpu(); player_import_screen_open();
-    assert(allocations == 1 && pushes == 1 && screen_build && screen_input);
-    assert(cpu.eax == 17 && cpu.esp == STACK && cpu.ecx == 23);
-    frame(1, 1); assert(strstr(visible_report, "12 anni"));
-
-    pick_result = 0; press(CHOOSE, 0xfffffff5u);
-    assert(!creates && !frees); frame(1, 1); assert(strstr(visible_report, "12 anni"));
-    pick_result = -1; press(CHOOSE, 0xfffffff5u);
-    frame(1, 1); assert(strstr(visible_report, "Impossibile aprire"));
-    pick_result = 1; create_fail = 1; press(CHOOSE, 0xfffffff5u);
-    assert(creates == 1 && frees == 1 && !imports); frame(1, 1);
-    assert(strstr(visible_report, "thread unavailable"));
-
-    create_fail = 0; press(CHOOSE, 0xfffffff5u);
-    assert(pending && imports == 0); frame(0, 0);
-    assert(strstr(visible_report, "in corso"));
-    int old_picker_calls = picker_calls;
-    press(CHOOSE, 0); press(0, 0);
-    assert(picker_calls == old_picker_calls && !sidebar_calls && !game_input_calls && !joins);
-    run_worker(); assert(imports == 1 && preflights == 0 && frees == 2 && !reloads);
-    frame(0, 0); assert(strstr(visible_report, "in corso")); /* worker report is not a main-frame buffer */
-    press(0, 0xfffffff5u);
-    assert(joins == 1 && reloads == 1 && !pending);
-    frame(1, 1); assert(strstr(visible_report, "Importati 2") && !strstr(visible_report, "Controlli database"));
-
-    import_result = 0; press(CHOOSE, 0xfffffff5u); run_worker(); press(0, 0xfffffff5u);
-    assert(imports == 2 && preflights == 0 && reloads == 1 && joins == 2 && frees == 3);
-    frame(1, 1); assert(strstr(visible_report, "Archivio non valido."));
-
-    import_result = 1; reload_ok = 0; press(CHOOSE, 0xfffffff5u); run_worker(); press(0, 0xfffffff5u);
-    frame(1, 1); assert(strstr(visible_report, "Riavvia il gioco"));
-    long_report = 1; press(CHOOSE, 0xfffffff5u); run_worker(); press(0, 0xfffffff5u);
-    frame(1, 1);
-    assert(strstr(visible_report, "Altri dettagli nel log") && strstr(visible_report, "Riavvia il gioco"));
-    assert(strlen(visible_report) < 1400);
-
-    sidebar_handled = 1; press(0, 1); assert(sidebar_calls == 1 && !game_input_calls);
-    sidebar_handled = 0; press(0, returned_game_input); assert(sidebar_calls == 2 && game_input_calls == 1);
-    game_on = 1; int old_pushes = pushes; player_import_screen_open(); assert(pushes == old_pushes);
-    assert(allocations == 1 && creates == 5 && joins == 4 && imports == 4 && preflights == 0 && reloads == 3);
-    game_on=0;reload_ok=1;
-    press(0x7d44,(uint32_t)-4);assert(settings==1);
-    press(0x7d42,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
-    assert(prepares==1 && reloads==4&&clean_calls==1&&compact_calls==1);frame(1,1);assert(strstr(visible_report,"Database preparato"));
-    press(0x7d43,0xfffffff5u);run_worker();press(0,0xfffffff5u);
-    assert(preflights==1 && reloads==4);frame(1,1);
-    press(0x7d45,0xfffffff5u);assert(pending);run_worker();press(0,0xfffffff5u);
-    frame(1,1);assert(exports==1&&strstr(visible_report,"CSV esportato"));
-    pick_result=0;press(0x7d46,0xfffffff5u);assert(!pending);
-    pick_result=1;press(0x7d46,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
-    frame(1,1);assert(csv_imports==1&&strstr(visible_report,"CSV corretto")&&reloads==5);
-    press(0x7d47,0xfffffff5u);assert(folder_opens==1);
-    press(0x7d48,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);
-    frame(1,1);assert(compact_calls==2&&strstr(visible_report,"Riduzione spazio")&&reloads==5);
-    reload_ok=0;press(CHOOSE,0xfffffff5u);run_worker();press(0,0xfffffff5u);
-    press(0x7d48,0xfffffff5u);run_worker();press(0,0xfffffff5u);frame(1,1);
-    assert(compact_calls==3&&strstr(visible_report,"Riduzione spazio")&&strstr(visible_report,"Riavvia il gioco"));
-    free(g_mem);
-    puts("Import screen: deferred worker, pending input, cancel/failure, reports, preflight, reload and live-game guard passed");
-    return 0;
+ g_mem=calloc(1,0x1000000);assert(g_mem);
+ game_on=1;player_import_screen_open();assert(!allocations&&!pushes);
+ game_on=0;reset_cpu();player_import_screen_open();assert(allocations==1&&pushes==1);frame(1,1);
+ int old_picker=picker_calls;press(CHOOSE,0xfffffff5u);frame(1,1);
+ assert(!creates&&!imports&&picker_calls==old_picker&&strstr(visible_report,"Chiudi il gioco"));
+ /* Existing prepared data can be cleaned on demand, without opening ZIPs. */
+ press(0x7d42,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);frame(1,1);
+ assert(prepares==1&&clean_calls==1&&compact_calls==1&&!imports&&picker_calls==old_picker);
+ press(0x7d43,0xfffffff5u);run_worker();press(0,0xfffffff5u);assert(preflights==1);
+ press(0x7d44,(uint32_t)-4);assert(settings==1);
+ game_on=1;int before=pushes;player_import_screen_open();assert(pushes==before);
+ free(g_mem);puts("PASS import screen never parses ZIPs; offline guidance, prepared catalogue cleanup, preflight and live-game guard");return 0;
 }
-

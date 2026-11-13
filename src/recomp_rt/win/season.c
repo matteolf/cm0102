@@ -27,6 +27,8 @@
  * the name (0.6.1 item 10), and reads it before the load 0x82a9c0 runs. Neither touches the game's memory. The
  * proof: docs/research/2026-10-17-season-save-part.md. */
 #include "win.h"
+#include "historical_attributes.h"
+#include "historical_capacity.h"
 #include "season.h"
 #include "youth_leagues_runtime.h"
 #include "tier_a.h"
@@ -389,9 +391,11 @@ static int save_too_big(void)
  * (0x82e5cb, 0x82f684). The test saves of testrun.c and the Auto Save (0x7617d8) come here too. */
 RT_WRAP(0082e430, save_game)
 {
+    rt_attribute_audit("before-full-save");
     win_save_begin();
     if (!season_code_on()) {
         o_0082e430();
+        if(!rt_unwinding)rt_attribute_audit("after-full-save");
         save_too_big();
         return;
     }
@@ -399,6 +403,7 @@ RT_WRAP(0082e430, save_game)
     snprintf(path, sizeof path, "%.1023s", win_str(rt_arg(0)));
     saving = 1, part_added = 0;
     o_0082e430();
+    if(!rt_unwinding)rt_attribute_audit("after-full-save");
     saving = 0;
     if (save_too_big() || rt_unwinding) return;
     if (cpu.eax != 1 || !part_needed() || part_added) return;
@@ -527,7 +532,7 @@ static void roster_load_game_body(void)
     if (year != SEASON_FIRST_YEAR || rules)
         fprintf(stderr, "recomp: the save is a game of %d/%02d with changing rules %s\n", year, (year + 1) % 100,
                 rules ? "on" : "off");
-    historical_intake_prepare(NULL); /* reserve player space before the saved database is allocated */
+    historical_capacity_prepare(0); /* saved careers restore their own roster; no external catalogue */
     o_0082a9c0();
     if (rt_unwinding) return;
     if (cpu.eax) {

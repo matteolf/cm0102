@@ -4,6 +4,8 @@
 #include "../host.h"
 #include "historical_capacity.h"
 #include "file_list_paths.h"
+#include "historical_attributes.h"
+#include "historical_intake.h"
 static uint64_t now(void)
 {
 #ifdef GOLD_DIAGNOSTIC_LOG
@@ -12,16 +14,19 @@ static uint64_t now(void)
  return host_unix_time_us();
 #endif
 }
+static void audit(const char *when,const char *section)
+{char stage[128];snprintf(stage,sizeof stage,"%s %s",when,section);rt_attribute_audit(stage);}
 static uint64_t begin(const char *section)
 {
  file_list_paths_check(section);
+ audit("before",section);
  int year=rd16(g_mem,0xae2c92u),day=(int16_t)rd16(g_mem,0xae2c90u)+1,month=1;
  static const int days[]={31,28,31,30,31,30,31,31,30,31,30,31};
  while(month<12){int n=days[month-1]+(month==2&&year%4==0&&(year%100!=0||year%400==0));if(day<=n)break;day-=n;month++;}
  fprintf(stderr,"recomp: day %02d/%02d/%04d BEGIN %s\n",day,month,year,section);return now();
 }
 static void end(const char *section,uint64_t start)
-{uint64_t t=now();fprintf(stderr,"recomp: day %s %s: %.3f seconds\n",rt_unwinding?"INTERRUPTED":"END",section,t>=start?(double)(t-start)/1000000.0:0.0);}
+{if(!rt_unwinding)audit("after",section);uint64_t t=now();fprintf(stderr,"recomp: day %s %s: %.3f seconds\n",rt_unwinding?"INTERRUPTED":"END",section,t>=start?(double)(t-start)/1000000.0:0.0);}
 void o_005ce060(void);
 RT_WRAP(005ce060, diagnostic_daily_competitions)
 {uint64_t t=begin("original competitions");o_005ce060();end("original competitions",t);}
@@ -30,7 +35,7 @@ RT_WRAP(005ce2d0, diagnostic_daily_staff)
 {uint64_t t=begin("original staff update");o_005ce2d0();end("original staff update",t);}
 void o_004c7ac0(void);
 RT_WRAP(004c7ac0, diagnostic_daily_contracts)
-{uint64_t t=begin("original contracts");o_004c7ac0();end("original contracts",t);}
+{uint64_t t=begin("original contracts");historical_intake_day();o_004c7ac0();end("original contracts",t);}
 void o_00945b00(void);
 RT_WRAP(00945b00, diagnostic_original_fopen)
 {

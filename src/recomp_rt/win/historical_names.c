@@ -169,4 +169,4 @@ void historical_names_after_load(void)
 int historical_names_prepare(const char *dir,const HistoricalNameRequest *r,size_t n,char *e,size_t z)
 {return prepare(dir,r,n,e,z,1);}
 int historical_names_prebuild(const char *dir,const HistoricalNameRequest *r,size_t n,char *e,size_t z)
-{int result=prepare(dir,r,n,e,z,0);if(result>=0 && !cache_ready)result=failure(e,z,"cannot save prepared name tables");historical_names_release();return result;}
+{int result=prepare(dir,r,n,e,z,0);if(result>0 && !cache_ready)result=failure(e,z,"cannot save prepared name tables");historical_names_release();return result;}

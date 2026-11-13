@@ -223,7 +223,7 @@ RT_WRAP(005e8290, message_box)
         rt_ret_cdecl(0);
         return;
     }
-    if (getenv("RECOMP_SCREEN_LOG")) {     /* the box waits for a click: say which box (test runs) */
+    { /* Every native game box belongs in the persistent diagnostic log. */
         /* Every 32-bit address lies inside g_mem (rt_init maps 4 GB and a page), so the reads stay inside;
          * the precision stops at 200 bytes when a text has no end. */
         uint32_t title = rt_arg(0), text = rt_arg(1);
@@ -233,6 +233,7 @@ RT_WRAP(005e8290, message_box)
          * names the callers of an error box. A value is only a guess: the scan does not follow the frames.
          * The upper bound 0x944000 is the end of the game's code: it leaves out the C runtime part of .text
          * (0x944000 to 0x967000). */
+        fprintf(stderr,"recomp: message box CPU eax=%08x ebx=%08x ecx=%08x edx=%08x esi=%08x edi=%08x ebp=%08x esp=%08x\n",cpu.eax,cpu.ebx,cpu.ecx,cpu.edx,cpu.esi,cpu.edi,cpu.ebp,cpu.esp);
         fprintf(stderr, "recomp: message box stack:");
         for (uint32_t k = 0; k < 400; k++) {
             uint32_t v = rd32(g_mem, cpu.esp + 4 * k);

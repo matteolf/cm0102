@@ -3,7 +3,7 @@
 #undef fprintf
 #include <stdarg.h>
 static FILE *diagnostic_file;
-void gold_log_close_file(void){if(diagnostic_file){fclose(diagnostic_file);diagnostic_file=NULL;}}
+void gold_log_close_file(void){if(diagnostic_file){fputs("\nrecomp: diagnostic log closed through normal cleanup\n",diagnostic_file);fclose(diagnostic_file);diagnostic_file=NULL;}}
 int gold_log_open_file(const char *path)
 {
     gold_log_close_file();HostStat st;

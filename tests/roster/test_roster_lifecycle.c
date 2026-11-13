@@ -1,3 +1,4 @@
+void rt_attribute_audit(const char *stage){(void)stage;}
 #include "rt.h"
 
 #ifdef NDEBUG

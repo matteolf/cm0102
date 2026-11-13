@@ -1,3 +1,5 @@
+void historical_intake_day(void){}
+void rt_attribute_audit(const char *stage){(void)stage;}
 #include "win.h"
 #ifdef NDEBUG
 #undef NDEBUG
