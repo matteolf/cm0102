@@ -28,6 +28,6 @@ int main(void){
 }
 '''
 c=out/'native_empty_intake.c';c.write_text(code);exe=out/'native_empty_intake'
-sources=['historical_intake.c','historical_capacity.c','historical_attributes.c','intake_ledger.c','club_teams.c']
+sources=['historical_intake.c','historical_capacity.c','historical_attributes.c','intake_ledger.c','club_teams.c','intake_preference_sort.c']
 subprocess.run(['cc','-std=c11','-I'+str(root/'src/recomp_rt'),'-I'+str(root/'src/recomp_rt/win'),str(c),*[str(root/'src/recomp_rt/win'/p) for p in sources],'-o',str(exe)],check=True)
 subprocess.run([str(exe)],check=True)

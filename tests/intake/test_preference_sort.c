@@ -2,6 +2,9 @@
 #include "win.h"
 #include "intake_preference_sort.h"
 #include "qsort6.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <assert.h>
 #include <stdlib.h>
 #include <time.h>
