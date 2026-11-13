@@ -1,4 +1,6 @@
-Aggiornamento 13 novembre 2026 **04**: [Nuova partita, Inserimento Giocatori e salvataggi nella cartella scelta](Gold-Update-2026-11-13-04-New-Game-Fix-1.0.0-x64-Setup.exe). Installare a gioco e preparatore chiusi nella Gold Edition esistente. [Istruzioni e verifiche](../docs/release/new-game-capacity-04.md).
+Aggiornamento 13 novembre 2026 **05**: [Inserimento giocatori più efficiente e contratti squadre B/C](Gold-Update-2026-11-13-05-Intake-Performance-1.0.0-x64-Setup.exe). Installare a gioco e preparatore chiusi nella Gold Edition esistente. [Istruzioni e verifiche](../docs/release/intake-performance-05.md).
+
+Aggiornamento precedente 13 novembre 2026 **04**: [Nuova partita, Inserimento Giocatori e salvataggi nella cartella scelta](Gold-Update-2026-11-13-04-New-Game-Fix-1.0.0-x64-Setup.exe). Installare a gioco e preparatore chiusi nella Gold Edition esistente. [Istruzioni e verifiche](../docs/release/new-game-capacity-04.md).
 
 Aggiornamento precedente 13 novembre 2026 **03**: [Importa giocatori — apertura rapida](Gold-Update-2026-11-13-03-Fast-Player-Launcher-1.0.0-x64-Setup.exe). Include gioco Windows x64 e preparatore con compattazione/pulizia del pacchetto 02. Installare a gioco chiuso nella Gold Edition esistente. [Istruzioni e verifiche](../docs/release/fast-player-launcher-03.md).
 
