@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -197,6 +198,26 @@ static int replace_manifest(const char *from,const char *to)
  return host_replace(from,to);
 #endif
 }
+/* Bound each CRT write: a multi-GB fwrite can stall in Windows CRT/NTFS
+ * compression with no observable progress. Keep the on-disk format identical. */
+typedef struct {uint64_t done,total,last;const char *label;} WriteProgress;
+static int write_blocks(FILE *f,const void *data,size_t bytes,WriteProgress *progress)
+{
+ const uint8_t *p=data;
+ while(bytes){
+  size_t n=bytes>1024u*1024u?1024u*1024u:bytes;
+  if(fwrite(p,1,n,f)!=n)return 0;
+  p+=n;bytes-=n;progress->done+=n;
+  uint64_t now=host_unix_time_us();
+  if(progress->done==progress->total||now-progress->last>=2000000u){
+   fprintf(stderr,"recomp: player import: %s: %.1f / %.1f MiB (%.0f%%)\n",progress->label,
+    (double)progress->done/1048576.0,(double)progress->total/1048576.0,
+    progress->total?100.0*(double)progress->done/(double)progress->total:100.0);
+   progress->last=now;
+  }
+ }
+ return 1;
+}
 static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
 {
  save_error[0]=0;*ready=0;
@@ -211,14 +232,19 @@ static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
  fprintf(stderr,"recomp: player import: calcolo CRC catalogo (%u persone, %u record fonte)\n",c->n,c->ni);
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);crc=seasons_crc32(crc,c->meta,(size_t)c->ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);put32(h+24,crc);
  FILE *f=host_fopen(cat,"wb");if(!f){save_failure(stage,failed_path);return 0;}
- host_compress_file(cat,NULL,NULL); /* optional; never abort a valid import */
+ /* Compression is an explicit Riduci spazio action after preparation. */
  stage="Scrittura catalogo (verifica spazio libero e permessi)";
- fprintf(stderr,"recomp: player import: scrittura catalogo\n");
- int ok=fwrite(h,1,32,f)==32&&(!c->ns||fwrite(c->sources,32,c->ns,f)==c->ns)&&(!c->n||fwrite(c->p,CROW,c->n,f)==c->n)&&(!c->ns||fwrite(c->meta,sizeof *c->meta,c->ns,f)==c->ns)&&(!c->ni||fwrite(c->issues,sizeof *c->issues,c->ni,f)==c->ni);
+ WriteProgress progress={0,32u+(uint64_t)c->ns*32u+(uint64_t)c->n*CROW+(uint64_t)c->ns*sizeof *c->meta+(uint64_t)c->ni*sizeof *c->issues,host_unix_time_us(),"scrittura catalogo"};
+ fprintf(stderr,"recomp: player import: scrittura catalogo: 0 / %.1f MiB; %s\n",(double)progress.total/1048576.0,cat);
+ int ok=write_blocks(f,h,32,&progress)&&write_blocks(f,c->sources,(size_t)c->ns*32,&progress)
+  &&write_blocks(f,c->p,(size_t)c->n*CROW,&progress)&&write_blocks(f,c->meta,(size_t)c->ns*sizeof *c->meta,&progress)
+  &&write_blocks(f,c->issues,(size_t)c->ni*sizeof *c->issues,&progress);
+ if(ok)fprintf(stderr,"recomp: player import: sincronizzazione catalogo su disco\n");
  if(!flush_close(f)||!ok)goto fail;
+ fprintf(stderr,"recomp: player import: catalogo scritto e sincronizzato\n");
  fprintf(stderr,"recomp: player import: scrittura pacchetto giocatori\n");
  stage="Creazione pack giocatori";failed_path=pack;
- f=host_fopen(pack,"wb");if(!f)goto fail;host_compress_file(pack,NULL,NULL);memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;
+ f=host_fopen(pack,"wb");if(!f)goto fail;memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;
  stage="Scrittura pack giocatori (verifica spazio libero e permessi)";
  for(uint32_t i=0;i<c->n&&ok;i++)if(!(u32(c->p[i].b+444)&REVIEW)){
   ok=fwrite(c->p[i].b,1,ROW,f)==ROW;crc=seasons_crc32(crc,c->p[i].b,ROW);++*ready;

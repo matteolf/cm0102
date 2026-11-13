@@ -55,3 +55,8 @@ Dalla schermata **Importa giocatori**, **Avvia preparatore** apre il programma s
 ## Schermo intero o finestra
 
 Apri **Gold Edition Options → Graphics → Visualizzazione** e scegli **Schermo intero** oppure **Finestra**. Il cambio è immediato e viene salvato nelle impostazioni. In finestra sono disponibili barra del titolo e pulsanti Windows per ridurre a icona, ingrandire e chiudere; la finestra è ridimensionabile. Il comando è stato spostato dalla scheda Starter Kit a Graphics. Su Windows resta disponibile anche **F11** per passare tra schermo intero e finestra quando le scorciatoie sono abilitate.
+
+
+## Scrittura dei cataloghi grandi
+
+Il catalogo viene scritto con chiamate da massimo 1 MiB, con avanzamento in MiB e percentuale ogni due secondi circa tra i blocchi completati. La console distingue la scrittura dalla sincronizzazione effettiva sul disco e stampa il percorso e la dimensione prevista. La preparazione non attiva più la compressione NTFS sui nuovi cataloghi, pack o CSV; **Riduci spazio** rimane disponibile come azione esplicita dopo la preparazione. Il formato dei file e la conferma atomica della generazione restano invariati: un errore durante la scrittura conserva la generazione precedente. Non è stata riprodotta su Windows la specifica attesa di venti minuti segnalata dall'utente.

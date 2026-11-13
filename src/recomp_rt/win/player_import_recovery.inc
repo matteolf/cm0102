@@ -134,7 +134,7 @@ static int export_catalog_csv(const char *dir,const Catalog *c)
  char path[1800],temp[1800];snprintf(path,sizeof path,"%s/correzioni.csv",dir);snprintf(temp,sizeof temp,"%s/correzioni.csv.tmp",dir);
  DeletedIndex deleted;if(!deleted_index(c,&deleted))return 0;
  uint8_t *show=NULL;uint32_t *groups=NULL;if(!compact_issues(c,&show,&groups)){free(deleted.keys);return 0;}
- FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}host_compress_file(temp,NULL,NULL);fputs("\xef\xbb\xbf",f);fprintf(f,"%s\r\n",csv_header);
+ FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}fputs("\xef\xbb\xbf",f);fprintf(f,"%s\r\n",csv_header);
  for(uint32_t i=0;i<c->ni;i++){
   const ImportIssue *v=c->issues+i;if(u32(v->state)||!show[i]||deleted_person(&deleted,&v->corrected))continue;
   char key[65],sha[65],id[32],values[12][160],explanation[768];digest_text(v->key,key);digest_text(v->source,sha);snprintf(id,sizeof id,"%u",u32(v->id));
