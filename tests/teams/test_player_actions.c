@@ -127,6 +127,14 @@ int main(void)
    assert(strstr(win_str(original),"Riserve"));
   }
  }
+ const char *formats[]={"<29 - squad number>. <Massimo De Martin - player> (<Milan - club> Riserve)","<29 - squad number>. <Massimo De Martin - player> ({}<Milan - club> Riserve)","29. Massimo De Martin (Milan Riserve)"};
+ for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
+  age=t==CLUB_U20?19:t==CLUB_U18?17:t==CLUB_U16?15:13;wr16(g_mem,PERSON+0x18,age);assert(club_team_move(123,7,t,age));
+  for(unsigned k=0;k<3;k++)for(unsigned j=0;j<4;j++){
+   uint32_t input=rt_alloc_str(formats[k]);args(0,NULL,sites[j]);uint32_t h=player_actions_linked_heading(input);
+   assert(h!=input&&strstr(win_str(h),club_team_name(t))&&!strstr(win_str(h),"Riserve"));assert(strstr(win_str(input),"Riserve"));
+  }
+ }
  age=17;wr16(g_mem,PERSON+0x18,age);assert(club_team_move(123,7,CLUB_U18,age));
  heading_object=0x18000;wr32(g_mem,heading_object,original);uint32_t draw_args[8]={0,100,790,0,7,0,3,0};args(8,draw_args,sites[0]);cpu.ecx=heading_object;
  f_004aeaf0();assert(cpu.eax==42&&cpu.esp==STACK+36&&rd32(g_mem,heading_object)==original&&strstr(win_str(original),"Riserve"));

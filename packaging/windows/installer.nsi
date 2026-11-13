@@ -78,7 +78,7 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "An unofficial fan project"
 !insertmacro MUI_UNPAGE_INSTFILES
 !define MUI_FINISHPAGE_TEXT "${PRODUCT} is removed.$\r$\n$\r$\nYour saved games and settings stay in:$\r$\n$APPDATA\cm0102$\r$\n$\r$\nThe uninstaller does not delete them. Delete that folder yourself to remove them."
 !insertmacro MUI_UNPAGE_FINISH
-!insertmacro MUI_LANGUAGE "English"
+!insertmacro MUI_LANGUAGE "Italian"
 
 Function .onInit
   ${IfNot} ${RunningX64}
@@ -118,11 +118,8 @@ Section "Install"
   ; A silent install skips the folder page, so check here too.
   Call CheckFolder
 
-  ; Only a folder of ours has a program in it. An update replaces the clean files as a whole.
-  ${If} ${FileExists} "$INSTDIR\${PROGRAM}"
-  ${OrIf} ${FileExists} "$INSTDIR\${LEGACY_PROGRAM}"
-    RMDir /r "$INSTDIR\game"
-  ${EndIf}
+  ; Install over the shipped files only. Never erase the game directory:
+  ; it may contain user ZIPs, exports or saves in a selected local folder.
   SetOutPath "$INSTDIR"
   File "/oname=${PROGRAM}" "${EXE}"
 
@@ -159,6 +156,7 @@ Section "Install"
   ${EndIf}
   Delete "$INSTDIR\${LEGACY_PROGRAM}"
   CreateShortCut "$SMPROGRAMS\${FILE_NAME}.lnk" "$INSTDIR\${PROGRAM}" "" "$INSTDIR\${PROGRAM}" 0
+  CreateShortCut "$INSTDIR\Avvia Gold Edition.lnk" "$INSTDIR\${PROGRAM}" "" "$INSTDIR\${PROGRAM}" 0
   CreateShortCut "$DESKTOP\${FILE_NAME}.lnk" "$INSTDIR\${PROGRAM}" "" "$INSTDIR\${PROGRAM}" 0
 
   WriteRegStr HKLM "${APP_KEY}" "InstallDir" "$INSTDIR"
