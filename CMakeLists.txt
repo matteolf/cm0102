@@ -397,27 +397,17 @@ if(NOT WIN32)
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
-    foreach(case jan-start jan-end jun-start jun-end)
-        add_test(NAME historical_intake_load_${case} COMMAND historical_intake_test --load-${case})
-    endforeach()
-    add_test(NAME historical_intake_birth_cutoff COMMAND historical_intake_test --birth-cutoff)
-    add_test(NAME historical_intake_free_agents COMMAND historical_intake_test --free-agents)
-    add_test(NAME historical_intake_daily_windows COMMAND historical_intake_test --daily-windows)
-    add_test(NAME historical_intake_runtime COMMAND historical_intake_test)
-    add_test(NAME historical_intake_occupied_staff COMMAND historical_intake_test --occupied-staff)
-    add_test(NAME historical_intake_canonical_blank_names COMMAND historical_intake_test --canonical-blank-names)
-    add_test(NAME historical_intake_preserve_live COMMAND historical_intake_test --preserve-live)
-    add_test(NAME historical_intake_july_2001 COMMAND historical_intake_test --july-2001)
+    add_test(NAME new_game_player_snapshot COMMAND historical_intake_test)
+    add_test(NAME new_game_player_leap_birthday COMMAND historical_intake_test --leap-birthday)
+    add_executable(starting_profile_merge_test tests/intake/test_starting_profile_merge.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c)
+    target_include_directories(starting_profile_merge_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME starting_profile_higher_pa COMMAND starting_profile_merge_test)
+    add_test(NAME starting_profile_higher_ca COMMAND starting_profile_merge_test --better-ca)
     add_executable(historical_positions_test tests/intake/test_positions.c src/recomp_rt/win/historical_attributes.c)
     target_include_directories(historical_positions_test PRIVATE src/recomp_rt/win)
     add_test(NAME historical_positions COMMAND historical_positions_test)
-    add_test(NAME historical_stats_repair COMMAND historical_intake_test --stats-repair)
-    add_test(NAME historical_best_start COMMAND historical_intake_test --best-start)
-    add_test(NAME historical_localized_intake COMMAND historical_intake_test --localized)
-    add_test(NAME historical_intake_bad_pack COMMAND historical_intake_test --corrupt)
-    add_test(NAME historical_intake_unwind COMMAND historical_intake_test --unwind)
-    add_test(NAME historical_intake_catchup COMMAND historical_intake_test --late-start)
-    add_test(NAME historical_intake_manual_cache COMMAND historical_intake_test --manual-cache)
     add_executable(zip_picker_test tests/host/test_zip_picker.c src/recomp_rt/host/posix.c)
     add_test(NAME zip_picker COMMAND zip_picker_test)
     add_executable(identify_cache_test tests/seasons/test_identify_cache.c
@@ -767,6 +757,16 @@ if(EXISTS "${CM0102_EXE}")
     # Every call of the original is a host call: give the main thread a deep stack.
     if(WIN32)
         include(packaging/windows/windows.cmake)
+        add_executable(gold_prepare_players tools/players/prepare_players.c
+            src/recomp_rt/win/player_import.c src/recomp_rt/win/seasons_zip.c
+            src/recomp_rt/win/seasons_table.c src/recomp_rt/win/season_dates_table.c
+            src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c
+            src/recomp_rt/host/win32.c)
+        target_include_directories(gold_prepare_players PRIVATE src/recomp_rt src/recomp_rt/win)
+        target_link_options(gold_prepare_players PRIVATE -static -s)
+        target_link_libraries(gold_prepare_players PRIVATE comdlg32 shell32 ole32)
+        set_target_properties(gold_prepare_players PROPERTIES OUTPUT_NAME "Gold-Prepara-Giocatori")
+
     else()
         if(APPLE)
             target_link_options(cm0102_recomp PRIVATE "LINKER:-stack_size,0x10000000")

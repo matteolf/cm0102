@@ -92,8 +92,8 @@ static void build(void)
            (uint32_t[]){rd16(g_mem, HEADING_RED), rd16(g_mem, TEXT_LIGHT), text("Championship Manager: Gold Edition")});
     invoke(0x75db00u, 0, 2, (uint32_t[]){4, 0});
     invoke(0x803f80u, SCREENS, 2, (uint32_t[]){text("Importa giocatori"), 0});
-    label(145, 205, "Scegli uno o piu ZIP dei database. I giocatori vengono importati una sola volta.\n"
-          "Per la stessa identita vengono usati i valori migliori tra tutte le stagioni.", 2);
+    label(145, 205, "Esegui Gold-Prepara-Giocatori prima di aprire il gioco. Gli ZIP vengono elaborati esternamente.\n"
+          "Solo i mancanti entrano nelle nuove partite. Le carriere salvate mantengono il proprio elenco.", 2);
     label(215, restart_required ? 390 : 405, status, 2);
     if (restart_required) label(392, 420, "Riavvia il gioco per usare i dati importati.", 2);
     const char *partial=strstr(history,"In parte - da correggere");
@@ -101,7 +101,7 @@ static void build(void)
     else label_at(460,785,43,145,420,history,2);
     if (!worker) {
         uint32_t item = scratch + 1600;
-        static const char *const labels[]={"Seleziona ZIP","Prepara database","Controlla database","Impostazioni","Esporta database CSV","Re-importa CSV","CSV e guida errori","Riduci spazio"};
+        static const char *const labels[]={"Preparazione esterna","Pulisci e prepara","Controlla database","Impostazioni","Esporta database CSV","Re-importa CSV","CSV e guida errori","Riduci spazio"};
         static const uint32_t ids[]={CHOOSE_ID,PREPARE_ID,CHECK_ID,SETTINGS_ID,EXPORT_ID,CSV_ID,FOLDER_ID,COMPACT_ID};
         memset(g_mem + item, 0, 8*ITEM_SIZE);
         for(unsigned i=0;i<8;i++){
@@ -121,7 +121,8 @@ static int import_worker(void *unused)
     if(operation==1){
         char cleaned[480],prepared[600],compact[600];
         player_import_compact(compact,sizeof compact); /* free disk before the new generation */
-        import_ok=player_import_prepare_catalog(cleaned,sizeof cleaned);
+        import_ok=player_import_remove_existing(prepare_dir,cleaned,sizeof cleaned);
+        if(import_ok){char policy[480];import_ok=player_import_prepare_catalog(policy,sizeof policy);if(!import_ok)snprintf(cleaned,sizeof cleaned,"%s",policy);}
         if(!import_ok){snprintf(worker_report,sizeof worker_report,"%.600s\n%.600s",cleaned,compact);SDL_AtomicSet(&completed,1);return 0;}
         import_ok=historical_intake_prebuild(prepare_dir,prepared,sizeof prepared);
         snprintf(worker_report,sizeof worker_report,"%.430s\n%.460s\n%.460s",cleaned,prepared,compact);
@@ -148,6 +149,7 @@ static int import_worker(void *unused)
      * database here is unrelated work and its recognized count was misleading.
      * Full preflight stays behind the explicit Controlla database command. */
     import_ok = player_import_archives((const char *const *)selected, selected_count, worker_report, sizeof worker_report);
+    if(import_ok){char cleanup[600];if(player_import_remove_existing(prepare_dir,cleanup,sizeof cleanup)){size_t n=strlen(worker_report);snprintf(worker_report+n,sizeof worker_report-n,"\n%.580s",cleanup);}else{snprintf(worker_report,sizeof worker_report,"%s",cleanup);import_ok=0;}}
     host_free_paths(selected, selected_count);
     selected = NULL;
     selected_count = 0;
@@ -177,6 +179,7 @@ static void input(void)
     int clicked = (int16_t)rt_arg(0);
     uint32_t id = clicked >= 0 && clicked < 1200
                     ? rd16(g_mem, WIDGETS + (uint32_t)clicked * 0x18c + 8) : 0;
+    if(id==CHOOSE_ID){snprintf(status,sizeof status,"Chiudi il gioco ed esegui:\nGold-Prepara-Giocatori.exe\nnella cartella Gold Edition. Legge gli ZIP da game/Seasons e prepara i file per le nuove carriere.");rt_ret_cdecl(REBUILD);return;}
     if(id==SETTINGS_ID){options_screen_open(1);rt_ret_cdecl((uint32_t)-4);return;}
     if(id==FOLDER_ID){char dir[1600];if(!player_import_folder(dir,sizeof dir)||!host_open_folder(dir))snprintf(status,sizeof status,"Impossibile aprire la cartella CSV. Esporta prima il CSV.");rt_ret_cdecl(REBUILD);return;}
     if(id==PREPARE_ID || id==CHECK_ID || id==EXPORT_ID || id==COMPACT_ID){
@@ -194,6 +197,7 @@ static void input(void)
     }
     if (id == CHOOSE_ID || id==CSV_ID) {
         operation=id==CSV_ID?4:0;
+        {const char *dir=win_data_set_dir();if(dir&&*dir)snprintf(prepare_dir,sizeof prepare_dir,"%s",dir);else snprintf(prepare_dir,sizeof prepare_dir,"%s/Data",win_game_dir);}
         int picked = operation==4 ? host_pick_csv_file("Re-importa CSV", &selected, &selected_count) : host_pick_zip_files("Importa giocatori", &selected, &selected_count);
         if (picked > 0) {
             restart_required = 0;
@@ -224,7 +228,7 @@ void player_import_screen_open(void)
     if (!worker)
         snprintf(status, sizeof status, "I dati vengono conservati nel database locale.\n"
                  "Nelle partite i giocatori restano nascosti fino all'eta minima di 12 anni.\n"
-                 "Usa Prepara database prima di iniziare: la copia preparata resta su disco.\n"
+                 "Esegui Gold-Prepara-Giocatori.exe prima di aprire il gioco: la copia preparata resta su disco.\n"
                  "Impostazioni e controlli sono disponibili qui prima della partita.");
     if(!worker)player_import_history(history,sizeof history);
     uint32_t a[] = {rt_host_fn("player_import_build", build), rt_host_fn("player_import_input", input), 0, 0, 0};

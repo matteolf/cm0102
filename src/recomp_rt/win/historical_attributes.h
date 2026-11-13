@@ -1,6 +1,7 @@
 #ifndef BOSMAN_HISTORICAL_ATTRIBUTES_H
 #define BOSMAN_HISTORICAL_ATTRIBUTES_H
 #include <stdint.h>
+#include <string.h>
 int historical_attribute_relative(unsigned offset);
 void rt_attribute_audit(const char *stage);
 /* Database bytes are absolute 1..20; the running game stores 18 fields relative
@@ -25,6 +26,18 @@ static inline void historical_best_player(uint8_t a[70],const uint8_t b[70])
   if(y<minimum||y>20){if(x<minimum||x>20)a[off]=0;continue;}
   if(x<minimum||x>20||((off==0x25||off==0x2d)?y<x:y>x))a[off]=(uint8_t)y;
  }
+}
+/* A better CA selects the complete incoming ability profile; PA is the
+ * independent maximum across sources. Metadata/identity remain canonical. */
+static inline int historical_choose_profile(uint8_t a[70],const uint8_t b[70])
+{
+ int ca=(int16_t)historical_best_u16(a+5),incoming=(int16_t)historical_best_u16(b+5);
+ int pa=(int16_t)historical_best_u16(a+7),newpa=(int16_t)historical_best_u16(b+7);
+ int pr=historical_potential_rank(pa),nr=historical_potential_rank(newpa);
+ int replace=incoming>0&&incoming<=200&&(ca<=0||ca>200||incoming>ca);
+ if(replace)memcpy(a+5,b+5,64);
+ if(nr>pr||(nr==pr&&newpa>pa))pa=newpa;
+ historical_best_put16(a+7,(unsigned)pa);return replace;
 }
 static inline void historical_best_personality(uint8_t a[8],const uint8_t b[8])
 {

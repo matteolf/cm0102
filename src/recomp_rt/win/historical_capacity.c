@@ -12,6 +12,13 @@ int historical_capacity_prepare(uint32_t count)
     return 1;
 }
 uint32_t historical_capacity_extra(void) { return extra; }
+static int empty_identity_name(uint32_t p,unsigned table)
+{
+ static const uint32_t bases[]={0xae23f0u,0xae23f4u,0xae23f8u},counts[]={0xae2398u,0xae239cu,0xae23a0u};
+ if(!p||p==0xfffffffeu)return 1;
+ uint32_t base=rd32(g_mem,bases[table]),n=rd32(g_mem,counts[table]);
+ return base&&p>=base&&(p-base)%60u==0&&(p-base)/60u<n&&!g_mem[p];
+}
 void historical_capacity_tag(void)
 {
     rt_historical_kept=0;
@@ -21,7 +28,8 @@ void historical_capacity_tag(void)
     uint32_t tagged=0;
     for(uint32_t i=0;i<n-16&&tagged<extra;i++){
         uint32_t s=staff+i*110;
-        if(g_mem[s+0x5f]==6&&!rd32(g_mem,s+0x39)&&!rd32(g_mem,s+0x61)){
+        if(g_mem[s+0x5f]==6&&!rd32(g_mem,s+0x39)&&!rd32(g_mem,s+0x61)&&
+           empty_identity_name(rd32(g_mem,s+4),0)&&empty_identity_name(rd32(g_mem,s+8),1)&&empty_identity_name(rd32(g_mem,s+12),2)){
             g_mem[s+0x6d]=0xbd;tagged++;
         }
     }

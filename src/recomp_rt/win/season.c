@@ -28,6 +28,7 @@
  * proof: docs/research/2026-10-17-season-save-part.md. */
 #include "win.h"
 #include "historical_attributes.h"
+#include "historical_capacity.h"
 #include "season.h"
 #include "youth_leagues_runtime.h"
 #include "tier_a.h"
@@ -531,7 +532,7 @@ static void roster_load_game_body(void)
     if (year != SEASON_FIRST_YEAR || rules)
         fprintf(stderr, "recomp: the save is a game of %d/%02d with changing rules %s\n", year, (year + 1) % 100,
                 rules ? "on" : "off");
-    historical_intake_prepare(NULL); /* reserve player space before the saved database is allocated */
+    historical_capacity_prepare(0); /* saved careers restore their own roster; no external catalogue */
     o_0082a9c0();
     if (rt_unwinding) return;
     if (cpu.eax) {

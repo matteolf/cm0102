@@ -29,7 +29,14 @@ int prepared_names_read(const char key[65],unsigned *changed,int *added,
                         unsigned char *blocks[4],size_t sizes[4])
 {
  char path[1600];if(!path_for(key,path,sizeof path))return 0;
- FILE *f=host_fopen(path,"rb");if(!f)return 0;
+ FILE *f=host_fopen(path,"rb");
+ if(!f&&!getenv("RECOMP_PREPARED_DIR")){
+  char exe[1400];if(host_program_path(exe,sizeof exe)){
+   char *slash=strrchr(exe,'/');if(!slash)slash=strrchr(exe,'\\');
+   if(slash){*slash=0;if(snprintf(path,sizeof path,"%s/game/PlayerData/PreparedDatabases/names-v1-%s.bin",exe,key)<(int)sizeof path)f=host_fopen(path,"rb");}
+  }
+ }
+ if(!f)return 0;
  unsigned char header[96];unsigned char *data[4]={0};size_t lengths[4]={0};int ok=0;
  if(fread(header,1,sizeof header,f)!=sizeof header || memcmp(header,"GLDPREP1",8) || memcmp(header+8,key,64))goto done;
  unsigned bits=get32(header+72),total=get32(header+76);

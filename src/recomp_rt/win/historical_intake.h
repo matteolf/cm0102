@@ -1,7 +1,8 @@
 #ifndef BOSMAN_HISTORICAL_INTAKE_H
 #define BOSMAN_HISTORICAL_INTAKE_H
 #include <stdint.h>
-/* The catalogue is immutable input; acknowledgements belong to the save ledger. */
+/* Processed local files seed a new career once. Saved careers own fixed IDs
+ * and pending twelfth birthdays; daily processing never imports new players. */
 int historical_intake_prepare(const char *data_dir);
 /* Pre-game worker: immutable name preparation only, no guest table allocation. */
 int historical_intake_prebuild(const char *data_dir,char *report,unsigned room);

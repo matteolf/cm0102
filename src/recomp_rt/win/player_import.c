@@ -90,10 +90,17 @@ static int current(const char *dir,char token[17])
  for(int i=0;i<16;i++)if(!((line[i]>='0'&&line[i]<='9')||(line[i]>='a'&&line[i]<='f')))return -1;
  memcpy(token,line,16);token[16]=0;return 1;
 }
+static int bundled_folder(char *out,size_t room)
+{
+ char exe[1600];if(getenv("RECOMP_PLAYER_IMPORT_DIR")||!host_program_path(exe,sizeof exe))return 0;
+ char *slash=strrchr(exe,'/');if(!slash)slash=strrchr(exe,'\\');if(!slash)return 0;*slash=0;
+ return (size_t)snprintf(out,room,"%s/game/PlayerData/PlayerImports",exe)<room;
+}
 const char *player_import_pack_path(void)
 {
  static char path[1800];char dir[1600],token[17];
- if(!folder(dir,sizeof dir)||current(dir,token)!=1)return NULL;
+ if(!folder(dir,sizeof dir))return NULL;
+ if(current(dir,token)!=1&&(!bundled_folder(dir,sizeof dir)||current(dir,token)!=1))return NULL;
  if((size_t)snprintf(path,sizeof path,"%s/players-%s.bin",dir,token)>=sizeof path)return NULL;
  return path;
 }
@@ -110,7 +117,9 @@ static int grow(Catalog *c,uint32_t count)
 static int person_cmp(const void *a,const void *b){return memcmp(a,b,32);}
 static int load_catalog(const char *dir,Catalog *c)
 {
- char token[17],path[1800];int found=current(dir,token);if(found<=0)return found==0;
+ char token[17],path[1800],bundled[1600];int found=current(dir,token);
+ if(found==0&&bundled_folder(bundled,sizeof bundled)&&current(bundled,token)==1){dir=bundled;found=1;}
+ if(found<=0)return found==0;
  snprintf(path,sizeof path,"%s/catalog-%s.dat",dir,token);FILE *f=host_fopen(path,"rb");if(!f)return 0;
  uint8_t h[32];int ok=0;if(fread(h,1,sizeof h,f)!=sizeof h||memcmp(h,"GLDIMP01",8)||(u32(h+8)<1||u32(h+8)>5)||u32(h+20)!=CROW)goto done;
  uint32_t n=u32(h+12),ns=u32(h+16);if(n>MAX_IDENTITIES||ns>10000||!grow(c,n))goto done;
@@ -346,7 +355,11 @@ static uint8_t *homonyms(const Database *d)
 static void merge_person(Person *a,const Person *b)
 {
  uint8_t skills[70],personality[8];memcpy(skills,a->b+352,70);memcpy(personality,a->b+422,8);
- historical_best_player(skills,b->b+352);historical_best_personality(personality,b->b+422);
+ historical_choose_profile(skills,b->b+352);
+ /* Equal-CA profiles use a stable whole-profile tie break, independent of
+  * ZIP order. PA is excluded because its maximum belongs to all sources. */
+ if((int16_t)u16(skills+5)==(int16_t)u16(b->b+357)&&memcmp(b->b+361,skills+9,60)>0)memcpy(skills+9,b->b+361,60);
+ historical_best_personality(personality,b->b+422);
  unsigned af=u32(a->b+444),bf=u32(b->b+444),flags=(af|bf)&(DOB_CONFLICT|HOMONYM|CAREER|NATIONALITY_CONFLICT);
  if(!same_text(a->b+300,b->b+300))flags|=NATIONALITY_CONFLICT;
  int ay=(int)u16(a->b+188),by=(int)u16(b->b+188);
@@ -581,7 +594,7 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
  Catalog c={0};int ok=0;uint32_t imported=0,duplicates=0,ready=0,failed=0;
  snprintf(staging,sizeof staging,"%s/staging",dir);if(host_mkdir(staging)&&errno!=EEXIST){message(report,room,"Impossibile creare la cartella temporanea.");goto done;}
  if(!load_catalog(dir,&c)){message(report,room,"Archivio importazioni danneggiato. Il database precedente non e stato modificato.");goto done;}
- int rebuild=!valid_pack(&c);
+ char local_token[17];int rebuild=!valid_pack(&c)||current(dir,local_token)!=1;
  for(size_t i=0;i<n;i++){
   char hex[65];uint64_t size;uint8_t digest[32];if(!paths[i]){message(report,room,"Percorso ZIP non valido.");goto done;}
   int readable=seasons_sha_file(paths[i],&size,hex);
@@ -627,4 +640,53 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
  }
  if(!export_catalog_csv(dir,&c))message(report,room,"Catalogo salvato; impossibile aggiornare il CSV. Usa Esporta CSV per riprovare.");
 done:catalog_free(&c);host_rmdir(staging);import_unlock(held);return ok;
+}
+
+static int existing_key_compare(const void *a,const void *b){return memcmp(a,b,36);}
+static int existing_person(const uint8_t *keys,uint32_t n,const Person *p)
+{uint8_t key[36];memcpy(key,p->b,32);memcpy(key+32,p->b+188,4);return n&&bsearch(key,keys,n,36,existing_key_compare)!=NULL;}
+/* Explicit catalogue cleanup against the selected base database. The catalogue
+ * is a source for future careers; no live world or save is opened here. */
+int player_import_remove_existing(const char *base,char *report,size_t room)
+{
+ if(report&&room)*report=0;
+ Database db={0};Catalog c={0};char dir[1600],lock[1800],path[1800];intptr_t held=-1;uint8_t *keys=NULL;int ok=0;uint32_t nk=0;
+ if(!base||!*base||!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Database base non selezionato.");goto done;}
+ for(unsigned i=0;i<8;i++){
+  if((size_t)snprintf(path,sizeof path,"%s/%s",base,file_names[i])>=sizeof path)goto done;
+  HostStat st;if(host_stat(path,&st)){if(i==6||i==7)continue;message(report,room,"Database base incompleto: %s",file_names[i]);goto done;}
+  if(st.size>MAX_DATABASE)goto done;
+  FILE *f=host_fopen(path,"rb");if(!f)goto done;
+  db.files[i].n=(size_t)st.size;db.files[i].p=malloc(db.files[i].n?db.files[i].n:1);
+  int read=db.files[i].p&&fread(db.files[i].p,1,db.files[i].n,f)==db.files[i].n;fclose(f);if(!read)goto done;
+ }
+ if(!db_tables(&db)){message(report,room,"Tabelle del database base non valide: nessuna pulizia applicata.");goto done;}
+ keys=malloc((size_t)(db.t[6].n?db.t[6].n:1)*36u);if(!keys)goto done;
+ for(uint32_t i=0;i<db.t[6].n;i++){
+  const uint8_t *s=row(&db,6,(int32_t)i);unsigned off=db.t[6].size==110?0x61:0x91;
+  if(!canonical(&db,10,i32(s+off)))continue;
+  Person v={0};if(!name(&db,13,i32(s+4),v.b+32,1)||!name(&db,14,i32(s+8),v.b+84,0)||!identity(&v))continue;
+  SeasonDateShifts shifts={0};if(!birth(&v,s,&shifts,(int)u16(s+18)+50)||u32(v.b+192))continue;
+  memcpy(keys+nk*36u,v.b,32);memcpy(keys+nk*36u+32,v.b+188,4);nk++;
+ }
+ /* Compare exactly the normalized identity plus the real birth date. */
+ qsort(keys,nk,36,existing_key_compare);
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");goto done;}
+ if(!load_catalog(dir,&c))goto done;
+ uint32_t split[2]={0,0};
+ for(unsigned which=0;which<2;which++){
+  char target[1800],temporary[1800];snprintf(target,sizeof target,"%s/%s",dir,which?"base-updates.bin":"new-players.bin");snprintf(temporary,sizeof temporary,"%s.tmp",target);
+  FILE *f=host_fopen(temporary,"wb");if(!f)goto done;
+  uint8_t header[24]={0};uint32_t crc=0;int write=fwrite(header,1,24,f)==24;
+  for(uint32_t i=0;i<c.n&&write;i++)if(!(u32(c.p[i].b+444)&REVIEW)&&!!existing_person(keys,nk,&c.p[i])==(int)which){write=fwrite(c.p[i].b,1,ROW,f)==ROW;crc=seasons_crc32(crc,c.p[i].b,ROW);split[which]++;}
+  memcpy(header,"BOSINPK1",8);put32(header+8,1);put32(header+12,split[which]);put32(header+16,ROW);put32(header+20,crc);
+  if(fseek(f,0,SEEK_SET)||fwrite(header,1,24,f)!=24)write=0;
+  if(!flush_close(f)||!write||host_replace(temporary,target)){host_unlink(temporary);goto done;}
+ }
+ /* Keep the complete source catalogue: later ZIPs must recognize previously
+  * imported identities and still compare their CA/PA, rather than re-add them. */
+ message(report,room,"Preparati: %u nuovi giocatori, %u profili per aggiornamento iniziale del database base. Catalogo precedente conservato per confrontare i prossimi ZIP.",split[0],split[1]);ok=1;
+done:
+ if(!ok&&report&&room&&!*report)message(report,room,"Preparazione dei file non completata: catalogo sorgente conservato.");
+ if(held!=-1)import_unlock(held);free(keys);catalog_free(&c);db_free(&db);return ok;
 }
