@@ -25,3 +25,11 @@ Aggiorna il preparatore offline senza sostituire il gioco. Dopo l'installazione 
 [Scarica aggiornamento 07](Gold-Update-2026-11-13-07-Repo-Upload-CSV-1.0.0-x64-Setup.exe)
 
 Aggiorna il preparatore mantenendo il gioco 06. **Invia alla repo** esporta i dati elaborati, li divide in parti da 20 MiB e li carica su origin/main tramite un clone temporaneo, senza cambiare branch o modifiche locali. Il reimport CSV conserva una copia dell'input, segnala action mancanti e accetta anche le date italiane GG/MM/AAAA. Usare **Reimporta correzioni CSV** nel preparatore aggiornato. Dettagli in `docs/release/preparer-repo-upload-07.md`.
+
+## 13 novembre 2026 — 08 — Categorie intake
+
+[Scarica aggiornamento 08](Gold-Update-2026-11-13-08-Intake-Category-1.0.0-x64-Setup.exe)
+
+Include il gioco ricompilato: il controllo delle categorie usa il byte basso come il remover originale, così i byte superiori residui non disabilitano il salto delle ricerche vuote. Include il preparatore 07 con invio repo e correzioni CSV. Mantiene salvataggi e dati giocatori installati. Chiudere gioco e preparatore prima dell'installazione. Dettagli in `docs/release/intake-category-byte-08.md`.
+
+Nel preparatore 08 le correzioni modificate e valide vengono applicate senza compilare `action`, anche per identità esistenti; quelle ancora non valide sono segnalate senza scartare le altre. Non serve `database.csv`. Il CSV selezionato resta conservato in `CSVBackup`.

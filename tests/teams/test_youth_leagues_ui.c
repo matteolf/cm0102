@@ -11,10 +11,10 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
-static int creating,categories=4;
+static int creating,categories=4,youth_enabled=1;
 int season_start_year(void){return 2026;}
 int season_change_is_creating(void){return creating;}
-int options_bool(OptionId id){(void)id;return 1;}
+int options_bool(OptionId id){(void)id;return youth_enabled;}
 int options_enum(OptionId id){(void)id;return categories;}
 static uint32_t clock_date,play_calls,play_value=UINT32_MAX;
 uint32_t youth_matches_today(void){return clock_date;}
@@ -48,8 +48,9 @@ int main(void)
  for(unsigned i=0;i<18;i++)wr32(g_mem,CLUBS+i*0x245+0x57,0x50000);
  creating=1;assert(!youth_leagues_sync() && youth_leagues_count()==0);creating=0;
  assert(youth_team_for_club(CLUBS,13)==CLUB_U14);
- g_mem[NATIONS+0x11c]=1;assert(!youth_club_playable(CLUBS));assert(youth_team_for_club(CLUBS,13)==CLUB_RESERVES);g_mem[NATIONS+0x11c]=2;
- assert(youth_team_for_club(CLUBS+18*0x245,13)==CLUB_RESERVES);
+ youth_enabled=0;assert(youth_team_for_club(CLUBS,13)==CLUB_FIRST);youth_enabled=1;
+ g_mem[NATIONS+0x11c]=1;assert(!youth_club_playable(CLUBS));assert(youth_team_for_club(CLUBS,13)==CLUB_FIRST);g_mem[NATIONS+0x11c]=2;
+ assert(youth_team_for_club(CLUBS+18*0x245,13)==CLUB_FIRST);
  wr16(g_mem,0xae2c90,120); /* 1 May: prepare 2026/27, never 2025/26. */
  assert(youth_leagues_sync() && youth_leagues_season()==2026 && youth_leagues_count()==3 && youth_league_find(18)==YOUTH_NO_GROUP);
  wr16(g_mem,0xae2c90,181);

@@ -37,7 +37,7 @@ static uint32_t count,player_end,staff_cursor,generation;
 static int attempted,regenerating,last_year,last_day=-1,preparing_data;
 static int deferred_year,deferred_start,deferred_days,loading;
 void historical_intake_loading(int active){loading=active!=0;}
-static Map present,names[3],clubs,nations;
+static Map present,aliases,names[3],clubs,nations;
 
 static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
 static unsigned get16(const uint8_t *p){return p[0]|(unsigned)p[1]<<8;}
@@ -87,6 +87,32 @@ static int map_put(Map *m,const char *key,uint32_t value)
  size_t n=strlen(key)+1;m->rows[i].key=malloc(n);if(!m->rows[i].key)return 0;memcpy(m->rows[i].key,key,n);m->rows[i].value=value;return 1;
 }
 static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_t i=hash(key)&m->mask;while(m->rows[i].key){if(!strcmp(m->rows[i].key,key))return m->rows[i].value;i=(i+1)&m->mask;}return 0;}
+/* Match spelling/split variants through full/common names, but only with the
+ * same complete birthday and nationality. Ambiguous aliases never pick an ID. */
+static void alias_key(char out[416],const char *name,unsigned born,unsigned day,const char *nation)
+{
+ char n[208],country[208];normalize(n,name);normalize(country,nation);
+ if(strlen(n)<6||!*country||born<1901||day>=(unsigned)(365+leap(born))){*out=0;return;}
+ snprintf(out,416,"%u:%u:%.100s:%.200s",born,day,country,n);
+}
+static int index_aliases(const char *first,const char *last,const char *common,unsigned born,unsigned day,const char *nation,uint32_t value)
+{
+ char full[160],key[416];snprintf(full,sizeof full,"%.51s %.51s",first,last);
+ alias_key(key,full,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;
+ if(common&&*common){alias_key(key,common,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;}
+ return 1;
+}
+static uint32_t alias_present(const uint8_t *r)
+{
+ if(get32(r+192))return 0; /* Unknown/estimated day is insufficient evidence. */
+ char full[160],key[416],country[32];const char *nation=(char*)r+300;
+ normalize(key,nation);uint32_t np=map_get(&nations,key);
+ if(nations.rows){if(!np||np==UINT32_MAX)return 0;snprintf(country,sizeof country,"nation%u",rd32(g_mem,np));nation=country;}
+ snprintf(full,sizeof full,"%.51s %.51s",r+32,r+84);
+ alias_key(key,full,get16(r+188),get16(r+190),nation);uint32_t id=*key?map_get(&aliases,key):0;
+ if(!id&&r[136]){alias_key(key,(char*)r+136,get16(r+188),get16(r+190),nation);id=*key?map_get(&aliases,key):0;}
+ return id;
+}
 static int string_at(uint32_t p){return p && p < 0xef000000u-51u && memchr(g_mem+p,0,51)!=NULL;}
 static int free_agent(const uint8_t *r){return r[430]=='F'&&r[431]=='A';}
 static int load_pack(void)
@@ -135,15 +161,21 @@ static void apply_starting_profiles(void)
 {
  Map live={0};uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N);
  uint32_t first=rd32(g_mem,0xae23f0u),last=rd32(g_mem,0xae23f4u),nf=rd32(g_mem,0xae2398u),nl=rd32(g_mem,0xae239cu);
- if(!map_init(&live,sn))rt_fatal("cannot index starting player profiles");char key[416];
+ if(!map_init(&live,sn)||!map_init(&aliases,2u*(size_t)sn))rt_fatal("cannot index starting player profiles");char key[416];
  for(uint32_t i=0;i<sn;i++){
   uint32_t at=staff+i*110,a=rd32(g_mem,at+4),b=rd32(g_mem,at+8),p=rd32(g_mem,at+0x61);
   if(a>=nf||b>=nl||p>=pn||!string_at(first+a*60)||!string_at(last+b*60))continue;
   pair_key(key,win_str(first+a*60),win_str(last+b*60));if(!map_put(&live,key,i+1))rt_fatal("cannot index starting player identity");
+  uint32_t ci=rd32(g_mem,at+12),cb=rd32(g_mem,0xae23f8u),cn=rd32(g_mem,0xae23a0u),ni=rd32(g_mem,at+0x1a),nb=rd32(g_mem,0xae23a8u),nn=rd32(g_mem,0xae2350u);
+  int born=rd16(g_mem,at+18),day=(int16_t)rd16(g_mem,at+16),m,d;
+  if(ni<nn&&nb&&born>=1901&&day>=0&&day<365+(rd32(g_mem,at+20)!=0)){
+   month_day(rd32(g_mem,at+20)?2000:2001,day,&m,&d);
+   if(string_at(nb+ni*290u+4)&&!index_aliases(win_str(first+a*60),win_str(last+b*60),ci<cn&&string_at(cb+ci*60)?win_str(cb+ci*60):"",born,doy(born,m,d),win_str(nb+ni*290u+4),i+1))rt_fatal("cannot index starting player aliases");
+  }
  }
  unsigned changed=0;
  for(uint32_t i=0;i<count;i++){
-  const uint8_t *r=pack+i*ROW;pair_key(key,(char*)r+32,(char*)r+84);uint32_t id=map_get(&live,key);if(!id||id==UINT32_MAX)continue;
+  const uint8_t *r=pack+i*ROW;pair_key(key,(char*)r+32,(char*)r+84);uint32_t id=map_get(&live,key);if(!id)id=alias_present(r);if(!id||id==UINT32_MAX)continue;
   uint32_t at=staff+(id-1)*110,pid=rd32(g_mem,at+0x61);int born=rd16(g_mem,at+0x12),day=(int16_t)rd16(g_mem,at+0x10),m,d;
   if(born!=(int)get16(r+188)||day<0||day>=365+(rd32(g_mem,at+0x14)!=0))continue;
   month_day(rd32(g_mem,at+0x14)?2000:2001,day,&m,&d);if(doy(born,m,d)!=(int)get16(r+190))continue;
@@ -152,7 +184,7 @@ static void apply_starting_profiles(void)
   if(historical_choose_profile(g_mem+p,r+352))historical_best_personality(g_mem+at+0x56,r+422);
   changed+=memcmp(before,g_mem+p,70)!=0;
  }
- map_free(&live);fprintf(stderr,"recomp: new-career base profiles: %u updated before native initialization; highest CA profile and independent maximum PA\n",changed);
+ map_free(&live);map_free(&aliases);fprintf(stderr,"recomp: new-career base profiles: %u updated before native initialization; highest CA profile and independent maximum PA\n",changed);
 }
 void historical_intake_before_id_pass(void)
 {
@@ -188,7 +220,7 @@ void historical_intake_after_load(void)
 void historical_intake_reset(void)
 {
  free(contract_owners);contract_owners=NULL;contract_owner_count=0;
- map_free(&present);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
+ map_free(&present);map_free(&aliases);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
  staff_cursor=0;last_year=0;last_day=-1;regenerating=0;deferred_year=deferred_days=0;
  /* The immutable pack and allocation proof survive create_game's reset. */
 }
@@ -236,7 +268,7 @@ static int build_maps(void)
 {
  uint32_t staff=rd32(g_mem,STAFF),ns=rd32(g_mem,STAFF_N),nc=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u);
  if(!staff||ns<16||ns>2000000u||nc>100000u||nn>2048u)return 0;
- if(!map_init(&present,(size_t)ns+count)||!map_init(&clubs,nc*2u)||!map_init(&nations,nn))return 0;
+ if(!map_init(&present,(size_t)ns+count)||!map_init(&aliases,2u*((size_t)ns+count))||!map_init(&clubs,nc*2u)||!map_init(&nations,nn))return 0;
  static const uint32_t bases[]={0xae23f0u,0xae23f4u,0xae23f8u},counts[]={0xae2398u,0xae239cu,0xae23a0u};
  for(int k=0;k<3;k++){
   uint32_t n=rd32(g_mem,counts[k]),base=rd32(g_mem,bases[k]);if(n>1000000u||(!base&&n)||!map_init(names+k,n))return 0;
@@ -245,6 +277,12 @@ static int build_maps(void)
  char key[416];for(uint32_t i=0;i<ns;i++){
   uint32_t s=staff+i*110,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8);if((a&&!string_at(a))||!string_at(b)||!*win_str(b))continue;
   pair_key(key,a?win_str(a):"",win_str(b));if(!map_put(&present,key,i+1))return 0;
+  uint32_t common=rd32(g_mem,s+12),nation=rd32(g_mem,s+0x1a);
+  uint32_t natbase=rd32(g_mem,0xae23a8u);
+  if(nation>=natbase&&natbase&&(nation-natbase)%290u==0&&(nation-natbase)/290u<nn&&string_at(nation+4)){
+   char country[32];snprintf(country,sizeof country,"nation%u",rd32(g_mem,nation));
+   if(!index_aliases(a?win_str(a):"",win_str(b),string_at(common)?win_str(common):"",rd16(g_mem,s+18),rd16(g_mem,s+16),country,i+1))return 0;
+  }
  }
  uint32_t nat=rd32(g_mem,0xae23a8u);if(!nat&&nn)return 0;
  for(uint32_t i=0;i<nn;i++){uint32_t p=nat+i*290;if(!string_at(p+4))return 0;normalize(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return 0;}
@@ -581,6 +619,12 @@ void historical_intake_new_game(void)
   if(!(i%512u)){historical_intake_progress(100+(uint32_t)((uint64_t)i*899u/count),1000);if(rt_unwinding)break;}
   const uint8_t *r=pack+i*ROW;char key[416];pair_key(key,(char*)r+32,(char*)r+84);
   if(map_get(&present,key)){existing++;continue;}
+  uint32_t alias=alias_present(r);
+  if(alias){
+   if(alias==UINT32_MAX){failed++;if(placement_warnings++<16)fprintf(stderr,"recomp: ambiguous existing player alias %.51s %.51s; birth/nation match multiple IDs; insertion deferred\n",r+32,r+84);}
+   else{existing++;if(placement_warnings++<16)fprintf(stderr,"recomp: existing player alias matched staff=%u name=%.51s %.51s; same birth date and nationality; no duplicate inserted\n",alias-1,r+32,r+84);}
+   continue;
+  }
   normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
   if(!nation||nation==UINT32_MAX){failed++;continue;}
   pair_key(key,(char*)r+196,(char*)r+248);uint32_t club=free_agent(r)?0:map_get(&clubs,key);
@@ -599,6 +643,8 @@ void historical_intake_new_game(void)
    g_mem[person+0x5f]=6;wr32(g_mem,person+0x1a,0);wr16(g_mem,person+0x18,age>0?age:0);pending++;
   }else active++;
   pair_key(key,(char*)r+32,(char*)r+84);if(!map_put(&present,key,id+1))rt_fatal("cannot index the new-game player identity");
+  char country[32];snprintf(country,sizeof country,"nation%u",rd32(g_mem,nation));
+  if(!get32(r+192)&&!index_aliases((char*)r+32,(char*)r+84,(char*)r+136,get16(r+188),get16(r+190),country,id+1))rt_fatal("cannot index the new-game player alias");
  }
  intake_preference_sort_end();
  if(rt_unwinding){free(live);return;}
@@ -632,7 +678,8 @@ void historical_intake_day(void)
     date_set(contract+0x25,year,today);date_set(contract+0x2d,year+2,doy(year+2,cm,cd));memcpy(g_mem+person+0x46,g_mem+contract+0x2d,8);
     g_mem[contract+0x35]=(uint8_t)((g_mem[contract+0x35]&0xc0u)|2u);
     stats_club_record(pdata);if(rt_unwinding)return;
-    if(!club_team_move(cid,id,youth_team_for_club(club,age),age))rt_fatal("cannot activate the saved youth squad assignment");
+    unsigned team=youth_team_for_club(club,age);if(team==CLUB_RESERVES){uint32_t reserve[]={club};if(!call(0x542740u,0,1,reserve))team=CLUB_FIRST;if(rt_unwinding)return;}
+    if(!club_team_move(cid,id,team,age))rt_fatal("cannot activate the saved youth squad assignment");
    }else fprintf(stderr,"recomp: birthday player %u visible; requested club assignment incomplete\n",id);
   }
   intake_ledger_activate(i);
@@ -649,6 +696,15 @@ void historical_intake_loaded(void)
  stats_repair_loaded();if(rt_unwinding)return;
  if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
  player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
+ uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),base=rd32(g_mem,0xae23b4u),nc=rd32(g_mem,0xae235cu);unsigned repaired=0;
+ for(uint32_t i=0;i<sn;i++){
+  uint32_t person=staff+i*110u,club=rd32(g_mem,person+0x39);unsigned old;
+  if(g_mem[person+0x5f]!=2||!base||club<base||(club-base)%581u||(club-base)/581u>=nc||!club_team_assigned(rd32(g_mem,club),i,&old)||old<CLUB_U20)continue;
+  int age=(int16_t)rd16(g_mem,person+0x18);unsigned team=youth_team_for_club(club,age);if(team>=CLUB_U20)continue;
+  if(team==CLUB_RESERVES){uint32_t reserve[]={club};if(!call(0x542740u,0,1,reserve))team=CLUB_FIRST;if(rt_unwinding)return;}
+  if(!club_team_move(rd32(g_mem,club),i,team,age))rt_fatal("cannot repair unavailable youth squad");repaired++;
+ }
+ if(repaired)fprintf(stderr,"recomp: moved %u unavailable youth assignments to visible senior/reserve squads; player IDs unchanged\n",repaired);
  rt_attribute_audit("after-load");
 }
 

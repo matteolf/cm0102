@@ -17,7 +17,7 @@ static int order(const uint8_t *a,const uint8_t *b)
 }
 void intake_preference_sort_begin(uint32_t manager,uint32_t staff_count)
 {
- fprintf(stderr,"recomp: intake engine build=2026-11-13-06; checking native preference bank\n");
+ fprintf(stderr,"recomp: intake engine build=2026-11-13-08; checking native preference bank\n");
  owner=manager;staff_limit=staff_count;scope_staff=0;enabled=empty_scope=0;
  sorts_avoided=deletes_avoided=moved=0;
  const char *off=getenv("RECOMP_INTAKE_FAST");

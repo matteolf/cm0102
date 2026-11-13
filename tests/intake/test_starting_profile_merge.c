@@ -11,6 +11,10 @@ int main(int argc,char **argv)
  for(unsigned i=0;i<40;i++){uint32_t at=STAFF_BASE+i*110;wr32(g_mem,at+4,UINT32_MAX);wr32(g_mem,at+8,UINT32_MAX);wr32(g_mem,at+0x61,UINT32_MAX);wr32(g_mem,at+0x39,UINT32_MAX);}
  wr32(g_mem,STAFF_BASE+4,2);wr32(g_mem,STAFF_BASE+8,2);wr32(g_mem,STAFF_BASE+0x61,0);
  wr16(g_mem,STAFF_BASE+0x12,1988);wr16(g_mem,STAFF_BASE+0x10,120);wr32(g_mem,STAFF_BASE+0x14,1);
+ if(argc>2){
+  const char *aliases[]={"","Existing Player"};names(2,aliases,2);
+  strcpy((char*)g_mem+0x1701000+2*60,"Full Surname");wr32(g_mem,STAFF_BASE+12,1);
+ }
  wr16(g_mem,PLAYER_BASE+5,120);wr16(g_mem,PLAYER_BASE+7,190);g_mem[PLAYER_BASE+0x23]=18;
  wr32(g_mem,0xae23c8,0x1820000);wr32(g_mem,0xae2370,3);
  assert(historical_intake_prepare("/base"));historical_intake_before_id_pass();
