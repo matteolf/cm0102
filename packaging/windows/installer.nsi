@@ -1,3 +1,4 @@
+!include "player-data.nsh"
 ; The Windows installer of CM 01/02: Gold Edition (NSIS 3, made on the Mac with makensis).
 ; packaging/windows/windows.cmake runs it with these defines:
 ;   VERSION   the project version, for example 1.0.0
@@ -137,8 +138,7 @@ Section "Install"
   CreateShortCut "$INSTDIR\game\add from downloaded database.lnk" "$INSTDIR\game\add from downloaded database.exe"
   CreateShortCut "$INSTDIR\game\Pulisci ZIP.lnk" "$INSTDIR\game\add from downloaded database.exe" "--clean-zips"
 !endif
-  SetOutPath "$INSTDIR\game\PlayerData"
-  File /r /x .gitkeep "${__FILEDIR__}/../player-data/*"
+  !insertmacro InstallPreparedPlayerData
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"

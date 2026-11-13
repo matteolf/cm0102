@@ -1,3 +1,4 @@
+!include "player-data.nsh"
 ; Update-only installer: requires a complete existing Gold Edition installation.
 !ifndef EXE
   !error "Give EXE"
@@ -88,6 +89,7 @@ Section "Aggiornamento Gold Edition (Windows x64)"
   CreateShortCut "$INSTDIR\game\Pulisci file elaborati.lnk" "$INSTDIR\game\add from downloaded database.exe" "--prune"
   CreateShortCut "$INSTDIR\game\add from downloaded database.lnk" "$INSTDIR\game\add from downloaded database.exe"
   CreateShortCut "$INSTDIR\game\Pulisci ZIP.lnk" "$INSTDIR\game\add from downloaded database.exe" "--clean-zips"
+  !insertmacro InstallPreparedPlayerData
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"

@@ -1,23 +1,40 @@
-# Dati giocatori già elaborati per il pacchetto completo
+# Dati giocatori gia elaborati, inclusi nel setup
 
-Struttura copiata nell'installazione in `game/PlayerData/`:
+## Procedura consigliata: file da 20 MB per GitHub
 
-- `PlayerImports/current`: identificativo della generazione.
-- `PlayerImports/catalog-<generazione>.dat`: catalogo completo, fonti, correzioni e identità già importate.
-- `PlayerImports/players-<generazione>.bin`: dati già elaborati, controllati con CRC.
-- `PlayerImports/new-players.bin` e `base-updates.bin`: separazione dei nuovi giocatori dagli aggiornamenti iniziali del database base.
-- `PreparedDatabases/names-v1-<chiave>.bin`: tabelle nomi già preparate.
+1. Sul PC con i dati importati eseguire **Compatta pacchetto giocatori**, attendere la fine, quindi chiudere gioco e preparatore.
+2. Scaricare `downloads/Gold-Esporta-Dati-Repo.zip`, estrarre tutto e avviare `Esporta-dati-per-GitHub.cmd`.
+3. Sul Desktop viene creata `player-data-upload`. Caricare **tutto il suo contenuto** nella repo `matteolf/cm0102`, cartella **`packaging/player-data-upload/`**, preferibilmente su `main`.
+4. Caricare `manifest.json` e TUTTE le parti `players-data.zip.part-0001`, `...0002`, ecc. Non rinominarle. Ogni parte e al massimo 20 MB, per permettere il caricamento da browser senza Git LFS. Il contenuto e compresso; non va importato nuovamente.
 
-Eseguire prima `game\add from downloaded database.exe` sul PC che contiene gli ZIP. Poi esportare con:
+In compilazione il setup completo e l'updater corrente ricompongono le parti, verificano SHA-256, controllano nomi e generazione, quindi includono i file ricostruiti in `game/PlayerData/`. Una parte mancante o incoerente interrompe la creazione del setup. Il codice dell'esportatore PowerShell e incluso nel piccolo ZIP, senza programmi binari da eseguire.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/players/export_ready.ps1
+Le parti vanno nella repo; **non** nella cartella del gioco del nuovo PC. Il setup installa i dati ricomposti, non le parti. Per aggiornare il pacchetto, sostituire manifest e parti con la nuova esportazione ed eliminare le vecchie parti eccedenti. Non includere cataloghi vecchi o file di partita.
+
+## Alternativa: file non suddivisi
+
+Se si usa Git con supporto per file grandi, caricare direttamente:
+
+```
+packaging/player-data/
+  PlayerImports/
+    current
+    catalog-<generazione>.dat
+    players-<generazione>.bin
+    new-players.bin
+    base-updates.bin
+  PreparedDatabases/
+    names-v1-*.bin
 ```
 
-In alternativa copiare i file della generazione corrente da `%APPDATA%\cm0102\PlayerImports` nella sottocartella omonima e i file da `%APPDATA%\cm0102\PreparedDatabases` nell'altra sottocartella. Non copiare ZIP, `import.lock` o file temporanei. Il catalogo e il pack devono appartenere alla stessa generazione indicata da `current`.
+I file di origine sono in `%APPDATA%\cm0102\PlayerImports` e `%APPDATA%\cm0102\PreparedDatabases`. Aprire `current` come testo: i 16 caratteri indicano quale coppia catalog/players copiare. Le tabelle `names-v1-*.bin` sono facoltative, ma evitano di ricostruire i nomi sul nuovo PC. Le correzioni e le cancellazioni applicate sono gia nel catalogo; i CSV non servono al gioco.
 
-L'installer completo include questa cartella. In assenza di un catalogo personale, il gioco legge questi dati già elaborati. Il preparatore riparte dal catalogo incluso quando l'utente aggiunge ZIP: le identità precedenti restano esistenti e vengono confrontati CA e PA, senza duplicazioni. I dati personali elaborati hanno precedenza sui dati inclusi.
+Il browser di GitHub non accetta singoli file oltre 25 MiB, e il normale Git rifiuta file oltre 100 MiB: con dati grandi usare la procedura consigliata in parti. Non caricare `database.csv`, `correzioni.csv`, `import.lock`, `staging`, `.tmp`, generazioni precedenti, ZIP originali o `.sav`.
 
-I file sono letti solo per creare una nuova carriera. Le carriere salvate conservano propri ID, valori e compleanni in attesa. Questa cartella è attualmente uno schema: non contiene giocatori moderni generati sul PC dell'utente.
+Se nella repo e presente `packaging/player-data-upload/manifest.json`, le parti sono la fonte usata in compilazione. Per passare ai file non suddivisi, rimuovere prima manifest e parti.
 
-Se i file elaborati superano il limite della repo, distribuisci gli ZIP alleggeriti in `downloads/Seasons` ed esegui la preparazione sul PC dell'utente. Il comando `Pulisci ZIP` del preparatore crea copie in `ZIP-alleggeriti`, conservando originali e sole tabelle necessarie all'importazione dei giocatori. L'esportazione elimina le generazioni obsolete nella destinazione dopo la pubblicazione del nuovo `current`.
+## Sul nuovo PC
+
+Il setup installa in `<cartella Gold Edition>\game\PlayerData\PlayerImports` e `...\PreparedDatabases`. Non occorre copiare nulla a mano o reimportare gli ZIP. Il gioco usa il pacchetto per creare nuove carriere. Un catalogo personale gia presente sul nuovo PC mantiene la precedenza: il setup non lo sovrascrive e non tocca i salvataggi. Un aggiornamento non sostituisce l'installazione completa necessaria su un PC senza il gioco.
+
+Questa cartella nella repo non contiene ancora il catalogo privato dell'utente: il setup con quei dati potra essere compilato dopo il loro caricamento.

@@ -621,6 +621,7 @@ endif()
 enable_testing()
 add_test(NAME season_history_table COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/seasons/make_history_table.py" --check)
 add_test(NAME historical_player_intake COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/intake/test_catalog.py")
+add_test(NAME prepared_player_package COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/import/test_ready_package.py")
 add_test(NAME runtime_symbols COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tests/recomp/test_runtime_symbols.py")
 # The .dmg window background shows the logo art alone, with no drawn GOLD EDITION line under it (0.6.1
 # item 1). Needs Pillow, so a skip (77) without it.
