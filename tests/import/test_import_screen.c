@@ -73,7 +73,7 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
     case 0x5ed300:
         assert(count == 11 && args[4] == 2 && args[5] == 2 && (args[7] == 4||args[7]==3));
         if(args[0]==460){assert(rd32(g_mem,args[8]+0xcc)==0x7d45);assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d46);assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d47);assert(rd32(g_mem,args[8]+3*0xd4+0xcc)==0x7d48);menu_count++;break;}
-        assert(!strcmp(win_str(args[8] + 4), "Preparazione esterna"));
+        assert(!strcmp(win_str(args[8] + 4), "Avvia preparatore"));
         assert(rd32(g_mem, args[8] + 0xcc) == CHOOSE);
         assert(rd32(g_mem,args[8]+0xd4+0xcc)==0x7d42);
         assert(rd32(g_mem,args[8]+2*0xd4+0xcc)==0x7d43);
@@ -181,18 +181,38 @@ int player_import_compact(char *report,size_t room){assert(pending&&!pending->ra
 
 int player_import_remove_existing(const char *base,char *report,size_t room)
 {assert(!strcmp(base,"/selected/database"));snprintf(report,room,"Gia presenti rimossi.");return 1;}
+static int external_result=1,external_calls;
+int host_run_player_preparer(const char *program,const char *base)
+{
+ assert(pending&&!pending->ran);
+ assert(!strcmp(program,"/game/add from downloaded database.exe"));
+ assert(!strcmp(base,"/selected/database"));external_calls++;return external_result;
+}
 int main(void)
 {
  g_mem=calloc(1,0x1000000);assert(g_mem);
  game_on=1;player_import_screen_open();assert(!allocations&&!pushes);
  game_on=0;reset_cpu();player_import_screen_open();assert(allocations==1&&pushes==1);frame(1,1);
- int old_picker=picker_calls;press(CHOOSE,0xfffffff5u);frame(1,1);
- assert(!creates&&!imports&&picker_calls==old_picker&&strstr(visible_report,"Chiudi il gioco"));
+ int old_picker=picker_calls;
+ /* The game remains responsive while a separate process performs preparation.
+  * Only successful completion refreshes the new-career catalogue. */
+ int before_reload=reloads;
+ press(CHOOSE,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);frame(1,1);
+ assert(external_calls==1&&!imports&&picker_calls==old_picker&&reloads==before_reload+1);
+ assert(strstr(visible_report,"Dati elaborati aggiornati"));
+ for(int result=-1;result<=2;result++){
+  if(result==1)continue;external_result=result;before_reload=reloads;
+  press(CHOOSE,0xfffffff5u);frame(0,0);run_worker();press(0,0xfffffff5u);frame(1,1);
+  assert(reloads==before_reload&&!imports&&picker_calls==old_picker);
+  assert(strstr(visible_report,result<0?"Impossibile avviare":result==2?"annullata":"non completata"));
+ }
+ external_result=1;reload_ok=0;
+ press(CHOOSE,0xfffffff5u);run_worker();press(0,0xfffffff5u);frame(1,1);assert(strstr(visible_report,"Riavvia"));reload_ok=1;
  /* Existing prepared data can be cleaned on demand, without opening ZIPs. */
  press(0x7d42,0xfffffff5u);assert(pending);frame(0,0);run_worker();press(0,0xfffffff5u);frame(1,1);
  assert(prepares==1&&clean_calls==1&&compact_calls==1&&!imports&&picker_calls==old_picker);
  press(0x7d43,0xfffffff5u);run_worker();press(0,0xfffffff5u);assert(preflights==1);
  press(0x7d44,(uint32_t)-4);assert(settings==1);
  game_on=1;int before=pushes;player_import_screen_open();assert(pushes==before);
- free(g_mem);puts("PASS import screen never parses ZIPs; offline guidance, prepared catalogue cleanup, preflight and live-game guard");return 0;
+ free(g_mem);puts("PASS import screen never parses ZIPs; external process success/failure/cancel, catalogue refresh, prepared catalogue cleanup, preflight and live-game guard");return 0;
 }

@@ -93,8 +93,9 @@ static int current(const char *dir,char token[17])
 static int bundled_folder(char *out,size_t room)
 {
  char exe[1600];if(getenv("RECOMP_PLAYER_IMPORT_DIR")||!host_program_path(exe,sizeof exe))return 0;
- char *slash=strrchr(exe,'/');if(!slash)slash=strrchr(exe,'\\');if(!slash)return 0;*slash=0;
- return (size_t)snprintf(out,room,"%s/game/PlayerData/PlayerImports",exe)<room;
+ char *slash=strrchr(exe,'/');if(!slash)slash=strrchr(exe,'\\');if(!slash)return 0;
+ int helper=!strcasecmp(slash+1,"add from downloaded database.exe");*slash=0;
+ return (size_t)snprintf(out,room,"%s/%sPlayerData/PlayerImports",exe,helper?"":"game/")<room;
 }
 const char *player_import_pack_path(void)
 {

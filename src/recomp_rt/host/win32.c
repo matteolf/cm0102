@@ -535,6 +535,31 @@ int host_open_folder(const char *path)
     return (INT_PTR)ShellExecuteW(NULL, L"open", w, NULL, NULL, SW_SHOWNORMAL) > 32;
 }
 
+/* No shell command: paths and the selected base are passed to a fixed executable.
+ * The dedicated console keeps progress visible without occupying the game UI. */
+int host_run_player_preparer(const char *program,const char *base_dir)
+{
+ wchar_t exe[4096],base[4096],absolute[4096],command[8300],working[4096];
+ if(!to_wide(program,exe,4096)||!to_wide(base_dir,base,4096))return -1;
+ DWORD n=GetFullPathNameW(exe,4096,absolute,NULL);if(!n||n>=4096)return -1;
+ wcscpy(exe,absolute);n=GetFullPathNameW(base,4096,absolute,NULL);if(!n||n>=4096)return -1;
+ if(wcschr(exe,L'"')||wcschr(absolute,L'"'))return -1;
+ size_t length=wcslen(absolute);while(length>3&&(absolute[length-1]==L'\\'||absolute[length-1]==L'/'))absolute[--length]=0;
+ wcscpy(working,exe);wchar_t *slash=wcsrchr(working,L'\\');
+ wchar_t *forward=wcsrchr(working,L'/');if(forward&&(!slash||forward>slash))slash=forward;
+ if(!slash)return -1;*slash=0;
+ if(swprintf(command,8300,L"\"%ls\" --from-game \"%ls%ls\"",exe,absolute,length&&absolute[length-1]==L'\\'?L"\\":L"")<0)return -1;
+ STARTUPINFOW startup={0};PROCESS_INFORMATION child={0};startup.cb=sizeof startup;
+ if(!CreateProcessW(exe,command,NULL,NULL,FALSE,CREATE_NEW_CONSOLE,NULL,working,&startup,&child)){
+  fprintf(stderr,"recomp: cannot launch player preparer (Windows %lu)\n",(unsigned long)GetLastError());return -1;
+ }
+ CloseHandle(child.hThread);DWORD result=1;
+ int waited=WaitForSingleObject(child.hProcess,INFINITE)==WAIT_OBJECT_0;
+ int read=waited&&GetExitCodeProcess(child.hProcess,&result);CloseHandle(child.hProcess);
+ fprintf(stderr,"recomp: external player preparer finished (exit %lu)\n",(unsigned long)result);
+ return !read?0:result==0?1:result==2?2:0;
+}
+
 
 #include "diagnostics.inc"
 

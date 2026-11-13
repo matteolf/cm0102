@@ -8,7 +8,7 @@ Struttura copiata nell'installazione in `game/PlayerData/`:
 - `PlayerImports/new-players.bin` e `base-updates.bin`: separazione dei nuovi giocatori dagli aggiornamenti iniziali del database base.
 - `PreparedDatabases/names-v1-<chiave>.bin`: tabelle nomi già preparate.
 
-Eseguire prima `add from downloaded database.exe` sul PC che contiene gli ZIP. Poi esportare con:
+Eseguire prima `game\add from downloaded database.exe` sul PC che contiene gli ZIP. Poi esportare con:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/players/export_ready.ps1

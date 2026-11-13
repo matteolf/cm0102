@@ -123,15 +123,20 @@ Section "Install"
   ${EndIf}
   SetOutPath "$INSTDIR"
   File "/oname=${PROGRAM}" "${EXE}"
+
+  SetOutPath "$INSTDIR\game"
+  File /r "${GAME_DIR}/*"
 !ifdef PREPARER
   Delete "$INSTDIR\Gold-Prepara-Giocatori.exe"
   Delete "$INSTDIR\Prepara giocatori.lnk"
-  File "/oname=add from downloaded database.exe" "${PREPARER}"
-  CreateShortCut "$INSTDIR\add from downloaded database.lnk" "$INSTDIR\add from downloaded database.exe"
-  CreateShortCut "$INSTDIR\Pulisci ZIP.lnk" "$INSTDIR\add from downloaded database.exe" "--clean-zips"
-!endif
+  Delete "$INSTDIR\add from downloaded database.exe"
+  Delete "$INSTDIR\add from downloaded database.lnk"
+  Delete "$INSTDIR\Pulisci ZIP.lnk"
   SetOutPath "$INSTDIR\game"
-  File /r "${GAME_DIR}/*"
+  File "/oname=add from downloaded database.exe" "${PREPARER}"
+  CreateShortCut "$INSTDIR\game\add from downloaded database.lnk" "$INSTDIR\game\add from downloaded database.exe"
+  CreateShortCut "$INSTDIR\game\Pulisci ZIP.lnk" "$INSTDIR\game\add from downloaded database.exe" "--clean-zips"
+!endif
   SetOutPath "$INSTDIR\game\PlayerData"
   File /r /x .gitkeep "${__FILEDIR__}/../player-data/*"
 !ifdef SEASON_ZIP

@@ -433,3 +433,7 @@ void host_debug_console(int enabled) { (void)enabled; }
 /* NTFS compression is optional; other hosts keep ordinary files. */
 int host_compress_file(const char *path,uint64_t *before,uint64_t *after)
 {(void)path;if(before)*before=0;if(after)*after=0;return 0;}
+
+/* The offline Windows helper is not shipped on POSIX platforms. */
+int host_run_player_preparer(const char *program,const char *base_dir)
+{(void)program;(void)base_dir;return -1;}

@@ -15,6 +15,7 @@
 #include <windows.h>
 #include <shobjidl.h>
 #include <shlobj.h>
+#include <shellapi.h>
 #endif
 Cpu cpu;Fpu fpu;uint8_t *g_mem;int rt_unwinding;
 char win_game_dir[1024];
@@ -73,11 +74,12 @@ static int run(int argc,char **argv)
 {
  char root[1800],source[1800],base[1800],report[3000];
  int clean_only=argc>1&&!strcmp(argv[1],"--clean-zips");
- int interactive=argc==1||(clean_only&&argc==2);
+ int from_game=argc==3&&!strcmp(argv[1],"--from-game");
+ int interactive=argc==1||(clean_only&&argc==2)||from_game;
  if(!host_program_path(root,sizeof root))return 1;
  char *slash=strrchr(root,'/');if(!slash)slash=strrchr(root,'\\');if(slash)*slash=0;else strcpy(root,".");
  if(clean_only&&argc>2)snprintf(source,sizeof source,"%s",argv[2]);
- else if(!clean_only&&argc>1)snprintf(source,sizeof source,"%s",argv[1]);else snprintf(source,sizeof source,"%s/game/Seasons",root);
+ else if(!clean_only&&!from_game&&argc>1)snprintf(source,sizeof source,"%s",argv[1]);else snprintf(source,sizeof source,"%s/Seasons",root);
 #ifdef _WIN32
  if(interactive){int selected=select_source_folder(source,sizeof source);if(selected<=0)return selected==0?2:1;}
 #endif
@@ -89,8 +91,8 @@ static int run(int argc,char **argv)
   if(choice==IDYES){char cleaned[1800];if(!player_zip_clean_folder(source,cleaned,sizeof cleaned))return 1;snprintf(source,sizeof source,"%s",cleaned);}
  }
 #endif
- if(argc>2)snprintf(base,sizeof base,"%s",argv[2]);else snprintf(base,sizeof base,"%s/game/Data",root);
- if(argc>3){
+ if(argc>2)snprintf(base,sizeof base,"%s",argv[2]);else snprintf(base,sizeof base,"%s/Data",root);
+ if(!from_game&&argc>3){
 #ifdef _WIN32
   _putenv_s("RECOMP_PLAYER_IMPORT_DIR",argv[3]);
 #else
@@ -116,7 +118,7 @@ static int run(int argc,char **argv)
  fprintf(stderr,"Preparazione: tabelle nomi\n");if(!prepare_names(base))return 1;
  fprintf(stderr,"Preparazione: verifica finale e rimozione generazioni obsolete\n");
  if(!player_import_prune_obsolete(report,sizeof report)){puts(report);return 1;}puts(report);
- printf("COMPLETATO. File elaborato: %s\nOra puoi aprire Gold Edition e creare una NUOVA PARTITA.\n",player_import_pack_path());
+ printf("COMPLETATO. File elaborato: %s\nOra puoi creare una NUOVA PARTITA in Gold Edition.\n",player_import_pack_path());
  return 0;
 }
 int main(int argc,char **argv)
@@ -125,10 +127,26 @@ int main(int argc,char **argv)
  SetConsoleTitleW(L"add from downloaded database");
  HWND window=GetConsoleWindow();HICON icon=LoadIconW(GetModuleHandleW(NULL),MAKEINTRESOURCEW(1));
  if(window&&icon){SendMessageW(window,WM_SETICON,ICON_BIG,(LPARAM)icon);SendMessageW(window,WM_SETICON,ICON_SMALL,(LPARAM)icon);}
+ /* main's CRT argv may use the local ANSI code page. The game's launcher
+  * supplies UTF-16 paths; convert them explicitly before using UTF-8 host IO. */
+ int wide_count=0;wchar_t **wide=CommandLineToArgvW(GetCommandLineW(),&wide_count);
+ char **utf8=wide&&wide_count>0?calloc((size_t)wide_count,sizeof *utf8):NULL;
+ int converted=utf8!=NULL;
+ for(int i=0;converted&&i<wide_count;i++){
+  int n=WideCharToMultiByte(CP_UTF8,0,wide[i],-1,NULL,0,NULL,NULL);
+  if(n<=0||!(utf8[i]=malloc((size_t)n))||!WideCharToMultiByte(CP_UTF8,0,wide[i],-1,utf8[i],n,NULL,NULL))converted=0;
+ }
+ if(wide)LocalFree(wide);
+ if(!converted){if(utf8){for(int i=0;i<wide_count;i++)free(utf8[i]);free(utf8);}fputs("Impossibile leggere gli argomenti del preparatore.\n",stderr);return 1;}
+ argc=wide_count;argv=utf8;
 #endif
  int result=run(argc,argv);
 #ifdef _WIN32
- if((argc==1||(argc==2&&!strcmp(argv[1],"--clean-zips")))&&result!=2){puts(result?"Preparazione non completata. Premi Invio per chiudere.":"Premi Invio per chiudere.");getchar();}
+ if((argc==1||(argc==2&&!strcmp(argv[1],"--clean-zips"))||(argc==3&&!strcmp(argv[1],"--from-game")))&&result!=2){puts(result?"Preparazione non completata. Premi Invio per chiudere.":"Premi Invio per chiudere.");getchar();}
 #endif
- return result==2?0:result;
+ int code=result==2?(argc==3&&!strcmp(argv[1],"--from-game")?2:0):result;
+#ifdef _WIN32
+ for(int i=0;i<argc;i++)free(utf8[i]);free(utf8);
+#endif
+ return code;
 }
