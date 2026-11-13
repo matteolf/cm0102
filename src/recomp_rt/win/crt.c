@@ -6,6 +6,7 @@
  * cannot follow. Both copy as memmove does and return the target. */
 #include "win.h"
 #include "qsort6.h"
+#include "intake_preference_sort.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -94,6 +95,7 @@ RT_WRAP(00945333, qsort)
         if (qsort_check(base, num, width)) test_fails++;
         return;
     }
+    if(intake_preference_sort_append(base,num,width,rd32(g_mem,cpu.esp))){rt_ret_cdecl(0);return;}
     uint8_t *eax = host_sort(g_mem + base, base, num, width);
     rt_ret_cdecl(eax ? (uint32_t)(eax - g_mem) : cpu.eax);
 }

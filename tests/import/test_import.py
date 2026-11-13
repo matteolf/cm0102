@@ -179,6 +179,40 @@ def run():
             assert issues and all(r['reason_code']==reason for r in issues)
             assert issues[0]['source_id']=='0' and issues[0]['source_zip']==str(idx)+'.zip'
             assert issues[0]['source_sha256']==hashlib.sha256(archives[idx].read_bytes()).hexdigest()
+        # A changed row without action must not be silently ignored, nor may
+        # consolidation overwrite the selected edits. Preserve a byte-exact copy.
+        invoke('blank-action',[12]);rows=csv_rows('blank-action')
+        rows[0]['club']='Alpha FC';rows[0]['club_nation']='England'
+        edited=edit('blank-action',rows);direct=work/'blank-action/correzioni.csv';direct.write_bytes(edited.read_bytes())
+        edited_bytes=direct.read_bytes();previous=(work/'blank-action/current').read_bytes()
+        rejected=command('blank-action','--csv',direct,success=False)
+        assert 'senza action' in rejected.stdout and direct.read_bytes()==edited_bytes
+        assert (work/'blank-action/current').read_bytes()==previous
+        backups=list((work/'blank-action/CSVBackup').glob('*.csv'));assert backups and any(p.read_bytes()==edited_bytes for p in backups)
+        rows[0]['action']='apply';direct.write_bytes(edit('blank-action',rows).read_bytes())
+        outcome=command('blank-action','--csv',direct);assert '1 aggiunti' in outcome.stdout
+        command('blank-action','--consolidate')
+        assert not csv_rows('blank-action')
+        _,_,fixed=invoke('blank-action',[12]);assert 'Alpha' in fixed
+        # Excel's Italian date formatting must also work in corrections.csv.
+        for number,date in enumerate(['1/5/2000',' 01/05/2000 ','2000-05-01']):
+            label='localized-date'+str(number);invoke(label,[12]);rows=csv_rows(label)
+            rows[0].update(club='Alpha FC',club_nation='England',action='apply',birth_date=date)
+            command(label,'--csv',edit(label,rows));_,_,fixed=invoke(label,[12])
+            assert struct.unpack_from('<HH',fixed['Alpha'],188)==(2000,121)
+        for number,date in enumerate(['31/02/2000','05/31/2000','', '01/05/00']):
+            label='invalid-local-date'+str(number);invoke(label,[12]);rows=csv_rows(label)
+            rows[0].update(club='Alpha FC',club_nation='England',action='apply',birth_date=date)
+            previous=(work/label/'current').read_bytes()
+            result=command(label,'--csv',edit(label,rows),success=False)
+            assert 'birth_date non valida' in result.stdout and (work/label/'current').read_bytes()==previous
+        invoke('date-format-only',[12]);rows=csv_rows('date-format-only')
+        rows[0]['birth_date']='30/04/2000';rows[0]['original_birth_date']='30/04/2000'
+        command('date-format-only','--csv',edit('date-format-only',rows))
+        # Original columns are reference data, not editable proposals.
+        invoke('original-only',[12]);rows=csv_rows('original-only');rows[0]['original_club']='Alpha FC'
+        bad_original=edit('original-only',rows)
+        result=command('original-only','--csv',bad_original,success=False);assert 'original_' in result.stdout
         # Repair an identity which never existed. Existing Beta is never overwritten.
         issues=csv_rows('early11');issues[0]['nationality']='England';issues[0]['action']='apply'
         corrected=edit('early11',issues);command('early11','--csv',corrected)

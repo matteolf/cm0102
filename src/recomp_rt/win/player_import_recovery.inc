@@ -223,12 +223,34 @@ static int decode_key(const char *s,uint8_t key[32])
 }
 #include "player_import_database_csv.inc"
 
-int player_import_csv(const char *path,char *report,size_t room)
+/* Preserve exactly what the user selected, even when it is the generated CSV
+ * that will be replaced by the next error report. Import the immutable copy. */
+#include <fcntl.h>
+static int csv_input_backup(const char *input,char *backup,size_t room)
+{
+ char dir[1600],folder_path[1800];if(!folder(dir,sizeof dir)||!mkdirs(dir))return 0;
+ snprintf(folder_path,sizeof folder_path,"%s/CSVBackup",dir);if(!mkdirs(folder_path))return 0;
+ FILE *in=host_fopen(input,"rb");if(!in)return 0;int fd=-1;
+ for(unsigned attempt=0;attempt<100;attempt++){
+  if((size_t)snprintf(backup,room,"%s/input-%016llx.csv",folder_path,(unsigned long long)(host_unix_time_us()+attempt))>=room)break;
+  fd=host_open(backup,O_CREAT|O_EXCL|O_WRONLY,0600);if(fd>=0)break;if(errno!=EEXIST)break;
+ }
+ if(fd<0){fclose(in);return 0;}host_close(fd);FILE *out=host_fopen(backup,"wb");if(!out){fclose(in);host_unlink(backup);return 0;}
+ uint8_t block[65536];size_t n;int ok=1;
+ while((n=fread(block,1,sizeof block,in)))if(fwrite(block,1,n,out)!=n){ok=0;break;}
+ if(ferror(in))ok=0;fclose(in);if(!flush_close(out))ok=0;if(!ok)host_unlink(backup);return ok;
+}
+static int csv_fields_match(const Person *p,char fields[22][2048],unsigned first)
+{
+ static const unsigned offsets[]={32,84,0,300,196,248};char value[160];
+ for(unsigned i=0;i<6;i++){if(i==2){birth_text(p,value);if(strcmp(value,fields[first+i])){Person date=*p;if(!db_birth(fields[first+i],&date)||memcmp(date.b+188,p->b+188,4))return 0;}continue;}else utf8_text(p->b+offsets[i],value);if(strcmp(value,fields[first+i]))return 0;}return 1;
+}
+static int import_csv_snapshot(const char *path,char *report,size_t room)
 {
  if(report&&room)*report=0;
  FILE *probe=host_fopen(path,"rb");if(probe){char first[128]={0};fgets(first,sizeof first,probe);fclose(probe);const char *p=first;if(!memcmp(p,"\xef\xbb\xbf",3))p+=3;if(!strncmp(p,"#CM0102_DATABASE_CSV_V1;",23))return import_database_csv(path,report,room);}
 
- char dir[1600],lock[1800];Catalog c={0};int ok=0;uint8_t *seen=NULL;FILE *f=NULL;unsigned line=1,changed=0,added=0,updated=0,skipped=0;const char *why="Intestazione o struttura CSV non valida";DeletedIndex deleted={0};IssueKey *keys=NULL;
+ char dir[1600],lock[1800];Catalog c={0};int ok=0;uint8_t *seen=NULL;FILE *f=NULL;unsigned line=1,changed=0,added=0,updated=0,skipped=0;char date_error[256];const char *why="Intestazione o struttura CSV non valida";DeletedIndex deleted={0};IssueKey *keys=NULL;
  if(!folder(dir,sizeof dir)||!mkdirs(dir))return 0;
  snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");return 0;}
  if(!load_catalog(dir,&c)){message(report,room,"Catalogo danneggiato: nessuna modifica.");goto done;}
@@ -250,7 +272,13 @@ int player_import_csv(const char *path,char *report,size_t room)
   digest_text(v->source,sha);snprintf(id,sizeof id,"%u",u32(v->id));
   why="Provenienza modificata: conserva source_sha256, database e source_id";
   if(strcmp(sha,fields[1])||strcmp((char *)v->database,fields[3])||strcmp(id,fields[4]))goto invalid;
-  if(!fields[7][0])continue;
+  if(!fields[7][0]){
+   why="Riga modificata senza action: scrivi apply; per un'identita in revisione replace_review. Nessuna modifica salvata";
+   if(!csv_fields_match(&v->corrected,fields,14))goto invalid;
+   why="Sono state modificate solo colonne original_: modifica first_name, surname, birth_date, nationality, club e club_nation, poi action";
+   if(!csv_fields_match(&v->original,fields,8))goto invalid;
+   continue;
+  }
   why="Giocatore eliminato dal catalogo: per ripristinarlo aggiungi una riga nuovo in database.csv";if(deleted_person(&deleted,&v->original))goto invalid;
   why="File obsoleto: esporta un nuovo CSV per non sovrascrivere correzioni gia salvate";
   if(u32(v->state))goto invalid; /* stale file cannot overwrite newer corrections */
@@ -269,7 +297,7 @@ int player_import_csv(const char *path,char *report,size_t room)
   why="first_name non valido o mancante: massimo 50 caratteri CP1252, senza formule";if(fields[14][0]&&!from_utf8(fields[14],p.b+32))goto invalid;
   if(!fields[14][0])memset(p.b+32,0,52);
   why="surname non valido o mancante: massimo 50 caratteri CP1252, senza formule";if(!from_utf8(fields[15],p.b+84))goto invalid;
-  why="birth_date non valida: usa una data reale AAAA-MM-GG";if(!parse_birth(fields[16],&p))goto invalid;
+  if(!db_birth(fields[16],&p)){snprintf(date_error,sizeof date_error,"birth_date non valida: '%.*s'. Usa AAAA-MM-GG oppure GG/MM/AAAA; se manca la data reale lascia action vuota o usa skip",100,fields[16]);why=date_error;goto invalid;}
   why="Nati prima del 01-01-1980 esclusi: il filtro e permanente";if(u16(p.b+188)<PLAYER_IMPORT_MIN_BIRTH_YEAR)goto invalid;
   why="nationality mancante o non leggibile";if(!from_utf8(fields[17],p.b+300))goto invalid;
   why="club e club_nation mancanti o non leggibili";if(!fields[18][0]&&!fields[19][0]){memset(p.b+196,0,104);p.b[430]='F';p.b[431]='A';}else if(!from_utf8(fields[18],p.b+196)||!from_utf8(fields[19],p.b+248))goto invalid;
@@ -299,6 +327,15 @@ int player_import_csv(const char *path,char *report,size_t room)
  goto done;
 invalid:message(report,room,"CSV riga %u: %s. 0 aggiunti, 0 aggiornati, 0 eliminati: nessuna modifica salvata.",line>2?line-1:line,why);
 done:csv_result_file(dir,room?report:NULL);if(f)fclose(f);free(seen);free(keys);free(deleted.keys);catalog_free(&c);import_unlock(held);return ok;
+}
+int player_import_csv(const char *path,char *report,size_t room)
+{
+ char backup[2200];
+ if(!csv_input_backup(path,backup,sizeof backup)){message(report,room,"Impossibile conservare una copia del CSV selezionato. Nessuna modifica: chiudi Excel e controlla spazio e permessi.");return 0;}
+ fprintf(stderr,"recomp: CSV selezionato conservato in %s\n",backup);
+ int ok=import_csv_snapshot(backup,report,room);
+ size_t n=report&&room?strlen(report):0;if(report&&n<room)snprintf(report+n,room-n,"\nCopia del CSV selezionato: %s",backup);
+ return ok;
 }
 int player_import_export_csv(char *report,size_t room)
 {
