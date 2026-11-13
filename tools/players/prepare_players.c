@@ -108,11 +108,13 @@ static int run(int argc,char **argv)
  printf("Preparazione locale di %zu ZIP. Attendi il riepilogo finale.\n",used);fflush(stdout);
  int ok=player_import_archives((const char *const*)paths,used,report,sizeof report);puts(report);
  for(size_t i=0;i<used;i++)free(paths[i]);free(paths);if(!ok)return 1;
+ /* Archives already apply automatic policy, reconcile corrections and
+  * export CSVs. Split once after that final catalogue; do not reload it for
+  * a second identical policy/export pass. */
+ fprintf(stderr,"Preparazione: separazione giocatori nuovi e aggiornamenti database base\n");
  ok=player_import_remove_existing(base,report,sizeof report);puts(report);if(!ok)return 1;
- ok=player_import_prepare_catalog(report,sizeof report);puts(report);if(!ok)return 1;
- /* Policy reconciliation can recover archived sources: exclude existing
-  * identities again before sealing the processed source for new careers. */
- ok=player_import_remove_existing(base,report,sizeof report);puts(report);if(!ok||!prepare_names(base))return 1;
+ fprintf(stderr,"Preparazione: tabelle nomi\n");if(!prepare_names(base))return 1;
+ fprintf(stderr,"Preparazione: verifica finale e rimozione generazioni obsolete\n");
  if(!player_import_prune_obsolete(report,sizeof report)){puts(report);return 1;}puts(report);
  printf("COMPLETATO. File elaborato: %s\nOra puoi aprire Gold Edition e creare una NUOVA PARTITA.\n",player_import_pack_path());
  return 0;

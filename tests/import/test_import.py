@@ -238,6 +238,28 @@ def run():
         unsafe=work/'unsafe.zip'
         with zipfile.ZipFile(unsafe,'w') as z:z.writestr('../index.dat',b'bad')
         command('unsafe',unsafe);assert csv_rows('unsafe')[0]['reason_code']=='ZIP_INVALID'
+        # A ZIP may change an existing player in its first database and fail
+        # CRC validation in the second. Roll back players and appended source
+        # history without copying the entire existing multi-GB issue array.
+        prior=invoke('partial-rollback',[0])[1]
+        partial=work/'partial.zip'
+        with zipfile.ZipFile(partial,'w') as z:
+            for group,files in [('Data1',fixtures[1][1]),('Data2',fixtures[2][1])]:
+                for name,data in files.items():z.writestr(group+'/'+name,data)
+        damaged=bytearray(partial.read_bytes());at=damaged.index(b'PK\x01\x02')
+        while damaged[at:at+4]==b'PK\x01\x02':
+            namelen,extra,comment=struct.unpack_from('<HHH',damaged,at+28)
+            name=damaged[at+46:at+46+namelen]
+            if name==b'Data2/staff.dat':
+                struct.pack_into('<I',damaged,at+16,123);break
+            at+=46+namelen+extra+comment
+        else:raise AssertionError('missing central directory entry')
+        partial.write_bytes(damaged)
+        command('partial-rollback',partial)
+        pack=next((work/'partial-rollback').glob('players-'+(work/'partial-rollback/current').read_text().strip()+'.bin'))
+        assert pack.read_bytes()==prior
+        issues=csv_rows('partial-rollback')
+        assert len(issues)==1 and issues[0]['reason_code']=='ZIP_INVALID'
         # Manifest replacement failure preserves the authoritative generation and CSV.
         invoke('rollback',[0]);token=(work/'rollback/current').read_bytes();csv_before=(work/'rollback/correzioni.csv').read_bytes()
         (work/'rollback/current.tmp').mkdir();invoke('rollback',[8],False)

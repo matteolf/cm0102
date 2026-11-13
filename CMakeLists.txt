@@ -763,6 +763,9 @@ if(EXISTS "${CM0102_EXE}")
             src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c
             src/recomp_rt/host/win32.c)
         target_include_directories(gold_prepare_players PRIVATE src/recomp_rt src/recomp_rt/win)
+        # The offline importer scans and verifies multi-GB source histories.
+        # Keep it optimized even in single-config builds without BUILD_TYPE.
+        target_compile_options(gold_prepare_players PRIVATE -O2 -fno-strict-aliasing -fwrapv)
         target_link_options(gold_prepare_players PRIVATE -static -s)
         target_link_libraries(gold_prepare_players PRIVATE comdlg32 shell32 ole32 uuid)
         set_target_properties(gold_prepare_players PROPERTIES OUTPUT_NAME "add from downloaded database")

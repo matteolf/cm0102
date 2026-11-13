@@ -135,6 +135,7 @@ static int load_catalog(const char *dir,Catalog *c)
   for(uint32_t i=0;i<ni;i++)if(!memchr(c->issues[i].database,0,260)||!memchr(c->issues[i].reason,0,48)||!memchr(c->issues[i].detail,0,256)||!memchr(c->issues[i].source_values,0,160)||u32(c->issues[i].state)>4)goto done;
  }else for(uint32_t i=0;i<ns;i++){memcpy(c->meta[i].digest,c->sources+32*i,32);strcpy((char *)c->meta[i].filename,"ZIP precedente: riseleziona per dettagli");}
  if(fgetc(f)!=EOF)goto done;
+ fprintf(stderr,"recomp: player import: verifica CRC catalogo letto (%u persone, %u record fonte)\n",n,c->ni);
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)ns*32);crc=seasons_crc32(crc,c->p,(size_t)n*CROW);if(u32(h+8)>=3){crc=seasons_crc32(crc,c->meta,(size_t)ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);}if(crc!=u32(h+24))goto done;
  for(uint32_t i=0;i<n;i++)if((i&&person_cmp(c->p+i-1,c->p+i)>=0)||u32(c->p[i].b+444)>127)goto done;
  c->n=n;c->old_policy=u32(h+8)<3;c->ns=c->old_policy?0:ns;ok=1;
@@ -206,12 +207,15 @@ static int save_catalog(const char *dir,const Catalog *c,uint32_t *ready)
  snprintf(cat,sizeof cat,"%s/catalog-%s.dat",dir,token);snprintf(pack,sizeof pack,"%s/players-%s.bin",dir,token);
  const char *stage="Creazione catalogo",*failed_path=cat;
  uint8_t h[32]={0};memcpy(h,"GLDIMP01",8);put32(h+8,5);put32(h+28,c->ni);put32(h+12,c->n);put32(h+16,c->ns);put32(h+20,CROW);
+ fprintf(stderr,"recomp: player import: calcolo CRC catalogo (%u persone, %u record fonte)\n",c->n,c->ni);
  uint32_t crc=seasons_crc32(0,c->sources,(size_t)c->ns*32);crc=seasons_crc32(crc,c->p,(size_t)c->n*CROW);crc=seasons_crc32(crc,c->meta,(size_t)c->ns*sizeof *c->meta);crc=seasons_crc32(crc,c->issues,(size_t)c->ni*sizeof *c->issues);put32(h+24,crc);
  FILE *f=host_fopen(cat,"wb");if(!f){save_failure(stage,failed_path);return 0;}
  host_compress_file(cat,NULL,NULL); /* optional; never abort a valid import */
  stage="Scrittura catalogo (verifica spazio libero e permessi)";
+ fprintf(stderr,"recomp: player import: scrittura catalogo\n");
  int ok=fwrite(h,1,32,f)==32&&(!c->ns||fwrite(c->sources,32,c->ns,f)==c->ns)&&(!c->n||fwrite(c->p,CROW,c->n,f)==c->n)&&(!c->ns||fwrite(c->meta,sizeof *c->meta,c->ns,f)==c->ns)&&(!c->ni||fwrite(c->issues,sizeof *c->issues,c->ni,f)==c->ni);
  if(!flush_close(f)||!ok)goto fail;
+ fprintf(stderr,"recomp: player import: scrittura pacchetto giocatori\n");
  stage="Creazione pack giocatori";failed_path=pack;
  f=host_fopen(pack,"wb");if(!f)goto fail;host_compress_file(pack,NULL,NULL);memset(h,0,sizeof h);ok=fwrite(h,1,24,f)==24;crc=0;
  stage="Scrittura pack giocatori (verifica spazio libero e permessi)";
@@ -641,21 +645,23 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
   for(int j=0;j<32;j++){char x[3]={hex[j*2],hex[j*2+1],0};digest[j]=(uint8_t)strtoul(x,NULL,16);}
   int exists=0;for(uint32_t j=0;j<c.ns;j++)if(!memcmp(c.sources+j*32,digest,32)){exists=1;break;}if(exists&&!retry_structure(&c,digest)){duplicates++;continue;}
   if(!exists&&c.ns>=10000){message(report,room,"Troppi archivi importati.");goto done;}
-  Catalog backup={0};backup.n=c.n;backup.ns=c.ns;backup.ni=c.ni;backup.cap=c.n;backup.issue_cap=c.ni;backup.old_policy=c.old_policy;
-  backup.p=malloc((size_t)c.n*sizeof *c.p+1);backup.sources=malloc((size_t)c.ns*32+1);backup.meta=malloc((size_t)c.ns*sizeof *c.meta+1);backup.issues=malloc((size_t)c.ni*sizeof *c.issues+1);
-  if(!backup.p||!backup.sources||!backup.meta||!backup.issues){catalog_free(&backup);goto done;}
-  if(c.n)memcpy(backup.p,c.p,(size_t)c.n*sizeof *c.p);
-  if(c.ns){memcpy(backup.sources,c.sources,(size_t)c.ns*32);memcpy(backup.meta,c.meta,(size_t)c.ns*sizeof *c.meta);}
-  if(c.ni)memcpy(backup.issues,c.issues,(size_t)c.ni*sizeof *c.issues);
+  /* Importing a ZIP only appends source issues; existing issue rows and
+   * source metadata are untouched. Snapshot the merged players only, rather
+   * than copying several GB of source history for every archive. */
   if(exists)remove_source_issues(&c,digest);
+  uint32_t before_n=c.n,before_issues=c.ni;
+  Person *before=malloc((size_t)c.n*sizeof *before+1);
+  if(!before){message(report,room,"Memoria insufficiente per proteggere i giocatori prima dell'importazione.");goto done;}
+  if(c.n)memcpy(before,c.p,(size_t)c.n*sizeof *before);
+  fprintf(stderr,"recomp: player import: ZIP %zu/%zu: %s; %u persone, %u record fonte\n",i+1,n,paths[i],c.n,c.ni);
   err[0]=0;
   if(!readable||!import_zip(&c,paths[i],staging,digest,err,sizeof err)){
-   catalog_free(&c);c=backup;memset(&backup,0,sizeof backup);failed++;
-   if(exists)remove_source_issues(&c,digest);
+   free(c.p);c.p=before;before=NULL;c.n=c.cap=before_n;c.ni=before_issues;failed++;
    if(!issue_add(&c,digest,"",UINT32_MAX,readable?"ZIP_INVALID":"ZIP_UNREADABLE",NULL))goto done;
    snprintf((char *)c.issues[c.ni-1].detail,256,"%.255s",readable?err:"Impossibile leggere lo ZIP selezionato.");
   }
-  catalog_free(&backup);
+  free(before);
+  fprintf(stderr,"recomp: player import: ZIP %zu/%zu completato; %u persone, %u record fonte\n",i+1,n,c.n,c.ni);
   if(exists){imported++;continue;}
   uint8_t *sources=realloc(c.sources,(size_t)(c.ns+1)*32);if(!sources){message(report,room,"Memoria insufficiente.");goto done;}c.sources=sources;
   ImportSource *meta=realloc(c.meta,(size_t)(c.ns+1)*sizeof *meta);if(!meta)goto done;c.meta=meta;
@@ -666,6 +672,7 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
   memcpy(c.sources+c.ns++*32,digest,32);imported++;
 
  }
+ fprintf(stderr,"recomp: player import: controllo duplicati e date: %u persone, %u record fonte\n",c.n,c.ni);
  PolicyResult policy;if(!automatic_catalog(&c,&policy)){message(report,room,"Impossibile applicare la pulizia automatica. Catalogo precedente conservato.");goto done;}
  if(policy.changed)rebuild=1;
  if(!reconcile_issues(&c)){message(report,room,"Correzioni in conflitto. Database precedente conservato.");goto done;}
@@ -677,7 +684,8 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
  for(uint32_t j=0;j<c.ni;j++)if(!u32(c.issues[j].state)&&u32(c.issues[j].id)==UINT32_MAX){
   size_t used=report?strlen(report):0;if(report&&used<room)snprintf(report+used,room-used,"\n%.100s: %.180s. Vedi riepilogo.txt.",source_name(&c,c.issues[j].source),c.issues[j].detail);break;
  }
- if(!export_catalog_csv(dir,&c))message(report,room,"Catalogo salvato; impossibile aggiornare il CSV. Usa Esporta CSV per riprovare.");
+ fprintf(stderr,"recomp: player import: esportazione CSV e riepilogo\n");
+ if(!export_catalog_csv(dir,&c)||!export_database_csv(dir,&c))message(report,room,"Catalogo salvato; impossibile aggiornare il CSV. Usa Esporta CSV per riprovare.");
 done:catalog_free(&c);host_rmdir(staging);import_unlock(held);return ok;
 }
 

@@ -35,3 +35,11 @@ Il collegamento **Pulisci ZIP** apre la selezione della cartella e crea la sotto
 Le copie conservano soltanto `index.dat`, `staff.dat`, `club.dat`, `nation.dat`, `first_names.dat`, `second_names.dat` e, quando presenti, `common_names.dat` e `staff_history.dat`. I contenuti delle tabelle e i percorsi dei database restano invariati; ogni tabella viene verificata tramite CRC. Gli ZIP originali restano nella cartella di partenza. Per la repo puoi usare le copie in `ZIP-alleggeriti`, mantenendo gli originali sul tuo PC. Archivi incompleti o danneggiati vengono segnalati e non sostituiscono una copia precedente valida. La pulizia conserva i dati necessari all'importatore di giocatori, non tutti quelli necessari per usare lo ZIP come database completo del gioco.
 
 Dopo una preparazione riuscita, vengono verificate le generazioni correnti e rimosse quelle obsolete (`catalog-*.dat` e `players-*.bin` con identificativo di generazione). Restano il catalogo corrente, i pacchetti derivati, CSV, correzioni e cache nomi riutilizzabili. `import.lock` è un piccolo file di coordinamento e viene conservato. Anche l'esportazione nella repo elimina soltanto le vecchie generazioni dalla cartella di destinazione dopo aver pubblicato quella nuova.
+
+## Preparazione: memoria e avanzamento
+
+La preparazione evita di copiare l'intera storia delle fonti per ogni ZIP: il backup temporaneo conserva i soli giocatori modificabili, mentre un errore annulla i record aggiunti da quello ZIP. Le verifiche sulle fonti, il ripristino in caso di errore e le regole CA/PA restano attivi. La procedura esegue una sola separazione tra nuovi giocatori e aggiornamenti base e riutilizza i controlli già completati dall'importazione, evitando una seconda preparazione identica del catalogo.
+
+La console indica ZIP corrente, numero di persone e record fonte, controllo di date e duplicati, calcolo CRC, scrittura catalogo/pacchetto, esportazione CSV, preparazione nomi e pulizia finale. I cataloghi di grandi dimensioni richiedono comunque memoria e spazio per conservare tutte le fonti e le correzioni.
+
+Il preparatore Windows viene compilato con ottimizzazione `-O2` anche quando la configurazione CMake non specifica `BUILD_TYPE`; la build precedente del programma separato non attivava le ottimizzazioni del compilatore.
