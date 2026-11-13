@@ -81,7 +81,8 @@ static int export_csv_guide(const char *dir)
  FILE *f=host_fopen(temp,"wb");if(!f)return 0;
  fputs("\xef\xbb\xbfGUIDA CORREZIONI - PACCHETTO CONSOLIDATO\r\n\r\n"
  "correzioni.csv contiene solo gli errori ancora aperti, una proposta per identita.\r\n"
- "Non cambiare identity_key, SHA, ZIP, database o source_id. Modifica solo i dati proposti: le righe cambiate e valide vengono applicate automaticamente.\r\n"
+ "Non cambiare identity_key, SHA, ZIP, database o source_id. Le righe cambiate e valide vengono applicate automaticamente.\r\n"
+ "Puoi correggere anche original_*: se la proposta e invariata viene usata la correzione originale; altrimenti prevale la proposta.\r\n"
  "action puo restare vuota. apply e replace_review dei vecchi CSV sono ancora accettati; skip esclude la proposta.\r\n"
  "Date reali AAAA-MM-GG oppure GG/MM/AAAA, solo dal 01-01-1980. Nome facoltativo, cognome obbligatorio.\r\n"
  "Club e club_nation entrambi vuoti indicano uno svincolato senza contratto.\r\n"
@@ -240,10 +241,15 @@ static int csv_input_backup(const char *input,char *backup,size_t room)
  while((n=fread(block,1,sizeof block,in)))if(fwrite(block,1,n,out)!=n){ok=0;break;}
  if(ferror(in))ok=0;fclose(in);if(!flush_close(out))ok=0;if(!ok)host_unlink(backup);return ok;
 }
-static int csv_fields_match(const Person *p,char fields[22][2048],unsigned first)
+static int csv_field_matches(const Person *p,unsigned field,const char *text)
 {
  static const unsigned offsets[]={32,84,0,300,196,248};char value[160];
- for(unsigned i=0;i<6;i++){if(i==2){birth_text(p,value);if(strcmp(value,fields[first+i])){Person date=*p;if(!db_birth(fields[first+i],&date)||memcmp(date.b+188,p->b+188,4))return 0;}continue;}else utf8_text(p->b+offsets[i],value);if(strcmp(value,fields[first+i]))return 0;}return 1;
+ if(field==2){birth_text(p,value);if(!strcmp(value,text))return 1;Person date=*p;return db_birth(text,&date)&&!memcmp(date.b+188,p->b+188,4);}
+ utf8_text(p->b+offsets[field],value);return !strcmp(value,text);
+}
+static int csv_fields_match(const Person *p,char fields[22][2048],unsigned first)
+{
+ for(unsigned i=0;i<6;i++)if(!csv_field_matches(p,i,fields[first+i]))return 0;return 1;
 }
 static int import_csv_snapshot(const char *path,char *report,size_t room)
 {
@@ -273,11 +279,12 @@ static int import_csv_snapshot(const char *path,char *report,size_t room)
   why="Provenienza modificata: conserva source_sha256, database e source_id";
   if(strcmp(sha,fields[1])||strcmp((char *)v->database,fields[3])||strcmp(id,fields[4]))goto invalid;
   int automatic=!fields[7][0];
-  if(automatic&&csv_fields_match(&v->corrected,fields,14)){
-   why="Modifica le colonne proposte, non original_: first_name, surname, birth_date, nationality, club, club_nation";
-   if(!csv_fields_match(&v->original,fields,8))goto invalid;
-   continue;
-  }
+  /* Accept edits made in either visible column group. An explicitly changed
+   * proposal wins; otherwise use a changed original cell as the proposal.
+   * Locale-only date formatting is not a change. Keys/provenance stay guarded. */
+  for(unsigned j=0;j<6;j++)if(!csv_field_matches(&v->original,j,fields[8+j])&&csv_field_matches(&v->corrected,j,fields[14+j]))
+   memcpy(fields[14+j],fields[8+j],sizeof fields[14+j]);
+  if(automatic&&csv_fields_match(&v->corrected,fields,14))continue;
   why="Giocatore eliminato dal catalogo: non viene ripristinato dal CSV delle correzioni";if(deleted_person(&deleted,&v->original))goto invalid;
   if(u32(v->state)){
    if(csv_fields_match(&v->corrected,fields,14))continue;

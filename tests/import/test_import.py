@@ -206,10 +206,21 @@ def run():
         invoke('date-format-only',[12]);rows=csv_rows('date-format-only')
         rows[0]['birth_date']='30/04/2000';rows[0]['original_birth_date']='30/04/2000'
         command('date-format-only','--csv',edit('date-format-only',rows))
-        # Original columns are reference data, not editable proposals.
-        invoke('original-only',[12]);rows=csv_rows('original-only');rows[0]['original_club']='Alpha FC'
-        bad_original=edit('original-only',rows)
-        result=command('original-only','--csv',bad_original,success=False);assert 'original_' in result.stdout
+        # Accept corrections entered in the original columns without action.
+        invoke('original-only',[12]);rows=csv_rows('original-only')
+        rows[0].update(original_club='Alpha FC',original_club_nation='England')
+        result=command('original-only','--csv',edit('original-only',rows));assert '1 aggiunti' in result.stdout
+        # A changed proposal takes precedence over a changed reference cell.
+        invoke('both-columns',[12]);rows=csv_rows('both-columns')
+        rows[0].update(original_club='Not a club',club='Alpha FC',club_nation='England')
+        result=command('both-columns','--csv',edit('both-columns',rows));assert '1 aggiunti' in result.stdout
+        # Invalid edits in original cells remain pending, not a fatal CSV error.
+        invoke('invalid-original',[12,13]);rows=csv_rows('invalid-original')
+        for row in rows:
+            row.update(club='Alpha FC',club_nation='England')
+            if row['first_name']!='Alpha':row['original_birth_date']='31/02/2000'
+        result=command('invalid-original','--csv',edit('invalid-original',rows))
+        assert '1 aggiunti' in result.stdout and '1 righe ancora non valide' in result.stdout
         # Repair an identity which never existed. Existing Beta is never overwritten.
         issues=csv_rows('early11');issues[0]['nationality']='England';issues[0]['action']='apply'
         corrected=edit('early11',issues);command('early11','--csv',corrected)
