@@ -1,4 +1,6 @@
-Aggiornamento attuale: [Schermate native Under, preparatori e osservatori](Gold-Native-Pages-1.0.0-Setup.exe). Include tutte le correzioni precedenti e lo ZIP 3.9.68. [Istruzioni](Gold-Native-Pages.md).
+Aggiornamento 13 novembre 2026 **03**: [Importa giocatori — apertura rapida](Gold-Update-2026-11-13-03-Fast-Player-Launcher-1.0.0-x64-Setup.exe). Include gioco Windows x64 e preparatore con compattazione/pulizia del pacchetto 02. Installare a gioco chiuso nella Gold Edition esistente. [Istruzioni e verifiche](../docs/release/fast-player-launcher-03.md).
+
+Aggiornamento precedente: [Schermate native Under, preparatori e osservatori](Gold-Native-Pages-1.0.0-Setup.exe). Include tutte le correzioni precedenti e lo ZIP 3.9.68. [Istruzioni](Gold-Native-Pages.md).
 
 Aggiornamento precedente: [Giocatori 3.9.68 e attributi migliori](Gold-Players-3968-1.0.0-Setup.exe). Include Debug mode, lo ZIP in `game/Seasons` e le correzioni precedenti. [Istruzioni per importare e aggiornare il vecchio catalogo](Gold-Players-3968.md).
 
