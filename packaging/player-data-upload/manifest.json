@@ -1,0 +1,35 @@
+{
+    "generation":  "00066027229eb6b5",
+    "sha256":  "be3937d8633b6a892cc5a3976fdd7a46650fd4d67ed1112e598fc8474a22a981",
+    "version":  1,
+    "parts":  [
+                  {
+                      "bytes":  20971520,
+                      "name":  "players-data.zip.part-0001"
+                  },
+                  {
+                      "bytes":  20971520,
+                      "name":  "players-data.zip.part-0002"
+                  },
+                  {
+                      "bytes":  20971520,
+                      "name":  "players-data.zip.part-0003"
+                  },
+                  {
+                      "bytes":  20971520,
+                      "name":  "players-data.zip.part-0004"
+                  },
+                  {
+                      "bytes":  20971520,
+                      "name":  "players-data.zip.part-0005"
+                  },
+                  {
+                      "bytes":  20971520,
+                      "name":  "players-data.zip.part-0006"
+                  },
+                  {
+                      "bytes":  1164128,
+                      "name":  "players-data.zip.part-0007"
+                  }
+              ]
+}
