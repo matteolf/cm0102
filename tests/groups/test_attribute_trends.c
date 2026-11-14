@@ -19,7 +19,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
  memset(g_mem+PLAYER,0xab,70);memset(g_mem+PERSON,0xcd,110);memset(g_mem+TABLE,0xef,6);memset(&cpu,0x11,sizeof cpu);memset(&fpu,0x22,sizeof fpu);rt_unwinding=unwind;
  return (uint32_t)delta;
 }
-static uint32_t widget(unsigned i){return DISPLAY+0xba95eu+8+i*0x18c;}
+static uint32_t widget(unsigned i){return DISPLAY+0xba95eu+i*0x18c;}
 static void rectangle(unsigned i,int width)
 {
  uint32_t p=widget(i);wr32(g_mem,p+0x10,0);wr32(g_mem,p+0x14,0);wr32(g_mem,p+0x18,width);wr32(g_mem,p+0x1c,14);
@@ -38,6 +38,9 @@ int main(void)
  uint8_t player[70],person[110],training[6];memcpy(player,g_mem+PLAYER,70);memcpy(person,g_mem+PERSON,110);memcpy(training,g_mem+TABLE,6);Cpu saved=cpu;Fpu fp=fpu;
  attribute_trends_begin(PERSON);delta=1;attribute_trends_select(1);attribute_trends_label(1);
  assert(!memcmp(player,g_mem+PLAYER,70)&&!memcmp(person,g_mem+PERSON,110)&&!memcmp(training,g_mem+TABLE,6));assert(!memcmp(&cpu,&saved,sizeof cpu)&&!memcmp(&fpu,&fp,sizeof fpu));
+ /* Native 0x55fa98 constructs Widget at Display+0xba95e+i*0x18c.
+  * +8 is the action-ID field, never the this pointer passed to draw. */
+ attribute_trends_draw(widget(1)+8);assert(!coloured(0x37e6));
  attribute_trends_draw(widget(1));assert(coloured(0x37e6)>0&&!coloured(0xfa8a));
  /* Tip above centre for growth. No pixels touch the attribute digits. */
  assert(rd16(g_mem,PIXELS+6*64+2*2)==0x37e6);for(int y=0;y<15;y++)for(int x=7;x<16;x++)assert(!rd16(g_mem,PIXELS+y*64+x*2));

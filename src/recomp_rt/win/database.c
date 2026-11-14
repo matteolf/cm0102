@@ -409,7 +409,7 @@ RT_WRAP(005ed300, menu_build)
         for (uint32_t i = 0; i < EXTRAS * ITEM_SIZE; i++)
             g_mem[extras_items + i] = g_mem[item + FIRST_EXTRA * ITEM_SIZE + i];
         static uint32_t menu_items;
-        if(!menu_items)menu_items=win_static_alloc(12*ITEM_SIZE);
+        if(!menu_items)menu_items=win_static_alloc(14*ITEM_SIZE);
         memcpy(g_mem+menu_items,g_mem+item,9*ITEM_SIZE);item=menu_items;
         wr32(g_mem,cpu.esp+4+4*8,item);
         fill_item(item + 9 * ITEM_SIZE,"Aggiornamenti",UPDATES_ID);
@@ -487,9 +487,11 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.05"),0});
-    static uint32_t items;if(!items)items=win_static_alloc(12*ITEM_SIZE);
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.06 r2"),0});
+    static uint32_t items;if(!items)items=win_static_alloc(14*ITEM_SIZE);
     const char *lines[]={
+        "Agg. 2.06 Aggiornate frecce crescita e peggioramento nel profilo giocatore.",
+        "Agg. 2.06 Aggiornati filtri Nascoste: CA e PA sulla prima riga.",
         "Agg. 2.05 Aggiornata gestione news: identificativi e recupero infortuni.",
         "Agg. 2.04 Aggiornate grafiche Nascoste e Under; clic rapido sui valori.",
         "Agg. 2.03 Aggiornati logo Gold e interruttore della ricerca Nascoste.",
@@ -502,8 +504,8 @@ static void updates_build(void)
         "Agg. 2.01 Aggiornate pagine Under e scheda Prossima partita.",
         "Agg. 2.01 Aggiornata pagina iniziale con lo storico aggiornamenti.",
         "Agg. 2.0 Aggiornato pacchetto completo: gioco, dati e giocatori elaborati."};
-    for(unsigned i=0;i<12;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
-    call(MENU,11,(uint32_t[]){110,145,780,505,1,12,2,12,items,0,0});
+    for(unsigned i=0;i<14;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
+    call(MENU,11,(uint32_t[]){110,145,780,505,1,14,2,14,items,0,0});
     uint32_t back=call_this(CANNOT_GO_BACK,SCREENS,1,(uint32_t[]){0})==0;
     call(BACK_BAR,2,(uint32_t[]){back,0});rt_ret_cdecl(0);
 }
