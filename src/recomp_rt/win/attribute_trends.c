@@ -28,7 +28,8 @@ void attribute_trends_label(uint32_t widget)
  unsigned ch=rd16(g_mem,0xb77c7au);if(ch>=16)return;
  uint32_t display=rd32(g_mem,0xb74c4cu+ch*0x300u);
  if(!display)return;
- arrows[count].address=display+0xba95eu+8+widget*0x18cu;
+ /* 0x55fa98/0x5ee150: draw receives Widget*, not its action field at +8. */
+ arrows[count].address=display+0xba95eu+widget*0x18cu;
  arrows[count++].sign=delta>0?1:-1;
 }
 void attribute_trends_draw(uint32_t widget)
