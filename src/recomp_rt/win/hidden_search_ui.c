@@ -42,8 +42,10 @@ static void draw_hidden(void)
   * includes a spacer column, font 2 labels/values and font 1 +/- buttons. */
  static const uint8_t weights[]={6,1,1,1,1,6,1,1,1};memcpy(g_mem+scratch+176,weights,sizeof weights);
  uint32_t a[]={body[0],body[1],body[2],body[3],9,scratch+176,16,0,1,0,UINT32_MAX};uint32_t grid=call(0x55fba0u,display(),11,a);
- for(unsigned i=0;i<HIDDEN_SEARCH_COUNT&&!rt_unwinding;i++){
-  unsigned col=(i%2)*5,row=i/2,v=d->min[i];char value[16];snprintf(value,sizeof value,"%u",v);
+ /* Display CA/PA first without changing field IDs or saved criteria. */
+ for(unsigned pos=0;pos<HIDDEN_SEARCH_COUNT&&!rt_unwinding;pos++){
+  unsigned i=pos<2?11+pos:pos-2;
+  unsigned col=(pos%2)*5,row=pos/2,v=d->min[i];char value[16];snprintf(value,sizeof value,"%u",v);
   unsigned ink=rd16(g_mem,v>1?0xaebdecu:0xae3154u);
   cell(grid,col,row,hidden_search_label(i),VALUE_ID,i,1,0,1,2,ink);
   cell(grid,col+1,row,"-",v>1?MINUS_ID:0,i,0x30,rd16(g_mem,0xae3150u),0xc,1,rd16(g_mem,0xae3184u));

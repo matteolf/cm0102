@@ -14,7 +14,7 @@ const char *hidden_search_label(unsigned i)
 {
  static const char *const labels[]={"Adaptability","Big Matches","Consistency","Corners","Dirtiness","Fitness","Injury Prone","Loyalty","One On Ones","Penalties","Versatility","Current Ability","Potential Ability"};
  if(i>=HIDDEN_SEARCH_COUNT)return "";
- return i==11?ui_text("Current Ability (CA)","Abilita' attuale (CA)"):i==12?ui_text("Potential Ability (PA)","Potenziale (PA)"):ui_attribute_label(labels[i]);
+ return i==11?ui_text("Current Ability (CA)","Abilita' corrente (CA)"):i==12?ui_text("Potential Ability (PA)","Abilita' potenziale (PA)"):ui_attribute_label(labels[i]);
 }
 void hidden_search_reset(void){epoch++;count=0;memset(records,0,sizeof records);}
 static unsigned find(uint32_t owner,unsigned slot){unsigned i=0;while(i<count&&(records[i].owner!=owner||records[i].slot!=slot))i++;return i;}

@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.5 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.6 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.05")
+set(CM0102_DISPLAY_VERSION "2.06")
 
 find_package(SDL2 REQUIRED)
 
