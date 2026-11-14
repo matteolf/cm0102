@@ -37,3 +37,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Gold 2.06 aggiornata (r3)
 
 [Scarica il setup 2.06 r3](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r3/downloads/Gold-Update-2.06-r3-x64-Setup.exe): triangoli pieni verdi/rossi piu grandi nel profilo. [Istruzioni](../docs/release/gold-2.06-r3.md).
+
+## Gold 2.06 aggiornata (r4)
+
+[Scarica il setup 2.06 r4](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r4/downloads/Gold-Update-2.06-r4-x64-Setup.exe): triangoli leggermente piu stretti, altezza invariata. [Istruzioni](../docs/release/gold-2.06-r4.md).

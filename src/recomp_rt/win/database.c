@@ -487,10 +487,10 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.06 r3"),0});
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.06 r4"),0});
     static uint32_t items;if(!items)items=win_static_alloc(15*ITEM_SIZE);
     const char *lines[]={
-        "Agg. 2.06 Aggiornate frecce profilo: triangoli verdi e rossi piu evidenti.",
+        "Agg. 2.06 Aggiornate frecce profilo: triangoli piu stretti, altezza invariata.",
         "Agg. 2.06 Aggiornate frecce crescita e peggioramento nel profilo giocatore.",
         "Agg. 2.06 Aggiornati filtri Nascoste: CA e PA sulla prima riga.",
         "Agg. 2.05 Aggiornata gestione news: identificativi e recupero infortuni.",

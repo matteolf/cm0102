@@ -43,8 +43,8 @@ void attribute_trends_draw(uint32_t widget)
   * numeric text even in the original narrow 16-pixel value cells. */
  int width=x2-x1,height=y2-y1;
  if(height<8||width<16)return;
- int r=width>=40?5:2,half=(height-2)/2;if(half>5)half=5;
- int x=x1+r+2,y=(y1+y2)/2;
+ int r=width>=40?4:2,half=(height-2)/2;if(half>5)half=5;
+ int x=x1+(width>=40?7:4),y=(y1+y2)/2;
  uint16_t colour=sign>0?0x07e0u:0xf800u;
  for(int v=-half;v<=half;v++){
   int extent=(v+half)*r/(2*half);
