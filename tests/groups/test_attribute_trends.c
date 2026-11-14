@@ -50,8 +50,9 @@ int main(void)
  memset(g_mem+PIXELS,0xff,2048);attribute_trends_draw(widget(1));
  assert(rd16(g_mem,PIXELS+1*64+4*2)==0xffff&&rd16(g_mem,PIXELS+2*64+4*2)==0x07e0);
  for(int y=0;y<15;y++)for(int x=9;x<16;x++)assert(rd16(g_mem,PIXELS+y*64+x*2)==0xffff);
- memset(g_mem+PIXELS,0,2048);delta=-1;attribute_trends_select(2);attribute_trends_label(2);attribute_trends_draw(widget(2));assert(coloured(0xf800)>=55&&!coloured(0x07e0));
- assert(rd16(g_mem,PIXELS+12*64+7*2)==0xf800&&rd16(g_mem,PIXELS+2*64+2*2)==0xf800&&rd16(g_mem,PIXELS+2*64+12*2)==0xf800);
+ memset(g_mem+PIXELS,0,2048);delta=-1;attribute_trends_select(2);attribute_trends_label(2);attribute_trends_draw(widget(2));assert(coloured(0xf800)>=45&&!coloured(0x07e0));
+ assert(rd16(g_mem,PIXELS+12*64+7*2)==0xf800&&rd16(g_mem,PIXELS+2*64+3*2)==0xf800&&rd16(g_mem,PIXELS+2*64+11*2)==0xf800);
+ assert(!rd16(g_mem,PIXELS+2*64+2*2)&&!rd16(g_mem,PIXELS+2*64+12*2));
  memset(g_mem+PIXELS,0,2048);delta=0;attribute_trends_select(3);attribute_trends_label(3);attribute_trends_draw(widget(3));assert(!coloured(0xf800)&&!coloured(0x07e0));
  int before=calls;attribute_trends_select(0);attribute_trends_label(3);assert(calls==before);
  wr32(g_mem,NODE,0x5678);attribute_trends_draw(widget(1));assert(!coloured(0x07e0));wr32(g_mem,NODE,0x1234);

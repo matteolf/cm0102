@@ -1,0 +1,7 @@
+Test project /workspace/cm0102-2.0/work/test-2.01
+    Start 126: attribute_trends
+1/1 Test #126: attribute_trends .................   Passed    0.01 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.01 sec
