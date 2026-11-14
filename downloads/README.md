@@ -33,3 +33,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Gold 2.06 aggiornata (r2)
 
 [Scarica il setup 2.06 r2](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r2/downloads/Gold-Update-2.06-r2-x64-Setup.exe): include CA/PA sulla prima riga e corregge le frecce nel profilo. [Istruzioni](../docs/release/gold-2.06-r2.md).
+
+## Gold 2.06 aggiornata (r3)
+
+[Scarica il setup 2.06 r3](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r3/downloads/Gold-Update-2.06-r3-x64-Setup.exe): triangoli pieni verdi/rossi piu grandi nel profilo. [Istruzioni](../docs/release/gold-2.06-r3.md).

@@ -39,11 +39,15 @@ void attribute_trends_draw(uint32_t widget)
  uint32_t surface=rd32(g_mem,0xaebde4u);if(!sign || !surface)return;
  DrawTarget t={g_mem+rd32(g_mem,surface+0x14),rd32(g_mem,surface+0x10),(int)rd32(g_mem,surface+8),(int)rd32(g_mem,surface+12)};
  int x1=(int32_t)rd32(g_mem,widget+0x10),y1=(int32_t)rd32(g_mem,widget+0x14),x2=(int32_t)rd32(g_mem,widget+0x18),y2=(int32_t)rd32(g_mem,widget+0x1c);
- /* Numeric profile labels already have leading padding. A five-pixel arrow
-  * fits there even in the original narrow value column; requiring six radii
-  * suppressed every arrow in a 16-pixel cell at normal font height. */
- int r=2;if(y2-y1<8||x2-x1<16)return;
- int x=x1+3,y=(y1+y2)/2;
- int tri[]={x,y-sign*r,x-r,y,x+r,y};uint16_t colour=sign>0?0x37e6u:0xfa8au;
- draw_polygon(&t,tri,3,colour,256);draw_line(&t,x,y,x,y+sign*r,colour);draw_line(&t,x+1,y,x+1,y+sign*r,colour);
+ /* A filled triangle, green up / red down. Keep enough room for the
+  * numeric text even in the original narrow 16-pixel value cells. */
+ int width=x2-x1,height=y2-y1;
+ if(height<8||width<16)return;
+ int r=width>=40?5:2,half=(height-2)/2;if(half>5)half=5;
+ int x=x1+r+2,y=(y1+y2)/2;
+ uint16_t colour=sign>0?0x07e0u:0xf800u;
+ for(int v=-half;v<=half;v++){
+  int extent=(v+half)*r/(2*half);
+  for(int u=-extent;u<=extent;u++)draw_pixel(&t,x+u,y+sign*v,colour,256);
+ }
 }

@@ -1,8 +1,8 @@
-# CM 01/02 Gold Edition 2.06 r2
+# CM 01/02 Gold Edition 2.06 r3
 
-**[Scarica l'aggiornamento 2.06 r2 per Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r2/downloads/Gold-Update-2.06-r2-x64-Setup.exe)** — per la 2.0 già installata. [Novità e opzioni](docs/release/gold-2.06-r2.md).
+**[Scarica l'aggiornamento 2.06 r3 per Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r2/downloads/Gold-Update-2.06-r3-x64-Setup.exe)** — per la 2.0 già installata. [Novità e opzioni](docs/release/gold-2.06-r3.md).
 
-Su un nuovo PC installa prima il pacchetto completo qui sotto, poi applica il setup 2.06 r2.
+Su un nuovo PC installa prima il pacchetto completo qui sotto, poi applica il setup 2.06 r3.
 
 **[Scarica l'installazione completa Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/gold-edition-2.0.0-installer.zip)**
 
