@@ -6,6 +6,9 @@
   !error "Give OUT_FILE"
 !endif
 ; ZIPs are imported manually from the start screen and stored in the user database.
+!ifndef NICKS_TACTICS
+  !define NICKS_TACTICS "../nicks-tactics"
+!endif
 Unicode true
 SetCompressor /SOLID lzma
 ManifestDPIAware true
@@ -14,7 +17,10 @@ ManifestDPIAware true
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !define LEGACY_PROGRAM "CM 01-02 Bosman Edition.exe"
-Name "Gold Edition - Aggiornamento rose e attributi"
+!ifndef UPDATE_NAME
+  !define UPDATE_NAME "Gold Edition - Aggiornamento"
+!endif
+Name "${UPDATE_NAME}"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
@@ -66,6 +72,9 @@ Section "Gold Edition update"
     Abort
   ${EndIf}
   File "/oname=${PROGRAM}" "${EXE}"
+  SetOutPath "$INSTDIR\game\NicksPatcher\AI"
+  File /r "${NICKS_TACTICS}/*"
+  SetOutPath "$INSTDIR"
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"

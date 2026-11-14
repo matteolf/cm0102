@@ -29,8 +29,9 @@ static const char *const data_names[]={"index.dat","first_names.dat","second_nam
 static const uint8_t *const source_blocks[]={source_index,source_first,source_last,source_common};
 static const size_t source_sizes[]={sizeof source_index,sizeof source_first,sizeof source_last,sizeof source_common};
 
-int options_enum(OptionId id) { (void)id;return DATABASE_3968; }
-const char *options_string(OptionId id) { (void)id;return ""; }
+static int ai_tactics;
+int options_enum(OptionId id) { return id==OPT_NICK_AI_TACTICS?ai_tactics:DATABASE_3968; }
+const char *options_string(OptionId id) { return id==OPT_NICK_AI_TACTICS?(ai_tactics?"lite":"off"):""; }
 int options_bool(OptionId id) { (void)id;return 0; }
 int32_t win_bias_minutes(void) { abort(); }
 void win_put_systemtime(uint32_t p,const struct tm *t,uint32_t ms)
@@ -157,6 +158,25 @@ int main(void)
     win_memory_files_clear();assert(!win_is_file_handle(old_first));assert(!win_is_file_handle(index));
     historical_names_release();uint32_t disk=open_name("first_names.dat");assert(read_at(disk,0,60)==60);assert(!strcmp((char *)g_mem+0x3000,"Existing"));assert(win_close_file(disk));
     read_ahead_test(dir);
+    /* A pack can override only AI .pct reads; Off uses the original file. */
+    char pack[1600],original[1600];
+    snprintf(pack,sizeof pack,"%s/NicksPatcher",temp);assert(!host_mkdir(pack));
+    snprintf(pack,sizeof pack,"%s/NicksPatcher/AI",temp);assert(!host_mkdir(pack));
+    snprintf(pack,sizeof pack,"%s/NicksPatcher/AI/lite",temp);assert(!host_mkdir(pack));
+    snprintf(pack,sizeof pack,"%s/NicksPatcher/AI/lite/343_default.pct",temp);
+    FILE *tactic=fopen(pack,"wb");assert(tactic);fputs("nick",tactic);fclose(tactic);
+    snprintf(original,sizeof original,"%s/343_default.pct",dir);
+    tactic=fopen(original,"wb");assert(tactic);fputs("base",tactic);fclose(tactic);
+    uint32_t tactic_handle=open_name("343_default.pct");assert(read_at(tactic_handle,0,4)==4);
+    assert(!memcmp(g_mem+0x3000,"base",4));assert(win_close_file(tactic_handle));
+    ai_tactics=1;tactic_handle=open_name("343_default.pct");assert(read_at(tactic_handle,0,4)==4);
+    assert(!memcmp(g_mem+0x3000,"nick",4));assert(win_close_file(tactic_handle));
+    ai_tactics=0;tactic_handle=open_name("343_default.pct");assert(read_at(tactic_handle,0,4)==4);
+    assert(!memcmp(g_mem+0x3000,"base",4));assert(win_close_file(tactic_handle));
+    assert(!unlink(original));assert(!unlink(pack));
+    snprintf(pack,sizeof pack,"%s/NicksPatcher/AI/lite",temp);assert(!rmdir(pack));
+    snprintf(pack,sizeof pack,"%s/NicksPatcher/AI",temp);assert(!rmdir(pack));
+    snprintf(pack,sizeof pack,"%s/NicksPatcher",temp);assert(!rmdir(pack));
     for(int i=0;i<4;i++){snprintf(path,sizeof path,"%s/%s",dir,data_names[i]);assert(!unlink(path));}
     assert(!rmdir(dir));assert(!rmdir(temp));free(g_mem);
     puts("PASS actual memory-file replacement, historical overlays, capacity, open handles and unchanged disk");return 0;

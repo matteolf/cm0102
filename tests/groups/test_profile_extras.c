@@ -29,7 +29,7 @@ void o_007a8350(void){pool_calls++;cpu.esp+=16;}
 void f_007a8350(void);
 void f_0087dd80(void);
 uint32_t rt_groups_cells(uint32_t esp);uint32_t rt_groups_table(void);uint32_t rt_groups_count(void);
-void groups_area_before(void);void groups_label_before(void);
+void groups_area_before(void);void groups_label_before(void);int groups_value_is_attribute(void);
 static void frame(uint32_t ret){cpu.esp=0x100000;wr32(g_mem,cpu.esp,ret);}
 int main(void)
 {
@@ -44,7 +44,7 @@ int main(void)
   for(uint32_t i=0;i<rt_groups_count();i++)if(!strcmp(win_str(first+i*101),"Current Ability")||!strcmp(win_str(first+i*101),"Potential Ability")){
    found++;assert(i<(grouped?13:14));uint32_t name=0x13000,text=0x14000;snprintf(win_str(name),100,"  %s",win_str(first+i*101));
    frame(2);wr32(g_mem,cpu.esp+4+8*4,name);groups_label_before();
-   frame(3);wr32(g_mem,cpu.esp+4+8*4,text);groups_label_before();assert(!strcmp(win_str(text),found==1?"195":"200"));
+   frame(3);wr32(g_mem,cpu.esp+4+8*4,text);groups_label_before();assert(!groups_value_is_attribute());assert(!strcmp(win_str(text),found==1?"195":"200"));
   }
   assert(found==(ability?2:0));
  }

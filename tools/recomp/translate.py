@@ -8,12 +8,33 @@ import re
 
 from capstone import x86_const as X
 
+from nicks import SITES as NICK_SITES
 from callsites import SITES
 from crashguards import GUARDS
 from widescreen import INSNS, PATCHES, TRUE_WIDTH
 
 PATCHED = set()     # the addresses of PATCHES that a translation used
 GUARDS_SEEN = set()  # the addresses of crashguards.py GUARDS that a translation used
+NICK_SEEN = set()
+NICKS = {}
+for _site in NICK_SITES:
+    _addr = _site["address"]
+    if _addr not in NICKS:
+        NICKS[_addr] = dict(_site)
+    else:
+        _old = NICKS[_addr]
+        if _old["bytes"] != _site["bytes"]:
+            raise ValueError(f"Conflicting Nick signatures at {_addr:#x}")
+        if _old["feature"] != _site["feature"]:
+            if _old["code"] != _site["code"]:
+                raise ValueError(f"Incompatible Nick options at {_addr:#x}")
+            _old.setdefault("conditions", [(_old["feature"], _old["value"])]).append((_site["feature"], _site["value"]))
+            continue
+        if "cases" not in _old:
+            _old["cases"] = [(_old["value"], _old["code"])]
+        _old["cases"].append((_site["value"], _site["code"]))
+        _old["code"] = " ".join(f"if (rt_nick_option({_old['feature']}u) == {v}u) {{ {c} }}" for v, c in _old["cases"])
+        _old["value"] = -1
 SITES_SEEN = set()  # the addresses of callsites.py SITES that a translation checked
 
 REG32 = ["eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"]
@@ -159,6 +180,9 @@ class FunctionWriter:
         for a in INSNS:
             if a in f.insns:
                 need_label |= {int(x, 16) for x in re.findall(r"L_([0-9a-f]+)", INSNS[a][1])}
+        for a, site in NICKS.items():
+            if a in f.insns:
+                need_label |= {int(x, 16) for x in re.findall(r"L_([0-9a-f]+)", site["code"])}
         for a in GUARDS:
             if a in f.insns:   # the exits of the crash guards
                 need_label |= {int(x, 16) for x in re.findall(r"L_([0-9a-f]+)", GUARDS[a][2])}
@@ -177,10 +201,24 @@ class FunctionWriter:
             try:
                 if a in GUARDS:
                     self.guard(insn)
+                nick = NICKS.get(a)
+                if nick:
+                    if bytes(insn.bytes).hex() != nick["bytes"] or text != nick["original"]:
+                        raise SystemExit(f"Nick signature mismatch at {a:#x}")
+                    value = nick["value"]
+                    test = f"rt_nick_option({nick['feature']}u)"
+                    test += " != 0" if value < 0 else f" == {value}u"
+                    if "conditions" in nick:
+                        test = " || ".join(f"rt_nick_option({feature}u) == {value}u" for feature, value in nick["conditions"])
+                    self.e(f"if ({test}) {{ {nick['code']} }} else {{")
                 if a in INSNS:
                     falls = self.replace_insn(insn)
                 else:
                     falls = self.insn(insn)
+                if nick:
+                    self.e("}")
+                    NICK_SEEN.add(a)
+
                 self.handled += 1
                 if a in GUARDS:
                     GUARDS_SEEN.add(a)      # only when the guarded instruction is translated too

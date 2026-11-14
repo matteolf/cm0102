@@ -24,6 +24,10 @@ extern Cpu cpu;
 extern Fpu fpu;
 extern uint8_t *g_mem;
 uint32_t rt_starter_option(uint32_t feature);
+uint32_t rt_nick_option(uint32_t feature);
+uint32_t rt_nick_speed(void);
+uint32_t rt_nick_bid_table(void);
+void rt_nick_human_progress(void);
 uint32_t rt_squad_three_enabled(void);
 uint32_t rt_squad_three_weights(uint32_t original);
 

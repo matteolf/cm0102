@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.6 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.7 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.06 r4")
+set(CM0102_DISPLAY_VERSION "2.07 preview 1")
 
 find_package(SDL2 REQUIRED)
 
@@ -132,6 +132,11 @@ if(NOT WIN32)
         src/recomp_rt/host/posix.c)
     target_include_directories(options_test PRIVATE src/recomp_rt/win)
     add_test(NAME options COMMAND options_test)
+    add_executable(nicks_test tests/options/test_nicks.c src/recomp_rt/win/options.c
+        src/recomp_rt/win/starter_settings.c src/recomp_rt/win/prestige_interest.c src/recomp_rt/win/nicks_runtime.c
+        src/recomp_rt/host/posix.c)
+    target_include_directories(nicks_test PRIVATE src/recomp_rt/win)
+    add_test(NAME nicks_options COMMAND nicks_test)
     add_executable(expanded_scouts_test tests/training/test_expanded_scouts.c src/recomp_rt/win/scout_slots.c src/recomp_rt/win/scout_assignments.c)
     target_include_directories(expanded_scouts_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME expanded_scouts COMMAND expanded_scouts_test)
@@ -705,7 +710,7 @@ if(EXISTS "${CM0102_EXE}")
             --exe "${CM0102_EXE}" --out "${RECOMP_OUT}"
             --functions "${CMAKE_SOURCE_DIR}/tools/recomp/functions.txt" --all --entries 0x947a13
             --shards ${RECOMP_SHARDS} ${RECOMP_RUNTIME_ARGS} --stamp "${RECOMP_OUT}/recomp.stamp"
-        DEPENDS ${RECOMP_TOOL} "${CMAKE_SOURCE_DIR}/tools/recomp/functions.txt" ${RECOMP_WIN}
+        DEPENDS ${RECOMP_TOOL} "${CMAKE_SOURCE_DIR}/tools/recomp/nicks_sites.json" "${CMAKE_SOURCE_DIR}/tools/recomp/functions.txt" ${RECOMP_WIN}
             "${CMAKE_SOURCE_DIR}/src/recomp_rt/rt.c" "${CMAKE_SOURCE_DIR}/src/recomp_rt/heap.c"
         COMMENT "Recompiling cm0102.exe to C"
         VERBATIM)

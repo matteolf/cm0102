@@ -36,7 +36,7 @@ from pe import Image  # noqa: E402
 from roster_sites import check as check_roster_sites  # noqa: E402
 from callsites import CALL_SITES, SITES  # noqa: E402
 import callbacks  # noqa: E402
-from translate import GUARDS_SEEN, PATCHED, SITES_SEEN, FunctionWriter  # noqa: E402
+from translate import GUARDS_SEEN, PATCHED, SITES_SEEN, NICKS, NICK_SEEN, FunctionWriter  # noqa: E402
 from crashguards import GUARDS  # noqa: E402
 from widescreen import INSNS, PATCHES, TRUE_WIDTH  # noqa: E402
 
@@ -321,6 +321,9 @@ def main(argv):
     files.append(os.path.join(gen, "table.c"))
     t_translate += time.time() - t0
     if args.all:
+        lost = sorted(set(NICKS) - NICK_SEEN)
+        if lost:
+            raise SystemExit("nicks.py: no translated instruction at " + ", ".join("%#x" % a for a in lost))
         lost = sorted((set(PATCHES) | set(INSNS) | TRUE_WIDTH) - PATCHED)
         if lost:
             raise SystemExit("widescreen.py: no translated instruction at " + ", ".join("%#x" % a for a in lost))

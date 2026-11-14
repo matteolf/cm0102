@@ -1,0 +1,1172 @@
+[
+  {
+    "address": 8015030,
+    "original": "jg 0x7a4d06",
+    "bytes": "7f4e",
+    "patched": "7f00",
+    "code": "if (!cc_le(F)) goto L_7a4cb8;",
+    "feature": 0,
+    "value": 1,
+    "source": "AllowFutureTransfersToBeFarOut.patch"
+  },
+  {
+    "address": 4675812,
+    "original": "jne 0x47590d",
+    "bytes": "7527",
+    "patched": "7500",
+    "code": "if (!cc_e(F)) goto L_4758e6;",
+    "feature": 1,
+    "value": 1,
+    "source": "AllowLoansToPlayInEurope.patch"
+  },
+  {
+    "address": 8950689,
+    "original": "je 0x8893b9",
+    "bytes": "7416",
+    "patched": "eb16",
+    "code": "goto L_8893b9;",
+    "feature": 2,
+    "value": 1,
+    "source": "AllowNonEULoans.patch"
+  },
+  {
+    "address": 9231445,
+    "original": "mov eax, 1",
+    "bytes": "b801000000",
+    "patched": "b800000000",
+    "code": "eax = 0x0u;",
+    "feature": 3,
+    "value": 1,
+    "source": "DontRejectOffersV2.patch"
+  },
+  {
+    "address": 8866458,
+    "original": "jl 0x874ab9",
+    "bytes": "7c1d",
+    "patched": "eb1d",
+    "code": "goto L_874ab9;",
+    "feature": 4,
+    "value": 1,
+    "source": "Human Manager Attributes.patch"
+  },
+  {
+    "address": 8866466,
+    "original": "jge 0x874ab9",
+    "bytes": "7d15",
+    "patched": "eb15",
+    "code": "goto L_874ab9;",
+    "feature": 4,
+    "value": 1,
+    "source": "Human Manager Attributes.patch"
+  },
+  {
+    "address": 8866493,
+    "original": "je 0x874adc",
+    "bytes": "741d",
+    "patched": "9090",
+    "code": "",
+    "feature": 4,
+    "value": 1,
+    "source": "Human Manager Attributes.patch"
+  },
+  {
+    "address": 8866506,
+    "original": "je 0x874adc",
+    "bytes": "7410",
+    "patched": "9090",
+    "code": "",
+    "feature": 4,
+    "value": 1,
+    "source": "Human Manager Attributes.patch"
+  },
+  {
+    "address": 8866510,
+    "original": "jl 0x874adc",
+    "bytes": "7c0c",
+    "patched": "9090",
+    "code": "",
+    "feature": 4,
+    "value": 1,
+    "source": "Human Manager Attributes.patch"
+  },
+  {
+    "address": 8866819,
+    "original": "jge 0x874c0d",
+    "bytes": "7d08",
+    "patched": "9090",
+    "code": "",
+    "feature": 4,
+    "value": 1,
+    "source": "Human Manager Attributes.patch"
+  },
+  {
+    "address": 8889968,
+    "original": "jl 0x87ccf2",
+    "bytes": "0f8c7c260000",
+    "patched": "909090909090",
+    "code": "",
+    "feature": 4,
+    "value": 1,
+    "source": "Human Manager Attributes.patch"
+  },
+  {
+    "address": 8904231,
+    "original": "jge 0x885719",
+    "bytes": "0f8dec780000",
+    "patched": "909090909090",
+    "code": "",
+    "feature": 4,
+    "value": 1,
+    "source": "Human Manager Attributes.patch"
+  },
+  {
+    "address": 8127137,
+    "original": "jne 0x7c0cd6",
+    "bytes": "0f852f0a0000",
+    "patched": "e9300a000090",
+    "code": "goto L_7c0cd6;",
+    "feature": 5,
+    "value": 1,
+    "source": "IgnorePlayerHistoriesOnLoad.patch"
+  },
+  {
+    "address": 5393897,
+    "original": "mov dword ptr [esp + 0x2c], 0x3f847ae1",
+    "bytes": "c744242ce17a843f",
+    "patched": "c744242c6666a63f",
+    "code": "ad = (uint32_t)(esp + 0x2cu); W32(ad, 0x3fa66666u);",
+    "feature": 6,
+    "value": 1,
+    "source": "IncreasePregensMultiplierTo1.30.patch"
+  },
+  {
+    "address": 5393897,
+    "original": "mov dword ptr [esp + 0x2c], 0x3f847ae1",
+    "bytes": "c744242ce17a843f",
+    "patched": "c744242c0000c03f",
+    "code": "ad = (uint32_t)(esp + 0x2cu); W32(ad, 0x3fc00000u);",
+    "feature": 6,
+    "value": 2,
+    "source": "IncreasePregensMultiplierTo1.50.patch"
+  },
+  {
+    "address": 5393897,
+    "original": "mov dword ptr [esp + 0x2c], 0x3f847ae1",
+    "bytes": "c744242ce17a843f",
+    "patched": "c744242c3333f33f",
+    "code": "ad = (uint32_t)(esp + 0x2cu); W32(ad, 0x3ff33333u);",
+    "feature": 6,
+    "value": 3,
+    "source": "IncreasePregensMultiplierTo1.90.patch"
+  },
+  {
+    "address": 6724759,
+    "original": "jle 0x669de7",
+    "bytes": "0f8e4a010000",
+    "patched": "eb0990909090",
+    "code": "goto L_669ca2;",
+    "feature": 7,
+    "value": 1,
+    "source": "NicksFitnessPatchV3.patch"
+  },
+  {
+    "address": 9117928,
+    "original": "jne 0x8b2165",
+    "bytes": "757b",
+    "patched": "eb7b",
+    "code": "goto L_8b2165;",
+    "feature": 8,
+    "value": 1,
+    "source": "No Complaining About Training New Positions.patch"
+  },
+  {
+    "address": 9484936,
+    "original": "mov byte ptr [edx + 2], 4",
+    "bytes": "c6420204",
+    "patched": "c6420103",
+    "code": "ad = (uint32_t)(edx + 0x1u); W8(ad, 0x3u);",
+    "feature": 9,
+    "value": 1,
+    "source": "No MLS Foreign Restrictions.patch"
+  },
+  {
+    "address": 9484872,
+    "original": "mov byte ptr [esi + 0x13], 4",
+    "bytes": "c6461304",
+    "patched": "c6461332",
+    "code": "ad = (uint32_t)(esi + 0x13u); W8(ad, 0x32u);",
+    "feature": 9,
+    "value": 1,
+    "source": "No MLS Foreign Restrictions.patch"
+  },
+  {
+    "address": 8016768,
+    "original": "sub esp, 0x4e0",
+    "bytes": "81ece0040000",
+    "patched": "c20400909090",
+    "code": "esp += 8; SYNC(); return;",
+    "feature": 10,
+    "value": 1,
+    "source": "NoMoreRetirements.patch"
+  },
+  {
+    "address": 8021039,
+    "original": "cmp al, 4",
+    "bytes": "3c04",
+    "patched": "3c05",
+    "code": "t0 = (eax & 0xffu); t1 = 0x5u; t2 = ((t0 - t1 - 0) & 0xffu); SETF(K_SUB | SZ1, t0, t1, t2, 0);",
+    "feature": 10,
+    "value": 1,
+    "source": "NoMoreRetirements.patch"
+  },
+  {
+    "address": 8029456,
+    "original": "sub esp, 0x200",
+    "bytes": "81ec00020000",
+    "patched": "c20400909090",
+    "code": "esp += 8; SYNC(); return;",
+    "feature": 10,
+    "value": 1,
+    "source": "NoMoreRetirements.patch"
+  },
+  {
+    "address": 8025140,
+    "original": "push 5",
+    "bytes": "6a05",
+    "patched": "6a0a",
+    "code": "t0 = 0xau; esp -= 4; W32(esp, t0);",
+    "feature": 11,
+    "value": 1,
+    "source": "raise_retirement_of_employed_managers.patch"
+  },
+  {
+    "address": 8025150,
+    "original": "add al, 0x3d",
+    "bytes": "043d",
+    "patched": "0441",
+    "code": "t0 = (eax & 0xffu); t1 = 0x41u; t2 = ((t0 + t1 + 0) & 0xffu); SETF(K_ADD | SZ1, t0, t1, t2, 0); eax = (eax & 0xffffff00u) | ((t2) & 0xffu);",
+    "feature": 11,
+    "value": 1,
+    "source": "raise_retirement_of_employed_managers.patch"
+  },
+  {
+    "address": 8025087,
+    "original": "add al, 0x37",
+    "bytes": "0437",
+    "patched": "0441",
+    "code": "t0 = (eax & 0xffu); t1 = 0x41u; t2 = ((t0 + t1 + 0) & 0xffu); SETF(K_ADD | SZ1, t0, t1, t2, 0); eax = (eax & 0xffffff00u) | ((t2) & 0xffu);",
+    "feature": 12,
+    "value": 1,
+    "source": "raise_retirement_of_unemployed_managers.patch"
+  },
+  {
+    "address": 5677473,
+    "original": "push 0x15",
+    "bytes": "6a15",
+    "patched": "6a02",
+    "code": "t0 = 0x2u; esp -= 4; W32(esp, t0);",
+    "feature": 13,
+    "value": 1,
+    "source": "ReduceFAAppealTime.patch"
+  },
+  {
+    "address": 5677526,
+    "original": "push 0x15",
+    "bytes": "6a15",
+    "patched": "6a02",
+    "code": "t0 = 0x2u; esp -= 4; W32(esp, t0);",
+    "feature": 13,
+    "value": 1,
+    "source": "ReduceFAAppealTime.patch"
+  },
+  {
+    "address": 5677579,
+    "original": "push 0x15",
+    "bytes": "6a15",
+    "patched": "6a02",
+    "code": "t0 = 0x2u; esp -= 4; W32(esp, t0);",
+    "feature": 13,
+    "value": 1,
+    "source": "ReduceFAAppealTime.patch"
+  },
+  {
+    "address": 5741667,
+    "original": "mov byte ptr [edx + 5], 3",
+    "bytes": "c6420503",
+    "patched": "c6420103",
+    "code": "ad = (uint32_t)(edx + 0x1u); W8(ad, 0x3u);",
+    "feature": 14,
+    "value": 1,
+    "source": "RemoveEnglandForeignPlayerRestrictions.patch"
+  },
+  {
+    "address": 4574425,
+    "original": "neg eax",
+    "bytes": "f7d8",
+    "patched": "31c0",
+    "code": "t0 = eax; t1 = eax; t2 = t0 ^ t1; SETF(K_RES | SZ4, 0, 0, t2, 0); eax = t2;",
+    "feature": 15,
+    "value": 1,
+    "source": "RemoveEUOnlyLoanRestriction.patch"
+  },
+  {
+    "address": 4738035,
+    "original": "je 0x484c10",
+    "bytes": "741b",
+    "patched": "eb1b",
+    "code": "goto L_484c10;",
+    "feature": 15,
+    "value": 1,
+    "source": "RemoveEUOnlyLoanRestriction.patch"
+  },
+  {
+    "address": 8950689,
+    "original": "je 0x8893b9",
+    "bytes": "7416",
+    "patched": "eb16",
+    "code": "goto L_8893b9;",
+    "feature": 15,
+    "value": 1,
+    "source": "RemoveEUOnlyLoanRestriction.patch"
+  },
+  {
+    "address": 7496614,
+    "original": "je 0x7263db",
+    "bytes": "7433",
+    "patched": "eb33",
+    "code": "goto L_7263db;",
+    "feature": 15,
+    "value": 1,
+    "source": "RemoveEUOnlyLoanRestriction.patch"
+  },
+  {
+    "address": 5741756,
+    "original": "jge 0x579cf6",
+    "bytes": "7d38",
+    "patched": "9090",
+    "code": "",
+    "feature": 16,
+    "value": 1,
+    "source": "Remove4MonthLoanLimit.patch"
+  },
+  {
+    "address": 5741746,
+    "original": "jle 0x579cf6",
+    "bytes": "7e42",
+    "patched": "9090",
+    "code": "",
+    "feature": 16,
+    "value": 1,
+    "source": "Remove4MonthLoanLimit.patch"
+  },
+  {
+    "address": 8349056,
+    "original": "jge 0x7f65aa",
+    "bytes": "7d28",
+    "patched": "7d00",
+    "code": "if (!cc_l(F)) goto L_7f6582;",
+    "feature": 16,
+    "value": 1,
+    "source": "Remove4MonthLoanLimit.patch"
+  },
+  {
+    "address": 5494774,
+    "original": "je 0x53d8f5",
+    "bytes": "0f84f9000000",
+    "patched": "e9fa00000090",
+    "code": "goto L_53d8f5;",
+    "feature": 17,
+    "value": 1,
+    "source": "RemoveBasqueRestrictions.patch"
+  },
+  {
+    "address": 4589167,
+    "original": "call 0x600c90",
+    "bytes": "e81c061a00",
+    "patched": "b801000000",
+    "code": "eax = 0x1u;",
+    "feature": 18,
+    "value": 1,
+    "source": "SeeAnyTeamsFinancesV2.patch"
+  },
+  {
+    "address": 4589802,
+    "original": "call 0x600c90",
+    "bytes": "e8a1031a00",
+    "patched": "b801000000",
+    "code": "eax = 0x1u;",
+    "feature": 18,
+    "value": 1,
+    "source": "SeeAnyTeamsFinancesV2.patch"
+  },
+  {
+    "address": 5518884,
+    "original": "je 0x543647",
+    "bytes": "7421",
+    "patched": "9090",
+    "code": "",
+    "feature": 19,
+    "value": 1,
+    "source": "Uncap20s.patch"
+  },
+  {
+    "address": 5522263,
+    "original": "je 0x544370",
+    "bytes": "7417",
+    "patched": "9090",
+    "code": "",
+    "feature": 19,
+    "value": 1,
+    "source": "Uncap20s.patch"
+  },
+  {
+    "address": 5522401,
+    "original": "je 0x5443fa",
+    "bytes": "7417",
+    "patched": "9090",
+    "code": "",
+    "feature": 19,
+    "value": 1,
+    "source": "Uncap20s.patch"
+  },
+  {
+    "address": 5522545,
+    "original": "je 0x54448a",
+    "bytes": "7417",
+    "patched": "9090",
+    "code": "",
+    "feature": 19,
+    "value": 1,
+    "source": "Uncap20s.patch"
+  },
+  {
+    "address": 8421500,
+    "original": "jg 0x808094",
+    "bytes": "7f16",
+    "patched": "9090",
+    "code": "",
+    "feature": 19,
+    "value": 1,
+    "source": "Uncap20s.patch"
+  },
+  {
+    "address": 7264825,
+    "original": "jge 0x6eda66",
+    "bytes": "7d2b",
+    "patched": "7d1c",
+    "code": "if (!cc_l(F)) goto L_6eda57;",
+    "feature": 20,
+    "value": 1,
+    "source": "UnlockYourCreativity.patch"
+  },
+  {
+    "address": 8761430,
+    "original": "mov byte ptr [esp + 0x1b], 0x19",
+    "bytes": "c644241b19",
+    "patched": "c644241b1e",
+    "code": "ad = (uint32_t)(esp + 0x1bu); W8(ad, 0x1eu);",
+    "feature": 21,
+    "value": 1,
+    "source": "Xeno Register 30 Players for Euro Comps.patch"
+  },
+  {
+    "address": 8761530,
+    "original": "mov byte ptr [esp + 0xf], 0x19",
+    "bytes": "c644240f19",
+    "patched": "c644240f1e",
+    "code": "ad = (uint32_t)(esp + 0xfu); W8(ad, 0x1eu);",
+    "feature": 21,
+    "value": 1,
+    "source": "Xeno Register 30 Players for Euro Comps.patch"
+  },
+  {
+    "address": 5115673,
+    "original": "je 0x4e0ff9",
+    "bytes": "0f84da000000",
+    "patched": "909090909090",
+    "code": "",
+    "feature": 22,
+    "value": 1,
+    "source": "PlayersAlwaysAskForWageTheyWant.patch"
+  },
+  {
+    "address": 5115694,
+    "original": "jne 0x4e0fa9",
+    "bytes": "7579",
+    "patched": "9090",
+    "code": "",
+    "feature": 22,
+    "value": 1,
+    "source": "PlayersAlwaysAskForWageTheyWant.patch"
+  },
+  {
+    "address": 5115703,
+    "original": "jge 0x4e0fa9",
+    "bytes": "7d70",
+    "patched": "9090",
+    "code": "",
+    "feature": 22,
+    "value": 1,
+    "source": "PlayersAlwaysAskForWageTheyWant.patch"
+  },
+  {
+    "address": 5115714,
+    "original": "je 0x4e0fa9",
+    "bytes": "7465",
+    "patched": "9090",
+    "code": "",
+    "feature": 22,
+    "value": 1,
+    "source": "PlayersAlwaysAskForWageTheyWant.patch"
+  },
+  {
+    "address": 7016496,
+    "original": "jne 0x6b1063",
+    "bytes": "7531",
+    "patched": "eb31",
+    "code": "goto L_6b1063;",
+    "feature": 23,
+    "value": 1,
+    "source": "AllAvailableJobsInOnePlace.patch"
+  },
+  {
+    "address": 5869828,
+    "original": "mov byte ptr [esp + 0x50], 1",
+    "bytes": "c644245001",
+    "patched": "9090909090",
+    "code": "NICK_NoTransferFundCountryBiasV2_599104: goto NICK_NoTransferFundCountryBiasV2_599105; NICK_NoTransferFundCountryBiasV2_599105: goto NICK_NoTransferFundCountryBiasV2_599106; NICK_NoTransferFundCountryBiasV2_599106: goto NICK_NoTransferFundCountryBiasV2_599107; NICK_NoTransferFundCountryBiasV2_599107: goto NICK_NoTransferFundCountryBiasV2_599108; NICK_NoTransferFundCountryBiasV2_599108: goto L_599109;",
+    "feature": 24,
+    "value": 1,
+    "source": "NoTransferFundCountryBiasV2.patch"
+  },
+  {
+    "address": 5869849,
+    "original": "je 0x59916b",
+    "bytes": "7450",
+    "patched": "9090",
+    "code": "NICK_NoTransferFundCountryBiasV2_599119: goto NICK_NoTransferFundCountryBiasV2_59911a; NICK_NoTransferFundCountryBiasV2_59911a: goto L_59911b;",
+    "feature": 24,
+    "value": 1,
+    "source": "NoTransferFundCountryBiasV2.patch"
+  },
+  {
+    "address": 5870583,
+    "original": "test edi, edi",
+    "bytes": "85ff",
+    "patched": "e9ac",
+    "code": "NICK_NoTransferFundCountryBiasV2_5993f7: goto L_5994a8;",
+    "feature": 24,
+    "value": 1,
+    "source": "NoTransferFundCountryBiasV2.patch"
+  },
+  {
+    "address": 5870585,
+    "original": "jl 0x5994a8",
+    "bytes": "0f8ca9000000",
+    "patched": "000000909090",
+    "code": "NICK_NoTransferFundCountryBiasV2_5993f9: ad = (uint32_t)(eax); t0 = R8(ad); t1 = (eax & 0xffu); t2 = ((t0 + t1 + 0) & 0xffu); SETF(K_ADD | SZ1, t0, t1, t2, 0); W8(ad, t2); goto NICK_NoTransferFundCountryBiasV2_5993fb; NICK_NoTransferFundCountryBiasV2_5993fb: ad = (uint32_t)(eax + 0xc7f9090u); t0 = R8(ad); t1 = (edx & 0xffu); t2 = ((t0 + t1 + 0) & 0xffu); SETF(K_ADD | SZ1, t0, t1, t2, 0); W8(ad, t2); goto L_599401;",
+    "feature": 24,
+    "value": 1,
+    "source": "NoTransferFundCountryBiasV2.patch"
+  },
+  {
+    "address": 5870383,
+    "original": "je 0x599461",
+    "bytes": "0f842c010000",
+    "patched": "909090909090",
+    "code": "NICK_NoTransferFundCountryBiasV2_59932f: goto NICK_NoTransferFundCountryBiasV2_599330; NICK_NoTransferFundCountryBiasV2_599330: goto NICK_NoTransferFundCountryBiasV2_599331; NICK_NoTransferFundCountryBiasV2_599331: goto NICK_NoTransferFundCountryBiasV2_599332; NICK_NoTransferFundCountryBiasV2_599332: goto NICK_NoTransferFundCountryBiasV2_599333; NICK_NoTransferFundCountryBiasV2_599333: goto NICK_NoTransferFundCountryBiasV2_599334; NICK_NoTransferFundCountryBiasV2_599334: goto L_599335;",
+    "feature": 24,
+    "value": 1,
+    "source": "NoTransferFundCountryBiasV2.patch"
+  },
+  {
+    "address": 6081852,
+    "original": "je 0x5cd0b3",
+    "bytes": "0f8471030000",
+    "patched": "",
+    "code": "goto L_5cd0b3;",
+    "feature": 25,
+    "value": 1,
+    "source": "Patcher.cs"
+  },
+  {
+    "address": 4569132,
+    "original": "jne 0x45b89f",
+    "bytes": "7571",
+    "patched": "",
+    "code": "",
+    "feature": 26,
+    "value": 1,
+    "source": "Patcher.cs"
+  },
+  {
+    "address": 9728717,
+    "original": "push 0x2710",
+    "bytes": "6810270000",
+    "patched": "",
+    "code": "esp -= 4; W32(esp, rt_nick_speed());",
+    "feature": 27,
+    "value": -1,
+    "source": "Patcher.cs:SpeedHack"
+  },
+  {
+    "address": 8791682,
+    "original": "add esp, 0x264",
+    "bytes": "81c464020000",
+    "patched": "",
+    "code": "t0 = R32(esp + 0x20u); t1 = R32(t0 + 8u); W32(t0 + 8u, (uint32_t)((int32_t)t1 >> 1)); esp += 0x264u;",
+    "feature": 28,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9238380,
+    "original": "mov byte ptr [esi + 5], dl",
+    "bytes": "885605",
+    "patched": "",
+    "code": "W8(edi + 1u, 3u); edi = R32(esp); esp += 4; esi = R32(esp); esp += 4; goto L_8cf771;",
+    "feature": 29,
+    "value": -1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9238364,
+    "original": "je 0x8cf777",
+    "bytes": "7419",
+    "patched": "",
+    "code": "",
+    "feature": 29,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9340283,
+    "original": "mov al, byte ptr [edi + 0x13]",
+    "bytes": "8a4713",
+    "patched": "",
+    "code": "W8(edi + 0x13u, 50u); eax = (eax & 0xffffff00u) | 50u;",
+    "feature": 29,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9355960,
+    "original": "lea edx, [esp + 0xa8]",
+    "bytes": "8d9424a8000000",
+    "patched": "",
+    "code": "edx = rt_nick_bid_table();",
+    "feature": 30,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9355967,
+    "original": "push 0xa",
+    "bytes": "6a0a",
+    "patched": "",
+    "code": "esp -= 4; W32(esp,13u);",
+    "feature": 30,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9356095,
+    "original": "cmp si, 0xa",
+    "bytes": "6683fe0a",
+    "patched": "",
+    "code": "t0 = esi & 0xffffu; t1 = 13u; t2 = (t0 - t1) & 0xffffu; SETF(K_SUB | SZ2,t0,t1,t2,0);",
+    "feature": 30,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9401712,
+    "original": "cmp di, bx",
+    "bytes": "663bfb",
+    "patched": "",
+    "code": "goto L_8f7579;",
+    "feature": 30,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9401723,
+    "original": "lea ecx, [esp + 0x54]",
+    "bytes": "8d4c2454",
+    "patched": "",
+    "code": "ecx = rt_nick_bid_table();",
+    "feature": 30,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9401727,
+    "original": "push 0xa",
+    "bytes": "6a0a",
+    "patched": "",
+    "code": "esp -= 4; W32(esp,13u);",
+    "feature": 30,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 9401856,
+    "original": "cmp si, 0xa",
+    "bytes": "6683fe0a",
+    "patched": "",
+    "code": "t0 = esi & 0xffffu; t1 = 13u; t2 = (t0 - t1) & 0xffffu; SETF(K_SUB | SZ2,t0,t1,t2,0);",
+    "feature": 30,
+    "value": 1,
+    "source": "MiscPatches.zip, hand port"
+  },
+  {
+    "address": 6941238,
+    "original": "je 0x69ea71",
+    "bytes": "7439",
+    "patched": "eb39",
+    "code": "goto L_69ea71;",
+    "feature": 32,
+    "value": 1,
+    "source": "Patcher.cs:jobsabroadboost"
+  },
+  {
+    "address": 6935317,
+    "original": "jle 0x69d33e",
+    "bytes": "7e27",
+    "patched": "eb27",
+    "code": "goto L_69d33e;",
+    "feature": 32,
+    "value": 1,
+    "source": "Patcher.cs:jobsabroadboost"
+  },
+  {
+    "address": 6936165,
+    "original": "jle 0x69d6a8",
+    "bytes": "7e41",
+    "patched": "eb41",
+    "code": "goto L_69d6a8;",
+    "feature": 32,
+    "value": 1,
+    "source": "Patcher.cs:jobsabroadboost"
+  },
+  {
+    "address": 6936292,
+    "original": "jge 0x69d751",
+    "bytes": "7d6b",
+    "patched": "eb6b",
+    "code": "goto L_69d751;",
+    "feature": 32,
+    "value": 1,
+    "source": "Patcher.cs:jobsabroadboost"
+  },
+  {
+    "address": 6941310,
+    "original": "je 0x69eabf",
+    "bytes": "743f",
+    "patched": "eb3f",
+    "code": "goto L_69eabf;",
+    "feature": 32,
+    "value": 1,
+    "source": "Patcher.cs:jobsabroadboost"
+  },
+  {
+    "address": 8049085,
+    "original": "cmp bl, 0x32",
+    "bytes": "80fb32",
+    "patched": "80fb2d",
+    "code": "t0 = (ebx & 0xffu); t1 = 0x2du; t2 = ((t0 - t1 - 0) & 0xffu); SETF(K_SUB | SZ1, t0, t1, t2, 0);",
+    "feature": 33,
+    "value": 1,
+    "source": "Patcher.cs:regenfixes"
+  },
+  {
+    "address": 8044203,
+    "original": "jge 0x7ac3dd",
+    "bytes": "0f8d2c050000",
+    "patched": "e92d05000090",
+    "code": "goto L_7ac3dd;",
+    "feature": 33,
+    "value": 1,
+    "source": "Patcher.cs:regenfixes"
+  },
+  {
+    "address": 8048776,
+    "original": "jne 0x7ad0b5",
+    "bytes": "752b",
+    "patched": "7500",
+    "code": "if (!cc_e(F)) goto L_7ad08a;",
+    "feature": 33,
+    "value": 1,
+    "source": "Patcher.cs:regenfixes"
+  },
+  {
+    "address": 8048783,
+    "original": "je 0x7ad0b5",
+    "bytes": "7424",
+    "patched": "7400",
+    "code": "if (cc_e(F)) goto L_7ad091;",
+    "feature": 33,
+    "value": 1,
+    "source": "Patcher.cs:regenfixes"
+  },
+  {
+    "address": 9021061,
+    "original": "push 1",
+    "bytes": "6a01",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9021063,
+    "original": "push 1",
+    "bytes": "6a01",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9021093,
+    "original": "push 2",
+    "bytes": "6a02",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029312,
+    "original": "push 2",
+    "bytes": "6a02",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029314,
+    "original": "push 0x15",
+    "bytes": "6a15",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029322,
+    "original": "push 1",
+    "bytes": "6a01",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029327,
+    "original": "push 0x30",
+    "bytes": "6a30",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029365,
+    "original": "push 1",
+    "bytes": "6a01",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029370,
+    "original": "push 0x30",
+    "bytes": "6a30",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029374,
+    "original": "push 1",
+    "bytes": "6a01",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029470,
+    "original": "push 3",
+    "bytes": "6a03",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029472,
+    "original": "push 0x15",
+    "bytes": "6a15",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029480,
+    "original": "push 1",
+    "bytes": "6a01",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9029485,
+    "original": "push 0x30",
+    "bytes": "6a30",
+    "patched": "6a00",
+    "code": "t0 = 0x0u; esp -= 4; W32(esp, t0);",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9021107,
+    "original": "je 0x89a716",
+    "bytes": "7461",
+    "patched": "eb61",
+    "code": "goto L_89a716;",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9021503,
+    "original": "je 0x89a8a2",
+    "bytes": "7461",
+    "patched": "eb61",
+    "code": "goto L_89a8a2;",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 9022425,
+    "original": "je 0x89ac99",
+    "bytes": "0f84ba000000",
+    "patched": "e9bb00000090",
+    "code": "goto L_89ac99;",
+    "feature": 34,
+    "value": 1,
+    "source": "Patcher.cs:restricttactics"
+  },
+  {
+    "address": 7036119,
+    "original": "ret",
+    "bytes": "c3",
+    "patched": "",
+    "code": "rt_nick_human_progress(); esp += 4; SYNC(); return;",
+    "feature": 35,
+    "value": 1,
+    "source": "Patcher.cs:makeyourpotential200"
+  },
+  {
+    "address": 5867235,
+    "original": "mov ebx, dword ptr [esi]",
+    "bytes": "8b1e",
+    "patched": "",
+    "code": "if ((int32_t)R32(esi) <= (int32_t)0xa697d100u) W32(esi,2000000000u); ebx = R32(esi);",
+    "feature": 36,
+    "value": 1,
+    "source": "EnsureCashDoesNotResetToZero.patch"
+  },
+  {
+    "address": 7448068,
+    "original": "jne 0x71a71f",
+    "bytes": "0f8515010000",
+    "patched": "",
+    "code": "if (!cc_e(F)) { t0 = eax & 0xffffu; t1 = 0x1f58u; t2 = (t0-t1) & 0xffffu; SETF(K_SUB | SZ2,t0,t1,t2,0); if (!cc_e(F)) goto L_71a71f; }",
+    "feature": 37,
+    "value": 1,
+    "source": "PauseOnMinorInjury.patch"
+  },
+  {
+    "address": 7787696,
+    "original": "mov byte ptr [edx], 0x17",
+    "bytes": "c60217",
+    "patched": "",
+    "code": "W8(edx,26u);",
+    "feature": 38,
+    "value": 1,
+    "source": "Xeno National Squad Increase.patch; original third branch already 26"
+  },
+  {
+    "address": 7787699,
+    "original": "mov byte ptr [ecx], 0x17",
+    "bytes": "c60117",
+    "patched": "",
+    "code": "W8(ecx,26u);",
+    "feature": 38,
+    "value": 1,
+    "source": "Xeno National Squad Increase.patch; original third branch already 26"
+  },
+  {
+    "address": 7787727,
+    "original": "mov byte ptr [edx], 0x18",
+    "bytes": "c60218",
+    "patched": "",
+    "code": "W8(edx,26u);",
+    "feature": 38,
+    "value": 1,
+    "source": "Xeno National Squad Increase.patch; original third branch already 26"
+  },
+  {
+    "address": 7787730,
+    "original": "mov byte ptr [ecx], 0x16",
+    "bytes": "c60116",
+    "patched": "",
+    "code": "W8(ecx,24u);",
+    "feature": 38,
+    "value": 1,
+    "source": "Xeno National Squad Increase.patch; original third branch already 26"
+  },
+  {
+    "address": 7787746,
+    "original": "mov byte ptr [ecx], 0x16",
+    "bytes": "c60116",
+    "patched": "",
+    "code": "W8(ecx,26u);",
+    "feature": 38,
+    "value": 1,
+    "source": "Xeno National Squad Increase.patch; original third branch already 26"
+  },
+  {
+    "address": 5742168,
+    "original": "cmp byte ptr [ecx + eax], 5",
+    "bytes": "803c0105",
+    "patched": "803c0109",
+    "code": "ad = (uint32_t)(ecx + eax); t0 = R8(ad); t1 = 0x9u; t2 = ((t0 - t1 - 0) & 0xffu); SETF(K_SUB | SZ1, t0, t1, t2, 0);",
+    "feature": 41,
+    "value": 1,
+    "source": "IncreaseLoans.patch; numerical rules"
+  },
+  {
+    "address": 5742358,
+    "original": "cmp al, 1",
+    "bytes": "3c01",
+    "patched": "3c08",
+    "code": "t0 = (eax & 0xffu); t1 = 0x8u; t2 = ((t0 - t1 - 0) & 0xffu); SETF(K_SUB | SZ1, t0, t1, t2, 0);",
+    "feature": 41,
+    "value": 1,
+    "source": "IncreaseLoans.patch; numerical rules"
+  },
+  {
+    "address": 8349056,
+    "original": "jge 0x7f65aa",
+    "bytes": "7d28",
+    "patched": "7d00",
+    "code": "if (!cc_l(F)) goto L_7f6582;",
+    "feature": 41,
+    "value": 1,
+    "source": "IncreaseLoans.patch; numerical rules"
+  },
+  {
+    "address": 6538218,
+    "original": "cmp byte ptr [eax + edx], 5",
+    "bytes": "803c1005",
+    "patched": "803c1009",
+    "code": "ad = (uint32_t)(eax + edx); t0 = R8(ad); t1 = 0x9u; t2 = ((t0 - t1 - 0) & 0xffu); SETF(K_SUB | SZ1, t0, t1, t2, 0);",
+    "feature": 41,
+    "value": 1,
+    "source": "IncreaseLoans.patch; numerical rules"
+  },
+  {
+    "address": 6538570,
+    "original": "jne 0x63c5d1",
+    "bytes": "0f8581000000",
+    "patched": "e98200000090",
+    "code": "goto L_63c5d1;",
+    "feature": 41,
+    "value": 1,
+    "source": "IncreaseLoans.patch; numerical rules"
+  },
+  {
+    "address": 6037226,
+    "original": "jne 0x5c1f71",
+    "bytes": "0f8581000000",
+    "patched": "e98200000090",
+    "code": "goto L_5c1f71;",
+    "feature": 41,
+    "value": 1,
+    "source": "IncreaseLoans.patch; numerical rules"
+  },
+  {
+    "address": 5634580,
+    "original": "mov edx, dword ptr [esp + 0x24c]",
+    "bytes": "8b94244c020000",
+    "patched": "",
+    "code": "edx = R32(esp + 0x24cu) + 1u; t0 = edx; t1 = 8u; t2 = t0-t1; SETF(K_SUB | SZ4,t0,t1,t2,0); if (!cc_l(F)) edx = 7u;",
+    "feature": 42,
+    "value": 1,
+    "source": "Increase_Font_Size_By_1.patch"
+  },
+  {
+    "address": 5475963,
+    "original": "jl 0x538e9a",
+    "bytes": "7c1d",
+    "patched": "",
+    "code": "goto L_538e9a;",
+    "feature": 43,
+    "value": 1,
+    "source": "FixGoalieStatsV3.patch"
+  },
+  {
+    "address": 5477382,
+    "original": "mov cl, byte ptr [esi + 0x3a]",
+    "bytes": "8a4e3a",
+    "patched": "",
+    "code": "ecx = (ecx & 0xffffff00u) | ((int8_t)R8(esi + 0x3au) > -98 ? 30u : 0u); ebx = (ebx & 0xffffff00u) | ((int8_t)R8(esi + 0x2au) > -98 ? 30u : 0u); t0 = R8(esi + 0x2au); t1 = 0x9eu; t2 = (t0-t1) & 0xffu; SETF(K_SUB | SZ1,t0,t1,t2,0); goto L_53941d;",
+    "feature": 43,
+    "value": 1,
+    "source": "FixGoalieStatsV3.patch"
+  },
+  {
+    "address": 5477408,
+    "original": "mov byte ptr [esi + 0x2a], bl",
+    "bytes": "885e2a",
+    "patched": "",
+    "code": "ad = (uint32_t)(esi + 0x2au); t0 = R8(ad); t1 = (ebx & 0xffu); t2 = ((t0 - t1 - 0) & 0xffu); SETF(K_SUB | SZ1, t0, t1, t2, 0); W8(ad, t2);",
+    "feature": 43,
+    "value": 1,
+    "source": "FixGoalieStatsV3.patch"
+  },
+  {
+    "address": 5477424,
+    "original": "mov byte ptr [esi + 0x3a], cl",
+    "bytes": "884e3a",
+    "patched": "",
+    "code": "ad = (uint32_t)(esi + 0x3au); t0 = R8(ad); t1 = (ecx & 0xffu); t2 = ((t0 - t1 - 0) & 0xffu); SETF(K_SUB | SZ1, t0, t1, t2, 0); W8(ad, t2);",
+    "feature": 43,
+    "value": 1,
+    "source": "FixGoalieStatsV3.patch"
+  }
+]

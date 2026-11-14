@@ -456,6 +456,7 @@ static uint32_t condition_label_colour(const char *s)
 
 void o_00804100(void);
 void groups_label_before(void);
+int groups_value_is_attribute(void);
 
 /* The label create 0x804100. */
 RT_WRAP(00804100, label_create)
@@ -479,6 +480,11 @@ RT_WRAP(00804100, label_create)
      * each attribute colour matches its value (tests/smoke/attribute_groups_run.py). */
     if (ret == rt_site_profile_value && getenv("RECOMP_COLOUR_LOG") && rt_arg(8))
         fprintf(stderr, "recomp: profile value \"%s\" colour %#x\n", win_str(rt_arg(8)), rt_arg(7) & 0xffff);
+    if (ret==rt_site_profile_value && groups_value_is_attribute() && trend_value && options_enum(OPT_NICK_ATTRIBUTE_STARS)) {
+        char *value=win_str(rt_arg(8));
+        int rating=atoi(value), stars=(rating+3)/4;
+        if (rating>=1 && rating<=20) { memset(value,'*',(size_t)stars); value[stars]=0; }
+    }
     o_00804100();
     if(!rt_unwinding && trend_value)attribute_trends_label(cpu.eax&0xffffu);
     else if(ret==rt_site_profile_value)attribute_trends_select(0);

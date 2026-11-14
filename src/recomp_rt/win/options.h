@@ -58,6 +58,10 @@ typedef enum {
     OPT_SHOW_ABILITY, /* profile CA/PA, off */
     OPT_SHOW_REGEN_ORIGIN, /* transfer tab origin, off */
     OPT_HIDDEN_SEARCH, /* optional hidden-attribute search, off */
+    OPT_PRESTIGE_INTEREST,
+#define NICK_OPTION(symbol, key, label, choices) OPT_NICK_##symbol,
+#include "nicks_options.inc"
+#undef NICK_OPTION
     OPT_COUNT
 } OptionId;
 
@@ -92,6 +96,7 @@ int options_set_enum(OptionId id, const char *value);
 
 /* The name of an option in the file, for messages. */
 const char *options_name(OptionId id);
+const char *options_choices(OptionId id);
 
 #endif
 

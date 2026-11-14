@@ -96,6 +96,7 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 
 #define VALUE_ID 0x7d3au            /* data: row index * 16 + value index. Ids that the original does not use. */
 #define TAB_ID 0x7d3bu              /* data: the tab, 1 or 2 */
+#define PAGE_ID 0x7d3eu
 #define CLOSE_ID 0x7d3cu
 #define ITEM_ID 0x4b8u              /* the side bar item; the side bar input 0x7615d0 uses no such id */
 #define REBUILD 0xfffffff5u         /* -0xb: build the box again */
@@ -103,7 +104,7 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 
 #define TEXT_SIZE 0x200u
 
-typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW } RowKind;
+typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW, ROW_NICK } RowKind;
 
 typedef struct {
     int tab;                        /* 1 Graphics, 2 Game */
@@ -114,6 +115,10 @@ typedef struct {
 } Row;
 
 static const Row rows[] = {
+    {4, OPT_PRESTIGE_INTEREST, ROW_SWITCH, "Interesse verso club piu prestigiosi", "Anche giocatori giovani\nContratto da negoziare"},
+#define NICK_OPTION(symbol, key, label, choices) {5, OPT_NICK_##symbol, ROW_NICK, label, "Scelta / Disattiva\nSalvato immediatamente"},
+#include "nicks_options.inc"
+#undef NICK_OPTION
     {4, OPT_REMEMBER_SETUP, ROW_SWITCH, "Remember setup", "Restore league choices\non the next new game"},
     {4, OPT_EXPANDED_SCOUTS, ROW_SWITCH, "Additional scouts", "Up to 124 per club"},
     {4, OPT_PRESERVE_STARTING_PLAYERS, ROW_SWITCH, "Keep database players", "New games; real intake only"},
@@ -302,6 +307,7 @@ static int current_index(const Row *r)
  * column. */
 static const uint8_t weights_window[] = {32, 26, 20, 42};
 static const uint8_t weights_two[] = {38, 17, 17, 48};
+static const uint8_t weights_prestige[] = {56, 13, 13, 38};
 static const uint8_t weights_display[] = {30, 18, 16, 18, 38};
 static const uint8_t weights_path[] = {38, 17, 22, 43};
 #define ROW_X1 160
@@ -338,6 +344,15 @@ static void note(const char *s, const uint8_t *weights, int columns, int y1, int
 
 static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, uint32_t light)
 {
+    if (r->kind == ROW_NICK) {
+        static const uint8_t weights[] = {48,18,17,22};
+        int a = area(ROW_X1, y1, ROW_X2, y2, 4, weights, 1, 0);
+        plain(a, 0, r->label, 2, light);
+        current(a, 1, options_string(r->id));
+        choice(a, 2, "Applica +", VALUE_ID, (uint32_t)index * 16u, green);
+        choice(a, 3, "Disattiva", VALUE_ID, (uint32_t)index * 16u + 1u, green);
+        return;
+    }
     if (r->kind == ROW_PATH) {
         int a = area(ROW_X1, y1, ROW_X2, y2, 4, weights_path, 1, 0);
         plain(a, 0, r->label, 3, light);
@@ -358,9 +373,9 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
     int count = r->kind == ROW_YOUTH ? 5 : r->kind == ROW_DISPLAY ? 3 : 2;
     static const uint8_t weights_youth[] = {30,9,9,9,9,9,45};
     static const char *const youth_words[] = {"0","1","2","3","4"};
-    const uint8_t *weights = count == 5 ? weights_youth : count == 3 ? weights_display : r->kind == ROW_WINDOW ? weights_window : weights_two;
+    const uint8_t *weights = r->id == OPT_PRESTIGE_INTEREST ? weights_prestige : count == 5 ? weights_youth : count == 3 ? weights_display : r->kind == ROW_WINDOW ? weights_window : weights_two;
     int a = area(ROW_X1, y1, ROW_X2, y2, count + 2, weights, 1, 0);
-    plain(a, 0, r->label, 3, light);
+    plain(a, 0, r->label, r->id == OPT_PRESTIGE_INTEREST ? 2 : 3, light);
     for (int i = 0; i < count; i++) {
         const char *s = r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
         if (i == cur) current(a, i + 1, s);
@@ -376,7 +391,7 @@ static void options_build(void)
 {
     if (!scratch) scratch = rt_alloc_zero(TEXT_SIZE + 16);
     int tab = (int)node_slot(0);
-    if (tab < 1 || tab > 4) {
+    if (tab < 1 || tab > 5) {
         tab = 1;
         set_slot(0, 1);
     }
@@ -394,21 +409,38 @@ static void options_build(void)
     box_text(490, 115, 724, 135, 1, 0, 1, 1, light, "Changes save at once to settings.txt");
 
     /* The tabs: the open tab as a framed label, the other as a button. */
-    int t = area(165, 142, 724, 168, 4, NULL, 1, 0);
-    static const char *const tab_names[4] = {"Graphics", "Game", "Starter Kit", "Setup"};
-    for (int i = 1; i <= 4; i++) {
+    int t = area(165, 142, 724, 168, 5, NULL, 1, 0);
+    static const char *const tab_names[5] = {"Graphics", "Game", "Starter Kit", "Gold", "Nick's Patcher"};
+    for (int i = 1; i <= 5; i++) {
         if (i == tab) current(t, i - 1, tab_names[i - 1]);
         else choice(t, i - 1, tab_names[i - 1], TAB_ID, (uint32_t)i, green);
     }
 
-    int y = 176;
-    int row_height = tab == 1 ? 28 : 32;
-    int row_step = tab == 1 ? 31 : 35;
-    if(tab==1||tab==3){row_height=25;row_step=28;} /* eleven Graphics rows above Close */
-    for (int i = 0; i < ROW_COUNT; i++) {
+    int per_page = tab==5 ? 8 : 9;
+    int total = 0;
+    for (int i=0; i<ROW_COUNT; i++) if(rows[i].tab==tab) total++;
+    int pages = (total + per_page - 1) / per_page;
+    int page = (int)node_slot(2);
+    if (page < 0 || page >= pages) { page = 0; set_slot(2, 0); }
+    int ordinal = 0, y = 176;
+    for (int i=0; i<ROW_COUNT; i++) {
         if (rows[i].tab != tab) continue;
-        build_row(&rows[i], i, y, y + row_height, green, light);
-        y += row_step;
+        int position = ordinal++;
+        if (position / per_page != page) continue;
+        build_row(&rows[i], i, y, y+28, green, light);
+        y += 32;
+    }
+    if (tab==5) {
+        box_text(165, 437, 724, 451, 1, 0, 1, 1, light, "Applica + seleziona e salva. Effetto al prossimo evento o caricamento.");
+        box_text(165, 453, 724, 467, 1, 0, 1, 1, light, "Off non annulla modifiche gia salvate. Tattiche AI: nuova partita.");
+    }
+    if (pages > 1) {
+        int nav = area(165, 473, 724, 499, 3, NULL, 1, 0);
+        char page_text[40];
+        snprintf(page_text, sizeof page_text, "%d / %d", page+1, pages);
+        if (page) choice(nav, 0, "<< Precedente", PAGE_ID, (uint32_t)(page-1), green);
+        current(nav, 1, page_text);
+        if (page+1 < pages) choice(nav, 2, "Successiva >>", PAGE_ID, (uint32_t)(page+1), green);
     }
 
     int close = area(155, 509, 734, 539, 1, NULL, 1, 0);
@@ -462,6 +494,17 @@ static void apply(const Row *r, int index, int value)
         return;
     }
     const char *word = NULL;
+    char nick_word[32];
+    if (r->kind == ROW_NICK) {
+        const char *choices = options_choices(r->id);
+        int next = value == 1 ? 0 : options_enum(r->id) + 1;
+        const char *p = choices;
+        while (next-- > 0 && p && *p) { p = strchr(p, '|'); if (p) p++; }
+        if (!p || !*p) p = choices;
+        size_t n = strcspn(p, "|");
+        if (n >= sizeof nick_word) return;
+        memcpy(nick_word, p, n); nick_word[n] = 0; word = nick_word;
+    }
     if ((r->kind == ROW_SWITCH || r->kind == ROW_WINDOW) && value >= 0 && value < 2) word = switch_word[value];
     if (r->kind == ROW_DISPLAY && value < 3) word = display_word[value];
     static const char *const youth_words[] = {"0","1","2","3","4"};
@@ -500,8 +543,12 @@ static void options_input(void)
         uint32_t id = (uint16_t)rd32(g_mem, at), data = rd32(g_mem, at + 0x40);
         if (id == CLOSE_ID) {
             r = CLOSE;
-        } else if (id == TAB_ID && data >= 1 && data <= 4) {
+        } else if (id == TAB_ID && data >= 1 && data <= 5) {
             set_slot(0, data);
+            set_slot(2, 0);
+            r = REBUILD;
+        } else if (id == PAGE_ID && data < (uint32_t)ROW_COUNT) {
+            set_slot(2, data);
             r = REBUILD;
         } else if (id == VALUE_ID && data / 16 < (uint32_t)ROW_COUNT) {
             apply(&rows[data / 16], (int)(data / 16), (int)(data % 16));
