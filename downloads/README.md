@@ -17,3 +17,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Aggiornamento 2.03
 
 [Scarica il setup 2.03](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.3/downloads/Gold-Update-2.03-x64-Setup.exe). Logo Gold, interruttore ricerca nascosta, pulizia news non apribili e controllo intake leggero dopo il caricamento. [Istruzioni](../docs/release/gold-2.03.md).
+
+## Aggiornamento 2.04
+
+[Scarica il setup 2.04](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.4/downloads/Gold-Update-2.04-x64-Setup.exe). Correzioni di spaziatura, caratteri, colori e clic sui valori di Nascoste; allineamento delle pagine Under. [Istruzioni e verifiche](../docs/release/gold-2.04.md).
