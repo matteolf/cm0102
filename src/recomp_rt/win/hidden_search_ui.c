@@ -1,4 +1,5 @@
 #include "win.h"
+#include "options.h"
 #include "hidden_search.h"
 #include "ui_strings.h"
 extern const uint32_t rt_site_hidden_filter_tabs_area,rt_site_hidden_filter_body_area;
@@ -54,7 +55,9 @@ void o_008133a0(void);
 RT_WRAP(008133a0, hidden_search_build)
 {
  if(!scratch)scratch=win_static_alloc(192);
+ if(!options_bool(OPT_HIDDEN_SEARCH)&&slot(2)==3)put_slot(2,2);
  building=1;memset(tabs,0,sizeof tabs);memset(body,0,sizeof body);o_008133a0();building=0;if(rt_unwinding)return;
+ if(!options_bool(OPT_HIDDEN_SEARCH))return;
  Cpu result=cpu;unsigned page=slot(2);if(rt_unwinding)return;
  uint32_t width=(tabs[2]-tabs[0])/2,a[]={tabs[2],tabs[1],tabs[2]+width,tabs[3],1,0,1,0,1,0,UINT32_MAX};
  uint32_t tab=call(0x55fba0u,display(),11,a);
@@ -74,18 +77,19 @@ RT_WRAP(00818100, hidden_search_input)
 {
  int clicked=(int16_t)rt_arg(0);uint32_t w=clicked>=0&&clicked<1200?display()+0xba95eu+8+(uint32_t)clicked*0x18cu:0;
  unsigned id=w?rd16(g_mem,w):rd16(g_mem,0xdd6bdeu),value=w?rd32(g_mem,w+0x40):0;if(!id)id=rd16(g_mem,0xdd6bdeu);struct Draft *d=draft(0);if(rt_unwinding)return;
- if(id==TAB_ID){put_slot(2,3);if(!rt_unwinding)rt_ret_cdecl(0xfffffff5u);return;}
- if(d&&(id==MINUS_ID||id==PLUS_ID)&&value<HIDDEN_SEARCH_COUNT){unsigned v=d->min[value];if(id==PLUS_ID&&v<hidden_search_limit(value))v++;if(id==MINUS_ID&&v>1)v--;d->min[value]=v;rt_ret_cdecl(0xfffffff5u);return;}
- if(d&&id==2&&slot(2)==3){for(unsigned i=0;i<HIDDEN_SEARCH_COUNT;i++)d->min[i]=1;rt_ret_cdecl(0xfffffff5u);return;}
+ if(options_bool(OPT_HIDDEN_SEARCH)&&id==TAB_ID){put_slot(2,3);if(!rt_unwinding)rt_ret_cdecl(0xfffffff5u);return;}
+ if(options_bool(OPT_HIDDEN_SEARCH)&&d&&(id==MINUS_ID||id==PLUS_ID)&&value<HIDDEN_SEARCH_COUNT){unsigned v=d->min[value];if(id==PLUS_ID&&v<hidden_search_limit(value))v++;if(id==MINUS_ID&&v>1)v--;d->min[value]=v;rt_ret_cdecl(0xfffffff5u);return;}
+ if(options_bool(OPT_HIDDEN_SEARCH)&&d&&id==2&&slot(2)==3){for(unsigned i=0;i<HIDDEN_SEARCH_COUNT;i++)d->min[i]=1;rt_ret_cdecl(0xfffffff5u);return;}
  /* Native OK still applies the real 0x99-byte block and invalidates its cache.
   * Commit hidden criteria only on OK; Cancel leaves the committed copy alone. */
  struct Draft saved;if(d)saved=*d;o_00818100();if(rt_unwinding)return;
- if(d&&id==9&&cpu.eax==0xfffffff7u){hidden_search_set(saved.owner,saved.list,saved.min);d->node=0;}
+ if(options_bool(OPT_HIDDEN_SEARCH)&&d&&id==9&&cpu.eax==0xfffffff7u){hidden_search_set(saved.owner,saved.list,saved.min);d->node=0;}
  else if(d&&id==8)d->node=0;
 }
 void o_00807450(void);
 RT_WRAP(00807450, hidden_search_candidate)
 {
+ if(!options_bool(OPT_HIDDEN_SEARCH)){o_00807450();return;}
  uint32_t filter=cpu.ecx,row=rt_arg(0),base=rd32(g_mem,0xae23bcu),n=rd32(g_mem,0xae2364u);
  if(filter>=0x10000u+0x1fau && row && base && n>=16){
   uint32_t search=filter-0x1fau,owner=rd32(g_mem,search),list=rd8(g_mem,search+4),id=rd32(g_mem,row+12);
@@ -94,4 +98,19 @@ RT_WRAP(00807450, hidden_search_candidate)
   }
  }
  o_00807450();
+}
+
+/* Rebuild the native cached result list on enable/disable, including loaded
+ * screens and lists reopened at the same guest address in another career. */
+void o_00804a40(void);
+RT_WRAP(00804a40, hidden_search_option_cache)
+{
+ static struct {uint32_t session;unsigned epoch;int enabled;} seen[16];
+ unsigned ch=channel();if(ch<16){uint32_t s=cpu.ecx;int enabled=options_bool(OPT_HIDDEN_SEARCH);
+  if(seen[ch].session!=s||seen[ch].epoch!=hidden_search_epoch()||seen[ch].enabled!=enabled){
+   if(s)wr32(g_mem,s+0x3634,0);
+   seen[ch].session=s;seen[ch].epoch=hidden_search_epoch();seen[ch].enabled=enabled;
+  }
+ }
+ o_00804a40();
 }

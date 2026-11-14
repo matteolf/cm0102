@@ -18,6 +18,8 @@
 /* Isolated intake test: model playable and unavailable youth squads. */
 static int youth_playable=1;
 unsigned youth_team_for_club(unsigned club,int age){(void)club;if(!youth_playable)return CLUB_FIRST;return age<14?CLUB_U14:age<16?CLUB_U16:age<18?CLUB_U18:age<20?CLUB_U20:CLUB_RESERVES;}
+const uint32_t rt_site_main_poll=0x123456u;
+uint64_t host_unix_time_us(void){static uint64_t now;return now+=10;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;uint32_t rt_historical_spare=1325,rt_historical_kept;
 void rt_attribute_audit(const char *stage){(void)stage;}
 char win_game_dir[1024];
@@ -179,7 +181,11 @@ int main(int argc,char **argv)
  date(year,7);historical_intake_day();assert(g_mem[child_at+0x5f]==6&&regen_calls==4);
  date(year,8);historical_intake_day();assert(regen_calls==4&&rd32(g_mem,0xae236c)==5);
  date(year,leap_case?57:68);historical_intake_day();assert(g_mem[child_at+0x5f]==6);
- date(year,leap_case?58:69);historical_intake_day();assert(g_mem[child_at+0x5f]==2&&rd32(g_mem,child_at+0x1a)==NATION);
+ date(year,leap_case?58:69);
+ historical_intake_loading(1);historical_intake_loaded();historical_intake_reconcile_poll(rt_site_main_poll);assert(g_mem[child_at+0x5f]==6);
+ historical_intake_loading(0);historical_intake_reconcile_poll(0);assert(g_mem[child_at+0x5f]==6);
+ historical_intake_reconcile_poll(rt_site_main_poll);historical_intake_reconcile_poll(rt_site_main_poll);assert(g_mem[child_at+0x5f]==6);
+ historical_intake_reconcile_poll(rt_site_main_poll);assert(g_mem[child_at+0x5f]==2&&rd32(g_mem,child_at+0x1a)==NATION);
  assert(club_team_assigned(0,child,&repaired)&&repaired==CLUB_FIRST);
  assert(rd32(g_mem,child_at+0x61)==child_player&&rd32(g_mem,child_at+0x39)==CLUB&&rd32(g_mem,0xae236c)==5&&regen_calls==4);
  unsigned before=placed;historical_intake_day();assert(placed==before);assert(!memcmp(original,g_mem+PLAYER_BASE,70));

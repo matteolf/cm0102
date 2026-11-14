@@ -30,6 +30,7 @@ void youth_runtime_reset(void) {}
 #include <string.h>
 
 /* The game side that the part functions never call. */
+int options_bool(int id){(void)id;return 1;}
 Cpu cpu;
 uint8_t *g_mem;
 int rt_unwinding;

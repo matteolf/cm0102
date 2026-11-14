@@ -19,6 +19,7 @@ void historical_intake_reset(void);
 void historical_intake_day(void);
 void historical_intake_new_game(void);
 void historical_intake_loaded(void);
+void historical_intake_reconcile_poll(uint32_t ret);
 void historical_intake_loading(int active);
 int historical_intake_regenerating(void);
 /* Native new-career loading panel, using the original progress renderer. */

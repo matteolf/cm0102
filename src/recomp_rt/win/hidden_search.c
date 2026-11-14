@@ -1,6 +1,7 @@
 /* Small per-career, per-manager/list criteria. No bytes are added to native
  * SearchFilters (0x99 bytes) or player/staff objects. */
 #include "win.h"
+#include "options.h"
 #include "hidden_search.h"
 #include "ui_strings.h"
 #define LIMIT 160u
@@ -17,7 +18,7 @@ const char *hidden_search_label(unsigned i)
 }
 void hidden_search_reset(void){epoch++;count=0;memset(records,0,sizeof records);}
 static unsigned find(uint32_t owner,unsigned slot){unsigned i=0;while(i<count&&(records[i].owner!=owner||records[i].slot!=slot))i++;return i;}
-int rt_hidden_search_active(uint32_t search){return count && find(rd32(g_mem,search),rd8(g_mem,search+4))<count;}
+int rt_hidden_search_active(uint32_t search){return options_bool(OPT_HIDDEN_SEARCH) && count && find(rd32(g_mem,search),rd8(g_mem,search+4))<count;}
 void hidden_search_get(uint32_t owner,unsigned slot,uint16_t out[HIDDEN_SEARCH_COUNT])
 {unsigned i=find(owner,slot);for(unsigned j=0;j<HIDDEN_SEARCH_COUNT;j++)out[j]=i<count?records[i].min[j]:1;}
 void hidden_search_set(uint32_t owner,unsigned slot,const uint16_t in[HIDDEN_SEARCH_COUNT])

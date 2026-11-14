@@ -1,5 +1,6 @@
 #include "win.h"
 #include "hidden_search.h"
+#include "options.h"
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
@@ -8,6 +9,8 @@
 const uint32_t rt_site_hidden_filter_tabs_area=0x81377f,rt_site_hidden_filter_body_area=0x813a3d;
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 enum {STAFF=0x10000,PLAYER=0x20000,SESSION=0x30000,NODE=0x40000,DISPLAY=0x100000,STACK=0x400000};
+static int enabled=1;
+int options_bool(OptionId id){assert(id==OPT_HIDDEN_SEARCH);return enabled;}
 static uint32_t slots[3],heap=0x500000;static unsigned labels,buttons,original_matches;
 uint32_t win_static_alloc(uint32_t n){uint32_t p=heap;heap+=n;return p;}
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
@@ -26,6 +29,8 @@ static void bounds(uint32_t ret,uint32_t x1,uint32_t y1,uint32_t x2,uint32_t y2)
 void o_008133a0(void){bounds(0x81377f,117,85,367,105);bounds(0x813a3d,132,125,756,450);rt_ret_cdecl(0);}
 void o_00813210(void){rt_ret_cdecl(0);}
 void o_00818100(void){rt_ret_cdecl(0xfffffff7u);}
+void o_00804a40(void){rt_ret_stdcall(0,3);}
+void f_00804a40(void);
 void o_00807450(void){original_matches++;rt_ret_stdcall(42,1);}
 void f_00813210(void);void f_008133a0(void);void f_00818100(void);void f_00807450(void);
 static void click(unsigned id,unsigned value)
@@ -51,6 +56,9 @@ int main(void)
  /* Native predicate composes hidden thresholds with all existing filters. */
  uint32_t search=0x600000,row=0x610000;wr32(g_mem,search,19);assert(rt_hidden_search_active(search));wr32(g_mem,row+12,0);wr16(g_mem,PLAYER+5,192);frame();wr32(g_mem,STACK+4,row);cpu.ecx=search+0x1fa;f_00807450();assert(!cpu.eax&&!original_matches);
  wr16(g_mem,PLAYER+5,193);frame();wr32(g_mem,STACK+4,row);cpu.ecx=search+0x1fa;f_00807450();assert(cpu.eax==42&&original_matches==1);
+ enabled=0;assert(!rt_hidden_search_active(search));frame();wr32(g_mem,STACK+4,row);cpu.ecx=search+0x1fa;f_00807450();assert(cpu.eax==42);
+ hidden_search_get(19,0,out);assert(out[11]==193);slots[2]=3;frame();f_008133a0();assert(slots[2]==2);
+ cpu.ecx=SESSION;frame();f_00804a40();wr32(g_mem,SESSION+0x3634,1);enabled=1;cpu.ecx=SESSION;frame();f_00804a40();assert(!rd32(g_mem,SESSION+0x3634));
  open();click(0x7e10,3);click(2,0);click(9,0);assert(!hidden_search_tail_size()&&!rt_hidden_search_active(search));
  /* Staff-only attributes apply to non-players; player-only requirements do not. */
  min[11]=1;min[0]=15;hidden_search_set(19,0,min);wr32(g_mem,STAFF+0x61,0);g_mem[STAFF+0x56]=15;assert(hidden_search_matches(19,0,STAFF));min[12]=100;hidden_search_set(19,0,min);assert(!hidden_search_matches(19,0,STAFF));
