@@ -1,0 +1,9 @@
+Test project /workspace/cm0102-2.0/work/test-2.01
+    Start 127: intake_news
+1/2 Test #127: intake_news ......................   Passed    0.01 sec
+    Start 129: updates_screen
+2/2 Test #129: updates_screen ...................   Passed    0.01 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.02 sec
