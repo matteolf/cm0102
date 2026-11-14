@@ -5,3 +5,7 @@
 Estrarre tutto e avviare Setup.exe. Gioco e dati sono gia inclusi: non servono aggiornamenti precedenti o reimportazioni degli ZIP. [Contenuto e istruzioni](../docs/release/gold-2.0.md).
 
 Questa cartella mantiene i database e gli strumenti di esportazione necessari. Gli eseguibili dei vecchi aggiornamenti sono sostituiti dal pacchetto completo 2.0.
+
+## Aggiornamento 2.01
+
+[Scarica il setup 2.01](https://github.com/matteolf/cm0102/raw/refs/heads/main/downloads/Gold-Update-2.01-x64-Setup.exe) per la Gold Edition 2.0 già installata. [Novità, opzioni e istruzioni](../docs/release/gold-2.01.md).

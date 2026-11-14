@@ -1,0 +1,28 @@
+/* Exercise the real Updates screen callbacks with native widget services. */
+#include "../../src/recomp_rt/win/database.c"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <assert.h>
+Cpu cpu;uint8_t *g_mem;int rt_unwinding;
+static uint32_t heap=0x200000,built,shown;static RtFn callbacks[2];
+uint32_t win_static_alloc(uint32_t n){uint32_t p=heap;heap+=n;return p;}
+uint32_t rt_host_fn(const char *name,RtFn fn){unsigned i=!strcmp(name,"updates_input");callbacks[i]=fn;return 0x63000000+i*4;}
+uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
+{
+ if(fn==PUSH){assert(n==5&&a[0]==0x63000000&&a[1]==0x63000004);shown++;return 0;}
+ if(fn==MENU){assert(n==11&&a[4]==1&&a[5]==6&&a[7]==6);for(unsigned i=0;i<6;i++){const char *s=win_str(a[8]+i*ITEM_SIZE+4);assert(strlen(s)<ITEM_TEXT_SIZE);assert(!strncmp(s,i<5?"Agg. 2.01 Aggiornat":"Agg. 2.0 Aggiornat",17));}built++;return 0;}
+ if(fn==SUB_HEADING){assert(strstr(win_str(a[0]),"2.01"));return 0;}
+ if(fn==CANNOT_GO_BACK)return 0;
+ if(fn==SIDE_BAR_INPUT)return 0;
+ if(fn==GAME_INPUT)return 0xfffffff7u;
+ if(fn==SET_PICTURE||fn==HEADING||fn==SIDE_BAR||fn==BACK_BAR)return 0;
+ fprintf(stderr,"Unexpected native callback %x\n",fn);abort();
+}
+int main(void)
+{
+ g_mem=calloc(1,0x1000000);assert(g_mem);cpu.esp=0x100000;
+ updates_open();assert(shown==1&&callbacks[0]&&callbacks[1]);callbacks[0]();assert(built==1);
+ cpu.esp=0x100000;wr32(g_mem,cpu.esp+4,0);callbacks[1]();assert(cpu.eax==0xfffffff7u);
+ free(g_mem);puts("Updates screen: native push, six release notes, version heading and Back routing passed");
+}

@@ -31,7 +31,7 @@ static void title(char out[256],uint32_t club,unsigned team)
 }
 static void label(const char *s,int y)
 {
- uint32_t a[]={110,(uint32_t)y,780,(uint32_t)y+25,1,0,1,2,rd16(g_mem,0xaebdecu),text(s),0};
+ uint32_t a[]={110,(uint32_t)y,780,(uint32_t)y+25,1,0,1,3,rd16(g_mem,0xaebdecu),text(s),0};
  call(0x803fd0u,S,11,a);
 }
 static void empty_grid(unsigned view)

@@ -1,4 +1,8 @@
-# CM 01/02 Gold Edition 2.0
+# CM 01/02 Gold Edition 2.01
+
+**[Scarica l'aggiornamento 2.01 per Windows x64](https://github.com/matteolf/cm0102/raw/refs/heads/main/downloads/Gold-Update-2.01-x64-Setup.exe)** — per la 2.0 già installata. [Novità e opzioni](docs/release/gold-2.01.md).
+
+Su un nuovo PC installa prima il pacchetto completo qui sotto, poi applica il setup 2.01.
 
 **[Scarica l'installazione completa Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/gold-edition-2.0.0-installer.zip)**
 

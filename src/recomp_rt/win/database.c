@@ -57,6 +57,7 @@ extern const uint32_t rt_site_setup_menu, rt_site_setup_subheading;
 #define SEASON_ID 0x7d39         /* the action id of the item; the original uses no such id */
 #define OPTIONS_ID 0x7d3d        /* the item that opens the Gold Edition Options box (options_screen.c) */
 #define EXTRAS_ID 0x7d3f         /* the item that opens Extras */
+#define UPDATES_ID 0x7d42
 #define IMPORT_ID 0x7d40         /* explicit, persistent historical-player import */
 #define FIRST_EXTRA 6            /* items 6 to 8 of the original: Hall Of Fame, Game Credits, Web Sites (ids 7 to 9) */
 #define EXTRAS 3
@@ -407,6 +408,11 @@ RT_WRAP(005ed300, menu_build)
         if (!extras_items) extras_items = win_static_alloc(EXTRAS * ITEM_SIZE);
         for (uint32_t i = 0; i < EXTRAS * ITEM_SIZE; i++)
             g_mem[extras_items + i] = g_mem[item + FIRST_EXTRA * ITEM_SIZE + i];
+        static uint32_t menu_items;
+        if(!menu_items)menu_items=win_static_alloc(10*ITEM_SIZE);
+        memcpy(g_mem+menu_items,g_mem+item,9*ITEM_SIZE);item=menu_items;
+        wr32(g_mem,cpu.esp+4+4*8,item);
+        fill_item(item + 9 * ITEM_SIZE,"Aggiornamenti",UPDATES_ID);
         fill_item(item + 6 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
         fill_item(item + 7 * ITEM_SIZE, "Extras", EXTRAS_ID);
         fill_item(item + 8 * ITEM_SIZE, "Importa giocatori", IMPORT_ID);
@@ -414,7 +420,7 @@ RT_WRAP(005ed300, menu_build)
         else make_top_row();
         wr32(g_mem, cpu.esp + 4 + 4 * 3, 535);                   /* y2 */
         wr32(g_mem, cpu.esp + 4 + 4 * 5, 5);                     /* rows */
-        wr32(g_mem, cpu.esp + 4 + 4 * 7, 9);                     /* count */
+        wr32(g_mem, cpu.esp + 4 + 4 * 7, 10);                    /* count */
     }
     o_005ed300();
 }
@@ -474,6 +480,37 @@ static void extras_open(void)
     fprintf(stderr, "recomp: extras opened\n");
 }
 
+static void updates_build(void)
+{
+    uint32_t node=rd32(g_mem,TOP_NODE),prev=node?rd32(g_mem,node+NODE_PREV):0;
+    char title[260]="";if(prev)snprintf(title,sizeof title,"%.259s",win_str(prev+NODE_TITLE));
+    call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
+    call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
+    call(SIDE_BAR,2,(uint32_t[]){4,0});
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.01"),0});
+    static uint32_t items;if(!items)items=win_static_alloc(6*ITEM_SIZE);
+    const char *lines[]={
+        "Agg. 2.01 Aggiornato profilo: CA e potenziale allineati nella prima colonna.",
+        "Agg. 2.01 Aggiornato Trasferimento: origine dei giocatori rigenerati.",
+        "Agg. 2.01 Aggiornate impostazioni: due opzioni separate per CA/PA e origine.",
+        "Agg. 2.01 Aggiornate pagine Under e scheda Prossima partita.",
+        "Agg. 2.01 Aggiornata pagina iniziale con lo storico aggiornamenti.",
+        "Agg. 2.0 Aggiornato pacchetto completo: gioco, dati e giocatori elaborati."};
+    for(unsigned i=0;i<6;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
+    call(MENU,11,(uint32_t[]){110,145,780,505,1,6,2,6,items,0,0});
+    uint32_t back=call_this(CANNOT_GO_BACK,SCREENS,1,(uint32_t[]){0})==0;
+    call(BACK_BAR,2,(uint32_t[]){back,0});rt_ret_cdecl(0);
+}
+static void updates_input(void)
+{
+    uint32_t a[]={rt_arg(0)};uint32_t r=call(SIDE_BAR_INPUT,1,a);
+    if(!r)r=call(GAME_INPUT,1,a);rt_ret_cdecl(r);
+}
+static void updates_open(void)
+{
+    call_this(PUSH,SCREENS,5,(uint32_t[]){rt_host_fn("updates_build",updates_build),rt_host_fn("updates_input",updates_input),0,0,0});
+}
+
 /* The Setup Game input, cdecl (clicked widget or -1). */
 RT_WRAP(0081bd70, setup_input)
 {
@@ -485,6 +522,7 @@ RT_WRAP(0081bd70, setup_input)
         rt_ret_cdecl((uint32_t)-4);
         return;
     }
+    if(id==UPDATES_ID){updates_open();rt_ret_cdecl((uint32_t)-4);return;}
     if (id == IMPORT_ID) {
         player_import_screen_open();
         rt_ret_cdecl((uint32_t)-4);

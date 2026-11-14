@@ -1,0 +1,13 @@
+{
+  "version": "2.01",
+  "windows_resource_version": "2.0.1",
+  "setup_bytes": 8255263,
+  "setup_sha256": "c80413414cd8dc34fc6701876ec19d0564271dfd23bbc08c155b32077fe9229b",
+  "exe_sha256": "10c193f367ffec249e98400506ff972817a075055ad98a69a07911bbb279dd3e",
+  "pe_x64": true,
+  "system_dlls_only": true,
+  "version_icon_resources": true,
+  "extracted_executable_matches_build": true,
+  "targeted_tests_passed": 6,
+  "windows_interactive_tested": false
+}

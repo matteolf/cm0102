@@ -57,8 +57,10 @@ static struct {
     uint32_t first;              /* the value byte of the first cell of the table in use */
     uint32_t count;              /* the cells in use */
     uint32_t distribution_count; /* includes the Patcher's unrendered padding cell */
+    int ability, ability_value;
+    int ca, pa;
     int blank_value;             /* the next value label of the profile gets an empty text */
-} groups = {0, 0, 0, TABLE + VALUE, CELLS, CELLS, 0};
+} groups = {.first=TABLE+VALUE,.count=CELLS,.distribution_count=CELLS};
 static char attribute_names[32][100];
 
 static uint32_t call_cdecl(uint32_t fn, int n, const uint32_t *args)
@@ -166,16 +168,19 @@ uint32_t rt_groups_cells(uint32_t esp)
     groups.count = CELLS;
     groups.distribution_count = CELLS;
     groups.blank_value = 0;
-    if ((!options_bool(OPT_ATTRIBUTE_GROUPS) || !groups.widened) && !groups.fourth)
+    groups.ability_value = 0;
+    if ((!options_bool(OPT_ATTRIBUTE_GROUPS) || !groups.widened) && !groups.fourth && !groups.ability)
         return groups.distribution_count;
     int grouped = options_bool(OPT_ATTRIBUTE_GROUPS) && groups.widened;
     groups.widened = 0;
-    if (!groups.table) groups.table = win_static_alloc(GROUP_COLUMNS * GROUP_ROWS * CELL);
+    if (!groups.table) groups.table = win_static_alloc(GROUP_COLUMNS * 14 * CELL);
     /* The generated code keeps its registers in locals: the calls of the game's functions below push
      * below the build's own stack. */
     uint32_t keep_esp = cpu.esp;
     cpu.esp = esp - 64;
     uint32_t staff = rd32(g_mem, esp + 0x20), viewer = rd32(g_mem, esp + 0x70);
+    groups.ca = staff && rd32(g_mem,staff+0x61) ? (int16_t)rd16(g_mem,rd32(g_mem,staff+0x61)+5) : 0;
+    groups.pa = staff && rd32(g_mem,staff+0x61) ? (int16_t)rd16(g_mem,rd32(g_mem,staff+0x61)+7) : 0;
     if (grouped) {
         GroupLayout l;
         int columns = groups.fourth ? GROUP_COLUMNS : GROUP_BASE_COLUMNS;
@@ -203,9 +208,26 @@ uint32_t rt_groups_cells(uint32_t esp)
                 wr8(g_mem, to, MARK);
                 if (h) win_put_str(to + 1, ui_attribute_label(h), VALUE - 2);
             }
+        if(groups.ability){
+            for(unsigned i=0;i<2;i++){
+                uint32_t a=groups.table+(11+i)*CELL;memset(g_mem+a,0,CELL);
+                win_put_str(a,i?"Potential Ability":"Current Ability",100);
+            }
+        }
         groups.first = groups.table + VALUE;
         groups.count = columns * GROUP_ROWS;
         groups.distribution_count = groups.count;
+    } else if(groups.ability){
+        unsigned columns=groups.fourth?4:3, oldrows=12, rows=14;
+        memset(g_mem+groups.table,0,columns*rows*CELL);
+        for(unsigned c=0;c<columns;c++)for(unsigned r=0;r<rows;r++){
+            uint32_t a=groups.table+(c*rows+r)*CELL;
+            if(r<oldrows){unsigned i=c*oldrows+r;if(i<CELLS)memcpy(g_mem+a,g_mem+TABLE+i*CELL,CELL);
+                else if(i<CELLS+PATCHER_CELLS)patcher_cell(a,groups_additional_cell(i-CELLS),staff);else wr8(g_mem,a,MARK);}
+            else if(c==0)win_put_str(a,r==12?"Current Ability":"Potential Ability",100);
+            else wr8(g_mem,a,MARK);
+        }
+        groups.first=groups.table+VALUE;groups.count=groups.distribution_count=columns*rows;
     } else {
         memcpy(g_mem + groups.table, g_mem + TABLE, CELLS * CELL);
         for (int i = 0; i < PATCHER_CELLS; i++)
@@ -231,6 +253,7 @@ void groups_area_before(void)
 {
     if (rd32(g_mem, cpu.esp) != rt_site_profile_area) return;
     groups.widened = options_bool(OPT_ATTRIBUTE_GROUPS);
+    groups.ability = options_bool(OPT_SHOW_ABILITY);
     groups.fourth = options_bool(OPT_FOURTH_ATTRIBUTE_COLUMN);
     if (groups.fourth) {
         wr32(g_mem, cpu.esp + 4 + 4 * 4, GROUP_COLUMNS * 2);
@@ -240,6 +263,7 @@ void groups_area_before(void)
             for (int i = 0; i < GROUP_COLUMNS * 2; i++)
                 wr8(g_mem, weights + (uint32_t)i, four_column_weights[i]);
     }
+    if(groups.ability && !groups.widened)wr32(g_mem,cpu.esp+4+4*6,14);
     if (groups.widened && (rt_arg(6) & 0xff) < GROUP_ROWS) wr32(g_mem, cpu.esp + 4 + 4 * 6, GROUP_ROWS);
 }
 
@@ -251,6 +275,11 @@ void groups_label_before(void)
     if (ret == rt_site_profile_name) {
         uint32_t m = text;   /* the build prints the name as "  %s" (format 0x987ff0) */
         while (m && rd8(g_mem, m) == ' ') m++;
+        groups.ability_value=0;
+        if(groups.ability && m && (!strcmp(win_str(m),"Current Ability") || !strcmp(win_str(m),"Potential Ability"))){
+            groups.ability_value=!strcmp(win_str(m),"Current Ability")?1:2;
+            snprintf(win_str(text),100,"  %s",groups.ability_value==1?ui_text("Current Ability","Abilita' attuale"):ui_text("Potential Ability","Potenziale"));
+        }
         unsigned k=0;
         if(m)for(unsigned i=1;i<=31;i++)if(!strcmp(win_str(m),attribute_names[i])){k=i;break;}
         attribute_trends_select(k);
@@ -259,6 +288,9 @@ void groups_label_before(void)
             memmove(g_mem + m, g_mem + m + 1, strlen(win_str(m + 1)) + 1);
             if (rd8(g_mem, m)) wr32(g_mem, cpu.esp + 4 + 4 * 7, rd16(g_mem, YELLOW));
         }
+    } else if(ret==rt_site_profile_value && groups.ability_value){
+        if(text)snprintf(win_str(text),32,"%d",groups.ability_value==1?groups.ca:groups.pa);
+        groups.ability_value=0;attribute_trends_select(0);
     } else if (ret == rt_site_profile_value && groups.blank_value) {
         if (text) wr8(g_mem, text, 0);
         groups.blank_value = 0;

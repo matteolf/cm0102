@@ -75,7 +75,8 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
         strcpy(win_str(ITEMS+0x2000),"Milan Reserves");uint32_t h[]={0,0,ITEMS+0x2000};native_call(f_00803f30,3,h,0x454eb0);
         for(unsigned i=0;i<10;i++){wr32(g_mem,ITEMS+i*0xd4+0xcc,0x1f);wr32(g_mem,ITEMS+i*0xd4+0xd0,i+1);}
         uint32_t tabs[]={ITEMS,10,slots[depth][4],0,0,1};native_call(f_005ed780,6,tabs,0x455248);
-        if(slots[depth][4]==4)native_call(f_0045f380,0,NULL,0x456368);
+        if(slots[depth][4]==4)native_call(f_0045f380,2,(uint32_t[]){95,519},0x456368);
+        if(slots[depth][4]==3)native_call(f_0045ccf0,2,(uint32_t[]){95,519},0x456300);
         return 0;
     }
     if(fn==0x4671f0){
@@ -127,6 +128,8 @@ int main(void)
      * the original node's own slot 14 rather than clobbering club state. */
     uint32_t w=DISPLAY+0xba95eu+8;wr16(g_mem,w,0x7dc1);frame(1,0);frame(0,0);assert(competitions==1&&calendars==0&&slots[1][14]==123);
     wr16(g_mem,w,0x7dc0);frame(1,0);frame(0,0);assert(mode==6&&slots[1][14]==123);
+    /* Native sixth tab must reset Last Match view before Next Match builds. */
+    wr16(g_mem,w,0x1f);wr32(g_mem,w+0x40,6);frame(1,0);slots[1][4]=3;frame(0,0);assert(mode==5);
     wr16(g_mem,w,1000);frame(1,0);wr16(g_mem,w,0);
     frame(1,102);assert(callbacks[depth][0]==0x123456);wr32(g_mem,TOP,rd32(g_mem,rd32(g_mem,TOP)+0x1f4));depth--;
     unwind_at=0x454900;frame(0,0);assert(rt_unwinding&&!club_team_context(7));rt_unwinding=0;unwind_at=0;

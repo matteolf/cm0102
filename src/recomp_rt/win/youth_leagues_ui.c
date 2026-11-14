@@ -39,6 +39,30 @@ static int opponents_playable(const YouthFixture *f)
  if(!base || (uint64_t)nn*2>n || f->home>=n-2*nn || f->away>=n-2*nn)return 0;
  return youth_club_playable(base+f->home*0x245u) && youth_club_playable(base+f->away*0x245u);
 }
+/* Match preview uses native-sized transparent label/value rows rather than
+ * squeezing a single fixture into the scrolling calendar grid. */
+static void match_preview(uint32_t club,unsigned team,const YouthFixture *f,int top,int managed)
+{
+ char home[128],away[128],line[128];club_name(f->home,home);club_name(f->away,away);
+ uint32_t names=area(top+20,3,(uint8_t[]){5,1,5});
+ uint32_t base=rd32(g_mem,0xae23b4u);
+ cell(names,0,home,0x7d5u,base+f->home*581u,3);cell(names,1,"-",0,0,3);cell(names,2,away,0x7d5u,base+f->away*581u,3);
+ unsigned y,m,d;youth_date_parts(f->date,&y,&m,&d);
+ const char *labels[]={ui_text("Date","Data"),ui_text("Competition","Competizione"),ui_text("Venue","Campo"),ui_text("Status","Stato")};
+ for(unsigned i=0;i<4;i++){
+  uint32_t a=area(top+65+i*28,2,(uint8_t[]){2,5});cell(a,0,labels[i],0,0,3);
+  if(i==0)snprintf(line,sizeof line,"%02u/%02u/%u",d,m,y);
+  else if(i==1)snprintf(line,sizeof line,"%s %s",ui_text("League","Campionato"),club_team_name(team));
+  else if(i==2)snprintf(line,sizeof line,"%s",f->home==rd32(g_mem,club)?ui_text("Home","Casa"):ui_text("Away","Trasferta"));
+  else if(f->played)snprintf(line,sizeof line,"%d - %d",f->home_goals,f->away_goals);
+  else snprintf(line,sizeof line,"%s",ui_text("To be played","Da disputare"));
+  cell(a,1,line,0,0,3);
+ }
+ uint32_t key=f->round*8+f->pair;
+ int playable=!f->played && f->date<=youth_matches_today() && managed;
+ cell(area(top+190,1,NULL),0,playable?ui_text("Play match","Gioca partita"):ui_text("Match details","Dettagli partita"),playable?PLAY_ID:0x7de3u,key,3);
+ if(message && message_club==club && message_team==team)cell(area(top+225,1,NULL),0,message,0,0,2);
+}
 static int build(uint32_t club,unsigned team,unsigned mode,int top,int whole,unsigned filter)
 {
  if(mode!=2 && mode!=3 && mode!=4 && mode!=5 && mode!=6 && mode!=7)return 0;
@@ -62,6 +86,11 @@ static int build(uint32_t club,unsigned team,unsigned mode,int top,int whole,uns
  /* Next match is the nearest pending fixture, not another full calendar. */
  if((mode==5 || mode==6) && count){unsigned next=0;for(unsigned i=1;i<count;i++)if(mode==5?fixtures[i].date<fixtures[next].date:fixtures[i].played_date>fixtures[next].played_date)next=i;fixtures[0]=fixtures[next];count=1;}
 
+ if(!whole && (mode==5||mode==6)){
+  if(count)match_preview(club,team,fixtures,top,managed);
+  else cell(area(top+65,1,NULL),0,mode==5?ui_text("No upcoming match.","Nessuna prossima partita."):ui_text("No matches played yet.","Ancora nessuna partita disputata."),0,0,3);
+  return 1;
+ }
  /* Use one native scrolling grid, as the senior fixtures panel does. */
  put(14,0);
  static const uint8_t fw[]={5,12,2,7,4},afw[]={5,10,1,10,7,4},tw[]={2,14,2,2,2,2,2,2,2};
@@ -108,7 +137,7 @@ static int build(uint32_t club,unsigned team,unsigned mode,int top,int whole,uns
   const unsigned x[]={110,250,520,650},right[]={250,390,650,780};
   for(unsigned i=0;i<4;i++){
    snprintf(win_str(scratch),128,"%s",controls[i]);
-   uint32_t a[]={1,x[i],(uint32_t)top+25,right[i],(uint32_t)top+45,0,0,0x30,rd16(g_mem,0xae317eu),0,0xc,1,0x9cf3u,scratch,0,0,0,UINT32_MAX};
+   uint32_t a[]={1,x[i],(uint32_t)top+25,right[i],(uint32_t)top+45,0,0,0x30,rd16(g_mem,0xae317eu),0,0xc,2,0x9cf3u,scratch,0,0,0,UINT32_MAX};
    invoke(0x55f990u,display(),18,a);
   }
  }

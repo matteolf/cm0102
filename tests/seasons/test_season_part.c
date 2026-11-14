@@ -17,6 +17,7 @@
 #include "youth_tactics.h"
 #include "youth_leagues.h"
 #include "intake_ledger.h"
+#include "regen_origin.h"
 void historical_intake_reset(void){}
 void historical_intake_day(void){}
 int youth_leagues_sync(void){return 0;}
@@ -31,6 +32,7 @@ void youth_runtime_reset(void) {}
 Cpu cpu;
 uint8_t *g_mem;
 int rt_unwinding;
+void rt_fatal(const char *format,...){(void)format;abort();}
 uint32_t rt_callback(uint32_t target, int nargs, const uint32_t *args) { (void)target, (void)nargs, (void)args; return 0; }
 uint32_t win_static_alloc(uint32_t size) { (void)size; return 0x200000; }
 void o_005cc510(void) {}
@@ -355,6 +357,20 @@ static void translated_key_test(void)
  check(!strcmp(matched_name,"English Key")&&rd32(g_mem,0x300004)==rec+4,"renamed season competition still uses its original English key and restores the argument");
  season_change_reset();free(g_mem);g_mem=NULL;
 }
+static void regen_test(void)
+{
+ season_change_reset();g_mem=calloc(1,0x1000000);uint32_t staff=0x10000;
+ wr32(g_mem,0xae2364,10);wr32(g_mem,staff,1);wr32(g_mem,staff+0x10,1234);
+ regen_origin_record(staff,"Heung-Min Son");
+ uint32_t n=season_change_part_size(),form=season_change_part_form();uint8_t *p=malloc(n+16),*q=malloc(n+16);
+ memset(p,0xa5,n+16);season_change_part_write(p);
+ for(unsigned i=0;i<16;i++)check(p[n+i]==0xa5,"regen suffix stays within allocated season part");
+ season_change_reset();check(season_change_part_read(p,n,form),"season part reads regen suffix");
+ check(regen_origin_name(staff)&&!strcmp(regen_origin_name(staff),"Heung-Min Son"),"regen origin survives full season-part roundtrip");
+ season_change_part_write(q);check(!memcmp(p,q,n),"full regen season part writes identical bytes");
+ p[n-12]^=1;check(!season_change_part_read(p,n,form),"corrupt regen suffix rejected");
+ free(p);free(q);season_change_reset();free(g_mem);g_mem=NULL;
+}
 int main(void)
 {
     char text[200];
@@ -406,6 +422,7 @@ int main(void)
     coaches_test();
     youth_test();
     intake_test();
+    regen_test();
     season_change_reset();
     caps_wide_reset();
     check(season_change_part_size() == 0, "after a reset: no part");
