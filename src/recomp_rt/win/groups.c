@@ -58,6 +58,7 @@ static struct {
     uint32_t count;              /* the cells in use */
     uint32_t distribution_count; /* includes the Patcher's unrendered padding cell */
     int ability, ability_value;
+    int attribute_value;
     int ca, pa;
     int blank_value;             /* the next value label of the profile gets an empty text */
 } groups = {.first=TABLE+VALUE,.count=CELLS,.distribution_count=CELLS};
@@ -272,6 +273,7 @@ void groups_area_before(void)
 void groups_label_before(void)
 {
     uint32_t ret = rd32(g_mem, cpu.esp), text = rt_arg(8);
+    groups.attribute_value = ret==rt_site_profile_value && !groups.ability_value && !groups.blank_value;
     if (ret == rt_site_profile_name) {
         uint32_t m = text;   /* the build prints the name as "  %s" (format 0x987ff0) */
         while (m && rd8(g_mem, m) == ' ') m++;
@@ -297,3 +299,5 @@ void groups_label_before(void)
         attribute_trends_select(0);
     }
 }
+
+int groups_value_is_attribute(void) { return groups.attribute_value; }

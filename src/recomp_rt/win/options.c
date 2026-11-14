@@ -19,6 +19,11 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_PRESTIGE_INTEREST] = {"prestige_interest", KIND_SWITCH, "off", NULL,
+        "prestige_interest = on makes players interested in joining clubs with greater reputation; contracts and fees still require agreement."},
+#define NICK_OPTION(symbol, key, label, choices) [OPT_NICK_##symbol] = {key, KIND_ENUM, "off", choices, key " = Optional Nick behaviour. off preserves the original behaviour. Saved game changes cannot be undone by disabling."},
+#include "nicks_options.inc"
+#undef NICK_OPTION
     [OPT_DEBUG_MODE] = {"debug_mode", KIND_SWITCH, "off", NULL,
         "debug_mode = on shows the diagnostic console immediately. off hides it; the diagnostic log file remains active."},
     [OPT_START_DATE] = {"start_date", KIND_TEXT, "auto", NULL,
@@ -490,3 +495,8 @@ const char *options_name(OptionId id)
     return id < OPT_COUNT ? defs[id].name : "";
 }
 
+
+const char *options_choices(OptionId id)
+{
+    return id >= 0 && id < OPT_COUNT && defs[id].kind == KIND_ENUM ? defs[id].values : "";
+}

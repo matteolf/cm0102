@@ -478,6 +478,20 @@ static void intro_logo_swap(char *h, size_t room)
 /* Both host forms of a Windows path: H in the game folder, U in the user folder. */
 #include "files_visible_saves.inc"
 
+/* Nick's selected AI pack overrides only read-only .pct opens inside the game. */
+static void nick_tactics_swap(char *path,size_t room)
+{
+    const char *pack=options_string(OPT_NICK_AI_TACTICS);
+    if (!options_enum(OPT_NICK_AI_TACTICS) || !in_game_dir(path,strlen(win_game_dir))) return;
+    const char *base=strrchr(path,'/');base=base?base+1:path;
+    size_t n=strlen(base);
+    if (n<4 || strcasecmp(base+n-4,".pct")) return;
+    char candidate[2048];
+    int length=snprintf(candidate,sizeof candidate,"%s/NicksPatcher/AI/%s/%s",win_game_dir,pack,base);
+    if (length<=0 || (size_t)length>=sizeof candidate || (size_t)length>=room || !exists(candidate)) return;
+    snprintf(path,room,"%s",candidate);
+}
+
 static int win_paths(const char *name, char *h, char *u, size_t room)
 {
     if (!win_host_path(name, h, room) || !user_form(h, u, room)) return 0;
@@ -495,6 +509,7 @@ int win_existing_file(const char *name, char *out, size_t room)
 {
     char h[2048], u[2048];
     if (!win_paths(name, h, u, sizeof h)) return 0;
+    nick_tactics_swap(h,sizeof h);
     const char *p = exists(u) ? u : exists(h) ? h : NULL;
     if (!p || is_dir(p) || strlen(p) >= room) return 0;
     snprintf(out, room, "%s", p);
@@ -632,6 +647,7 @@ RT_IMPORT(CreateFileA)
     case 4: flags |= O_CREAT; break;                    /* OPEN_ALWAYS */
     case 5: flags |= O_TRUNC; break;                    /* TRUNCATE_EXISTING */
     }
+    if (!(access & 0x40000000u) && disposition==3) nick_tactics_swap(h,sizeof h);
     int in_u = exists(u), in_h = exists(h);
     int existed = in_u || in_h;
     int write_intent = (access & 0x40000000u) || disposition == 1 || disposition == 2 || disposition == 5;

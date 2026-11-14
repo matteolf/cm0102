@@ -28,6 +28,9 @@
   !error "Set CM0102_GAME_DIR to the folder of the clean files"
 !endif
 
+!ifndef NICKS_TACTICS
+  !define NICKS_TACTICS "../nicks-tactics"
+!endif
 Unicode true
 SetCompressor /SOLID lzma
 ManifestDPIAware true
@@ -123,6 +126,9 @@ Section "Install"
   ; it may contain user ZIPs, exports or saves in a selected local folder.
   SetOutPath "$INSTDIR"
   File "/oname=${PROGRAM}" "${EXE}"
+  SetOutPath "$INSTDIR\game\NicksPatcher\AI"
+  File /r "${NICKS_TACTICS}/*"
+  SetOutPath "$INSTDIR"
 
   SetOutPath "$INSTDIR\game"
   File /r "${GAME_DIR}/*"
