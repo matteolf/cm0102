@@ -21,3 +21,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Aggiornamento 2.04
 
 [Scarica il setup 2.04](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.4/downloads/Gold-Update-2.04-x64-Setup.exe). Correzioni di spaziatura, caratteri, colori e clic sui valori di Nascoste; allineamento delle pagine Under. [Istruzioni e verifiche](../docs/release/gold-2.04.md).
+
+## Aggiornamento 2.05 — correzione news
+
+[Scarica il setup 2.05](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.5/downloads/Gold-Update-2.05-x64-Setup.exe). Sostituisce 2.03/2.04: corregge gli identificativi delle notizie e dei giocatori nelle news di recupero. [Istruzioni](../docs/release/gold-2.05.md).
