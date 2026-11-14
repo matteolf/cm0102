@@ -1,0 +1,7 @@
+Test project /workspace/cm0102-2.0/work/test-2.01
+    Start 127: hidden_search
+1/1 Test #127: hidden_search ....................   Passed    0.03 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.03 sec

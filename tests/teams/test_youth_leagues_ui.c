@@ -27,12 +27,13 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
 {
  if(fn==unwind_at){rt_unwinding=1;cpu.esp=0x777;cpu.eax=0xabc;return 0;}
  switch(fn){
+ case 0x5e5cd0:assert(n==1&&a[0]==3);return 18;
  case 0x600c90:return 1;
  case 0x7ff010:assert(a[0]<20);return slots[a[0]];
  case 0x7ff270:assert(a[0]<20);slots[a[0]]=a[1];return 1;
  case 0x55f990:assert(n==18 && a[0]==1 && a[7]==0x30 && !a[15]);return 1;
- case 0x55fba0:assert(n==11);if(a[6]>1)assert(a[6]==20 && a[3]==519 && a[8]==1);return 1;
- case 0x8040a0:assert(n==11 && (a[9]==0x7d75 || a[9]==0x7d8b || a[9]==0x7d5 || a[9]==0x7de3));if(a[9]==0x7d5){if(!strncmp(win_str(a[8]),"Club ",5))names++;return 1;}if(a[9]==0x7de3){if(a[1]==0&&a[6]==2)dates++;return 1;}if(a[9]==0x7d8b)play_value=a[10];buttons++;return 1;
+ case 0x55fba0:assert(n==11);if(a[6]>1){assert(a[3]==519 && a[8]==2);assert(a[4]==6||a[4]==11);if(a[4]==6){static const uint8_t native[]={5,10,2,1,12,3};assert(!memcmp(g_mem+a[5],native,6)&&a[1]==165);}else{static const uint8_t native[]={4,2,16,0,4,4,4,4,4,4,4};assert(!memcmp(g_mem+a[5],native,11)&&a[1]==179);}}return 1;
+ case 0x8040a0:assert(n==11 && (a[9]==0x7d75 || a[9]==0x7d8b || a[9]==0x7d5 || a[9]==0x7de3));if(a[9]==0x7d5){if(!strncmp(win_str(a[8]),"Club ",5))names++;return 1;}if(a[9]==0x7de3){if(a[1]==0&&a[6]==1&&a[4]==0x001f)dates++;return 1;}if(a[9]==0x7d8b)play_value=a[10];buttons++;return 1;
  case 0x804100:assert(n==9);if(a[1]==0&&a[4]==0x001fu)dates++;else if(!strncmp(win_str(a[8]),"Club ",5))names++;return 1;
  case 0x542100:assert(n==6);snprintf(win_str(a[2]),a[3],"Club %u",rd32(g_mem,a[0]));return 1;
  default:fprintf(stderr,"unexpected callback %x\n",fn);abort();
@@ -41,7 +42,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
 int main(void)
 {
  clock_date=youth_date(2026,7,1);
- g_mem=calloc(1,0x1000000);assert(g_mem);wr32(g_mem,0xae23b4,CLUBS);wr32(g_mem,0xae235c,22);wr32(g_mem,0xae23a8,NATIONS);wr32(g_mem,0xae2350,2);
+ g_mem=calloc(1,0x1000000);assert(g_mem);wr16(g_mem,0xaebe04,0x001f);wr16(g_mem,0xae3192,0x4008);wr32(g_mem,0xae23b4,CLUBS);wr32(g_mem,0xae235c,22);wr32(g_mem,0xae23a8,NATIONS);wr32(g_mem,0xae2350,2);
  wr32(g_mem,NATIONS,0);wr32(g_mem,NATIONS+0x122,1);g_mem[NATIONS+0x11c]=2;g_mem[NATIONS+0x122+0x11c]=2;wr16(g_mem,0xae2c92,2026);wr16(g_mem,0xae2c90,181);
  for(unsigned i=0;i<22;i++){uint32_t c=CLUBS+i*0x245;wr32(g_mem,c,i);wr32(g_mem,c+0x53,i<17?NATIONS:NATIONS+0x122);}
  wr32(g_mem,0xae23d0,0x50000);wr32(g_mem,0xadadf8,1);wr32(g_mem,0xadadfc,0x60000);wr32(g_mem,0x60000,0x70000);

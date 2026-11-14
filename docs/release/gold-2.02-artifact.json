@@ -1,0 +1,15 @@
+{
+  "version": "2.02",
+  "windows_resource_version": "2.0.2",
+  "setup_bytes": 8255948,
+  "setup_sha256": "e4838057acaf3e4fb2155cf14146dbc791ce8337b0b273d2d1320db4916274d4",
+  "exe_sha256": "1ce4601ef2a5959a8ac63d0569461699eb8009eb74b878064b6d880ee9130194",
+  "pe_x64": true,
+  "system_dlls_only": true,
+  "extracted_executable_matches_build": true,
+  "native_default_filter_fast_path_checked": true,
+  "staff_ca_pa_supported": true,
+  "targeted_tests_passed": 6,
+  "windows_interactive_tested": false,
+  "pixel_comparison_tested": false
+}

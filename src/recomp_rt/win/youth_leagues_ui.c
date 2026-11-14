@@ -9,6 +9,7 @@
 #include "ui_strings.h"
 #include <stdio.h>
 #define STACK 0xb74450u
+static int panel_bottom=519;
 static uint32_t scratch,last_club,last_team,last_mode,last_season,message_club,message_team;
 static const char *message;
 #define PLAY_ID 0x7d8bu
@@ -44,24 +45,28 @@ static int opponents_playable(const YouthFixture *f)
 static void match_preview(uint32_t club,unsigned team,const YouthFixture *f,int top,int managed)
 {
  char home[128],away[128],line[128];club_name(f->home,home);club_name(f->away,away);
- uint32_t names=area(top+20,3,(uint8_t[]){5,1,5});
- uint32_t base=rd32(g_mem,0xae23b4u);
+ uint32_t base=rd32(g_mem,0xae23b4u);unsigned y,m,d;youth_date_parts(f->date,&y,&m,&d);
+ /* Same 110..360 / 530..780 top strip and 20px controls as 0x45ccf0. */
+ snprintf(line,sizeof line,"%02u/%02u/%u",d,m,y);
+ uint32_t ar=invoke(0x55fba0u,display(),11,(uint32_t[]){110,(uint32_t)top,360,(uint32_t)top+20,1,0,1,0,1,0,UINT32_MAX});
+ native_list_styled_cell(scratch,ar,0,0,line,0,0,1,rd16(g_mem,0xae317eu),rd16(g_mem,0xae3184u));
+ uint32_t names=invoke(0x55fba0u,display(),11,(uint32_t[]){110,(uint32_t)top+25,780,(uint32_t)top+60,3,0,1,0,1,0,UINT32_MAX});
  cell(names,0,home,0x7d5u,base+f->home*581u,3);cell(names,1,"-",0,0,3);cell(names,2,away,0x7d5u,base+f->away*581u,3);
- unsigned y,m,d;youth_date_parts(f->date,&y,&m,&d);
- const char *labels[]={ui_text("Date","Data"),ui_text("Competition","Competizione"),ui_text("Venue","Campo"),ui_text("Status","Stato")};
- for(unsigned i=0;i<4;i++){
-  uint32_t a=area(top+65+i*28,2,(uint8_t[]){2,5});cell(a,0,labels[i],0,0,3);
-  if(i==0)snprintf(line,sizeof line,"%02u/%02u/%u",d,m,y);
-  else if(i==1)snprintf(line,sizeof line,"%s %s",ui_text("League","Campionato"),club_team_name(team));
-  else if(i==2)snprintf(line,sizeof line,"%s",f->home==rd32(g_mem,club)?ui_text("Home","Casa"):ui_text("Away","Trasferta"));
+ const char *labels[]={ui_text("Competition","Competizione"),ui_text("Venue","Campo"),ui_text("Status","Stato")};
+ unsigned font=3;uint32_t height=invoke(0x5e5cd0u,0,1,&font);if(!height)height=18;
+ for(unsigned i=0;i<3;i++){
+  g_mem[scratch+256]=2;g_mem[scratch+257]=5;
+  uint32_t a=invoke(0x55fba0u,display(),11,(uint32_t[]){110,(uint32_t)top+65+i*height,780,(uint32_t)top+65+(i+1)*height,2,scratch+256,1,0,1,0,UINT32_MAX});cell(a,0,labels[i],0,0,3);
+  if(i==0)snprintf(line,sizeof line,"%s %s",ui_text("League","Campionato"),club_team_name(team));
+  else if(i==1)snprintf(line,sizeof line,"%s",f->home==rd32(g_mem,club)?ui_text("Home","Casa"):ui_text("Away","Trasferta"));
   else if(f->played)snprintf(line,sizeof line,"%d - %d",f->home_goals,f->away_goals);
   else snprintf(line,sizeof line,"%s",ui_text("To be played","Da disputare"));
   cell(a,1,line,0,0,3);
  }
- uint32_t key=f->round*8+f->pair;
- int playable=!f->played && f->date<=youth_matches_today() && managed;
- cell(area(top+190,1,NULL),0,playable?ui_text("Play match","Gioca partita"):ui_text("Match details","Dettagli partita"),playable?PLAY_ID:0x7de3u,key,3);
- if(message && message_club==club && message_team==team)cell(area(top+225,1,NULL),0,message,0,0,2);
+ uint32_t key=f->round*8+f->pair;int playable=!f->played && f->date<=youth_matches_today() && managed;
+ ar=invoke(0x55fba0u,display(),11,(uint32_t[]){530,(uint32_t)top,780,(uint32_t)top+20,1,0,1,0,1,0,UINT32_MAX});
+ native_list_styled_cell(scratch,ar,0,0,playable?ui_text("Play match","Gioca partita"):ui_text("Match details","Dettagli partita"),playable?PLAY_ID:0x7de3u,key,1,rd16(g_mem,0xae317eu),rd16(g_mem,0xae3184u));
+ if(message && message_club==club && message_team==team)cell(area(top+65+4*height,1,NULL),0,message,0,0,2);
 }
 static int build(uint32_t club,unsigned team,unsigned mode,int top,int whole,unsigned filter)
 {
@@ -93,13 +98,17 @@ static int build(uint32_t club,unsigned team,unsigned mode,int top,int whole,uns
  }
  /* Use one native scrolling grid, as the senior fixtures panel does. */
  put(14,0);
- static const uint8_t fw[]={5,12,2,7,4},afw[]={5,10,1,10,7,4},tw[]={2,14,2,2,2,2,2,2,2};
- const uint8_t *weights=fixture_mode?(whole?afw:fw):tw;unsigned cols=fixture_mode?(whole?6:5):9;
+ static const uint8_t fw[]={5,10,2,1,12,3},afw[]={5,10,1,10,7,4},tw[]={4,2,16,0,4,4,4,4,4,4,4};
+ const uint8_t *weights=fixture_mode?(whole?afw:fw):tw;unsigned cols=fixture_mode?6:11;
  const char *afh[]={ui_text("Date","Data"),ui_text("Home","Casa"),"",ui_text("Away","Trasferta"),ui_text("Competition","Competizione"),ui_text("Result","Risultato")};
- const char *th[]={"","",ui_text("P","Gio"),ui_text("W","Vin"),ui_text("D","Par"),ui_text("L","Per"),ui_text("F","Fat"),ui_text("A","Sub"),ui_text("Pts","Pti")};
+ const char *th[]={"","","","",ui_text("P","Gio"),ui_text("W","Vin"),ui_text("D","Par"),ui_text("L","Per"),ui_text("F","Fat"),ui_text("A","Sub"),ui_text("Pts","Pti")};
+ int grid_top=fixture_mode&&!whole?top+65:top+79;
+ unsigned font=3;uint32_t height=invoke(0x5e5cd0u,0,1,&font);if(!height)height=18;
+ unsigned visible=panel_bottom>grid_top+16?(unsigned)(panel_bottom-grid_top-16)/height:1;if(!visible)visible=1;
  memcpy(g_mem+scratch+256,weights,cols);
- for(unsigned i=0;i<cols;i++)if(!fixture_mode||whole)native_list_header(display(),scratch,i,fixture_mode?afh[i]:th[i],top+57,cols,weights);
- uint32_t grid=native_list_area(display(),scratch+256,top+79,519,cols,20);
+ uint32_t grid=invoke(0x55fba0u,display(),11,(uint32_t[]){110,(uint32_t)grid_top,780,(uint32_t)panel_bottom,cols,scratch+256,visible,0,2,0,UINT32_MAX});
+ if(!fixture_mode)for(unsigned i=0;i<cols;i++)native_list_styled_cell(scratch,grid,i,0,th[i],0,0,1,rd16(g_mem,0xae317eu),rd16(g_mem,0xae3184u));
+ else if(whole)for(unsigned i=0;i<cols;i++)native_list_header(display(),scratch,i,afh[i],top+57,cols,weights);
  for(unsigned row=0;row<count && !rt_unwinding;row++){
   char label[128];
   if(fixture_mode){
@@ -107,37 +116,42 @@ static int build(uint32_t club,unsigned team,unsigned mode,int top,int whole,uns
    static const char *week_en[]={"Mon","Tue","Wed","Thu","Fri","Sat","Sun"},*week_it[]={"Lun","Mar","Mer","Gio","Ven","Sab","Dom"};
    static const char *month_en[]={"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"},*month_it[]={"Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"};
    snprintf(label,sizeof label,"%s %u %s",ui_text(week_en[f->date%7],week_it[f->date%7]),d,ui_text(month_en[m-1],month_it[m-1]));
-   native_list_styled_cell(scratch,grid,0,row,label,0x7de3u,f->round*8+f->pair,2,0x001fu,rd16(g_mem,0xae3184u));
+   native_list_styled_cell(scratch,grid,0,row,label,0x7de3u,f->round*8+f->pair,1,rd16(g_mem,0xaebe04u),rd16(g_mem,0xae3184u));
    int home=f->home==rd32(g_mem,club);club_name(whole?f->home:home?f->away:f->home,label);
-   native_list_cell(scratch,grid,1,row,label,0x7d5u,rd32(g_mem,0xae23b4u)+(whole?f->home:home?f->away:f->home)*581u,2);
-   native_list_styled_cell(scratch,grid,2,row,whole?"-":home?ui_text("H","C"):ui_text("A","T"),0,0,2,0,0x07ffu);
-   if(whole){club_name(f->away,label);native_list_cell(scratch,grid,3,row,label,0x7d5u,rd32(g_mem,0xae23b4u)+f->away*581u,2);}
+   native_list_cell(scratch,grid,1,row,label,0x7d5u,rd32(g_mem,0xae23b4u)+(whole?f->home:home?f->away:f->home)*581u,3);
+   if(!whole){
+    YouthStanding rank[16];unsigned nr=youth_league_table(g,team,rank),opponent=home?f->away:f->home;label[0]=0;
+    for(unsigned r=0;r<nr;r++)if(rank[r].club==opponent){snprintf(label,sizeof label,"%u",r+1);break;}
+    native_list_styled_cell(scratch,grid,2,row,label,0,0,2,0,rd16(g_mem,0xaebdecu));
+   }
+   native_list_styled_cell(scratch,grid,whole?2:3,row,whole?"-":home?ui_text("H","C"):ui_text("A","T"),0,0,2,0,rd16(g_mem,0xaebde8u));
+   if(whole){club_name(f->away,label);native_list_cell(scratch,grid,3,row,label,0x7d5u,rd32(g_mem,0xae23b4u)+f->away*581u,3);}
    int playable=(mode==2||mode==5)&&!f->played && f->date<=youth_matches_today() && managed && (f->home==rd32(g_mem,club)||f->away==rd32(g_mem,club));
    if(f->played)snprintf(label,sizeof label,"%d - %d",whole||home?f->home_goals:f->away_goals,whole||home?f->away_goals:f->home_goals);
    else snprintf(label,sizeof label,"%s",playable?ui_text("Play","Gioca"):"-");
-   native_list_styled_cell(scratch,grid,whole?5:4,row,label,playable?PLAY_ID:f->played?0x7de3u:0,f->round*8+f->pair,2,0x4008u,rd16(g_mem,0xae3184u));
-   snprintf(label,sizeof label,"%s %s",ui_text("League","Campionato"),club_team_name(team));native_list_styled_cell(scratch,grid,whole?4:3,row,label,0,0,2,0,rd16(g_mem,0xaebdecu));
+   native_list_styled_cell(scratch,grid,5,row,label,playable?PLAY_ID:f->played?0x7de3u:0,f->round*8+f->pair,1,rd16(g_mem,0xae3192u),rd16(g_mem,0xae3184u));
+   snprintf(label,sizeof label,"%s %s",ui_text("League","Campionato"),club_team_name(team));native_list_styled_cell(scratch,grid,4,row,label,0,0,2,0,rd16(g_mem,0xaebdecu));
   }else{
-   YouthStanding *r=table+row;snprintf(label,sizeof label,"%u%s",row+1,ui_text(".","\xb0"));native_list_styled_cell(scratch,grid,0,row,label,0,0,2,0x001fu,rd16(g_mem,0xae3184u));
-   club_name(r->club,label);native_list_styled_cell(scratch,grid,1,row,label,0x7d5u,rd32(g_mem,0xae23b4u)+r->club*581u,2,0,rd16(g_mem,r->club==rd32(g_mem,club)?0xaebdecu:0xae3184u));
+   YouthStanding *r=table+row;snprintf(label,sizeof label,"%u%s",row+1,ui_text(".","\xb0"));native_list_styled_cell(scratch,grid,0,row+1,label,0,0,1,rd16(g_mem,0xaebe04u),rd16(g_mem,0xae3184u));
+   club_name(r->club,label);native_list_styled_cell(scratch,grid,2,row+1,label,0x7d5u,rd32(g_mem,0xae23b4u)+r->club*581u,3,0,rd16(g_mem,r->club==rd32(g_mem,club)?0xaebdecu:0xae3184u));
    uint32_t values[]={r->played,r->won,r->drawn,r->lost,r->goals_for,r->goals_against,r->points};
    for(unsigned j=0;j<7;j++){
     snprintf(label,sizeof label,"%u",values[j]);
-    native_list_styled_cell(scratch,grid,j+2,row,label,0,0,2,j==6?0x4008u:0,rd16(g_mem,0xae3184u));
+    native_list_styled_cell(scratch,grid,j+4,row+1,label,0,0,j==6?1:2,j==6?rd16(g_mem,0xae3192u):0,rd16(g_mem,0xae3184u));
    }
   }
  }
  if(!count)cell(area(top+100,1,NULL),0,(mode==4||mode==6)?"Ancora nessuna partita disputata.":mode==5?"Nessuna prossima partita.":"No opponents available in this national group.",0,0,2);
  char title[128];if(fixture_mode)snprintf(title,sizeof title,"%s %u/%02u",ui_text("Season","Stagione"),youth_leagues_season(),(youth_leagues_season()+1)%100);else snprintf(title,sizeof title,"%s",ui_text("League Table","Classifica Campionato"));
- cell(area(top+(fixture_mode&&!whole?45:30),1,NULL),0,message && message_club==club && message_team==team?message:title,0,0,2);
+ cell(area(top+(fixture_mode&&!whole?25:30),1,NULL),0,message && message_club==club && message_team==team?message:title,0,0,3);
  if(fixture_mode&&!whole&&mode==2){
   /* Native season/organise strip. No archived season or youth friendly API
    * exists yet: keep those controls disabled rather than dispatching seniors. */
   const char *controls[]={ui_text("<< Season","<< Stagione"),ui_text("Season >>","Stagione >>"),ui_text("Cancel","Annulla"),ui_text("Arrange","Organizza")};
-  const unsigned x[]={110,250,520,650},right[]={250,390,650,780};
+  const unsigned x[]={110,235,530,655},right[]={235,360,655,780};
   for(unsigned i=0;i<4;i++){
    snprintf(win_str(scratch),128,"%s",controls[i]);
-   uint32_t a[]={1,x[i],(uint32_t)top+25,right[i],(uint32_t)top+45,0,0,0x30,rd16(g_mem,0xae317eu),0,0xc,2,0x9cf3u,scratch,0,0,0,UINT32_MAX};
+   uint32_t a[]={1,x[i],(uint32_t)top,right[i],(uint32_t)top+20,0,0,0x30,rd16(g_mem,0xae317eu),0,0xc,1,rd16(g_mem,0xae3184u),scratch,0,0,0,UINT32_MAX};
    invoke(0x55f990u,display(),18,a);
   }
  }
@@ -145,9 +159,11 @@ static int build(uint32_t club,unsigned team,unsigned mode,int top,int whole,uns
 }
 
 int youth_leagues_ui_build(uint32_t club,unsigned team,unsigned mode,int top)
-{return build(club,team,mode,top,0,0);}
+{panel_bottom=519;return build(club,team,mode,top,0,0);}
+int youth_leagues_ui_build_panel(uint32_t club,unsigned team,unsigned mode,int top,int bottom)
+{panel_bottom=bottom;return build(club,team,mode,top,0,0);}
 int youth_leagues_competition_build(uint32_t club,unsigned team,unsigned mode,int top,unsigned filter)
-{return build(club,team,mode,top,1,filter);}
+{panel_bottom=519;return build(club,team,mode,top,1,filter);}
 
 int youth_leagues_ui_input(uint32_t club,unsigned team,uint32_t id,uint32_t value,int managed)
 {

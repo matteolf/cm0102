@@ -318,3 +318,11 @@ INSNS[0x7A52FE] = (
     "mov ecx, dword ptr [esp + 0x14]",
     "if (rt_historical_slot_unused(esi)) goto L_7a5357; ecx = R32(esp + 0x14u);",
 )
+
+# The optional Hidden search page reuses the complete original filter frame,
+# tabs, reset and OK/Cancel. Skip only its General/Attributes body for page 3.
+INSNS[0x813BEE] = ("jne 0x81430b", "if ((eax & 0xffu) == 3u) goto L_8180da; if (!cc_e(F)) goto L_81430b;")
+
+# PLAYER_SEARCH skips the entire predicate for its default 64-bit native mask.
+# Hidden-only criteria must still reach the ordinary candidate predicate.
+INSNS[0x7AF40A] = ("je 0x7af416", "if (cc_e(F) && !rt_hidden_search_active(edi)) goto L_7af416;")

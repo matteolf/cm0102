@@ -11,7 +11,7 @@ such check, so a wrong address would only fail at run time. This list closes the
 import os
 import re
 
-CALLBACK_FILES = ("attribute_trends.c", "youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
+CALLBACK_FILES = ("hidden_search.c", "hidden_search_ui.c", "attribute_trends.c", "youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
                   "tactics.c", "groups.c", "compare.c", "compare_screen.c", "names.c", "pdf.c", "dbfolders.c",
                   "foreign.c", "season.c", "season_dates.c", "season_history.c",
                   "season_change.c", "season_kind_club_world.c", "season_comps.c", "season_bra_states.c",
@@ -24,6 +24,7 @@ CALLBACK_FILES = ("attribute_trends.c", "youth_club_screen.c", "start_date.c", "
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x5E5CD0: ("833dc4c29c00ff74", "native font height, cdecl(font), fixture/table row pitch"),
     0x5E76F0: ("a10cbeae005385c0", "native new-career player insertion progress panel"),
     0x542740: ("81ec00020000568b", "intake reserve-side availability, original B-team/nation policy"),
     0x8B37C0: ("81ec080200005557", "profile training trend, original Training screen getter"),

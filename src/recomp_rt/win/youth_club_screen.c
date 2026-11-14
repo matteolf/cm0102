@@ -176,7 +176,7 @@ static int calendar(int next)
 {
     if(!active||active->build!=0x454900u)return 0;
     uint32_t old=slot(14);put(14,active->page);
-    youth_leagues_ui_build(active->club,active->team,active->view==3?3:active->view==2?6:next?5:2,(int)rt_arg(0));
+    youth_leagues_ui_build_panel(active->club,active->team,active->view==3?3:active->view==2?6:next?5:2,(int)rt_arg(0),(int)rt_arg(1));
     if(!rt_unwinding){active->page=slot(14);put(14,old);rt_ret_cdecl(0);}return 1;
 }
 void o_0045f380(void);
