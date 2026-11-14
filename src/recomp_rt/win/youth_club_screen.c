@@ -18,7 +18,7 @@ extern const uint32_t rt_site_youth_club_tabs,rt_site_squad_selector_item;
 typedef struct {
     uint32_t node,club,build,input,leave,exit;
     unsigned team,page,view,channel;
-    uint32_t tabs[5],values[5];
+    uint32_t tabs[10],values[10];
 } Screen;
 static Screen records[64],*active;
 static uint32_t opening_club,heading_text;
@@ -90,7 +90,7 @@ static void input(void)
         else if(id==0x7de3u){youth_competition_open_fixture(r->club,r->team,v);handled=1;}
         else if(id==0x7d75u){r->page=v;handled=1;}
         else if(id==0x7d8bu){handled=youth_leagues_ui_input(r->club,r->team,id,v,own(r->club));}
-        else for(unsigned i=0;i<5;i++)if(id==r->tabs[i]&&v==r->values[i]){r->view=0;r->page=0;break;}
+        else for(unsigned i=0;i<10;i++)if(id==r->tabs[i]&&v==r->values[i]){r->view=0;r->page=0;break;}
     }
     if(!handled)result=invoke(r->input,1,&arg);
     if(entered)youth_context_end();active=old;
@@ -163,7 +163,7 @@ RT_WRAP(005ed780, youth_club_tabs)
 {
     if(active&&active->build==0x454900u&&rd32(g_mem,cpu.esp)==rt_site_youth_club_tabs&&rt_arg(1)==10){
         uint32_t items=rt_arg(0);
-        for(unsigned i=0;i<5;i++){active->tabs[i]=rd32(g_mem,items+i*0xd4+0xcc);active->values[i]=rd32(g_mem,items+i*0xd4+0xd0);}
+        for(unsigned i=0;i<10;i++){active->tabs[i]=rd32(g_mem,items+i*0xd4+0xcc);active->values[i]=rd32(g_mem,items+i*0xd4+0xd0);}
         snprintf(win_str(items+7*0xd4+4),0xc8,"Ultima Partita");
         wr32(g_mem,items+7*0xd4+0xcc,RESULTS_ID);wr32(g_mem,items+7*0xd4+0xd0,8);
         wr32(g_mem,items+8*0xd4+0xcc,TABLE_ID);wr32(g_mem,items+8*0xd4+0xd0,9);
@@ -176,7 +176,7 @@ static int calendar(int next)
 {
     if(!active||active->build!=0x454900u)return 0;
     uint32_t old=slot(14);put(14,active->page);
-    youth_leagues_ui_build(active->club,active->team,active->view==3?3:active->view==2?6:next?5:2,95);
+    youth_leagues_ui_build(active->club,active->team,active->view==3?3:active->view==2?6:next?5:2,(int)rt_arg(0));
     if(!rt_unwinding){active->page=slot(14);put(14,old);rt_ret_cdecl(0);}return 1;
 }
 void o_0045f380(void);

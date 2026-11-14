@@ -149,6 +149,8 @@ static const Row rows[] = {
     {3, OPT_STARTER_NO_WORK_PERMITS, ROW_SWITCH, "No work permits", "Foreign-player rules\nremain separate"},
     {3, OPT_STARTER_MANAGE_ANY_TEAM, ROW_SWITCH, "Manage any team", "Includes background leagues"},
     {3, OPT_STARTER_FIVE_SUBS, ROW_SWITCH, "9 on bench / 5 changes", "Upcoming fixtures"},
+    {4, OPT_SHOW_ABILITY, ROW_SWITCH, "Mostra CA e potenziale", "Profilo giocatore"},
+    {4, OPT_SHOW_REGEN_ORIGIN, ROW_SWITCH, "Mostra Regenerated From", "Scheda Trasferimento"},
     {4, OPT_DEBUG_MODE, ROW_SWITCH, "Debug mode", "Show/hide log console\nApplies immediately"},
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))

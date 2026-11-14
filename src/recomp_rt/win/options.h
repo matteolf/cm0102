@@ -55,6 +55,8 @@ typedef enum {
     OPT_EXPANDED_SCOUTS, /* on: up to 124 scouts, all with independent assignments */
     OPT_START_DATE, /* text: auto, MM-DD, or next:MM-DD; new games only */
     OPT_DEBUG_MODE, /* switch, off: show the Windows diagnostic console */
+    OPT_SHOW_ABILITY, /* profile CA/PA, off */
+    OPT_SHOW_REGEN_ORIGIN, /* transfer tab origin, off */
     OPT_COUNT
 } OptionId;
 

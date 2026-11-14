@@ -11,6 +11,10 @@
  * (user32.c), RECOMP_NO_BOX=1 (message boxes only on stderr), RECOMP_USER_DIR (another user folder,
  * for test runs). */
 #include "win.h"
+#ifndef CM0102_VERSION
+#define CM0102_VERSION "dev"
+#endif
+
 #include "qsort6.h"
 #include "host.h"
 #include "season.h"
@@ -122,7 +126,7 @@ int main(int argc, char **argv)
      int ok=gold_log_open_file(log_path);atexit(gold_log_close_file);
      fprintf(stderr,"recomp: persistent diagnostic log: %s (%s)\n",log_path,ok?"ready":"FAILED");}
 #endif
-    {char program[1800];if(host_program_path(program,sizeof program))fprintf(stderr,"recomp: Gold Edition 2.0.0 executable: %s\n",program);}
+    {char program[1800];if(host_program_path(program,sizeof program))fprintf(stderr,"recomp: Gold Edition " CM0102_VERSION " executable: %s\n",program);}
     win_trace = getenv("RECOMP_TRACE") && *getenv("RECOMP_TRACE");
     win_read_settings();
     season_init();                       /* RECOMP_START_SEASON (season.c) */

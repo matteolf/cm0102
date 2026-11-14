@@ -48,6 +48,7 @@
  * new player changes the counts of his slot. A queued slot keeps its old player data until the new player takes
  * it. The wrap takes the old player out of the counts before it decides. */
 #include "win.h"
+#include "regen_origin.h"
 #include "youth_pool.h"
 #include "historical_intake.h"
 #include "options.h"
@@ -154,6 +155,15 @@ RT_WRAP(007a65d0, youth_pool_regen_queue)
     counted = 0;
 }
 
+static void native_regen_with_origin(uint32_t slot)
+{
+    uint32_t self=cpu.ecx,pool=rd32(g_mem,self+0x3c);
+    const char *source=pool&&rd32(g_mem,self+0x40)?regen_origin_pool_name(rd32(g_mem,pool)):NULL;
+    char origin[128];snprintf(origin,sizeof origin,"%s",source?source:"");
+    uint32_t old_birth=rd32(g_mem,slot+0x10);
+    o_007abac0();
+    if(!rt_unwinding && rd32(g_mem,slot+0x61) && rd32(g_mem,slot+0x10)!=old_birth)regen_origin_record(slot,origin);
+}
 /* PLAYER_REGEN::regenerate_as_youth_player 0x7abac0, thiscall (ret 4), the staff slot on the stack. */
 RT_WRAP(007abac0, youth_pool_new_player)
 {
@@ -166,7 +176,7 @@ RT_WRAP(007abac0, youth_pool_new_player)
     uint32_t pool = rd32(g_mem, self + 0x3c), pool_count = rd32(g_mem, self + 0x40);
     int nation = pool && pool_count && t.nations ? (int)rd32(g_mem, pool + 4) : -1;
     if (nation < 0 || nation >= t.count) {
-        o_007abac0();
+        native_regen_with_origin(slot);
         return;
     }
     if (!counted) count_all(&t);
@@ -187,7 +197,7 @@ RT_WRAP(007abac0, youth_pool_new_player)
         wr32(g_mem, pool + 8, 0);
     }
     if (young && (int)start_players <= YOUTH_POOL_OLDER_MAX) wr32(g_mem, trec + 0x88, YOUTH_POOL_OLDER_MAX + 1);
-    o_007abac0();
+    native_regen_with_origin(slot);
     /* No return on rt_unwinding here: +0x88 and the pool entry must go back in every case. */
     add(&t, slot, 1);
     wr32(g_mem, trec + 0x88, start_players);
