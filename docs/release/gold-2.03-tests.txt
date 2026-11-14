@@ -1,0 +1,30 @@
+Test project /workspace/cm0102-2.0/work/test-2.01
+    Start   8: options
+1/7 Test   #8: options ..........................   Passed    0.21 sec
+    Start  77: season_part
+2/7 Test  #77: season_part ......................   Passed    0.17 sec
+    Start  82: new_game_player_snapshot
+3/7 Test  #82: new_game_player_snapshot .........   Passed    0.11 sec
+    Start  83: new_game_player_leap_birthday
+4/7 Test  #83: new_game_player_leap_birthday ....   Passed    0.10 sec
+    Start 127: intake_news
+5/7 Test #127: intake_news ......................   Passed    0.03 sec
+    Start 128: hidden_search
+6/7 Test #128: hidden_search ....................   Passed    0.06 sec
+    Start 129: updates_screen
+7/7 Test #129: updates_screen ...................   Passed    0.02 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =   0.71 sec
+
+After final load scheduling guard:
+Test project /workspace/cm0102-2.0/work/test-2.01
+    Start 82: new_game_player_snapshot
+1/2 Test #82: new_game_player_snapshot .........   Passed    0.12 sec
+    Start 83: new_game_player_leap_birthday
+2/2 Test #83: new_game_player_leap_birthday ....   Passed    0.04 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.17 sec

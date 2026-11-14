@@ -1,0 +1,15 @@
+{
+  "version": "2.03",
+  "windows_resource_version": "2.0.3",
+  "setup_bytes": 8287323,
+  "setup_sha256": "9933144851fc8d7296061308ee366d12fa0623f6d50d83a76b307ba3e83967f1",
+  "exe_sha256": "4494825582acbed9b65553de853e57d1730f805fea8e6757dd34daebd9e992a2",
+  "gold_logo_sha256": "edf7268d8f0cc2e971dd2fc70640fa9a956f7912e2029cae86cd677e3d891c3e",
+  "pe_x64": true,
+  "system_dlls_only": true,
+  "extracted_executable_matches_build": true,
+  "extracted_gold_logo_matches_source": true,
+  "targeted_tests_passed": 7,
+  "windows_interactive_tested": false,
+  "pixel_comparison_tested": false
+}

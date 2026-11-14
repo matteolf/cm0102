@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.2 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.4 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.02")
+set(CM0102_DISPLAY_VERSION "2.04")
 
 find_package(SDL2 REQUIRED)
 
@@ -604,6 +604,9 @@ if(NOT WIN32)
     target_include_directories(attribute_trends_test PRIVATE src/recomp_rt src/recomp_rt/win)
     target_link_libraries(attribute_trends_test PRIVATE m)
     add_test(NAME attribute_trends COMMAND attribute_trends_test)
+    add_executable(intake_news_test tests/intake/test_news_visibility.c src/recomp_rt/win/intake_news.c)
+    target_include_directories(intake_news_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME intake_news COMMAND intake_news_test)
     add_executable(hidden_search_test tests/options/test_hidden_search.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/hidden_search_ui.c)
     target_include_directories(hidden_search_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME hidden_search COMMAND hidden_search_test)

@@ -1,3 +1,4 @@
+!include "gold-branding.nsh"
 !include "player-data.nsh"
 ; The Windows installer of CM 01/02: Gold Edition (NSIS 3, made on the Mac with makensis).
 ; packaging/windows/windows.cmake runs it with these defines:
@@ -125,6 +126,7 @@ Section "Install"
 
   SetOutPath "$INSTDIR\game"
   File /r "${GAME_DIR}/*"
+  !insertmacro InstallGoldBranding
 !ifdef PREPARER
   Delete "$INSTDIR\Gold-Prepara-Giocatori.exe"
   Delete "$INSTDIR\Prepara giocatori.lnk"

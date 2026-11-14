@@ -57,6 +57,7 @@ typedef enum {
     OPT_DEBUG_MODE, /* switch, off: show the Windows diagnostic console */
     OPT_SHOW_ABILITY, /* profile CA/PA, off */
     OPT_SHOW_REGEN_ORIGIN, /* transfer tab origin, off */
+    OPT_HIDDEN_SEARCH, /* optional hidden-attribute search, off */
     OPT_COUNT
 } OptionId;
 

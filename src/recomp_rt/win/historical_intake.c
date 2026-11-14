@@ -35,8 +35,11 @@ static uint32_t *contract_owners,contract_owner_count;
 static unsigned placement_warnings;
 static uint32_t count,player_end,staff_cursor,generation;
 static int attempted,regenerating,last_year,last_day=-1,preparing_data;
+static uint32_t reconcile_cursor,reconcile_added;
+static unsigned reconcile_wait;
+static int reconcile_active;
 static int deferred_year,deferred_start,deferred_days,loading;
-void historical_intake_loading(int active){loading=active!=0;}
+void historical_intake_loading(int active){loading=active!=0;if(loading)reconcile_active=0;}
 static Map present,aliases,names[3],clubs,nations;
 
 static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
@@ -221,6 +224,7 @@ void historical_intake_reset(void)
 {
  free(contract_owners);contract_owners=NULL;contract_owner_count=0;
  map_free(&present);map_free(&aliases);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
+ reconcile_active=0;reconcile_cursor=reconcile_added=0;reconcile_wait=0;
  staff_cursor=0;last_year=0;last_day=-1;regenerating=0;deferred_year=deferred_days=0;
  /* The immutable pack and allocation proof survive create_game's reset. */
 }
@@ -653,45 +657,71 @@ void historical_intake_new_game(void)
  fprintf(stderr,"recomp: new-game player files: %u active, %u pending twelfth birthday, %u existing excluded, %u unresolved, %u retained partial placements; career roster sealed\n",active,pending,existing,failed,partial);
  if(!rt_unwinding)rt_attribute_audit("after-new-game-player-files");
 }
-void historical_intake_day(void)
+static int activate_pending(uint32_t i,int year,int today)
 {
- if(loading||rt_unwinding||!season_game_on()||!intake_ledger_sealed())return;
- int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
- if(year<1901||year>9987||today<0||today>=365+leap(year)||(year==last_year&&today==last_day))return;
- last_year=year;last_day=today;
  uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N);
- for(uint32_t i=0;i<intake_ledger_count()&&!rt_unwinding;i++){
-  uint32_t id,pid,cid,nid;unsigned born,day;if(!intake_ledger_pending(i,&id,&pid,&cid,&nid,&born,&day))continue;
+  uint32_t id,pid,cid,nid;unsigned born,day;if(!intake_ledger_pending(i,&id,&pid,&cid,&nid,&born,&day))return 0;
   int m,d;month_day(born,(int)day,&m,&d);if(d>month_days(year,m))d=month_days(year,m);
-  int age=year-(int)born-(today<doy(year,m,d));if(age<12)continue;
+  int age=year-(int)born-(today<doy(year,m,d));if(age<12)return 0;
   if(id>=sn||pid>=pn)rt_fatal("saved birthday IDs are outside the career tables");
   uint32_t person=staff+id*110u,pdata=players+pid*70u;
   if(rd32(g_mem,person)!=id||rd32(g_mem,pdata)!=pid||rd32(g_mem,person+0x61)!=pdata)rt_fatal("saved birthday identity no longer matches the career");
+  if(g_mem[person+0x5f]!=6){intake_ledger_activate(i);return 0;} /* already active: never overwrite club/contract */
   uint32_t nat=rd32(g_mem,0xae23a8u),nn=rd32(g_mem,0xae2350u),club=rd32(g_mem,0xae23b4u),nc=rd32(g_mem,0xae235cu);
   if(nid>=nn)rt_fatal("saved birthday nationality is outside the career");
   g_mem[person+0x5f]=2;wr32(g_mem,person+0x1a,nat+nid*290u);wr16(g_mem,person+0x18,age);
   if(cid!=UINT32_MAX&&cid<nc){
-   club+=cid*581u;uint32_t args[]={person,club};uint32_t result=call(0x7a6f10u,rd32(g_mem,REGEN),2,args);if(rt_unwinding)return;
-   uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&person);if(rt_unwinding)return;
+   club+=cid*581u;uint32_t args[]={person,club};uint32_t result=call(0x7a6f10u,rd32(g_mem,REGEN),2,args);if(rt_unwinding)return 0;
+   uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&person);if(rt_unwinding)return 0;
    if((result&255u)&&rd32(g_mem,person+0x39)==club&&contract){
     int cm,cd;month_day(year,today,&cm,&cd);if(cd>month_days(year+2,cm))cd=month_days(year+2,cm);
     date_set(contract+0x25,year,today);date_set(contract+0x2d,year+2,doy(year+2,cm,cd));memcpy(g_mem+person+0x46,g_mem+contract+0x2d,8);
     g_mem[contract+0x35]=(uint8_t)((g_mem[contract+0x35]&0xc0u)|2u);
-    stats_club_record(pdata);if(rt_unwinding)return;
-    unsigned team=youth_team_for_club(club,age);if(team==CLUB_RESERVES){uint32_t reserve[]={club};if(!call(0x542740u,0,1,reserve))team=CLUB_FIRST;if(rt_unwinding)return;}
+    stats_club_record(pdata);if(rt_unwinding)return 0;
+    unsigned team=youth_team_for_club(club,age);if(team==CLUB_RESERVES){uint32_t reserve[]={club};if(!call(0x542740u,0,1,reserve))team=CLUB_FIRST;if(rt_unwinding)return 0;}
     if(!club_team_move(cid,id,team,age))rt_fatal("cannot activate the saved youth squad assignment");
    }else fprintf(stderr,"recomp: birthday player %u visible; requested club assignment incomplete\n",id);
   }
   intake_ledger_activate(i);
   if(rd32(g_mem,PLAYER_N)!=pn||rd32(g_mem,STAFF_N)!=sn)rt_fatal("birthday activation unexpectedly changed table counts");
   fprintf(stderr,"recomp: twelfth-birthday activation: staff=%u player=%u date=%d/%d; IDs unchanged\n",id,pid,year,today+1);
+ return 1;
+}
+void historical_intake_day(void)
+{
+ if(loading||rt_unwinding||!season_game_on()||!intake_ledger_sealed())return;
+ int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
+ if(year<1901||year>9987||today<0||today>=365+leap(year)||(year==last_year&&today==last_day))return;
+ last_year=year;last_day=today;
+ for(uint32_t i=0;i<intake_ledger_count()&&!rt_unwinding;i++)activate_pending(i,year,today);
+}
+/* Run only after the load has returned to the main idle poll. A fixed scan
+ * quota plus a 1.5ms soft time budget, at most one native activation per poll.
+ * No ZIP/catalogue/pack IO, live-table expansion or ID replacement. */
+void historical_intake_reconcile_poll(uint32_t ret)
+{
+ extern const uint32_t rt_site_main_poll;
+ if(ret!=rt_site_main_poll||loading||rt_unwinding||!reconcile_active||!season_game_on())return;
+ if(reconcile_wait){reconcile_wait--;return;}
+ int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
+ if(year<1901||year>9987||today<0||today>=365+leap(year))return;
+ uint64_t start=host_unix_time_us();unsigned visited=0;
+ while(reconcile_cursor<intake_ledger_count()&&visited<8192&&!rt_unwinding){
+  int added=activate_pending(reconcile_cursor,year,today);if(rt_unwinding)return;
+  reconcile_cursor++;visited++;reconcile_added+=added;
+  if(added||(!(visited%64)&&host_unix_time_us()-start>=1500))break;
+ }
+ if(reconcile_cursor>=intake_ledger_count()){
+  fprintf(stderr,"recomp: after-load intake check: %u saved identities checked, %u pending players activated; no external catalog read\n",reconcile_cursor,reconcile_added);reconcile_active=0;
  }
 }
+
 void historical_intake_loaded(void)
 {
  /* Loading restores fixed IDs. The next ordinary contract tick may activate
   * a saved birthday due today; no external player file is consulted. */
  last_year=0;last_day=-1;
+ reconcile_active=0;
  deferred_year=deferred_days=0;
  stats_repair_loaded();if(rt_unwinding)return;
  if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
@@ -706,6 +736,7 @@ void historical_intake_loaded(void)
  }
  if(repaired)fprintf(stderr,"recomp: moved %u unavailable youth assignments to visible senior/reserve squads; player IDs unchanged\n",repaired);
  rt_attribute_audit("after-load");
+ if(!rt_unwinding){reconcile_cursor=reconcile_added=0;reconcile_wait=2;reconcile_active=intake_ledger_sealed();}
 }
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
