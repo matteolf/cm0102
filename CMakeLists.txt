@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.1 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.2 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.01")
+set(CM0102_DISPLAY_VERSION "2.02")
 
 find_package(SDL2 REQUIRED)
 
@@ -402,7 +402,7 @@ if(NOT WIN32)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
         src/recomp_rt/win/season_change.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
-        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c)
+        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c)
     target_include_directories(season_part_test PRIVATE include src/recomp_rt/win src/recomp_rt src/cm3)
     add_test(NAME season_part COMMAND season_part_test)
     add_executable(intake_preference_sort_test tests/intake/test_preference_sort.c src/recomp_rt/win/intake_preference_sort.c src/recomp_rt/win/qsort6.c)
@@ -604,6 +604,9 @@ if(NOT WIN32)
     target_include_directories(attribute_trends_test PRIVATE src/recomp_rt src/recomp_rt/win)
     target_link_libraries(attribute_trends_test PRIVATE m)
     add_test(NAME attribute_trends COMMAND attribute_trends_test)
+    add_executable(hidden_search_test tests/options/test_hidden_search.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/hidden_search_ui.c)
+    target_include_directories(hidden_search_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME hidden_search COMMAND hidden_search_test)
     add_executable(profile_extras_test tests/groups/test_profile_extras.c
         src/recomp_rt/win/groups.c src/recomp_rt/win/groups_layout.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/regen_origin_ui.c)
     target_include_directories(profile_extras_test PRIVATE src/recomp_rt src/recomp_rt/win)

@@ -11,6 +11,7 @@
  * "display = classic", "display = widescreen" or "display = desktop". options.c reads it and writes it when it is missing. The HD mode of
  * 0.4.0 to 0.5.0 (1920x1080) is gone (Max, 2026-10-16): an old "display = hd" line gives the default mode. */
 #include "win.h"
+#include "hidden_search.h"
 #include "host.h"
 #include "options.h"
 #include "winscale.h"
@@ -120,6 +121,7 @@ void o_005e5ad0(void);
  * owner). */
 RT_WRAP(0055fba0, area_create)
 {
+    hidden_search_area_before();
     int actions_area=player_actions_area_before();
     columns_area_before();
     scale_rect_args(0);

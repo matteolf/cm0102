@@ -1,0 +1,17 @@
+Test project /workspace/cm0102-2.0/work/test-2.01
+    Start  22: player_actions
+1/6 Test  #22: player_actions ...................   Passed    0.02 sec
+    Start  23: youth_club_screen
+2/6 Test  #23: youth_club_screen ................   Passed    0.01 sec
+    Start  25: youth_leagues_ui
+3/6 Test  #25: youth_leagues_ui .................   Passed    0.01 sec
+    Start  77: season_part
+4/6 Test  #77: season_part ......................   Passed    0.03 sec
+    Start 127: hidden_search
+5/6 Test #127: hidden_search ....................   Passed    0.01 sec
+    Start 128: updates_screen
+6/6 Test #128: updates_screen ...................   Passed    0.01 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   0.09 sec

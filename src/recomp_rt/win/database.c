@@ -487,17 +487,19 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.01"),0});
-    static uint32_t items;if(!items)items=win_static_alloc(6*ITEM_SIZE);
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.02"),0});
+    static uint32_t items;if(!items)items=win_static_alloc(8*ITEM_SIZE);
     const char *lines[]={
+        "Agg. 2.02 Aggiornata ricerca: scheda Nascoste con 13 filtri reali, CA e PA.",
+        "Agg. 2.02 Aggiornate Under: colonne, caratteri e geometria dei pannelli nativi.",
         "Agg. 2.01 Aggiornato profilo: CA e potenziale allineati nella prima colonna.",
         "Agg. 2.01 Aggiornato Trasferimento: origine dei giocatori rigenerati.",
         "Agg. 2.01 Aggiornate impostazioni: due opzioni separate per CA/PA e origine.",
         "Agg. 2.01 Aggiornate pagine Under e scheda Prossima partita.",
         "Agg. 2.01 Aggiornata pagina iniziale con lo storico aggiornamenti.",
         "Agg. 2.0 Aggiornato pacchetto completo: gioco, dati e giocatori elaborati."};
-    for(unsigned i=0;i<6;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
-    call(MENU,11,(uint32_t[]){110,145,780,505,1,6,2,6,items,0,0});
+    for(unsigned i=0;i<8;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
+    call(MENU,11,(uint32_t[]){110,145,780,505,1,8,2,8,items,0,0});
     uint32_t back=call_this(CANNOT_GO_BACK,SCREENS,1,(uint32_t[]){0})==0;
     call(BACK_BAR,2,(uint32_t[]){back,0});rt_ret_cdecl(0);
 }

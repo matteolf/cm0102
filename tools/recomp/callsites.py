@@ -20,6 +20,8 @@ CALL_SITES = {
     "manager_reserves_item": (0x75EBB7, 0x55F990),
     "manager_first_item": (0x75EB3C, 0x55F990),
     # Attribute colours (#19): the label create 0x804100 of an attribute number.
+    "hidden_filter_tabs_area": (0x81377A, 0x55FBA0),
+    "hidden_filter_body_area": (0x813A38, 0x55FBA0),
     "profile_value": (0x87AC15, 0x804100),       # player profile, every value cell (0x87a510)
     "squad_attribute": (0x45C7CA, 0x804100),     # squad list, View Attributes (0x456900)
     # Attribute groups (#43): the attribute area and the name label of each cell of the player profile

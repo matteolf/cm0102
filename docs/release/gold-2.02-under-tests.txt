@@ -1,0 +1,7 @@
+Test project /workspace/cm0102-2.0/work/test-2.01
+    Start 25: youth_leagues_ui
+1/1 Test #25: youth_leagues_ui .................   Passed    0.08 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.09 sec

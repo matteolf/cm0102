@@ -8,6 +8,7 @@
 #endif
 #include <assert.h>
 #include <stdlib.h>
+void hidden_search_area_before(void){}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;uint32_t rt_screen_w=1280,rt_screen_h=800;
 const uint32_t rt_site_main_poll=0x7fcc19,rt_site_profile_background=0x55f43b;
 enum {S=0xb74450,D=0x200000,PERSON=0x10000,CLUB=0x11000,NODE=0x12000,STACK=0x100000,SURFACE=0x13000,PIXELS=0x800000};

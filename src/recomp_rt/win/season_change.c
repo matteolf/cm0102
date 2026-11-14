@@ -34,6 +34,7 @@
 #include "intake_ledger.h"
 #include "win.h"
 #include "regen_origin.h"
+#include "hidden_search.h"
 #include "startup_log.h"
 #ifdef GOLD_DIAGNOSTIC_LOG
 #define DAY_PHASE(label,op) STARTUP_PHASE(label,op)
@@ -450,6 +451,7 @@ void season_change_reset(void)
     historical_intake_reset();
     intake_ledger_reset();
     regen_origin_reset();
+    hidden_search_reset();
     coach_assignment_reset();
     youth_leagues_reset();
     youth_runtime_reset();
@@ -477,10 +479,10 @@ static int part_caps(void) { return caps_wide_form() != 0; }
 uint32_t season_change_part_size(void)
 {
     uint32_t pending = season_friendly_part_size(), caps = caps_wide_part_size(), coaches = coach_assignment_tail_size();
-    uint32_t youth = club_teams_tail_size(), tactics = youth_tactics_tail_size(), leagues = youth_leagues_tail_size(), intake = intake_ledger_tail_size(), regen = regen_origin_tail_size();
-    if (!news_count && !rename_count && season_point <= season_start_year() && !pending && !caps && !coaches && !youth && !tactics && !leagues && !intake && !regen) return 0;
-    if ((caps || coaches || youth || tactics || leagues || intake || regen) && !pending) pending = 4;          /* the count 0 of an empty list */
-    uint32_t n = 4 + 4 + (uint32_t)rename_count * (4 + NAME_ROOM) + 4 + pending + caps + coaches + youth + tactics + leagues + intake + regen;
+    uint32_t youth = club_teams_tail_size(), tactics = youth_tactics_tail_size(), leagues = youth_leagues_tail_size(), intake = intake_ledger_tail_size(), regen = regen_origin_tail_size(), hidden = hidden_search_tail_size();
+    if (!news_count && !rename_count && season_point <= season_start_year() && !pending && !caps && !coaches && !youth && !tactics && !leagues && !intake && !regen && !hidden) return 0;
+    if ((caps || coaches || youth || tactics || leagues || intake || regen || hidden) && !pending) pending = 4;          /* the count 0 of an empty list */
+    uint32_t n = 4 + 4 + (uint32_t)rename_count * (4 + NAME_ROOM) + 4 + pending + caps + coaches + youth + tactics + leagues + intake + regen + hidden;
     for (int i = 0; i < news_count; i++) n += 12 + news[i].len;
     return n;
 }
@@ -516,7 +518,7 @@ void season_change_part_write(uint8_t *out)
     uint32_t pending = season_friendly_part_size();
     season_friendly_part_write(out + at);       /* row A18: the qualifiers that wait for the first running season */
     uint32_t coaches = coach_assignment_tail_size();
-    if ((part_caps() || coaches || club_teams_tail_size() || youth_tactics_tail_size() || youth_leagues_tail_size() || intake_ledger_tail_size() || regen_origin_tail_size()) && !pending) {
+    if ((part_caps() || coaches || club_teams_tail_size() || youth_tactics_tail_size() || youth_leagues_tail_size() || intake_ledger_tail_size() || regen_origin_tail_size() || hidden_search_tail_size()) && !pending) {
         put32(out + at, 0);
         pending = 4;
     }
@@ -527,6 +529,7 @@ void season_change_part_write(uint8_t *out)
     if(youth_leagues_tail_size())youth_leagues_tail_write(out+at+pending+caps_wide_part_size()+coaches+club_teams_tail_size()+youth_tactics_tail_size());
     if(intake_ledger_tail_size())intake_ledger_tail_write(out+at+pending+caps_wide_part_size()+coaches+club_teams_tail_size()+youth_tactics_tail_size()+youth_leagues_tail_size());
     if(regen_origin_tail_size())regen_origin_tail_write(out+at+pending+caps_wide_part_size()+coaches+club_teams_tail_size()+youth_tactics_tail_size()+youth_leagues_tail_size()+intake_ledger_tail_size());
+    if(hidden_search_tail_size())hidden_search_tail_write(out+at+pending+caps_wide_part_size()+coaches+club_teams_tail_size()+youth_tactics_tail_size()+youth_leagues_tail_size()+intake_ledger_tail_size()+regen_origin_tail_size());
 }
 
 static int season_change_part_read_base(const uint8_t *in, uint32_t n, uint32_t form)
@@ -594,6 +597,9 @@ static int season_change_part_read_base(const uint8_t *in, uint32_t n, uint32_t 
  * order; the existing season and caps parsers retain their exact input range. */
 int season_change_part_read(const uint8_t *in, uint32_t n, uint32_t form)
 {
+    uint32_t hidden_n=n, without_hidden;
+    if(!hidden_search_tail_split(in,n,&without_hidden)){season_change_reset();return 0;}
+    n=without_hidden;
     uint32_t original_n=n, without_regen;
     if(!regen_origin_tail_split(in,n,&without_regen)){season_change_reset();return 0;}
     n=without_regen;
@@ -609,7 +615,8 @@ int season_change_part_read(const uint8_t *in, uint32_t n, uint32_t form)
         !youth_tactics_tail_read(in,without_leagues,without_tactics) ||
         !youth_leagues_tail_read(in,without_intake,without_leagues) ||
         !intake_ledger_tail_read(in,n,without_intake) ||
-        !regen_origin_tail_read(in,original_n,without_regen)) {
+        !regen_origin_tail_read(in,original_n,without_regen) ||
+        !hidden_search_tail_read(in,hidden_n,without_hidden)) {
         season_change_reset();
         caps_wide_reset();
         return 0;

@@ -6,6 +6,10 @@ Estrarre tutto e avviare Setup.exe. Gioco e dati sono gia inclusi: non servono a
 
 Questa cartella mantiene i database e gli strumenti di esportazione necessari. Gli eseguibili dei vecchi aggiornamenti sono sostituiti dal pacchetto completo 2.0.
 
+## Aggiornamento 2.02
+
+[Scarica il setup 2.02](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.2/downloads/Gold-Update-2.02-x64-Setup.exe) per la Gold Edition 2.0 già installata. Include la scheda Nascoste nella ricerca e le correzioni dei pannelli Under. [Istruzioni e verifiche](../docs/release/gold-2.02.md).
+
 ## Aggiornamento 2.01
 
 [Scarica il setup 2.01](https://github.com/matteolf/cm0102/raw/refs/heads/main/downloads/Gold-Update-2.01-x64-Setup.exe) per la Gold Edition 2.0 già installata. [Novità, opzioni e istruzioni](../docs/release/gold-2.01.md).

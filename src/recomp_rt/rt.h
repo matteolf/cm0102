@@ -330,6 +330,7 @@ void rt_unimpl(uint32_t at, const char *text) __attribute__((noreturn));
 void rt_fell_off(uint32_t at) __attribute__((noreturn));
 void rt_bad_jump(uint32_t at, uint32_t target) __attribute__((noreturn));
 void rt_missing_import(const char *name) __attribute__((noreturn));
+int rt_hidden_search_active(uint32_t search);
 void rt_fatal(const char *fmt, ...) __attribute__((noreturn, format(printf, 1, 2)));
 
 /* Replacement functions. RT_REPLACE marks a function of the original that the runtime replaces; the

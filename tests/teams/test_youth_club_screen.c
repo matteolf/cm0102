@@ -53,8 +53,8 @@ void o_007fe600(void){push_original(0);}void o_007fe4a0(void){push_original(1);}
 void f_00803f30(void){wr32(g_mem,cpu.esp+12,youth_club_heading(rt_arg(2)));snprintf(heading,sizeof heading,"%s",win_str(rt_arg(2)));rt_ret_stdcall(1,3);}
 void o_005ed780(void){assert(rt_arg(1)==10);rt_ret_cdecl(1);}
 void o_0045f380(void){abort();}void o_0045ccf0(void){abort();}
-int youth_leagues_ui_build(uint32_t c,unsigned t,unsigned m,int top)
-{assert(c==CLUB&&club_team_context(7)==t&&top==95);assert(slots[depth][14]!=123);calendars++;mode=m;return 1;}
+int youth_leagues_ui_build_panel(uint32_t c,unsigned t,unsigned m,int top,int bottom)
+{assert(c==CLUB&&club_team_context(7)==t&&top==95&&bottom==519);assert(slots[depth][14]!=123);calendars++;mode=m;return 1;}
 int youth_leagues_ui_input(uint32_t c,unsigned t,uint32_t id,uint32_t v,int own)
 {assert(c==CLUB&&club_team_context(7)==t&&id==0x7d8b&&own);(void)v;return 1;}
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
