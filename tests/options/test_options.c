@@ -340,6 +340,9 @@ int main(void)
             CHECK(options_set(oid, "  /Users/me/My Saves ") == 1 && !strcmp(options_string(oid), "/Users/me/My Saves"));
         } else if (!strcmp(options_name(oid), "database")) {
             CHECK(options_set(oid, "folder:Mixed Case") == 1 && options_enum(oid) == DATABASE_CUSTOM);
+        } else if (oid == OPT_COMMENTARY_SPEED) {
+            CHECK(options_set(oid, "10") == 1 && !strcmp(options_string(oid), "10"));
+            CHECK(options_set(oid, "invalid") == 0);
         } else if (oid == OPT_LAST_SETUP) {
             CHECK(options_set(oid, "1:2001:setup") == 1);
         } else if (oid == OPT_YOUTH_TEAMS) {

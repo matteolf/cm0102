@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(cm0102-mac VERSION 2.0.7 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.07 preview 3")
+set(CM0102_DISPLAY_VERSION "2.07 preview 4")
 
 find_package(SDL2 REQUIRED)
 
@@ -127,6 +127,17 @@ if(NOT WIN32)
     add_executable(dynamic_picker_test tests/picker/test_dynamic_picker.c src/recomp_rt/win/club_teams.c)
     target_include_directories(dynamic_picker_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME dynamic_picker COMMAND dynamic_picker_test)
+    add_executable(match_preferences_test tests/match/test_match_preferences.c
+        src/recomp_rt/win/commentary.c src/recomp_rt/win/modern_subs.c
+        src/recomp_rt/win/options.c src/recomp_rt/host/posix.c)
+    target_include_directories(match_preferences_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_compile_options(match_preferences_test PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        target_link_options(match_preferences_test PRIVATE -Wl,-dead_strip)
+    else()
+        target_link_options(match_preferences_test PRIVATE -Wl,--gc-sections)
+    endif()
+    add_test(NAME match_preferences COMMAND match_preferences_test)
     add_executable(options_test tests/options/test_options.c src/recomp_rt/win/options.c
         src/recomp_rt/win/starter_settings.c
         src/recomp_rt/host/posix.c)

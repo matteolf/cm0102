@@ -338,3 +338,10 @@ INSNS[0x84BBB6] = (
     "W32(esp + 0x24u,edi); W32(esp + 0x18u,esi); W32(esp + 0x10u,0); "
     "SETF(K_SUB | SZ4,edx,ecx,0,0); goto L_84bc4a; } eax = edi - 1u;",
 )
+
+# Match input: persist only an explicit commentary-speed item, before the
+# original byte store. The helper uses host settings and does not alter CPU state.
+INSNS[0x71A3D5] = (
+    "mov byte ptr [ecx + 0x2db0], al",
+    "{ extern void rt_commentary_choose(uint32_t); rt_commentary_choose(eax & 0xffu); } W8(ecx + 0x2db0u, eax);",
+)
