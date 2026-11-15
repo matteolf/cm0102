@@ -1,0 +1,10 @@
+# Friendly substitutes and persistent commentary speed
+
+Original executable inspected with objdump before changing behaviour:
+
+- `Friendly::is_friendly_competition` 0x5c6710 compares the competition pointer with `[friendly+4]` and otherwise checks the final 127 competition IDs. `0x8d2ff2` calls it with the fixture's competition (`+0x14`); the friendly manager is `[0xae2c74]`. The native helper follows this classification, adding an upper bound on IDs.
+- `CM3_MATCH_ENGINE::init_match` 0x6b7f20 reads named/used substitutes from fixture `+0x4d` and caps each at nine (0x6b7fe6..0x6b802a). Friendly fixtures now use 0x99 instead of the optional competitive 0x59: all nine bench players can be used. The upper byte is preserved. Completed fixtures are untouched. Existing next-fixture/list hooks update selection screens, and the engine-start hook covers already scheduled matches.
+- Commentary input 0x71a240 writes the selected speed at 0x71a3d5 and calls setter 0x5fd100 at 0x71a41d. The setter writes the saved human record at 0x5fd18a. Automatic match preparation also calls that setter at 0x6b476d; this is not an explicit user preference.
+- The runtime now saves only explicit selections (checked instruction hook at 0x71a3d5) to `commentary_speed` in the existing atomic settings store. Getter 0x5fcff0 returns this preference for the local/current-manager argument zero, including match-screen rebuilds (0x719c49); explicit other-manager reads retain native behaviour. Until a selection is made, the saved game's native speed applies. All six valid speed values are supported.
+
+Validation: native regression test exercises real wrappers/options persistence with original-call stubs, automatic setup vs explicit selection, settings reload, other-manager reads, base friendlies and friendly tournaments, competitive matches with the five-sub switch on/off, historic fixtures, and preserved upper fixture flags. Run with AddressSanitizer and UBSan. This does not replace playing a full match on Windows.

@@ -62,6 +62,7 @@ typedef enum {
 #define NICK_OPTION(symbol, key, label, choices) OPT_NICK_##symbol,
 #include "nicks_options.inc"
 #undef NICK_OPTION
+    OPT_COMMENTARY_SPEED, /* last explicit match-screen choice; native until selected */
     OPT_COUNT
 } OptionId;
 

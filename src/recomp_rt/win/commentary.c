@@ -14,6 +14,9 @@
  * In the original the speed already changes how often other matches of the day step while a line
  * waits, so the match result depends on the speed at every speed. Fastest does the same, no more. */
 #include "win.h"
+#include "options.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 #include <string.h>
 
@@ -59,7 +62,23 @@ void o_006d7b00(void);
 RT_WRAP(005fcff0, speed_get)
 {
     if (rd32(g_mem, cpu.esp) == rt_site_speed_copy) match = cpu.esi;
+    int current_manager = rt_arg(0) == 0;
     o_005fcff0();
+    /* Only the local screen's getter: keep other managers' preferences intact. */
+    int speed = atoi(options_string(OPT_COMMENTARY_SPEED));
+    if (!rt_unwinding && current_manager && speed) cpu.eax = (cpu.eax & 0xffff0000u) | (uint32_t)speed;
+}
+
+/* Called only at the explicit speed-item write, 0x71a3d5. Automatic
+ * synchronization and screen rebuilds cannot overwrite this preference. */
+void rt_commentary_choose(uint32_t speed)
+{
+    speed &= 0xffu;
+    if (speed == 10 || speed == 20 || speed == 55 || speed == 90 || speed == 125 || speed == 150) {
+        char value[16];
+        snprintf(value, sizeof value, "%u", speed);
+        if (strcmp(options_string(OPT_COMMENTARY_SPEED), value)) options_set(OPT_COMMENTARY_SPEED, value);
+    }
 }
 
 /* The commentary step, thiscall (human game record). */
