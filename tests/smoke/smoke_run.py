@@ -561,9 +561,9 @@ SEARCH_RUNS = [
 OPTIONS_OPEN = ["1000 click 45 344", "wait popup", "1000 click 175 417 | 225 525", "wait options"]
 OPTIONS_CLOSE = ["5500 click 444 524", "wait screen:0x7881e0"]
 OPTIONS_STEPS = OPTIONS_OPEN + [
-    "1000 click 584 155",                   # the Game tab
-    "2500 click 452 367",                   # Faster holidays: Off
-    "4000 click 371 367",                   # Faster holidays: On
+    "1000 click 331 155",                   # the Game tab
+    "2500 click 659 418",                   # Faster holidays: Off
+    "4000 click 518 418",                   # Faster holidays: On
 ] + OPTIONS_CLOSE
 
 
@@ -577,11 +577,11 @@ OPTIONS_USER_SUB = "options-box-runs-" + "x" * 100
 def options_runs(load, holiday):
     """The runs of the options box check, each with its own steps."""
     switch = load + OPTIONS_STEPS + holiday
-    tabs = load + OPTIONS_OPEN + ["1000 click 584 155", "2500 click 304 155", "4000 click 584 155"] + OPTIONS_CLOSE + \
+    tabs = load + OPTIONS_OPEN + ["1000 click 331 155", "2500 click 217 155", "4000 click 331 155"] + OPTIONS_CLOSE + \
         holiday
-    rules = load + OPTIONS_OPEN + ["1000 click 584 155", "2500 click 452 437", "4000 click 371 437"] + \
+    rules = load + OPTIONS_OPEN + ["1000 click 331 155", "2000 click 634 486", "3000 click 659 234", "4000 click 518 234"] + \
         OPTIONS_CLOSE + holiday
-    backups = load + OPTIONS_OPEN + ["1000 click 584 155", "2500 click 452 402", "4000 click 371 402"] + \
+    backups = load + OPTIONS_OPEN + ["1000 click 331 155", "2000 click 634 486", "3000 click 659 188", "4000 click 518 188"] + \
         OPTIONS_CLOSE + holiday
 
     def run(name, steps):

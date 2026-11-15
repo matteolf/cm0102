@@ -1,7 +1,7 @@
 /* The Gold Edition Options box (spec 2026-10-16-features-0.5.0, slice 6; #56).
  *
  * A box the size of the original's Game Settings box (build 0x823950), with every option of the settings
- * file (options.h) on Graphics, Game and Starter Kit tabs, at most nine rows each (Graphics was Screen until 0.6.0, Max's play
+ * file (options.h) on Graphics, Game and Starter Kit tabs, with six rows per page (five with larger fonts) (Graphics was Screen until 0.6.0, Max's play
  * test). Labels and notes come from the mockup docs/research/mockups/2026-10-16-options-screen.html, variant B.
  * The version line shows the project version (CMakeLists.txt, CM0102_VERSION).
  *
@@ -251,13 +251,6 @@ static void choice(int a, int column, const char *s, uint32_t id, uint32_t data,
     call_this(CELL_BUTTON, SCREENS, 11, b);
 }
 
-/* A plain text in a cell: flags 1 left, font 1 small or 3 as the row labels (0x8247d9). */
-static void plain(int a, int column, const char *s, uint32_t font, uint32_t colour)
-{
-    uint32_t l[9] = {(uint32_t)a, (uint32_t)column, 0, 1, 0, 1, font, colour, text(s)};
-    call_this(CELL_LABEL, SCREENS, 9, l);
-}
-
 /* The characters of font 2 that fit width screen pixels: 7 pixels for each character. Paths measured on
  * the screen take about 6.4 pixels for each character. The box does not call the game's text width 0x5e5ad0 for this: the count of its calls would
  * then depend on the path. Note: the text that the game draws changes later days (Q152), so the path
@@ -302,88 +295,66 @@ static int current_index(const Row *r)
     return 0;
 }
 
-/* Column weights: the label, three values and the note, as wide as the original's columns allow (Game
- * Settings: 3, 1, 1, 1, 1 at 0x8239ad). A switch row has two values, so its note starts in the third value
- * column. */
-static const uint8_t weights_window[] = {32, 26, 20, 42};
-static const uint8_t weights_two[] = {38, 17, 17, 48};
-static const uint8_t weights_prestige[] = {56, 13, 13, 38};
-static const uint8_t weights_display[] = {30, 18, 16, 18, 38};
-static const uint8_t weights_path[] = {38, 17, 22, 43};
+/* Every row uses the same label and control edges. Explanations occupy a
+ * separate full-width line, rather than changing the widths of the buttons. */
 #define ROW_X1 160
 #define ROW_X2 729
+#define LABEL_X1 164
+#define LABEL_X2 439
+#define CONTROL_X1 448
+#define NOTE_X1 164
 
-/* The left edge of column c of a row area, in classic numbers. */
-static int column_x(const uint8_t *weights, int columns, int c)
+static void row_note(const char *value, int y, int height, uint32_t colour)
 {
-    int total = 0, before = 0;
-    for (int i = 0; i < columns; i++) total += weights[i];
-    for (int i = 0; i < c; i++) before += weights[i];
-    return ROW_X1 + (ROW_X2 - ROW_X1 + 1) * before / total;
-}
-
-static int last_column_x(const uint8_t *weights, int columns) { return column_x(weights, columns, columns - 1); }
-
-/* The note of a row in the last column, in the small font. A "\n" splits it into two lines, for the narrow
- * note columns of classic mode: a label shows one line only. */
-static void note(const char *s, const uint8_t *weights, int columns, int y1, int y2, uint32_t colour)
-{
-    if (!s[0]) return;
-    int x = last_column_x(weights, columns) + 4;
-    const char *nl = strchr(s, '\n');
-    if (!nl) {
-        box_text(x, y1, ROW_X2, y2, 1, 0, 1, 1, colour, s);
-        return;
-    }
-    char first[96];
-    snprintf(first, sizeof first, "%.*s", (int)(nl - s), s);
-    int mid = (y1 + y2) / 2;
-    box_text(x, y1 + 1, ROW_X2, mid, 1, 0, 1, 1, colour, first);
-    box_text(x, mid + 1, ROW_X2, y2 - 1, 1, 0, 1, 1, colour, nl + 1);
+    char line[192];
+    snprintf(line, sizeof line, "%s", value);
+    for (char *c=line; *c; c++) if (*c=='\n') *c=' ';
+    box_text(NOTE_X1, y, ROW_X2-4, y+height-1, 1, 0, 1, 1, colour, line);
 }
 
 static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, uint32_t light)
 {
+    int large = options_enum(OPT_NICK_LARGER_FONTS) != 0;
+    int note_height = large ? 19 : 15;
+    uint32_t label_font = large ? 1u : 2u;
+    box_text(LABEL_X1, y1, LABEL_X2, y2, 1, 0, 1, label_font, light, r->label);
     if (r->kind == ROW_NICK) {
-        static const uint8_t weights[] = {48,18,17,22};
-        int a = area(ROW_X1, y1, ROW_X2, y2, 4, weights, 1, 0);
-        plain(a, 0, r->label, 2, light);
-        current(a, 1, options_string(r->id));
-        choice(a, 2, "Applica +", VALUE_ID, (uint32_t)index * 16u, green);
-        choice(a, 3, "Disattiva", VALUE_ID, (uint32_t)index * 16u + 1u, green);
+        int a = area(CONTROL_X1, y1, ROW_X2, y2, 3, NULL, 1, 0);
+        current(a, 0, options_string(r->id));
+        choice(a, 1, "Applica +", VALUE_ID, (uint32_t)index * 16u, green);
+        choice(a, 2, "Disattiva", VALUE_ID, (uint32_t)index * 16u + 1u, green);
+        if (index==failed_row)
+            row_note("Impostazione non salvata: impossibile scrivere settings.txt", y2+2, note_height, light);
         return;
     }
     if (r->kind == ROW_PATH) {
-        int a = area(ROW_X1, y1, ROW_X2, y2, 4, weights_path, 1, 0);
-        plain(a, 0, r->label, 3, light);
-        choice(a, 1, "Change", VALUE_ID, (uint32_t)index * 16u, green);
-        choice(a, 2, "Open folder", VALUE_ID, (uint32_t)index * 16u + 1u, green);
-        const char *n = index == failed_row ? "Not saved: settings.txt\ncannot be written"
-                        : open_failed       ? "The folder could not\nbe opened"
-                                            : r->note;
-        note(n, weights_path, 4, y1, y2, light);
-        /* The whole path on a line under the row, from the label's left edge to the box's right edge. */
+        int a = area(CONTROL_X1, y1, ROW_X2, y2, 2, NULL, 1, 0);
+        choice(a, 0, "Change", VALUE_ID, (uint32_t)index * 16u, green);
+        choice(a, 1, "Open folder", VALUE_ID, (uint32_t)index * 16u + 1u, green);
+        const char *n = index == failed_row ? "Not saved: settings.txt cannot be written"
+                        : open_failed ? "The folder could not be opened" : r->note;
+        row_note(n, y2+2, note_height, light);
         char folder[1100], path[1104];
         folder_text(folder, sizeof folder);
-        fit_front(folder, (ROW_X2 - ROW_X1 - 8) * (int)rt_screen_w / 800, path, sizeof path);
-        box_text(ROW_X1 + 4, y2 + 1, ROW_X2, y2 + 19, 1, 0, 1, 2, colour16(TEXT_YELLOW), path);
+        fit_front(folder, (ROW_X2 - NOTE_X1 - 4) * (int)rt_screen_w / 800, path, sizeof path);
+        box_text(NOTE_X1, y2+note_height+3, ROW_X2-4, y2+2*note_height+2,
+                 1, 0, 1, 1, colour16(TEXT_YELLOW), path);
         return;
     }
     int cur = current_index(r);
     int count = r->kind == ROW_YOUTH ? 5 : r->kind == ROW_DISPLAY ? 3 : 2;
-    static const uint8_t weights_youth[] = {30,9,9,9,9,9,45};
     static const char *const youth_words[] = {"0","1","2","3","4"};
-    const uint8_t *weights = r->id == OPT_PRESTIGE_INTEREST ? weights_prestige : count == 5 ? weights_youth : count == 3 ? weights_display : r->kind == ROW_WINDOW ? weights_window : weights_two;
-    int a = area(ROW_X1, y1, ROW_X2, y2, count + 2, weights, 1, 0);
-    plain(a, 0, r->label, r->id == OPT_PRESTIGE_INTEREST ? 2 : 3, light);
+    int a = area(CONTROL_X1, y1, ROW_X2, y2, count, NULL, 1, 0);
     for (int i = 0; i < count; i++) {
-        const char *s = r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
-        if (i == cur) current(a, i + 1, s);
-        else choice(a, i + 1, s, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
+        const char *value = r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
+        if (i == cur) current(a, i, value);
+        else choice(a, i, value, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
     }
     const char *n = r->note;
-    if (r->id == OPT_DISPLAY && win_short_screen()) n = "Next start. Classic\nsuits this screen";
-    note(index == failed_row ? "Not saved: settings.txt\ncannot be written" : n, weights, count + 2, y1, y2, light);
+    if (r->id == OPT_DISPLAY && win_short_screen()) n = "Next start. Classic suits this screen";
+    row_note(index == failed_row ? "Not saved: settings.txt cannot be written" : n,
+             y2+2, note_height, light);
+
 }
 
 /* The build of the box: cdecl, no arguments. The frame follows 0x823950. */
@@ -404,19 +375,23 @@ static void options_build(void)
     uint32_t green = call(COLOUR, 4, g) & 0xffff;              /* the value buttons, 0x823979 */
     uint32_t light = colour16(TEXT_LIGHT);
     area(145, 50, 744, 549, 1, NULL, 0x30, box_colour);
-    box_text(155, 60, 734, 105, 0x30, colour16(TEXT_TITLE), 0xc, 4, colour16(BUTTON_TEXT), "Gold Edition Options");
-    box_text(165, 115, 420, 135, 1, 0, 1, 1, light, "Gold Edition " CM0102_VERSION);
-    box_text(490, 115, 724, 135, 1, 0, 1, 1, light, "Changes save at once to settings.txt");
+    box_text(160, 60, 729, 105, 0x30, colour16(TEXT_TITLE), 0xc, 4, colour16(BUTTON_TEXT), "Gold Edition Options");
+    box_text(160, 115, 420, 135, 1, 0, 1, 1, light, "Gold Edition " CM0102_VERSION);
+    box_text(490, 115, 729, 135, 1, 0, 1, 1, light, tab==5 ? "AI: nuova partita; Off conserva" : "Salvataggio automatico");
 
     /* The tabs: the open tab as a framed label, the other as a button. */
-    int t = area(165, 142, 724, 168, 5, NULL, 1, 0);
+    int t = area(160, 142, 729, 168, 5, NULL, 1, 0);
     static const char *const tab_names[5] = {"Graphics", "Game", "Starter Kit", "Gold", "Nick's Patcher"};
     for (int i = 1; i <= 5; i++) {
         if (i == tab) current(t, i - 1, tab_names[i - 1]);
         else choice(t, i - 1, tab_names[i - 1], TAB_ID, (uint32_t)i, green);
     }
 
-    int per_page = tab==5 ? 8 : 9;
+    int large = options_enum(OPT_NICK_LARGER_FONTS) != 0;
+    int per_page = large ? 5 : 6;
+    int row_height = large ? 29 : 25;
+    int row_step = large ? 54 : 46;
+    int path_height = large ? 19 : 15;
     int total = 0;
     for (int i=0; i<ROW_COUNT; i++) if(rows[i].tab==tab) total++;
     int pages = (total + per_page - 1) / per_page;
@@ -427,15 +402,11 @@ static void options_build(void)
         if (rows[i].tab != tab) continue;
         int position = ordinal++;
         if (position / per_page != page) continue;
-        build_row(&rows[i], i, y, y+28, green, light);
-        y += 32;
-    }
-    if (tab==5) {
-        box_text(165, 437, 724, 451, 1, 0, 1, 1, light, "Applica + seleziona e salva. Effetto al prossimo evento o caricamento.");
-        box_text(165, 453, 724, 467, 1, 0, 1, 1, light, "Off non annulla modifiche gia salvate. Tattiche AI: nuova partita.");
+        build_row(&rows[i], i, y, y+row_height, green, light);
+        y += row_step + (rows[i].kind==ROW_PATH ? path_height : 0);
     }
     if (pages > 1) {
-        int nav = area(165, 473, 724, 499, 3, NULL, 1, 0);
+        int nav = area(160, 473, 729, 499, 3, NULL, 1, 0);
         char page_text[40];
         snprintf(page_text, sizeof page_text, "%d / %d", page+1, pages);
         if (page) choice(nav, 0, "<< Precedente", PAGE_ID, (uint32_t)(page-1), green);
@@ -443,7 +414,7 @@ static void options_build(void)
         if (page+1 < pages) choice(nav, 2, "Successiva >>", PAGE_ID, (uint32_t)(page+1), green);
     }
 
-    int close = area(155, 509, 734, 539, 1, NULL, 1, 0);
+    int close = area(160, 509, 729, 539, 1, NULL, 1, 0);
     uint32_t b[11] = {(uint32_t)close, 0, 0, 0x30, colour16(BUTTON_COLOUR), 0xc, 3, colour16(BUTTON_TEXT),
                       text("Close"), CLOSE_ID, 0};
     call_this(CELL_BUTTON, SCREENS, 11, b);
