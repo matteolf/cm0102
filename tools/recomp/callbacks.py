@@ -11,7 +11,7 @@ such check, so a wrong address would only fail at run time. This list closes the
 import os
 import re
 
-CALLBACK_FILES = ("shirt_numbers.c", "intake_news.c", "hidden_search.c", "hidden_search_ui.c", "attribute_trends.c", "youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
+CALLBACK_FILES = ("prospect_arrivals.c", "shirt_numbers.c", "intake_news.c", "hidden_search.c", "hidden_search_ui.c", "attribute_trends.c", "youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
                   "tactics.c", "groups.c", "compare.c", "compare_screen.c", "names.c", "pdf.c", "dbfolders.c",
                   "foreign.c", "season.c", "season_dates.c", "season_history.c",
                   "season_change.c", "season_kind_club_world.c", "season_comps.c", "season_bra_states.c",
