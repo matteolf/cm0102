@@ -15,7 +15,9 @@ enum {S=0xb74450,D=0x200000,PERSON=0x10000,CLUB=0x11000,NODE=0x12000,STACK=0x100
 static RtFn hook;static uint32_t heap=0x900000,press,slots[60],moves,move_team,original_inputs,leaves,background_calls;
 static int owner=1,age=13,playable=1,categories=4,full_menu;
 static uint32_t native_result=0xfffffff5u;
-static uint32_t item_ids[32],item_data[32],items;
+static uint32_t item_ids[128],item_data[128],items;
+static unsigned changed_number,number_changes;
+int shirt_number_change(uint32_t club,uint32_t person,unsigned number){assert(club==CLUB&&person==PERSON);changed_number=number;number_changes++;return owner;}
 void f_0055f300(void);void f_00870700(void);void f_00888260(void);void f_0088b8a0(void);void f_005e3fd0(void);
 static uint32_t widget(unsigned i){return D+0xba95eu+8+i*0x18c;}
 static uint32_t area(unsigned i){return D+4+i*0xbf1;}
@@ -58,8 +60,8 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
  if(fn==0x53dba0){strcpy(win_str(a[1]),"Test Player");return a[1];}
  if(fn==0x542100){strcpy(win_str(a[2]),"Milan");return a[2];}
  if(fn==0x600c90){assert(n==3&&a[0]==CLUB);return owner;}
- if(fn==0x55f990){assert(n==18);assert(items<32);item_ids[items]=a[15];item_data[items++]=a[16];return 8;}
- if(fn==0x55fba0){assert(n==11&&a[8]==0x130&&a[10]==(full_menu?7:8));wr32(g_mem,area(2)+0x18,0x130);return 2;}
+ if(fn==0x55f990){assert(n==18);assert(items<128);item_ids[items]=a[15];item_data[items++]=a[16];return 8;}
+ if(fn==0x55fba0){assert(n==11&&a[8]==0x130&&(a[10]==8 || (full_menu&&a[10]==7)));wr32(g_mem,area(2)+0x18,0x130);return 2;}
  if(fn==0x402d10){assert(n==0&&cpu.ecx==area(1));return 1;}
  fprintf(stderr,"unexpected %x\n",fn);abort();
 }
@@ -96,19 +98,20 @@ int main(void)
  wr16(g_mem,widget(0)+0x72,0xffff);open();
  assert(rd32(g_mem,D)==1&&rd16(g_mem,D+0x12f52d)==1);assert(rd16(g_mem,D+0x12f4f6)==1&&rd16(g_mem,D+0x12e9a2)==1&&!rd16(g_mem,D+0x12f4f8));
  for(unsigned i=0;i<64;i++)assert(g_mem[PIXELS+i]==0x55);
- assert(item_ids[0]==3&&item_ids[1]==0x1f&&items==9); /* 2 native + submenu + 6 destinations */
+ assert(item_ids[0]==3&&item_ids[1]==0x1f&&items==63); /* Native commands, squad destinations and the 54-widget number submenu. */
  for(unsigned t=0;t<CLUB_TEAMS;t++)assert(item_ids[3+t]==0x7dc9&&item_data[3+t]==t);
  args(0,NULL,rt_site_profile_background);f_005e3fd0();assert(!background_calls);args(0,NULL,123);f_005e3fd0();assert(background_calls==1);
  input(0x7dc9,CLUB_U14);assert(moves==1&&move_team==CLUB_U14&&cpu.eax==0xfffffffeu&&!original_inputs);
+ prepare(0);open();input(0x7dca,42);assert(number_changes==1&&changed_number==42&&cpu.eax==0xfffffffeu);
  /* Same builder and original handler for the ordinary top-right menu. */
- args(0,NULL,0x40000000);f_00870700();assert(items==9);input(0x1f,0);assert(original_inputs==1&&cpu.eax==0xfffffff5u);
- prepare(3);age=19;wr16(g_mem,PERSON+0x18,19);open();assert(items==6); /* U20 only, plus first/reserves */
+ args(0,NULL,0x40000000);f_00870700();assert(items==63);input(0x1f,0);assert(original_inputs==1&&cpu.eax==0xfffffff5u);
+ prepare(3);age=19;wr16(g_mem,PERSON+0x18,19);open();assert(items==60); /* U20 only, plus first/reserves */
  input(0x1f,0);assert(original_inputs==2&&cpu.eax==0xfffffff5u);
  prepare(3);open();native_result=0;input(0x1f,0);assert(cpu.eax==0xfffffff5u);native_result=0xfffffff5u; /* keep native confirmation parent */
- age=13;prepare(0);full_menu=1;open();assert(items==8&&!rd16(g_mem,widget(7))&&!strcmp(win_str(widget(7)+0x78),"Sposta nella squadra"));input(0x7dc9,CLUB_U14);assert(cpu.eax==0xfffffffeu);full_menu=0;
+ age=13;prepare(0);full_menu=1;open();assert(items==62&&!rd16(g_mem,widget(7))&&!strcmp(win_str(widget(7)+0x78),"Squadra e numero di maglia"));input(0x7dc9,CLUB_U14);assert(cpu.eax==0xfffffffeu);full_menu=0;
  prepare(0);owner=0;open();assert(items==2);input(0x7dc9,CLUB_U14);assert(cpu.eax==0xfffffffeu);owner=1;
- prepare(0);playable=0;open();assert(items==5);wr32(g_mem,D,0);uint32_t a[]={UINT32_MAX};args(1,a,0x40000000);f_00888260();assert(cpu.eax==0xfffffffeu);
- prepare(0);playable=1;categories=0;open();assert(items==5);args(0,NULL,0x40000000);f_0088b8a0();assert(leaves==1);
+ prepare(0);playable=0;open();assert(items==59);wr32(g_mem,D,0);uint32_t a[]={UINT32_MAX};args(1,a,0x40000000);f_00888260();assert(cpu.eax==0xfffffffeu);
+ prepare(0);playable=1;categories=0;open();assert(items==59);args(0,NULL,0x40000000);f_0088b8a0();assert(leaves==1);
  prepare(0);slots[0]=PERSON;wr32(g_mem,CLUB,123);wr32(g_mem,0x9eb2dc,4);
  for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
   age=t==CLUB_U20?19:t==CLUB_U18?17:t==CLUB_U16?15:13;wr16(g_mem,PERSON+0x18,age);

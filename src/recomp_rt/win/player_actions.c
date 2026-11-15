@@ -3,6 +3,7 @@
  * no contract/transfer/scout command is reimplemented or granted extra rights. */
 #include "win.h"
 #include "player_actions.h"
+#include "shirt_numbers.h"
 #include "player_visibility.h"
 #include "club_teams.h"
 #include "youth_runtime.h"
@@ -13,6 +14,7 @@
 #include <stdlib.h>
 #define S 0xb74450u
 #define MOVE_ID 0x7dc9u
+#define NUMBER_ID 0x7dcau
 #define OPEN_ID 0x7dc8u
 #define NO_POPUP UINT32_MAX
 #define AREA_SIZE 0xbf1u
@@ -113,11 +115,32 @@ static uint32_t item(uint32_t popup,uint32_t label,uint32_t id,uint32_t data)
     uint32_t a[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),label,0,id,data,popup};
     return call(0x55f990u,display(),18,a);
 }
+static uint32_t submenu(uint32_t popup,uint32_t label)
+{
+ uint32_t button=item(popup,label,0,0);
+ if(rt_unwinding||button>=1200)return UINT32_MAX;
+ uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};
+ return call(0x55fba0u,display(),11,a);
+}
+static void numbers(uint32_t popup)
+{
+ static uint32_t heading,remove,groups[2],labels[51];
+ if(!heading){heading=rt_alloc_str("Numero di maglia (assegna/scambia)");remove=rt_alloc_str("Nessun numero");
+  groups[0]=rt_alloc_str("Numeri 1 - 25");groups[1]=rt_alloc_str("Numeri 26 - 50");
+  for(unsigned n=1;n<=50;n++){char text[32];snprintf(text,sizeof text,"%u",n);labels[n]=rt_alloc_str(text);}}
+ uint32_t root=submenu(popup,heading);if(rt_unwinding||root==UINT32_MAX)return;
+ item(root,remove,NUMBER_ID,0);
+ /* Each original popup supports at most 30 entries. */
+ for(unsigned g=0;g<2&&!rt_unwinding;g++){
+  uint32_t range=submenu(root,groups[g]);if(rt_unwinding||range==UINT32_MAX)return;
+  for(unsigned n=g*25+1;n<=g*25+25&&!rt_unwinding;n++)item(range,labels[n],NUMBER_ID,n);
+ }
+}
 static void destinations(uint32_t person,uint32_t popup)
 {
     uint32_t club=person?rd32(g_mem,person+0x39):0;if(!club||!player(person))return;
     uint32_t owner[]={club,0,1};if(!call(0x600c90u,0,3,owner)||rt_unwinding)return;
-    if(!move_label)move_label=rt_alloc_str("Sposta nella squadra");
+    if(!move_label)move_label=rt_alloc_str("Squadra e numero di maglia");
     uint32_t button=UINT32_MAX;
     /* The original Area supports 30 items. In a full menu turn its existing
      * first/reserve toggle into the explicit-destination submenu, keeping all
@@ -139,6 +162,7 @@ static void destinations(uint32_t person,uint32_t popup)
         if(!labels[t])labels[t]=rt_alloc_str(t==CLUB_FIRST?"Prima squadra":t==CLUB_RESERVES?"Riserve":club_team_name(t));
         item(sub,labels[t],MOVE_ID,t);
     }
+    if(!rt_unwinding)numbers(sub);
 }
 void o_00870700(void);
 /* Native profile heading call 0x871000, before widgets copy its text. */
@@ -233,6 +257,14 @@ RT_WRAP(00888260, player_actions_profile_input)
 {
     Context *c=context();uint32_t d=display();int w=(int16_t)rt_arg(0);
     uint32_t id=w>=0&&w<1200?rd16(g_mem,widget(d,(unsigned)w)):0;
+    if(id==NUMBER_ID){
+        uint32_t person=slot(0),club=person?rd32(g_mem,person+0x39):0;
+        unsigned number=rd32(g_mem,widget(d,(unsigned)w)+0x40);
+        int ok=shirt_number_change(club,person,number);
+        if(rt_unwinding)return;
+        fprintf(stderr,"recomp: shirt number change: staff=%u number=%u %s\n",person?rd32(g_mem,person):UINT32_MAX,number,ok?"accepted":"rejected");
+        if(c)discard(c);rt_ret_cdecl(c?0xfffffffeu:0xfffffff5u);return;
+    }
     if(id==MOVE_ID){uint32_t person=slot(0),team=rd32(g_mem,widget(d,(unsigned)w)+0x40),club=person?rd32(g_mem,person+0x39):0;
         int ok=team<CLUB_TEAMS&&(team<CLUB_U20||youth_club_playable(club))&&club_team_move_guest(club,person,team);
         if(rt_unwinding)return;

@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(cm0102-mac VERSION 2.0.7 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.07 preview 4")
+set(CM0102_DISPLAY_VERSION "2.07 preview 5")
 
 find_package(SDL2 REQUIRED)
 
@@ -127,6 +127,9 @@ if(NOT WIN32)
     add_executable(dynamic_picker_test tests/picker/test_dynamic_picker.c src/recomp_rt/win/club_teams.c)
     target_include_directories(dynamic_picker_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME dynamic_picker COMMAND dynamic_picker_test)
+    add_executable(shirt_numbers_test tests/match/test_shirt_numbers.c src/recomp_rt/win/shirt_numbers.c)
+    target_include_directories(shirt_numbers_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME shirt_numbers COMMAND shirt_numbers_test)
     add_executable(match_preferences_test tests/match/test_match_preferences.c
         src/recomp_rt/win/commentary.c src/recomp_rt/win/modern_subs.c
         src/recomp_rt/win/options.c src/recomp_rt/host/posix.c)
