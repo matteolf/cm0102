@@ -326,3 +326,15 @@ INSNS[0x813BEE] = ("jne 0x81430b", "if ((eax & 0xffu) == 3u) goto L_8180da; if (
 # PLAYER_SEARCH skips the entire predicate for its default 64-bit native mask.
 # Hidden-only criteria must still reach the ordinary candidate predicate.
 INSNS[0x7AF40A] = ("je 0x7af416", "if (cc_e(F) && !rt_hidden_search_active(edi)) goto L_7af416;")
+
+# SimulatedStats constructor: checked pure interchange-sort block. Preserve the
+# exact tie order, stack locals and live registers before the original shuffle.
+INSNS[0x84BBB6] = (
+    "lea eax, [edi - 1]",
+    "t0 = R32(esp + 0x1cu) == edi ? rt_season_sort_clubs(R32(esp + 0x20u), edi) : 0xffffffffu; "
+    "if (t0 != 0xffffffffu) { "
+    "ebx = R32(0xae23b4u) + t0; eax = edi; ecx = edi - 1u; edx = ecx; "
+    "esi = R32(esp + 0x20u) + (edi - 1u)*4u; ebp = R32(esp + 0x14u); "
+    "W32(esp + 0x24u,edi); W32(esp + 0x18u,esi); W32(esp + 0x10u,0); "
+    "SETF(K_SUB | SZ4,edx,ecx,0,0); goto L_84bc4a; } eax = edi - 1u;",
+)
