@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(cm0102-mac VERSION 2.0.7 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.07 preview 2")
+set(CM0102_DISPLAY_VERSION "2.07 preview 3")
 
 find_package(SDL2 REQUIRED)
 
@@ -547,6 +547,17 @@ if(NOT WIN32)
             target_link_options(${intake_regression} PRIVATE "LINKER:--gc-sections")
         endif()
     endforeach()
+    add_executable(june_history_io_test tests/seasons/test_june_history_io.c
+        src/recomp_rt/win/files.c src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c
+        src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
+    target_include_directories(june_history_io_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_compile_options(june_history_io_test PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        target_link_options(june_history_io_test PRIVATE "LINKER:-dead_strip")
+    else()
+        target_link_options(june_history_io_test PRIVATE "LINKER:--gc-sections")
+    endif()
+    add_test(NAME june_history_io COMMAND june_history_io_test)
     add_test(NAME historical_memory_files COMMAND historical_memory_files_test)
     add_test(NAME historical_load_order COMMAND historical_load_order_test)
     add_test(NAME historical_load_order_code_off COMMAND historical_load_order_test --season-code-off)
@@ -670,6 +681,9 @@ else()
     set(RECOMP_PYTHON_DEFAULT "python3")
 endif()
 set(RECOMP_PYTHON "${RECOMP_PYTHON_DEFAULT}" CACHE FILEPATH "A Python with capstone, for tools/recomp")
+if(NOT WIN32 AND EXISTS "${CMAKE_SOURCE_DIR}/original/cm0102.exe")
+    add_test(NAME june_sort_differential COMMAND "${RECOMP_PYTHON}" "${CMAKE_SOURCE_DIR}/tests/seasons/test_june_sort.py")
+endif()
 # Archive import is an explicit action in the start screen. This optional
 # developer target remains available, but is never a build/install dependency.
 set(HISTORICAL_SEASONS_DIR "" CACHE PATH "Optional ZIP input for the explicit historical_intake_pack developer target")

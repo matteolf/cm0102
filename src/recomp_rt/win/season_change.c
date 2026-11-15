@@ -793,6 +793,8 @@ RT_WRAP(00784100, news_auto_respond)
 
 /* ---- The season change ---- */
 
+static uint64_t competition_clock[32];
+static uint32_t timed_competition[32];
 static int in_pass;                     /* 1 while a pass with hooks runs */
 static int pass_season;                 /* S of that pass */
 static int due[ENTRY_COUNT];            /* the entries on their update day in that pass */
@@ -820,7 +822,21 @@ static void run_hook(int k, int which, const SeasonChange *c)
 {
     const SeasonRuleKind *kind = season_rule_kinds[k];
     void (*fn)(const SeasonChange *) = which == 0 ? kind->entry : which == 1 ? kind->before : kind->after;
-    if (fn) fn(c);
+    if (!fn) return;
+#ifdef GOLD_DIAGNOSTIC_LOG
+    uint64_t began=startup_clock();
+    if(which==0) {
+        fprintf(stderr,"recomp: season rule BEGIN %s entry=%d season=%d\n",kind->name,c->entry,c->season);fflush(stderr);
+    }
+#endif
+    fn(c);
+#ifdef GOLD_DIAGNOSTIC_LOG
+    uint64_t now=startup_clock(),elapsed=now>=began?now-began:0;
+    if(which==0 || elapsed>=250000 || rt_unwinding) {
+        fprintf(stderr,"recomp: season rule %s %s phase=%d entry=%d comp=%08x: %.3f seconds\n",
+            rt_unwinding?"INTERRUPTED":"END",kind->name,which,c->entry,c->comp,(double)elapsed/1000000);fflush(stderr);
+    }
+#endif
 }
 
 static void hooks(int which, uint32_t comp, int entry, int is_started)
@@ -850,6 +866,13 @@ int season_change_start(uint32_t comp, int after)
         int e = depth > 0 ? stack[depth - 1] : entry_for(comp);
         if (depth < 32) stack[depth] = e;
         depth++;
+#ifdef GOLD_DIAGNOSTIC_LOG
+        if(depth<=32) {
+            competition_clock[depth-1]=startup_clock();timed_competition[depth-1]=comp;
+            fprintf(stderr,"recomp: season competition BEGIN %s: comp=%08x entry=%d season=%d\n",
+                season_change_file(comp),comp,e,pass_season);fflush(stderr);
+        }
+#endif
         if (logging()) {
             uint32_t rec = rd32(g_mem, comp + 4);
             fprintf(stderr, "recomp: season change: %s (%.50s) starts %d, entry %d%s\n", season_change_file(comp),
@@ -865,11 +888,21 @@ int season_change_start(uint32_t comp, int after)
         if (skip && logging()) fprintf(stderr, "recomp: season change: %s skips %d\n", season_change_file(comp), pass_season);
         return skip;
     } else {
+        int level=depth-1;
         int e = depth > 0 && depth <= 32 ? stack[depth - 1] : -1, skipped = e <= -2;
         if (skipped) e = -2 - e;
         if (depth > 0) depth--;
         if (started_count < MAX_COMPS) started[started_count++] = comp;
         hooks(2, comp, e, !skipped);
+#ifdef GOLD_DIAGNOSTIC_LOG
+        if(level>=0 && level<32 && timed_competition[level]==comp) {
+            uint64_t now=startup_clock(),t=competition_clock[level];timed_competition[level]=0;
+            fprintf(stderr,"recomp: season competition %s comp=%08x entry=%d: %.3f seconds\n",
+                rt_unwinding?"INTERRUPTED":"END",comp,e,now>=t?(double)(now-t)/1000000:0.0);fflush(stderr);
+        }
+#else
+        (void)level;
+#endif
         return 0;
     }
 }
@@ -914,6 +947,8 @@ void season_change_loaded(void)
 }
 
 void o_005d5ae0(void);
+void season_work_begin(void);
+void season_work_end(void);
 
 static void update_pass(void);
 
@@ -929,7 +964,9 @@ RT_WRAP(005d5ae0, season_update_pass)
     season_friendly_dates_day();
     if (rt_unwinding) return;
     int held = season_playoffs_hold();
+    season_work_begin();
     DAY_PHASE("day: season rules",update_pass());
+    season_work_end();
     season_playoffs_release(held);
     if(!rt_unwinding){DAY_PHASE("day: youth matches",youth_matches_day());}
 }
@@ -970,8 +1007,19 @@ static void update_pass(void)
                                (season + 1) % 100, day, year, start ? " (start season)" : "");
         hook_season = start ? -1 : season;
         hooks_start = start;
-        for (int k = 0; k < KIND_COUNT && !rt_unwinding; k++)
-            if (season_rule_kinds[k]->season) season_rule_kinds[k]->season(season);
+        for (int k = 0; k < KIND_COUNT && !rt_unwinding; k++) {
+            if (!season_rule_kinds[k]->season) continue;
+#ifdef GOLD_DIAGNOSTIC_LOG
+            uint64_t began=startup_clock();
+            fprintf(stderr,"recomp: season-wide rule BEGIN %s season=%d\n",season_rule_kinds[k]->name,season);fflush(stderr);
+#endif
+            season_rule_kinds[k]->season(season);
+#ifdef GOLD_DIAGNOSTIC_LOG
+            uint64_t now=startup_clock();
+            fprintf(stderr,"recomp: season-wide rule %s %s: %.3f seconds\n",
+                rt_unwinding?"INTERRUPTED":"END",season_rule_kinds[k]->name,now>=began?(double)(now-began)/1000000:0.0);fflush(stderr);
+#endif
+        }
         hook_season = -1;
         hooks_start = 0;
         if (rt_unwinding) return;

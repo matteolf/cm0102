@@ -252,4 +252,8 @@ void display_report_event(const char *what);
 int display_report_write(const char *when, char *path, size_t room, char **text);
 void display_report_key(void);
 
+void win_season_io_begin(void);
+void win_season_io_end(uint64_t *hits,uint64_t *opens);
+void win_history_io_enter(void);
+void win_history_io_leave(void);
 #endif

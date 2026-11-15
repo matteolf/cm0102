@@ -560,8 +560,11 @@ static int mem_files;
 static int mem_of[MAX_FILES];
 static size_t mem_pos[MAX_FILES];
 
+static void history_pool_clear(void);
+
 void win_memory_file(const char *host_path, const uint8_t *data, size_t size)
 {
+    history_pool_clear();
     if (strlen(host_path) >= sizeof mem_file[0].path) rt_fatal("memory file path too long");
     /* A later database stage replaces an earlier overlay of the same Windows path. Keep its slot:
      * existing handles then keep their positions and read the replacement, and repeated replacement
@@ -581,6 +584,7 @@ void win_memory_file(const char *host_path, const uint8_t *data, size_t size)
 
 void win_memory_files_clear(void)
 {
+    history_pool_clear();
     for (uint32_t i = 0; i < MAX_FILES; i++)
         if (fd_used[i] && fds[i] == MEM_FD) fd_used[i] = 0;
     mem_files = 0;
@@ -601,6 +605,121 @@ static int mem_slot(uint32_t h)
     return fd_used[i] && fds[i] == MEM_FD ? (int)i : -1;
 }
 
+/* Season FILE_LLIST operations reopen the same history files for every node.
+ * Retain only idle OS descriptors; each guest FILE/handle is still closed.
+ * Any operation outside that history scope invalidates the retained descriptors. */
+#define HISTORY_POOL_SIZE 8
+static struct {
+    int used, fd, active;
+    uint64_t touched;
+    uint32_t access, disposition;
+    char name[1100], cwd[1024], path[2048];
+} history_pool[HISTORY_POOL_SIZE];
+static int history_handle[MAX_FILES]; /* pool slot + 1, or zero */
+static unsigned season_io_depth, history_io_depth;
+static int season_io_enabled;
+static char history_user_root[1024],history_game_root[1024];
+static uint64_t history_hits, history_opens, history_serial;
+
+static void history_pool_clear(void)
+{
+    for (int j=0;j<HISTORY_POOL_SIZE;j++) if(history_pool[j].used) {
+        if(history_pool[j].active>=0) history_handle[history_pool[j].active]=0;
+        else host_close(history_pool[j].fd);
+        history_pool[j].used=0;
+    }
+}
+static void history_io_failed(void)
+{
+    int saved=errno;history_pool_clear();season_io_enabled=0;errno=saved;
+}
+void win_season_io_begin(void)
+{
+    if (!season_io_depth++) {
+        history_pool_clear(); history_hits=history_opens=history_serial=0;
+        snprintf(history_user_root,sizeof history_user_root,"%s",win_user_dir);
+        snprintf(history_game_root,sizeof history_game_root,"%s",win_game_dir);
+        const char *mode=getenv("RECOMP_SEASON_IO");
+        season_io_enabled=!mode || (strcmp(mode,"original") && strcmp(mode,"off"));
+    }
+}
+void win_season_io_end(uint64_t *hits,uint64_t *opens)
+{
+    if(hits)*hits=history_hits;
+    if(opens)*opens=history_opens;
+    if(season_io_depth && !--season_io_depth) {
+        history_pool_clear(); history_io_depth=0; season_io_enabled=0;
+    }
+}
+void win_history_io_enter(void) { history_io_depth++; }
+void win_history_io_leave(void) { if(history_io_depth)history_io_depth--; }
+static int history_candidate(const char *name,uint32_t access,uint32_t disposition)
+{
+    size_t n=strlen(name);
+    if(season_io_depth && (strcmp(history_user_root,win_user_dir) || strcmp(history_game_root,win_game_dir))) {
+        history_pool_clear();
+        snprintf(history_user_root,sizeof history_user_root,"%s",win_user_dir);
+        snprintf(history_game_root,sizeof history_game_root,"%s",win_game_dir);
+    }
+    return season_io_depth && season_io_enabled && history_io_depth &&
+        (access & 0xc0000000u) && (disposition==3 || disposition==4) &&
+        n<sizeof history_pool[0].name && strlen(win_cwd)<sizeof history_pool[0].cwd &&
+        !has_sav_ending(name);
+}
+static int history_reopen(const char *name,uint32_t access,uint32_t disposition)
+{
+    for(int j=0;j<HISTORY_POOL_SIZE;j++) {
+        if(!history_pool[j].used || history_pool[j].active>=0 ||
+           history_pool[j].access!=access || history_pool[j].disposition!=disposition ||
+           strcmp(history_pool[j].name,name) || strcmp(history_pool[j].cwd,win_cwd))continue;
+        if(host_seek(history_pool[j].fd,0,SEEK_SET)<0) {
+            host_close(history_pool[j].fd);history_pool[j].used=0;return -1;
+        }
+        for(unsigned i=0;i<MAX_FILES;i++)if(!fd_used[i]) {
+            fd_used[i]=1;fds[i]=history_pool[j].fd;fd_path[i]=strdup(history_pool[j].path);
+            history_handle[i]=j+1;history_pool[j].active=(int)i;history_pool[j].touched=++history_serial;
+            const char *ext=strrchr(history_pool[j].path,'.');
+            read_ahead[i].enabled=!(access&0x40000000u) && ext &&
+                (!strcasecmp(ext,".dat") || !strcasecmp(ext,".lng"));
+            history_hits++;return (int)(FILE_BASE+4*i);
+        }
+        rt_fatal("too many open files");
+    }
+    return -1;
+}
+/* A first write promotes a game-folder file to the user overlay. A retained
+ * reader of the old physical path must not shadow that newly written copy. */
+static void history_target_changed(const char *name,const char *target)
+{
+    for(int j=0;j<HISTORY_POOL_SIZE;j++)if(history_pool[j].used &&
+        !strcmp(history_pool[j].name,name) && !strcmp(history_pool[j].cwd,win_cwd) &&
+        strcmp(history_pool[j].path,target)) {
+        if(history_pool[j].active>=0)history_handle[history_pool[j].active]=0;
+        else host_close(history_pool[j].fd);
+        history_pool[j].used=0;
+    }
+}
+static void history_remember(unsigned i,const char *name,const char *path,uint32_t access,uint32_t disposition)
+{
+    if(strlen(path)>=sizeof history_pool[0].path)return;
+    int selected=-1;
+    for(int j=0;j<HISTORY_POOL_SIZE;j++) {
+        if(!history_pool[j].used){selected=j;break;}
+        if(history_pool[j].active<0 && (selected<0 || history_pool[j].touched<history_pool[selected].touched))selected=j;
+    }
+    if(selected>=0) {
+        int j=selected;
+        if(history_pool[j].used)host_close(history_pool[j].fd);
+        history_pool[j].used=1;history_pool[j].fd=fds[i];history_pool[j].active=(int)i;
+        history_pool[j].touched=++history_serial;
+        history_pool[j].access=access;history_pool[j].disposition=disposition;
+        snprintf(history_pool[j].name,sizeof history_pool[j].name,"%s",name);
+        snprintf(history_pool[j].cwd,sizeof history_pool[j].cwd,"%s",win_cwd);
+        snprintf(history_pool[j].path,sizeof history_pool[j].path,"%s",path);
+        history_handle[i]=j+1;
+    }
+}
+
 int win_is_file_handle(uint32_t h) { return fd_of(h) >= 0 || mem_slot(h) >= 0; }
 
 int win_close_file(uint32_t h)
@@ -618,8 +737,13 @@ int win_close_file(uint32_t h)
     }
     int fd = fd_of(h);
     if (fd < 0) return 0;
-    host_close(fd);
-    fd_used[(h - FILE_BASE) / 4] = 0;
+    unsigned index=(h-FILE_BASE)/4;
+    int pool=history_handle[index]-1;history_handle[index]=0;
+    if(pool>=0 && season_io_depth && history_pool[pool].used &&
+       history_pool[pool].active==(int)index && history_pool[pool].fd==fd) {
+        history_pool[pool].active=-1;
+    } else host_close(fd);
+    fd_used[index] = 0;
     return 1;
 }
 
@@ -633,6 +757,15 @@ RT_IMPORT(CreateFileA)
 {
     const char *name = win_str(rt_arg(0));
     uint32_t access = rt_arg(1), disposition = rt_arg(4);
+    int pooled=history_candidate(name,access,disposition);
+    if(!pooled) history_pool_clear();
+    else {
+        int handle=history_reopen(name,access,disposition);
+        if(handle>=0) {
+            win_last_error=disposition==4?ERROR_ALREADY_EXISTS:0;
+            rt_ret_stdcall((uint32_t)handle,7);return;
+        }
+    }
     char h[2048], u[2048];
     if (!win_paths(name, h, u, sizeof h)) {
         win_last_error = ERROR_PATH_NOT_FOUND;
@@ -665,6 +798,7 @@ RT_IMPORT(CreateFileA)
     }
     if (write_intent) {
         target = u;
+        if(pooled)history_target_changed(name,target);
         if (!in_u && in_h && disposition != 2 && disposition != 5) {
             /* Update of a file of the game folder: work on a copy in the user folder. */
             if (copy_file(h, u)) { win_error_from_errno(); file_failure("copy before update",u); rt_ret_stdcall(INVALID_HANDLE, 7); return; }
@@ -695,6 +829,7 @@ RT_IMPORT(CreateFileA)
         rt_fatal("too many open files");
     }
     int fd = host_open(target, flags, 0644);
+    if(fd>=0 && season_io_depth && history_io_depth)history_opens++;
     WIN_TRACE("CreateFileA(%s -> %s, %#x, %u) = %d\n", name, target, access, disposition, fd);
     if (fd < 0) {
         win_error_from_errno();
@@ -708,6 +843,8 @@ RT_IMPORT(CreateFileA)
             fd_used[i] = 1;
             fds[i] = fd;
             fd_path[i] = strdup(target);
+            history_handle[i]=0;
+            if(pooled)history_remember(i,name,target,access,disposition);
             const char *ext = strrchr(target, '.');
             read_ahead[i].enabled = !write_intent && ext &&
                 (!strcasecmp(ext, ".dat") || !strcasecmp(ext, ".lng"));
@@ -746,6 +883,7 @@ RT_IMPORT(ReadFile)
                 if (!b->data) b->data = malloc(DB_READ_AHEAD);
                 if (b->data) {
                     long r = host_read(fd, b->data, DB_READ_AHEAD);
+                    if(r<0)history_io_failed();
                     if (r <= 0) break;
                     b->used = (uint32_t)r;
                     continue;
@@ -753,6 +891,7 @@ RT_IMPORT(ReadFile)
             }
             /* Bulk reads and allocation failure retain the direct path. */
             long r = host_read(fd, g_mem + buf + got, count - got);
+            if(r<0)history_io_failed();
             if (r <= 0) break;
             got += (uint32_t)r;
         }
@@ -789,7 +928,7 @@ RT_IMPORT(WriteFile)
             if (r <= 0) break;
             put += (uint32_t)r;
         }
-        if (put < count) {win_error_from_errno();file_failure("WriteFile",fd_path[(h-FILE_BASE)/4]);}
+        if (put < count) {history_io_failed();win_error_from_errno();file_failure("WriteFile",fd_path[(h-FILE_BASE)/4]);}
     } else if (is_std(h)) {
         put = (uint32_t)fwrite(g_mem + buf, 1, count, stderr);
     } else {
@@ -940,6 +1079,7 @@ int win_save_end(void)
  * that the game deletes to make room for a new one goes to backups/; a save that the player deletes does not. */
 RT_IMPORT(DeleteFileA)
 {
+    history_pool_clear();
     const char *name = win_str(rt_arg(0));
     char h[2048], u[2048];
     int ok = 0;
@@ -962,6 +1102,7 @@ RT_IMPORT(DeleteFileA)
 
 RT_IMPORT(MoveFileA)
 {
+    history_pool_clear();
     char fh[2048], fu[2048], th[2048], tu[2048];
     int ok = win_paths(win_str(rt_arg(0)), fh, fu, sizeof fh) && win_paths(win_str(rt_arg(1)), th, tu, sizeof th);
     if (save_refused(win_str(rt_arg(0))) || save_refused(win_str(rt_arg(1)))) {
