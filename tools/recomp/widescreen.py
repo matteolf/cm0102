@@ -345,3 +345,20 @@ INSNS[0x71A3D5] = (
     "mov byte ptr [ecx + 0x2db0], al",
     "{ extern void rt_commentary_choose(uint32_t); rt_commentary_choose(eax & 0xffu); } W8(ecx + 0x2db0u, eax);",
 )
+
+# New commentary objects and rebuilt match views must start at the explicit
+# local preference, including after visiting tactics. Helpers leave CPU intact.
+INSNS[0x6D5C21] = (
+    "mov byte ptr [esi + 0x2db0], 0x7d",
+    "{ extern uint32_t rt_commentary_speed(uint32_t); W8(esi + 0x2db0u, rt_commentary_speed(125u)); }",
+)
+INSNS[0x719C4E] = (
+    "mov byte ptr [esi + 0x2db0], al",
+    "{ extern uint32_t rt_commentary_speed(uint32_t); W8(esi + 0x2db0u, rt_commentary_speed(eax & 0xffu)); }",
+)
+# Fastest skips the same extra pause as Very Fast, without temporarily writing
+# 20 into the match. No transient speed can leak into rebuilt menus/preferences.
+INSNS[0x6B5686] = (
+    "cmp byte ptr [ecx + 0x2db0], 0x14",
+    "t0 = R8(ecx + 0x2db0u); if (t0 == 10u) t0 = 20u; t1 = 20u; t2 = (t0 - t1) & 0xffu; SETF(K_SUB | SZ1,t0,t1,t2,0);",
+)

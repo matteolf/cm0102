@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(cm0102-mac VERSION 2.0.7 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.07 preview 5")
+set(CM0102_DISPLAY_VERSION "2.07 preview 6")
 
 find_package(SDL2 REQUIRED)
 
@@ -696,6 +696,7 @@ else()
 endif()
 set(RECOMP_PYTHON "${RECOMP_PYTHON_DEFAULT}" CACHE FILEPATH "A Python with capstone, for tools/recomp")
 if(NOT WIN32 AND EXISTS "${CMAKE_SOURCE_DIR}/original/cm0102.exe")
+    add_test(NAME commentary_hooks COMMAND "${RECOMP_PYTHON}" "${CMAKE_SOURCE_DIR}/tests/match/test_commentary_hooks.py")
     add_test(NAME june_sort_differential COMMAND "${RECOMP_PYTHON}" "${CMAKE_SOURCE_DIR}/tests/seasons/test_june_sort.py")
 endif()
 # Archive import is an explicit action in the start screen. This optional
