@@ -1,0 +1,16 @@
+{
+  "version": "2.07 preview 8",
+  "source_base": "0f8da4d248e25d6d03e2b98644f6fe1a91224a25",
+  "setup_bytes": 8406017,
+  "setup_sha256": "7d3c6aa01f1268f6f4361cd49c2e8aa12db9d46dd2a5dab5616c68ff99dd4ada",
+  "exe_sha256": "ed873cfd7efe77ce00efb45657043454ce112b790f9879003e7be88c70b32c0f",
+  "preparer_sha256": "82ef45e8d69db2e8668f64b232cb38f21a522629986fbf4295976b2cf5f57b83",
+  "pe_x64": true,
+  "system_dlls_only": true,
+  "extracted_executables_match_build": true,
+  "extracted_gold_logo_matches_source": true,
+  "asan_ubsan_targeted_cases_passed": 10,
+  "native_zip_csv_suite_passed": true,
+  "windows_interactive_tested": false,
+  "user_save_replayed": false
+}

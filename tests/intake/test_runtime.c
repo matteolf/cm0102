@@ -35,8 +35,8 @@ static unsigned stats_created,progress_calls,progress_complete;
 static int b_team,complete_attributes,partial_mode;
 static unsigned rating_calls,parent_calls;
 uint32_t win_static_alloc(uint32_t bytes){assert(bytes==64||bytes==4);return bytes==64?0x1690000u:0x1690040u;}
-static uint32_t training_bytes;
-uint32_t rt_block_size(uint32_t p){if(p==rd32(g_mem,0x1688000))return rd32(g_mem,0x1688004)*80u;assert(p==rd32(g_mem,0x1680000+0x651d));return training_bytes;}
+static uint32_t training_bytes,player_bytes=64u*70u;
+uint32_t rt_block_size(uint32_t p){if(p==PLAYER_BASE)return player_bytes;if(p==rd32(g_mem,0x1688000))return rd32(g_mem,0x1688004)*80u;assert(p==rd32(g_mem,0x1680000+0x651d));return training_bytes;}
 static int mutate_existing;
 static uint32_t allocation=0x1900000u;static int regen_calls,placed,fail_placement,unwind_regen,fallbacks;
 static int game_on=1;

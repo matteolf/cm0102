@@ -84,6 +84,8 @@ static int export_csv_guide(const char *dir)
  "Non cambiare identity_key, SHA, ZIP, database o source_id. Le righe cambiate e valide vengono applicate automaticamente.\r\n"
  "Puoi correggere anche original_*: se la proposta e invariata viene usata la correzione originale; altrimenti prevale la proposta.\r\n"
  "action puo restare vuota. apply e replace_review dei vecchi CSV sono ancora accettati; skip esclude la proposta.\r\n"
+ "Per confermare una proposta gia corretta ma ancora in conflitto, scrivi apply nella colonna action.\r\n"
+ "Excel mostra ######## quando la colonna della data e stretta: allargala e verifica la data reale, non scrivere ######## nel CSV.\r\n"
  "Date reali AAAA-MM-GG oppure GG/MM/AAAA, solo dal 01-01-1980. Nome facoltativo, cognome obbligatorio.\r\n"
  "Club e club_nation entrambi vuoti indicano uno svincolato senza contratto.\r\n"
  "Salva in CSV UTF-8 con separatore ; e usa Reimporta correzioni CSV nel preparatore.\r\n"
@@ -196,7 +198,6 @@ static int csv_row_columns(FILE *f,char fields[][2048],unsigned columns,unsigned
   }
  }return -1;
 }
-static int csv_row(FILE *f,char fields[22][2048],unsigned *line){return csv_row_columns(f,fields,22,line);}
 static int mapping_known(const Catalog *c,const Person *p)
 {
  int nat=0,club_ok=0;
@@ -263,12 +264,17 @@ static int import_csv_snapshot(const char *path,char *report,size_t room)
  if(!deleted_index(&c,&deleted))goto done;
  f=host_fopen(path,"rb");if(!f){message(report,room,"Impossibile aprire il CSV.");goto done;}
  unsigned char bom[3];if(fread(bom,1,3,f)!=3)goto invalid;if(memcmp(bom,"\xef\xbb\xbf",3)&&fseek(f,0,SEEK_SET))goto invalid;
- char header[1024];if(!fgets(header,sizeof header,f))goto invalid;header[strcspn(header,"\r\n")]=0;if(strcmp(header,csv_header))goto invalid;line=2;
+ char header[1024];if(!fgets(header,sizeof header,f))goto invalid;header[strcspn(header,"\r\n")]=0;int legacy_columns=0;
+ if(strcmp(header,csv_header)){
+  char old_header[1024];snprintf(old_header,sizeof old_header,"%s",csv_header);char *a=strstr(old_header,";action");memmove(a,a+7,strlen(a+7)+1);
+  if(strcmp(header,old_header))goto invalid;legacy_columns=1;
+ }line=2;
  seen=calloc(c.ni?c.ni:1,1);keys=malloc((size_t)(c.ni?c.ni:1)*sizeof *keys);if(!seen||!keys)goto done;
  for(uint32_t i=0;i<c.ni;i++){memcpy(keys[i].key,c.issues[i].key,32);keys[i].index=i;}
  qsort(keys,c.ni,sizeof *keys,person_cmp);
  char fields[22][2048];int result;
- while((result=csv_row(f,fields,&line))>0){
+ while((result=csv_row_columns(f,fields,legacy_columns?21:22,&line))>0){
+  if(legacy_columns){for(int j=21;j>7;j--)memcpy(fields[j],fields[j-1],sizeof fields[j]);fields[7][0]=0;}
   why="Chiave sconosciuta o duplicata: non modificare identity_key";
   char sha[65],id[32];uint8_t key[32];if(!decode_key(fields[0],key))goto invalid;
   IssueKey *entry=bsearch(key,keys,c.ni,sizeof *keys,person_cmp);if(!entry)goto invalid;
@@ -343,7 +349,7 @@ row_invalid:
  if(f){fclose(f);f=NULL;}
  if(!changed){if(pending){message(report,room,"%s. %u righe ancora non valide; nessuna modifica salvata.",first_error,pending);goto done;}message(report,room,"CSV letto: 0 aggiunti, 0 aggiornati, 0 eliminati. Nessuna modifica ai dati proposti.");ok=1;goto done;}
  uint32_t ready;if(!save_catalog(dir,&c,&ready)){message(report,room,"Scrittura fallita: %s\nCatalogo e database precedenti conservati.",save_error);goto done;}
- message(report,room,"CSV riuscito: %u aggiunti, %u aggiornati, 0 eliminati. %u esclusioni confermate; %u giocatori disponibili; %u righe ancora non valide. Carriere salvate invariate.",added,updated,skipped,ready,pending);ok=1;
+ message(report,room,"CSV riuscito: %u aggiunti, %u aggiornati, 0 eliminati. %u esclusioni confermate; %u giocatori disponibili; %u righe ancora non valide. File dei salvataggi invariati; i mancanti saranno verificati dal gioco dopo il caricamento.",added,updated,skipped,ready,pending);ok=1;
  if(!export_catalog_csv(dir,&c))message(report,room,"Correzioni salvate. CSV non aggiornato: riprova Esporta CSV.");
  goto done;
 invalid:message(report,room,"CSV riga %u: %s. 0 aggiunti, 0 aggiornati, 0 eliminati: nessuna modifica salvata.",line>2?line-1:line,why);

@@ -1,0 +1,60 @@
+#define main snapshot_harness_main
+#include "test_runtime.c"
+#undef main
+static void polls(unsigned n){while(n--)historical_intake_reconcile_poll(rt_site_main_poll);}
+static void write_pack(const char *path,uint8_t *rows,unsigned n,int damage)
+{
+ uint8_t h[24]={0};memcpy(h,"BOSINPK1",8);wr32(h,8,1);wr32(h,12,n);wr32(h,16,432);wr32(h,20,crc(rows,n*432)+(damage!=0));
+ FILE *f=fopen(path,"wb");assert(f);assert(fwrite(h,1,24,f)==24&&fwrite(rows,432,n,f)==n);fclose(f);
+}
+int main(void)
+{
+ g_mem=calloc(1,0x2000000);assert(g_mem);setup();
+ const char *first[]={"Francesco","Late","Existing","Missing","Failure","Leo","Alexandros"};
+ const char *last[]={"Camarda","July","Player","Club","Retry","Messi","Papadopoulos"};
+ names(0,first,7);names(1,last,7);
+ wr16(g_mem,STAFF_BASE+0x12,1988);wr16(g_mem,STAFF_BASE+0x10,69);wr32(g_mem,STAFF_BASE+0x14,1);wr32(g_mem,STAFF_BASE+0x1a,NATION);
+ wr16(g_mem,PLAYER_BASE+5,143);g_mem[PLAYER_BASE+0x23]=27;uint8_t original[70];memcpy(original,g_mem+PLAYER_BASE,70);
+ uint8_t rows[7*432];
+ record(rows,1,"Leo","Messi",1987,174,"AC Milan");
+ record(rows+432,2,"Alexandros","Papadopoulos",1985,16,"AC Milan");
+ record(rows+864,3,"Existing","Player",1988,69,"AC Milan");
+ record(rows+1296,4,"Late","July",2010,183,"AC Milan");
+ record(rows+1728,5,"Failure","Retry",1980,8,"AC Milan");
+ record(rows+2160,6,"Existing","Player",1990,69,"Unmapped FC"); /* real homonym, free agent */
+ record(rows+2592,7,"Existing","Player",1991,69,"AC Milan");wr32(rows+2592,192,1); /* estimated DOB must not duplicate a namesake */
+ uint8_t retired[32]={5};assert(intake_ledger_record(retired,30));intake_ledger_seal();
+ char path[]="/tmp/missing-recovery-XXXXXX";int fd=mkstemp(path);assert(fd>=0);close(fd);write_pack(path,rows,7,0);setenv("RECOMP_INTAKE_PACK",path,1);
+ mutate_existing=1;date(2015,200);
+ historical_intake_loading(1);historical_intake_loaded();polls(10);assert(!regen_calls);
+ historical_intake_loading(0);historical_intake_reconcile_poll(0);assert(!regen_calls);
+ player_bytes=70;polls(2);assert(!regen_calls);polls(100);
+ assert(!regen_calls&&rd32(g_mem,0xae236c)==1); /* never write past actual allocation */
+ player_bytes=64u*70u;date(2015,201);historical_intake_day();polls(100);
+ assert(regen_calls==3&&rd32(g_mem,0xae236c)==4);assert(!memcmp(original,g_mem+PLAYER_BASE,70));
+ uint32_t leo,pap,existing,homonym;uint8_t a[32]={1},b[32]={2},c[32]={3},d[32]={6};
+ assert(intake_ledger_find(a,&leo)&&intake_ledger_find(b,&pap)&&intake_ledger_find(c,&existing)&&intake_ledger_find(d,&homonym));
+ assert(existing==0&&leo!=pap&&homonym!=existing);
+ assert(rd16(g_mem,STAFF_BASE+leo*110+0x18)==28&&rd16(g_mem,STAFF_BASE+pap*110+0x18)==30);
+ assert(!rd32(g_mem,STAFF_BASE+homonym*110+0x39));
+ unsigned calls=regen_calls;date(2015,202);historical_intake_day();polls(100);assert(regen_calls==(int)calls); /* repeat detects no duplicates */
+ uint32_t n=intake_ledger_tail_size(),base;uint8_t *saved=malloc(n);intake_ledger_tail_write(saved);intake_ledger_reset();assert(intake_ledger_tail_split(saved,n,&base)&&intake_ledger_tail_read(saved,n,base));free(saved);
+ historical_intake_reset();historical_intake_loaded();polls(100);assert(regen_calls==(int)calls); /* ledger survives reload */
+ /* A later catalogue generation adds a 35-year-old, no birthday/window gate. */
+ record(rows+1296,4,"Late","July",1980,183,"AC Milan");
+ char second[]="/tmp/missing-next-XXXXXX";fd=mkstemp(second);assert(fd>=0);close(fd);write_pack(second,rows,7,0);setenv("RECOMP_INTAKE_PACK",second,1);
+ date(2015,203);historical_intake_day();polls(100);assert(regen_calls==(int)calls+1);
+ /* Corrupt generation cannot mutate the world or replace its valid ledger. */
+ char bad[]="/tmp/missing-bad-XXXXXX";fd=mkstemp(bad);assert(fd>=0);close(fd);write_pack(bad,rows,7,1);setenv("RECOMP_INTAKE_PACK",bad,1);
+ date(2015,204);historical_intake_day();polls(100);assert(regen_calls==(int)calls+1&&rd32(g_mem,0xae236c)==5);
+ assert(!memcmp(original,g_mem+PLAYER_BASE,70));
+ /* Short surname-only nickname: exact birthday/nation must prevent a duplicate. */
+ game_on=0;assert(historical_intake_reload());game_on=1;intake_ledger_reset();club_teams_reset();setup();
+ strcpy((char*)g_mem+0x1700000+2*60,"");strcpy((char*)g_mem+0x1701000+2*60,"Li");
+ wr16(g_mem,STAFF_BASE+18,1988);wr16(g_mem,STAFF_BASE+16,69);wr32(g_mem,STAFF_BASE+20,1);wr32(g_mem,STAFF_BASE+0x1a,NATION);
+ record(rows,1,"","Li",1988,69,"AC Milan");write_pack(path,rows,1,0);setenv("RECOMP_INTAKE_PACK",path,1);date(2015,200);
+ historical_intake_loaded();polls(100);assert(regen_calls==(int)calls+1&&rd32(g_mem,0xae236c)==1);
+ unlink(path);unlink(second);unlink(bad);historical_intake_reset();intake_ledger_reset();club_teams_reset();free(g_mem);
+ puts("PASS adult Messi/Papadopoulos and later generation recovery, loading guard, exact duplicates/homonyms, retirement ledger, corrupt pack, save roundtrip and existing attributes");
+ return 0;
+}

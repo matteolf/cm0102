@@ -41,3 +41,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Gold 2.06 aggiornata (r4)
 
 [Scarica il setup 2.06 r4](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r4/downloads/Gold-Update-2.06-r4-x64-Setup.exe): triangoli leggermente piu stretti, altezza invariata. [Istruzioni](../docs/release/gold-2.06-r4.md).
+
+## Gold 2.07 preview 8 — recupero giocatori mancanti
+
+[Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.7-preview8/downloads/Gold-Update-2.07-preview8-RecuperoGiocatori-x64-Setup.exe). Aggiorna gioco e preparatore CSV. [Istruzioni, risultati e limiti](../docs/release/gold-2.07-preview8.md).

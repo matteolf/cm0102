@@ -1,0 +1,30 @@
+Test project /workspace/cm0102-intake-recovery/work/test
+      Start  87: missing_player_recovery
+ 1/10 Test  #87: missing_player_recovery ...............   Passed    0.03 sec
+      Start  88: new_game_player_snapshot
+ 2/10 Test  #88: new_game_player_snapshot ..............   Passed    0.08 sec
+      Start  89: new_game_player_leap_birthday
+ 3/10 Test  #89: new_game_player_leap_birthday .........   Passed    0.02 sec
+      Start  90: new_game_player_b_team_contract
+ 4/10 Test  #90: new_game_player_b_team_contract .......   Passed    0.03 sec
+      Start  91: new_game_player_complete_attributes
+ 5/10 Test  #91: new_game_player_complete_attributes ...   Passed    0.02 sec
+      Start  92: new_game_player_partial_identity
+ 6/10 Test  #92: new_game_player_partial_identity ......   Passed    0.02 sec
+      Start  93: starting_profile_higher_pa
+ 7/10 Test  #93: starting_profile_higher_pa ............   Passed    0.02 sec
+      Start  94: starting_profile_higher_ca
+ 8/10 Test  #94: starting_profile_higher_ca ............   Passed    0.02 sec
+      Start  95: starting_profile_alias
+ 9/10 Test  #95: starting_profile_alias ................   Passed    0.03 sec
+      Start 136: updates_screen
+10/10 Test #136: updates_screen ........................   Passed    0.02 sec
+
+100% tests passed out of 10
+
+Total Test time (real) =   0.31 sec
+
+Native ZIP/CSV: UTF-8, error guidance, full sync add/update/delete, exact counters, stale/duplicate protection, persistent deletions and atomic rollback passed
+
+Windows x64 game and preparer compiled; installer extraction and SHA-256 comparisons passed.
+No interactive Windows/user-save replay.

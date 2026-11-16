@@ -39,12 +39,16 @@ static uint32_t reconcile_cursor,reconcile_added;
 static unsigned reconcile_wait;
 static int reconcile_active;
 static int deferred_year,deferred_start,deferred_days,loading;
-void historical_intake_loading(int active){loading=active!=0;if(loading)reconcile_active=0;}
+static void recovery_reset(void);
+void historical_intake_loading(int active){loading=active!=0;if(loading){reconcile_active=0;recovery_reset();}}
 static Map present,aliases,names[3],clubs,nations;
+static char pack_source[1800];
+static void recovery_request(void);
+static void recovery_poll(void);
 
 static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
 static unsigned get16(const uint8_t *p){return p[0]|(unsigned)p[1]<<8;}
-static uint32_t crc32(const uint8_t *p,size_t n)
+static uint32_t crc32_continue(uint32_t c,const uint8_t *p,size_t n)
 {
  /* Reflected CRC-32 lookup table, processed four bits at a time. */
  static const uint32_t table[16]={
@@ -53,8 +57,9 @@ static uint32_t crc32(const uint8_t *p,size_t n)
   0xedb88320u,0xf00f9344u,0xd6d6a3e8u,0xcb61b38cu,
   0x9b64c2b0u,0x86d3d2d4u,0xa00ae278u,0xbdbdf21cu
  };
- uint32_t c=~0u;while(n--){c^=*p++;c=(c>>4)^table[c&15u];c=(c>>4)^table[c&15u];}return ~c;
+ while(n--){c^=*p++;c=(c>>4)^table[c&15u];c=(c>>4)^table[c&15u];}return c;
 }
+static uint32_t crc32(const uint8_t *p,size_t n){return ~crc32_continue(~0u,p,n);}
 static int leap(int y){return y%4==0&&(y%100!=0||y%400==0);}
 static int month_days(int y,int m){static const int d[]={31,28,31,30,31,30,31,31,30,31,30,31};return d[m-1]+(m==2&&leap(y));}
 static int doy(int y,int m,int d){for(int i=1;i<m;i++)d+=month_days(y,i);return d-1;}
@@ -142,7 +147,7 @@ static int load_pack(void)
  uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(get16(p+i*ROW+188)>=PLAYER_IMPORT_MIN_BIRTH_YEAR){if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
  if(kept<n){uint8_t *smaller=realloc(p,kept?(size_t)kept*ROW:1);if(smaller)p=smaller;}
  n=kept;
- fclose(f);pack=p;count=n;fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
+ fclose(f);pack=p;count=n;snprintf(pack_source,sizeof pack_source,"%s",path);fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
 bad:fclose(f);fprintf(stderr,"recomp: historical intake: rejected damaged player pack %s\n",path);return 0;
 }
 int historical_intake_prepare(const char *dir)
@@ -222,6 +227,7 @@ void historical_intake_after_load(void)
 }
 void historical_intake_reset(void)
 {
+ recovery_reset();
  free(contract_owners);contract_owners=NULL;contract_owner_count=0;
  map_free(&present);map_free(&aliases);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
  reconcile_active=0;reconcile_cursor=reconcile_added=0;reconcile_wait=0;
@@ -234,7 +240,7 @@ int historical_intake_reload(void)
   * world. The caller reloads any retained start-screen database separately. */
  if(season_game_on()||season_change_is_creating()||preparing_data||regenerating)return 0;
  historical_intake_reset();historical_names_release();
- free(pack);pack=NULL;count=0;player_end=0;attempted=0;
+ free(pack);pack=NULL;count=0;player_end=0;attempted=0;pack_source[0]=0;
  historical_capacity_prepare(0);
  ++generation;
  return 1;
@@ -600,8 +606,8 @@ static void restore_live_players(uint8_t *copy,uint32_t pn,uint32_t sn)
  free(copy);
  if(changed)fprintf(stderr,"recomp: historical intake: preserved live attributes of %u existing players\n",changed);
 }
-/* Imported files are consumed once, while creating the career. All future
- * people already receive their final IDs here; daily code only activates them. */
+/* Creation preallocates future identities. Main-idle catalogue recovery can
+ * subsequently fill genuinely missing people without rebasing live tables. */
 void historical_intake_new_game(void)
 {
  if(loading||rt_unwinding||!season_game_on())return;
@@ -689,19 +695,20 @@ static int activate_pending(uint32_t i,int year,int today)
 }
 void historical_intake_day(void)
 {
- if(loading||rt_unwinding||!season_game_on()||!intake_ledger_sealed())return;
+ if(loading||rt_unwinding||!season_game_on())return;
  int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
  if(year<1901||year>9987||today<0||today>=365+leap(year)||(year==last_year&&today==last_day))return;
- last_year=year;last_day=today;
+ last_year=year;last_day=today;recovery_request();
  for(uint32_t i=0;i<intake_ledger_count()&&!rt_unwinding;i++)activate_pending(i,year,today);
 }
-/* Run only after the load has returned to the main idle poll. A fixed scan
- * quota plus a 1.5ms soft time budget, at most one native activation per poll.
- * No ZIP/catalogue/pack IO, live-table expansion or ID replacement. */
+/* The saved pending ledger is checked first, after return to main idle.
+ * Catalogue recovery then runs in separate slices, outside the load stack.
+ * At most one native activation/insertion per poll; no ID replacement. */
 void historical_intake_reconcile_poll(uint32_t ret)
 {
  extern const uint32_t rt_site_main_poll;
- if(ret!=rt_site_main_poll||loading||rt_unwinding||!reconcile_active||!season_game_on())return;
+ if(ret!=rt_site_main_poll||loading||rt_unwinding||!season_game_on()||season_change_is_creating())return;
+ if(!reconcile_active){recovery_poll();return;}
  if(reconcile_wait){reconcile_wait--;return;}
  int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
  if(year<1901||year>9987||today<0||today>=365+leap(year))return;
@@ -712,20 +719,20 @@ void historical_intake_reconcile_poll(uint32_t ret)
   if(added||(!(visited%64)&&host_unix_time_us()-start>=1500))break;
  }
  if(reconcile_cursor>=intake_ledger_count()){
-  fprintf(stderr,"recomp: after-load intake check: %u saved identities checked, %u pending players activated; no external catalog read\n",reconcile_cursor,reconcile_added);reconcile_active=0;
+  fprintf(stderr,"recomp: after-load intake check: %u saved identities checked, %u pending players activated; scheduling catalogue recovery\n",reconcile_cursor,reconcile_added);reconcile_active=0;
  }
 }
 
 void historical_intake_loaded(void)
 {
- /* Loading restores fixed IDs. The next ordinary contract tick may activate
-  * a saved birthday due today; no external player file is consulted. */
+ /* Native loading is finished. Schedule catalogue recovery on main idle only. */
+ free(contract_owners);contract_owners=NULL;contract_owner_count=0;
  last_year=0;last_day=-1;
  reconcile_active=0;
  deferred_year=deferred_days=0;
  stats_repair_loaded();if(rt_unwinding)return;
  if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
- player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
+ player_end=rt_block_size(rd32(g_mem,PLAYER))/70u;
  uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),base=rd32(g_mem,0xae23b4u),nc=rd32(g_mem,0xae235cu);unsigned repaired=0;
  for(uint32_t i=0;i<sn;i++){
   uint32_t person=staff+i*110u,club=rd32(g_mem,person+0x39);unsigned old;
@@ -736,8 +743,10 @@ void historical_intake_loaded(void)
  }
  if(repaired)fprintf(stderr,"recomp: moved %u unavailable youth assignments to visible senior/reserve squads; player IDs unchanged\n",repaired);
  rt_attribute_audit("after-load");
- if(!rt_unwinding){reconcile_cursor=reconcile_added=0;reconcile_wait=2;reconcile_active=intake_ledger_sealed();}
+ if(!rt_unwinding){recovery_request();reconcile_cursor=reconcile_added=0;reconcile_wait=2;reconcile_active=1;}
 }
+
+#include "historical_recovery.inc"
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
 {
