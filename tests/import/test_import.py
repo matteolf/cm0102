@@ -191,13 +191,20 @@ def run():
         command('blank-action','--consolidate')
         assert not csv_rows('blank-action')
         _,_,fixed=invoke('blank-action',[12]);assert 'Alpha' in fixed
+        # Old exports omitted action: retain column alignment and apply a
+        # changed proposal, exactly as for the Papadopoulos report.
+        invoke('legacy-columns',[12]);rows=csv_rows('legacy-columns')
+        rows[0].update(club='Alpha FC',club_nation='England',birth_date='17/01/1985')
+        for row in rows:row.pop('action')
+        outcome=command('legacy-columns','--csv',edit('legacy-columns',rows));assert '1 aggiunti' in outcome.stdout
+        _,_,fixed=invoke('legacy-columns',[12]);assert struct.unpack_from('<HH',fixed['Alpha'],188)==(1985,16)
         # Excel's Italian date formatting must also work in corrections.csv.
         for number,date in enumerate(['1/5/2000',' 01/05/2000 ','2000-05-01']):
             label='localized-date'+str(number);invoke(label,[12]);rows=csv_rows(label)
             rows[0].update(club='Alpha FC',club_nation='England',action='apply',birth_date=date)
             command(label,'--csv',edit(label,rows));_,_,fixed=invoke(label,[12])
             assert struct.unpack_from('<HH',fixed['Alpha'],188)==(2000,121)
-        for number,date in enumerate(['31/02/2000','05/31/2000','', '01/05/00']):
+        for number,date in enumerate(['31/02/2000','05/31/2000','', '01/05/00','########']):
             label='invalid-local-date'+str(number);invoke(label,[12]);rows=csv_rows(label)
             rows[0].update(club='Alpha FC',club_nation='England',action='apply',birth_date=date)
             previous=(work/label/'current').read_bytes()
