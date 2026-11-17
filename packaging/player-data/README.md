@@ -1,40 +1,36 @@
-# Dati giocatori gia elaborati, inclusi nel setup
+# Dati giocatori già elaborati, inclusi nel setup
 
-## Procedura consigliata: file da 20 MB per GitHub
+Il pacchetto corretto della preview 10 è già versionato in
+`packaging/player-data-upload/`: manifest v2 e cinque parti da massimo 20 MiB.
+Contiene 394.350 profili disponibili, correzioni e provenienza delle fonti.
+Non occorre caricare o reimportare i CSV per installarlo su un altro PC.
 
-1. Sul PC con i dati importati eseguire **Compatta pacchetto giocatori**, attendere la fine, quindi chiudere gioco e preparatore.
-2. Scaricare `downloads/Gold-Esporta-Dati-Repo.zip`, estrarre tutto e avviare `Esporta-dati-per-GitHub.cmd`.
-3. Sul Desktop viene creata `player-data-upload`. Caricare **tutto il suo contenuto** nella repo `matteolf/cm0102`, cartella **`packaging/player-data-upload/`**, preferibilmente su `main`.
-4. Caricare `manifest.json` e TUTTE le parti `players-data.zip.part-0001`, `...0002`, ecc. Non rinominarle. Ogni parte e al massimo 20 MB, per permettere il caricamento da browser senza Git LFS. Il contenuto e compresso; non va importato nuovamente.
-
-In compilazione il setup completo e l'updater corrente ricompongono le parti, verificano SHA-256, controllano nomi e generazione, quindi includono i file ricostruiti in `game/PlayerData/`. Una parte mancante o incoerente interrompe la creazione del setup. Il codice dell'esportatore PowerShell e incluso nel piccolo ZIP, senza programmi binari da eseguire.
-
-Le parti vanno nella repo; **non** nella cartella del gioco del nuovo PC. Il setup installa i dati ricomposti, non le parti. Per aggiornare il pacchetto, sostituire manifest e parti con la nuova esportazione ed eliminare le vecchie parti eccedenti. Non includere cataloghi vecchi o file di partita.
-
-## Alternativa: file non suddivisi
-
-Se si usa Git con supporto per file grandi, caricare direttamente:
+`tools/players/assemble_ready.py` verifica SHA-256, completezza, nomi e
+selettore di generazione, poi ricostruisce il contenuto prima della build.
+I dati vengono inclusi dal setup in `game/PlayerData/PlayerImports`:
 
 ```
-packaging/player-data/
-  PlayerImports/
-    current
-    catalog-<generazione>.dat
-    players-<generazione>.bin
-    new-players.bin
-    base-updates.bin
-  PreparedDatabases/
-    names-v1-*.bin
+current
+catalog-<generazione>.dat
+players-<generazione>.bin
 ```
 
-I file di origine sono in `%APPDATA%\cm0102\PlayerImports` e `%APPDATA%\cm0102\PreparedDatabases`. Aprire `current` come testo: i 16 caratteri indicano quale coppia catalog/players copiare. Le tabelle `names-v1-*.bin` sono facoltative, ma evitano di ricostruire i nomi sul nuovo PC. Le correzioni e le cancellazioni applicate sono gia nel catalogo; i CSV non servono al gioco.
+Solo questa generazione è distribuita. Le copie derivate `new-players.bin` e
+`base-updates.bin` non servono al runtime corrente e sono escluse dal pacchetto
+v2. I vecchi manifest v1 restano leggibili per compatibilità con gli esportatori
+precedenti. Le cache `PreparedDatabases/names-v1-*.bin` sono facoltative.
 
-Il browser di GitHub non accetta singoli file oltre 25 MiB, e il normale Git rifiuta file oltre 100 MiB: con dati grandi usare la procedura consigliata in parti. Non caricare `database.csv`, `correzioni.csv`, `import.lock`, `staging`, `.tmp`, generazioni precedenti, ZIP originali o `.sav`.
+Non caricare database.csv, correzioni.csv, import.lock, staging, temporanei,
+vecchie generazioni, ZIP originali o `.sav`. I file raw superano i limiti di
+GitHub: usare le parti compresse invece di aggiungere i grandi `.dat`/`.bin`.
+Quando cambia il pacchetto, sostituire manifest e tutte le parti insieme e
+rimuovere le parti eccedenti. Non rinominare i file numerati.
 
-Se nella repo e presente `packaging/player-data-upload/manifest.json`, le parti sono la fonte usata in compilazione. Per passare ai file non suddivisi, rimuovere prima manifest e parti.
+L'updater preview 10 sincronizza il pacchetto con il catalogo personale
+nell'account Windows corrente. Le correzioni e le eliminazioni locali accettate
+hanno precedenza; il database precedente resta disponibile se il commit fallisce.
+Con un account amministratore diverso, il gioco completa automaticamente la
+sincronizzazione al primo ingresso con l'account effettivo. Nessun file `.sav`
+viene modificato o spostato. Le impostazioni restano quelle dell'utente.
 
-## Sul nuovo PC
-
-Il setup installa in `<cartella Gold Edition>\game\PlayerData\PlayerImports` e `...\PreparedDatabases`. Non occorre copiare nulla a mano o reimportare gli ZIP. Il gioco usa il pacchetto per creare nuove carriere. Un catalogo personale gia presente sul nuovo PC mantiene la precedenza: il setup non lo sovrascrive e non tocca i salvataggi. Un aggiornamento non sostituisce l'installazione completa necessaria su un PC senza il gioco.
-
-Questa cartella nella repo non contiene ancora il catalogo privato dell'utente: il setup con quei dati potra essere compilato dopo il loro caricamento.
+L'updater richiede già installato il gioco completo Gold Edition 2.0.

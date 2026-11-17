@@ -26,3 +26,10 @@ Test project /workspace/cm0102-intake-recovery/work/test
 100% tests passed out of 1
 
 Total Test time (real) =   5.98 sec
+Test project /workspace/cm0102-intake-recovery/work/test
+    Start 138: updates_screen
+1/1 Test #138: updates_screen ...................   Passed    0.01 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.01 sec

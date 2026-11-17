@@ -491,7 +491,7 @@ static void updates_build(void)
     static uint32_t items;if(!items)items=win_static_alloc(15*ITEM_SIZE);
     const char *lines[]={
         "Agg. 2.07 Aggiornato database corretto con sincronizzazione locale automatica.",
-        "Agg. 2.07 Corretti controlli squadre senza nazione e protetto intake nei turni.",
+        "Agg. 2.07 Aggiornati controlli squadre senza nazione e intake nei turni.",
         "Agg. 2.06 Aggiornati filtri Nascoste: CA e PA sulla prima riga.",
         "Agg. 2.05 Aggiornata gestione news: identificativi e recupero infortuni.",
         "Agg. 2.04 Aggiornate grafiche Nascoste e Under; clic rapido sui valori.",

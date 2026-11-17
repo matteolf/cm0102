@@ -38,7 +38,8 @@ normale consolidamento. Il pacchetto distribuito contiene solo i tre file
 necessari (`current`, catalogo e pack), senza copie legacy new/base-updates;
 le vecchie copie installate del pacchetto sono eliminate dal setup.
 
-Verifica: 8 gruppi mirati ASan/UBSan passati, inclusa la suite ZIP/CSV,
+Verifica: 9 gruppi mirati passati, con ASan/UBSan sui test C e sulla
+suite ZIP/CSV,
 priorità delle modifiche locali, rollback e interfaccia asincrona. Verificato
 anche l'aggiornamento reale del catalogo precedente (365 nuove identità,
 394.350 profili disponibili), oltre alla prima installazione. Risultati in
