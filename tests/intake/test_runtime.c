@@ -150,7 +150,7 @@ int main(int argc,char **argv)
  record(rows,1,"Francesco","Camarda",leap_case?2088:1989,leap_case?59:69,"AC Milan");
  record(rows+432,2,"Late","July",year-13,183,"AC Milan");
  record(rows+864,3,"Existing","Player",year-13,69,"AC Milan");
- record(rows+1296,4,"Missing","Club",year-13,69,"Unmapped FC");
+ record(rows+1296,4,"Missing","Club",year-13,69,"");memset(rows+1296+248,0,52);rows[1296+430]='F';rows[1296+431]='A';
  record(rows+1728,5,"Failure","Retry",year-12,8,"AC Milan");
  memcpy(header,"BOSINPK1",8);wr32(header,8,1);wr32(header,12,5);wr32(header,16,432);wr32(header,20,crc(rows,sizeof rows));
  char path[]="/tmp/new-game-players-XXXXXX";int fd=mkstemp(path);assert(fd>=0);FILE *f=fdopen(fd,"wb");assert(f);

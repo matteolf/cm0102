@@ -1,6 +1,6 @@
-# CM 01/02 Gold Edition 2.07 preview 8
+# CM 01/02 Gold Edition 2.07 preview 9
 
-**[Scarica l’aggiornamento Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.7-preview8/downloads/Gold-Update-2.07-preview8-RecuperoGiocatori-x64-Setup.exe)** — recupero dei giocatori mancanti nelle carriere gia avviate, anche adulti, e compatibilita con i precedenti CSV di correzione. [Istruzioni e verifiche](docs/release/gold-2.07-preview8.md).
+**[Scarica l’aggiornamento Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.7-preview9/downloads/Gold-Update-2.07-preview9-Messi-CSV-x64-Setup.exe)** — Lionel Messi e club iniziale corretti, CSV senza action e reimportazione rapida dei grandi elenchi. [Istruzioni e verifiche](docs/release/gold-2.07-preview9.md).
 
 Su un nuovo PC installa prima il pacchetto completo qui sotto, poi questo aggiornamento.
 

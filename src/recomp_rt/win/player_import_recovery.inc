@@ -83,8 +83,8 @@ static int export_csv_guide(const char *dir)
  "correzioni.csv contiene solo gli errori ancora aperti, una proposta per identita.\r\n"
  "Non cambiare identity_key, SHA, ZIP, database o source_id. Le righe cambiate e valide vengono applicate automaticamente.\r\n"
  "Puoi correggere anche original_*: se la proposta e invariata viene usata la correzione originale; altrimenti prevale la proposta.\r\n"
- "action puo restare vuota. apply e replace_review dei vecchi CSV sono ancora accettati; skip esclude la proposta.\r\n"
- "Per confermare una proposta gia corretta ma ancora in conflitto, scrivi apply nella colonna action.\r\n"
+ "Non serve action: le correzioni valide e le proposte complete dei conflitti vengono applicate al reimport.\r\n"
+ "I vecchi CSV con action restano leggibili solo per compatibilita.\r\n"
  "Excel mostra ######## quando la colonna della data e stretta: allargala e verifica la data reale, non scrivere ######## nel CSV.\r\n"
  "Date reali AAAA-MM-GG oppure GG/MM/AAAA, solo dal 01-01-1980. Nome facoltativo, cognome obbligatorio.\r\n"
  "Club e club_nation entrambi vuoti indicano uno svincolato senza contratto.\r\n"
@@ -132,7 +132,7 @@ static int export_catalog_csv(const char *dir,const Catalog *c)
  char path[1800],temp[1800];snprintf(path,sizeof path,"%s/correzioni.csv",dir);snprintf(temp,sizeof temp,"%s/correzioni.csv.tmp",dir);
  DeletedIndex deleted;if(!deleted_index(c,&deleted))return 0;
  uint8_t *show=NULL;uint32_t *groups=NULL;if(!compact_issues(c,&show,&groups)){free(deleted.keys);return 0;}
- FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}fputs("\xef\xbb\xbf",f);fprintf(f,"%s\r\n",csv_header);
+ FILE *f=host_fopen(temp,"wb");if(!f){free(show);free(groups);free(deleted.keys);return 0;}fputs("\xef\xbb\xbf",f);char header[1024];snprintf(header,sizeof header,"%s",csv_header);char *act=strstr(header,";action");memmove(act,act+7,strlen(act+7)+1);fprintf(f,"%s\r\n",header);
  for(uint32_t i=0;i<c->ni;i++){
   const ImportIssue *v=c->issues+i;if(u32(v->state)||!show[i]||deleted_person(&deleted,&v->corrected))continue;
   char key[65],sha[65],id[32],values[12][160],explanation[768];digest_text(v->key,key);digest_text(v->source,sha);snprintf(id,sizeof id,"%u",u32(v->id));
@@ -141,7 +141,7 @@ static int export_catalog_csv(const char *dir,const Catalog *c)
   snprintf(explanation,sizeof explanation,"%s%s%s",reason_meaning((char *)v->reason),v->detail[0]&&strcmp((char *)v->detail,(char *)v->reason)?". ":"",v->detail[0]&&strcmp((char *)v->detail,(char *)v->reason)?(char *)v->detail:"");
   if(groups[i]>1){size_t used=strlen(explanation);snprintf(explanation+used,sizeof explanation-used," Gruppo compatto: %u record fonte; proposta con attributi migliori. Le fonti complete restano registrate.",groups[i]);}
   const char *fields[]={key,sha,source_name(c,v->source),(char *)v->database,id,(char *)v->reason,remedy(v),"",values[0],values[1],values[2],values[3],values[4],values[5],values[6],values[7],values[8],values[9],values[10],values[11],explanation,(char *)v->source_values};
-  for(int j=0;j<22;j++){if(j)fputc(';',f);csv_field(f,fields[j]);}fputs("\r\n",f);
+  for(int j=0;j<22;j++){if(j==7)continue;if(j)fputc(';',f);csv_field(f,fields[j]);}fputs("\r\n",f);
  }
  free(show);free(groups);free(deleted.keys);
  int ok=!ferror(f);if(!flush_close(f)||!ok){host_unlink(temp);return 0;}
@@ -198,8 +198,46 @@ static int csv_row_columns(FILE *f,char fields[][2048],unsigned columns,unsigned
   }
  }return -1;
 }
+/* A large correction export must not rescan every catalogue row per player.
+ * This index is scoped to one correction transaction and mirrors same_text. */
+typedef struct {char **slots;size_t mask;const Catalog *owner;} CsvMappings;
+static CsvMappings csv_mappings;
+static unsigned csv_key_hash(const char *s){unsigned h=2166136261u;while(*s)h=(h^(unsigned char)*s++)*16777619u;return h;}
+static void csv_mapping_end(void)
+{
+ if(csv_mappings.slots){for(size_t i=0;i<=csv_mappings.mask;i++)free(csv_mappings.slots[i]);free(csv_mappings.slots);}
+ memset(&csv_mappings,0,sizeof csv_mappings);
+}
+static void csv_mapping_key(char out[424],const Person *p,int club)
+{
+ char a[208],b[208];normalized(a,p->b+(club?196:300));
+ if(club){normalized(b,p->b+248);snprintf(out,424,"C:%s|%s",a,b);}else snprintf(out,424,"N:%s",a);
+}
+static int csv_mapping_put(const char *key)
+{
+ size_t i=csv_key_hash(key)&csv_mappings.mask;
+ while(csv_mappings.slots[i]){if(!strcmp(csv_mappings.slots[i],key))return 1;i=(i+1)&csv_mappings.mask;}
+ size_t n=strlen(key)+1;csv_mappings.slots[i]=malloc(n);if(!csv_mappings.slots[i])return 0;memcpy(csv_mappings.slots[i],key,n);return 1;
+}
+static int csv_mapping_has(const char *key)
+{
+ size_t i=csv_key_hash(key)&csv_mappings.mask;
+ while(csv_mappings.slots[i]){if(!strcmp(csv_mappings.slots[i],key))return 1;i=(i+1)&csv_mappings.mask;}return 0;
+}
+static int csv_mapping_begin(const Catalog *c)
+{
+ csv_mapping_end();size_t cap=16;while(cap<4u*((size_t)c->n+c->ni)+1)cap*=2;
+ csv_mappings.slots=calloc(cap,sizeof *csv_mappings.slots);if(!csv_mappings.slots)return 0;csv_mappings.mask=cap-1;csv_mappings.owner=c;
+ for(unsigned kind=0;kind<2;kind++)for(uint32_t i=0;i<(kind?c->ni:c->n);i++){
+  const Person *p=kind?&c->issues[i].original:c->p+i;char key[424];
+  if(p->b[300]){csv_mapping_key(key,p,0);if(!csv_mapping_put(key))goto bad;}
+  if(p->b[196]&&p->b[248]){csv_mapping_key(key,p,1);if(!csv_mapping_put(key))goto bad;}
+ }return 1;
+bad:csv_mapping_end();return 0;
+}
 static int mapping_known(const Catalog *c,const Person *p)
 {
+ if(csv_mappings.owner==c){char key[424];csv_mapping_key(key,p,0);if(!csv_mapping_has(key))return 0;if(!p->b[196]&&!p->b[248])return 1;csv_mapping_key(key,p,1);return csv_mapping_has(key);}
  int nat=0,club_ok=0;
  for(uint32_t i=0;i<c->n;i++){
   if(same_text(p->b+300,c->p[i].b+300))nat=1;
@@ -257,7 +295,7 @@ static int import_csv_snapshot(const char *path,char *report,size_t room)
  if(report&&room)*report=0;
  FILE *probe=host_fopen(path,"rb");if(probe){char first[128]={0};fgets(first,sizeof first,probe);fclose(probe);const char *p=first;if(!memcmp(p,"\xef\xbb\xbf",3))p+=3;if(!strncmp(p,"#CM0102_DATABASE_CSV_V1;",23))return import_database_csv(path,report,room);}
 
- char dir[1600],lock[1800];Catalog c={0};int ok=0;uint8_t *seen=NULL;FILE *f=NULL;unsigned line=1,changed=0,added=0,updated=0,skipped=0,pending=0;char first_error[512]={0},date_error[256];const char *why="Intestazione o struttura CSV non valida";DeletedIndex deleted={0};IssueKey *keys=NULL;
+ char dir[1600],lock[1800];Catalog c={0},staged={0};int ok=0;uint8_t *seen=NULL;FILE *f=NULL;unsigned line=1,changed=0,added=0,updated=0,skipped=0,pending=0;char first_error[512]={0},date_error[256];const char *why="Intestazione o struttura CSV non valida";DeletedIndex deleted={0};IssueKey *keys=NULL;
  if(!folder(dir,sizeof dir)||!mkdirs(dir))return 0;
  snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");return 0;}
  if(!load_catalog(dir,&c)){message(report,room,"Catalogo danneggiato: nessuna modifica.");goto done;}
@@ -272,6 +310,7 @@ static int import_csv_snapshot(const char *path,char *report,size_t room)
  seen=calloc(c.ni?c.ni:1,1);keys=malloc((size_t)(c.ni?c.ni:1)*sizeof *keys);if(!seen||!keys)goto done;
  for(uint32_t i=0;i<c.ni;i++){memcpy(keys[i].key,c.issues[i].key,32);keys[i].index=i;}
  qsort(keys,c.ni,sizeof *keys,person_cmp);
+ if(!csv_mapping_begin(&c))goto done;
  char fields[22][2048];int result;
  while((result=csv_row_columns(f,fields,legacy_columns?21:22,&line))>0){
   if(legacy_columns){for(int j=21;j>7;j--)memcpy(fields[j],fields[j-1],sizeof fields[j]);fields[7][0]=0;}
@@ -290,7 +329,8 @@ static int import_csv_snapshot(const char *path,char *report,size_t room)
    * Locale-only date formatting is not a change. Keys/provenance stay guarded. */
   for(unsigned j=0;j<6;j++)if(!csv_field_matches(&v->original,j,fields[8+j])&&csv_field_matches(&v->corrected,j,fields[14+j]))
    memcpy(fields[14+j],fields[8+j],sizeof fields[14+j]);
-  if(automatic&&csv_fields_match(&v->corrected,fields,14))continue;
+  int review_proposal=!strcmp((char*)v->reason,"BIRTH_DATE_CONFLICT")||!strcmp((char*)v->reason,"NATIONALITY_CONFLICT")||!strcmp((char*)v->reason,"CLUB_AMBIGUOUS")||!strcmp((char*)v->reason,"NAME_MISSING")||(!strcmp((char*)v->reason,"CLUB_MISSING")&&!fields[18][0]&&!fields[19][0]&&(strstr((char*)v->source_values,"club_id=-1;")||strstr((char*)v->source_values,"club_id=-2;")));
+  if(automatic&&csv_fields_match(&v->corrected,fields,14)&&(u32(v->state)||!review_proposal))continue;
   why="Giocatore eliminato dal catalogo: non viene ripristinato dal CSV delle correzioni";if(deleted_person(&deleted,&v->original))goto invalid;
   if(u32(v->state)){
    if(csv_fields_match(&v->corrected,fields,14))continue;
@@ -322,6 +362,7 @@ static int import_csv_snapshot(const char *path,char *report,size_t room)
   if((flags&CAREER)&&u32(p.b+436)<u16(p.b+188)+5u)goto row_invalid;
   put32(p.b+444,flags);
   Person *target=c.n?bsearch(&p,c.p,c.n,sizeof *c.p,person_cmp):NULL;
+  if(!target)for(uint32_t j=0;j<staged.n;j++)if(!person_cmp(&p,staged.p+j)){target=staged.p+j;break;}
   if(target){
    why="La correzione collide con un'altra identita: conserva nome/cognome originali o verifica l'omonimia";
    if(memcmp(target->b,v->original.b,32)&&memcmp(target->b,v->corrected.b,32))goto row_invalid;
@@ -335,8 +376,8 @@ static int import_csv_snapshot(const char *path,char *report,size_t room)
    else{merged_flags&=~FREE_AGENT;merged.b[430]=merged.b[431]=0;}
    put32(merged.b+444,merged_flags);p=merged;*target=p;updated++;
   }else{
-   if(!grow(&c,c.n+1))goto done;
-   c.p[c.n++]=p;added++;qsort(c.p,c.n,sizeof *c.p,person_cmp);
+   if(!grow(&staged,staged.n+1))goto done;
+   staged.p[staged.n++]=p;added++;
   }
   v->corrected=p;put32(v->state,1);changed++;
   continue;
@@ -348,12 +389,13 @@ row_invalid:
  if(result<0)goto invalid;
  if(f){fclose(f);f=NULL;}
  if(!changed){if(pending){message(report,room,"%s. %u righe ancora non valide; nessuna modifica salvata.",first_error,pending);goto done;}message(report,room,"CSV letto: 0 aggiunti, 0 aggiornati, 0 eliminati. Nessuna modifica ai dati proposti.");ok=1;goto done;}
+ if(staged.n){if(!grow(&c,c.n+staged.n))goto done;memcpy(c.p+c.n,staged.p,(size_t)staged.n*sizeof *c.p);c.n+=staged.n;qsort(c.p,c.n,sizeof *c.p,person_cmp);}
  uint32_t ready;if(!save_catalog(dir,&c,&ready)){message(report,room,"Scrittura fallita: %s\nCatalogo e database precedenti conservati.",save_error);goto done;}
  message(report,room,"CSV riuscito: %u aggiunti, %u aggiornati, 0 eliminati. %u esclusioni confermate; %u giocatori disponibili; %u righe ancora non valide. File dei salvataggi invariati; i mancanti saranno verificati dal gioco dopo il caricamento.",added,updated,skipped,ready,pending);ok=1;
  if(!export_catalog_csv(dir,&c))message(report,room,"Correzioni salvate. CSV non aggiornato: riprova Esporta CSV.");
  goto done;
 invalid:message(report,room,"CSV riga %u: %s. 0 aggiunti, 0 aggiornati, 0 eliminati: nessuna modifica salvata.",line>2?line-1:line,why);
-done:csv_result_file(dir,room?report:NULL);if(f)fclose(f);free(seen);free(keys);free(deleted.keys);catalog_free(&c);import_unlock(held);return ok;
+done:csv_result_file(dir,room?report:NULL);if(f)fclose(f);free(seen);free(keys);free(deleted.keys);csv_mapping_end();catalog_free(&staged);catalog_free(&c);import_unlock(held);return ok;
 }
 int player_import_csv(const char *path,char *report,size_t room)
 {

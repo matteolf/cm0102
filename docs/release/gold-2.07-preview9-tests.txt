@@ -1,0 +1,34 @@
+Test project /workspace/cm0102-intake-recovery/work/test
+      Start  87: missing_player_recovery
+ 1/11 Test  #87: missing_player_recovery ...............   Passed    0.03 sec
+      Start  88: reported_messi
+ 2/11 Test  #88: reported_messi ........................   Passed    0.03 sec
+      Start  89: new_game_player_snapshot
+ 3/11 Test  #89: new_game_player_snapshot ..............   Passed    0.02 sec
+      Start  90: new_game_player_leap_birthday
+ 4/11 Test  #90: new_game_player_leap_birthday .........   Passed    0.02 sec
+      Start  91: new_game_player_b_team_contract
+ 5/11 Test  #91: new_game_player_b_team_contract .......   Passed    0.02 sec
+      Start  92: new_game_player_complete_attributes
+ 6/11 Test  #92: new_game_player_complete_attributes ...   Passed    0.02 sec
+      Start  93: new_game_player_partial_identity
+ 7/11 Test  #93: new_game_player_partial_identity ......   Passed    0.02 sec
+      Start  94: starting_profile_higher_pa
+ 8/11 Test  #94: starting_profile_higher_pa ............   Passed    0.02 sec
+      Start  95: starting_profile_higher_ca
+ 9/11 Test  #95: starting_profile_higher_ca ............   Passed    0.02 sec
+      Start  96: starting_profile_alias
+10/11 Test  #96: starting_profile_alias ................   Passed    0.02 sec
+      Start 137: updates_screen
+11/11 Test #137: updates_screen ........................   Passed    0.01 sec
+
+100% tests passed out of 11
+
+Total Test time (real) =   0.23 sec
+
+Native ZIP/CSV: UTF-8, error guidance, full sync add/update/delete, exact counters, stale/duplicate protection, persistent deletions and atomic rollback passed
+
+CSV riuscito: 365 aggiunti, 90925 aggiornati, 0 eliminati. 0 esclusioni confermate; 394350 giocatori disponibili; 0 righe ancora non valide. File dei salvataggi invariati; i mancanti saranno verificati dal gioco dopo il caricamento.
+CSV letto: 0 aggiunti, 0 aggiornati, 0 eliminati. Nessuna modifica ai dati proposti.
+Actual output pack: Lionel Messi (1987-06-24), F.C. Barcelona, Argentina, not free; Alexandros Papadopoulos (1985-01-17), Ethnikos Asteras.
+Windows x64 game and preparer compiled; extracted executable/logo byte comparisons passed. No interactive user-save test.

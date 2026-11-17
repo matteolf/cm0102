@@ -21,7 +21,7 @@ int main(void)
  record(rows+864,3,"Existing","Player",1988,69,"AC Milan");
  record(rows+1296,4,"Late","July",2010,183,"AC Milan");
  record(rows+1728,5,"Failure","Retry",1980,8,"AC Milan");
- record(rows+2160,6,"Existing","Player",1990,69,"Unmapped FC"); /* real homonym, free agent */
+ record(rows+2160,6,"Existing","Player",1990,69,"");memset(rows+2160+248,0,52);rows[2160+430]='F';rows[2160+431]='A'; /* real homonym, free agent */
  record(rows+2592,7,"Existing","Player",1991,69,"AC Milan");wr32(rows+2592,192,1); /* estimated DOB must not duplicate a namesake */
  uint8_t retired[32]={5};assert(intake_ledger_record(retired,30));intake_ledger_seal();
  char path[]="/tmp/missing-recovery-XXXXXX";int fd=mkstemp(path);assert(fd>=0);close(fd);write_pack(path,rows,7,0);setenv("RECOMP_INTAKE_PACK",path,1);

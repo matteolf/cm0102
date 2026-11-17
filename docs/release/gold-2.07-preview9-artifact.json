@@ -1,0 +1,23 @@
+{
+  "version": "2.07 preview 9",
+  "source_base": "4ca24e9ac4b3077a39c2af56d28c399e1f846fca",
+  "setup_bytes": 8407541,
+  "setup_sha256": "c3322383d2b2a0cc389f24c5f3a5abc04da3f850af7642993bfa891926bbb80f",
+  "exe_sha256": "88db2438a69f7f9ebb6f8a8fc27ffac19e424bc3cc407b17c0da69c1594caaf1",
+  "preparer_sha256": "28449aff48eeb475fb2ac498a75c1e51336f26516e3d86c2d3da3a37f09354d1",
+  "pe_x64": true,
+  "system_dlls_only": true,
+  "installer_extraction_matches": true,
+  "targeted_asan_ubsan_cases_passed": 11,
+  "native_zip_csv_suite_passed": true,
+  "actual_csv_rows_applied": 91290,
+  "actual_csv_additions": 365,
+  "actual_csv_updates": 90925,
+  "actual_csv_deletions": 0,
+  "actual_csv_invalid_rows": 0,
+  "csv_rows_retained_for_review": 3271,
+  "actual_csv_replay_noop": true,
+  "actual_pack_messi_and_papadopoulos_verified": true,
+  "windows_interactive_tested": false,
+  "user_save_replayed": false
+}
