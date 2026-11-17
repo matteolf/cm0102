@@ -18,6 +18,7 @@ static void audit(const char *when,const char *section)
 {char stage[128];snprintf(stage,sizeof stage,"%s %s",when,section);rt_attribute_audit(stage);}
 static uint64_t begin(const char *section)
 {
+ historical_intake_processing(1);
  file_list_paths_check(section);
  audit("before",section);
  int year=rd16(g_mem,0xae2c92u),day=(int16_t)rd16(g_mem,0xae2c90u)+1,month=1;
@@ -26,7 +27,7 @@ static uint64_t begin(const char *section)
  fprintf(stderr,"recomp: day %02d/%02d/%04d BEGIN %s\n",day,month,year,section);return now();
 }
 static void end(const char *section,uint64_t start)
-{if(!rt_unwinding)audit("after",section);uint64_t t=now();fprintf(stderr,"recomp: day %s %s: %.3f seconds\n",rt_unwinding?"INTERRUPTED":"END",section,t>=start?(double)(t-start)/1000000.0:0.0);}
+{if(!rt_unwinding)audit("after",section);uint64_t t=now();fprintf(stderr,"recomp: day %s %s: %.3f seconds\n",rt_unwinding?"INTERRUPTED":"END",section,t>=start?(double)(t-start)/1000000.0:0.0);historical_intake_processing(0);}
 void o_005ce060(void);
 RT_WRAP(005ce060, diagnostic_daily_competitions)
 {uint64_t t=begin("original competitions");o_005ce060();end("original competitions",t);}

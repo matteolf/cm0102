@@ -424,6 +424,34 @@ def run():
         assert struct.unpack_from('<h',people['Alpha'],357)[0]==100 and people['Alpha'][352+0x1b]==19
         assert len(csv_rows('homonym'))==1
         invoke('automatic-missing',[8]);assert not csv_rows('automatic-missing')
+        # Bundled update corrects existing identities without source-key matching.
+        # Local accepted edits/deletions and unrelated manual players win.
+        invoke('bundle',[0]);command('bundle','--export');meta,brows,bcols=db_read('bundle')
+        next(r for r in brows if r['nome']=='Alpha')['nome']='Bundled'
+        command('bundle','--csv',db_write('bundle',meta,brows,bcols))
+        # The consolidated profile may contain better attributes than an old
+        # accepted issue snapshot. Never replay that stale snapshot on install.
+        bt=(work/'bundle/current').read_text().strip();bc=work/'bundle'/f'catalog-{bt}.dat';raw=bytearray(bc.read_bytes())
+        bn,bns=struct.unpack_from('<II',raw,12);bi=struct.unpack_from('<I',raw,28)[0];start=32+bns*32+bn*448+bns*1064
+        for i in range(bi):
+            at=start+i*1696
+            if struct.unpack_from('<I',raw,at+376)[0]==1 and raw[at+1248+32:at+1248+84].split(b'\0')[0]==b'Bundled':struct.pack_into('<h',raw,at+1248+357,50)
+        struct.pack_into('<I',raw,24,zlib.crc32(raw[32:]));bc.write_bytes(raw)
+        invoke('bundle-plain',[0]);command('bundle-plain','--bundle',work/'bundle')
+        _,_,people=invoke('bundle-plain',[0]);assert set(people)=={'Bundled','Beta'} and struct.unpack_from('<h',people['Bundled'],357)[0]==100
+        before=(work/'bundle-plain/current').read_bytes()
+        command('bundle-plain','--bundle',work/'bundle');assert (work/'bundle-plain/current').read_bytes()==before
+        command('sync','--bundle',work/'bundle');_,_,people=invoke('sync',[0]);assert set(people)=={'Gamma'}
+        invoke('bundle-edited',[0]);command('bundle-edited','--export');meta,lrows,lcols=db_read('bundle-edited')
+        next(r for r in lrows if r['nome']=='Alpha')['nome']='Local'
+        command('bundle-edited','--csv',db_write('bundle-edited',meta,lrows,lcols))
+        command('bundle-edited','--bundle',work/'bundle');_,_,people=invoke('bundle-edited',[0]);assert set(people)=={'Local','Beta'}
+        # A failed publication or corrupt bundle never replaces local current.
+        invoke('bundle-fail',[0]);before=(work/'bundle-fail/current').read_bytes();(work/'bundle-fail/current.tmp').mkdir()
+        command('bundle-fail','--bundle',work/'bundle',success=False);assert (work/'bundle-fail/current').read_bytes()==before
+        (work/'bundle-fail/current.tmp').rmdir()
+        token=(work/'bundle/current').read_text().strip();bp=work/'bundle'/f'players-{token}.bin';damaged=bytearray(bp.read_bytes());damaged[-1]^=1;bp.write_bytes(damaged)
+        command('bundle-fail','--bundle',work/'bundle',success=False);assert (work/'bundle-fail/current').read_bytes()==before
         # Corrupt a selected archive; an earlier good member in the same batch
         # must not replace the committed catalogue when a later ZIP fails.
         archives[6].write_bytes(b'not a zip');prior=(work/'reverse/current').read_bytes();invoke('reverse',[5,6],True)

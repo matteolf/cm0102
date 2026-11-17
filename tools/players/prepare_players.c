@@ -83,6 +83,15 @@ static int run(int argc,char **argv)
  int interactive=argc==1||(clean_only&&argc==2)||from_game;
  if(!host_program_path(root,sizeof root))return 1;
  char *slash=strrchr(root,'/');if(!slash)slash=strrchr(root,'\\');if(slash)*slash=0;else strcpy(root,".");
+ if(argc>1&&!strcmp(argv[1],"--sync-bundled")){
+  char bundle[1900];snprintf(bundle,sizeof bundle,"%s/PlayerData/PlayerImports",root);
+  int ok=player_import_install_bundle(bundle,report,sizeof report);puts(report);
+  char user[1600],log[1800];if(host_user_dir(user,sizeof user)){
+   snprintf(log,sizeof log,"%s/bundle-update.log",user);FILE *f=host_fopen(log,"wb");if(f){fprintf(f,"%s\n",report);fclose(f);}
+  }
+  if(ok){snprintf(base,sizeof base,"%s/Data",root);if(!prepare_names(base))fprintf(stderr,"Preparazione nomi rinviata: ripetere Prepara database prima di una nuova carriera.\n");}
+  return ok?0:1;
+ }
  int action=argc>1&&!strcmp(argv[1],"--send-repo")?6:argc>1&&!strcmp(argv[1],"--compact")?2:argc>1&&!strcmp(argv[1],"--prune")?3:argc>1&&!strcmp(argv[1],"--csv")?4:1;
 #ifdef _WIN32
  if(interactive&&!clean_only){action=management_choice();if(!action)return 2;}

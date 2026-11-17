@@ -106,6 +106,7 @@ int host_open_folder(const char *path);
 /* Explicit import-menu action only. Run the separate Windows preparer with a
  * native folder picker, waiting on the caller's worker thread. 1 on successful
  * exit, 2 on cancellation, 0 on failed preparation, -1 if not launched. */
+/* NULL base_dir runs the noninteractive bundled catalogue synchronizer. */
 int host_run_player_preparer(const char *program,const char *base_dir);
 
 /* Time. */
