@@ -3,6 +3,7 @@
  * No live table is rebased. The loader reserves canonical names and blank rows. */
 #include "historical_intake.h"
 #include "historical_attributes.h"
+#include "historical_person_fixes.h"
 #include "historical_capacity.h"
 #include "historical_names.h"
 #include "player_import.h"
@@ -108,6 +109,10 @@ static int index_aliases(const char *first,const char *last,const char *common,u
  char full[160],key[416];snprintf(full,sizeof full,"%.51s %.51s",first,last);
  alias_key(key,full,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;
  if(common&&*common){alias_key(key,common,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;}
+ if(gold_messi_label(first,last,born,day)){
+  alias_key(key,"Lionel Messi",born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;
+  alias_key(key,"Leo Messi",born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;
+ }
  return 1;
 }
 static uint32_t alias_present(const uint8_t *r)
@@ -144,7 +149,7 @@ static int load_pack(void)
   const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=0&&k!=2&&!(free_agent(r)&&(k==3||k==4))&&!r[offsets[k]])){free(p);goto bad;}
  }
  /* Filter legacy packs too, after validating their entire CRC and layout. */
- uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(get16(p+i*ROW+188)>=PLAYER_IMPORT_MIN_BIRTH_YEAR){if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
+ uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(get16(p+i*ROW+188)>=PLAYER_IMPORT_MIN_BIRTH_YEAR){gold_historical_person_fix(p+i*ROW);if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
  if(kept<n){uint8_t *smaller=realloc(p,kept?(size_t)kept*ROW:1);if(smaller)p=smaller;}
  n=kept;
  fclose(f);pack=p;count=n;snprintf(pack_source,sizeof pack_source,"%s",path);fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
@@ -303,6 +308,19 @@ static int build_maps(void)
   if(string_at(c+56)&&*win_str(c+56)){pair_key(key,win_str(c+56),win_str(n+4));if(!map_put(&clubs,key,c))return 0;}
  }
  return english_aliases(club,nc,natclubs,nat,nn)&&intake_ledger_reserve(count)&&club_teams_reserve(count);
+}
+static uint32_t initial_club(const uint8_t *r)
+{
+ if(free_agent(r))return 0;
+ char key[416];pair_key(key,(char*)r+196,(char*)r+248);uint32_t c=map_get(&clubs,key);if(c)return c;
+ normalize(key,(char*)r+248);uint32_t nation=map_get(&nations,key);
+ if(nation&&nation!=UINT32_MAX&&string_at(nation+4)){
+  pair_key(key,(char*)r+196,win_str(nation+4));c=map_get(&clubs,key);if(c)return c;
+  if(gold_messi_record(r)){
+   pair_key(key,"F.C. Barcellona",win_str(nation+4));c=map_get(&clubs,key);if(c)return c;
+  }
+ }
+ return 0;
 }
 static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
 {Cpu saved=cpu;cpu.ecx=self;uint32_t result=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return result;}
@@ -637,8 +655,8 @@ void historical_intake_new_game(void)
   }
   normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
   if(!nation||nation==UINT32_MAX){failed++;continue;}
-  pair_key(key,(char*)r+196,(char*)r+248);uint32_t club=free_agent(r)?0:map_get(&clubs,key);
-  if(club==UINT32_MAX)club=0; /* unknown initial club: retain the person as a free agent */
+  uint32_t club=initial_club(r);
+  if(!free_agent(r)&&(!club||club==UINT32_MAX)){failed++;if(placement_warnings++<16)fprintf(stderr,"recomp: initial club unavailable: %.51s %.51s -> %.51s; retained for retry, not a free agent\n",r+32,r+84,r+196);continue;}
   int bd,age=born_age(r,year,day,&bd);uint8_t seed[ROW];memcpy(seed,r,ROW);
   if(age<12||!club){memset(seed+196,0,104);seed[430]='F';seed[431]='A';}
   int inserted=insert_player(seed,age<12?0:club,nation,age<12?12:age,bd);

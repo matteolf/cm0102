@@ -81,6 +81,17 @@ def run():
         tie_a=fixture(ca=120);tie_b=fixture(ca=120)
         tie_b['staff.dat'][220+0x1b]=15
         fixtures.extend([('March 2008',tie_a),('November 2008',tie_b)])
+        # One real person under two source spellings; Spain club, Argentina person.
+        for given,clubname in [('Leo','F.C. Barcelona C'),('Lionel','F.C. Barcelona')]:
+            files=fixture(born=1987,day=175)
+            files['first_names.dat']=given.encode().ljust(51,b'\0')+files['first_names.dat'][51:]
+            files['second_names.dat']=b'Messi'.ljust(51,b'\0')+files['second_names.dat'][51:]
+            nat=bytearray(files['nation.dat']);nat[4:55]=b'Argentina'.ljust(51,b'\0');other=bytearray(290);struct.pack_into('<i',other,0,1);other[4:55]=b'Spain'.ljust(51,b'\0');files['nation.dat']=nat+other
+            files['club.dat'][4:55]=clubname.encode().ljust(51,b'\0');struct.pack_into('<i',files['club.dat'],83,1);struct.pack_into('<i',files['club.dat'],581+83,1)
+            for i in range(22):
+                at=8+i*67
+                if struct.unpack_from('<i',files['index.dat'],at+51)[0]==4:struct.pack_into('<i',files['index.dat'],at+55,2)
+            fixtures.append(('March 2008',files))
         signatures=[];shifts=[];archives=[]
         for i,(name,files) in enumerate(fixtures):
             path=work/f'{i}.zip';archives.append(path)
@@ -107,6 +118,12 @@ def run():
             rows=[data[24+i*432:24+(i+1)*432] for i in range(n)]
             assert [r[:32] for r in rows]==sorted(set(r[:32] for r in rows))
             return path,data,{r[32:84].split(b'\0')[0].decode():r for r in rows}
+
+        _,_,messi_rows=invoke('messi-source-alias',[23,24]);messi=messi_rows['Lionel']
+        assert messi[84:136].split(b'\0')[0]==b'Messi' and messi[196:248].split(b'\0')[0]==b'F.C. Barcelona'
+        assert messi[:32]==hashlib.sha256(b'historical-player-v1\0leo|messi').digest()
+        assert 'Leo' not in messi_rows
+
 
         _,tie_forward,_=invoke('equal-ca-forward',[21,22]);_,tie_reverse,_=invoke('equal-ca-reverse',[22,21]);assert tie_forward==tie_reverse
         original,a,rows=invoke('forward',[0,1]);_,b,_=invoke('reverse',[1,0]);assert a==b
@@ -139,9 +156,26 @@ def run():
             r=subprocess.run([str(binary),*map(str,args)],env=env,capture_output=True,text=True)
             assert (r.returncode==0)==success,(args,r.stdout,r.stderr)
             return r
+        # Previously persisted club-conflict flags must not hide the corrected alias.
+        directory=work/'messi-source-alias';token=(directory/'current').read_text().strip();catalog=directory/f'catalog-{token}.dat';raw=bytearray(catalog.read_bytes());count,sources=struct.unpack_from('<II',raw,12)
+        for i in range(count):
+            at=32+sources*32+i*448
+            if raw[at+32:at+84].split(b'\0')[0]==b'Lionel':struct.pack_into('<I',raw,at+444,struct.unpack_from('<I',raw,at+444)[0]|4)
+        struct.pack_into('<I',raw,24,zlib.crc32(raw[32:]));catalog.write_bytes(raw)
+        command('messi-source-alias','--consolidate');_,_,messi_rows=invoke('messi-source-alias',[23,24]);assert 'Lionel' in messi_rows
         def csv_rows(label):
             data=(work/label/'correzioni.csv').read_bytes();assert data.startswith(b'\xef\xbb\xbf')
-            return list(csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';'))
+            reader=csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';')
+            assert 'action' not in reader.fieldnames
+            # Exercise backward-compatible actions in the legacy cases below.
+            result=[]
+            for row in reader:
+                copy={}
+                for key,value in row.items():
+                    copy[key]=value
+                    if key=='how_to_fix':copy['action']=''
+                result.append(copy)
+            return result
         _,_,older=invoke('cutoff-old',[19]);assert 'Alpha' not in older
         _,_,boundary=invoke('cutoff-boundary',[20]);assert 'Alpha' in boundary
         command('cutoff-boundary','--prepare');_,_,boundary=invoke('cutoff-boundary',[20]);assert 'Alpha' in boundary
@@ -247,6 +281,10 @@ def run():
         _,_,rows=invoke('repair',[0]);assert struct.unpack_from('<HH',rows['Alpha'],188)==(2000,59)
         command('repair','--csv',corrected) # identical replay is a no-op
         issues[0]['birth_date']='2000-03-01';command('repair','--csv',edit('repair',issues),success=False)
+        # Complete conflict proposals apply with the current action-free CSV.
+        invoke('confirm-no-action',[4]);issues=csv_rows('confirm-no-action')
+        for issue in issues:issue.pop('action')
+        assert '1 aggiornati' in command('confirm-no-action','--csv',edit('confirm-no-action',issues)).stdout
         # Legacy apply remains accepted for identities already in the catalogue.
         invoke('legacy-apply',[4]);issues=csv_rows('legacy-apply');issues[0].update(birth_date='2000-02-29',action='apply')
         assert '1 aggiornati' in command('legacy-apply','--csv',edit('legacy-apply',issues)).stdout

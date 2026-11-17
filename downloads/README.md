@@ -45,3 +45,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Gold 2.07 preview 8 — recupero giocatori mancanti
 
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.7-preview8/downloads/Gold-Update-2.07-preview8-RecuperoGiocatori-x64-Setup.exe). Aggiorna gioco e preparatore CSV. [Istruzioni, risultati e limiti](../docs/release/gold-2.07-preview8.md).
+
+## Gold 2.07 preview 9 — Lionel Messi e CSV automatico
+
+[Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.7-preview9/downloads/Gold-Update-2.07-preview9-Messi-CSV-x64-Setup.exe). Include gioco e preparatore aggiornati: CSV senza action, reimportazione efficiente, nome e club iniziale corretti. [Istruzioni e risultati](../docs/release/gold-2.07-preview9.md).

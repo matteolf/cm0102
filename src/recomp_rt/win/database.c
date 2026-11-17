@@ -487,11 +487,11 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.07 preview 8"),0});
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.07 preview 9"),0});
     static uint32_t items;if(!items)items=win_static_alloc(15*ITEM_SIZE);
     const char *lines[]={
-        "Agg. 2.07 Aggiornato recupero giocatori mancanti nelle carriere: ogni eta idonea.",
-        "Agg. 2.07 Aggiornato reimport dei CSV precedenti con date corrette.",
+        "Agg. 2.07 Aggiornati nome e club iniziale: Lionel Messi al Barcellona.",
+        "Agg. 2.07 Aggiornato CSV: applicazione automatica senza action e import rapido.",
         "Agg. 2.06 Aggiornati filtri Nascoste: CA e PA sulla prima riga.",
         "Agg. 2.05 Aggiornata gestione news: identificativi e recupero infortuni.",
         "Agg. 2.04 Aggiornate grafiche Nascoste e Under; clic rapido sui valori.",
