@@ -540,7 +540,8 @@ int host_open_folder(const char *path)
 int host_run_player_preparer(const char *program,const char *base_dir)
 {
  wchar_t exe[4096],base[4096],absolute[4096],command[8300],working[4096];
- if(!to_wide(program,exe,4096)||!to_wide(base_dir,base,4096))return -1;
+ int sync=base_dir==NULL;
+ if(!to_wide(program,exe,4096)||!to_wide(sync?".":base_dir,base,4096))return -1;
  DWORD n=GetFullPathNameW(exe,4096,absolute,NULL);if(!n||n>=4096)return -1;
  wcscpy(exe,absolute);n=GetFullPathNameW(base,4096,absolute,NULL);if(!n||n>=4096)return -1;
  if(wcschr(exe,L'"')||wcschr(absolute,L'"'))return -1;
@@ -549,8 +550,9 @@ int host_run_player_preparer(const char *program,const char *base_dir)
  wchar_t *forward=wcsrchr(working,L'/');if(forward&&(!slash||forward>slash))slash=forward;
  if(!slash)return -1;*slash=0;
  if(swprintf(command,8300,L"\"%ls\" --from-game \"%ls%ls\"",exe,absolute,length&&absolute[length-1]==L'\\'?L"\\":L"")<0)return -1;
+ if(sync&&swprintf(command,8300,L"\"%ls\" --sync-bundled",exe)<0)return -1;
  STARTUPINFOW startup={0};PROCESS_INFORMATION child={0};startup.cb=sizeof startup;
- if(!CreateProcessW(exe,command,NULL,NULL,FALSE,CREATE_NEW_CONSOLE,NULL,working,&startup,&child)){
+ if(!CreateProcessW(exe,command,NULL,NULL,FALSE,sync?CREATE_NO_WINDOW:CREATE_NEW_CONSOLE,NULL,working,&startup,&child)){
   fprintf(stderr,"recomp: cannot launch player preparer (Windows %lu)\n",(unsigned long)GetLastError());return -1;
  }
  CloseHandle(child.hThread);DWORD result=1;

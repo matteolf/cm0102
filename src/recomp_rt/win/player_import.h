@@ -19,5 +19,7 @@ int player_import_compact(char *report,size_t room);
 int player_import_remove_existing(const char *base_dir,char *report,size_t room);
 int player_import_consolidate(char *report,size_t room);
 int player_import_prune_obsolete(char *report,size_t room);
+int player_import_bundle_pending(void);
+int player_import_install_bundle(const char *bundle,char *report,size_t room);
 void player_import_history(char *out,size_t room);
 #endif

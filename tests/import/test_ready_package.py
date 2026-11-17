@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as tmp:
     token = "0123456789abcdef"
     files = {"PlayerImports/current": token + "\n", f"PlayerImports/catalog-{token}.dat": "catalog", f"PlayerImports/players-{token}.bin": "players", "PlayerImports/new-players.bin": "new", "PlayerImports/base-updates.bin": "updates", "PreparedDatabases/names-v1-example.bin": "names"}
 
-    def publish(contents):
+    def publish(contents, version=1):
         data = io.BytesIO()
         with zipfile.ZipFile(data, "w", zipfile.ZIP_DEFLATED) as z:
             for name, content in contents.items():
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
             name = f"players-data.zip.part-{index:04}"
             (source / name).write_bytes(chunk)
             parts.append({"name": name, "bytes": len(chunk)})
-        (source / "manifest.json").write_text(json.dumps({"version": 1, "generation": token, "sha256": hashlib.sha256(raw).hexdigest(), "parts": parts}))
+        (source / "manifest.json").write_text(json.dumps({"version": version, "generation": token, "sha256": hashlib.sha256(raw).hexdigest(), "parts": parts}))
 
     def snapshot():
         return {str(p.relative_to(destination)): p.read_bytes() for p in destination.rglob("*") if p.is_file()}
@@ -64,4 +64,9 @@ with tempfile.TemporaryDirectory() as tmp:
         except ValueError:
             pass
         assert snapshot() == before
+    minimal={k:v for k,v in files.items() if k in {"PlayerImports/current",f"PlayerImports/catalog-{token}.dat",f"PlayerImports/players-{token}.bin"}}
+    publish(minimal,version=2);module.assemble(source,destination)
+    assert all((destination/k).read_bytes()==v.encode() for k,v in minimal.items())
+    assert not (destination/"PlayerImports/new-players.bin").exists()
+    assert not (destination/"PlayerImports/base-updates.bin").exists()
 print("PASS split package round-trip; corrupt, unsafe, mismatched and missing files rejected without changing published data")

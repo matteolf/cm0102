@@ -56,7 +56,7 @@ uint32_t rt_callback(uint32_t fn, int count, const uint32_t *args)
         assert(count == 3 && !strcmp(win_str(args[2]), "Championship Manager: Gold Edition")); break;
     case 0x75db00: assert(count == 2 && args[0] == 4); break;
     case 0x803f80:
-        assert(count == 2 && !strcmp(win_str(args[0]), "Importa giocatori")); break;
+        assert(count == 2 && (!strcmp(win_str(args[0]), "Importa giocatori") || !strcmp(win_str(args[0]), "Aggiornamento database giocatori"))); break;
     case 0x803fd0:
         assert(count == 11 && (args[0] == 120 && args[2] == 785));
         /* Original 0x5ee373..0x5ee3a2 copies this text without a bound into
@@ -177,12 +177,12 @@ int player_import_compact(char *report,size_t room){assert(pending&&!pending->ra
 
 int player_import_remove_existing(const char *base,char *report,size_t room)
 {assert(!strcmp(base,"/selected/database"));snprintf(report,room,"Gia presenti rimossi.");return 1;}
-static int external_result=1,external_calls;
+static int external_result=1,external_calls,bundle_pending;
 int host_run_player_preparer(const char *program,const char *base)
 {
  assert(pending&&!pending->ran);
  assert(!strcmp(program,"/game/add from downloaded database.exe"));
- assert(!strcmp(base,"/selected/database"));external_calls++;return external_result;
+ if(bundle_pending)assert(base==NULL);else assert(!strcmp(base,"/selected/database"));external_calls++;return external_result;
 }
 int main(void)
 {
@@ -204,5 +204,11 @@ int main(void)
  assert(!pending&&strstr(visible_report,"thread unavailable"));create_fail=0;
  press(0,9);assert(sidebar_calls==1&&game_input_calls==1);
  game_on=1;int before=pushes;player_import_screen_open();assert(pushes==before);
+ game_on=0;bundle_pending=1;external_result=1;
+ assert(player_import_screen_sync_if_needed());assert(!player_import_screen_sync_if_needed());
+ frame(0,0);run_worker();press(0,0xfffffff5u);frame(0,1);
+ assert(strstr(visible_report,"aggiornato")&&!imports&&!reloads);
  free(g_mem);puts("PASS immediate deferred external launch, responsive pending frames, success/failure/cancel, retry, thread failure, navigation and live-game guard; no legacy import or catalogue reload");return 0;
 }
+
+int player_import_bundle_pending(void){return bundle_pending;}

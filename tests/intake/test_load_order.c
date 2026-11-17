@@ -170,3 +170,5 @@ int main(int argc, char **argv)
     puts("PASS saved-game intake after roster unfreeze, 51st slot, failure and unwind");
     return 0;
 }
+
+void historical_intake_processing(int active){(void)active;}

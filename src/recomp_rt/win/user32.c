@@ -1094,7 +1094,7 @@ RT_WRAP(0055f620, input_poll)
     o_0055f620();
     options_screen_after_poll(poll_ret, poll_display, cpu.eax & 0xffffu);   /* the options box item */
     names_after_poll();
-    if((int16_t)cpu.eax==-1){Cpu result=cpu;historical_intake_reconcile_poll(poll_ret);if(!rt_unwinding)cpu=result;}
+    if((int16_t)cpu.eax==-1){Cpu result=cpu;Fpu fp_result=fpu;historical_intake_reconcile_poll(poll_ret);if(!rt_unwinding){cpu=result;fpu=fp_result;}}
     if(rt_unwinding)return;
     if (key_down_in) key_click.polls++;
     if (script_click.on && (int32_t)(q_head - script_click.down_at) >= 0) script_click.polls++;

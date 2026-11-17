@@ -28,6 +28,7 @@ int main(void)
  mutate_existing=1;date(2015,200);
  historical_intake_loading(1);historical_intake_loaded();polls(10);assert(!regen_calls);
  historical_intake_loading(0);historical_intake_reconcile_poll(0);assert(!regen_calls);
+ historical_intake_processing(1);historical_intake_processing(1);polls(100);assert(!regen_calls);historical_intake_processing(0);polls(100);assert(!regen_calls);historical_intake_processing(0);
  player_bytes=70;polls(2);assert(!regen_calls);polls(100);
  assert(!regen_calls&&rd32(g_mem,0xae236c)==1); /* never write past actual allocation */
  player_bytes=64u*70u;date(2015,201);historical_intake_day();polls(100);

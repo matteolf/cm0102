@@ -14,7 +14,7 @@ ALLOWED = re.compile(r"(?:PlayerImports/(?:current|catalog-[0-9a-f]{16}\.dat|pla
 def assemble(source, destination):
     manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8-sig"))
     generation = manifest.get("generation", "")
-    if manifest.get("version") != 1 or not re.fullmatch(r"[0-9a-f]{16}", generation):
+    if manifest.get("version") not in (1, 2) or not re.fullmatch(r"[0-9a-f]{16}", generation):
         raise ValueError("Manifest/generazione non validi")
     parts = manifest.get("parts")
     if not isinstance(parts, list) or not 1 <= len(parts) <= 1024:
@@ -59,6 +59,8 @@ def assemble(source, destination):
                 with z.open(item) as inp, target.open("wb") as out:
                     shutil.copyfileobj(inp, out)
         required = {"PlayerImports/current", f"PlayerImports/catalog-{generation}.dat", f"PlayerImports/players-{generation}.bin", "PlayerImports/new-players.bin", "PlayerImports/base-updates.bin"}
+        if manifest["version"] == 2:
+            required -= {"PlayerImports/new-players.bin", "PlayerImports/base-updates.bin"}
         if not required <= seen or (payload / "PlayerImports/current").read_text(encoding="ascii").strip() != generation:
             raise ValueError("Generazione incompleta o current incoerente")
         other_generations = {n for n in seen if n.startswith(("PlayerImports/catalog-", "PlayerImports/players-"))} - required
@@ -71,6 +73,9 @@ def assemble(source, destination):
             temporary = target.with_name(target.name + ".upload-tmp")
             shutil.copyfile(payload / name, temporary)
             temporary.replace(target)
+        if manifest["version"] == 2:
+            for obsolete in ("new-players.bin", "base-updates.bin"):
+                (destination / "PlayerImports" / obsolete).unlink(missing_ok=True)
         for path in (destination / "PlayerImports").iterdir():
             if re.fullmatch(r"(?:catalog-[0-9a-f]{16}\.dat|players-[0-9a-f]{16}\.bin)", path.name) and f"PlayerImports/{path.name}" not in required:
                 path.unlink()

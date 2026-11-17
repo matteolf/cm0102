@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(cm0102-mac VERSION 2.0.7 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.07 preview 9")
+set(CM0102_DISPLAY_VERSION "2.07 preview 10")
 
 find_package(SDL2 REQUIRED)
 
@@ -479,6 +479,9 @@ if(NOT WIN32)
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(reported_messi_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME reported_messi COMMAND reported_messi_test)
+    add_executable(database_integrity_test tests/intake/test_database_integrity.c src/recomp_rt/win/database_integrity.c)
+    target_include_directories(database_integrity_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME database_integrity COMMAND database_integrity_test)
     add_test(NAME new_game_player_snapshot COMMAND historical_intake_test)
     add_test(NAME new_game_player_leap_birthday COMMAND historical_intake_test --leap-birthday)
     add_test(NAME new_game_player_b_team_contract COMMAND historical_intake_test --b-team)

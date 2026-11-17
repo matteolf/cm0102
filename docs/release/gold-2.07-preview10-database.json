@@ -1,0 +1,68 @@
+{
+  "player-data/PlayerImports": {
+    "ready": 394350,
+    "players": {
+      "Alexandros Papadopoulos": {
+        "year": 1985,
+        "day": 16,
+        "club": "Ethnikos Asteras",
+        "free_agent": false,
+        "CA": 80,
+        "PA": -2
+      },
+      "Lionel Messi": {
+        "year": 1987,
+        "day": 174,
+        "club": "F.C. Barcelona",
+        "free_agent": false,
+        "CA": 198,
+        "PA": 200
+      }
+    },
+    "pack_sha256": "85237e82fbd862e764081013c78497d4cc07b0ff1e816f0c1d3fe1f1c6d401ec"
+  },
+  "empty-final": {
+    "ready": 394350,
+    "players": {
+      "Alexandros Papadopoulos": {
+        "year": 1985,
+        "day": 16,
+        "club": "Ethnikos Asteras",
+        "free_agent": false,
+        "CA": 80,
+        "PA": -2
+      },
+      "Lionel Messi": {
+        "year": 1987,
+        "day": 174,
+        "club": "F.C. Barcelona",
+        "free_agent": false,
+        "CA": 198,
+        "PA": 200
+      }
+    },
+    "pack_sha256": "85237e82fbd862e764081013c78497d4cc07b0ff1e816f0c1d3fe1f1c6d401ec"
+  },
+  "baseline-final": {
+    "ready": 394350,
+    "players": {
+      "Alexandros Papadopoulos": {
+        "year": 1985,
+        "day": 16,
+        "club": "Ethnikos Asteras",
+        "free_agent": false,
+        "CA": 80,
+        "PA": -2
+      },
+      "Lionel Messi": {
+        "year": 1987,
+        "day": 174,
+        "club": "F.C. Barcelona",
+        "free_agent": false,
+        "CA": 198,
+        "PA": 200
+      }
+    },
+    "pack_sha256": "85237e82fbd862e764081013c78497d4cc07b0ff1e816f0c1d3fe1f1c6d401ec"
+  }
+}

@@ -21,6 +21,8 @@ void historical_intake_new_game(void);
 void historical_intake_loaded(void);
 void historical_intake_reconcile_poll(uint32_t ret);
 void historical_intake_loading(int active);
+/* Nestable guard: no idle recovery while native simulation/save callbacks hold references. */
+void historical_intake_processing(int active);
 int historical_intake_regenerating(void);
 /* Native new-career loading panel, using the original progress renderer. */
 void historical_intake_progress(uint32_t step, uint32_t total);

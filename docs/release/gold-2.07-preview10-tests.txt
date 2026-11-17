@@ -1,0 +1,35 @@
+Test project /workspace/cm0102-intake-recovery/work/test
+    Start  82: season_part
+1/8 Test  #82: season_part ......................   Passed    0.05 sec
+    Start  87: missing_player_recovery
+2/8 Test  #87: missing_player_recovery ..........   Passed    0.11 sec
+    Start  89: database_integrity
+3/8 Test  #89: database_integrity ...............   Passed    0.01 sec
+    Start 106: player_import_native
+4/8 Test #106: player_import_native .............   Passed    5.69 sec
+    Start 110: player_import_screen
+5/8 Test #110: player_import_screen .............   Passed    0.01 sec
+    Start 117: historical_load_order
+6/8 Test #117: historical_load_order ............   Passed    0.02 sec
+    Start 118: historical_load_order_code_off
+7/8 Test #118: historical_load_order_code_off ...   Passed    0.01 sec
+    Start 146: prepared_player_package
+8/8 Test #146: prepared_player_package ..........   Passed    0.04 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =   5.94 sec
+Test project /workspace/cm0102-intake-recovery/work/test
+    Start 106: player_import_native
+1/1 Test #106: player_import_native .............   Passed    5.97 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   5.98 sec
+Test project /workspace/cm0102-intake-recovery/work/test
+    Start 138: updates_screen
+1/1 Test #138: updates_screen ...................   Passed    0.01 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.01 sec

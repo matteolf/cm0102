@@ -1,0 +1,36 @@
+{
+  "version": "2.07 preview 10",
+  "source_base": "4e76908854fb48ac0397da5cb128f0c9a118d2f9",
+  "source_commit": "a59f9e3dce585400c89b5f8f0a730a1a45c3f471",
+  "setup_bytes": 76724979,
+  "setup_sha256": "0c5d55a860ba2a1ceda8f9cf45cd120782bf6efab14bfecbe8132e22689dc00e",
+  "binaries": {
+    "runtime": {
+      "sha256": "796a3900760d45be2e3c86730120b4a0dde4251c691ac00972cec13bfe5477e2",
+      "pe_x64": true,
+      "system_dlls_only": true,
+      "version": "2.0.7",
+      "extracted_matches": true
+    },
+    "preparer": {
+      "sha256": "f3704312b0aa5e281ed86407a1513d66eb63af8c3b15ec30b2e7e8b3f9857d3c",
+      "pe_x64": true,
+      "system_dlls_only": true,
+      "version": "2.0.7",
+      "extracted_matches": true
+    }
+  },
+  "bundle_generation": "000660790ebe36eb",
+  "bundle_ready_players": 394350,
+  "bundle_pack_sha256": "85237e82fbd862e764081013c78497d4cc07b0ff1e816f0c1d3fe1f1c6d401ec",
+  "installer_bundle_matches": true,
+  "targeted_test_groups_passed": 9,
+  "native_zip_csv_asan_ubsan_passed": true,
+  "local_edits_and_deletions_preserved_tested": true,
+  "stale_snapshot_does_not_downgrade_attributes_tested": true,
+  "failed_commit_and_corrupt_bundle_preserve_current_tested": true,
+  "real_catalogue_migration_added_identities": 365,
+  "real_catalogue_migration_pack_matches": true,
+  "windows_interactive_tested": false,
+  "user_save_replayed": false
+}

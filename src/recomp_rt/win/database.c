@@ -487,11 +487,11 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.07 preview 9"),0});
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.07 preview 10"),0});
     static uint32_t items;if(!items)items=win_static_alloc(15*ITEM_SIZE);
     const char *lines[]={
-        "Agg. 2.07 Aggiornati nome e club iniziale: Lionel Messi al Barcellona.",
-        "Agg. 2.07 Aggiornato CSV: applicazione automatica senza action e import rapido.",
+        "Agg. 2.07 Aggiornato database corretto con sincronizzazione locale automatica.",
+        "Agg. 2.07 Aggiornati controlli squadre senza nazione e intake nei turni.",
         "Agg. 2.06 Aggiornati filtri Nascoste: CA e PA sulla prima riga.",
         "Agg. 2.05 Aggiornata gestione news: identificativi e recupero infortuni.",
         "Agg. 2.04 Aggiornate grafiche Nascoste e Under; clic rapido sui valori.",
@@ -523,6 +523,7 @@ static void updates_open(void)
 /* The Setup Game input, cdecl (clicked widget or -1). */
 RT_WRAP(0081bd70, setup_input)
 {
+    if(player_import_screen_sync_if_needed()){rt_ret_cdecl((uint32_t)-4);return;}
     int clicked = (int16_t)rt_arg(0);
     int id = clicked >= 0 && clicked < MAX_WIDGETS ? (int16_t)rd16(g_mem, WIDGETS + WIDGET_SIZE * (uint32_t)clicked + 8)
                                                    : 0;

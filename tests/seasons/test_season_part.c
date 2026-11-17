@@ -433,3 +433,8 @@ int main(void)
     printf("%s\n", failures ? "FAIL" : "PASS");
     return failures ? 1 : 0;
 }
+
+void historical_intake_processing(int active){(void)active;}
+
+void season_work_begin(void){}
+void season_work_end(void){}

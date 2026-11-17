@@ -40,6 +40,8 @@ static uint32_t reconcile_cursor,reconcile_added;
 static unsigned reconcile_wait;
 static int reconcile_active;
 static int deferred_year,deferred_start,deferred_days,loading;
+static unsigned processing_depth;
+void historical_intake_processing(int active){if(active)processing_depth++;else if(processing_depth)processing_depth--;}
 static void recovery_reset(void);
 void historical_intake_loading(int active){loading=active!=0;if(loading){reconcile_active=0;recovery_reset();}}
 static Map present,aliases,names[3],clubs,nations;
@@ -725,7 +727,7 @@ void historical_intake_day(void)
 void historical_intake_reconcile_poll(uint32_t ret)
 {
  extern const uint32_t rt_site_main_poll;
- if(ret!=rt_site_main_poll||loading||rt_unwinding||!season_game_on()||season_change_is_creating())return;
+ if(ret!=rt_site_main_poll||loading||processing_depth||rt_unwinding||!season_game_on()||season_change_is_creating())return;
  if(!reconcile_active){recovery_poll();return;}
  if(reconcile_wait){reconcile_wait--;return;}
  int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);

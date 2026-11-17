@@ -830,3 +830,5 @@ done:
  if(!ok&&report&&room&&!*report)message(report,room,"Preparazione dei file non completata: catalogo sorgente conservato.");
  if(held!=-1)import_unlock(held);free(keys);catalog_free(&c);db_free(&db);return ok;
 }
+
+#include "player_import_bundle.inc"

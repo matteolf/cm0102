@@ -2,6 +2,7 @@
  * thread. Waiting for the child runs on a worker; original widgets stay on
  * the main thread. Keep career creation unavailable until preparation ends. */
 #include "player_import_screen.h"
+#include "player_import.h"
 #include "season.h"
 #include "cp1252.h"
 #include "win.h"
@@ -23,6 +24,7 @@ static char worker_report[1400];
 static SDL_Thread *worker;
 static SDL_atomic_t completed;
 static char prepare_dir[1400];
+static int bundle_sync;
 
 static uint32_t invoke(uint32_t fn, uint32_t self, int n, const uint32_t *args)
 {
@@ -74,10 +76,10 @@ static void build(void)
     invoke(0x803f30u, SCREENS, 3,
            (uint32_t[]){rd16(g_mem, HEADING_RED), rd16(g_mem, TEXT_LIGHT), text("Championship Manager: Gold Edition")});
     invoke(0x75db00u, 0, 2, (uint32_t[]){4, 0});
-    invoke(0x803f80u, SCREENS, 2, (uint32_t[]){text("Importa giocatori"), 0});
-    label_at(120,785,90,145,215,"ZIP, correzioni CSV, compattazione e pulizia sono disponibili nel preparatore esterno.",2);
+    invoke(0x803f80u, SCREENS, 2, (uint32_t[]){text(bundle_sync?"Aggiornamento database giocatori":"Importa giocatori"), 0});
+    label_at(120,785,90,145,215,bundle_sync?"Installazione del catalogo corretto incluso nell’aggiornamento. Non serve reimportare il CSV.":"ZIP, correzioni CSV, compattazione e pulizia sono disponibili nel preparatore esterno.",2);
     label_at(120,785,90,225,405,status,2);
-    if (!worker) {
+    if (!worker && !bundle_sync) {
         uint32_t item=scratch+1600;
         memset(g_mem+item,0,ITEM_SIZE);
         wr16(g_mem,item,0xffff);
@@ -94,12 +96,15 @@ static int import_worker(void *unused)
     (void)unused;
     char program[1800];
     int result=(size_t)snprintf(program,sizeof program,"%s/add from downloaded database.exe",win_game_dir)<sizeof program
-        ?host_run_player_preparer(program,prepare_dir):-1;
+        ?host_run_player_preparer(program,bundle_sync?NULL:prepare_dir):-1;
     snprintf(worker_report,sizeof worker_report,result<0
         ?"Impossibile avviare il preparatore esterno. Installa l'aggiornamento Windows."
         :result==2?"Preparazione annullata."
         :result==0?"Preparazione non completata. Consulta il riepilogo nella finestra esterna."
         :"Preparatore chiuso. Consulta il suo riepilogo. Riavvia il gioco prima di creare una nuova carriera con i dati aggiornati.");
+    if(bundle_sync)snprintf(worker_report,sizeof worker_report,result==1
+        ?"Database giocatori aggiornato. Correzioni ed eliminazioni locali conservate. Puoi proseguire con Indietro."
+        :"Aggiornamento database non completato. Dati precedenti conservati. Consulta bundle-update.log nella cartella dati utente.");
     /* Do not reload the multi-gigabyte audit catalogue when the child exits. */
     SDL_AtomicSet(&completed,1);
     return 0;
@@ -111,6 +116,7 @@ static void start_preparer(void)
     if(dir&&*dir)snprintf(prepare_dir,sizeof prepare_dir,"%s",dir);
     else snprintf(prepare_dir,sizeof prepare_dir,"%s/Data",win_game_dir);
     snprintf(status,sizeof status,"Preparatore aperto in una finestra separata. Chiudilo dopo il riepilogo per tornare al gioco. Nessun catalogo viene letto da questa schermata.");
+    if(bundle_sync)snprintf(status,sizeof status,"Aggiornamento del database giocatori incluso nell’installer. Attendi: le correzioni locali e i salvataggi vengono conservati.");
     SDL_AtomicSet(&completed,0);
     worker=SDL_CreateThread(import_worker,"player-preparer",NULL);
     if(!worker)snprintf(status,sizeof status,"Impossibile avviare il preparatore: %s",SDL_GetError());
@@ -135,11 +141,19 @@ static void input(void)
     rt_ret_cdecl(r);
 }
 
-void player_import_screen_open(void)
+static void open_screen(void)
 {
     if(season_game_on())return;
     if(!scratch)scratch=win_static_alloc(1600+ITEM_SIZE);
     if(!worker)start_preparer();
     uint32_t a[]={rt_host_fn("player_import_build",build),rt_host_fn("player_import_input",input),0,0,0};
     invoke(0x7fe600u,SCREENS,5,a);
+}
+
+void player_import_screen_open(void){if(worker)return;bundle_sync=0;open_screen();}
+int player_import_screen_sync_if_needed(void)
+{
+ static int checked;if(checked||season_game_on())return 0;checked=1;
+ if(!player_import_bundle_pending())return 0;
+ bundle_sync=1;open_screen();return 1;
 }

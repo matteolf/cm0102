@@ -1,35 +1,27 @@
 {
-    "generation":  "00066027229eb6b5",
-    "sha256":  "be3937d8633b6a892cc5a3976fdd7a46650fd4d67ed1112e598fc8474a22a981",
-    "version":  1,
-    "parts":  [
-                  {
-                      "bytes":  20971520,
-                      "name":  "players-data.zip.part-0001"
-                  },
-                  {
-                      "bytes":  20971520,
-                      "name":  "players-data.zip.part-0002"
-                  },
-                  {
-                      "bytes":  20971520,
-                      "name":  "players-data.zip.part-0003"
-                  },
-                  {
-                      "bytes":  20971520,
-                      "name":  "players-data.zip.part-0004"
-                  },
-                  {
-                      "bytes":  20971520,
-                      "name":  "players-data.zip.part-0005"
-                  },
-                  {
-                      "bytes":  20971520,
-                      "name":  "players-data.zip.part-0006"
-                  },
-                  {
-                      "bytes":  1164128,
-                      "name":  "players-data.zip.part-0007"
-                  }
-              ]
+  "version": 2,
+  "generation": "000660790ebe36eb",
+  "sha256": "6a95d514963346b1c7f990ee226d9d9c1b09fc09b313549395e4c7190bdfa525",
+  "parts": [
+    {
+      "name": "players-data.zip.part-0001",
+      "bytes": 20971520
+    },
+    {
+      "name": "players-data.zip.part-0002",
+      "bytes": 20971520
+    },
+    {
+      "name": "players-data.zip.part-0003",
+      "bytes": 20971520
+    },
+    {
+      "name": "players-data.zip.part-0004",
+      "bytes": 20971520
+    },
+    {
+      "name": "players-data.zip.part-0005",
+      "bytes": 13039459
+    }
+  ]
 }
