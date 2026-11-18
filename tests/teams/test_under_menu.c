@@ -45,6 +45,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
  case 0x55fba0:return 8;
  case 0x55f990:
   assert(n==18);
+  if(a[15]==0x7e60)assert(a[16]>=1&&a[16]<=5);
   if(a[15]==0x60 && a[16]>=32+CLUB_U20 && a[16]<32+CLUB_TEAMS){
    assert(a[17]==8);assert(strstr(win_str(a[13]),"Under "));links++;
   }

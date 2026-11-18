@@ -180,7 +180,7 @@ static void tactics_button(void)
  uint32_t q[]={club,team};uint32_t undo=call_this(0x897250u,rd32(g_mem,0xde1d08u),2,q);
  popup_item(popup,text(undo?5:4),TACTICS_CLEAR_ID,undo!=0);
  if(options_bool(OPT_SQUAD_VIEWS))popup_item(popup,text(6),TACTICS_PICK_ID,4);
- for(unsigned i=5;i<=7;i++)popup_item(popup,text(i+2),TACTICS_PICK_ID,i);
+ popup_item(popup,text(7),TACTICS_PICK_ID,5);
  if(!rt_unwinding)cpu=result;
 }
 void o_0089f710(void);
