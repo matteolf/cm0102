@@ -6,6 +6,7 @@
 #include "file_list_paths.h"
 #include "historical_attributes.h"
 #include "historical_intake.h"
+#include "database_integrity.h"
 static uint64_t now(void)
 {
 #ifdef GOLD_DIAGNOSTIC_LOG
@@ -36,7 +37,7 @@ RT_WRAP(005ce2d0, diagnostic_daily_staff)
 {uint64_t t=begin("original staff update");o_005ce2d0();end("original staff update",t);}
 void o_004c7ac0(void);
 RT_WRAP(004c7ac0, diagnostic_daily_contracts)
-{uint64_t t=begin("original contracts");historical_intake_day();o_004c7ac0();end("original contracts",t);}
+{uint64_t t=begin("original contracts");database_integrity_loaded();historical_intake_day();o_004c7ac0();end("original contracts",t);}
 void o_00945b00(void);
 RT_WRAP(00945b00, diagnostic_original_fopen)
 {

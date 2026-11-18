@@ -438,3 +438,5 @@ void historical_intake_processing(int active){(void)active;}
 
 void season_work_begin(void){}
 void season_work_end(void){}
+
+void database_integrity_loaded(void){}

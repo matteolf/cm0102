@@ -1,0 +1,41 @@
+{
+  "version": "2.07 preview 11",
+  "source_commit": "039218000c269d238abce9d18e06a93a2276b08e",
+  "source_base": "b0807d4138c3258321cacb9dfa5af2af451dbaf3",
+  "setup_bytes": 76730541,
+  "setup_sha256": "884f34285de06ad090c8474c33831172777da3e0ba2823b084a9129bafa6647f",
+  "binaries": {
+    "runtime": {
+      "sha256": "60c77fa8c24dab0b527a2bc293e76dd3f9791ff22e3603a66d40a5836ccc6279",
+      "x64": true,
+      "system_dlls_only": true,
+      "extraction_matches": true
+    },
+    "preparer": {
+      "sha256": "f3704312b0aa5e281ed86407a1513d66eb63af8c3b15ec30b2e7e8b3f9857d3c",
+      "x64": true,
+      "system_dlls_only": true,
+      "extraction_matches": true
+    }
+  },
+  "bundle_ready_players": 394350,
+  "bundle_generation": "000660790ebe36eb",
+  "bundle_extraction_matches": true,
+  "targeted_test_groups_passed": 5,
+  "asan_ubsan": true,
+  "user_save_reproduced_database_13126": true,
+  "actual_user_links_restored": 185,
+  "actual_user_invalid_links_detached": 228,
+  "actual_user_ambiguous_candidates": 0,
+  "user_career_continued_one_day_and_saved": true,
+  "resaved_career_loaded_successfully": true,
+  "resaved_invalid_main_indexes": 0,
+  "resaved_invalid_loan_indexes": 0,
+  "original_save_unchanged": true,
+  "personal_saves_published": false,
+  "runtime_replay_platform": "Linux headless",
+  "windows_interactive_tested": false,
+  "same_day_player_payload_identical_to_unrepaired_control": true,
+  "same_day_contract_payload_identical_to_unrepaired_control": true,
+  "player_payload_bytes_compared": 26662370
+}

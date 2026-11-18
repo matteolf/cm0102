@@ -1,0 +1,15 @@
+Test project /workspace/cm0102-intake-recovery/work/test
+    Start  82: season_part
+1/5 Test  #82: season_part ......................   Passed    0.05 sec
+    Start  89: database_integrity
+2/5 Test  #89: database_integrity ...............   Passed    0.02 sec
+    Start 117: historical_load_order
+3/5 Test #117: historical_load_order ............   Passed    0.05 sec
+    Start 118: historical_load_order_code_off
+4/5 Test #118: historical_load_order_code_off ...   Passed    0.03 sec
+    Start 138: updates_screen
+5/5 Test #138: updates_screen ...................   Passed    0.01 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   0.17 sec
