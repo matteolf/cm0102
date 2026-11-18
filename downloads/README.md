@@ -49,3 +49,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Gold 2.07 preview 9 — Lionel Messi e CSV automatico
 
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.7-preview9/downloads/Gold-Update-2.07-preview9-Messi-CSV-x64-Setup.exe). Include gioco e preparatore aggiornati: CSV senza action, reimportazione efficiente, nome e club iniziale corretti. [Istruzioni e risultati](../docs/release/gold-2.07-preview9.md).
+
+## Aggiornamento 2.08 — Assistente in Tattiche
+
+[Scarica il setup 2.08](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.8/downloads/Gold-Update-2.08-Tactics-Assistant-x64-Setup.exe). Richiede **2.07 preview 11** già installata. Aggiunge il menu Assistente nella pagina Tattiche senza modificarne le decisioni. File separato con il solo runtime. [Istruzioni e verifiche](../docs/release/gold-2.08.md).

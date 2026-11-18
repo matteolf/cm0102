@@ -24,6 +24,7 @@ CALLBACK_FILES = ("prospect_arrivals.c", "shirt_numbers.c", "intake_news.c", "hi
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x897250: ("8a81f005000084c0", "selection undo query; Tactics Assistant, 0x897250..0x8972b7"),
     0x85A760: ("538b5c2408565785", "Get contract shirt number, thiscall(person, club), ret 8"),
     0x85A850: ("81ec000200005355", "Set contract shirt number, thiscall(person, club, signed number), ret 12"),
     0x786960: ("81ec080200008b84", "get native inbox copy for hidden intake injury cleanup"),

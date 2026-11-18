@@ -34,6 +34,7 @@
  * Both features only read the game's data and add widgets on the screen, so they change no game state.
  * See docs/research/2026-10-14-columns-and-colours-inventory.md. */
 #include "win.h"
+#include "assistant.h"
 #include "options.h"
 #include "attribute_trends.h"
 
@@ -195,6 +196,7 @@ enum { RATINGS_CONDITION = 6 };
  * the new column count and weights. */
 void columns_area_before(void)
 {
+    assistant_tactics_area_before();
     uint32_t ret = rd32(g_mem, cpu.esp);
     if (!cols.pending || (ret != rt_site_tactics_area && ret != rt_site_tactics_area_heading &&
                           ret != rt_site_ratings_area)) return;
