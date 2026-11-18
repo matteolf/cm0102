@@ -15,6 +15,7 @@
  * (views.c). Another club's squad screen has no Clear Squad button (0x600c90 at 0x458a37), so it gets
  * an Assistant button with Team views only, in the same cell. */
 #include "win.h"
+#include "assistant.h"
 #include "youth_club_screen.h"
 #include "options.h"
 #include "club_teams_ui.h"
@@ -151,6 +152,55 @@ RT_WRAP(00481ef0, club_under_selector)
     if(!rt_unwinding)cpu=result;
 }
 
+/* Native non-match Tactics reads the live selection (8ab5e4..8ab5f2).
+ * Its formation remains a working copy at +e44; captain is cached at +4a20.
+ * See docs/research/2026-11-18-tactics-assistant.md. */
+extern const uint32_t rt_site_tactics_assistant_area,rt_site_tactics_assistant_edit;
+#define TACTICS_PICK_ID 0x7e60u
+#define TACTICS_CLEAR_ID 0x7e61u
+static uint32_t tactics_context(void)
+{
+ uint32_t t=node_slot(0);if(!t||rd32(g_mem,t+4)||(int32_t)rd32(g_mem,t+0x10)>=0||rd32(g_mem,t+0x14)||rd32(g_mem,t+0xe40))return 0;
+ uint32_t club=rd32(g_mem,t),a[]={club,0,1};
+ return club&&call_this(0x600c90u,0,3,a)?t:0;
+}
+void assistant_tactics_area_before(void)
+{
+ if(rd32(g_mem,cpu.esp)!=rt_site_tactics_assistant_area||!tactics_context())return;
+ /* Keep the two original 125px cells exactly in place; append a third. */
+ wr32(g_mem,cpu.esp+4+2*4,485);wr32(g_mem,cpu.esp+4+4*4,3);
+}
+static void tactics_button(void)
+{
+ uint32_t t=tactics_context(),args[11];for(unsigned i=0;i<11;i++)args[i]=rt_arg(i);
+ o_008040a0();if(!t||rt_unwinding)return;Cpu result=cpu;
+ args[1]=2;args[8]=text(0);args[9]=args[10]=0;
+ uint32_t button=call_this(CELL_BUTTON,SCREENS,11,args),popup=popup_of(button),club=rd32(g_mem,t),team=rd32(g_mem,t+8);
+ for(unsigned i=1;i<=3;i++)popup_item(popup,text(i),TACTICS_PICK_ID,i);
+ uint32_t q[]={club,team};uint32_t undo=call_this(0x897250u,rd32(g_mem,0xde1d08u),2,q);
+ popup_item(popup,text(undo?5:4),TACTICS_CLEAR_ID,undo!=0);
+ if(options_bool(OPT_SQUAD_VIEWS))popup_item(popup,text(6),TACTICS_PICK_ID,4);
+ for(unsigned i=5;i<=7;i++)popup_item(popup,text(i+2),TACTICS_PICK_ID,i);
+ if(!rt_unwinding)cpu=result;
+}
+void o_0089f710(void);
+RT_WRAP(0089f710,tactics_assistant_input)
+{
+ int w=(int16_t)rt_arg(0);if(w<0||w>=1200){o_0089f710();return;}
+ uint32_t at=display()+WIDGET_ID+(uint32_t)w*WIDGET_SIZE,id=rd16(g_mem,at);
+ if(id!=TACTICS_PICK_ID&&id!=TACTICS_CLEAR_ID){o_0089f710();return;}
+ uint32_t t=tactics_context();if(!t){o_0089f710();return;}
+ uint32_t club=rd32(g_mem,t),team=rd32(g_mem,t+8),kind=rd32(g_mem,at+0x40);int changed=0;
+ if(id==TACTICS_CLEAR_ID){uint32_t a[]={club,team,kind!=0,0};call_this(0x896fe0u,rd32(g_mem,0xde1d08u),4,a);changed=1;}
+ else if(kind>=1&&kind<=3){uint16_t masks[11];for(unsigned i=0;i<11;i++)masks[i]=rd16(g_mem,t+0xe44+0x12d+2*i);changed=picker_pick_formation(club,team,(int)kind,masks)>0;}
+ else {
+  if(kind==4)views_open(club,team);else if(kind==5)club_teams_open(club);else if(kind==6)coach_assignments_open(club);else if(kind==7)scout_assignments_open(club);else {o_0089f710();return;}
+  if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);return;
+ }
+ if(changed&&!rt_unwinding){uint32_t a[]={club,team};uint32_t captain=call_this(0x8976a0u,rd32(g_mem,0xde1d08u),2,a);if(!rt_unwinding)wr32(g_mem,t+0x4a20,captain);}
+ if(!rt_unwinding)rt_ret_cdecl(REBUILD);
+}
+
 static int clear_made;  /* the squad list made its Clear Squad button in this build */
 
 /* The cell button create, thiscall on 0xb74450, 11 args: (area, column, row, style, colour, text_flags,
@@ -161,6 +211,7 @@ RT_WRAP(008040a0, cell_button)
 {
     foreign_cell_button();      /* the squad list's names (foreign.c) */
     uint32_t site = rd32(g_mem, cpu.esp);
+    if(site==rt_site_tactics_assistant_edit){tactics_button();return;}
     if (site == rt_site_squad_filter) {
         int other = !clear_made;
         clear_made = 0;

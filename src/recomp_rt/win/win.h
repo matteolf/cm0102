@@ -198,6 +198,7 @@ typedef struct {
 int picker_depth(uint32_t club, uint32_t team_index, const uint16_t *formation, uint32_t viewer, const Pick *xi,
                  const int *row_of, int rows, Depth *out);
 int picker_pick(uint32_t club, uint32_t team_index, int kind);
+int picker_pick_formation(uint32_t club,uint32_t team,int kind,const uint16_t *formation);
 /* The one masking rule of best XI, squad depth and the comparison: the value that a player's screens
  * show, 1 to 20, or 0 when the game hides it from the viewer (0 hides nothing). */
 int picker_shown_attribute(uint32_t viewer, uint32_t staff, uint32_t k);

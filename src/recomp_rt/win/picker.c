@@ -735,6 +735,14 @@ int picker_pick(uint32_t club, uint32_t team_index, int kind)
     return picked;
 }
 
+/* Same computation/store as the squad Assistant; use the working formation
+ * of an open Tactics screen without committing its unsaved instructions. */
+int picker_pick_formation(uint32_t club,uint32_t team,int kind,const uint16_t *formation)
+{
+ Pick p;int computed=picker_compute_view(club,team,kind,formation,0,&p);
+ int picked=computed?store(club,team,&p):0;picker_destroy(&p);return picked;
+}
+
 /* The picker check (tests/smoke/picker_check.py): with RECOMP_PICK_CHECK=<file>, at the first human turn
  * the runtime computes the three picks of the player's club into the file and runs "Pick best team".
  * Then it returns 1, and the human turn (testrun.c) ends the program with code 0. Else it returns 0. */
