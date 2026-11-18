@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(cm0102-mac VERSION 2.0.7 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.07 preview 10")
+set(CM0102_DISPLAY_VERSION "2.07 preview 11")
 
 find_package(SDL2 REQUIRED)
 

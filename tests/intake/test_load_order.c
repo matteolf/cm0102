@@ -172,3 +172,5 @@ int main(int argc, char **argv)
 }
 
 void historical_intake_processing(int active){(void)active;}
+
+void database_integrity_loaded(void){}

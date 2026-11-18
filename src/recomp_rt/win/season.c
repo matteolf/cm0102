@@ -27,6 +27,7 @@
  * the name (0.6.1 item 10), and reads it before the load 0x82a9c0 runs. Neither touches the game's memory. The
  * proof: docs/research/2026-10-17-season-save-part.md. */
 #include "win.h"
+#include "database_integrity.h"
 #include "historical_attributes.h"
 #include "historical_capacity.h"
 #include "season.h"
@@ -391,6 +392,7 @@ static int save_too_big(void)
  * (0x82e5cb, 0x82f684). The test saves of testrun.c and the Auto Save (0x7617d8) come here too. */
 static void guarded_save_game_body(void)
 {
+    database_integrity_loaded();
     rt_attribute_audit("before-full-save");
     win_save_begin();
     if (!season_code_on()) {
@@ -560,6 +562,7 @@ RT_WRAP(0082a9c0, load_game)
     rt_club_roster_freeze(1);
     roster_load_game_body();
     rt_club_roster_freeze(0);
+    if (!rt_unwinding && cpu.eax) database_integrity_loaded();
     rt_club_roster_reset();
     /* Repair restored references after roster caches are released. Loading
      * must never insert people; the first actual date advance resumes intake. */
