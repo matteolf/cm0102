@@ -26,7 +26,7 @@ Original PE 3.9.68 read with capstone before changes:
   The original Tactics/Edit handlers remain unchanged for all other widgets.
 
 Assistant menu: existing best / match-fit / under-21 picker; clear/undo;
-optional team views; club teams; coach and scout assignments. The new IDs
+optional team views; club teams. Coach/scout assignments stay in the squad menu. The new IDs
 7e60/7e61 are confined to the Tactics input handler. Existing squad and Under
 menus remain available. No assistant decision-making changes in this release.
 

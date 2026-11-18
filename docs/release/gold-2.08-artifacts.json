@@ -4,9 +4,9 @@
   "prerequisite": "2.07 preview 11",
   "installer": {
     "file": "downloads/Gold-Update-2.08-Tactics-Assistant-x64-Setup.exe",
-    "bytes": 8294811,
-    "sha256": "c1b19846ff04411556f9197c2729b3591142a7873717c59dea5620e95734a484"
+    "bytes": 8293667,
+    "sha256": "2c24dda5389350d86f611e62b0bb0a3433d4bf3723c84274064b87c7b79514e1"
   },
-  "runtime_sha256": "7162827cbe894ff5a7dcb3bc20422fd1f79d836312ce019d577a933be268534b",
+  "runtime_sha256": "2ca12d49f95bac4d504144c6aa1d7011542f7d6f1205a079bb327cf52e9d1b04",
   "payload": "runtime only; no player data, preparer, saves or settings"
 }
