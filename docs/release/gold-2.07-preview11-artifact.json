@@ -34,5 +34,8 @@
   "original_save_unchanged": true,
   "personal_saves_published": false,
   "runtime_replay_platform": "Linux headless",
-  "windows_interactive_tested": false
+  "windows_interactive_tested": false,
+  "same_day_player_payload_identical_to_unrepaired_control": true,
+  "same_day_contract_payload_identical_to_unrepaired_control": true,
+  "player_payload_bytes_compared": 26662370
 }

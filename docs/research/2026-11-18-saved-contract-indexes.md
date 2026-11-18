@@ -45,3 +45,11 @@ initial comparison; it was disabled for deterministic save/round-trip checks.
 This fixes identified contract links; it does not claim to reconstruct unrelated
 auxiliary fields or establish the source of every historical corruption.
 Personal saves and complete diagnostic logs remain outside the repository.
+
+Differential same-day load/save control, with the repair replaced by a no-op:
+all 26,662,370 bytes of player.dat and all contract.dat bytes match the repaired
+round trip exactly. The ordinary native round trip changes four bytes in one
+player relative to the input in both runs; no additional ability/attribute or
+contract-term change is attributable to the repair. Reloading the one-day
+resave reaches first-news and exits successfully without further index repair
+or the original error messages.

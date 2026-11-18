@@ -31,6 +31,10 @@ riferimenti club, ricostruzione proprietario/prestito, scelta univoca, assenza d
 candidati, idempotenza, conservazione dei byte, ordine di caricamento e schermata
 Aggiornamenti. Riprodotti caricamento, punto dell'errore, avanzamento di un giorno
 e salvataggio sulla copia della partita fornita, tramite runtime Linux headless.
+Ricaricata con successo anche la copia risalvata: nessun indice invalido
+rimasto. Il confronto con un caricamento/salvataggio di controllo senza
+riparazione conferma identici tutti i 26.662.370 byte dei giocatori e il
+contenuto dei contratti: nessuna variazione aggiuntiva introdotta dalla riparazione.
 La prova interattiva Windows non è stata eseguita. Dettagli e risultati nei file
 `gold-2.07-preview11-tests.txt`, `gold-2.07-preview11-artifact.json` e
 `2026-11-18-saved-contract-indexes.md` nella cartella research.
