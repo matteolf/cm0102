@@ -1,6 +1,7 @@
 /* Native service doubles: original action items/handlers remain authoritative. */
 #include "win.h"
 #include "player_actions.h"
+#include "role_editor.h"
 #include "club_teams.h"
 #include "options.h"
 #ifdef NDEBUG
@@ -27,6 +28,8 @@ void attribute_trends_begin(uint32_t p){(void)p;}
 uint32_t rt_alloc_zero(uint32_t n){uint32_t p=heap;heap+=n;memset(g_mem+p,0,n);return p;}
 uint32_t rt_alloc_str(const char *s){uint32_t p=heap;strcpy(win_str(p),s);heap+=(uint32_t)strlen(s)+1;return p;}
 int player_is_visible(uint32_t p){return p==PERSON;}
+static int role_enabled;
+int options_bool(OptionId id){assert(id==OPT_ROLE_EDITOR);return role_enabled;}
 int options_enum(OptionId id){assert(id==OPT_YOUTH_TEAMS);return categories;}
 int youth_category_enabled(unsigned t){return t<CLUB_U20||t-CLUB_U20<(unsigned)categories;}
 int youth_club_playable(unsigned c){return c==CLUB&&playable;}
@@ -55,6 +58,7 @@ void o_0088b8a0(void){leaves++;rt_ret_cdecl(0);}
 void o_005e3fd0(void){background_calls++;rt_ret_cdecl(0);}
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
 {
+ if(fn==0x5e8290){assert(n==3);return 0;}
  if(fn==0x7ff010){assert(n==1);return slots[a[0]];}
  if(fn==0x8702a0){assert(n==5&&a[0]==PERSON);wr32(g_mem,S+0x7e2+rd16(g_mem,S+0x382a)*0x300,NODE);slots[0]=PERSON;return 1;}
  if(fn==0x53dba0){strcpy(win_str(a[1]),"Test Player");return a[1];}
@@ -102,6 +106,15 @@ int main(void)
  for(unsigned t=0;t<CLUB_TEAMS;t++)assert(item_ids[3+t]==0x7dc9&&item_data[3+t]==t);
  args(0,NULL,rt_site_profile_background);f_005e3fd0();assert(!background_calls);args(0,NULL,123);f_005e3fd0();assert(background_calls==1);
  input(0x7dc9,CLUB_U14);assert(moves==1&&move_team==CLUB_U14&&cpu.eax==0xfffffffeu&&!original_inputs);
+ /* Editing is Off by default; when enabled, commands are independent. */
+ prepare(0);role_enabled=1;wr8(g_mem,0x14000+0x11,20);wr8(g_mem,0x14000+0x13,20);wr8(g_mem,0x14000+0x17,20);wr8(g_mem,0x14000+0x19,20);open();
+ int whole_d=0,right_d=0,right_side=0;for(unsigned i=0;i<items;i++)if(item_ids[i]==0x7e70){whole_d|=item_data[i]==17;right_d|=item_data[i]==16;right_side|=item_data[i]==52;}assert(whole_d&&right_d&&right_side);
+ input(0x7e70,16);assert(!role_editor_allowed(PERSON,2,4)&&role_editor_allowed(PERSON,4,4));
+ args(0,NULL,0x40000000);f_00870700();int restore=0;for(unsigned i=0;i<items;i++)restore|=item_ids[i]==0x7e70&&item_data[i]==54;assert(restore);
+ input(0x7e70,54);assert(!role_editor_changed(PERSON));
+ role_enabled=0;args(0,NULL,0x40000000);f_00870700();for(unsigned i=0;i<items;i++)assert(item_ids[i]!=0x7e70);
+ input(0x7e70,17);assert(!role_editor_changed(PERSON));
+ role_editor_reset();
  prepare(0);open();input(0x7dca,42);assert(number_changes==1&&changed_number==42&&cpu.eax==0xfffffffeu);
  /* Same builder and original handler for the ordinary top-right menu. */
  args(0,NULL,0x40000000);f_00870700();assert(items==63);input(0x1f,0);assert(original_inputs==1&&cpu.eax==0xfffffff5u);

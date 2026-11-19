@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.9 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.10 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.09")
+set(CM0102_DISPLAY_VERSION "2.10")
 
 find_package(SDL2 REQUIRED)
 
@@ -124,7 +124,10 @@ if(NOT WIN32)
     add_executable(roster_lifecycle_test tests/roster/test_roster_lifecycle.c src/recomp_rt/win/roster_lifecycle.c)
     target_include_directories(roster_lifecycle_test PRIVATE src/recomp_rt)
     add_test(NAME roster_lifecycle COMMAND roster_lifecycle_test)
-    add_executable(dynamic_picker_test tests/picker/test_dynamic_picker.c src/recomp_rt/win/club_teams.c)
+    add_executable(role_editor_test tests/picker/test_role_editor.c src/recomp_rt/win/role_editor.c src/recomp_rt/win/role_editor_native.c)
+    target_include_directories(role_editor_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME role_editor COMMAND role_editor_test)
+    add_executable(dynamic_picker_test tests/picker/test_dynamic_picker.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/role_editor.c)
     target_include_directories(dynamic_picker_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME dynamic_picker COMMAND dynamic_picker_test)
     add_executable(prospect_arrivals_test tests/teams/test_prospect_arrivals.c
@@ -218,7 +221,7 @@ if(NOT WIN32)
     set_tests_properties(fatal_diagnostic_log PROPERTIES ENVIRONMENT "CC=${CMAKE_C_COMPILER}")
     add_test(NAME loading_progress COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/diagnostics/test_loading_progress.py")
     add_executable(player_actions_test tests/teams/test_player_actions.c
-        src/recomp_rt/win/player_actions.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/display.c)
+        src/recomp_rt/win/player_actions.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/display.c src/recomp_rt/win/role_editor.c)
     target_include_directories(player_actions_test PRIVATE src/recomp_rt src/recomp_rt/win ${SDL2_INCLUDE_DIRS})
     target_compile_options(player_actions_test PRIVATE -ffunction-sections -fdata-sections)
     if(APPLE)
@@ -440,7 +443,7 @@ if(NOT WIN32)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
         src/recomp_rt/win/season_change.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
-        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c)
+        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/role_editor.c)
     target_include_directories(season_part_test PRIVATE include src/recomp_rt/win src/recomp_rt src/cm3)
     add_test(NAME season_part COMMAND season_part_test)
     add_executable(intake_preference_sort_test tests/intake/test_preference_sort.c src/recomp_rt/win/intake_preference_sort.c src/recomp_rt/win/qsort6.c)

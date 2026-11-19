@@ -11,9 +11,12 @@
 #include "youth_leagues_runtime.h"
 #include "ui_strings.h"
 #include "attribute_trends.h"
+#include "options.h"
+#include "role_editor.h"
 #include <stdlib.h>
 #define S 0xb74450u
 #define MOVE_ID 0x7dc9u
+#define ROLE_ID 0x7e70u
 #define NUMBER_ID 0x7dcau
 #define OPEN_ID 0x7dc8u
 #define NO_POPUP UINT32_MAX
@@ -28,7 +31,7 @@ typedef struct {
 static Context contexts[16],*building;
 static uint32_t root_popup,root_button,pending,saved_hook,saved_id;
 static unsigned pending_channel;
-static uint32_t labels[CLUB_TEAMS],move_label;
+static uint32_t labels[CLUB_TEAMS],move_label,role_move_label;
 static unsigned channel(void){return (uint16_t)rd16(g_mem,S+0x382a);}
 static uint32_t top(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7e2+c*0x300):0;}
 static uint32_t display(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7fc+c*0x300):0;}
@@ -136,11 +139,33 @@ static void numbers(uint32_t popup)
   for(unsigned n=g*25+1;n<=g*25+25&&!rt_unwinding;n++)item(range,labels[n],NUMBER_ID,n);
  }
 }
+static void role_commands(uint32_t person,uint32_t parent)
+{
+ if(!options_bool(OPT_ROLE_EDITOR))return;
+ static uint32_t title,restore,whole,roles[8],lanes[5],all_sides;
+ if(!title){title=rt_alloc_str("Modifica ruoli giocatore");restore=rt_alloc_str("Ripristina tutti i ruoli rimossi");whole=rt_alloc_str("Rimuovi tutto il ruolo");all_sides=rt_alloc_str("Rimuovi lato da tutti i ruoli");
+  const char *rs[]={"Portiere","Libero","Difensore","Centrocampista difensivo","Centrocampista","Centrocampista offensivo","Attaccante / Punta","Fluidificante"};
+  const char *ls[]={"Sinistra","Centro-sinistra","Centro","Centro-destra","Destra"};
+  for(unsigned i=0;i<8;i++)roles[i]=rt_alloc_str(rs[i]);for(unsigned i=0;i<5;i++)lanes[i]=rt_alloc_str(ls[i]);}
+ uint32_t root=submenu(parent,title);if(root==UINT32_MAX||rt_unwinding)return;
+ uint32_t data=rd32(g_mem,person+0x61);const unsigned off[]={0xf,0x10,0x11,0x12,0x13,0x14,0x15,0x16};
+ for(unsigned r=0;r<8&&!rt_unwinding;r++)if(rd8(g_mem,data+off[r])>=10){
+  int available=0;for(unsigned l=0;l<5;l++)if((r||l==2)&&role_editor_allowed(person,r,l)&&(!r||rd8(g_mem,data+(l==0?0x18:l==4?0x17:0x19))>=10))available++;
+  if(!available)continue;uint32_t sub=submenu(root,roles[r]);if(sub==UINT32_MAX||rt_unwinding)return;
+  item(sub,whole,ROLE_ID,r*6+5);
+  for(unsigned l=0;l<5&&!rt_unwinding;l++)if((r||l==2)&&role_editor_allowed(person,r,l)&&(!r||rd8(g_mem,data+(l==0?0x18:l==4?0x17:0x19))>=10))item(sub,lanes[l],ROLE_ID,r*6+l);
+ }
+ uint32_t sub=submenu(root,all_sides);if(sub==UINT32_MAX||rt_unwinding)return;
+ for(unsigned l=0;l<5&&!rt_unwinding;l++)item(sub,lanes[l],ROLE_ID,48+l);
+ if(role_editor_changed(person))item(root,restore,ROLE_ID,54);
+}
 static void destinations(uint32_t person,uint32_t popup)
 {
     uint32_t club=person?rd32(g_mem,person+0x39):0;if(!club||!player(person))return;
     uint32_t owner[]={club,0,1};if(!call(0x600c90u,0,3,owner)||rt_unwinding)return;
     if(!move_label)move_label=rt_alloc_str("Squadra e numero di maglia");
+    if(options_bool(OPT_ROLE_EDITOR)&&!role_move_label)role_move_label=rt_alloc_str("Squadra, numero di maglia e ruoli");
+    uint32_t menu_label=options_bool(OPT_ROLE_EDITOR)?role_move_label:move_label;
     uint32_t button=UINT32_MAX;
     /* The original Area supports 30 items. In a full menu turn its existing
      * first/reserve toggle into the explicit-destination submenu, keeping all
@@ -150,11 +175,11 @@ static void destinations(uint32_t person,uint32_t popup)
         for(unsigned i=0;i<n&&i<1200;i++){uint32_t w=widget(display(),i);
             if(rd16(g_mem,w)==3&&rd16(g_mem,w+0x72)==popup){
                 button=i;wr32(g_mem,w,0);wr32(g_mem,w+0x40,0);
-                snprintf(win_str(w+0x78),256,"%s",win_str(move_label));break;
+                snprintf(win_str(w+0x78),256,"%s",win_str(menu_label));break;
             }
         }
         if(button==UINT32_MAX){fprintf(stderr,"recomp: player Actions menu full; no native squad toggle found\n");return;}
-    }else button=item(popup,move_label,0,0);
+    }else button=item(popup,menu_label,0,0);
     if(rt_unwinding||button>=1200)return;
     uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};uint32_t sub=call(0x55fba0u,display(),11,a);
     int age=(int16_t)rd16(g_mem,person+0x18);
@@ -163,6 +188,7 @@ static void destinations(uint32_t person,uint32_t popup)
         item(sub,labels[t],MOVE_ID,t);
     }
     if(!rt_unwinding)numbers(sub);
+    if(!rt_unwinding)role_commands(person,sub);
 }
 void o_00870700(void);
 /* Native profile heading call 0x871000, before widgets copy its text. */
@@ -257,6 +283,16 @@ RT_WRAP(00888260, player_actions_profile_input)
 {
     Context *c=context();uint32_t d=display();int w=(int16_t)rt_arg(0);
     uint32_t id=w>=0&&w<1200?rd16(g_mem,widget(d,(unsigned)w)):0;
+    if(id==ROLE_ID){
+        uint32_t person=slot(0),club=person?rd32(g_mem,person+0x39):0,code=rd32(g_mem,widget(d,(unsigned)w)+0x40);
+        uint32_t owner[]={club,0,1};int ok=0;
+        if(options_bool(OPT_ROLE_EDITOR)&&player(person)&&club&&call(0x600c90u,0,3,owner)&&!rt_unwinding)
+            ok=code==54?role_editor_restore(person):code<53?role_editor_remove(person,code/6,code%6):0;
+        if(rt_unwinding)return;
+        if(!ok){static uint32_t title,message;if(!title){title=rt_alloc_str("Modifica ruoli");message=rt_alloc_str("Modifica non applicata. Deve restare almeno una posizione valida; verifica anche di gestire la squadra del giocatore.");}uint32_t a[]={title,message,0};call(0x5e8290u,0,3,a);if(rt_unwinding)return;}
+        fprintf(stderr,"recomp: role edit: staff=%u command=%u %s\n",person?rd32(g_mem,person):UINT32_MAX,code,ok?"accepted":"rejected");
+        if(c)discard(c);rt_ret_cdecl(c?0xfffffffeu:0xfffffff5u);return;
+    }
     if(id==NUMBER_ID){
         uint32_t person=slot(0),club=person?rd32(g_mem,person+0x39):0;
         unsigned number=rd32(g_mem,widget(d,(unsigned)w)+0x40);

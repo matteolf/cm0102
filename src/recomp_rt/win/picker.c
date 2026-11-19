@@ -49,6 +49,7 @@
 #include "win.h"
 #include "club_teams.h"
 #include "pick_score.h"
+#include "role_editor.h"
 #include "player_visibility.h"
 
 #include <limits.h>
@@ -190,11 +191,13 @@ static int fit_bit(const Candidate *c, uint16_t mask, uint16_t *bit)
     if (bit) *bit = 0;
     for (unsigned i = 0; i < sizeof positions / sizeof *positions; i++)
         if (mask & positions[i].bit) {
-            int r = rd8(g_mem, c->data + positions[i].at);
+            int r = role_editor_rating(c->staff, c->data, i, mask);
             if (r > pos) { pos = r; if (bit) *bit = positions[i].bit; }
         }
     if (!(mask & 1) && (mask & 0x880) && (mask & 0xc)) {
-        int r = rd8(g_mem, c->data + 0x16);
+        int r = ((mask & 4) && role_editor_accepts(c->staff, 2, mask)) ||
+                ((mask & 8) && role_editor_accepts(c->staff, 3, mask))
+                ? role_editor_rating(c->staff, c->data, 7, mask) : 0;
         if (r > pos) { pos = r; if (bit) *bit = (mask & 0x4) ? 0x4 : 0x8; }
     }
     if (!(mask & 1)) {
@@ -244,6 +247,8 @@ static int foot_percent(const Candidate *c, uint16_t mask)
 
 static int value(const Candidate *c, uint16_t mask)
 {
+    int allowed=0;for(unsigned r=0;r<7;r++)if((mask&(1u<<r))&&role_editor_accepts(c->staff,r,mask))allowed=1;
+    if(!allowed)return -1;
     if ((mask & 1) && rd8(g_mem, c->data + 0x0f) < ABLE) return -1;
     int f, role = role_of(c, mask, &f);
     int v = pick_value(c->attr, keys[role], f);

@@ -63,6 +63,7 @@ typedef enum {
 #include "nicks_options.inc"
 #undef NICK_OPTION
     OPT_COMMENTARY_SPEED, /* last explicit match-screen choice; native until selected */
+    OPT_ROLE_EDITOR, /* off: edit exact player roles/lanes in profile Actions */
     OPT_COUNT
 } OptionId;
 

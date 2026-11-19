@@ -305,11 +305,32 @@ static void foot_and_lane(void)
     assert(!outstanding);
 }
 
+static void lines_and_exclusions(void)
+{
+    Candidate c[7]={0};int first[7],taken[7]={0},team[7];uint16_t masks[7];
+    /* Reverse pitch order: slot order and printed text must not define a line. */
+    for(unsigned r=0;r<7;r++){
+        c[r].staff=0x70000+r*110;c[r].data=0x80000+r*0x100;
+        memset(c[r].attr,15,sizeof c[r].attr);memset(g_mem+c[r].data+0xf,1,11);
+        wr8(g_mem,c[r].data+0xf+r,20);memset(g_mem+c[r].data+0x17,20,3);
+        first[r]=1;masks[6-r]=(uint16_t)((1u<<r)|(r?0x200:0));
+    }
+    assert(assign(c,7,first,masks,0,7,taken,team));
+    for(unsigned i=0;i<7;i++)assert(team[i]==(int)(6-i));
+    uint32_t staff=c[2].staff,d=c[2].data;wr32(g_mem,staff,0);wr32(g_mem,staff+0x61,d);wr32(g_mem,0xae2364,1);wr32(g_mem,0xae23bc,staff);
+    wr8(g_mem,d+0x13,20);wr8(g_mem,d+0x16,20);
+    assert(role_editor_remove(staff,2,4));
+    assert(value(c+2,0x804)==-1); /* Removed D(R), including WB fallback. */
+    assert(value(c+2,0x810)>0&&value(c+2,0x104)>0);
+    role_editor_reset();
+}
+
 int main(void)
 {
     g_mem = calloc(1, MEMORY_SIZE);
     assert(g_mem);
     assignment();
+    lines_and_exclusions();
     foot_and_lane();
     large_and_empty();
     failures();

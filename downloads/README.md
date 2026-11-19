@@ -57,3 +57,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Aggiornamento 2.09 — Piede e lato formazione
 
 [Scarica il setup 2.09](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.9/downloads/Gold-Update-2.09-Foot-Side-x64-Setup.exe). Richiede **2.08**. Assistente e Migliori undici considerano piede preferito e lato effettivo, anche per i due DC/CC. [Istruzioni e verifiche](../docs/release/gold-2.09.md).
+
+## Aggiornamento 2.10 — Modifica ruoli giocatore
+
+[Scarica il setup 2.10](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.10/downloads/Gold-Update-2.10-Role-Editor-x64-Setup.exe). Richiede **2.09**. Opzione Gold predefinita Off: rimozione indipendente di ruoli/lati o singole combinazioni, ripristino e conservazione nella partita. [Istruzioni](../docs/release/gold-2.10.md).
