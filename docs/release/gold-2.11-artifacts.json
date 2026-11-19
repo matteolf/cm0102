@@ -1,0 +1,20 @@
+{
+  "version": "2.11",
+  "runtime_version": "2.0.11",
+  "prerequisite": "2.10",
+  "installer": {
+    "file": "downloads/Gold-Update-2.11-Actions-Squad-x64-Setup.exe",
+    "bytes": 8295261,
+    "sha256": "2d23911998719d17574c51ab7daec4d1db85c3730eea50e74fc3d1b268b3d84c"
+  },
+  "runtime_sha256": "afda167b7c9432f4cf46ffb59cb6236ce353dec1acb46ca0a2b4d59eb3a67a18",
+  "payload": "runtime only; no player data, preparer, saves or settings",
+  "tests": [
+    "dynamic_picker: ASan/UBSan passed",
+    "player_actions: ASan/UBSan passed",
+    "updates_screen: ASan/UBSan passed",
+    "native UI root / squad / number groups / role leaves / command passed",
+    "PE/version/imports/icon passed",
+    "extracted runtime equals build"
+  ]
+}

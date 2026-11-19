@@ -524,9 +524,15 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team,
         if(rt_unwinding){free(staffs);free(c);free(out);return -1;}
         uint32_t staff = staffs[i];
         if (!staff || !rd32(g_mem, staff + PLAYER_DATA) || !player_is_visible(staff)) continue;
+        if (rd32(g_mem, staff) >= rd32(g_mem, STAFF_COUNT)) continue; /* virtual */
         int member=club_team_matches(rd32(g_mem,club),rd32(g_mem,staff),category,(int16_t)rd16(g_mem,staff+AGE));
-        if(member==0 || (category>=CLUB_U20 && member!=1))continue;
-        if (rd32(g_mem, staff) >= rd32(g_mem, STAFF_COUNT)) continue;     /* a virtual player */
+        if(member<0 && category<CLUB_U20){
+            uint32_t q[]={staff,club};
+            unsigned native=(call_this(0x4cc130u,rd32(g_mem,0xae1050u),2,q)&0xff)==2?CLUB_RESERVES:CLUB_FIRST;
+            if(rt_unwinding){free(staffs);free(c);free(out);return -1;}
+            member=native==category;
+        }
+        if(member!=1)continue;
         uint32_t s1[1] = {staff}, s2[2] = {staff, 1};
         /* Without a fixture 0x45cbe0 answers yes at once, so test injury and national duty here too. */
         uint32_t intl[5] = {staff, TODAY, club, 0, 0};
@@ -755,7 +761,7 @@ int picker_pick(uint32_t club, uint32_t team_index, int kind)
 {
     Pick p;
     int computed = picker_compute(club, team_index, kind, &p);
-    int picked = computed ? store(club, team_index, &p) : 0;
+    int picked = (computed || p.slots) ? store(club, team_index, &p) : 0;
     picker_destroy(&p);
     return picked;
 }
@@ -765,7 +771,7 @@ int picker_pick(uint32_t club, uint32_t team_index, int kind)
 int picker_pick_formation(uint32_t club,uint32_t team,int kind,const uint16_t *formation)
 {
  Pick p;int computed=picker_compute_view(club,team,kind,formation,0,&p);
- int picked=computed?store(club,team,&p):0;picker_destroy(&p);return picked;
+ int picked=(computed||p.slots)?store(club,team,&p):0;picker_destroy(&p);return picked;
 }
 
 /* The picker check (tests/smoke/picker_check.py): with RECOMP_PICK_CHECK=<file>, at the first human turn

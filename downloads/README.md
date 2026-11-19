@@ -61,3 +61,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Aggiornamento 2.10 — Modifica ruoli giocatore
 
 [Scarica il setup 2.10](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.10/downloads/Gold-Update-2.10-Role-Editor-x64-Setup.exe). Richiede **2.09**. Opzione Gold predefinita Off: rimozione indipendente di ruoli/lati o singole combinazioni, ripristino e conservazione nella partita. [Istruzioni](../docs/release/gold-2.10.md).
+
+## Aggiornamento 2.11 — Menu Azioni e rosa assistente
+
+[Scarica il setup 2.11](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.11/downloads/Gold-Update-2.11-Actions-Squad-x64-Setup.exe). Richiede **2.10**. Squadre come prima voce, Modifica numeri prima del rilascio gratuito, Modifica ruoli in fondo; sottomenu a sinistra. L'assistente usa solo la rosa selezionata. [Istruzioni](../docs/release/gold-2.11.md).
