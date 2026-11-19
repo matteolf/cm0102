@@ -51,6 +51,7 @@ enum { MEMORY_SIZE = 0xe10000, CLUB_AT = 0x1000, STAFF_AT = 0x10000, DATA_AT = 0
        STAFF_ROW = 0x6e, DATA_ROW = 0x40, MAX_TEST_PLAYERS = 5000 };
 static size_t players;
 static int runtime_dynamic;
+static int mixed_squads;
 static uint32_t injured = UINT32_MAX;
 static unsigned store_calls;
 static uint32_t unwind_fn;
@@ -74,6 +75,7 @@ uint32_t rt_callback(uint32_t fn, int argc, const uint32_t *args)
     (void)argc;
     if(fn==unwind_fn){rt_unwinding=1;cpu.esp=0x777;cpu.eax=0xabc;return 0;}
     switch (fn) {
+    case 0x4cc130: return mixed_squads?(rd32(g_mem,args[0])&1?2:1):2;
     case 0x5fbd00: return 0x3000;
     case 0x62c400: return rd32(g_mem, args[0]) == injured ? 2 : 0;
     case 0x7757d0: return 0;
@@ -325,6 +327,25 @@ static void lines_and_exclusions(void)
     role_editor_reset();
 }
 
+static void isolated_squads(void)
+{
+ fixture(40);mixed_squads=1;club_teams_reset();
+ assert(club_team_move(rd32(g_mem,CLUB_AT),2,CLUB_U18,17));
+ wr16(g_mem,STAFF_AT+2*STAFF_ROW+AGE,17);
+ Candidate *c=NULL;int n=load(CLUB_AT,0,0,CLUB_FIRST,&c,NULL);assert(n==19);
+ for(int i=0;i<n;i++)assert(!(rd32(g_mem,c[i].staff)&1)&&rd32(g_mem,c[i].staff)!=2);test_free(c);
+ Pick p;for(int kind=1;kind<=3;kind++){
+  assert(picker_compute_view(CLUB_AT,1,kind,formation,0,&p)==16);
+  for(int i=0;i<p.slots;i++)if(p.staff[i])assert(rd32(g_mem,p.staff[i])&1);
+  for(int i=0;i<p.bench;i++)assert(rd32(g_mem,p.bench_staff[i])&1);picker_destroy(&p);
+ }
+ n=load(CLUB_AT,0,0,CLUB_U18,&c,NULL);assert(n==1&&rd32(g_mem,c[0].staff)==2);test_free(c);
+ /* A short reserve roster stays short instead of borrowing from seniors. */
+ fixture(1);mixed_squads=1;assert(picker_compute_view(CLUB_AT,1,1,formation,0,&p)==0);picker_destroy(&p);
+ selection_marker=123;unsigned before=store_calls;assert(!picker_pick_formation(CLUB_AT,1,1,formation)&&store_calls==before+2&&!selection_marker);
+ mixed_squads=0;club_teams_reset();assert(!outstanding);
+}
+
 int main(void)
 {
     g_mem = calloc(1, MEMORY_SIZE);
@@ -333,6 +354,7 @@ int main(void)
     lines_and_exclusions();
     foot_and_lane();
     large_and_empty();
+    isolated_squads();
     failures();
     scoped_source_and_unwind();
     free(g_mem);

@@ -31,7 +31,8 @@ typedef struct {
 static Context contexts[16],*building;
 static uint32_t root_popup,root_button,pending,saved_hook,saved_id;
 static unsigned pending_channel;
-static uint32_t labels[CLUB_TEAMS],move_label,role_move_label;
+static uint32_t labels[CLUB_TEAMS],move_label;
+static uint32_t menu_node,menu_display,number_button,role_button;
 static unsigned channel(void){return (uint16_t)rd16(g_mem,S+0x382a);}
 static uint32_t top(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7e2+c*0x300):0;}
 static uint32_t display(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7fc+c*0x300):0;}
@@ -128,10 +129,11 @@ static uint32_t submenu(uint32_t popup,uint32_t label)
 static void numbers(uint32_t popup)
 {
  static uint32_t heading,remove,groups[2],labels[51];
- if(!heading){heading=rt_alloc_str("Numero di maglia (assegna/scambia)");remove=rt_alloc_str("Nessun numero");
+ if(!heading){heading=rt_alloc_str("Modifica numeri");remove=rt_alloc_str("Nessun numero");
   groups[0]=rt_alloc_str("Numeri 1 - 25");groups[1]=rt_alloc_str("Numeri 26 - 50");
   for(unsigned n=1;n<=50;n++){char text[32];snprintf(text,sizeof text,"%u",n);labels[n]=rt_alloc_str(text);}}
  uint32_t root=submenu(popup,heading);if(rt_unwinding||root==UINT32_MAX)return;
+ number_button=rd16(g_mem,area(display(),root)+0x20e);
  item(root,remove,NUMBER_ID,0);
  /* Each original popup supports at most 30 entries. */
  for(unsigned g=0;g<2&&!rt_unwinding;g++){
@@ -143,11 +145,12 @@ static void role_commands(uint32_t person,uint32_t parent)
 {
  if(!options_bool(OPT_ROLE_EDITOR))return;
  static uint32_t title,restore,whole,roles[8],lanes[5],all_sides;
- if(!title){title=rt_alloc_str("Modifica ruoli giocatore");restore=rt_alloc_str("Ripristina tutti i ruoli rimossi");whole=rt_alloc_str("Rimuovi tutto il ruolo");all_sides=rt_alloc_str("Rimuovi lato da tutti i ruoli");
+ if(!title){title=rt_alloc_str("Modifica ruoli");restore=rt_alloc_str("Ripristina tutti i ruoli rimossi");whole=rt_alloc_str("Rimuovi tutto il ruolo");all_sides=rt_alloc_str("Rimuovi lato da tutti i ruoli");
   const char *rs[]={"Portiere","Libero","Difensore","Centrocampista difensivo","Centrocampista","Centrocampista offensivo","Attaccante / Punta","Fluidificante"};
   const char *ls[]={"Sinistra","Centro-sinistra","Centro","Centro-destra","Destra"};
   for(unsigned i=0;i<8;i++)roles[i]=rt_alloc_str(rs[i]);for(unsigned i=0;i<5;i++)lanes[i]=rt_alloc_str(ls[i]);}
  uint32_t root=submenu(parent,title);if(root==UINT32_MAX||rt_unwinding)return;
+ role_button=rd16(g_mem,area(display(),root)+0x20e);
  uint32_t data=rd32(g_mem,person+0x61);const unsigned off[]={0xf,0x10,0x11,0x12,0x13,0x14,0x15,0x16};
  for(unsigned r=0;r<8&&!rt_unwinding;r++)if(rd8(g_mem,data+off[r])>=10){
   int available=0;for(unsigned l=0;l<5;l++)if((r||l==2)&&role_editor_allowed(person,r,l)&&(!r||rd8(g_mem,data+(l==0?0x18:l==4?0x17:0x19))>=10))available++;
@@ -163,32 +166,50 @@ static void destinations(uint32_t person,uint32_t popup)
 {
     uint32_t club=person?rd32(g_mem,person+0x39):0;if(!club||!player(person))return;
     uint32_t owner[]={club,0,1};if(!call(0x600c90u,0,3,owner)||rt_unwinding)return;
-    if(!move_label)move_label=rt_alloc_str("Squadra e numero di maglia");
-    if(options_bool(OPT_ROLE_EDITOR)&&!role_move_label)role_move_label=rt_alloc_str("Squadra, numero di maglia e ruoli");
-    uint32_t menu_label=options_bool(OPT_ROLE_EDITOR)?role_move_label:move_label;
-    uint32_t button=UINT32_MAX;
-    /* The original Area supports 30 items. In a full menu turn its existing
-     * first/reserve toggle into the explicit-destination submenu, keeping all
-     * other original commands instead of overflowing or dropping one. */
-    if(rd8(g_mem,area(display(),popup)+0xbab)>=30){
-        unsigned n=rd16(g_mem,display()+0x12e9a0u);
-        for(unsigned i=0;i<n&&i<1200;i++){uint32_t w=widget(display(),i);
-            if(rd16(g_mem,w)==3&&rd16(g_mem,w+0x72)==popup){
-                button=i;wr32(g_mem,w,0);wr32(g_mem,w+0x40,0);
-                snprintf(win_str(w+0x78),256,"%s",win_str(menu_label));break;
-            }
-        }
-        if(button==UINT32_MAX){fprintf(stderr,"recomp: player Actions menu full; no native squad toggle found\n");return;}
-    }else button=item(popup,menu_label,0,0);
+    if(!move_label)move_label=rt_alloc_str("Squadre");
+    uint32_t d=display(),root=area(d,popup),button=UINT32_MAX;
+    unsigned n=rd16(g_mem,root+0xb74);
+    for(unsigned i=0;i<n&&i<1200;i++){
+        unsigned id=rd16(g_mem,root+0x212+i*2);if(id>=1200)continue;
+        uint32_t w=widget(d,id);if(rd16(g_mem,w)==3){button=id;break;}
+    }
+    /* Reserve two native rows for the separate number/role entries. Remove
+     * only blank separators when a native menu already uses all 30 rows. */
+    unsigned cap=30-2-(options_bool(OPT_ROLE_EDITOR)?1:0);
+    unsigned kept=0,removed=0;uint32_t step=n?(rd32(g_mem,root+0xc)-rd32(g_mem,root+4))/n:0;
+    for(unsigned i=0;i<n&&i<1200;i++){
+        unsigned id=rd16(g_mem,root+0x212+i*2);uint32_t w=widget(d,id);
+        if(id==button){removed++;wr16(g_mem,w,0);wr16(g_mem,w+0x72,UINT16_MAX);continue;}
+        if(n-removed>cap && !rd16(g_mem,w) && !g_mem[w+0x78] && rd16(g_mem,w+0x74)==UINT16_MAX){removed++;wr16(g_mem,w+0x72,UINT16_MAX);continue;}
+        wr16(g_mem,root+0x212+kept++*2,(uint16_t)id);wr32(g_mem,w+0x1c,kept-1);
+    }
+    if(removed){wr16(g_mem,root+0xb74,(uint16_t)kept);wr8(g_mem,root+0xbac,(uint8_t)kept);wr32(g_mem,root+0xc,rd32(g_mem,root+0xc)-removed*step);}
+    button=item(popup,move_label,0,0);
     if(rt_unwinding||button>=1200)return;
-    uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};uint32_t sub=call(0x55fba0u,display(),11,a);
+    uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};uint32_t sub=call(0x55fba0u,d,11,a);
     int age=(int16_t)rd16(g_mem,person+0x18);
     for(unsigned t=0;t<CLUB_TEAMS&&!rt_unwinding;t++)if(youth_category_enabled(t)&&club_team_eligible(t,age)&&(t<CLUB_U20||youth_club_playable(club))){
         if(!labels[t])labels[t]=rt_alloc_str(t==CLUB_FIRST?"Prima squadra":t==CLUB_RESERVES?"Riserve":club_team_name(t));
         item(sub,labels[t],MOVE_ID,t);
     }
-    if(!rt_unwinding)numbers(sub);
-    if(!rt_unwinding)role_commands(person,sub);
+    if(!rt_unwinding)numbers(popup);
+    if(!rt_unwinding)role_commands(person,popup);
+    if(rt_unwinding)return;
+    /* Native list order and local row keys agree; native popup layout then
+     * calculates text size, hit boxes and scrolling normally. Release = ID 9
+     * (0x87207d text / 0x872160 item), independent of UI language. */
+    unsigned ordered[30],k=0;ordered[k++]=button;
+    n=rd16(g_mem,root+0xb74);int number_added=0;
+    for(unsigned i=0;i<n&&k<30;i++){
+        unsigned id=rd16(g_mem,root+0x212+i*2);
+        if(id==button||id==number_button||id==role_button)continue;
+        if(rd16(g_mem,widget(d,id))==9&&number_button<1200&&k<29){ordered[k++]=number_button;number_added=1;}
+        ordered[k++]=id;
+    }
+    if(!number_added&&number_button<1200&&k<30)ordered[k++]=number_button;
+    if(role_button<1200&&k<30)ordered[k++]=role_button;
+    for(unsigned i=0;i<k;i++){wr16(g_mem,root+0x212+i*2,(uint16_t)ordered[i]);wr32(g_mem,widget(d,ordered[i])+0x1c,i);}
+
 }
 void o_00870700(void);
 /* Native profile heading call 0x871000, before widgets copy its text. */
@@ -245,7 +266,9 @@ RT_WRAP(00870700, player_actions_profile_build)
     Context marker={0};Context *c=context(),*old=building;building=c?c:&marker;root_popup=NO_POPUP;root_button=NO_POPUP;
     o_00870700();if(rt_unwinding){building=old;return;}
     Cpu result=cpu;uint32_t popup=root_popup,button=root_button;
+    number_button=role_button=UINT32_MAX;
     if(popup!=NO_POPUP)destinations(slot(0),popup);
+    menu_node=top();menu_display=display();
     building=old;if(rt_unwinding)return;
     if(c&&popup!=NO_POPUP&&button<1200){
         restore(c);uint32_t d=display();c->popup=popup;c->button=button;
@@ -320,4 +343,29 @@ RT_WRAP(00888260, player_actions_profile_input)
 }
 void o_0088b8a0(void);
 RT_WRAP(0088b8a0, player_actions_profile_leave)
-{Context *c=context();if(c)discard(c);o_0088b8a0();}
+{Context *c=context();if(c)discard(c);menu_node=menu_display=0;o_0088b8a0();}
+
+/* Area::popup_position, thiscall (int *x, int *y), ret 8. The native
+ * calculation chooses downward placement for 0x130 children. Keep its layout,
+ * visibility, scroll and owner links; place only this profile's descendants
+ * beside their actual parent, including native submenus. */
+void o_00403760(void);
+RT_WRAP(00403760,player_actions_popup_position)
+{
+ uint32_t self=cpu.ecx,x=rt_arg(0),y=rt_arg(1),d=display();
+ o_00403760();if(rt_unwinding||!menu_node||menu_node!=top()||d!=menu_display||root_popup==NO_POPUP)return;
+ uint32_t first=area(d,0);if(self<first||(self-first)%AREA_SIZE)return;
+ unsigned id=(self-first)/AREA_SIZE,total=rd16(g_mem,d+0x12e99e);
+ if(id>=total||id==root_popup)return;
+ unsigned owner=rd16(g_mem,self+0x20e);if(owner>=1200)return;
+ unsigned parent=rd16(g_mem,widget(d,owner)+0x72),walk=parent;int found=0;
+ for(unsigned depth=0;depth<16&&walk<total;depth++){
+  if(walk==root_popup){found=1;break;}
+  unsigned w=rd16(g_mem,area(d,walk)+0x20e);if(w>=1200)break;walk=rd16(g_mem,widget(d,w)+0x72);
+ }
+ if(!found)return;
+ int width=(int32_t)rd32(g_mem,self+8)-(int32_t)rd32(g_mem,self),height=(int32_t)rd32(g_mem,self+12)-(int32_t)rd32(g_mem,self+4);
+ int left=(int32_t)rd32(g_mem,area(d,parent))-width-3,top_y=(int32_t)rd32(g_mem,widget(d,owner)+0xc);
+ if(left<0)left=0;if(top_y+height>=rt_screen_h)top_y=rt_screen_h-height-1;if(top_y<0)top_y=0;
+ wr32(g_mem,x,(uint32_t)left);wr32(g_mem,y,(uint32_t)top_y);
+}
