@@ -1,0 +1,21 @@
+{
+  "version": "2.10",
+  "runtime_version": "2.0.10",
+  "prerequisite": "2.09",
+  "installer": {
+    "file": "downloads/Gold-Update-2.10-Role-Editor-x64-Setup.exe",
+    "bytes": 8302051,
+    "sha256": "d307bd523a037394a69cd1a263e8bec78ff28bd0835b4ee80260191495d78577"
+  },
+  "runtime_sha256": "3afd12ae33b1fdf10abbb7b5ab7b08bad8868e49dc6c77de2cdba900b171f1bc",
+  "payload": "runtime only; no player data, preparer, saves or settings",
+  "tests": [
+    "role_editor: ASan/UBSan passed",
+    "dynamic_picker: ASan/UBSan passed",
+    "player_actions: ASan/UBSan passed",
+    "season_part: ASan/UBSan passed",
+    "updates_screen: ASan/UBSan passed",
+    "PE/version/imports/icon passed",
+    "extracted runtime equals build"
+  ]
+}

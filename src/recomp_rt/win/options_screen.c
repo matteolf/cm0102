@@ -157,6 +157,7 @@ static const Row rows[] = {
     {4, OPT_HIDDEN_SEARCH, ROW_SWITCH, "Ricerca attributi nascosti", "Scheda Nascoste e filtri\nConserva le soglie se Off"},
     {4, OPT_SHOW_ABILITY, ROW_SWITCH, "Mostra CA e potenziale", "Profilo giocatore"},
     {4, OPT_SHOW_REGEN_ORIGIN, ROW_SWITCH, "Mostra Regenerated From", "Scheda Trasferimento"},
+    {4, OPT_ROLE_EDITOR, ROW_SWITCH, "Modifica ruoli giocatore", "Azioni nel profilo\nRimuovi ruolo o lato; ripristina"},
     {4, OPT_DEBUG_MODE, ROW_SWITCH, "Debug mode", "Show/hide log console\nApplies immediately"},
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))

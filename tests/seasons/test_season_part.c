@@ -19,6 +19,7 @@
 #include "intake_ledger.h"
 #include "regen_origin.h"
 #include "hidden_search.h"
+#include "role_editor.h"
 void historical_intake_reset(void){}
 void historical_intake_day(void){}
 int youth_leagues_sync(void){return 0;}
@@ -364,11 +365,14 @@ static void regen_test(void)
  season_change_reset();g_mem=calloc(1,0x1000000);uint32_t staff=0x10000;
  wr32(g_mem,0xae2364,10);wr32(g_mem,staff,1);wr32(g_mem,staff+0x10,1234);
  regen_origin_record(staff,"Heung-Min Son");
+ wr32(g_mem,staff+0x61,0x20000);wr8(g_mem,0x20000+0x11,20);wr8(g_mem,0x20000+0x13,20);wr8(g_mem,0x20000+0x17,20);wr8(g_mem,0x20000+0x19,20);
+ check(role_editor_remove(staff,2,4),"record a single removed role/lane");
  uint16_t hidden[HIDDEN_SEARCH_COUNT];hidden_search_get(9,0,hidden);hidden[11]=150;hidden_search_set(9,0,hidden);
  uint32_t n=season_change_part_size(),form=season_change_part_form();uint8_t *p=malloc(n+16),*q=malloc(n+16);
  memset(p,0xa5,n+16);season_change_part_write(p);
  for(unsigned i=0;i<16;i++)check(p[n+i]==0xa5,"regen suffix stays within allocated season part");
  season_change_reset();check(season_change_part_read(p,n,form),"season part reads regen suffix");
+ check(!role_editor_allowed(staff,2,4)&&role_editor_allowed(staff,4,4),"role exclusions survive full season-part roundtrip without removing another role");
  hidden_search_get(9,0,hidden);check(hidden[11]==150,"hidden search survives full season-part roundtrip beside regen data");
  check(regen_origin_name(staff)&&!strcmp(regen_origin_name(staff),"Heung-Min Son"),"regen origin survives full season-part roundtrip");
  season_change_part_write(q);check(!memcmp(p,q,n),"full regen season part writes identical bytes");
