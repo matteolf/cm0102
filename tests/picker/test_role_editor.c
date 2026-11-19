@@ -7,6 +7,20 @@
 #include <stdlib.h>
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 static int forwarded;
+uint32_t win_static_alloc(uint32_t n){assert(n<=0x850);return 0x50000;}
+uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a){
+ assert(fn==0x53ee50&&n==4&&a[0]!=0x30000); /* projection, never live data */
+ const char *it[]={"Portiere","Libero","Difensore","Centrocampista Difensivo","Centrocampista","Centrocampista Offensivo","Attaccante"};
+ const char *en[]={"Goalkeeper","Sweeper","Defender","Defensive Midfielder","Midfielder","Attacking Midfielder","Forward"};
+ const char *shorts[]={"GK","SW","D","DM","M","AM","F"};
+ const char *const *names=a[3]==1?shorts:(rd32(g_mem,0x9eb2dc)==4?it:en);
+ char text[512]="";int found=0;for(unsigned r=0;r<7;r++)if(rd8(g_mem,a[0]+0xf+r)>=15&&!(r==4&&(rd8(g_mem,a[0]+0x14)>=15||rd8(g_mem,a[0]+0x12)>=15))&&!(r==5&&rd8(g_mem,a[0]+0x12)>=15)){if(found++)strcat(text,"/");strcat(text,names[r]);}
+ if(rd8(g_mem,a[0]+0x17)>=15)strcat(text," (Destro)");
+ if(rd8(g_mem,a[0]+0x18)>=15)strcat(text," (Sinistro)");
+ if(rd8(g_mem,a[0]+0x19)>=15)strcat(text," (Centrale)");
+ snprintf(win_str(a[1]),a[2],"%s",text);return 0;
+}
+
 void o_005b7d20(void){forwarded++;rt_ret_cdecl(0x214);}
 void o_006e2f20(void){forwarded++;rt_ret_cdecl(100);}
 void o_0053ee50(void){forwarded++;snprintf(win_str(rt_arg(1)),rt_arg(2),"native");rt_ret_cdecl(42);}
@@ -23,7 +37,7 @@ int main(void)
  assert(!role_editor_accepts(S,2,0x804)&&role_editor_accepts(S,4,0x810));
  frame();wr32(g_mem,cpu.esp+4,S);wr32(g_mem,cpu.esp+8,D);wr32(g_mem,cpu.esp+16,0x804);f_006e2f20();assert((int32_t)cpu.eax==-10000&&!forwarded);
  frame();wr32(g_mem,cpu.esp+4,S);wr32(g_mem,cpu.esp+8,D);wr32(g_mem,cpu.esp+16,0x810);f_006e2f20();assert(cpu.eax==100&&forwarded==1);
- frame();wr32(g_mem,cpu.esp+4,D);wr32(g_mem,cpu.esp+8,0x40000);wr32(g_mem,cpu.esp+12,240);f_0053ee50();assert(cpu.eax==42&&strstr(win_str(0x40000),"MD")&&!strstr(win_str(0x40000),"/DD")&&!strstr(win_str(0x40000),"DC-S"));
+ frame();wr32(g_mem,0x9eb2dc,4);wr32(g_mem,cpu.esp+4,D);wr32(g_mem,cpu.esp+8,0x40000);wr32(g_mem,cpu.esp+12,240);wr32(g_mem,cpu.esp+16,2);f_0053ee50();assert(cpu.eax==42&&strstr(win_str(0x40000),"Centrocampista")&&strstr(win_str(0x40000),"Difensore")&&!strstr(win_str(0x40000),"DCS"));
  assert(role_editor_remove(S,2,5));assert(!role_editor_accepts(S,2,0x104)&&role_editor_accepts(S,4,0x110));
  frame();wr32(g_mem,cpu.esp+4,D);f_005b7d20();assert(!(cpu.eax&4)&&(cpu.eax&0x10));
  assert(role_editor_remove(S,8,4));assert(!role_editor_accepts(S,4,0x810)&&role_editor_accepts(S,4,0x110));
@@ -38,5 +52,20 @@ int main(void)
  assert(!role_editor_remove(S,9,0)&&!role_editor_remove(S,8,5));
  /* Old saves, no extension: no constraints leak from a previous career. */
  player();assert(role_editor_remove(S,2,5));assert(role_editor_tail_read(NULL,0,0)&&!role_editor_changed(S));
+ /* Robben regression: AM/F natural, M also natural but hidden by AM. Removing one side
+  * must keep full native names, not expose the hidden M rating. */
+ player();wr8(g_mem,D+0x11,0);wr8(g_mem,D+0x13,20);wr8(g_mem,D+0x14,20);wr8(g_mem,D+0x15,20);
+ assert(role_editor_remove(S,5,4));uint8_t original[70];memcpy(original,g_mem+D,70);
+ for(int language=0;language<=4;language+=4){
+  frame();wr32(g_mem,0x9eb2dc,language);wr32(g_mem,cpu.esp+4,D);wr32(g_mem,cpu.esp+8,0x40000);wr32(g_mem,cpu.esp+12,2000);wr32(g_mem,cpu.esp+16,2);f_0053ee50();
+  assert(strstr(win_str(0x40000),language==4?"Centrocampista Offensivo":"Attacking Midfielder"));
+  assert(strstr(win_str(0x40000),language==4?"Attaccante":"Forward"));
+  assert(!strstr(win_str(0x40000),language==4?"Centrocampista (":" / Midfielder"));
+  assert(!memcmp(original,g_mem+D,70));
+ }
+ assert(role_editor_remove(S,8,4));
+ frame();wr32(g_mem,cpu.esp+4,D);wr32(g_mem,cpu.esp+8,0x40000);wr32(g_mem,cpu.esp+12,2000);wr32(g_mem,cpu.esp+16,2);f_0053ee50();
+ assert(strstr(win_str(0x40000),"Centrocampista Offensivo/Attaccante")&&!strstr(win_str(0x40000),"Destro"));
+ frame();wr32(g_mem,cpu.esp+4,D);wr32(g_mem,cpu.esp+8,0x40000);wr32(g_mem,cpu.esp+12,40);wr32(g_mem,cpu.esp+16,1);g_mem[0x40000+40]=0x5a;f_0053ee50();assert(strstr(win_str(0x40000),"AM/F")&&!strstr(win_str(0x40000),"Offensivo")&&g_mem[0x40000+40]==0x5a);
  role_editor_reset();free(g_mem);puts("Role editor: independent roles/sides, exact pairs, native scorer/text, last-position guard, restore, checked save and identity isolation passed");
 }

@@ -1,0 +1,19 @@
+{
+  "version": "2.12",
+  "runtime_version": "2.0.12",
+  "prerequisite": "2.11",
+  "installer": {
+    "file": "downloads/Gold-Update-2.12-Role-Description-x64-Setup.exe",
+    "bytes": 8296930,
+    "sha256": "c883f25e067e8213743d8be87c46c3ab4bc934a1963812b68762814fc7b5258e"
+  },
+  "runtime_sha256": "5b2aec6b7e28a027d840979a84d8514f6d7476b8efbe549c6f430075930ea8c5",
+  "payload": "runtime only; no player data, preparer, saves or settings",
+  "tests": [
+    "role_editor: ASan/UBSan passed",
+    "updates_screen: ASan/UBSan passed",
+    "native Robben profile / midfield family / full names passed",
+    "PE/version/imports/icon passed",
+    "extracted runtime equals build"
+  ]
+}
