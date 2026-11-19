@@ -487,9 +487,10 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.11"),0});
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.12"),0});
     static uint32_t items;if(!items)items=win_static_alloc(15*ITEM_SIZE);
     const char *lines[]={
+        "Agg. 2.12 Aggiornata descrizione ruoli: nomi originali estesi, senza ruoli aggiunti.",
         "Agg. 2.11 Aggiornato menu Azioni: voci separate, sottomenu a sinistra e rosa isolata.",
         "Agg. 2.10 Aggiornata modifica ruoli: ruolo e lato indipendenti, ripristino e salvataggio.",
         "Agg. 2.09 Aggiornata scelta formazione: piede preferito e lato effettivo del modulo.",
@@ -504,7 +505,6 @@ static void updates_build(void)
         "Agg. 2.02 Aggiornata ricerca: scheda Nascoste con 13 filtri reali, CA e PA.",
         "Agg. 2.02 Aggiornate Under: colonne, caratteri e geometria dei pannelli nativi.",
         "Agg. 2.01 Aggiornato profilo: CA e potenziale allineati nella prima colonna.",
-        "Agg. 2.01 Aggiornato Trasferimento: origine dei giocatori rigenerati.",
     };
     for(unsigned i=0;i<15;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
     call(MENU,11,(uint32_t[]){110,145,780,505,1,15,2,15,items,0,0});

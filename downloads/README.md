@@ -65,3 +65,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Aggiornamento 2.11 — Menu Azioni e rosa assistente
 
 [Scarica il setup 2.11](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.11/downloads/Gold-Update-2.11-Actions-Squad-x64-Setup.exe). Richiede **2.10**. Squadre come prima voce, Modifica numeri prima del rilascio gratuito, Modifica ruoli in fondo; sottomenu a sinistra. L'assistente usa solo la rosa selezionata. [Istruzioni](../docs/release/gold-2.11.md).
+
+## Aggiornamento 2.12 — Descrizione ruoli originale
+
+[Scarica il setup 2.12](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.12/downloads/Gold-Update-2.12-Role-Description-x64-Setup.exe). Richiede **2.11**. Ripristina i nomi estesi originali nel profilo dopo le modifiche dei ruoli, senza mostrare ruoli aggiuntivi. Conserva le esclusioni salvate. [Istruzioni](../docs/release/gold-2.12.md).
