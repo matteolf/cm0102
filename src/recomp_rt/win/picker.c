@@ -223,11 +223,31 @@ static int role_of(const Candidate *c, uint16_t mask, int *f)
  * key attributes times fit / 20. -1 when the player cannot take the slot: a goalkeeper slot needs a
  * goalkeeper rating of 10 or more. PICK_UNSCORED when every key attribute is hidden from the viewer: he
  * has no score, and ranks after every player with one (rank_of). */
+/* Native lanes: 80=L, 100=LC, 200=C, 400=RC, 800=R (0x5b81d0).
+ * Unlike role labels, these distinguish the two DC/MC slots. Foot strengths
+ * are the visible preferred-foot inputs: right +30, left +3b (0x879ee4).
+ * At most 25% is lost on the weaker side: substantial quality shortages may
+ * still justify an adaptation. Unknown/invalid feet, GK and central/sub slots
+ * have no penalty. Equal feet are equally suitable on either side. */
+static int foot_percent(const Candidate *c, uint16_t mask)
+{
+    if (mask & 1) return 100;
+    uint16_t lanes = mask & 0xf80;
+    int left = lanes == 0x80 || lanes == 0x100;
+    int right = lanes == 0x400 || lanes == 0x800;
+    if (!left && !right) return 100;
+    int l = rd8(g_mem, c->data + 0x3b), r = rd8(g_mem, c->data + 0x30);
+    if (l < 1 || l > 20 || r < 1 || r > 20) return 100;
+    int gap = left ? r - l : l - r;
+    return gap > 0 ? 100 - (25 * gap + 18) / 19 : 100;
+}
+
 static int value(const Candidate *c, uint16_t mask)
 {
     if ((mask & 1) && rd8(g_mem, c->data + 0x0f) < ABLE) return -1;
     int f, role = role_of(c, mask, &f);
-    return pick_value(c->attr, keys[role], f);
+    int v = pick_value(c->attr, keys[role], f);
+    return v > 0 ? v * foot_percent(c, mask) / 100 : v;
 }
 
 static int rank_of(int v) { return pick_rank(v); }

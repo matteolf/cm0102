@@ -53,3 +53,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Aggiornamento 2.08 — Assistente in Tattiche
 
 [Scarica il setup 2.08](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.8-tactics/downloads/Gold-Update-2.08-Tactics-Assistant-x64-Setup.exe). Richiede **2.07 preview 11** già installata. Aggiunge il menu Assistente nella pagina Tattiche senza modificarne le decisioni. File separato con il solo runtime. [Istruzioni e verifiche](../docs/release/gold-2.08.md).
+
+## Aggiornamento 2.09 — Piede e lato formazione
+
+[Scarica il setup 2.09](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.9/downloads/Gold-Update-2.09-Foot-Side-x64-Setup.exe). Richiede **2.08**. Assistente e Migliori undici considerano piede preferito e lato effettivo, anche per i due DC/CC. [Istruzioni e verifiche](../docs/release/gold-2.09.md).
