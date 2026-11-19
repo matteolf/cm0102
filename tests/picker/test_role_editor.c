@@ -23,8 +23,9 @@ int main(void)
  assert(!role_editor_accepts(S,2,0x804)&&role_editor_accepts(S,4,0x810));
  frame();wr32(g_mem,cpu.esp+4,S);wr32(g_mem,cpu.esp+8,D);wr32(g_mem,cpu.esp+16,0x804);f_006e2f20();assert((int32_t)cpu.eax==-10000&&!forwarded);
  frame();wr32(g_mem,cpu.esp+4,S);wr32(g_mem,cpu.esp+8,D);wr32(g_mem,cpu.esp+16,0x810);f_006e2f20();assert(cpu.eax==100&&forwarded==1);
- frame();wr32(g_mem,cpu.esp+4,D);wr32(g_mem,cpu.esp+8,0x40000);wr32(g_mem,cpu.esp+12,240);f_0053ee50();assert(cpu.eax==42&&strstr(win_str(0x40000),"MD")&&!strstr(win_str(0x40000),"/DD"));
+ frame();wr32(g_mem,cpu.esp+4,D);wr32(g_mem,cpu.esp+8,0x40000);wr32(g_mem,cpu.esp+12,240);f_0053ee50();assert(cpu.eax==42&&strstr(win_str(0x40000),"MD")&&!strstr(win_str(0x40000),"/DD")&&!strstr(win_str(0x40000),"DC-S"));
  assert(role_editor_remove(S,2,5));assert(!role_editor_accepts(S,2,0x104)&&role_editor_accepts(S,4,0x110));
+ frame();wr32(g_mem,cpu.esp+4,D);f_005b7d20();assert(!(cpu.eax&4)&&(cpu.eax&0x10));
  assert(role_editor_remove(S,8,4));assert(!role_editor_accepts(S,4,0x810)&&role_editor_accepts(S,4,0x110));
  uint32_t n=role_editor_tail_size(),base;uint8_t *buf=malloc(n+7);memset(buf,0x51,7);role_editor_tail_write(buf+7);role_editor_reset();assert(role_editor_tail_split(buf,n+7,&base)&&base==7);assert(role_editor_tail_read(buf,n+7,base));assert(!role_editor_accepts(S,2,0x104)&&!role_editor_accepts(S,4,0x810));
  /* Checksum error is rejected; current state stays intact. */

@@ -4,10 +4,10 @@
   "prerequisite": "2.09",
   "installer": {
     "file": "downloads/Gold-Update-2.10-Role-Editor-x64-Setup.exe",
-    "bytes": 8296280,
-    "sha256": "5d840dffdcd97362068a3c09110852f31c4e488df8e63fb3940f308a9bf2b25d"
+    "bytes": 8302051,
+    "sha256": "d307bd523a037394a69cd1a263e8bec78ff28bd0835b4ee80260191495d78577"
   },
-  "runtime_sha256": "aabafbe9421f5b514080e377bef3a1ed481cf5cc3f24961e388e6362eecb3d4c",
+  "runtime_sha256": "3afd12ae33b1fdf10abbb7b5ab7b08bad8868e49dc6c77de2cdba900b171f1bc",
   "payload": "runtime only; no player data, preparer, saves or settings",
   "tests": [
     "role_editor: ASan/UBSan passed",
