@@ -1,0 +1,18 @@
+{
+  "version": "2.09",
+  "runtime_version": "2.0.9",
+  "prerequisite": "2.08",
+  "installer": {
+    "file": "downloads/Gold-Update-2.09-Foot-Side-x64-Setup.exe",
+    "bytes": 8292676,
+    "sha256": "594792f18da33daddd8afb66d2b01c0ced103fec11c3d6c34073ea71745b1c94"
+  },
+  "runtime_sha256": "595b605d05e5dfc9cb6f15f454eeea6b1f6bc973b4be0642a92b542ea42865eb",
+  "payload": "runtime only; no player data, preparer, saves or settings",
+  "tests": [
+    "dynamic_picker: ASan/UBSan passed",
+    "updates_screen: ASan/UBSan passed",
+    "PE/version/imports/icon passed",
+    "extracted runtime equals build"
+  ]
+}

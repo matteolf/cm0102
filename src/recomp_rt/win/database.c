@@ -487,9 +487,10 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.08"),0});
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.09"),0});
     static uint32_t items;if(!items)items=win_static_alloc(15*ITEM_SIZE);
     const char *lines[]={
+        "Agg. 2.09 Aggiornata scelta formazione: piede preferito e lato effettivo del modulo.",
         "Agg. 2.08 Aggiornato menu Assistente: accesso diretto dalla pagina Tattiche.",
         "Agg. 2.07 Aggiornata riparazione dei riferimenti ai contratti nei salvataggi.",
         "Agg. 2.07 Aggiornati controlli squadre senza nazione e intake nei turni.",
@@ -504,7 +505,6 @@ static void updates_build(void)
         "Agg. 2.01 Aggiornato Trasferimento: origine dei giocatori rigenerati.",
         "Agg. 2.01 Aggiornate impostazioni: due opzioni separate per CA/PA e origine.",
         "Agg. 2.01 Aggiornate pagine Under e scheda Prossima partita.",
-        "Agg. 2.01 Aggiornata pagina iniziale con lo storico aggiornamenti.",
     };
     for(unsigned i=0;i<15;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
     call(MENU,11,(uint32_t[]){110,145,780,505,1,15,2,15,items,0,0});

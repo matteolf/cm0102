@@ -267,11 +267,50 @@ static void assignment(void)
             }
 }
 
+static void foot_and_lane(void)
+{
+    Candidate c[2] = {{.staff=1,.data=0x2000},{.staff=2,.data=0x2100}};
+    for(int i=0;i<2;i++){
+        memset(g_mem+c[i].data+0x0f,20,11);
+        memset(c[i].attr,15,sizeof c[i].attr);
+    }
+    wr8(g_mem,c[0].data+0x3b,20);wr8(g_mem,c[0].data+0x30,1);
+    wr8(g_mem,c[1].data+0x3b,1);wr8(g_mem,c[1].data+0x30,20);
+    int first[]={1,1},taken[2],team[2];
+    /* Same printed role on both sides; test every outfield role and wings. */
+    for(unsigned role=2;role<=0x40;role<<=1){
+        for(int wide=0;wide<2;wide++){
+            uint16_t masks[]={(uint16_t)(role|(wide?0x800:0x400)),(uint16_t)(role|(wide?0x80:0x100))};
+            memset(taken,0,sizeof taken);
+            assert(assign(c,2,first,masks,0,2,taken,team));
+            assert(team[0]==1&&team[1]==0);
+        }
+    }
+    assert(value(&c[0],0x104)>value(&c[0],0x404));
+    assert(value(&c[0],0x204)==value(&c[1],0x204));
+    assert(foot_percent(&c[0],1)==100&&foot_percent(&c[0],4)==100);
+    /* A genuinely weak alternative must not win solely through its foot. */
+    memset(c[1].attr,4,sizeof c[1].attr);
+    uint16_t right[]={0x404};memset(taken,0,sizeof taken);
+    assert(assign(c,2,first,right,0,1,taken,team)&&team[0]==0);
+    /* Sparse roster: wrong-footed player still fills a needed position. */
+    memset(taken,0,sizeof taken);
+    assert(assign(c,1,first,right,0,1,taken,team)&&team[0]==0);
+    wr8(g_mem,c[0].data+0x30,20);
+    assert(foot_percent(&c[0],0x104)==100&&foot_percent(&c[0],0x404)==100);
+    wr8(g_mem,c[0].data+0x30,0);
+    assert(foot_percent(&c[0],0x404)==100);
+    memset(c[0].attr,0,sizeof c[0].attr);
+    assert(value(&c[0],0x404)==PICK_UNSCORED);
+    assert(!outstanding);
+}
+
 int main(void)
 {
     g_mem = calloc(1, MEMORY_SIZE);
     assert(g_mem);
     assignment();
+    foot_and_lane();
     large_and_empty();
     failures();
     scoped_source_and_unwind();
