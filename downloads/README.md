@@ -1,3 +1,10 @@
+# Aggiornamento Gold 2.13
+
+[Scarica il setup Windows x64 2.13](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.13/downloads/Gold-Update-2.13-Intake-Identities-x64-Setup.exe).
+Richiede **2.12**. Include catalogo corretto, identità, notizie intake e frecce
+limitate agli ultimi 30 giorni. Chiudi il gioco e installa nella stessa cartella.
+[Istruzioni e verifiche](../docs/release/gold-2.13.md).
+
 # Installazione completa Gold Edition 2.0
 
 [Scarica il pacchetto completo Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/gold-edition-2.0.0-installer.zip).

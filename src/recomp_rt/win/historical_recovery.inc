@@ -72,7 +72,7 @@ static int recovery_index_step(void)
  uint32_t ns=rd32(g_mem,STAFF_N),nc=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u),staff=rd32(g_mem,STAFF),nat=rd32(g_mem,0xae23a8u),club=rd32(g_mem,0xae23b4u),natclubs=rd32(g_mem,0xae2360u);
  if(!staff||ns<16||ns>2000000u||nc>100000u||nn>2048u||natclubs>nc||(!nat&&nn)||!club)return -1;
  if(!recovery.phase){
-  if(!map_init(&present,(size_t)ns+count)||!map_init(&aliases,2u*((size_t)ns+count))||!map_init(&clubs,nc*2u)||!map_init(&nations,nn))return -1;
+  if(!map_init(&present,(size_t)ns+count)||!map_init(&aliases,3u*((size_t)ns+count))||!map_init(&clubs,nc*2u)||!map_init(&nations,(size_t)nn+16u))return -1;
   for(unsigned k=0;k<3;k++)if(rd32(g_mem,counts[k])>1000000u||!map_init(names+k,(size_t)rd32(g_mem,counts[k])))return -1;
   recovery.phase=1;recovery.index=0;
  }

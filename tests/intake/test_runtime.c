@@ -22,6 +22,8 @@ const uint32_t rt_site_main_poll=0x123456u;
 uint64_t host_unix_time_us(void){static uint64_t now;return now+=10;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;uint32_t rt_historical_spare=1325,rt_historical_kept;
 void rt_attribute_audit(const char *stage){(void)stage;}
+static unsigned arrival_notices;
+void intake_arrival_news(uint32_t staff,uint32_t club,unsigned team,int age,int birthday){(void)staff;(void)club;(void)team;assert(age>=12);assert(!birthday||age==12);arrival_notices++;}
 char win_game_dir[1024];
 #define STAFF_BASE 0x1100000u
 #define PLAYER_BASE 0x1200000u

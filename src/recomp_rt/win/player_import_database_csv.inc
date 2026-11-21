@@ -24,7 +24,14 @@ static int db_fields_changed(const Person *p,char fields[DB_COLS][2048])
  return strcmp(old[15],fields[15])||strcmp(old[16],fields[16]);
 }
 static int db_orphan(const Catalog *c,const DeletedIndex *deleted,const ImportIssue *v)
-{return !u32(v->state)&&!deleted_person(deleted,&v->corrected)&&(!c->n||!bsearch(&v->corrected,c->p,c->n,sizeof *c->p,person_cmp));}
+{
+ if(u32(v->state)||deleted_person(deleted,&v->corrected))return 0;
+ /* A rejected source may share a name key with a different valid player.
+  * Keep that source independently removable: deleting the source row must
+  * never mean deleting the valid homonym's player row. */
+ if(!strcmp((char*)v->reason,"NAME_MISSING")||!strcmp((char*)v->reason,"NATIONALITY_MISSING"))return 1;
+ return !c->n||!bsearch(&v->corrected,c->p,c->n,sizeof *c->p,person_cmp);
+}
 static int export_database_csv(const char *dir,const Catalog *c)
 {
  char path[1800],temp[1800],token[17]="0000000000000000";int found=current(dir,token);if(found<0)return 0;

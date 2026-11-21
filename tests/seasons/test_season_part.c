@@ -20,6 +20,7 @@
 #include "regen_origin.h"
 #include "hidden_search.h"
 #include "role_editor.h"
+#include "attribute_trends.h"
 void historical_intake_reset(void){}
 void historical_intake_day(void){}
 int youth_leagues_sync(void){return 0;}
@@ -32,11 +33,12 @@ void youth_runtime_reset(void) {}
 
 /* The game side that the part functions never call. */
 int options_bool(int id){(void)id;return 1;}
-Cpu cpu;
+Cpu cpu;Fpu fpu;
+void rt_attribute_audit(const char *stage){(void)stage;}
 uint8_t *g_mem;
 int rt_unwinding;
 void rt_fatal(const char *format,...){(void)format;abort();}
-uint32_t rt_callback(uint32_t target, int nargs, const uint32_t *args) { (void)target, (void)nargs, (void)args; return 0; }
+uint32_t rt_callback(uint32_t target, int nargs, const uint32_t *args) { (void)target, (void)nargs, (void)args; return target==0x5431e0?10:0; }
 uint32_t win_static_alloc(uint32_t size) { (void)size; return 0x200000; }
 void o_005cc510(void) {}
 void o_005d5ae0(void) {}
@@ -367,11 +369,14 @@ static void regen_test(void)
  regen_origin_record(staff,"Heung-Min Son");
  wr32(g_mem,staff+0x61,0x20000);wr8(g_mem,0x20000+0x11,20);wr8(g_mem,0x20000+0x13,20);wr8(g_mem,0x20000+0x17,20);wr8(g_mem,0x20000+0x19,20);
  check(role_editor_remove(staff,2,4),"record a single removed role/lane");
+ wr32(g_mem,0xae23bc,staff-110);wr32(g_mem,0xae23c4,0x20000);wr32(g_mem,0xae236c,1);wr16(g_mem,0xae2c92,2001);
+ attribute_trends_begin(staff);check(attribute_trends_tail_size()>24,"record profile history beside other save suffixes");
  uint16_t hidden[HIDDEN_SEARCH_COUNT];hidden_search_get(9,0,hidden);hidden[11]=150;hidden_search_set(9,0,hidden);
  uint32_t n=season_change_part_size(),form=season_change_part_form();uint8_t *p=malloc(n+16),*q=malloc(n+16);
  memset(p,0xa5,n+16);season_change_part_write(p);
  for(unsigned i=0;i<16;i++)check(p[n+i]==0xa5,"regen suffix stays within allocated season part");
  season_change_reset();check(season_change_part_read(p,n,form),"season part reads regen suffix");
+ check(attribute_trends_tail_size()>24,"profile history survives the full native season-part chain");
  check(!role_editor_allowed(staff,2,4)&&role_editor_allowed(staff,4,4),"role exclusions survive full season-part roundtrip without removing another role");
  hidden_search_get(9,0,hidden);check(hidden[11]==150,"hidden search survives full season-part roundtrip beside regen data");
  check(regen_origin_name(staff)&&!strcmp(regen_origin_name(staff),"Heung-Min Son"),"regen origin survives full season-part roundtrip");
