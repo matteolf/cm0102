@@ -105,7 +105,7 @@ static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_
 static void alias_key(char out[416],const char *name,unsigned born,unsigned day,const char *nation)
 {
  char n[208],country[208];normalize(n,name);normalize(country,nation);
- if(strlen(n)<6||!*country||born<1901||day>=(unsigned)(365+leap(born))){*out=0;return;}
+ if(strlen(n)<6||!*country||born<1800||day>=(unsigned)(365+leap(born))){*out=0;return;}
  snprintf(out,416,"%u:%u:%.100s:%.200s",born,day,country,n);
 }
 static void variant_first(char out[208],char head[208],const char *first,const char *last,unsigned born,unsigned day)
@@ -183,11 +183,11 @@ static int load_pack(void)
  if(fread(p,1,bytes,f)!=bytes||fgetc(f)!=EOF||crc32(p,bytes)!=get32(h+20)){free(p);goto bad;}
  for(uint32_t i=0;i<n;i++){
   uint8_t *r=p+i*ROW;unsigned year=get16(r+188),day=get16(r+190);uint8_t any=0;for(int k=0;k<32;k++)any|=r[k];
-  if(!any||year<1901||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(i&&memcmp(r-ROW,r,32)>=0)){free(p);goto bad;}
+  if(!any||year<1800||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(i&&memcmp(r-ROW,r,32)>=0)){free(p);goto bad;}
   const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=0&&k!=2&&!(free_agent(r)&&(k==3||k==4))&&!r[offsets[k]])){free(p);goto bad;}
  }
  /* Filter legacy packs too, after validating their entire CRC and layout. */
- uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(get16(p+i*ROW+188)>=PLAYER_IMPORT_MIN_BIRTH_YEAR){gold_historical_person_fix(p+i*ROW);if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
+ uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(gold_intake_birth_allowed(p+i*ROW)){gold_historical_person_fix(p+i*ROW);if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
  if(kept<n){uint8_t *smaller=realloc(p,kept?(size_t)kept*ROW:1);if(smaller)p=smaller;}
  n=kept;
  fclose(f);pack=p;count=n;snprintf(pack_source,sizeof pack_source,"%s",path);fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
@@ -362,9 +362,12 @@ static uint32_t initial_club(const uint8_t *r)
 {
  if(free_agent(r))return 0;
  char key[416];pair_key(key,(char*)r+196,(char*)r+248);uint32_t c=map_get(&clubs,key);if(c)return c;
+ const char *legend_alias=gold_legend_club_alias(r);
+ if(legend_alias){pair_key(key,legend_alias,(char*)r+248);c=map_get(&clubs,key);if(c)return c;}
  normalize(key,(char*)r+248);uint32_t nation=map_get(&nations,key);
  if(nation&&nation!=UINT32_MAX&&string_at(nation+4)){
   pair_key(key,(char*)r+196,win_str(nation+4));c=map_get(&clubs,key);if(c)return c;
+  if(legend_alias){pair_key(key,legend_alias,win_str(nation+4));c=map_get(&clubs,key);if(c)return c;}
   if(gold_messi_record(r)){
    pair_key(key,"F.C. Barcellona",win_str(nation+4));c=map_get(&clubs,key);if(c)return c;
   }
@@ -680,7 +683,7 @@ void historical_intake_new_game(void)
 {
  if(loading||rt_unwinding||!season_game_on())return;
  int year=rd16(g_mem,DATE+2),day=(int16_t)rd16(g_mem,DATE);
- if(year<1901||year>9987||day<0||day>=365+leap(year))return;
+ if(year<1900||year>9987||day<0||day>=365+leap(year))return;
  placement_warnings=0;
  intake_ledger_seal();
  if(!load_pack()||!count){historical_intake_progress(1000,1000);return;}
@@ -695,8 +698,8 @@ void historical_intake_new_game(void)
  uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0,partial=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
   if(!(i%512u)){historical_intake_progress(100+(uint32_t)((uint64_t)i*899u/count),1000);if(rt_unwinding)break;}
-  const uint8_t *r=pack+i*ROW;char key[416];pair_key(key,(char*)r+32,(char*)r+84);
-  if(map_get(&present,key)){existing++;continue;}
+  const uint8_t *r=pack+i*ROW;if(gold_legend_retired_before(r,year))continue;char key[416];pair_key(key,(char*)r+32,(char*)r+84);
+  if(map_get(&present,key)&&!gold_legend_record(r)){existing++;continue;}
   uint32_t alias=alias_present(r);
   if(alias){
    if(alias==UINT32_MAX){failed++;if(placement_warnings++<16)fprintf(stderr,"recomp: ambiguous existing player alias %.51s %.51s; birth/nation match multiple IDs; insertion deferred\n",r+32,r+84);}
@@ -766,7 +769,7 @@ void historical_intake_day(void)
 {
  if(loading||rt_unwinding||!season_game_on())return;
  int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
- if(year<1901||year>9987||today<0||today>=365+leap(year)||(year==last_year&&today==last_day))return;
+ if(year<1900||year>9987||today<0||today>=365+leap(year)||(year==last_year&&today==last_day))return;
  last_year=year;last_day=today;recovery_request();
  for(uint32_t i=0;i<intake_ledger_count()&&!rt_unwinding;i++)activate_pending(i,year,today);
 }
@@ -780,7 +783,7 @@ void historical_intake_reconcile_poll(uint32_t ret)
  if(!reconcile_active){recovery_poll();return;}
  if(reconcile_wait){reconcile_wait--;return;}
  int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
- if(year<1901||year>9987||today<0||today>=365+leap(year))return;
+ if(year<1900||year>9987||today<0||today>=365+leap(year))return;
  uint64_t start=host_unix_time_us();unsigned visited=0;
  while(reconcile_cursor<intake_ledger_count()&&visited<8192&&!rt_unwinding){
   int added=activate_pending(reconcile_cursor,year,today);if(rt_unwinding)return;
@@ -820,7 +823,7 @@ void historical_intake_loaded(void)
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
 {
  if(!load_pack()){snprintf(report,room,"Nessun catalogo importato da preparare. Importa gli ZIP prima.");return 0;}
- if(!count){snprintf(report,room,"Database preparato: 0 giocatori idonei dopo il filtro 01-01-1980.");return 1;}
+ if(!count){snprintf(report,room,"Database preparato: 0 giocatori idonei dopo la verifica delle nascite e delle identita storiche.");return 1;}
  HistoricalNameRequest *r=calloc(count,sizeof *r);
  if(!r){snprintf(report,room,"Memoria insufficiente per la preparazione.");return 0;}
  for(uint32_t i=0;i<count;i++){uint8_t *p=pack+i*ROW;r[i]=(HistoricalNameRequest){(char *)p+32,(char *)p+84,(char *)p+136};}

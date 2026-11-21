@@ -69,6 +69,23 @@ int main(void)
   historical_intake_loaded();polls(100);assert(regen_calls==(int)calls+1&&rd32(g_mem,0xae236c)==1);
   assert(!memcmp(original,g_mem+PLAYER_BASE,70));uint32_t matched;assert(intake_ledger_find(rows,&matched)&&matched==0);
  }
+ /* A verified historical person is not resurrected after his real career.
+  * Before that boundary, the source club alias must resolve without editing
+  * the catalogue club. Once active, his alternate live career is preserved. */
+ game_on=0;assert(historical_intake_reload());game_on=1;intake_ledger_reset();club_teams_reset();setup();
+ const char *legend_first[]={"Valentino","Late","Existing"},*legend_last[]={"Mazzola","July","Player"};
+ names(0,legend_first,3);names(1,legend_last,3);
+ strcpy((char*)g_mem+CLUB+4,"Torino");strcpy((char*)g_mem+CLUB+56,"Torino");
+ record(rows,1,"Valentino","Mazzola",1919,25,"Torino FC");write_pack(path,rows,1,0);setenv("RECOMP_INTAKE_PACK",path,1);
+ calls=regen_calls;date(1950,200);historical_intake_loaded();polls(100);
+ assert(regen_calls==(int)calls&&rd32(g_mem,0xae236c)==1);
+ date(1948,200);historical_intake_day();polls(100);
+ assert(regen_calls==(int)calls+1&&rd32(g_mem,0xae236c)==2);
+ uint32_t historical_id;assert(intake_ledger_find(rows,&historical_id));
+ uint32_t historical_staff=STAFF_BASE+historical_id*110;assert(rd32(g_mem,historical_staff+0x39)==CLUB);
+ uint8_t historical_attributes[70];memcpy(historical_attributes,g_mem+PLAYER_BASE+70,70);
+ date(1950,201);historical_intake_day();polls(100);
+ assert(rd32(g_mem,historical_staff+0x39)==CLUB&&!memcmp(historical_attributes,g_mem+PLAYER_BASE+70,70));
  unlink(path);unlink(second);unlink(bad);historical_intake_reset();intake_ledger_reset();club_teams_reset();free(g_mem);
  puts("PASS adult Messi/Papadopoulos and later generation recovery, loading guard, exact duplicates/homonyms, retirement ledger, corrupt pack, save roundtrip and existing attributes");
  return 0;

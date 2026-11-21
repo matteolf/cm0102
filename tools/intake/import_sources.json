@@ -20,5 +20,16 @@
     "staff_size": 40551418,
     "club_sha": "95ba9ed63e0683465f13b7fa2d3203aedcebc07f3cb64973036f594051c3546e",
     "staff_sha": "d31bcf7ef0589e6ab2b67e28c18d789b9c3e9e35f90db31577a2270a444a9c13"
+  },
+  {
+    "name": "Legends and Stars",
+    "season": 2001,
+    "snapshot": "2001-07-01",
+    "birth_shift": 0,
+    "history_shift": 0,
+    "club_size": 6842437,
+    "staff_size": 37857764,
+    "club_sha": "a2b65570501c37d52919377abb6eec0ae1090b6492bcd447917aabe5c748fc41",
+    "staff_sha": "b4563d1d0e23b7b7fd257866b820831bb39644e16714ed351517c2c88dee5df3"
   }
 ]

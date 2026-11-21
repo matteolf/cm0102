@@ -25,7 +25,7 @@ static void recovery_problem(const uint8_t *r,const char *why)
 static int recovery_row_valid(const uint8_t *r,const uint8_t *previous)
 {
  unsigned year=get16(r+188),day=get16(r+190);uint8_t any=0;for(int k=0;k<32;k++)any|=r[k];
- if(!any||year<1901||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(previous&&memcmp(previous,r,32)>=0))return 0;
+ if(!any||year<1800||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(previous&&memcmp(previous,r,32)>=0))return 0;
  const unsigned offsets[]={32,84,136,196,248,300};
  for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=0&&k!=2&&!(free_agent(r)&&(k==3||k==4))&&!r[offsets[k]]))return 0;
  return 1;
@@ -52,7 +52,7 @@ static int recovery_pack_step(void)
   if(recovery.validate<recovery.n)return 0;
   uint32_t kept=0;
   /* Compact only validated legacy rows; normal current packs take no copy. */
-  for(uint32_t i=0;i<recovery.n;i++)if(get16(recovery.data+i*ROW+188)>=PLAYER_IMPORT_MIN_BIRTH_YEAR){gold_historical_person_fix(recovery.data+i*ROW);if(kept!=i)memcpy(recovery.data+kept*ROW,recovery.data+i*ROW,ROW);kept++;}
+  for(uint32_t i=0;i<recovery.n;i++)if(gold_intake_birth_allowed(recovery.data+i*ROW)){gold_historical_person_fix(recovery.data+i*ROW);if(kept!=i)memcpy(recovery.data+kept*ROW,recovery.data+i*ROW,ROW);kept++;}
   free(pack);pack=recovery.data;recovery.data=NULL;count=kept;attempted=1;
   snprintf(pack_source,sizeof pack_source,"%s",recovery.source);++generation;
   fprintf(stderr,"recomp: missing-player recovery: validated %u catalogue players in background slices\n",count);
@@ -174,7 +174,7 @@ static void recovery_poll_inner(void)
  }
  int ready=recovery_pack_step();if(ready<=0){if(ready<0)recovery.active=0;return;}
  int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
- if(year<1901||year>9987||today<0||today>=365+leap(year))return;
+ if(year<1900||year>9987||today<0||today>=365+leap(year))return;
  if(recovery.phase&&!recovery.indexed){
   int result=recovery_index_step();if(result<0){fprintf(stderr,"recomp: missing-player recovery: canonical indexes unavailable; no existing person replaced\n");recovery.active=0;}else{recovery.indexed=result;if(result)intake_preference_sort_begin(rd32(g_mem,0xb74350u),rd32(g_mem,STAFF_N));}
   return;
@@ -190,6 +190,7 @@ static void recovery_poll_inner(void)
    }
    recovery.existing++;goto next;
   }
+  if(gold_legend_retired_before(r,year))goto next;
   int bd,age=born_age(r,year,today,&bd);if(age<12){recovery.young++;goto next;}
   if(!recovery.indexed){recovery.phase=0;int result=recovery_index_step();if(result<0){recovery.active=0;return;}recovery.indexed=result;if(result)intake_preference_sort_begin(rd32(g_mem,0xb74350u),rd32(g_mem,STAFF_N));return;}
   char same_name[416];pair_key(same_name,(char*)r+32,(char*)r+84);

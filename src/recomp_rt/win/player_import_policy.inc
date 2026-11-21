@@ -4,7 +4,7 @@
 typedef struct {uint8_t key[32];uint32_t issue;} PolicySource;
 typedef struct {unsigned added,removed,duplicates;int changed;} PolicyResult;
 static int usable_birth(const Person *p)
-{unsigned y=u16(p->b+188),d=u16(p->b+190);return y>1900&&y<=9987&&d<365u+(unsigned)leap((int)y)&&!u32(p->b+192);}
+{unsigned y=u16(p->b+188),d=u16(p->b+190);return y>=1800&&y<=9987&&d<365u+(unsigned)leap((int)y)&&!u32(p->b+192);}
 static int player_quality(const Person *a,const Person *b)
 {
  int ac=(int16_t)u16(a->b+357),bc=(int16_t)u16(b->b+357);if(ac!=bc)return ac>bc?1:-1;
@@ -24,12 +24,12 @@ static int automatic_catalog(Catalog *c,PolicyResult *result)
   if(!(i%32768u)){uint64_t now=host_unix_time_us();if(now-progress_tick>=2000000u){fprintf(stderr,"recomp: filtro date: %u/%u\n",i,c->ni);progress_tick=now;}}
   ImportIssue *v=c->issues+i;unsigned state=u32(v->state);const Person *p=state==1?&v->corrected:&v->original;
   unsigned year=u16(p->b+188);
-  if(state!=4&&(u32(v->id)!=UINT32_MAX||state==1)&&(state==1||u32(p->b+432))&&year&&year<PLAYER_IMPORT_MIN_BIRTH_YEAR){result->changed=1;continue;}
+  if(state!=4&&(u32(v->id)!=UINT32_MAX||state==1)&&(state==1||u32(p->b+432))&&year&&!gold_intake_birth_allowed(p->b)){result->changed=1;continue;}
   if(kept!=i)c->issues[kept]=*v;kept++;
  }c->ni=kept;
  kept=0;for(uint32_t i=0;i<c->n;i++){
   unsigned year=u16(c->p[i].b+188);
-  if(year&&year<PLAYER_IMPORT_MIN_BIRTH_YEAR){result->removed++;result->changed=1;continue;}
+  if(year&&!gold_intake_birth_allowed(c->p[i].b)){result->removed++;result->changed=1;continue;}
   if(kept!=i)c->p[kept]=c->p[i];kept++;
  }c->n=kept;
  fprintf(stderr,"recomp: fase 2/5 esclusioni manuali\n");
@@ -46,7 +46,7 @@ static int automatic_catalog(Catalog *c,PolicyResult *result)
   if(!usable_birth(&p)){
    /* Unknown metadata is not a recoverable player snapshot, but a genuinely
     * absent birth year can still be excluded instead of flooding the CSV. */
-   if(!u16(p.b+188)||u16(p.b+188)<=1900||u32(p.b+192)||u32(v->recoverable)){
+   if(!u16(p.b+188)||u16(p.b+188)<1800||u32(p.b+192)||u32(v->recoverable)){
     put32(v->state,2);result->changed=1;
    }continue;
   }

@@ -22,6 +22,18 @@ uint32_t rt_image_size(void) { return image_size; }
 static uint32_t u32_at(const uint8_t *p) { uint32_t v; memcpy(&v, p, 4); return v; }
 static uint16_t u16_at(const uint8_t *p) { uint16_t v; memcpy(&v, p, 2); return v; }
 
+/* Optional watch of the native weekday dispatch, for the reported 5-Jan crash.
+ * The original .text table is read-only; never repair it silently. */
+static int watch_date_dispatch;
+static uint32_t initial_date_dispatch[7];
+static void date_dispatch_check(uint32_t target)
+{
+ if(!watch_date_dispatch)return;
+ for(unsigned i=0;i<7;i++)if(rd32(g_mem,0x54adf4u+4*i)!=initial_date_dispatch[i]){
+  fprintf(stderr,"recomp: weekday dispatch changed during callback %#x: slot=%u was=%#x now=%#x esp=%#x ecx=%#x\n",target,i,initial_date_dispatch[i],rd32(g_mem,0x54adf4u+4*i),cpu.esp,cpu.ecx);
+  rt_fatal("native read-only weekday dispatch was overwritten");
+ }
+}
 void rt_init(const char *exe_path)
 {
     /* 4 GB and a page, so that an access at the top of the 32-bit space stays inside. */
@@ -51,6 +63,9 @@ void rt_init(const char *exe_path)
     rt_exe_data = data;                      /* kept for the resources (cursors, icon) */
     rt_exe_size = (uint32_t)n;
     for (uint32_t i = 0; i < rt_iat_size; i++) wr32(g_mem, rt_iat[i].iat, rt_iat[i].stub);
+    watch_date_dispatch=getenv("RECOMP_WATCH_DATE_DISPATCH")!=NULL;
+    for(unsigned i=0;i<7;i++)initial_date_dispatch[i]=rd32(g_mem,0x54adf4u+4*i);
+    if(watch_date_dispatch)fprintf(stderr,"recomp: weekday dispatch loaded: %x %x %x %x %x %x %x\n",initial_date_dispatch[0],initial_date_dispatch[1],initial_date_dispatch[2],initial_date_dispatch[3],initial_date_dispatch[4],initial_date_dispatch[5],initial_date_dispatch[6]);
     fpu_init();
     fpu.cw = 0x27f;                        /* what Windows gives a new process */
 }
@@ -171,7 +186,9 @@ void rt_call(uint32_t target)
     rt_call_target = target;
     RtFn fn = rt_lookup(target);
     if (!fn) rt_fatal("call to %#x, which is not a recompiled function (from %#x)", target, rd32(g_mem, cpu.esp));
+    date_dispatch_check(target);
     fn();
+    date_dispatch_check(target);
 }
 
 void rt_jump(uint32_t target)
@@ -204,15 +221,17 @@ uint32_t rt_callback(uint32_t target, int nargs, const uint32_t *args)
     return eax;
 }
 
+static char last_fatal_reason[4096];
+const char *rt_fatal_reason(void){return last_fatal_reason;}
 void rt_fatal(const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
     /* One formatted call reaches both stderr and the persistent logger.
      * vfprintf bypassed gold_log_fprintf and lost the actual fatal reason. */
-    char reason[4096];vsnprintf(reason,sizeof reason,fmt,ap);
+    vsnprintf(last_fatal_reason,sizeof last_fatal_reason,fmt,ap);
     va_end(ap);
-    fprintf(stderr, "recomp: FATAL: %s\n",reason);
+    fprintf(stderr, "recomp: FATAL: %s\n",last_fatal_reason);
     if (rt_on_fatal) rt_on_fatal();
     exit(70);
 }

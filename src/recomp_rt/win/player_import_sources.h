@@ -7,5 +7,7 @@ static const PlayerImportSource player_import_sources[] = {
      {.name="3.9.60", .birth=0, .staff_history=0}},
     {{"October 2026", "n/a", 2026, SEASONS_ROLE_EXTRA, 7476308u, 40551418u, "95ba9ed63e0683465f13b7fa2d3203aedcebc07f3cb64973036f594051c3546e", "d31bcf7ef0589e6ab2b67e28c18d789b9c3e9e35f90db31577a2270a444a9c13"},
      {.name="October 2026", .birth=25, .staff_history=25}},
+    {{"Legends and Stars", "n/a", 2001, SEASONS_ROLE_EXTRA, 6842437u, 37857764u, "a2b65570501c37d52919377abb6eec0ae1090b6492bcd447917aabe5c748fc41", "b4563d1d0e23b7b7fd257866b820831bb39644e16714ed351517c2c88dee5df3"},
+     {.name="Legends and Stars", .birth=0, .staff_history=0}},
 };
 #endif

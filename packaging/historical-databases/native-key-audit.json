@@ -1,0 +1,8326 @@
+{
+  "1965-66.zip": [
+    {
+      "kind": "nation",
+      "name": "Commonwealth of Soviet States",
+      "slot": 64,
+      "address": "0x9cf278"
+    },
+    {
+      "kind": "nation",
+      "name": "Myanmar (Burma)",
+      "slot": 154,
+      "address": "0x9cf3e0"
+    },
+    {
+      "kind": "nation",
+      "name": "Yemen",
+      "slot": 232,
+      "address": "0x9cf518"
+    },
+    {
+      "kind": "nation",
+      "name": "American Samoa",
+      "slot": 237,
+      "address": "0x9cf52c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German First Division",
+      "slot": 245,
+      "address": "0x9cf54c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Second Division",
+      "slot": 246,
+      "address": "0x9cf550"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division West/Southwest",
+      "slot": 247,
+      "address": "0x9cf554"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division East",
+      "slot": 248,
+      "address": "0x9cf558"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division North",
+      "slot": 249,
+      "address": "0x9cf55c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division South",
+      "slot": 250,
+      "address": "0x9cf560"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional",
+      "slot": 251,
+      "address": "0x9cf564"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch Premier Division",
+      "slot": 252,
+      "address": "0x9cf568"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch First Division",
+      "slot": 253,
+      "address": "0x9cf56c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Italian Serie D",
+      "slot": 261,
+      "address": "0x9cf58c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "American Major League",
+      "slot": 262,
+      "address": "0x9cf590"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Danish Premier Division",
+      "slot": 269,
+      "address": "0x9cf5ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Premier Division",
+      "slot": 273,
+      "address": "0x9cf5bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French First Division",
+      "slot": 277,
+      "address": "0x9cf5cc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Second Division",
+      "slot": 278,
+      "address": "0x9cf5d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French National",
+      "slot": 279,
+      "address": "0x9cf5d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French CFA - A",
+      "slot": 280,
+      "address": "0x9cf5d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Scottish Premier Division",
+      "slot": 281,
+      "address": "0x9cf5dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Premier Division",
+      "slot": 285,
+      "address": "0x9cf5ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish First Division North",
+      "slot": 286,
+      "address": "0x9cf5f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division South Gotaland",
+      "slot": 287,
+      "address": "0x9cf5f4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division North",
+      "slot": 288,
+      "address": "0x9cf5f8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division East Svealand",
+      "slot": 289,
+      "address": "0x9cf5fc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division East Gotaland",
+      "slot": 290,
+      "address": "0x9cf600"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division West Svealand",
+      "slot": 291,
+      "address": "0x9cf604"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division West Gotaland",
+      "slot": 292,
+      "address": "0x9cf608"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Premier League",
+      "slot": 293,
+      "address": "0x9cf60c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second League",
+      "slot": 294,
+      "address": "0x9cf610"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B North",
+      "slot": 295,
+      "address": "0x9cf614"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B Central",
+      "slot": 296,
+      "address": "0x9cf618"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B South",
+      "slot": 297,
+      "address": "0x9cf61c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Third Division",
+      "slot": 298,
+      "address": "0x9cf620"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish First Division",
+      "slot": 299,
+      "address": "0x9cf624"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division",
+      "slot": 300,
+      "address": "0x9cf628"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B1",
+      "slot": 301,
+      "address": "0x9cf62c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B2",
+      "slot": 302,
+      "address": "0x9cf630"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B3",
+      "slot": 303,
+      "address": "0x9cf634"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B4",
+      "slot": 304,
+      "address": "0x9cf638"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Argentine Premier Division",
+      "slot": 311,
+      "address": "0x9cf654"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Argentine Second Division",
+      "slot": 312,
+      "address": "0x9cf658"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese League 1",
+      "slot": 313,
+      "address": "0x9cf65c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese University League",
+      "slot": 319,
+      "address": "0x9cf674"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German League Cup",
+      "slot": 327,
+      "address": "0x9cf694"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Conference",
+      "slot": 329,
+      "address": "0x9cf69c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Champions Trophy",
+      "slot": 332,
+      "address": "0x9cf6a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Lower Division",
+      "slot": 334,
+      "address": "0x9cf6b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Super Cup",
+      "slot": 335,
+      "address": "0x9cf6b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Premier Division",
+      "slot": 337,
+      "address": "0x9cf6bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 1",
+      "slot": 339,
+      "address": "0x9cf6c4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 2",
+      "slot": 340,
+      "address": "0x9cf6c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 3",
+      "slot": 341,
+      "address": "0x9cf6cc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 4",
+      "slot": 342,
+      "address": "0x9cf6d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 5",
+      "slot": 343,
+      "address": "0x9cf6d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 6",
+      "slot": 344,
+      "address": "0x9cf6d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 7",
+      "slot": 345,
+      "address": "0x9cf6dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 8",
+      "slot": 346,
+      "address": "0x9cf6e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "European Champions Cup",
+      "slot": 348,
+      "address": "0x9cf6e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "UEFA Cup",
+      "slot": 350,
+      "address": "0x9cf6f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Cup",
+      "slot": 357,
+      "address": "0x9cf70c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French League Cup",
+      "slot": 358,
+      "address": "0x9cf710"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Cup",
+      "slot": 359,
+      "address": "0x9cf714"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch Cup",
+      "slot": 360,
+      "address": "0x9cf718"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Third Division",
+      "slot": 368,
+      "address": "0x9cf738"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Cup",
+      "slot": 369,
+      "address": "0x9cf73c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Cup",
+      "slot": 370,
+      "address": "0x9cf740"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Super Cup",
+      "slot": 371,
+      "address": "0x9cf744"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Cup",
+      "slot": 372,
+      "address": "0x9cf748"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Vans Trophy",
+      "slot": 376,
+      "address": "0x9cf758"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese League 2",
+      "slot": 380,
+      "address": "0x9cf768"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Copa America",
+      "slot": 396,
+      "address": "0x9cf7a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B",
+      "slot": 400,
+      "address": "0x9cf7b8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B North",
+      "slot": 402,
+      "address": "0x9cf7c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division North",
+      "slot": 404,
+      "address": "0x9cf7c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  A",
+      "slot": 407,
+      "address": "0x9cf7d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  B",
+      "slot": 408,
+      "address": "0x9cf7d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  C",
+      "slot": 409,
+      "address": "0x9cf7dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  D",
+      "slot": 410,
+      "address": "0x9cf7e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish First Division North",
+      "slot": 413,
+      "address": "0x9cf7ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish First Division South",
+      "slot": 414,
+      "address": "0x9cf7f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division North",
+      "slot": 417,
+      "address": "0x9cf7fc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division West",
+      "slot": 418,
+      "address": "0x9cf800"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division South",
+      "slot": 419,
+      "address": "0x9cf804"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division East",
+      "slot": 420,
+      "address": "0x9cf808"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Premier Division",
+      "slot": 421,
+      "address": "0x9cf80c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish First Division",
+      "slot": 422,
+      "address": "0x9cf810"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Senior Challenge Cup",
+      "slot": 434,
+      "address": "0x9cf840"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Super Cup",
+      "slot": 435,
+      "address": "0x9cf844"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Ulster Senior League",
+      "slot": 437,
+      "address": "0x9cf84c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Greek National A Division",
+      "slot": 445,
+      "address": "0x9cf86c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Greek National B Division",
+      "slot": 446,
+      "address": "0x9cf870"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a1 division",
+      "slot": 449,
+      "address": "0x9cf87c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a1 division",
+      "slot": 459,
+      "address": "0x9cf8a4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian second division",
+      "slot": 450,
+      "address": "0x9cf880"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division central",
+      "slot": 451,
+      "address": "0x9cf884"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division north",
+      "slot": 452,
+      "address": "0x9cf888"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division south",
+      "slot": 453,
+      "address": "0x9cf88c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division east",
+      "slot": 454,
+      "address": "0x9cf890"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division west",
+      "slot": 455,
+      "address": "0x9cf894"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian cup",
+      "slot": 456,
+      "address": "0x9cf898"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a2/a division",
+      "slot": 460,
+      "address": "0x9cf8a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a2/b division",
+      "slot": 461,
+      "address": "0x9cf8ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish league premier division",
+      "slot": 462,
+      "address": "0x9cf8b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish league first division",
+      "slot": 463,
+      "address": "0x9cf8b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish charity shield",
+      "slot": 465,
+      "address": "0x9cf8bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "irish cup",
+      "slot": 466,
+      "address": "0x9cf8c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish gold cup",
+      "slot": 467,
+      "address": "0x9cf8c4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish premier division",
+      "slot": 472,
+      "address": "0x9cf8d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category a",
+      "slot": 473,
+      "address": "0x9cf8dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b",
+      "slot": 474,
+      "address": "0x9cf8e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g1",
+      "slot": 475,
+      "address": "0x9cf8e4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g2",
+      "slot": 476,
+      "address": "0x9cf8e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g3",
+      "slot": 477,
+      "address": "0x9cf8ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g4",
+      "slot": 478,
+      "address": "0x9cf8f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g5",
+      "slot": 479,
+      "address": "0x9cf8f4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 1",
+      "slot": 482,
+      "address": "0x9cf900"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 2",
+      "slot": 483,
+      "address": "0x9cf904"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 3",
+      "slot": 484,
+      "address": "0x9cf908"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 4",
+      "slot": 485,
+      "address": "0x9cf90c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 5",
+      "slot": 486,
+      "address": "0x9cf910"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - west",
+      "slot": 487,
+      "address": "0x9cf914"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - central",
+      "slot": 488,
+      "address": "0x9cf918"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - south",
+      "slot": 489,
+      "address": "0x9cf91c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - volga",
+      "slot": 490,
+      "address": "0x9cf920"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - ural",
+      "slot": 491,
+      "address": "0x9cf924"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - east",
+      "slot": 492,
+      "address": "0x9cf928"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian first division",
+      "slot": 493,
+      "address": "0x9cf92c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian premier division",
+      "slot": 494,
+      "address": "0x9cf930"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian cup",
+      "slot": 495,
+      "address": "0x9cf934"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian super cup",
+      "slot": 498,
+      "address": "0x9cf940"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Bahia Lower Division",
+      "slot": 508,
+      "address": "0x9cf968"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Central Lower Division",
+      "slot": 509,
+      "address": "0x9cf96c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Santa Catarina Lower Division",
+      "slot": 510,
+      "address": "0x9cf970"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Pernambuco Lower Division",
+      "slot": 511,
+      "address": "0x9cf974"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian North Lower Division",
+      "slot": 512,
+      "address": "0x9cf978"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Rio de Janeiro Lower Division",
+      "slot": 513,
+      "address": "0x9cf97c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Northeast Lower Division",
+      "slot": 514,
+      "address": "0x9cf980"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Goiás Lower Division",
+      "slot": 515,
+      "address": "0x9cf984"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Minas Gerais Lower Division",
+      "slot": 516,
+      "address": "0x9cf988"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Paraná Lower Division",
+      "slot": 517,
+      "address": "0x9cf98c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Gaúcho Lower Division",
+      "slot": 518,
+      "address": "0x9cf990"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian North State Championship",
+      "slot": 519,
+      "address": "0x9cf994"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Central State Championship",
+      "slot": 520,
+      "address": "0x9cf998"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian São Paulo Lower Division",
+      "slot": 521,
+      "address": "0x9cf99c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Northeast State Championship",
+      "slot": 523,
+      "address": "0x9cf9a4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National Third Division",
+      "slot": 525,
+      "address": "0x9cf9ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Santa Catarina State Championship",
+      "slot": 526,
+      "address": "0x9cf9b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Goiás State Championship",
+      "slot": 527,
+      "address": "0x9cf9b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Champions Cup",
+      "slot": 528,
+      "address": "0x9cf9b8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Pernambuco State Championship",
+      "slot": 529,
+      "address": "0x9cf9bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Bahia State Championship",
+      "slot": 530,
+      "address": "0x9cf9c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Gaúcho State Championship",
+      "slot": 532,
+      "address": "0x9cf9c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Paraná State Championship",
+      "slot": 534,
+      "address": "0x9cf9d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Minas Gerais State Championship",
+      "slot": 535,
+      "address": "0x9cf9d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Rio de Janeiro State Championship",
+      "slot": 537,
+      "address": "0x9cf9dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National Second Division",
+      "slot": 538,
+      "address": "0x9cf9e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian São Paulo State Championship",
+      "slot": 539,
+      "address": "0x9cf9e4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Cup",
+      "slot": 540,
+      "address": "0x9cf9e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National First Division",
+      "slot": 541,
+      "address": "0x9cf9ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Korean League Cup",
+      "slot": 545,
+      "address": "0x9cf9fc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "World Footballer of the Year",
+      "slot": 555,
+      "address": "0x9cfa24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Players Premier Division Select",
+      "slot": 561,
+      "address": "0x9cfa3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Player of the Month",
+      "slot": 565,
+      "address": "0x9cfa4c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Young Player of the Month",
+      "slot": 569,
+      "address": "0x9cfa5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Team of the Week",
+      "slot": 573,
+      "address": "0x9cfa6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Second Division Team of the Week",
+      "slot": 575,
+      "address": "0x9cfa74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Player of the Month",
+      "slot": 579,
+      "address": "0x9cfa84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Second Division Player of the Month",
+      "slot": 581,
+      "address": "0x9cfa8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Team of the Week",
+      "slot": 583,
+      "address": "0x9cfa94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Player of the Year",
+      "slot": 592,
+      "address": "0x9cfab8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Young Player of the Year",
+      "slot": 593,
+      "address": "0x9cfabc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish First Division Player of the Year",
+      "slot": 594,
+      "address": "0x9cfac0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish First Division Young Player of the Year",
+      "slot": 595,
+      "address": "0x9cfac4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Kvalifikationsrækken Player of the Year",
+      "slot": 596,
+      "address": "0x9cfac8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Second Division Player of the Year",
+      "slot": 597,
+      "address": "0x9cfacc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Kvalifikationsrækken Young Player of Year",
+      "slot": 598,
+      "address": "0x9cfad0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Second Division Young Player of Year",
+      "slot": 599,
+      "address": "0x9cfad4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Players First Division Player of the Year",
+      "slot": 605,
+      "address": "0x9cfaec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Division Player of the Year",
+      "slot": 606,
+      "address": "0x9cfaf0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Division Goalkeeper of the Year",
+      "slot": 607,
+      "address": "0x9cfaf4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Players Second Division Player of the Year",
+      "slot": 608,
+      "address": "0x9cfaf8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Player of the Year",
+      "slot": 609,
+      "address": "0x9cfafc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Goalkeeper of the Year",
+      "slot": 610,
+      "address": "0x9cfb00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Player of the Year",
+      "slot": 611,
+      "address": "0x9cfb04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Player of the Month",
+      "slot": 612,
+      "address": "0x9cfb08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Player of the Month",
+      "slot": 613,
+      "address": "0x9cfb0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Player of the Year",
+      "slot": 616,
+      "address": "0x9cfb18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Top Goalscorer",
+      "slot": 617,
+      "address": "0x9cfb1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Golden Boot",
+      "slot": 618,
+      "address": "0x9cfb20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Player of the Year",
+      "slot": 619,
+      "address": "0x9cfb24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Top Goalscorer",
+      "slot": 620,
+      "address": "0x9cfb28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Golden Boot",
+      "slot": 621,
+      "address": "0x9cfb2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Defender of the Year",
+      "slot": 633,
+      "address": "0x9cfb5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Midfielder of the Year",
+      "slot": 634,
+      "address": "0x9cfb60"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Attacker of the Year",
+      "slot": 635,
+      "address": "0x9cfb64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Team of the Week",
+      "slot": 636,
+      "address": "0x9cfb68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Most Man of the Match",
+      "slot": 638,
+      "address": "0x9cfb70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Top Goalscorer",
+      "slot": 639,
+      "address": "0x9cfb74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Player of the Year",
+      "slot": 640,
+      "address": "0x9cfb78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Goalkeeper of the Year",
+      "slot": 641,
+      "address": "0x9cfb7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Top Goalscorer",
+      "slot": 643,
+      "address": "0x9cfb84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish Premier Division Top Goalscorer",
+      "slot": 645,
+      "address": "0x9cfb8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Goalkeeper of the Year",
+      "slot": 647,
+      "address": "0x9cfb94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Defender of the Year",
+      "slot": 648,
+      "address": "0x9cfb98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Rookie of the Year",
+      "slot": 649,
+      "address": "0x9cfb9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Scoring Champion",
+      "slot": 650,
+      "address": "0x9cfba0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS All-Pro Team",
+      "slot": 651,
+      "address": "0x9cfba4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Player of the Month",
+      "slot": 652,
+      "address": "0x9cfba8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Team of the Year",
+      "slot": 653,
+      "address": "0x9cfbac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Young Player of Month",
+      "slot": 658,
+      "address": "0x9cfbc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Manager of the Year",
+      "slot": 663,
+      "address": "0x9cfbd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Manager of the Month",
+      "slot": 664,
+      "address": "0x9cfbd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Second Division Manager of the Month",
+      "slot": 668,
+      "address": "0x9cfbe8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Manager of the Year",
+      "slot": 672,
+      "address": "0x9cfbf8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Manager of the Year",
+      "slot": 673,
+      "address": "0x9cfbfc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Manager of the Year",
+      "slot": 679,
+      "address": "0x9cfc14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Manager of the Month",
+      "slot": 680,
+      "address": "0x9cfc18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Second Division Manager of the Year",
+      "slot": 683,
+      "address": "0x9cfc24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Manager of the Year",
+      "slot": 689,
+      "address": "0x9cfc3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Argentinian Premier Division Team of the Week",
+      "slot": 691,
+      "address": "0x9cfc44"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Argentinian Second Division Team of the Week",
+      "slot": 692,
+      "address": "0x9cfc48"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 1 Team of the Year",
+      "slot": 697,
+      "address": "0x9cfc5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Goalkeeper of the Year",
+      "slot": 700,
+      "address": "0x9cfc68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Sweeper of the Year",
+      "slot": 701,
+      "address": "0x9cfc6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Defender of the Year",
+      "slot": 702,
+      "address": "0x9cfc70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Midfielder of the Year",
+      "slot": 703,
+      "address": "0x9cfc74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Striker of the Year",
+      "slot": 704,
+      "address": "0x9cfc78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Top Goalscorer",
+      "slot": 705,
+      "address": "0x9cfc7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Manager of the Month",
+      "slot": 707,
+      "address": "0x9cfc84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Players Conference Select",
+      "slot": 708,
+      "address": "0x9cfc88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Manager of the Year",
+      "slot": 709,
+      "address": "0x9cfc8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Player of the Month",
+      "slot": 710,
+      "address": "0x9cfc90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Team of the Week",
+      "slot": 711,
+      "address": "0x9cfc94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Young Player of the Month",
+      "slot": 712,
+      "address": "0x9cfc98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Team of the Year",
+      "slot": 713,
+      "address": "0x9cfc9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Team of the Year",
+      "slot": 714,
+      "address": "0x9cfca0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Team of the Week",
+      "slot": 715,
+      "address": "0x9cfca4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Team of the Week",
+      "slot": 716,
+      "address": "0x9cfca8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 1 Team of the Week",
+      "slot": 717,
+      "address": "0x9cfcac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 2 Team of the Week",
+      "slot": 718,
+      "address": "0x9cfcb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish Premier Division Team of the Week",
+      "slot": 719,
+      "address": "0x9cfcb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish First Division North Team of the Week",
+      "slot": 720,
+      "address": "0x9cfcb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Team of the Week",
+      "slot": 721,
+      "address": "0x9cfcbc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Team of the Week",
+      "slot": 722,
+      "address": "0x9cfcc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Team of the Week",
+      "slot": 727,
+      "address": "0x9cfcd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Team of the Week",
+      "slot": 728,
+      "address": "0x9cfcd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Team of the Week",
+      "slot": 729,
+      "address": "0x9cfcdc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Team of the Week",
+      "slot": 730,
+      "address": "0x9cfce0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Team of the Week",
+      "slot": 731,
+      "address": "0x9cfce4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Team of the Week",
+      "slot": 732,
+      "address": "0x9cfce8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Team of the Week",
+      "slot": 733,
+      "address": "0x9cfcec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Player of the Year",
+      "slot": 738,
+      "address": "0x9cfd00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Most Man of the Match",
+      "slot": 739,
+      "address": "0x9cfd04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Top Goalscorer",
+      "slot": 740,
+      "address": "0x9cfd08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Top Goalscorer",
+      "slot": 741,
+      "address": "0x9cfd0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 2 Team of the Year",
+      "slot": 752,
+      "address": "0x9cfd38"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Goalkeeper of the Year",
+      "slot": 753,
+      "address": "0x9cfd3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Top Goalscorer",
+      "slot": 754,
+      "address": "0x9cfd40"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Manager of the Month",
+      "slot": 783,
+      "address": "0x9cfdb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Player of the Month",
+      "slot": 784,
+      "address": "0x9cfdb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Manager of the Year",
+      "slot": 787,
+      "address": "0x9cfdc4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Manager of the Year",
+      "slot": 788,
+      "address": "0x9cfdc8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Player of the Year",
+      "slot": 789,
+      "address": "0x9cfdcc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Young Player of the Year",
+      "slot": 790,
+      "address": "0x9cfdd0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Goalkeeper of the Year",
+      "slot": 791,
+      "address": "0x9cfdd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Manager of the Year",
+      "slot": 792,
+      "address": "0x9cfdd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Top Goalscorer",
+      "slot": 793,
+      "address": "0x9cfddc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Player of the Month",
+      "slot": 794,
+      "address": "0x9cfde0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Team of the Year",
+      "slot": 795,
+      "address": "0x9cfde4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Team of the Week",
+      "slot": 796,
+      "address": "0x9cfde8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Top Goalscorer",
+      "slot": 797,
+      "address": "0x9cfdec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Team of the Year",
+      "slot": 798,
+      "address": "0x9cfdf0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Team of the Week",
+      "slot": 799,
+      "address": "0x9cfdf4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Young Player Of The Year",
+      "slot": 801,
+      "address": "0x9cfdfc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Team Of The Week",
+      "slot": 802,
+      "address": "0x9cfe00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Player Of The Year",
+      "slot": 803,
+      "address": "0x9cfe04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Young Player Of The Year",
+      "slot": 804,
+      "address": "0x9cfe08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Team Of The Year",
+      "slot": 805,
+      "address": "0x9cfe0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Team Of The Week",
+      "slot": 806,
+      "address": "0x9cfe10"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Player Of The Year",
+      "slot": 807,
+      "address": "0x9cfe14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Young Player Of The Year",
+      "slot": 808,
+      "address": "0x9cfe18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Team Of The Year",
+      "slot": 809,
+      "address": "0x9cfe1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Manager of the Year",
+      "slot": 810,
+      "address": "0x9cfe20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Manager of the Month",
+      "slot": 811,
+      "address": "0x9cfe24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Manager of the Year",
+      "slot": 812,
+      "address": "0x9cfe28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Manager of the Month",
+      "slot": 813,
+      "address": "0x9cfe2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a player of the year",
+      "slot": 827,
+      "address": "0x9cfe64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a team of the week",
+      "slot": 828,
+      "address": "0x9cfe68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a top goalscorer",
+      "slot": 829,
+      "address": "0x9cfe6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b player of the year",
+      "slot": 830,
+      "address": "0x9cfe70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b team of the week",
+      "slot": 831,
+      "address": "0x9cfe74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b top goalscorer",
+      "slot": 832,
+      "address": "0x9cfe78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl team of the week",
+      "slot": 833,
+      "address": "0x9cfe7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl manager of the month",
+      "slot": 834,
+      "address": "0x9cfe80"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl player of the month",
+      "slot": 835,
+      "address": "0x9cfe84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian young player of the month",
+      "slot": 836,
+      "address": "0x9cfe88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl player of the year",
+      "slot": 837,
+      "address": "0x9cfe8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl young player of the year",
+      "slot": 838,
+      "address": "0x9cfe90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl goalkeeper of the year",
+      "slot": 839,
+      "address": "0x9cfe94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl leading goalscorer",
+      "slot": 840,
+      "address": "0x9cfe98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl manager of the year",
+      "slot": 841,
+      "address": "0x9cfe9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division team of the week",
+      "slot": 844,
+      "address": "0x9cfea8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division player of the year",
+      "slot": 845,
+      "address": "0x9cfeac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division manager of the year",
+      "slot": 846,
+      "address": "0x9cfeb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division top goalscorer",
+      "slot": 847,
+      "address": "0x9cfeb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division team of the week",
+      "slot": 848,
+      "address": "0x9cfeb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division player of the year",
+      "slot": 849,
+      "address": "0x9cfebc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division manager of the year",
+      "slot": 850,
+      "address": "0x9cfec0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division top goalscorer",
+      "slot": 851,
+      "address": "0x9cfec4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish premier division team of the week",
+      "slot": 854,
+      "address": "0x9cfed0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish premier division team of the year",
+      "slot": 855,
+      "address": "0x9cfed4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish first division team of the week",
+      "slot": 856,
+      "address": "0x9cfed8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish first division team of the year",
+      "slot": 857,
+      "address": "0x9cfedc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian player of the year",
+      "slot": 858,
+      "address": "0x9cfee0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division team of the week",
+      "slot": 859,
+      "address": "0x9cfee4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division team of the year",
+      "slot": 860,
+      "address": "0x9cfee8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division player of the month",
+      "slot": 861,
+      "address": "0x9cfeec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division team of the week",
+      "slot": 862,
+      "address": "0x9cfef0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division team of the year",
+      "slot": 863,
+      "address": "0x9cfef4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division player of the month",
+      "slot": 864,
+      "address": "0x9cfef8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Personality of the Year",
+      "slot": 865,
+      "address": "0x9cfefc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish player of the year",
+      "slot": 866,
+      "address": "0x9cff00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division team of the week",
+      "slot": 867,
+      "address": "0x9cff04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division player of the year",
+      "slot": 868,
+      "address": "0x9cff08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division young player of the year",
+      "slot": 869,
+      "address": "0x9cff0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division top goalscorer",
+      "slot": 870,
+      "address": "0x9cff10"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division manager of the year",
+      "slot": 871,
+      "address": "0x9cff14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division manager of the month",
+      "slot": 872,
+      "address": "0x9cff18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division team of the week",
+      "slot": 873,
+      "address": "0x9cff1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division player of the year",
+      "slot": 874,
+      "address": "0x9cff20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division young player of the year",
+      "slot": 875,
+      "address": "0x9cff24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division top goalscorer",
+      "slot": 876,
+      "address": "0x9cff28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division manager of the year",
+      "slot": 877,
+      "address": "0x9cff2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division manager of the month",
+      "slot": 878,
+      "address": "0x9cff30"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish league golden boot",
+      "slot": 879,
+      "address": "0x9cff34"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish league bronze boot",
+      "slot": 880,
+      "address": "0x9cff38"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh team of the week",
+      "slot": 882,
+      "address": "0x9cff40"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh player of the year",
+      "slot": 883,
+      "address": "0x9cff44"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh young player of the year",
+      "slot": 884,
+      "address": "0x9cff48"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh top goalscorer",
+      "slot": 885,
+      "address": "0x9cff4c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh manager of the year",
+      "slot": 886,
+      "address": "0x9cff50"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh manager of the month",
+      "slot": 887,
+      "address": "0x9cff54"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french first division team of the year",
+      "slot": 888,
+      "address": "0x9cff58"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french second division team of the year",
+      "slot": 889,
+      "address": "0x9cff5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national player of the year",
+      "slot": 890,
+      "address": "0x9cff60"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national goalkeeper of the year",
+      "slot": 891,
+      "address": "0x9cff64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national team of the week",
+      "slot": 892,
+      "address": "0x9cff68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national team of the year",
+      "slot": 893,
+      "address": "0x9cff6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish player of the month",
+      "slot": 894,
+      "address": "0x9cff70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french players national player of the year",
+      "slot": 895,
+      "address": "0x9cff74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish first division player of the month",
+      "slot": 897,
+      "address": "0x9cff7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish premier division manager of the month",
+      "slot": 898,
+      "address": "0x9cff80"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish first division manager of the month",
+      "slot": 899,
+      "address": "0x9cff84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Player of the Year",
+      "slot": 900,
+      "address": "0x9cff88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Team of the Week",
+      "slot": 901,
+      "address": "0x9cff8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Team of the Year",
+      "slot": 902,
+      "address": "0x9cff90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Top Goalscorer",
+      "slot": 903,
+      "address": "0x9cff94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Young Player of the Year",
+      "slot": 904,
+      "address": "0x9cff98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Player of the Year",
+      "slot": 905,
+      "address": "0x9cff9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Team of the Week",
+      "slot": 906,
+      "address": "0x9cffa0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Team of the Year",
+      "slot": 907,
+      "address": "0x9cffa4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Top Goalscorer",
+      "slot": 908,
+      "address": "0x9cffa8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Young Player of the Year",
+      "slot": 909,
+      "address": "0x9cffac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Player of the Year",
+      "slot": 910,
+      "address": "0x9cffb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Team of the Week",
+      "slot": 911,
+      "address": "0x9cffb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Team of the Year",
+      "slot": 912,
+      "address": "0x9cffb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Top Goalscorer",
+      "slot": 913,
+      "address": "0x9cffbc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Young Player of the Year",
+      "slot": 914,
+      "address": "0x9cffc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Best 11 Of The Year",
+      "slot": 963,
+      "address": "0x9d0084"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Goalkeeper Of The Month",
+      "slot": 964,
+      "address": "0x9d0088"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Manager Of The Year",
+      "slot": 965,
+      "address": "0x9d008c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Most Assisted Player Of The Year",
+      "slot": 966,
+      "address": "0x9d0090"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Player Of The Month",
+      "slot": 967,
+      "address": "0x9d0094"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Player Of The Year",
+      "slot": 968,
+      "address": "0x9d0098"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Top Goal Scorer Of The Year",
+      "slot": 969,
+      "address": "0x9d009c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Young Player Of The Year",
+      "slot": 970,
+      "address": "0x9d00a0"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Alavés",
+      "slot": 1003,
+      "address": "0x9d0124"
+    },
+    {
+      "kind": "club",
+      "name": "Atlético de Madrid",
+      "slot": 1005,
+      "address": "0x9d012c"
+    },
+    {
+      "kind": "club",
+      "name": "Atlético de Madrid B",
+      "slot": 1006,
+      "address": "0x9d0130"
+    },
+    {
+      "kind": "club",
+      "name": "Real Valladolid",
+      "slot": 1010,
+      "address": "0x9d0140"
+    },
+    {
+      "kind": "club",
+      "name": "Real Valladolid B",
+      "slot": 1011,
+      "address": "0x9d0144"
+    },
+    {
+      "kind": "club",
+      "name": "Málaga C.F.",
+      "slot": 1012,
+      "address": "0x9d0148"
+    },
+    {
+      "kind": "club",
+      "name": "Málaga C.F. B",
+      "slot": 1013,
+      "address": "0x9d014c"
+    },
+    {
+      "kind": "club",
+      "name": "Real Club Celta de Vigo",
+      "slot": 1016,
+      "address": "0x9d0158"
+    },
+    {
+      "kind": "club",
+      "name": "Real Club Celta de Vigo B",
+      "slot": 1017,
+      "address": "0x9d015c"
+    },
+    {
+      "kind": "club",
+      "name": "Deportivo de La Coruña",
+      "slot": 1018,
+      "address": "0x9d0160"
+    },
+    {
+      "kind": "club",
+      "name": "Deportivo de La Coruña B",
+      "slot": 1019,
+      "address": "0x9d0164"
+    },
+    {
+      "kind": "club",
+      "name": "R.C.D. Espanyol",
+      "slot": 1020,
+      "address": "0x9d0168"
+    },
+    {
+      "kind": "club",
+      "name": "R.C.D. Espanyol B",
+      "slot": 1021,
+      "address": "0x9d016c"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Logroñés B",
+      "slot": 1023,
+      "address": "0x9d0174"
+    },
+    {
+      "kind": "club",
+      "name": "Club Atlético Osasuna",
+      "slot": 1026,
+      "address": "0x9d0180"
+    },
+    {
+      "kind": "club",
+      "name": "Club Atlético Osasuna B",
+      "slot": 1027,
+      "address": "0x9d0184"
+    },
+    {
+      "kind": "club",
+      "name": "Sevilla C.F.",
+      "slot": 1032,
+      "address": "0x9d0198"
+    },
+    {
+      "kind": "club",
+      "name": "Sevilla C.F. B",
+      "slot": 1033,
+      "address": "0x9d019c"
+    },
+    {
+      "kind": "club",
+      "name": "Bayer 04 Leverkusen U21",
+      "slot": 1259,
+      "address": "0xb63ca0"
+    },
+    {
+      "kind": "club",
+      "name": "TSV 1860 München Amateure",
+      "slot": 1270,
+      "address": "0xb63ccc"
+    },
+    {
+      "kind": "club",
+      "name": "Tennis Borussia Berlin II",
+      "slot": 1265,
+      "address": "0xb63cb8"
+    },
+    {
+      "kind": "club",
+      "name": "FC Hansa Rostock (A)",
+      "slot": 1102,
+      "address": "0x9d02b0"
+    },
+    {
+      "kind": "club",
+      "name": "Sport Lisboa e Benfica B",
+      "slot": 1108,
+      "address": "0x9d02c8"
+    },
+    {
+      "kind": "club",
+      "name": "Sporting Clube de Braga B",
+      "slot": 1110,
+      "address": "0x9d02d0"
+    },
+    {
+      "kind": "club",
+      "name": "Clube Sport Marítimo B",
+      "slot": 1112,
+      "address": "0x9d02d8"
+    },
+    {
+      "kind": "club",
+      "name": "Futebol Clube do Porto B",
+      "slot": 1114,
+      "address": "0x9d02e0"
+    },
+    {
+      "kind": "club",
+      "name": "Amurrio C.F.",
+      "slot": 1116,
+      "address": "0x9d02e8"
+    },
+    {
+      "kind": "club",
+      "name": "Barakaldo C.F.",
+      "slot": 1118,
+      "address": "0x9d02f0"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Beasaín",
+      "slot": 1119,
+      "address": "0x9d02f4"
+    },
+    {
+      "kind": "club",
+      "name": "Gernika Club",
+      "slot": 1121,
+      "address": "0x9d02fc"
+    },
+    {
+      "kind": "club",
+      "name": "Elgoibar C.D.",
+      "slot": 1123,
+      "address": "0x9d0308"
+    },
+    {
+      "kind": "club",
+      "name": "Arenas Getxo Bilbao",
+      "slot": 1128,
+      "address": "0x9d031c"
+    },
+    {
+      "kind": "club",
+      "name": "Aurrerá Ondarroa C.D.",
+      "slot": 1129,
+      "address": "0x9d0320"
+    },
+    {
+      "kind": "club",
+      "name": "Baskonia C.D.",
+      "slot": 1130,
+      "address": "0x9d0324"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Éibar B",
+      "slot": 1131,
+      "address": "0x9d0328"
+    },
+    {
+      "kind": "club",
+      "name": "Santurtzi C.D.",
+      "slot": 1133,
+      "address": "0x9d0330"
+    },
+    {
+      "kind": "club",
+      "name": "Sestao River Club",
+      "slot": 1134,
+      "address": "0x9d0334"
+    },
+    {
+      "kind": "club",
+      "name": "Paraná Clube",
+      "slot": 1150,
+      "address": "0x9d0378"
+    },
+    {
+      "kind": "club",
+      "name": "Chicago Fire",
+      "slot": 1151,
+      "address": "0x9d037c"
+    },
+    {
+      "kind": "club",
+      "name": "Miami Fusion FC",
+      "slot": 1152,
+      "address": "0x9d0380"
+    },
+    {
+      "kind": "club",
+      "name": "Washington DC United",
+      "slot": 1153,
+      "address": "0x9d0384"
+    },
+    {
+      "kind": "club",
+      "name": "Tampa Bay Mutiny",
+      "slot": 1154,
+      "address": "0x9d0388"
+    },
+    {
+      "kind": "club",
+      "name": "New England Revolution",
+      "slot": 1156,
+      "address": "0x9d0390"
+    },
+    {
+      "kind": "club",
+      "name": "NYNJ Metrostars",
+      "slot": 1157,
+      "address": "0x9d0394"
+    },
+    {
+      "kind": "club",
+      "name": "Los Angeles Galaxy",
+      "slot": 1158,
+      "address": "0x9d0398"
+    },
+    {
+      "kind": "club",
+      "name": "Kansas City Wizards",
+      "slot": 1159,
+      "address": "0x9d039c"
+    },
+    {
+      "kind": "club",
+      "name": "Dallas Burn",
+      "slot": 1160,
+      "address": "0x9d03a0"
+    },
+    {
+      "kind": "club",
+      "name": "Columbus Crew",
+      "slot": 1161,
+      "address": "0x9d03a4"
+    },
+    {
+      "kind": "club",
+      "name": "Colorado Rapids",
+      "slot": 1162,
+      "address": "0x9d03a8"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Leganés B",
+      "slot": 1168,
+      "address": "0x9d03c0"
+    },
+    {
+      "kind": "club",
+      "name": "Extremadura C.F.",
+      "slot": 1174,
+      "address": "0x9d03d8"
+    },
+    {
+      "kind": "club",
+      "name": "Extremadura C.F. B",
+      "slot": 1175,
+      "address": "0x9d03dc"
+    },
+    {
+      "kind": "club",
+      "name": "Racing Club de Santander",
+      "slot": 1176,
+      "address": "0x9d03e0"
+    },
+    {
+      "kind": "club",
+      "name": "Racing Club de Santander B",
+      "slot": 1177,
+      "address": "0x9d03e4"
+    },
+    {
+      "kind": "club",
+      "name": "Rayo Vallecano de Madrid",
+      "slot": 1178,
+      "address": "0x9d03e8"
+    },
+    {
+      "kind": "club",
+      "name": "Rayo Vallecano de Madrid B",
+      "slot": 1179,
+      "address": "0x9d03ec"
+    },
+    {
+      "kind": "club",
+      "name": "Real Zaragoza",
+      "slot": 1184,
+      "address": "0x9d0400"
+    },
+    {
+      "kind": "club",
+      "name": "Real Zaragoza B",
+      "slot": 1185,
+      "address": "0x9d0404"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Compostela B",
+      "slot": 1187,
+      "address": "0x9d040c"
+    },
+    {
+      "kind": "club",
+      "name": "Sporting Clube De Portugal B",
+      "slot": 1201,
+      "address": "0x9d0444"
+    },
+    {
+      "kind": "club",
+      "name": "FC Energie Cottbus",
+      "slot": 1204,
+      "address": "0x9d0450"
+    },
+    {
+      "kind": "club",
+      "name": "FC Energie Cottbus II",
+      "slot": 1205,
+      "address": "0x9d0454"
+    },
+    {
+      "kind": "club",
+      "name": "1.FC Köln U23",
+      "slot": 1211,
+      "address": "0x9d046c"
+    },
+    {
+      "kind": "club",
+      "name": "SpVgg Unterhaching II",
+      "slot": 1225,
+      "address": "0x9d04a4"
+    },
+    {
+      "kind": "club",
+      "name": "VfB Leipzig II",
+      "slot": 1227,
+      "address": "0x9d04ac"
+    },
+    {
+      "kind": "club",
+      "name": "VfL Wolfsburg Amateure",
+      "slot": 1229,
+      "address": "0x9d04b4"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Logroñés B",
+      "slot": 1235,
+      "address": "0x9d04cc"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Ourense",
+      "slot": 1236,
+      "address": "0x9d04d0"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Ourense B",
+      "slot": 1237,
+      "address": "0x9d04d4"
+    },
+    {
+      "kind": "club",
+      "name": "Levante U.D. B",
+      "slot": 1245,
+      "address": "0x9d04f4"
+    },
+    {
+      "kind": "club",
+      "name": "Real Unión de Irún",
+      "slot": 1246,
+      "address": "0x9d04f8"
+    },
+    {
+      "kind": "club",
+      "name": "Real Unión de Irún B",
+      "slot": 1247,
+      "address": "0x9d04fc"
+    },
+    {
+      "kind": "club",
+      "name": "Recreativo de Huelva",
+      "slot": 1248,
+      "address": "0x9d0500"
+    },
+    {
+      "kind": "club",
+      "name": "Recreativo de Huelva B",
+      "slot": 1249,
+      "address": "0x9d0504"
+    },
+    {
+      "kind": "club",
+      "name": "sg hoechst ii",
+      "slot": 1253,
+      "address": "0x9d0514"
+    },
+    {
+      "kind": "club",
+      "name": "fsv mainz 05 ii",
+      "slot": 1255,
+      "address": "0x9d051c"
+    }
+  ],
+  "1970-71.zip": [
+    {
+      "kind": "nation",
+      "name": "Commonwealth of Soviet States",
+      "slot": 64,
+      "address": "0x9cf278"
+    },
+    {
+      "kind": "nation",
+      "name": "Myanmar (Burma)",
+      "slot": 154,
+      "address": "0x9cf3e0"
+    },
+    {
+      "kind": "nation",
+      "name": "Yemen",
+      "slot": 232,
+      "address": "0x9cf518"
+    },
+    {
+      "kind": "nation",
+      "name": "American Samoa",
+      "slot": 237,
+      "address": "0x9cf52c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German First Division",
+      "slot": 245,
+      "address": "0x9cf54c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Second Division",
+      "slot": 246,
+      "address": "0x9cf550"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division West/Southwest",
+      "slot": 247,
+      "address": "0x9cf554"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division East",
+      "slot": 248,
+      "address": "0x9cf558"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division North",
+      "slot": 249,
+      "address": "0x9cf55c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division South",
+      "slot": 250,
+      "address": "0x9cf560"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional",
+      "slot": 251,
+      "address": "0x9cf564"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch Premier Division",
+      "slot": 252,
+      "address": "0x9cf568"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch First Division",
+      "slot": 253,
+      "address": "0x9cf56c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Italian Serie C2/A",
+      "slot": 258,
+      "address": "0x9cf580"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Italian Serie C2/B",
+      "slot": 259,
+      "address": "0x9cf584"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Italian Serie C2/C",
+      "slot": 260,
+      "address": "0x9cf588"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Italian Serie D",
+      "slot": 261,
+      "address": "0x9cf58c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "American Major League",
+      "slot": 262,
+      "address": "0x9cf590"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Danish Premier Division",
+      "slot": 269,
+      "address": "0x9cf5ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Premier Division",
+      "slot": 273,
+      "address": "0x9cf5bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French First Division",
+      "slot": 277,
+      "address": "0x9cf5cc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Second Division",
+      "slot": 278,
+      "address": "0x9cf5d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French National",
+      "slot": 279,
+      "address": "0x9cf5d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French CFA - A",
+      "slot": 280,
+      "address": "0x9cf5d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Scottish Premier Division",
+      "slot": 281,
+      "address": "0x9cf5dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Premier Division",
+      "slot": 285,
+      "address": "0x9cf5ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish First Division North",
+      "slot": 286,
+      "address": "0x9cf5f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division South Gotaland",
+      "slot": 287,
+      "address": "0x9cf5f4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division North",
+      "slot": 288,
+      "address": "0x9cf5f8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division East Svealand",
+      "slot": 289,
+      "address": "0x9cf5fc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division East Gotaland",
+      "slot": 290,
+      "address": "0x9cf600"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division West Svealand",
+      "slot": 291,
+      "address": "0x9cf604"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division West Gotaland",
+      "slot": 292,
+      "address": "0x9cf608"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Premier League",
+      "slot": 293,
+      "address": "0x9cf60c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second League",
+      "slot": 294,
+      "address": "0x9cf610"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B North",
+      "slot": 295,
+      "address": "0x9cf614"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B Central",
+      "slot": 296,
+      "address": "0x9cf618"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B South",
+      "slot": 297,
+      "address": "0x9cf61c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Third Division",
+      "slot": 298,
+      "address": "0x9cf620"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish First Division",
+      "slot": 299,
+      "address": "0x9cf624"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division",
+      "slot": 300,
+      "address": "0x9cf628"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B1",
+      "slot": 301,
+      "address": "0x9cf62c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B2",
+      "slot": 302,
+      "address": "0x9cf630"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B3",
+      "slot": 303,
+      "address": "0x9cf634"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B4",
+      "slot": 304,
+      "address": "0x9cf638"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Argentine Premier Division",
+      "slot": 311,
+      "address": "0x9cf654"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Argentine Second Division",
+      "slot": 312,
+      "address": "0x9cf658"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese League 1",
+      "slot": 313,
+      "address": "0x9cf65c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese University League",
+      "slot": 319,
+      "address": "0x9cf674"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German League Cup",
+      "slot": 327,
+      "address": "0x9cf694"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Conference",
+      "slot": 329,
+      "address": "0x9cf69c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Champions Trophy",
+      "slot": 332,
+      "address": "0x9cf6a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Lower Division",
+      "slot": 334,
+      "address": "0x9cf6b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Super Cup",
+      "slot": 335,
+      "address": "0x9cf6b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Premier Division",
+      "slot": 337,
+      "address": "0x9cf6bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 1",
+      "slot": 339,
+      "address": "0x9cf6c4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 2",
+      "slot": 340,
+      "address": "0x9cf6c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 3",
+      "slot": 341,
+      "address": "0x9cf6cc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 4",
+      "slot": 342,
+      "address": "0x9cf6d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 5",
+      "slot": 343,
+      "address": "0x9cf6d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 6",
+      "slot": 344,
+      "address": "0x9cf6d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 7",
+      "slot": 345,
+      "address": "0x9cf6dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 8",
+      "slot": 346,
+      "address": "0x9cf6e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "European Champions Cup",
+      "slot": 348,
+      "address": "0x9cf6e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Cup",
+      "slot": 357,
+      "address": "0x9cf70c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French League Cup",
+      "slot": 358,
+      "address": "0x9cf710"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Cup",
+      "slot": 359,
+      "address": "0x9cf714"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch Cup",
+      "slot": 360,
+      "address": "0x9cf718"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Third Division",
+      "slot": 368,
+      "address": "0x9cf738"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Cup",
+      "slot": 369,
+      "address": "0x9cf73c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Cup",
+      "slot": 370,
+      "address": "0x9cf740"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Super Cup",
+      "slot": 371,
+      "address": "0x9cf744"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Cup",
+      "slot": 372,
+      "address": "0x9cf748"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Vans Trophy",
+      "slot": 376,
+      "address": "0x9cf758"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese League 2",
+      "slot": 380,
+      "address": "0x9cf768"
+    },
+    {
+      "kind": "club_comp",
+      "name": "European Championship Qualifying",
+      "slot": 387,
+      "address": "0x9cf784"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Copa America",
+      "slot": 396,
+      "address": "0x9cf7a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B",
+      "slot": 400,
+      "address": "0x9cf7b8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B North",
+      "slot": 402,
+      "address": "0x9cf7c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division North",
+      "slot": 404,
+      "address": "0x9cf7c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  A",
+      "slot": 407,
+      "address": "0x9cf7d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  B",
+      "slot": 408,
+      "address": "0x9cf7d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  C",
+      "slot": 409,
+      "address": "0x9cf7dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  D",
+      "slot": 410,
+      "address": "0x9cf7e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish First Division North",
+      "slot": 413,
+      "address": "0x9cf7ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish First Division South",
+      "slot": 414,
+      "address": "0x9cf7f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division North",
+      "slot": 417,
+      "address": "0x9cf7fc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division West",
+      "slot": 418,
+      "address": "0x9cf800"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division South",
+      "slot": 419,
+      "address": "0x9cf804"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division East",
+      "slot": 420,
+      "address": "0x9cf808"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Premier Division",
+      "slot": 421,
+      "address": "0x9cf80c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish First Division",
+      "slot": 422,
+      "address": "0x9cf810"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Group A",
+      "slot": 423,
+      "address": "0x9cf814"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Group B",
+      "slot": 424,
+      "address": "0x9cf818"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Senior Challenge Cup",
+      "slot": 434,
+      "address": "0x9cf840"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Super Cup",
+      "slot": 435,
+      "address": "0x9cf844"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Ulster Senior League",
+      "slot": 437,
+      "address": "0x9cf84c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Greek National A Division",
+      "slot": 445,
+      "address": "0x9cf86c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Greek National B Division",
+      "slot": 446,
+      "address": "0x9cf870"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a1 division",
+      "slot": 449,
+      "address": "0x9cf87c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a1 division",
+      "slot": 459,
+      "address": "0x9cf8a4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian second division",
+      "slot": 450,
+      "address": "0x9cf880"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division central",
+      "slot": 451,
+      "address": "0x9cf884"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division north",
+      "slot": 452,
+      "address": "0x9cf888"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division south",
+      "slot": 453,
+      "address": "0x9cf88c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division east",
+      "slot": 454,
+      "address": "0x9cf890"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division west",
+      "slot": 455,
+      "address": "0x9cf894"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian cup",
+      "slot": 456,
+      "address": "0x9cf898"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a2/a division",
+      "slot": 460,
+      "address": "0x9cf8a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a2/b division",
+      "slot": 461,
+      "address": "0x9cf8ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish league premier division",
+      "slot": 462,
+      "address": "0x9cf8b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish league first division",
+      "slot": 463,
+      "address": "0x9cf8b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish charity shield",
+      "slot": 465,
+      "address": "0x9cf8bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "irish cup",
+      "slot": 466,
+      "address": "0x9cf8c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish gold cup",
+      "slot": 467,
+      "address": "0x9cf8c4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish premier division",
+      "slot": 472,
+      "address": "0x9cf8d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category a",
+      "slot": 473,
+      "address": "0x9cf8dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b",
+      "slot": 474,
+      "address": "0x9cf8e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g1",
+      "slot": 475,
+      "address": "0x9cf8e4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g2",
+      "slot": 476,
+      "address": "0x9cf8e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g3",
+      "slot": 477,
+      "address": "0x9cf8ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g4",
+      "slot": 478,
+      "address": "0x9cf8f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g5",
+      "slot": 479,
+      "address": "0x9cf8f4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 1",
+      "slot": 482,
+      "address": "0x9cf900"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 2",
+      "slot": 483,
+      "address": "0x9cf904"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 3",
+      "slot": 484,
+      "address": "0x9cf908"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 4",
+      "slot": 485,
+      "address": "0x9cf90c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 5",
+      "slot": 486,
+      "address": "0x9cf910"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - west",
+      "slot": 487,
+      "address": "0x9cf914"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - central",
+      "slot": 488,
+      "address": "0x9cf918"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - south",
+      "slot": 489,
+      "address": "0x9cf91c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - volga",
+      "slot": 490,
+      "address": "0x9cf920"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - ural",
+      "slot": 491,
+      "address": "0x9cf924"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - east",
+      "slot": 492,
+      "address": "0x9cf928"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian first division",
+      "slot": 493,
+      "address": "0x9cf92c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian premier division",
+      "slot": 494,
+      "address": "0x9cf930"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian cup",
+      "slot": 495,
+      "address": "0x9cf934"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian super cup",
+      "slot": 498,
+      "address": "0x9cf940"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Bahia Lower Division",
+      "slot": 508,
+      "address": "0x9cf968"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Central Lower Division",
+      "slot": 509,
+      "address": "0x9cf96c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Santa Catarina Lower Division",
+      "slot": 510,
+      "address": "0x9cf970"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Pernambuco Lower Division",
+      "slot": 511,
+      "address": "0x9cf974"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian North Lower Division",
+      "slot": 512,
+      "address": "0x9cf978"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Rio de Janeiro Lower Division",
+      "slot": 513,
+      "address": "0x9cf97c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Northeast Lower Division",
+      "slot": 514,
+      "address": "0x9cf980"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Goiás Lower Division",
+      "slot": 515,
+      "address": "0x9cf984"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Minas Gerais Lower Division",
+      "slot": 516,
+      "address": "0x9cf988"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Paraná Lower Division",
+      "slot": 517,
+      "address": "0x9cf98c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Gaúcho Lower Division",
+      "slot": 518,
+      "address": "0x9cf990"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian North State Championship",
+      "slot": 519,
+      "address": "0x9cf994"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Central State Championship",
+      "slot": 520,
+      "address": "0x9cf998"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian São Paulo Lower Division",
+      "slot": 521,
+      "address": "0x9cf99c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Northeast State Championship",
+      "slot": 523,
+      "address": "0x9cf9a4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National Third Division",
+      "slot": 525,
+      "address": "0x9cf9ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Santa Catarina State Championship",
+      "slot": 526,
+      "address": "0x9cf9b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Goiás State Championship",
+      "slot": 527,
+      "address": "0x9cf9b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Champions Cup",
+      "slot": 528,
+      "address": "0x9cf9b8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Pernambuco State Championship",
+      "slot": 529,
+      "address": "0x9cf9bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Bahia State Championship",
+      "slot": 530,
+      "address": "0x9cf9c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Gaúcho State Championship",
+      "slot": 532,
+      "address": "0x9cf9c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Paraná State Championship",
+      "slot": 534,
+      "address": "0x9cf9d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Minas Gerais State Championship",
+      "slot": 535,
+      "address": "0x9cf9d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Rio de Janeiro State Championship",
+      "slot": 537,
+      "address": "0x9cf9dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National Second Division",
+      "slot": 538,
+      "address": "0x9cf9e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian São Paulo State Championship",
+      "slot": 539,
+      "address": "0x9cf9e4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Cup",
+      "slot": 540,
+      "address": "0x9cf9e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National First Division",
+      "slot": 541,
+      "address": "0x9cf9ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Korean League Cup",
+      "slot": 545,
+      "address": "0x9cf9fc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "World Footballer of the Year",
+      "slot": 555,
+      "address": "0x9cfa24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Players Premier Division Select",
+      "slot": 561,
+      "address": "0x9cfa3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Player of the Month",
+      "slot": 565,
+      "address": "0x9cfa4c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Young Player of the Month",
+      "slot": 569,
+      "address": "0x9cfa5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Team of the Week",
+      "slot": 573,
+      "address": "0x9cfa6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Second Division Team of the Week",
+      "slot": 575,
+      "address": "0x9cfa74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Player of the Month",
+      "slot": 579,
+      "address": "0x9cfa84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Second Division Player of the Month",
+      "slot": 581,
+      "address": "0x9cfa8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Team of the Week",
+      "slot": 583,
+      "address": "0x9cfa94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Player of the Year",
+      "slot": 592,
+      "address": "0x9cfab8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Young Player of the Year",
+      "slot": 593,
+      "address": "0x9cfabc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish First Division Player of the Year",
+      "slot": 594,
+      "address": "0x9cfac0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish First Division Young Player of the Year",
+      "slot": 595,
+      "address": "0x9cfac4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Kvalifikationsrækken Player of the Year",
+      "slot": 596,
+      "address": "0x9cfac8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Second Division Player of the Year",
+      "slot": 597,
+      "address": "0x9cfacc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Kvalifikationsrækken Young Player of Year",
+      "slot": 598,
+      "address": "0x9cfad0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Second Division Young Player of Year",
+      "slot": 599,
+      "address": "0x9cfad4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Players First Division Player of the Year",
+      "slot": 605,
+      "address": "0x9cfaec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Division Player of the Year",
+      "slot": 606,
+      "address": "0x9cfaf0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Division Goalkeeper of the Year",
+      "slot": 607,
+      "address": "0x9cfaf4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Players Second Division Player of the Year",
+      "slot": 608,
+      "address": "0x9cfaf8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Player of the Year",
+      "slot": 609,
+      "address": "0x9cfafc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Goalkeeper of the Year",
+      "slot": 610,
+      "address": "0x9cfb00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Player of the Year",
+      "slot": 611,
+      "address": "0x9cfb04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Player of the Month",
+      "slot": 612,
+      "address": "0x9cfb08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Player of the Month",
+      "slot": 613,
+      "address": "0x9cfb0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Player of the Year",
+      "slot": 616,
+      "address": "0x9cfb18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Top Goalscorer",
+      "slot": 617,
+      "address": "0x9cfb1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Golden Boot",
+      "slot": 618,
+      "address": "0x9cfb20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Player of the Year",
+      "slot": 619,
+      "address": "0x9cfb24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Top Goalscorer",
+      "slot": 620,
+      "address": "0x9cfb28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Golden Boot",
+      "slot": 621,
+      "address": "0x9cfb2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Defender of the Year",
+      "slot": 633,
+      "address": "0x9cfb5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Midfielder of the Year",
+      "slot": 634,
+      "address": "0x9cfb60"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Attacker of the Year",
+      "slot": 635,
+      "address": "0x9cfb64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Team of the Week",
+      "slot": 636,
+      "address": "0x9cfb68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Most Man of the Match",
+      "slot": 638,
+      "address": "0x9cfb70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Top Goalscorer",
+      "slot": 639,
+      "address": "0x9cfb74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Player of the Year",
+      "slot": 640,
+      "address": "0x9cfb78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Goalkeeper of the Year",
+      "slot": 641,
+      "address": "0x9cfb7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Top Goalscorer",
+      "slot": 643,
+      "address": "0x9cfb84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish Premier Division Top Goalscorer",
+      "slot": 645,
+      "address": "0x9cfb8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Goalkeeper of the Year",
+      "slot": 647,
+      "address": "0x9cfb94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Defender of the Year",
+      "slot": 648,
+      "address": "0x9cfb98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Rookie of the Year",
+      "slot": 649,
+      "address": "0x9cfb9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Scoring Champion",
+      "slot": 650,
+      "address": "0x9cfba0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS All-Pro Team",
+      "slot": 651,
+      "address": "0x9cfba4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Player of the Month",
+      "slot": 652,
+      "address": "0x9cfba8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Team of the Year",
+      "slot": 653,
+      "address": "0x9cfbac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Young Player of Month",
+      "slot": 658,
+      "address": "0x9cfbc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Manager of the Year",
+      "slot": 663,
+      "address": "0x9cfbd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Manager of the Month",
+      "slot": 664,
+      "address": "0x9cfbd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Second Division Manager of the Month",
+      "slot": 668,
+      "address": "0x9cfbe8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Manager of the Year",
+      "slot": 672,
+      "address": "0x9cfbf8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Manager of the Year",
+      "slot": 673,
+      "address": "0x9cfbfc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Manager of the Year",
+      "slot": 679,
+      "address": "0x9cfc14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Manager of the Month",
+      "slot": 680,
+      "address": "0x9cfc18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Second Division Manager of the Year",
+      "slot": 683,
+      "address": "0x9cfc24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Manager of the Year",
+      "slot": 689,
+      "address": "0x9cfc3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Argentinian Premier Division Team of the Week",
+      "slot": 691,
+      "address": "0x9cfc44"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Argentinian Second Division Team of the Week",
+      "slot": 692,
+      "address": "0x9cfc48"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 1 Team of the Year",
+      "slot": 697,
+      "address": "0x9cfc5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Goalkeeper of the Year",
+      "slot": 700,
+      "address": "0x9cfc68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Sweeper of the Year",
+      "slot": 701,
+      "address": "0x9cfc6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Defender of the Year",
+      "slot": 702,
+      "address": "0x9cfc70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Midfielder of the Year",
+      "slot": 703,
+      "address": "0x9cfc74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Striker of the Year",
+      "slot": 704,
+      "address": "0x9cfc78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Top Goalscorer",
+      "slot": 705,
+      "address": "0x9cfc7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Manager of the Month",
+      "slot": 707,
+      "address": "0x9cfc84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Players Conference Select",
+      "slot": 708,
+      "address": "0x9cfc88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Manager of the Year",
+      "slot": 709,
+      "address": "0x9cfc8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Player of the Month",
+      "slot": 710,
+      "address": "0x9cfc90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Team of the Week",
+      "slot": 711,
+      "address": "0x9cfc94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Young Player of the Month",
+      "slot": 712,
+      "address": "0x9cfc98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Team of the Year",
+      "slot": 713,
+      "address": "0x9cfc9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Team of the Year",
+      "slot": 714,
+      "address": "0x9cfca0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Team of the Week",
+      "slot": 715,
+      "address": "0x9cfca4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Team of the Week",
+      "slot": 716,
+      "address": "0x9cfca8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 1 Team of the Week",
+      "slot": 717,
+      "address": "0x9cfcac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 2 Team of the Week",
+      "slot": 718,
+      "address": "0x9cfcb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish Premier Division Team of the Week",
+      "slot": 719,
+      "address": "0x9cfcb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish First Division North Team of the Week",
+      "slot": 720,
+      "address": "0x9cfcb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Team of the Week",
+      "slot": 721,
+      "address": "0x9cfcbc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Team of the Week",
+      "slot": 722,
+      "address": "0x9cfcc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Team of the Week",
+      "slot": 727,
+      "address": "0x9cfcd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Team of the Week",
+      "slot": 728,
+      "address": "0x9cfcd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Team of the Week",
+      "slot": 729,
+      "address": "0x9cfcdc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Team of the Week",
+      "slot": 730,
+      "address": "0x9cfce0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Team of the Week",
+      "slot": 731,
+      "address": "0x9cfce4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Team of the Week",
+      "slot": 732,
+      "address": "0x9cfce8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Team of the Week",
+      "slot": 733,
+      "address": "0x9cfcec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Player of the Year",
+      "slot": 738,
+      "address": "0x9cfd00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Most Man of the Match",
+      "slot": 739,
+      "address": "0x9cfd04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Top Goalscorer",
+      "slot": 740,
+      "address": "0x9cfd08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Top Goalscorer",
+      "slot": 741,
+      "address": "0x9cfd0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/A Manager of the Year",
+      "slot": 747,
+      "address": "0x9cfd24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/A Player of the Year",
+      "slot": 748,
+      "address": "0x9cfd28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/A Team of the Week",
+      "slot": 749,
+      "address": "0x9cfd2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/B Manager of the Year",
+      "slot": 750,
+      "address": "0x9cfd30"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/B Player of the Year",
+      "slot": 751,
+      "address": "0x9cfd34"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 2 Team of the Year",
+      "slot": 752,
+      "address": "0x9cfd38"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Goalkeeper of the Year",
+      "slot": 753,
+      "address": "0x9cfd3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Top Goalscorer",
+      "slot": 754,
+      "address": "0x9cfd40"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/B Team of the Week",
+      "slot": 755,
+      "address": "0x9cfd44"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/C Manager of the Year",
+      "slot": 756,
+      "address": "0x9cfd48"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/C Player of the Year",
+      "slot": 757,
+      "address": "0x9cfd4c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/C Team of the Week",
+      "slot": 758,
+      "address": "0x9cfd50"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/A Team of the Year",
+      "slot": 773,
+      "address": "0x9cfd8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/B Team of the Year",
+      "slot": 774,
+      "address": "0x9cfd90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/C Team of the Year",
+      "slot": 775,
+      "address": "0x9cfd94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/A Top Goalscorer",
+      "slot": 780,
+      "address": "0x9cfda8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/B Top Goalscorer",
+      "slot": 781,
+      "address": "0x9cfdac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Italian Serie C2/C Top Goalscorer",
+      "slot": 782,
+      "address": "0x9cfdb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Manager of the Month",
+      "slot": 783,
+      "address": "0x9cfdb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Player of the Month",
+      "slot": 784,
+      "address": "0x9cfdb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Manager of the Year",
+      "slot": 787,
+      "address": "0x9cfdc4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Manager of the Year",
+      "slot": 788,
+      "address": "0x9cfdc8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Player of the Year",
+      "slot": 789,
+      "address": "0x9cfdcc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Young Player of the Year",
+      "slot": 790,
+      "address": "0x9cfdd0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Goalkeeper of the Year",
+      "slot": 791,
+      "address": "0x9cfdd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Manager of the Year",
+      "slot": 792,
+      "address": "0x9cfdd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Top Goalscorer",
+      "slot": 793,
+      "address": "0x9cfddc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Player of the Month",
+      "slot": 794,
+      "address": "0x9cfde0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Team of the Year",
+      "slot": 795,
+      "address": "0x9cfde4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Team of the Week",
+      "slot": 796,
+      "address": "0x9cfde8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Top Goalscorer",
+      "slot": 797,
+      "address": "0x9cfdec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Team of the Year",
+      "slot": 798,
+      "address": "0x9cfdf0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Team of the Week",
+      "slot": 799,
+      "address": "0x9cfdf4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Young Player Of The Year",
+      "slot": 801,
+      "address": "0x9cfdfc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Team Of The Week",
+      "slot": 802,
+      "address": "0x9cfe00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Player Of The Year",
+      "slot": 803,
+      "address": "0x9cfe04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Young Player Of The Year",
+      "slot": 804,
+      "address": "0x9cfe08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Team Of The Year",
+      "slot": 805,
+      "address": "0x9cfe0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Team Of The Week",
+      "slot": 806,
+      "address": "0x9cfe10"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Player Of The Year",
+      "slot": 807,
+      "address": "0x9cfe14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Young Player Of The Year",
+      "slot": 808,
+      "address": "0x9cfe18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Team Of The Year",
+      "slot": 809,
+      "address": "0x9cfe1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Manager of the Year",
+      "slot": 810,
+      "address": "0x9cfe20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Manager of the Month",
+      "slot": 811,
+      "address": "0x9cfe24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Manager of the Year",
+      "slot": 812,
+      "address": "0x9cfe28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Manager of the Month",
+      "slot": 813,
+      "address": "0x9cfe2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a player of the year",
+      "slot": 827,
+      "address": "0x9cfe64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a team of the week",
+      "slot": 828,
+      "address": "0x9cfe68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a top goalscorer",
+      "slot": 829,
+      "address": "0x9cfe6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b player of the year",
+      "slot": 830,
+      "address": "0x9cfe70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b team of the week",
+      "slot": 831,
+      "address": "0x9cfe74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b top goalscorer",
+      "slot": 832,
+      "address": "0x9cfe78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl team of the week",
+      "slot": 833,
+      "address": "0x9cfe7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl manager of the month",
+      "slot": 834,
+      "address": "0x9cfe80"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl player of the month",
+      "slot": 835,
+      "address": "0x9cfe84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian young player of the month",
+      "slot": 836,
+      "address": "0x9cfe88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl player of the year",
+      "slot": 837,
+      "address": "0x9cfe8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl young player of the year",
+      "slot": 838,
+      "address": "0x9cfe90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl goalkeeper of the year",
+      "slot": 839,
+      "address": "0x9cfe94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl leading goalscorer",
+      "slot": 840,
+      "address": "0x9cfe98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl manager of the year",
+      "slot": 841,
+      "address": "0x9cfe9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division team of the week",
+      "slot": 844,
+      "address": "0x9cfea8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division player of the year",
+      "slot": 845,
+      "address": "0x9cfeac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division manager of the year",
+      "slot": 846,
+      "address": "0x9cfeb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division top goalscorer",
+      "slot": 847,
+      "address": "0x9cfeb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division team of the week",
+      "slot": 848,
+      "address": "0x9cfeb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division player of the year",
+      "slot": 849,
+      "address": "0x9cfebc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division manager of the year",
+      "slot": 850,
+      "address": "0x9cfec0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division top goalscorer",
+      "slot": 851,
+      "address": "0x9cfec4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish premier division team of the week",
+      "slot": 854,
+      "address": "0x9cfed0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish premier division team of the year",
+      "slot": 855,
+      "address": "0x9cfed4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish first division team of the week",
+      "slot": 856,
+      "address": "0x9cfed8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish first division team of the year",
+      "slot": 857,
+      "address": "0x9cfedc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian player of the year",
+      "slot": 858,
+      "address": "0x9cfee0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division team of the week",
+      "slot": 859,
+      "address": "0x9cfee4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division team of the year",
+      "slot": 860,
+      "address": "0x9cfee8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division player of the month",
+      "slot": 861,
+      "address": "0x9cfeec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division team of the week",
+      "slot": 862,
+      "address": "0x9cfef0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division team of the year",
+      "slot": 863,
+      "address": "0x9cfef4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division player of the month",
+      "slot": 864,
+      "address": "0x9cfef8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Personality of the Year",
+      "slot": 865,
+      "address": "0x9cfefc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish player of the year",
+      "slot": 866,
+      "address": "0x9cff00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division team of the week",
+      "slot": 867,
+      "address": "0x9cff04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division player of the year",
+      "slot": 868,
+      "address": "0x9cff08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division young player of the year",
+      "slot": 869,
+      "address": "0x9cff0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division top goalscorer",
+      "slot": 870,
+      "address": "0x9cff10"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division manager of the year",
+      "slot": 871,
+      "address": "0x9cff14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division manager of the month",
+      "slot": 872,
+      "address": "0x9cff18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division team of the week",
+      "slot": 873,
+      "address": "0x9cff1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division player of the year",
+      "slot": 874,
+      "address": "0x9cff20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division young player of the year",
+      "slot": 875,
+      "address": "0x9cff24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division top goalscorer",
+      "slot": 876,
+      "address": "0x9cff28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division manager of the year",
+      "slot": 877,
+      "address": "0x9cff2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division manager of the month",
+      "slot": 878,
+      "address": "0x9cff30"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish league golden boot",
+      "slot": 879,
+      "address": "0x9cff34"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish league bronze boot",
+      "slot": 880,
+      "address": "0x9cff38"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh team of the week",
+      "slot": 882,
+      "address": "0x9cff40"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh player of the year",
+      "slot": 883,
+      "address": "0x9cff44"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh young player of the year",
+      "slot": 884,
+      "address": "0x9cff48"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh top goalscorer",
+      "slot": 885,
+      "address": "0x9cff4c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh manager of the year",
+      "slot": 886,
+      "address": "0x9cff50"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh manager of the month",
+      "slot": 887,
+      "address": "0x9cff54"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french first division team of the year",
+      "slot": 888,
+      "address": "0x9cff58"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french second division team of the year",
+      "slot": 889,
+      "address": "0x9cff5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national player of the year",
+      "slot": 890,
+      "address": "0x9cff60"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national goalkeeper of the year",
+      "slot": 891,
+      "address": "0x9cff64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national team of the week",
+      "slot": 892,
+      "address": "0x9cff68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national team of the year",
+      "slot": 893,
+      "address": "0x9cff6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish player of the month",
+      "slot": 894,
+      "address": "0x9cff70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french players national player of the year",
+      "slot": 895,
+      "address": "0x9cff74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish first division player of the month",
+      "slot": 897,
+      "address": "0x9cff7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish premier division manager of the month",
+      "slot": 898,
+      "address": "0x9cff80"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish first division manager of the month",
+      "slot": 899,
+      "address": "0x9cff84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Player of the Year",
+      "slot": 900,
+      "address": "0x9cff88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Team of the Week",
+      "slot": 901,
+      "address": "0x9cff8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Team of the Year",
+      "slot": 902,
+      "address": "0x9cff90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Top Goalscorer",
+      "slot": 903,
+      "address": "0x9cff94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Young Player of the Year",
+      "slot": 904,
+      "address": "0x9cff98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Player of the Year",
+      "slot": 905,
+      "address": "0x9cff9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Team of the Week",
+      "slot": 906,
+      "address": "0x9cffa0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Team of the Year",
+      "slot": 907,
+      "address": "0x9cffa4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Top Goalscorer",
+      "slot": 908,
+      "address": "0x9cffa8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Young Player of the Year",
+      "slot": 909,
+      "address": "0x9cffac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Player of the Year",
+      "slot": 910,
+      "address": "0x9cffb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Team of the Week",
+      "slot": 911,
+      "address": "0x9cffb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Team of the Year",
+      "slot": 912,
+      "address": "0x9cffb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Top Goalscorer",
+      "slot": 913,
+      "address": "0x9cffbc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Young Player of the Year",
+      "slot": 914,
+      "address": "0x9cffc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Best 11 Of The Year",
+      "slot": 963,
+      "address": "0x9d0084"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Goalkeeper Of The Month",
+      "slot": 964,
+      "address": "0x9d0088"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Manager Of The Year",
+      "slot": 965,
+      "address": "0x9d008c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Most Assisted Player Of The Year",
+      "slot": 966,
+      "address": "0x9d0090"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Player Of The Month",
+      "slot": 967,
+      "address": "0x9d0094"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Player Of The Year",
+      "slot": 968,
+      "address": "0x9d0098"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Top Goal Scorer Of The Year",
+      "slot": 969,
+      "address": "0x9d009c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Young Player Of The Year",
+      "slot": 970,
+      "address": "0x9d00a0"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Alavés",
+      "slot": 1003,
+      "address": "0x9d0124"
+    },
+    {
+      "kind": "club",
+      "name": "Atlético de Madrid",
+      "slot": 1005,
+      "address": "0x9d012c"
+    },
+    {
+      "kind": "club",
+      "name": "Atlético de Madrid B",
+      "slot": 1006,
+      "address": "0x9d0130"
+    },
+    {
+      "kind": "club",
+      "name": "Real Valladolid",
+      "slot": 1010,
+      "address": "0x9d0140"
+    },
+    {
+      "kind": "club",
+      "name": "Real Valladolid B",
+      "slot": 1011,
+      "address": "0x9d0144"
+    },
+    {
+      "kind": "club",
+      "name": "Málaga C.F.",
+      "slot": 1012,
+      "address": "0x9d0148"
+    },
+    {
+      "kind": "club",
+      "name": "Málaga C.F. B",
+      "slot": 1013,
+      "address": "0x9d014c"
+    },
+    {
+      "kind": "club",
+      "name": "Real Club Celta de Vigo",
+      "slot": 1016,
+      "address": "0x9d0158"
+    },
+    {
+      "kind": "club",
+      "name": "Real Club Celta de Vigo B",
+      "slot": 1017,
+      "address": "0x9d015c"
+    },
+    {
+      "kind": "club",
+      "name": "Deportivo de La Coruña",
+      "slot": 1018,
+      "address": "0x9d0160"
+    },
+    {
+      "kind": "club",
+      "name": "Deportivo de La Coruña B",
+      "slot": 1019,
+      "address": "0x9d0164"
+    },
+    {
+      "kind": "club",
+      "name": "R.C.D. Espanyol",
+      "slot": 1020,
+      "address": "0x9d0168"
+    },
+    {
+      "kind": "club",
+      "name": "R.C.D. Espanyol B",
+      "slot": 1021,
+      "address": "0x9d016c"
+    },
+    {
+      "kind": "club",
+      "name": "Club Atlético Osasuna",
+      "slot": 1026,
+      "address": "0x9d0180"
+    },
+    {
+      "kind": "club",
+      "name": "Club Atlético Osasuna B",
+      "slot": 1027,
+      "address": "0x9d0184"
+    },
+    {
+      "kind": "club",
+      "name": "Sevilla C.F.",
+      "slot": 1032,
+      "address": "0x9d0198"
+    },
+    {
+      "kind": "club",
+      "name": "Sevilla C.F. B",
+      "slot": 1033,
+      "address": "0x9d019c"
+    },
+    {
+      "kind": "club",
+      "name": "Bayer 04 Leverkusen U21",
+      "slot": 1259,
+      "address": "0xb63ca0"
+    },
+    {
+      "kind": "club",
+      "name": "TSV 1860 München Amateure",
+      "slot": 1270,
+      "address": "0xb63ccc"
+    },
+    {
+      "kind": "club",
+      "name": "Tennis Borussia Berlin II",
+      "slot": 1265,
+      "address": "0xb63cb8"
+    },
+    {
+      "kind": "club",
+      "name": "FC Hansa Rostock (A)",
+      "slot": 1102,
+      "address": "0x9d02b0"
+    },
+    {
+      "kind": "club",
+      "name": "Sport Lisboa e Benfica B",
+      "slot": 1108,
+      "address": "0x9d02c8"
+    },
+    {
+      "kind": "club",
+      "name": "Sporting Clube de Braga B",
+      "slot": 1110,
+      "address": "0x9d02d0"
+    },
+    {
+      "kind": "club",
+      "name": "Clube Sport Marítimo B",
+      "slot": 1112,
+      "address": "0x9d02d8"
+    },
+    {
+      "kind": "club",
+      "name": "Futebol Clube do Porto B",
+      "slot": 1114,
+      "address": "0x9d02e0"
+    },
+    {
+      "kind": "club",
+      "name": "Amurrio C.F.",
+      "slot": 1116,
+      "address": "0x9d02e8"
+    },
+    {
+      "kind": "club",
+      "name": "Barakaldo C.F.",
+      "slot": 1118,
+      "address": "0x9d02f0"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Beasaín",
+      "slot": 1119,
+      "address": "0x9d02f4"
+    },
+    {
+      "kind": "club",
+      "name": "Gernika Club",
+      "slot": 1121,
+      "address": "0x9d02fc"
+    },
+    {
+      "kind": "club",
+      "name": "Elgoibar C.D.",
+      "slot": 1123,
+      "address": "0x9d0308"
+    },
+    {
+      "kind": "club",
+      "name": "Arenas Getxo Bilbao",
+      "slot": 1128,
+      "address": "0x9d031c"
+    },
+    {
+      "kind": "club",
+      "name": "Aurrerá Ondarroa C.D.",
+      "slot": 1129,
+      "address": "0x9d0320"
+    },
+    {
+      "kind": "club",
+      "name": "Baskonia C.D.",
+      "slot": 1130,
+      "address": "0x9d0324"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Éibar B",
+      "slot": 1131,
+      "address": "0x9d0328"
+    },
+    {
+      "kind": "club",
+      "name": "Santurtzi C.D.",
+      "slot": 1133,
+      "address": "0x9d0330"
+    },
+    {
+      "kind": "club",
+      "name": "Sestao River Club",
+      "slot": 1134,
+      "address": "0x9d0334"
+    },
+    {
+      "kind": "club",
+      "name": "Paraná Clube",
+      "slot": 1150,
+      "address": "0x9d0378"
+    },
+    {
+      "kind": "club",
+      "name": "Chicago Fire",
+      "slot": 1151,
+      "address": "0x9d037c"
+    },
+    {
+      "kind": "club",
+      "name": "Miami Fusion FC",
+      "slot": 1152,
+      "address": "0x9d0380"
+    },
+    {
+      "kind": "club",
+      "name": "Washington DC United",
+      "slot": 1153,
+      "address": "0x9d0384"
+    },
+    {
+      "kind": "club",
+      "name": "Tampa Bay Mutiny",
+      "slot": 1154,
+      "address": "0x9d0388"
+    },
+    {
+      "kind": "club",
+      "name": "New England Revolution",
+      "slot": 1156,
+      "address": "0x9d0390"
+    },
+    {
+      "kind": "club",
+      "name": "NYNJ Metrostars",
+      "slot": 1157,
+      "address": "0x9d0394"
+    },
+    {
+      "kind": "club",
+      "name": "Los Angeles Galaxy",
+      "slot": 1158,
+      "address": "0x9d0398"
+    },
+    {
+      "kind": "club",
+      "name": "Kansas City Wizards",
+      "slot": 1159,
+      "address": "0x9d039c"
+    },
+    {
+      "kind": "club",
+      "name": "Dallas Burn",
+      "slot": 1160,
+      "address": "0x9d03a0"
+    },
+    {
+      "kind": "club",
+      "name": "Columbus Crew",
+      "slot": 1161,
+      "address": "0x9d03a4"
+    },
+    {
+      "kind": "club",
+      "name": "Colorado Rapids",
+      "slot": 1162,
+      "address": "0x9d03a8"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Leganés B",
+      "slot": 1168,
+      "address": "0x9d03c0"
+    },
+    {
+      "kind": "club",
+      "name": "Extremadura C.F.",
+      "slot": 1174,
+      "address": "0x9d03d8"
+    },
+    {
+      "kind": "club",
+      "name": "Extremadura C.F. B",
+      "slot": 1175,
+      "address": "0x9d03dc"
+    },
+    {
+      "kind": "club",
+      "name": "Racing Club de Santander",
+      "slot": 1176,
+      "address": "0x9d03e0"
+    },
+    {
+      "kind": "club",
+      "name": "Racing Club de Santander B",
+      "slot": 1177,
+      "address": "0x9d03e4"
+    },
+    {
+      "kind": "club",
+      "name": "Rayo Vallecano de Madrid",
+      "slot": 1178,
+      "address": "0x9d03e8"
+    },
+    {
+      "kind": "club",
+      "name": "Rayo Vallecano de Madrid B",
+      "slot": 1179,
+      "address": "0x9d03ec"
+    },
+    {
+      "kind": "club",
+      "name": "Real Zaragoza",
+      "slot": 1184,
+      "address": "0x9d0400"
+    },
+    {
+      "kind": "club",
+      "name": "Real Zaragoza B",
+      "slot": 1185,
+      "address": "0x9d0404"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Compostela B",
+      "slot": 1187,
+      "address": "0x9d040c"
+    },
+    {
+      "kind": "club",
+      "name": "Sporting Clube De Portugal B",
+      "slot": 1201,
+      "address": "0x9d0444"
+    },
+    {
+      "kind": "club",
+      "name": "FC Energie Cottbus",
+      "slot": 1204,
+      "address": "0x9d0450"
+    },
+    {
+      "kind": "club",
+      "name": "FC Energie Cottbus II",
+      "slot": 1205,
+      "address": "0x9d0454"
+    },
+    {
+      "kind": "club",
+      "name": "MSV Duisburg Amateure",
+      "slot": 1207,
+      "address": "0x9d045c"
+    },
+    {
+      "kind": "club",
+      "name": "1.FC Köln U23",
+      "slot": 1211,
+      "address": "0x9d046c"
+    },
+    {
+      "kind": "club",
+      "name": "RW Oberhausen Amateure",
+      "slot": 1217,
+      "address": "0x9d0484"
+    },
+    {
+      "kind": "club",
+      "name": "SSV Ulm 1846 II",
+      "slot": 1223,
+      "address": "0x9d049c"
+    },
+    {
+      "kind": "club",
+      "name": "SpVgg Unterhaching II",
+      "slot": 1225,
+      "address": "0x9d04a4"
+    },
+    {
+      "kind": "club",
+      "name": "VfB Leipzig II",
+      "slot": 1227,
+      "address": "0x9d04ac"
+    },
+    {
+      "kind": "club",
+      "name": "VfL Wolfsburg Amateure",
+      "slot": 1229,
+      "address": "0x9d04b4"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Ourense",
+      "slot": 1236,
+      "address": "0x9d04d0"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Ourense B",
+      "slot": 1237,
+      "address": "0x9d04d4"
+    },
+    {
+      "kind": "club",
+      "name": "Levante U.D. B",
+      "slot": 1245,
+      "address": "0x9d04f4"
+    },
+    {
+      "kind": "club",
+      "name": "Real Unión de Irún",
+      "slot": 1246,
+      "address": "0x9d04f8"
+    },
+    {
+      "kind": "club",
+      "name": "Real Unión de Irún B",
+      "slot": 1247,
+      "address": "0x9d04fc"
+    },
+    {
+      "kind": "club",
+      "name": "Recreativo de Huelva",
+      "slot": 1248,
+      "address": "0x9d0500"
+    },
+    {
+      "kind": "club",
+      "name": "Recreativo de Huelva B",
+      "slot": 1249,
+      "address": "0x9d0504"
+    },
+    {
+      "kind": "club",
+      "name": "sg hoechst ii",
+      "slot": 1253,
+      "address": "0x9d0514"
+    },
+    {
+      "kind": "club",
+      "name": "fsv mainz 05 ii",
+      "slot": 1255,
+      "address": "0x9d051c"
+    }
+  ],
+  "1984-85.zip": [
+    {
+      "kind": "nation",
+      "name": "Commonwealth of Soviet States",
+      "slot": 64,
+      "address": "0x9cf278"
+    },
+    {
+      "kind": "nation",
+      "name": "Myanmar (Burma)",
+      "slot": 154,
+      "address": "0x9cf3e0"
+    },
+    {
+      "kind": "nation",
+      "name": "Yemen",
+      "slot": 232,
+      "address": "0x9cf518"
+    },
+    {
+      "kind": "nation",
+      "name": "American Samoa",
+      "slot": 237,
+      "address": "0x9cf52c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German First Division",
+      "slot": 245,
+      "address": "0x9cf54c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Second Division",
+      "slot": 246,
+      "address": "0x9cf550"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division West/Southwest",
+      "slot": 247,
+      "address": "0x9cf554"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division East",
+      "slot": 248,
+      "address": "0x9cf558"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division North",
+      "slot": 249,
+      "address": "0x9cf55c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional Division South",
+      "slot": 250,
+      "address": "0x9cf560"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Regional",
+      "slot": 251,
+      "address": "0x9cf564"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch Premier Division",
+      "slot": 252,
+      "address": "0x9cf568"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch First Division",
+      "slot": 253,
+      "address": "0x9cf56c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Italian Serie D",
+      "slot": 261,
+      "address": "0x9cf58c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "American Major League",
+      "slot": 262,
+      "address": "0x9cf590"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Danish Premier Division",
+      "slot": 269,
+      "address": "0x9cf5ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Premier Division",
+      "slot": 273,
+      "address": "0x9cf5bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French First Division",
+      "slot": 277,
+      "address": "0x9cf5cc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Second Division",
+      "slot": 278,
+      "address": "0x9cf5d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French National",
+      "slot": 279,
+      "address": "0x9cf5d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French CFA - A",
+      "slot": 280,
+      "address": "0x9cf5d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Scottish Premier Division",
+      "slot": 281,
+      "address": "0x9cf5dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Premier Division",
+      "slot": 285,
+      "address": "0x9cf5ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish First Division North",
+      "slot": 286,
+      "address": "0x9cf5f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division South Gotaland",
+      "slot": 287,
+      "address": "0x9cf5f4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division North",
+      "slot": 288,
+      "address": "0x9cf5f8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division East Svealand",
+      "slot": 289,
+      "address": "0x9cf5fc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division East Gotaland",
+      "slot": 290,
+      "address": "0x9cf600"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division West Svealand",
+      "slot": 291,
+      "address": "0x9cf604"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division West Gotaland",
+      "slot": 292,
+      "address": "0x9cf608"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Premier League",
+      "slot": 293,
+      "address": "0x9cf60c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second League",
+      "slot": 294,
+      "address": "0x9cf610"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B North",
+      "slot": 295,
+      "address": "0x9cf614"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B Central",
+      "slot": 296,
+      "address": "0x9cf618"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B South",
+      "slot": 297,
+      "address": "0x9cf61c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Third Division",
+      "slot": 298,
+      "address": "0x9cf620"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish First Division",
+      "slot": 299,
+      "address": "0x9cf624"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division",
+      "slot": 300,
+      "address": "0x9cf628"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B1",
+      "slot": 301,
+      "address": "0x9cf62c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B2",
+      "slot": 302,
+      "address": "0x9cf630"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B3",
+      "slot": 303,
+      "address": "0x9cf634"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B4",
+      "slot": 304,
+      "address": "0x9cf638"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Argentine Premier Division",
+      "slot": 311,
+      "address": "0x9cf654"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Argentine Second Division",
+      "slot": 312,
+      "address": "0x9cf658"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese League 1",
+      "slot": 313,
+      "address": "0x9cf65c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese University League",
+      "slot": 319,
+      "address": "0x9cf674"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German League Cup",
+      "slot": 327,
+      "address": "0x9cf694"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Conference",
+      "slot": 329,
+      "address": "0x9cf69c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Champions Trophy",
+      "slot": 332,
+      "address": "0x9cf6a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Lower Division",
+      "slot": 334,
+      "address": "0x9cf6b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Super Cup",
+      "slot": 335,
+      "address": "0x9cf6b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Premier Division",
+      "slot": 337,
+      "address": "0x9cf6bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 1",
+      "slot": 339,
+      "address": "0x9cf6c4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 2",
+      "slot": 340,
+      "address": "0x9cf6c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 3",
+      "slot": 341,
+      "address": "0x9cf6cc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 4",
+      "slot": 342,
+      "address": "0x9cf6d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 5",
+      "slot": 343,
+      "address": "0x9cf6d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 6",
+      "slot": 344,
+      "address": "0x9cf6d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 7",
+      "slot": 345,
+      "address": "0x9cf6dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Second Division Group 8",
+      "slot": 346,
+      "address": "0x9cf6e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "European Champions Cup",
+      "slot": 348,
+      "address": "0x9cf6e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French Cup",
+      "slot": 357,
+      "address": "0x9cf70c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "French League Cup",
+      "slot": 358,
+      "address": "0x9cf710"
+    },
+    {
+      "kind": "club_comp",
+      "name": "German Cup",
+      "slot": 359,
+      "address": "0x9cf714"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Dutch Cup",
+      "slot": 360,
+      "address": "0x9cf718"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Norwegian Third Division",
+      "slot": 368,
+      "address": "0x9cf738"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Cup",
+      "slot": 369,
+      "address": "0x9cf73c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Cup",
+      "slot": 370,
+      "address": "0x9cf740"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Super Cup",
+      "slot": 371,
+      "address": "0x9cf744"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Cup",
+      "slot": 372,
+      "address": "0x9cf748"
+    },
+    {
+      "kind": "club_comp",
+      "name": "English Vans Trophy",
+      "slot": 376,
+      "address": "0x9cf758"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Japanese League 2",
+      "slot": 380,
+      "address": "0x9cf768"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Copa America",
+      "slot": 396,
+      "address": "0x9cf7a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Spanish Second Division B",
+      "slot": 400,
+      "address": "0x9cf7b8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Portuguese Second Division B North",
+      "slot": 402,
+      "address": "0x9cf7c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Swedish Second Division North",
+      "slot": 404,
+      "address": "0x9cf7c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  A",
+      "slot": 407,
+      "address": "0x9cf7d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  B",
+      "slot": 408,
+      "address": "0x9cf7d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  C",
+      "slot": 409,
+      "address": "0x9cf7dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Belgian Fourth Division  D",
+      "slot": 410,
+      "address": "0x9cf7e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish First Division North",
+      "slot": 413,
+      "address": "0x9cf7ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish First Division South",
+      "slot": 414,
+      "address": "0x9cf7f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division North",
+      "slot": 417,
+      "address": "0x9cf7fc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division West",
+      "slot": 418,
+      "address": "0x9cf800"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division South",
+      "slot": 419,
+      "address": "0x9cf804"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Finnish Second Division East",
+      "slot": 420,
+      "address": "0x9cf808"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Premier Division",
+      "slot": 421,
+      "address": "0x9cf80c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish First Division",
+      "slot": 422,
+      "address": "0x9cf810"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Senior Challenge Cup",
+      "slot": 434,
+      "address": "0x9cf840"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Super Cup",
+      "slot": 435,
+      "address": "0x9cf844"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Irish Ulster Senior League",
+      "slot": 437,
+      "address": "0x9cf84c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Greek National A Division",
+      "slot": 445,
+      "address": "0x9cf86c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Greek National B Division",
+      "slot": 446,
+      "address": "0x9cf870"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a1 division",
+      "slot": 449,
+      "address": "0x9cf87c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a1 division",
+      "slot": 459,
+      "address": "0x9cf8a4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian second division",
+      "slot": 450,
+      "address": "0x9cf880"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division central",
+      "slot": 451,
+      "address": "0x9cf884"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division north",
+      "slot": 452,
+      "address": "0x9cf888"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division south",
+      "slot": 453,
+      "address": "0x9cf88c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division east",
+      "slot": 454,
+      "address": "0x9cf890"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian third division west",
+      "slot": 455,
+      "address": "0x9cf894"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian cup",
+      "slot": 456,
+      "address": "0x9cf898"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a2/a division",
+      "slot": 460,
+      "address": "0x9cf8a8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian a2/b division",
+      "slot": 461,
+      "address": "0x9cf8ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish league premier division",
+      "slot": 462,
+      "address": "0x9cf8b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish league first division",
+      "slot": 463,
+      "address": "0x9cf8b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish charity shield",
+      "slot": 465,
+      "address": "0x9cf8bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "irish cup",
+      "slot": 466,
+      "address": "0x9cf8c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "northern irish gold cup",
+      "slot": 467,
+      "address": "0x9cf8c4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish premier division",
+      "slot": 472,
+      "address": "0x9cf8d8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category a",
+      "slot": 473,
+      "address": "0x9cf8dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b",
+      "slot": 474,
+      "address": "0x9cf8e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g1",
+      "slot": 475,
+      "address": "0x9cf8e4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g2",
+      "slot": 476,
+      "address": "0x9cf8e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g3",
+      "slot": 477,
+      "address": "0x9cf8ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g4",
+      "slot": 478,
+      "address": "0x9cf8f0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division category b g5",
+      "slot": 479,
+      "address": "0x9cf8f4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 1",
+      "slot": 482,
+      "address": "0x9cf900"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 2",
+      "slot": 483,
+      "address": "0x9cf904"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 3",
+      "slot": 484,
+      "address": "0x9cf908"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 4",
+      "slot": 485,
+      "address": "0x9cf90c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "turkish 2. division group 5",
+      "slot": 486,
+      "address": "0x9cf910"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - west",
+      "slot": 487,
+      "address": "0x9cf914"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - central",
+      "slot": 488,
+      "address": "0x9cf918"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - south",
+      "slot": 489,
+      "address": "0x9cf91c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - volga",
+      "slot": 490,
+      "address": "0x9cf920"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - ural",
+      "slot": 491,
+      "address": "0x9cf924"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian second division - east",
+      "slot": 492,
+      "address": "0x9cf928"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian first division",
+      "slot": 493,
+      "address": "0x9cf92c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian premier division",
+      "slot": 494,
+      "address": "0x9cf930"
+    },
+    {
+      "kind": "club_comp",
+      "name": "russian cup",
+      "slot": 495,
+      "address": "0x9cf934"
+    },
+    {
+      "kind": "club_comp",
+      "name": "croatian super cup",
+      "slot": 498,
+      "address": "0x9cf940"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Bahia Lower Division",
+      "slot": 508,
+      "address": "0x9cf968"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Central Lower Division",
+      "slot": 509,
+      "address": "0x9cf96c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Santa Catarina Lower Division",
+      "slot": 510,
+      "address": "0x9cf970"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Pernambuco Lower Division",
+      "slot": 511,
+      "address": "0x9cf974"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian North Lower Division",
+      "slot": 512,
+      "address": "0x9cf978"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Rio de Janeiro Lower Division",
+      "slot": 513,
+      "address": "0x9cf97c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Northeast Lower Division",
+      "slot": 514,
+      "address": "0x9cf980"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Goiás Lower Division",
+      "slot": 515,
+      "address": "0x9cf984"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Minas Gerais Lower Division",
+      "slot": 516,
+      "address": "0x9cf988"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Paraná Lower Division",
+      "slot": 517,
+      "address": "0x9cf98c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Gaúcho Lower Division",
+      "slot": 518,
+      "address": "0x9cf990"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian North State Championship",
+      "slot": 519,
+      "address": "0x9cf994"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Central State Championship",
+      "slot": 520,
+      "address": "0x9cf998"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian São Paulo Lower Division",
+      "slot": 521,
+      "address": "0x9cf99c"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Northeast State Championship",
+      "slot": 523,
+      "address": "0x9cf9a4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National Third Division",
+      "slot": 525,
+      "address": "0x9cf9ac"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Santa Catarina State Championship",
+      "slot": 526,
+      "address": "0x9cf9b0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Goiás State Championship",
+      "slot": 527,
+      "address": "0x9cf9b4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Champions Cup",
+      "slot": 528,
+      "address": "0x9cf9b8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Pernambuco State Championship",
+      "slot": 529,
+      "address": "0x9cf9bc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Bahia State Championship",
+      "slot": 530,
+      "address": "0x9cf9c0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Gaúcho State Championship",
+      "slot": 532,
+      "address": "0x9cf9c8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Paraná State Championship",
+      "slot": 534,
+      "address": "0x9cf9d0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Minas Gerais State Championship",
+      "slot": 535,
+      "address": "0x9cf9d4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Rio de Janeiro State Championship",
+      "slot": 537,
+      "address": "0x9cf9dc"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National Second Division",
+      "slot": 538,
+      "address": "0x9cf9e0"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian São Paulo State Championship",
+      "slot": 539,
+      "address": "0x9cf9e4"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian Cup",
+      "slot": 540,
+      "address": "0x9cf9e8"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Brazilian National First Division",
+      "slot": 541,
+      "address": "0x9cf9ec"
+    },
+    {
+      "kind": "club_comp",
+      "name": "Korean League Cup",
+      "slot": 545,
+      "address": "0x9cf9fc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "World Footballer of the Year",
+      "slot": 555,
+      "address": "0x9cfa24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Players Premier Division Select",
+      "slot": 561,
+      "address": "0x9cfa3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Player of the Month",
+      "slot": 565,
+      "address": "0x9cfa4c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Young Player of the Month",
+      "slot": 569,
+      "address": "0x9cfa5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Team of the Week",
+      "slot": 573,
+      "address": "0x9cfa6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Second Division Team of the Week",
+      "slot": 575,
+      "address": "0x9cfa74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Player of the Month",
+      "slot": 579,
+      "address": "0x9cfa84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Second Division Player of the Month",
+      "slot": 581,
+      "address": "0x9cfa8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Team of the Week",
+      "slot": 583,
+      "address": "0x9cfa94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Player of the Year",
+      "slot": 592,
+      "address": "0x9cfab8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Young Player of the Year",
+      "slot": 593,
+      "address": "0x9cfabc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish First Division Player of the Year",
+      "slot": 594,
+      "address": "0x9cfac0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish First Division Young Player of the Year",
+      "slot": 595,
+      "address": "0x9cfac4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Kvalifikationsrækken Player of the Year",
+      "slot": 596,
+      "address": "0x9cfac8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Second Division Player of the Year",
+      "slot": 597,
+      "address": "0x9cfacc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Kvalifikationsrækken Young Player of Year",
+      "slot": 598,
+      "address": "0x9cfad0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Second Division Young Player of Year",
+      "slot": 599,
+      "address": "0x9cfad4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Players First Division Player of the Year",
+      "slot": 605,
+      "address": "0x9cfaec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Division Player of the Year",
+      "slot": 606,
+      "address": "0x9cfaf0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Division Goalkeeper of the Year",
+      "slot": 607,
+      "address": "0x9cfaf4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Players Second Division Player of the Year",
+      "slot": 608,
+      "address": "0x9cfaf8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Player of the Year",
+      "slot": 609,
+      "address": "0x9cfafc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Goalkeeper of the Year",
+      "slot": 610,
+      "address": "0x9cfb00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Player of the Year",
+      "slot": 611,
+      "address": "0x9cfb04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Player of the Month",
+      "slot": 612,
+      "address": "0x9cfb08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Player of the Month",
+      "slot": 613,
+      "address": "0x9cfb0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Player of the Year",
+      "slot": 616,
+      "address": "0x9cfb18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Top Goalscorer",
+      "slot": 617,
+      "address": "0x9cfb1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Golden Boot",
+      "slot": 618,
+      "address": "0x9cfb20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Player of the Year",
+      "slot": 619,
+      "address": "0x9cfb24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Top Goalscorer",
+      "slot": 620,
+      "address": "0x9cfb28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Golden Boot",
+      "slot": 621,
+      "address": "0x9cfb2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Defender of the Year",
+      "slot": 633,
+      "address": "0x9cfb5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Midfielder of the Year",
+      "slot": 634,
+      "address": "0x9cfb60"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Attacker of the Year",
+      "slot": 635,
+      "address": "0x9cfb64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Team of the Week",
+      "slot": 636,
+      "address": "0x9cfb68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Most Man of the Match",
+      "slot": 638,
+      "address": "0x9cfb70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Top Goalscorer",
+      "slot": 639,
+      "address": "0x9cfb74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Player of the Year",
+      "slot": 640,
+      "address": "0x9cfb78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Goalkeeper of the Year",
+      "slot": 641,
+      "address": "0x9cfb7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Top Goalscorer",
+      "slot": 643,
+      "address": "0x9cfb84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish Premier Division Top Goalscorer",
+      "slot": 645,
+      "address": "0x9cfb8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Goalkeeper of the Year",
+      "slot": 647,
+      "address": "0x9cfb94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Defender of the Year",
+      "slot": 648,
+      "address": "0x9cfb98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Rookie of the Year",
+      "slot": 649,
+      "address": "0x9cfb9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Scoring Champion",
+      "slot": 650,
+      "address": "0x9cfba0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS All-Pro Team",
+      "slot": 651,
+      "address": "0x9cfba4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Player of the Month",
+      "slot": 652,
+      "address": "0x9cfba8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Team of the Year",
+      "slot": 653,
+      "address": "0x9cfbac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Young Player of Month",
+      "slot": 658,
+      "address": "0x9cfbc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Manager of the Year",
+      "slot": 663,
+      "address": "0x9cfbd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Premier Division Manager of the Month",
+      "slot": 664,
+      "address": "0x9cfbd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Second Division Manager of the Month",
+      "slot": 668,
+      "address": "0x9cfbe8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Manager of the Year",
+      "slot": 672,
+      "address": "0x9cfbf8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Manager of the Year",
+      "slot": 673,
+      "address": "0x9cfbfc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Manager of the Year",
+      "slot": 679,
+      "address": "0x9cfc14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Premier Division Manager of the Month",
+      "slot": 680,
+      "address": "0x9cfc18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Scottish Second Division Manager of the Year",
+      "slot": 683,
+      "address": "0x9cfc24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "MLS Manager of the Year",
+      "slot": 689,
+      "address": "0x9cfc3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Argentinian Premier Division Team of the Week",
+      "slot": 691,
+      "address": "0x9cfc44"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Argentinian Second Division Team of the Week",
+      "slot": 692,
+      "address": "0x9cfc48"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 1 Team of the Year",
+      "slot": 697,
+      "address": "0x9cfc5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Goalkeeper of the Year",
+      "slot": 700,
+      "address": "0x9cfc68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Sweeper of the Year",
+      "slot": 701,
+      "address": "0x9cfc6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Defender of the Year",
+      "slot": 702,
+      "address": "0x9cfc70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Midfielder of the Year",
+      "slot": 703,
+      "address": "0x9cfc74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Striker of the Year",
+      "slot": 704,
+      "address": "0x9cfc78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Top Goalscorer",
+      "slot": 705,
+      "address": "0x9cfc7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Manager of the Month",
+      "slot": 707,
+      "address": "0x9cfc84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Players Conference Select",
+      "slot": 708,
+      "address": "0x9cfc88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Manager of the Year",
+      "slot": 709,
+      "address": "0x9cfc8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Player of the Month",
+      "slot": 710,
+      "address": "0x9cfc90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Team of the Week",
+      "slot": 711,
+      "address": "0x9cfc94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "English Conference Young Player of the Month",
+      "slot": 712,
+      "address": "0x9cfc98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Team of the Year",
+      "slot": 713,
+      "address": "0x9cfc9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Team of the Year",
+      "slot": 714,
+      "address": "0x9cfca0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Team of the Week",
+      "slot": 715,
+      "address": "0x9cfca4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Team of the Week",
+      "slot": 716,
+      "address": "0x9cfca8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 1 Team of the Week",
+      "slot": 717,
+      "address": "0x9cfcac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 2 Team of the Week",
+      "slot": 718,
+      "address": "0x9cfcb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish Premier Division Team of the Week",
+      "slot": 719,
+      "address": "0x9cfcb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Swedish First Division North Team of the Week",
+      "slot": 720,
+      "address": "0x9cfcb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish First Division Team of the Week",
+      "slot": 721,
+      "address": "0x9cfcbc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Team of the Week",
+      "slot": 722,
+      "address": "0x9cfcc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch Premier Division Team of the Week",
+      "slot": 727,
+      "address": "0x9cfcd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Dutch First Division Team of the Week",
+      "slot": 728,
+      "address": "0x9cfcd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German First Division Team of the Week",
+      "slot": 729,
+      "address": "0x9cfcdc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Team of the Week",
+      "slot": 730,
+      "address": "0x9cfce0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French First Team of the Week",
+      "slot": 731,
+      "address": "0x9cfce4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "French Second Division Team of the Week",
+      "slot": 732,
+      "address": "0x9cfce8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Danish Premier Division Team of the Week",
+      "slot": 733,
+      "address": "0x9cfcec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Player of the Year",
+      "slot": 738,
+      "address": "0x9cfd00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Most Man of the Match",
+      "slot": 739,
+      "address": "0x9cfd04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Top Goalscorer",
+      "slot": 740,
+      "address": "0x9cfd08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "German Second Division Top Goalscorer",
+      "slot": 741,
+      "address": "0x9cfd0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Japanese League 2 Team of the Year",
+      "slot": 752,
+      "address": "0x9cfd38"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Goalkeeper of the Year",
+      "slot": 753,
+      "address": "0x9cfd3c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Spanish Second Division Top Goalscorer",
+      "slot": 754,
+      "address": "0x9cfd40"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Manager of the Month",
+      "slot": 783,
+      "address": "0x9cfdb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Norwegian Premier Division Player of the Month",
+      "slot": 784,
+      "address": "0x9cfdb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Premier League Manager of the Year",
+      "slot": 787,
+      "address": "0x9cfdc4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Portuguese Second League Manager of the Year",
+      "slot": 788,
+      "address": "0x9cfdc8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Player of the Year",
+      "slot": 789,
+      "address": "0x9cfdcc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Young Player of the Year",
+      "slot": 790,
+      "address": "0x9cfdd0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Goalkeeper of the Year",
+      "slot": 791,
+      "address": "0x9cfdd4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Manager of the Year",
+      "slot": 792,
+      "address": "0x9cfdd8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Top Goalscorer",
+      "slot": 793,
+      "address": "0x9cfddc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Player of the Month",
+      "slot": 794,
+      "address": "0x9cfde0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Team of the Year",
+      "slot": 795,
+      "address": "0x9cfde4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish Premier Division Team of the Week",
+      "slot": 796,
+      "address": "0x9cfde8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Top Goalscorer",
+      "slot": 797,
+      "address": "0x9cfdec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Team of the Year",
+      "slot": 798,
+      "address": "0x9cfdf0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Finnish First Division Team of the Week",
+      "slot": 799,
+      "address": "0x9cfdf4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Young Player Of The Year",
+      "slot": 801,
+      "address": "0x9cfdfc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Team Of The Week",
+      "slot": 802,
+      "address": "0x9cfe00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Player Of The Year",
+      "slot": 803,
+      "address": "0x9cfe04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Young Player Of The Year",
+      "slot": 804,
+      "address": "0x9cfe08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Team Of The Year",
+      "slot": 805,
+      "address": "0x9cfe0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Team Of The Week",
+      "slot": 806,
+      "address": "0x9cfe10"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Player Of The Year",
+      "slot": 807,
+      "address": "0x9cfe14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Young Player Of The Year",
+      "slot": 808,
+      "address": "0x9cfe18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Team Of The Year",
+      "slot": 809,
+      "address": "0x9cfe1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Manager of the Year",
+      "slot": 810,
+      "address": "0x9cfe20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Premier Division Manager of the Month",
+      "slot": 811,
+      "address": "0x9cfe24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Manager of the Year",
+      "slot": 812,
+      "address": "0x9cfe28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish First Division Manager of the Month",
+      "slot": 813,
+      "address": "0x9cfe2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a player of the year",
+      "slot": 827,
+      "address": "0x9cfe64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a team of the week",
+      "slot": 828,
+      "address": "0x9cfe68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division a top goalscorer",
+      "slot": 829,
+      "address": "0x9cfe6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b player of the year",
+      "slot": 830,
+      "address": "0x9cfe70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b team of the week",
+      "slot": 831,
+      "address": "0x9cfe74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "croatian second division b top goalscorer",
+      "slot": 832,
+      "address": "0x9cfe78"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl team of the week",
+      "slot": 833,
+      "address": "0x9cfe7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl manager of the month",
+      "slot": 834,
+      "address": "0x9cfe80"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl player of the month",
+      "slot": 835,
+      "address": "0x9cfe84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian young player of the month",
+      "slot": 836,
+      "address": "0x9cfe88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl player of the year",
+      "slot": 837,
+      "address": "0x9cfe8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl young player of the year",
+      "slot": 838,
+      "address": "0x9cfe90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl goalkeeper of the year",
+      "slot": 839,
+      "address": "0x9cfe94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl leading goalscorer",
+      "slot": 840,
+      "address": "0x9cfe98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "australian nsl manager of the year",
+      "slot": 841,
+      "address": "0x9cfe9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division team of the week",
+      "slot": 844,
+      "address": "0x9cfea8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division player of the year",
+      "slot": 845,
+      "address": "0x9cfeac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division manager of the year",
+      "slot": 846,
+      "address": "0x9cfeb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek premier division top goalscorer",
+      "slot": 847,
+      "address": "0x9cfeb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division team of the week",
+      "slot": 848,
+      "address": "0x9cfeb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division player of the year",
+      "slot": 849,
+      "address": "0x9cfebc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division manager of the year",
+      "slot": 850,
+      "address": "0x9cfec0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "greek second division top goalscorer",
+      "slot": 851,
+      "address": "0x9cfec4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish premier division team of the week",
+      "slot": 854,
+      "address": "0x9cfed0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish premier division team of the year",
+      "slot": 855,
+      "address": "0x9cfed4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish first division team of the week",
+      "slot": 856,
+      "address": "0x9cfed8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "turkish first division team of the year",
+      "slot": 857,
+      "address": "0x9cfedc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian player of the year",
+      "slot": 858,
+      "address": "0x9cfee0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division team of the week",
+      "slot": 859,
+      "address": "0x9cfee4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division team of the year",
+      "slot": 860,
+      "address": "0x9cfee8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian premier division player of the month",
+      "slot": 861,
+      "address": "0x9cfeec"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division team of the week",
+      "slot": 862,
+      "address": "0x9cfef0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division team of the year",
+      "slot": 863,
+      "address": "0x9cfef4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "russian first division player of the month",
+      "slot": 864,
+      "address": "0x9cfef8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Irish Personality of the Year",
+      "slot": 865,
+      "address": "0x9cfefc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish player of the year",
+      "slot": 866,
+      "address": "0x9cff00"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division team of the week",
+      "slot": 867,
+      "address": "0x9cff04"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division player of the year",
+      "slot": 868,
+      "address": "0x9cff08"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division young player of the year",
+      "slot": 869,
+      "address": "0x9cff0c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division top goalscorer",
+      "slot": 870,
+      "address": "0x9cff10"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division manager of the year",
+      "slot": 871,
+      "address": "0x9cff14"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish premier division manager of the month",
+      "slot": 872,
+      "address": "0x9cff18"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division team of the week",
+      "slot": 873,
+      "address": "0x9cff1c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division player of the year",
+      "slot": 874,
+      "address": "0x9cff20"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division young player of the year",
+      "slot": 875,
+      "address": "0x9cff24"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division top goalscorer",
+      "slot": 876,
+      "address": "0x9cff28"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division manager of the year",
+      "slot": 877,
+      "address": "0x9cff2c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "n. irish first division manager of the month",
+      "slot": 878,
+      "address": "0x9cff30"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish league golden boot",
+      "slot": 879,
+      "address": "0x9cff34"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish league bronze boot",
+      "slot": 880,
+      "address": "0x9cff38"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh team of the week",
+      "slot": 882,
+      "address": "0x9cff40"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh player of the year",
+      "slot": 883,
+      "address": "0x9cff44"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh young player of the year",
+      "slot": 884,
+      "address": "0x9cff48"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh top goalscorer",
+      "slot": 885,
+      "address": "0x9cff4c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh manager of the year",
+      "slot": 886,
+      "address": "0x9cff50"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "welsh manager of the month",
+      "slot": 887,
+      "address": "0x9cff54"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french first division team of the year",
+      "slot": 888,
+      "address": "0x9cff58"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french second division team of the year",
+      "slot": 889,
+      "address": "0x9cff5c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national player of the year",
+      "slot": 890,
+      "address": "0x9cff60"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national goalkeeper of the year",
+      "slot": 891,
+      "address": "0x9cff64"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national team of the week",
+      "slot": 892,
+      "address": "0x9cff68"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french national team of the year",
+      "slot": 893,
+      "address": "0x9cff6c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "irish player of the month",
+      "slot": 894,
+      "address": "0x9cff70"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "french players national player of the year",
+      "slot": 895,
+      "address": "0x9cff74"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish first division player of the month",
+      "slot": 897,
+      "address": "0x9cff7c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish premier division manager of the month",
+      "slot": 898,
+      "address": "0x9cff80"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "finnish first division manager of the month",
+      "slot": 899,
+      "address": "0x9cff84"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Player of the Year",
+      "slot": 900,
+      "address": "0x9cff88"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Team of the Week",
+      "slot": 901,
+      "address": "0x9cff8c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Team of the Year",
+      "slot": 902,
+      "address": "0x9cff90"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Top Goalscorer",
+      "slot": 903,
+      "address": "0x9cff94"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 1st Division Young Player of the Year",
+      "slot": 904,
+      "address": "0x9cff98"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Player of the Year",
+      "slot": 905,
+      "address": "0x9cff9c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Team of the Week",
+      "slot": 906,
+      "address": "0x9cffa0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Team of the Year",
+      "slot": 907,
+      "address": "0x9cffa4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Top Goalscorer",
+      "slot": 908,
+      "address": "0x9cffa8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 2nd Division Young Player of the Year",
+      "slot": 909,
+      "address": "0x9cffac"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Player of the Year",
+      "slot": 910,
+      "address": "0x9cffb0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Team of the Week",
+      "slot": 911,
+      "address": "0x9cffb4"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Team of the Year",
+      "slot": 912,
+      "address": "0x9cffb8"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Top Goalscorer",
+      "slot": 913,
+      "address": "0x9cffbc"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "Brazilian 3rd Division Young Player of the Year",
+      "slot": 914,
+      "address": "0x9cffc0"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Best 11 Of The Year",
+      "slot": 963,
+      "address": "0x9d0084"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Goalkeeper Of The Month",
+      "slot": 964,
+      "address": "0x9d0088"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Manager Of The Year",
+      "slot": 965,
+      "address": "0x9d008c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Most Assisted Player Of The Year",
+      "slot": 966,
+      "address": "0x9d0090"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Player Of The Month",
+      "slot": 967,
+      "address": "0x9d0094"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Player Of The Year",
+      "slot": 968,
+      "address": "0x9d0098"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Top Goal Scorer Of The Year",
+      "slot": 969,
+      "address": "0x9d009c"
+    },
+    {
+      "kind": "staff_comp",
+      "name": "South Korean Young Player Of The Year",
+      "slot": 970,
+      "address": "0x9d00a0"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Alavés",
+      "slot": 1003,
+      "address": "0x9d0124"
+    },
+    {
+      "kind": "club",
+      "name": "Atlético de Madrid",
+      "slot": 1005,
+      "address": "0x9d012c"
+    },
+    {
+      "kind": "club",
+      "name": "Atlético de Madrid B",
+      "slot": 1006,
+      "address": "0x9d0130"
+    },
+    {
+      "kind": "club",
+      "name": "Real Valladolid",
+      "slot": 1010,
+      "address": "0x9d0140"
+    },
+    {
+      "kind": "club",
+      "name": "Real Valladolid B",
+      "slot": 1011,
+      "address": "0x9d0144"
+    },
+    {
+      "kind": "club",
+      "name": "Málaga C.F.",
+      "slot": 1012,
+      "address": "0x9d0148"
+    },
+    {
+      "kind": "club",
+      "name": "Málaga C.F. B",
+      "slot": 1013,
+      "address": "0x9d014c"
+    },
+    {
+      "kind": "club",
+      "name": "Real Club Celta de Vigo",
+      "slot": 1016,
+      "address": "0x9d0158"
+    },
+    {
+      "kind": "club",
+      "name": "Real Club Celta de Vigo B",
+      "slot": 1017,
+      "address": "0x9d015c"
+    },
+    {
+      "kind": "club",
+      "name": "Deportivo de La Coruña",
+      "slot": 1018,
+      "address": "0x9d0160"
+    },
+    {
+      "kind": "club",
+      "name": "Deportivo de La Coruña B",
+      "slot": 1019,
+      "address": "0x9d0164"
+    },
+    {
+      "kind": "club",
+      "name": "R.C.D. Espanyol",
+      "slot": 1020,
+      "address": "0x9d0168"
+    },
+    {
+      "kind": "club",
+      "name": "R.C.D. Espanyol B",
+      "slot": 1021,
+      "address": "0x9d016c"
+    },
+    {
+      "kind": "club",
+      "name": "Club Atlético Osasuna",
+      "slot": 1026,
+      "address": "0x9d0180"
+    },
+    {
+      "kind": "club",
+      "name": "Club Atlético Osasuna B",
+      "slot": 1027,
+      "address": "0x9d0184"
+    },
+    {
+      "kind": "club",
+      "name": "Sevilla C.F.",
+      "slot": 1032,
+      "address": "0x9d0198"
+    },
+    {
+      "kind": "club",
+      "name": "Sevilla C.F. B",
+      "slot": 1033,
+      "address": "0x9d019c"
+    },
+    {
+      "kind": "club",
+      "name": "Bayer 04 Leverkusen U21",
+      "slot": 1259,
+      "address": "0xb63ca0"
+    },
+    {
+      "kind": "club",
+      "name": "TSV 1860 München Amateure",
+      "slot": 1270,
+      "address": "0xb63ccc"
+    },
+    {
+      "kind": "club",
+      "name": "Tennis Borussia Berlin II",
+      "slot": 1265,
+      "address": "0xb63cb8"
+    },
+    {
+      "kind": "club",
+      "name": "FC Hansa Rostock (A)",
+      "slot": 1102,
+      "address": "0x9d02b0"
+    },
+    {
+      "kind": "club",
+      "name": "Sport Lisboa e Benfica B",
+      "slot": 1108,
+      "address": "0x9d02c8"
+    },
+    {
+      "kind": "club",
+      "name": "Sporting Clube de Braga B",
+      "slot": 1110,
+      "address": "0x9d02d0"
+    },
+    {
+      "kind": "club",
+      "name": "Clube Sport Marítimo B",
+      "slot": 1112,
+      "address": "0x9d02d8"
+    },
+    {
+      "kind": "club",
+      "name": "Futebol Clube do Porto B",
+      "slot": 1114,
+      "address": "0x9d02e0"
+    },
+    {
+      "kind": "club",
+      "name": "Amurrio C.F.",
+      "slot": 1116,
+      "address": "0x9d02e8"
+    },
+    {
+      "kind": "club",
+      "name": "Barakaldo C.F.",
+      "slot": 1118,
+      "address": "0x9d02f0"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Beasaín",
+      "slot": 1119,
+      "address": "0x9d02f4"
+    },
+    {
+      "kind": "club",
+      "name": "Gernika Club",
+      "slot": 1121,
+      "address": "0x9d02fc"
+    },
+    {
+      "kind": "club",
+      "name": "Elgoibar C.D.",
+      "slot": 1123,
+      "address": "0x9d0308"
+    },
+    {
+      "kind": "club",
+      "name": "Arenas Getxo Bilbao",
+      "slot": 1128,
+      "address": "0x9d031c"
+    },
+    {
+      "kind": "club",
+      "name": "Aurrerá Ondarroa C.D.",
+      "slot": 1129,
+      "address": "0x9d0320"
+    },
+    {
+      "kind": "club",
+      "name": "Baskonia C.D.",
+      "slot": 1130,
+      "address": "0x9d0324"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Éibar B",
+      "slot": 1131,
+      "address": "0x9d0328"
+    },
+    {
+      "kind": "club",
+      "name": "Santurtzi C.D.",
+      "slot": 1133,
+      "address": "0x9d0330"
+    },
+    {
+      "kind": "club",
+      "name": "Sestao River Club",
+      "slot": 1134,
+      "address": "0x9d0334"
+    },
+    {
+      "kind": "club",
+      "name": "Paraná Clube",
+      "slot": 1150,
+      "address": "0x9d0378"
+    },
+    {
+      "kind": "club",
+      "name": "Chicago Fire",
+      "slot": 1151,
+      "address": "0x9d037c"
+    },
+    {
+      "kind": "club",
+      "name": "Miami Fusion FC",
+      "slot": 1152,
+      "address": "0x9d0380"
+    },
+    {
+      "kind": "club",
+      "name": "Washington DC United",
+      "slot": 1153,
+      "address": "0x9d0384"
+    },
+    {
+      "kind": "club",
+      "name": "Tampa Bay Mutiny",
+      "slot": 1154,
+      "address": "0x9d0388"
+    },
+    {
+      "kind": "club",
+      "name": "New England Revolution",
+      "slot": 1156,
+      "address": "0x9d0390"
+    },
+    {
+      "kind": "club",
+      "name": "NYNJ Metrostars",
+      "slot": 1157,
+      "address": "0x9d0394"
+    },
+    {
+      "kind": "club",
+      "name": "Los Angeles Galaxy",
+      "slot": 1158,
+      "address": "0x9d0398"
+    },
+    {
+      "kind": "club",
+      "name": "Kansas City Wizards",
+      "slot": 1159,
+      "address": "0x9d039c"
+    },
+    {
+      "kind": "club",
+      "name": "Dallas Burn",
+      "slot": 1160,
+      "address": "0x9d03a0"
+    },
+    {
+      "kind": "club",
+      "name": "Columbus Crew",
+      "slot": 1161,
+      "address": "0x9d03a4"
+    },
+    {
+      "kind": "club",
+      "name": "Colorado Rapids",
+      "slot": 1162,
+      "address": "0x9d03a8"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Leganés B",
+      "slot": 1168,
+      "address": "0x9d03c0"
+    },
+    {
+      "kind": "club",
+      "name": "Extremadura C.F.",
+      "slot": 1174,
+      "address": "0x9d03d8"
+    },
+    {
+      "kind": "club",
+      "name": "Extremadura C.F. B",
+      "slot": 1175,
+      "address": "0x9d03dc"
+    },
+    {
+      "kind": "club",
+      "name": "Racing Club de Santander",
+      "slot": 1176,
+      "address": "0x9d03e0"
+    },
+    {
+      "kind": "club",
+      "name": "Racing Club de Santander B",
+      "slot": 1177,
+      "address": "0x9d03e4"
+    },
+    {
+      "kind": "club",
+      "name": "Rayo Vallecano de Madrid",
+      "slot": 1178,
+      "address": "0x9d03e8"
+    },
+    {
+      "kind": "club",
+      "name": "Rayo Vallecano de Madrid B",
+      "slot": 1179,
+      "address": "0x9d03ec"
+    },
+    {
+      "kind": "club",
+      "name": "Real Zaragoza",
+      "slot": 1184,
+      "address": "0x9d0400"
+    },
+    {
+      "kind": "club",
+      "name": "Real Zaragoza B",
+      "slot": 1185,
+      "address": "0x9d0404"
+    },
+    {
+      "kind": "club",
+      "name": "S.D. Compostela B",
+      "slot": 1187,
+      "address": "0x9d040c"
+    },
+    {
+      "kind": "club",
+      "name": "Sporting Clube De Portugal B",
+      "slot": 1201,
+      "address": "0x9d0444"
+    },
+    {
+      "kind": "club",
+      "name": "FC Energie Cottbus",
+      "slot": 1204,
+      "address": "0x9d0450"
+    },
+    {
+      "kind": "club",
+      "name": "FC Energie Cottbus II",
+      "slot": 1205,
+      "address": "0x9d0454"
+    },
+    {
+      "kind": "club",
+      "name": "MSV Duisburg Amateure",
+      "slot": 1207,
+      "address": "0x9d045c"
+    },
+    {
+      "kind": "club",
+      "name": "1.FC Köln U23",
+      "slot": 1211,
+      "address": "0x9d046c"
+    },
+    {
+      "kind": "club",
+      "name": "RW Oberhausen Amateure",
+      "slot": 1217,
+      "address": "0x9d0484"
+    },
+    {
+      "kind": "club",
+      "name": "SSV Ulm 1846 II",
+      "slot": 1223,
+      "address": "0x9d049c"
+    },
+    {
+      "kind": "club",
+      "name": "SpVgg Unterhaching II",
+      "slot": 1225,
+      "address": "0x9d04a4"
+    },
+    {
+      "kind": "club",
+      "name": "VfB Leipzig II",
+      "slot": 1227,
+      "address": "0x9d04ac"
+    },
+    {
+      "kind": "club",
+      "name": "VfL Wolfsburg Amateure",
+      "slot": 1229,
+      "address": "0x9d04b4"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Ourense",
+      "slot": 1236,
+      "address": "0x9d04d0"
+    },
+    {
+      "kind": "club",
+      "name": "C.D. Ourense B",
+      "slot": 1237,
+      "address": "0x9d04d4"
+    },
+    {
+      "kind": "club",
+      "name": "Levante U.D. B",
+      "slot": 1245,
+      "address": "0x9d04f4"
+    },
+    {
+      "kind": "club",
+      "name": "Real Unión de Irún",
+      "slot": 1246,
+      "address": "0x9d04f8"
+    },
+    {
+      "kind": "club",
+      "name": "Real Unión de Irún B",
+      "slot": 1247,
+      "address": "0x9d04fc"
+    },
+    {
+      "kind": "club",
+      "name": "Recreativo de Huelva",
+      "slot": 1248,
+      "address": "0x9d0500"
+    },
+    {
+      "kind": "club",
+      "name": "Recreativo de Huelva B",
+      "slot": 1249,
+      "address": "0x9d0504"
+    },
+    {
+      "kind": "club",
+      "name": "sg hoechst ii",
+      "slot": 1253,
+      "address": "0x9d0514"
+    },
+    {
+      "kind": "club",
+      "name": "fsv mainz 05 ii",
+      "slot": 1255,
+      "address": "0x9d051c"
+    }
+  ],
+  "1993-94.zip": [],
+  "1998-99.zip": []
+}

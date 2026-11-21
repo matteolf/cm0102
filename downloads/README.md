@@ -1,3 +1,13 @@
+# Aggiornamento Gold 2.15
+
+[Scarica il setup Windows x64 2.15](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.15/downloads/Gold-Update-2.15-Reviewed-Legends-x64-Setup.exe).
+Richiede 2.13 o 2.14. Include Pato all’Internacional e 25 nuove identità Legends
+verificate, senza cambiare i giocatori già presenti.
+[Istruzioni, verifiche e limiti](../docs/release/gold-2.15.md).
+
+Le partenze storiche complete e la nuova scelta anno 1900–2026 restano in
+lavorazione; questo installer non le dichiara disponibili.
+
 # Aggiornamento Gold 2.14
 
 [Apri il setup Windows x64 2.14 su GitHub](https://github.com/matteolf/cm0102/blob/v2.0.14/downloads/Gold-Update-2.14-Start-Season-x64-Setup.exe).

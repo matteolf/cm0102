@@ -1,0 +1,31 @@
+{
+  "version": "2.15",
+  "runtime_version": "2.0.15",
+  "prerequisite": "2.13 or 2.14",
+  "installer": {
+    "file": "downloads/Gold-Update-2.15-Reviewed-Legends-x64-Setup.exe",
+    "bytes": 76882869,
+    "sha256": "9f4345f17774b3a23c5bdcdc7afc4a370cf5b6073d6cde2267387ae1f5e6b868"
+  },
+  "runtime_sha256": "d631c9077e56d56067e27208141c3af0b7aa1016f55d8dad20d53e8a3004e057",
+  "preparer_sha256": "2fe41b7d46421b04dccc4c89c2857b9d2c4a36af8c692f0d42c29dfbc0efcbfc",
+  "generation": "000660d03e8f3284",
+  "ready_players": 395639,
+  "existing_ready_records_byte_identical": 395614,
+  "new_reviewed_legends": 25,
+  "tests": [
+    "5 focused tests passed: import_identity_variants, missing_player_recovery, player_import_prepare, fatal_diagnostic_log, updates_screen",
+    "Native Legends source import with ASan/UBSan passed",
+    "Repository parts SHA256/reassembly passed",
+    "Native bundle installation passed; resulting runtime pack byte-identical to bundled pack",
+    "Windows x64 PE/version/system imports/icon passed",
+    "NSIS extraction hashes match runtime/preparer/catalog/pack/current/branding"
+  ],
+  "limitations": [
+    "Interactive Windows installation not performed",
+    "Historical start-year picker and complete historical world/retirement/staff integration remain unfinished, not included",
+    "1931 unverified Legends candidates remain pending",
+    "January 5 weekday-dispatch crash is not fixed; requires affected pre-crash save"
+  ],
+  "payload": "Runtime, preparer, current catalog/pack and Gold branding; no private saves or logs"
+}

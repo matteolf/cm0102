@@ -189,6 +189,7 @@ def main():
     ap.add_argument("exe")
     ap.add_argument("setup")
     ap.add_argument("--version")
+    ap.add_argument("--display-version", help="Version in the download filename when different from the PE version")
     ap.add_argument("--manifest")
     ap.add_argument("--game-dir")
     ap.add_argument("--nsis-log")
@@ -230,9 +231,10 @@ def main():
           "imports a DLL that Windows does not have: " + ", ".join(bad))
 
     name = os.path.basename(args.setup)
-    check(version in name and name.lower().endswith("-setup.exe"),
+    filename_version = args.display_version or version
+    check(filename_version in name and name.lower().endswith("-setup.exe"),
           "setup file name holds the version: " + name,
-          "setup file name %r does not hold version %s" % (name, version))
+          "setup file name %r does not hold version %s" % (name, filename_version))
     check(os.path.isfile(args.setup) and os.path.getsize(args.setup) > 0,
           "setup file exists and has content", "setup file is missing or empty: " + args.setup)
 
