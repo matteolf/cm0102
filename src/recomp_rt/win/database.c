@@ -487,9 +487,10 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.13"),0});
-    static uint32_t items;if(!items)items=win_static_alloc(18*ITEM_SIZE);
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.14"),0});
+    static uint32_t items;if(!items)items=win_static_alloc(19*ITEM_SIZE);
     const char *lines[]={
+        "Agg. 2.14 Aggiornate partenze: conservate le regole della stagione raggiunta durante la creazione.",
         "Agg. 2.13 Aggiornato database: identita verificate, club recuperati e duplicati unificati.",
         "Agg. 2.13 Aggiornate frecce profilo: variazioni reali negli ultimi 30 giorni.",
         "Agg. 2.13 Aggiornate notizie: arrivi intake con giocatore cliccabile e squadra effettiva.",
@@ -509,8 +510,8 @@ static void updates_build(void)
         "Agg. 2.02 Aggiornate Under: colonne, caratteri e geometria dei pannelli nativi.",
         "Agg. 2.01 Aggiornato profilo: CA e potenziale allineati nella prima colonna.",
     };
-    for(unsigned i=0;i<18;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
-    call(MENU,11,(uint32_t[]){110,145,780,505,1,15,2,18,items,0,0});
+    for(unsigned i=0;i<19;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
+    call(MENU,11,(uint32_t[]){110,145,780,505,1,15,2,19,items,0,0});
     uint32_t back=call_this(CANNOT_GO_BACK,SCREENS,1,(uint32_t[]){0})==0;
     call(BACK_BAR,2,(uint32_t[]){back,0});rt_ret_cdecl(0);
 }

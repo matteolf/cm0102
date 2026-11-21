@@ -928,12 +928,16 @@ static void test_rename(void);
 void season_change_new_game(void)
 {
     if (!season_code_on()) return;
-    season_point = season_start_year();         /* the start season's point lay in the run to the start date */
+    /* A following-year start can cross a season point during native creation.
+     * Keep that progress and initialize rules for the season actually reached. */
+    int start_year = season_start_year();
+    if (season_point < start_year) season_point = start_year;
+    int reached_year = season_point;
     test_rename();                              /* test only: a stand-in for a name of slice 15 */
     if (!kinds_on()) return;
     for (int k = 0; k < KIND_COUNT && !rt_unwinding; k++)
-        if (season_rule_kinds[k]->new_game) season_rule_kinds[k]->new_game(season_start_year());
-    if (season_start_year() == SEASON_FIRST_YEAR) return;
+        if (season_rule_kinds[k]->new_game) season_rule_kinds[k]->new_game(reached_year);
+    if (reached_year > start_year || start_year == SEASON_FIRST_YEAR) return;
     /* The entries whose start season began before the game (update day from 1 October): their entry hook and
      * the after hook of each competition, once (season_change.h, "The start season"). */
     pass_season = season_start_year();

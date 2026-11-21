@@ -1,0 +1,23 @@
+{
+  "version": "2.14",
+  "runtime_version": "2.0.14",
+  "prerequisite": "2.13",
+  "installer": {
+    "file": "downloads/Gold-Update-2.14-Start-Season-x64-Setup.exe",
+    "bytes": 8308830,
+    "sha256": "769eba2ada84c919545893131a87bcfb1b29a4ab00cc8a0f5714835b65b508ea"
+  },
+  "runtime_sha256": "efdd22faab5f4d254e3274b9388fb5a86eb8b8b2c5b10885492476d65369cc0f",
+  "payload": "runtime only; no catalog, saves or settings",
+  "tests": [
+    "season_part ASan/UBSan passed: ordinary and advanced following-year starts, rule-hook year and retained point",
+    "updates_screen ASan/UBSan passed",
+    "PE x64/version/imports/icon passed",
+    "Extracted runtime SHA-256 matches build"
+  ],
+  "limitations": [
+    "Interactive Windows installation not performed",
+    "Does not retrospectively reconstruct season point in previously affected saves"
+  ],
+  "download": "GitHub private repository: sign in to authorized account, open blob page and Download raw file"
+}
