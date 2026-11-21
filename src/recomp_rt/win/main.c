@@ -42,6 +42,11 @@ static void at_end(void)
 {
     const char *dump = getenv("RECOMP_DUMP");
     if (dump) win_dump_screen(dump);
+    const char *reason=rt_fatal_reason();
+    if(reason&&*reason&&!getenv("RECOMP_NO_BOX")){
+        char text[4608];snprintf(text,sizeof text,"Il gioco si e interrotto per un errore interno.\n\n%s\n\nI dettagli sono nel file Gold-diagnostic.log nella cartella utente del gioco.",reason);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"CM 01/02 Gold Edition - Errore",text,NULL);
+    }
 }
 
 static int has_game(const char *dir)
