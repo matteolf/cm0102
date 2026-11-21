@@ -446,6 +446,33 @@ def run():
         next(r for r in lrows if r['nome']=='Alpha')['nome']='Local'
         command('bundle-edited','--csv',db_write('bundle-edited',meta,lrows,lcols))
         command('bundle-edited','--bundle',work/'bundle');_,_,people=invoke('bundle-edited',[0]);assert set(people)=={'Local','Beta'}
+        # Three-way update: unchanged shipped corrections advance; user edits
+        # and row deletions remain local. Keep the old immutable generation in
+        # the cache until synchronization has completed.
+        for label in ('bundle-next-plain','bundle-next-edit','bundle-next-delete'):
+            command(label,'--bundle',work/'bundle')
+        command('bundle-next-edit','--export');m,rs,cols=db_read('bundle-next-edit')
+        next(r for r in rs if r['nome']=='Bundled')['nome']='Personal'
+        command('bundle-next-edit','--csv',db_write('bundle-next-edit',m,rs,cols))
+        command('bundle-next-delete','--export');m,rs,cols=db_read('bundle-next-delete')
+        rs=[r for r in rs if r['nome']!='Bundled']
+        command('bundle-next-delete','--csv',db_write('bundle-next-delete',m,rs,cols))
+        command('bundle','--export');m,rs,cols=db_read('bundle')
+        next(r for r in rs if r['nome']=='Bundled')['nome']='Latest'
+        command('bundle','--csv',db_write('bundle',m,rs,cols))
+        command('bundle-next-plain','--bundle',work/'bundle')
+        _,_,people=invoke('bundle-next-plain',[0]);assert set(people)=={'Latest','Beta'},set(people)
+        command('bundle-next-edit','--bundle',work/'bundle')
+        _,_,people=invoke('bundle-next-edit',[0]);assert set(people)=={'Personal','Beta'},set(people)
+        command('bundle-next-delete','--bundle',work/'bundle')
+        _,_,people=invoke('bundle-next-delete',[0]);assert set(people)=={'Beta'},set(people)
+        # Strict pruning only touches obsolete generation files, not CSV/saves.
+        (work/'bundle/keep.sav').write_bytes(b'private')
+        csv_before=(work/'bundle/database.csv').read_bytes()
+        command('bundle','--prune-bundle',work/'bundle')
+        assert (work/'bundle/keep.sav').read_bytes()==b'private'
+        assert (work/'bundle/database.csv').read_bytes()==csv_before
+        assert len(list((work/'bundle').glob('catalog-*.dat')))==1
         # A failed publication or corrupt bundle never replaces local current.
         invoke('bundle-fail',[0]);before=(work/'bundle-fail/current').read_bytes();(work/'bundle-fail/current.tmp').mkdir()
         command('bundle-fail','--bundle',work/'bundle',success=False);assert (work/'bundle-fail/current').read_bytes()==before

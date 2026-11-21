@@ -9,6 +9,30 @@ static uint8_t *bundle_manual_keys(const Catalog *c,uint32_t *n)
  qsort(keys,*n,32,bundle_key_cmp);return keys;
 }
 static int bundle_has(const uint8_t *keys,uint32_t n,const Person *p){static const uint8_t zero[32];return n&&memcmp(p->b,zero,32)&&bsearch(p->b,keys,n,32,bundle_key_cmp)!=NULL;}
+static int bundle_user_decision(const Catalog *local,const Catalog *baseline,const ImportIssue *v)
+{
+ unsigned state=u32(v->state);if(state!=1&&state!=2&&state!=4)return 0;
+ if(state==4||!baseline->ns)return 1;
+ const ImportIssue *prior=baseline->ni?bsearch(v,baseline->issues,baseline->ni,sizeof *v,bundle_key_cmp):NULL;
+ if(!prior||u32(prior->state)!=state||memcmp(&prior->original,&v->original,sizeof(Person))||memcmp(&prior->corrected,&v->corrected,sizeof(Person)))return 1;
+ if(state==1){
+  const Person *p=local->n?bsearch(&v->corrected,local->p,local->n,sizeof(Person),person_cmp):NULL;
+  const Person *old=baseline->n?bsearch(&v->corrected,baseline->p,baseline->n,sizeof(Person),person_cmp):NULL;
+  if((p!=NULL)!=(old!=NULL)||(p&&memcmp(p,old,sizeof *p)))return 1;
+ }
+ return 0;
+}
+static uint8_t *bundle_local_keys(const Catalog *local,const Catalog *baseline,uint32_t *n,uint8_t **decisions,uint32_t *nd)
+{
+ uint8_t *keys=malloc((size_t)(local->ni?local->ni:1)*64);*decisions=malloc((size_t)(local->ni?local->ni:1)*32);*n=*nd=0;
+ if(!keys||!*decisions){free(keys);free(*decisions);*decisions=NULL;return NULL;}
+ for(uint32_t i=0;i<local->ni;i++){
+  const ImportIssue *v=local->issues+i;if(!bundle_user_decision(local,baseline,v))continue;
+  memcpy(*decisions+32u*(*nd)++,v->key,32);
+  if(bundle_manual(v)){memcpy(keys+32u*(*n)++,v->corrected.b,32);memcpy(keys+32u*(*n)++,v->original.b,32);}
+ }
+ qsort(keys,*n,32,bundle_key_cmp);qsort(*decisions,*nd,32,bundle_key_cmp);return keys;
+}
 int player_import_bundle_pending(void)
 {
  char bundle[1600],dir[1600],token[17],path[1800],done[17];
@@ -18,16 +42,23 @@ int player_import_bundle_pending(void)
 }
 int player_import_install_bundle(const char *bundle,char *report,size_t room)
 {
- Catalog local={0},incoming={0};char dir[1600],token[17],old[17],path[1800],temp[1800],target[1800];
- uint8_t *protected=NULL,*corrected=NULL;uint32_t np=0,nc=0,ready=0,added=0;int ok=0;intptr_t held=-1;
+ Catalog local={0},incoming={0},baseline={0};char dir[1600],token[17],old[17],previous[17]={0},path[1800],temp[1800],target[1800];
+ uint8_t *protected=NULL,*corrected=NULL,*decisions=NULL;uint32_t np=0,nc=0,nd=0,ready=0,added=0;int ok=0;intptr_t held=-1;
  if(!bundle||current(bundle,token)!=1||!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Pacchetto installer non disponibile.");return 0;}
  snprintf(path,sizeof path,"%s/import.lock",dir);held=import_lock(path);if(held==-1){message(report,room,"Importazione gia in corso. Aggiornamento rinviato.");return 0;}
  snprintf(path,sizeof path,"%s/installed-bundle",dir);FILE *mark=host_fopen(path,"rb");
- if(mark){char done[17];int same=fread(done,1,17,mark)==17&&!memcmp(done,token,16)&&done[16]=='\n';fclose(mark);if(same&&current(dir,old)==1){message(report,room,"Catalogo installer gia aggiornato; correzioni locali conservate.");ok=1;goto done;}}
+ if(mark){char done[17];int valid=fread(done,1,17,mark)==17&&done[16]=='\n';if(valid)for(unsigned i=0;i<16;i++)if(!((done[i]>='0'&&done[i]<='9')||(done[i]>='a'&&done[i]<='f')))valid=0;int same=valid&&!memcmp(done,token,16);if(valid)memcpy(previous,done,16);fclose(mark);if(same&&current(dir,old)==1){message(report,room,"Catalogo installer gia aggiornato; correzioni locali conservate.");ok=1;goto done;}}
  if(!load_catalog(bundle,&incoming)){message(report,room,"Catalogo installer danneggiato. Dati locali conservati.");goto done;}
  snprintf(path,sizeof path,"%s/players-%s.bin",bundle,token);if(!generation_crc(path,0)){message(report,room,"Pacchetto giocatori installer non valido. Dati locali conservati.");goto done;}
  int exists=current(dir,old);if(exists<0||(exists==1&&!load_catalog(dir,&local))){message(report,room,"Catalogo locale non valido: nessuna sostituzione automatica.");goto done;}
- protected=bundle_manual_keys(&local,&np);corrected=bundle_manual_keys(&incoming,&nc);if(!protected||!corrected)goto memory;
+ /* The previous immutable bundled generation remains in the installer cache
+  * until synchronization succeeds. Compare against it to separate shipped
+  * corrections from real local edits. Missing reference -> conservative keep. */
+ if(*previous&&strcmp(previous,token)){
+  if(!load_catalog_token(bundle,previous,&baseline))catalog_free(&baseline);
+  else if(baseline.ni)qsort(baseline.issues,baseline.ni,sizeof *baseline.issues,bundle_key_cmp);
+ }
+ protected=bundle_local_keys(&local,&baseline,&np,&decisions,&nd);corrected=bundle_manual_keys(&incoming,&nc);if(!protected||!corrected)goto memory;
  /* Renames in the distributed catalogue must not resurrect a locally
   * deleted/renamed original under its new spelling. Follow original IDs. */
  uint8_t *expanded=realloc(protected,(size_t)(np+incoming.ni+1)*32);if(!expanded)goto memory;protected=expanded;
@@ -63,7 +94,7 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
   int cmp=!l?1:!r?-1:memcmp(l->key,r->key,32);
   if(cmp<0){issues[n++]=*l;a++;}
   else if(cmp>0){if(!bundle_has(protected,np,&r->corrected))issues[n++]=*r;b++;}
-  else {issues[n++]=bundle_manual(l)||bundle_has(protected,np,&r->corrected)?*l:*r;a++;b++;}
+  else {issues[n++]=(nd&&bsearch(l->key,decisions,nd,32,bundle_key_cmp))||bundle_has(protected,np,&r->corrected)?*l:*r;a++;b++;}
  }
  free(local.issues);local.issues=issues;local.ni=n;local.issue_cap=n;
  /* Profiles are already consolidated on both sides. Replaying historical
@@ -75,5 +106,5 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
  int written=fwrite(token,1,16,mark)==16&&fputc('\n',mark)!=EOF;if(!flush_close(mark)||!written||replace_manifest(temp,target)){message(report,room,"Catalogo aggiornato; indicatore non salvato. Riprovare.");goto done;}
  message(report,room,"Database aggiornato: %u giocatori disponibili, %u identita aggiunte. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.",ready,added);ok=1;goto done;
  memory:message(report,room,"Memoria/limiti insufficienti. Database locale precedente conservato.");
- done:free(protected);free(corrected);catalog_free(&incoming);catalog_free(&local);if(held!=-1)import_unlock(held);return ok;
+ done:free(protected);free(corrected);free(decisions);catalog_free(&baseline);catalog_free(&incoming);catalog_free(&local);if(held!=-1)import_unlock(held);return ok;
 }

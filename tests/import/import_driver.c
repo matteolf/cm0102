@@ -7,6 +7,7 @@ int main(int argc,char **argv)
  if(argc==3&&!strcmp(argv[1],"--bundle"))ok=player_import_install_bundle(argv[2],report,sizeof report);
  else if(argc==2&&!strcmp(argv[1],"--consolidate"))ok=player_import_consolidate(report,sizeof report);
  else if(argc==2&&!strcmp(argv[1],"--prune"))ok=player_import_prune_obsolete(report,sizeof report);
+ else if(argc==3&&!strcmp(argv[1],"--prune-bundle"))ok=player_import_prune_bundle(argv[2],report,sizeof report);
  else if(argc==2&&!strcmp(argv[1],"--prepare"))ok=player_import_prepare_catalog(report,sizeof report);
  else if(argc==3&&!strcmp(argv[1],"--csv"))ok=player_import_csv(argv[2],report,sizeof report);
  else if(argc==2&&!strcmp(argv[1],"--export"))ok=player_import_export_csv(report,sizeof report);

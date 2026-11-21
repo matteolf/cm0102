@@ -89,7 +89,7 @@ static int run(int argc,char **argv)
   char user[1600],log[1800];if(host_user_dir(user,sizeof user)){
    snprintf(log,sizeof log,"%s/bundle-update.log",user);FILE *f=host_fopen(log,"wb");if(f){fprintf(f,"%s\n",report);fclose(f);}
   }
-  if(ok){snprintf(base,sizeof base,"%s/Data",root);if(!prepare_names(base))fprintf(stderr,"Preparazione nomi rinviata: ripetere Prepara database prima di una nuova carriera.\n");}
+  if(ok){snprintf(base,sizeof base,"%s/Data",root);if(!prepare_names(base))fprintf(stderr,"Preparazione nomi rinviata: ripetere Prepara database prima di una nuova carriera.\n");if(player_import_prune_bundle(bundle,report,sizeof report))puts(report);}
   return ok?0:1;
  }
  int action=argc>1&&!strcmp(argv[1],"--send-repo")?6:argc>1&&!strcmp(argv[1],"--compact")?2:argc>1&&!strcmp(argv[1],"--prune")?3:argc>1&&!strcmp(argv[1],"--csv")?4:1;

@@ -4,6 +4,8 @@
 #include "historical_intake.h"
 #include "historical_attributes.h"
 #include "historical_person_fixes.h"
+#include "historical_name_variants.h"
+#include "intake_arrival_news.h"
 #include "historical_capacity.h"
 #include "historical_names.h"
 #include "player_import.h"
@@ -106,9 +108,26 @@ static void alias_key(char out[416],const char *name,unsigned born,unsigned day,
  if(strlen(n)<6||!*country||born<1901||day>=(unsigned)(365+leap(born))){*out=0;return;}
  snprintf(out,416,"%u:%u:%.100s:%.200s",born,day,country,n);
 }
+static void variant_first(char out[208],char head[208],const char *first,const char *last,unsigned born,unsigned day)
+{
+ /* Native 3.9.68 uses Mohamud; verified later sources use Mohamed (Adama). */
+ if(born==1983&&day==356&&gold_ascii_equal(last,"Sarr")&&
+   (gold_ascii_equal(first,"Mohamud")||gold_ascii_equal(first,"Mohamed Adama")||gold_ascii_equal(first,"Adama Mohamud")))first="Mohamed";
+ char folded[208],word[52];normalize(folded,first);gold_collapse_letters(out,folded);
+ gold_first_word(word,first);normalize(folded,word);gold_collapse_letters(head,folded);
+}
+static void variant_alias_key(char out[416],const char *first,const char *last,unsigned born,unsigned day,const char *nation)
+{
+ char full[208],head[208],surname[208],folded[208],name[208],key[416];
+ variant_first(full,head,first,last,born,day);normalize(folded,last);gold_collapse_letters(surname,folded);
+ if(strlen(head)<3||strlen(folded)<4||strlen(surname)<3){*out=0;return;}
+ snprintf(name,sizeof name,"%.100s|%.100s",head,surname);alias_key(key,name,born,day,nation);
+ if(!*key){*out=0;return;}snprintf(out,416,"v:%.413s",key);
+}
 static int index_aliases(const char *first,const char *last,const char *common,unsigned born,unsigned day,const char *nation,uint32_t value)
 {
  char full[160],key[416];snprintf(full,sizeof full,"%.51s %.51s",first,last);
+ variant_alias_key(key,first,last,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;
  alias_key(key,full,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;
  if(common&&*common){alias_key(key,common,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;}
  if(gold_messi_label(first,last,born,day)){
@@ -126,6 +145,23 @@ static uint32_t alias_present(const uint8_t *r)
  snprintf(full,sizeof full,"%.51s %.51s",r+32,r+84);
  alias_key(key,full,get16(r+188),get16(r+190),nation);uint32_t id=*key?map_get(&aliases,key):0;
  if(!id&&r[136]){alias_key(key,(char*)r+136,get16(r+188),get16(r+190),nation);id=*key?map_get(&aliases,key):0;}
+ if(!id){
+  variant_alias_key(key,(char*)r+32,(char*)r+84,get16(r+188),get16(r+190),nation);
+  uint32_t candidate=*key?map_get(&aliases,key):0;
+  if(candidate==UINT32_MAX)return candidate;
+  if(candidate){
+   uint32_t s=rd32(g_mem,STAFF)+(candidate-1)*110u,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8);
+   /* New-game indexing still has name-table indices; a career has pointers. */
+   if(a<rd32(g_mem,0xae2398u))a=rd32(g_mem,0xae23f0u)+a*60u;
+   if(b<rd32(g_mem,0xae239cu))b=rd32(g_mem,0xae23f4u)+b*60u;
+   if(a&&b){
+    char af[208],ah[208],bf[208],bh[208];
+    variant_first(af,ah,(char*)r+32,(char*)r+84,get16(r+188),get16(r+190));
+    variant_first(bf,bh,win_str(a),win_str(b),get16(r+188),get16(r+190));
+    if(gold_variant_first_compatible(af,ah,bf,bh))id=candidate;
+   }
+  }
+ }
  return id;
 }
 static int string_at(uint32_t p){return p && p < 0xef000000u-51u && memchr(g_mem+p,0,51)!=NULL;}
@@ -176,7 +212,7 @@ static void apply_starting_profiles(void)
 {
  Map live={0};uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N);
  uint32_t first=rd32(g_mem,0xae23f0u),last=rd32(g_mem,0xae23f4u),nf=rd32(g_mem,0xae2398u),nl=rd32(g_mem,0xae239cu);
- if(!map_init(&live,sn)||!map_init(&aliases,2u*(size_t)sn))rt_fatal("cannot index starting player profiles");char key[416];
+ if(!map_init(&live,sn)||!map_init(&aliases,3u*(size_t)sn))rt_fatal("cannot index starting player profiles");char key[416];
  for(uint32_t i=0;i<sn;i++){
   uint32_t at=staff+i*110,a=rd32(g_mem,at+4),b=rd32(g_mem,at+8),p=rd32(g_mem,at+0x61);
   if(a>=nf||b>=nl||p>=pn||!string_at(first+a*60)||!string_at(last+b*60))continue;
@@ -256,7 +292,7 @@ uint32_t historical_intake_generation(void){return generation;}
 /* The UI translates nation and club names. Import catalogues retain the
  * English database names; use eng.lng and the original club-row mapping to
  * add aliases without guessing or changing live names. */
-static int english_aliases(uint32_t club,uint32_t nc,uint32_t natclubs,uint32_t nation,uint32_t nn)
+static int translated_aliases(uint32_t club,uint32_t nc,uint32_t natclubs,uint32_t nation,uint32_t nn)
 {
  char path[1600];if(!win_existing_file("eng.lng",path,sizeof path))return 1;
  FILE *f=host_fopen(path,"rb");if(!f)return 1;uint8_t header[32];
@@ -281,11 +317,22 @@ static int english_aliases(uint32_t club,uint32_t nc,uint32_t natclubs,uint32_t 
  }
  free(data);return ok;
 }
+static int english_aliases(uint32_t club,uint32_t nc,uint32_t natclubs,uint32_t nation,uint32_t nn)
+{
+ if(!translated_aliases(club,nc,natclubs,nation,nn))return 0;
+ static const char *const aliases[][2]={{"North Macedonia","FYR of Macedonia"},{"Netherlands","Holland"},{"Czechia","Czech Republic"},{"Eswatini","Swaziland"},{"Cabo Verde","Cape Verde"},{"Gambia","The Gambia"}};
+ for(unsigned i=0;i<sizeof aliases/sizeof *aliases;i++){
+  char a[416],b[416];normalize(a,aliases[i][0]);normalize(b,aliases[i][1]);uint32_t ap=map_get(&nations,a),bp=map_get(&nations,b);
+  if(ap&&ap!=UINT32_MAX&&!bp){if(!map_put(&nations,b,ap))return 0;}
+  else if(bp&&bp!=UINT32_MAX&&!ap){if(!map_put(&nations,a,bp))return 0;}
+ }
+ return 1;
+}
 static int build_maps(void)
 {
  uint32_t staff=rd32(g_mem,STAFF),ns=rd32(g_mem,STAFF_N),nc=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u);
  if(!staff||ns<16||ns>2000000u||nc>100000u||nn>2048u)return 0;
- if(!map_init(&present,(size_t)ns+count)||!map_init(&aliases,2u*((size_t)ns+count))||!map_init(&clubs,nc*2u)||!map_init(&nations,nn))return 0;
+ if(!map_init(&present,(size_t)ns+count)||!map_init(&aliases,3u*((size_t)ns+count))||!map_init(&clubs,nc*2u)||!map_init(&nations,(size_t)nn+16u))return 0;
  static const uint32_t bases[]={0xae23f0u,0xae23f4u,0xae23f8u},counts[]={0xae2398u,0xae239cu,0xae23a0u};
  for(int k=0;k<3;k++){
   uint32_t n=rd32(g_mem,counts[k]),base=rd32(g_mem,bases[k]);if(n>1000000u||(!base&&n)||!map_init(names+k,n))return 0;
@@ -591,6 +638,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  unsigned team=youth_team_for_club(club,age);
  if(team==CLUB_RESERVES){uint32_t args[]={club};if(!call(0x542740u,0,1,args))team=CLUB_FIRST;if(rt_unwinding)return 0;}
  if(!club_team_move(rd32(g_mem,club),id,team,age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
+ if(season_game_on()&&!loading&&!preparing_data&&!season_change_is_creating())intake_arrival_news(s,club,team,age,0);
  return 1;
 rollback:
  memcpy(g_mem+s,old_staff,110);memcpy(g_mem+state,old_state,79);memcpy(g_mem+pdata,old_player,70);wr32(g_mem,PLAYER_N,pn);staff_cursor=id;return 0;
@@ -706,6 +754,7 @@ static int activate_pending(uint32_t i,int year,int today)
     stats_club_record(pdata);if(rt_unwinding)return 0;
     unsigned team=youth_team_for_club(club,age);if(team==CLUB_RESERVES){uint32_t reserve[]={club};if(!call(0x542740u,0,1,reserve))team=CLUB_FIRST;if(rt_unwinding)return 0;}
     if(!club_team_move(cid,id,team,age))rt_fatal("cannot activate the saved youth squad assignment");
+    if(season_game_on()&&!loading&&!preparing_data&&!season_change_is_creating())intake_arrival_news(person,club,team,age,age==12);
    }else fprintf(stderr,"recomp: birthday player %u visible; requested club assignment incomplete\n",id);
   }
   intake_ledger_activate(i);

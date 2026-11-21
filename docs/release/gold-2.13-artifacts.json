@@ -1,0 +1,27 @@
+{
+  "version": "2.13",
+  "runtime_version": "2.0.13",
+  "prerequisite": "2.12",
+  "installer": {
+    "file": "downloads/Gold-Update-2.13-Intake-Identities-x64-Setup.exe",
+    "bytes": 76865205,
+    "sha256": "af3ed9faee09d7e452ff49fff34cd817e9a728cfe9a790924172a664c3d3409a"
+  },
+  "runtime_sha256": "68c74bf7f8e92b5353d1aad57e33c57d36c3564a47ea30830739f0a8c43542ad",
+  "preparer_sha256": "b08b6367ead6cd0819110ee80aab702750d36a43fdd56325eea55891c54fb63a",
+  "generation": "000660c43cf6c7a1",
+  "ready_players": 395615,
+  "payload": "runtime, preparer, current player catalog/pack, Gold branding; no private saves or logs",
+  "tests": [
+    "6 focused ASan/UBSan tests passed",
+    "Native ZIP/CSV suite including three-way update/local edits/deletions/rollback/pruning passed",
+    "Parts SHA-256 and reassembly passed",
+    "Windows x64 build, PE/version/import/icon passed",
+    "7zip NSIS extraction: runtime/preparer/catalog/pack/current/branding hashes match builds"
+  ],
+  "limitations": [
+    "Interactive Windows installation not performed",
+    "No retroactive monthly attribute history or restoration of already lowered Ronaldo values",
+    "Historical pre-2001/retirement/staff changes pending separately"
+  ]
+}

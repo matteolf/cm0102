@@ -1,29 +1,22 @@
-/* Use the same stored training delta as the original Training screen
- * (0x8b8184 -> 0x8b37c0). No invented comparison with database attributes. */
+/* Rolling, read-only profile changes over the last thirty game days. */
 #include "win.h"
 #include "../rt_host.h"
 #include "draw.h"
 #include "attribute_trends.h"
 #include "historical_attributes.h"
+#include "attribute_history.inc"
 static uint32_t person,node,build,selected;
 static struct {uint32_t address;int sign;} arrows[32];
 static unsigned count;
 static uint32_t top(void){unsigned c=rd16(g_mem,0xb77c7au);return c<16?rd32(g_mem,0xb74450u+0x7e2u+c*0x300u):0;}
-void attribute_trends_begin(uint32_t staff){rt_attribute_audit("profile-open");person=staff;node=top();build=node?rd32(g_mem,node):0;selected=count=0;}
+void attribute_trends_begin(uint32_t staff){rt_attribute_audit("profile-open");person=staff;node=top();build=node?rd32(g_mem,node):0;selected=count=0;if(staff){attribute_trends_day();trend_watch(staff);}}
 void attribute_trends_select(unsigned attribute){selected=attribute<=31?attribute:0;}
 void attribute_trends_label(uint32_t widget)
 {
  unsigned k=selected;selected=0;
  if(!k || !person || count>=32 || widget>=1200 || !node)return;
- uint32_t p=rd32(g_mem,person+0x61),manager=rd32(g_mem,0xde1f44u);
- if(!p || !manager)return;
- uint32_t id=rd32(g_mem,p),table=rd32(g_mem,manager+0x651du);
- if(!table || id>=rd32(g_mem,0xae236cu) || (uint64_t)(id+1)*6>rt_block_size(table))return;
- uint8_t before[70],staff_before[110],training[6];memcpy(before,g_mem+p,70);memcpy(staff_before,g_mem+person,110);memcpy(training,g_mem+table+id*6u,6);
- Cpu saved=cpu;Fpu fp=fpu;cpu.ecx=manager;uint32_t args[]={person,k};
- int delta=(int8_t)rt_callback(0x8b37c0u,2,args);
- memcpy(g_mem+p,before,70);memcpy(g_mem+person,staff_before,110);memcpy(g_mem+table+id*6u,training,6);
- fpu=fp;if(rt_unwinding)return;cpu=saved;
+ TrendHistory *h=trend_watch(person);if(!h||!h->n||rt_unwinding)return;
+ int delta=(int)h->cached[k-1]-(int)h->samples[0].values[k-1];
  if(!delta||top()!=node||rd32(g_mem,node)!=build)return;
  unsigned ch=rd16(g_mem,0xb77c7au);if(ch>=16)return;
  uint32_t display=rd32(g_mem,0xb74c4cu+ch*0x300u);
