@@ -11,8 +11,8 @@ uint32_t rt_host_fn(const char *name,RtFn fn){unsigned i=!strcmp(name,"updates_i
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
 {
  if(fn==PUSH){assert(n==5&&a[0]==0x63000000&&a[1]==0x63000004);shown++;return 0;}
- if(fn==MENU){assert(n==11&&a[4]==1&&a[5]==15&&a[7]==18);for(unsigned i=0;i<18;i++){const char *s=win_str(a[8]+i*ITEM_SIZE+4);assert(strlen(s)<ITEM_TEXT_SIZE);assert(!strncmp(s,i<3?"Agg. 2.13 Aggiornat":i<4?"Agg. 2.12 Aggiornat":i<5?"Agg. 2.11 Aggiornat":i<6?"Agg. 2.10 Aggiornat":i<7?"Agg. 2.09 Aggiornat":i<8?"Agg. 2.08 Aggiornat":i<10?"Agg. 2.07 Aggiornat":i<11?"Agg. 2.06 Aggiornat":i<12?"Agg. 2.05 Aggiornat":i<13?"Agg. 2.04 Aggiornat":i<15?"Agg. 2.03 Aggiornat":i<17?"Agg. 2.02 Aggiornat":"Agg. 2.01 Aggiornat",17));}built++;return 0;}
- if(fn==SUB_HEADING){assert(strstr(win_str(a[0]),"2.13"));return 0;}
+ if(fn==MENU){assert(n==11&&a[4]==1&&a[5]==15&&a[7]==19);for(unsigned i=0;i<19;i++){const char *s=win_str(a[8]+i*ITEM_SIZE+4);assert(strlen(s)<ITEM_TEXT_SIZE);int j=(int)i-1;assert(!strncmp(s,i==0?"Agg. 2.14 Aggiornat":j<3?"Agg. 2.13 Aggiornat":j<4?"Agg. 2.12 Aggiornat":j<5?"Agg. 2.11 Aggiornat":j<6?"Agg. 2.10 Aggiornat":j<7?"Agg. 2.09 Aggiornat":j<8?"Agg. 2.08 Aggiornat":j<10?"Agg. 2.07 Aggiornat":j<11?"Agg. 2.06 Aggiornat":j<12?"Agg. 2.05 Aggiornat":j<13?"Agg. 2.04 Aggiornat":j<15?"Agg. 2.03 Aggiornat":j<17?"Agg. 2.02 Aggiornat":"Agg. 2.01 Aggiornat",17));}built++;return 0;}
+ if(fn==SUB_HEADING){assert(strstr(win_str(a[0]),"2.14"));return 0;}
  if(fn==CANNOT_GO_BACK)return 0;
  if(fn==SIDE_BAR_INPUT)return 0;
  if(fn==GAME_INPUT)return 0xfffffff7u;

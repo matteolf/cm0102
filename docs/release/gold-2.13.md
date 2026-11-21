@@ -1,6 +1,6 @@
 # Gold 2.13 — Catalogo, intake e crescita
 
-[Scarica il setup Windows x64](https://raw.githubusercontent.com/matteolf/cm0102/v2.0.13/downloads/Gold-Update-2.13-Intake-Identities-x64-Setup.exe).
+[Scarica il setup Windows x64](https://github.com/matteolf/cm0102/blob/v2.0.13/downloads/Gold-Update-2.13-Intake-Identities-x64-Setup.exe).
 
 Richiede **2.12** già installata. Chiudi il gioco, installa nella stessa cartella
 Gold e avvia **Avvia Gold Edition.lnk**. Il setup include programma, preparatore

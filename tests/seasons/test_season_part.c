@@ -48,7 +48,8 @@ void o_0077bc80(void) {}
 void o_00782b70(void) {}
 void o_00784100(void) {}
 void o_00784eb0(void) {}
-int season_start_year(void) { return 2001; }
+static int selected_start_year=2001;
+int season_start_year(void) { return selected_start_year; }
 int season_game_changes(void) { return 1; }
 int season_changing_rules(void) { return 1; }
 int season_code_on(void) { return 1; }
@@ -70,8 +71,12 @@ void season_playoffs_hold(void) {}
 void season_playoffs_release(void) {}
 const SeasonRuleKind season_kind_club_cups, season_kind_club_world, season_kind_comps, season_kind_cup_breaks,
     season_kind_cups, season_kind_divisions, season_kind_intl, season_kind_ita_serie_c, season_kind_names,
-    season_kind_nation, season_kind_new_cups, season_kind_playoffs, season_kind_sizes, season_kind_subs,
+    season_kind_new_cups, season_kind_playoffs, season_kind_sizes, season_kind_subs,
     season_kind_uefa;
+
+static int initialized_year, initialized_count;
+static void record_new_game(int year){initialized_year=year;initialized_count++;}
+const SeasonRuleKind season_kind_nation={"nation",record_new_game,NULL,NULL,NULL,NULL,NULL};
 
 uint32_t season_change_part_size(void);
 void season_change_part_write(uint8_t *out);
@@ -387,6 +392,20 @@ static void regen_test(void)
 int main(void)
 {
     char text[200];
+    season_change_reset();initialized_count=0;season_change_new_game();
+    check(season_change_point()==2001&&initialized_year==2001&&initialized_count==1,
+          "ordinary start initializes its season once");
+    uint8_t advanced[ROOM];uint32_t advanced_n=make_part(advanced,0);
+    check(season_change_part_read(advanced,advanced_n,2),"load state reached during extended creation");
+    initialized_count=0;season_change_new_game();
+    check(season_change_point()==2002&&initialized_year==2002&&initialized_count==1,
+          "following-year start preserves advanced point and initializes current rules");
+    selected_start_year=2002;put32(advanced+advanced_n-4,2003);
+    check(season_change_part_read(advanced,advanced_n,2),"extended later start restores reached season");
+    initialized_count=0;season_change_new_game();
+    check(season_change_point()==2003&&initialized_year==2003&&initialized_count==1,
+          "later start does not rewind the already reached following season");
+    selected_start_year=2001;
     for (uint32_t len = 0; len < 16; len++) {
         uint8_t in[ROOM], out[ROOM];
         uint32_t n = make_part(in, len);

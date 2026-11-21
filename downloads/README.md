@@ -1,6 +1,13 @@
+# Aggiornamento Gold 2.14
+
+[Apri il setup Windows x64 2.14 su GitHub](https://github.com/matteolf/cm0102/blob/v2.0.14/downloads/Gold-Update-2.14-Start-Season-x64-Setup.exe).
+La repository è privata: accedi con il tuo account autorizzato e usa **Download raw file** nella pagina del file.
+Richiede **2.13**. Conserva le regole della stagione raggiunta durante la creazione
+per le partenze nell'anno successivo. [Istruzioni](../docs/release/gold-2.14.md).
+
 # Aggiornamento Gold 2.13
 
-[Scarica il setup Windows x64 2.13](https://raw.githubusercontent.com/matteolf/cm0102/v2.0.13/downloads/Gold-Update-2.13-Intake-Identities-x64-Setup.exe).
+[Scarica il setup Windows x64 2.13](https://github.com/matteolf/cm0102/blob/v2.0.13/downloads/Gold-Update-2.13-Intake-Identities-x64-Setup.exe).
 Richiede **2.12**. Include catalogo corretto, identità, notizie intake e frecce
 limitate agli ultimi 30 giorni. Chiudi il gioco e installa nella stessa cartella.
 [Istruzioni e verifiche](../docs/release/gold-2.13.md).
