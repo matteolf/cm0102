@@ -51,5 +51,36 @@ int main(void)
  strcpy((char*)la.b+300,"Spain");strcpy((char*)lb.b+300,"Spain");identity(&la);identity(&lb);assert(!memcmp(la.b,lb.b,32));
  assert(corrected_known_profile(&la));assert(!strcmp((char*)la.b+136,"Lamine Yamal"));
  Person wrong=lb;put16(wrong.b+190,194);identity(&wrong);assert(memcmp(wrong.b,la.b,32));
+ Person pa=person("Alexandre","Rodrigues da Silva",1989,244),pb=person("Alexandre Rodrigues","da Silva",1989,244);
+ strcpy((char*)pa.b+300,"Brazil");strcpy((char*)pb.b+300,"Brazil");identity(&pa);identity(&pb);assert(!memcmp(pa.b,pb.b,32));
+ memset(pb.b+196,0,104);pb.b[430]='F';pb.b[431]='A';put32(pb.b+444,FREE_AGENT|CLUB_CONFLICT);
+ uint8_t ability_before[70];memcpy(ability_before,pb.b+352,70);
+ assert(corrected_known_profile(&pa)&&corrected_known_profile(&pb));assert(!strcmp((char*)pb.b+136,"Alexandre Pato"));
+ assert(!strcmp((char*)pb.b+196,"Sport Club Internacional")&&!strcmp((char*)pb.b+248,"Brazil"));
+ assert(!pb.b[430]&&!pb.b[431]&&!(u32(pb.b+444)&(FREE_AGENT|CLUB_CONFLICT))&&(u32(pb.b+444)&CAREER));
+ assert(!memcmp(ability_before,pb.b+352,70));
+ Person namesake=pb;put16(namesake.b+190,243);strcpy((char*)namesake.b+32,"Alexandre Rodrigues");strcpy((char*)namesake.b+84,"da Silva");identity(&namesake);assert(memcmp(namesake.b,pa.b,32));
+ /* Legends are add-only, preserve source club, and have a reviewed lifetime. */
+ Catalog legends_catalog={0};const GoldLegend *lv=gold_legends;
+ Person reviewed=person(lv->first,lv->last,lv->year,lv->day);
+ strcpy((char*)reviewed.b+300,lv->nation);identity(&reviewed);
+ assert(gold_intake_birth_allowed(reviewed.b)&&usable_birth(&reviewed));
+ assert(!gold_legend_retired_before(reviewed.b,lv->end));
+ assert(gold_legend_retired_before(reviewed.b,lv->end+1));
+ Person invalid=reviewed;put16(invalid.b+190,lv->day+1);assert(!gold_intake_birth_allowed(invalid.b));
+ legends_catalog.legends=malloc(2*sizeof(Person));assert(legends_catalog.legends);
+ legends_catalog.legends[0]=reviewed;legends_catalog.legends[1]=reviewed;legends_catalog.nlegends=2;
+ assert(append_legends(&legends_catalog)&&legends_catalog.n==1);
+ strcpy((char*)legends_catalog.p[0].b+196,"Existing career club");put16(legends_catalog.p[0].b+357,70);
+ Person before_legend=legends_catalog.p[0];assert(append_legends(&legends_catalog));
+ assert(legends_catalog.n==1&&!memcmp(&before_legend,legends_catalog.p,sizeof(Person)));
+ PolicyResult cleanup;assert(automatic_catalog(&legends_catalog,&cleanup)&&legends_catalog.n==1);
+ Person young_namesake=person(lv->first,lv->last,2007,66);
+ strcpy((char*)young_namesake.b+300,"Colombia");identity(&young_namesake);
+ legends_catalog.p[0]=young_namesake;legends_catalog.n=1;
+ assert(append_legends(&legends_catalog)&&legends_catalog.n==2);
+ int retained=0;for(unsigned i=0;i<2;i++)if(!memcmp(&young_namesake,legends_catalog.p+i,sizeof(Person)))retained++;
+ assert(retained==1&&append_legends(&legends_catalog)&&legends_catalog.n==2);
+ catalog_free(&legends_catalog);
  puts("PASS repeated letters, middle names, pairwise ambiguity, DOB/nation/club guards, manual decisions and verified Sarr aliases");return 0;
 }

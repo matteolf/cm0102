@@ -23,6 +23,14 @@ static int gold_lamine_record(const uint8_t *r)
  ((gold_ascii_equal((const char*)r+32,"Lamine")&&gold_ascii_equal((const char*)r+84,"Yamal"))||
  (gold_ascii_equal((const char*)r+32,"Lamine Yamal")&&gold_ascii_equal((const char*)r+84,"Nasraoui Ebana")));
 }
+/* Legal-name partition and nickname verified by COB and Sao Paulo FC. */
+static int gold_pato_record(const uint8_t *r)
+{
+ return r[188]+256u*r[189]==1989&&r[190]+256u*r[191]==244&&
+ !r[192]&&!r[193]&&!r[194]&&!r[195]&&gold_ascii_equal((const char*)r+300,"Brazil")&&
+ ((gold_ascii_equal((const char*)r+32,"Alexandre")&&gold_ascii_equal((const char*)r+84,"Rodrigues da Silva"))||
+ (gold_ascii_equal((const char*)r+32,"Alexandre Rodrigues")&&gold_ascii_equal((const char*)r+84,"da Silva")));
+}
 /* User-confirmed display/initial-club correction. Runtime keeps the source
  * identity bytes; the importer coalesces known spellings to the legacy key. */
 static int gold_historical_person_fix(uint8_t *r)
@@ -37,6 +45,15 @@ static int gold_historical_person_fix(uint8_t *r)
  if(!r[192]&&!r[193]&&!r[194]&&!r[195]&&year==1986&&day==284&&gold_ascii_equal((char*)r+32,"Lino")&&(gold_ascii_equal((char*)r+84,"Marzoratti")||gold_ascii_equal((char*)r+84,"Marzorati"))&&gold_ascii_equal((char*)r+300,"Italy")){
   if(strcmp((char*)r+84,"Marzorati")){memset(r+84,0,52);strcpy((char*)r+84,"Marzorati");changed=1;}
   if(gold_ascii_equal((char*)r+136,"Lino Marzoratti")){memset(r+136,0,52);strcpy((char*)r+136,"Lino Marzorati");changed=1;}
+ }
+ if(gold_pato_record(r)){
+  if(strcmp((char*)r+32,"Alexandre")||strcmp((char*)r+84,"Rodrigues da Silva")||strcmp((char*)r+136,"Alexandre Pato")){
+   memset(r+32,0,156);strcpy((char*)r+32,"Alexandre");strcpy((char*)r+84,"Rodrigues da Silva");strcpy((char*)r+136,"Alexandre Pato");changed=1;
+  }
+  /* Explicit user choice: intake's initial club, never a live transfer. */
+  if(strcmp((char*)r+196,"Sport Club Internacional")||strcmp((char*)r+248,"Brazil")||r[430]||r[431]){
+   memset(r+196,0,104);strcpy((char*)r+196,"Sport Club Internacional");strcpy((char*)r+248,"Brazil");r[430]=r[431]=0;changed=1;
+  }
  }
  if(gold_lamine_record(r)){
   if(strcmp((char*)r+32,"Lamine Yamal")||strcmp((char*)r+84,"Nasraoui Ebana")||strcmp((char*)r+136,"Lamine Yamal")){

@@ -1,0 +1,874 @@
+{
+  "version": 1,
+  "purpose": "Historical base databases, kept separate from the modern intake catalog",
+  "runtime_enabled": false,
+  "databases": [
+    {
+      "season": 1965,
+      "label": "1965-66",
+      "archive": "1965-66.zip",
+      "archive_bytes": 4565052,
+      "archive_sha256": "d5d11570c3cec61a61c8dce93f2efe3e8c11e09bf5ac02e79692bf31bd4c0314",
+      "source_file": "65-66D---ata.zip",
+      "source_sha256": "0148f2e760ccfab6a74a4befddf24ce3fc22dd23296e075a2c0177a9a6f68b47",
+      "source_root": "data/",
+      "staff_records": 40953,
+      "player_roles": 23853,
+      "nonplayer_roles": 17160,
+      "dual_roles": 60,
+      "review_counts": {
+        "BIRTH_DATE_INVALID": 7516,
+        "AGE_OR_CAREER_REVIEW": 850,
+        "NOT_BORN_AT_START": 685,
+        "NATIONALITY_MISSING": 46,
+        "NAME_MISSING": 5,
+        "NAME_ENCODING_INVALID": 1
+      },
+      "tables": {
+        "city.dat": {
+          "bytes": 315672,
+          "sha256": "5c3f2df0fa06b9c433f5c68d400803f797776905f7a1e43216c256f7b531d3c9"
+        },
+        "club.dat": {
+          "bytes": 6058668,
+          "sha256": "dfed5f9e73e07a1ebdb57b3ce678e65b382336c49ec3e614f017ef933bee8066"
+        },
+        "club_comp.dat": {
+          "bytes": 42051,
+          "sha256": "5ce89b7df34f108a5067039e48c69b27d0dd87107d7d2e4d7f6759ccf820b143"
+        },
+        "club_comp_history.dat": {
+          "bytes": 118846,
+          "sha256": "bd14d8c75e3e5e67c96073523f350e28d726fd160aa35b90b81d41d6f1d5d4e6"
+        },
+        "colour.dat": {
+          "bytes": 1972,
+          "sha256": "f0467ce970264f86701975262271c0f7518e089bf513b0d1455917cd4b413098"
+        },
+        "common_names.dat": {
+          "bytes": 1362420,
+          "sha256": "a0fdd7636369f10497362d987796634bc4d257f2805433627ff1cdb2b0315dff"
+        },
+        "continent.dat": {
+          "bytes": 1188,
+          "sha256": "82c9ccac191c2e0dc6e8f901fce1a5c6f5d12c2dd93511a94a6680a58cb6d430"
+        },
+        "euro.cfg": {
+          "bytes": 4094,
+          "sha256": "2328ce378da21ec59fa356c9c5216faf31b9fe22e9afde18c5aabc93b011b44a"
+        },
+        "events_dan.cfg": {
+          "bytes": 373490,
+          "sha256": "e799e1917d6a4e7452934c6b43c2748edbc1f4c27f3d58c56dd258af928a43ad"
+        },
+        "events_eng.cfg": {
+          "bytes": 363098,
+          "sha256": "94cb8623c6f305335b9ce7761444766f9fe374ab53b075a935cebdf595e489ed"
+        },
+        "events_fra.cfg": {
+          "bytes": 386526,
+          "sha256": "e716750aef7af983beee7d4982be787cc0dbfd0778971b7bc9a8ff393a41f347"
+        },
+        "events_ger.cfg": {
+          "bytes": 366301,
+          "sha256": "ee895cc121d695d589fa0730e441dc364674f2b6ccf6e10bef9029ce02e8cd19"
+        },
+        "events_ita.cfg": {
+          "bytes": 403991,
+          "sha256": "4f215afb6d7b28026cb977679fc177d46826a1f7f5ce741e2a5d17c4a275990a"
+        },
+        "events_ned.cfg": {
+          "bytes": 384385,
+          "sha256": "b1708d950eba1fb21bac30a8843d1d805fdcd94a30d984ae36857605398ca33b"
+        },
+        "events_nor.cfg": {
+          "bytes": 361722,
+          "sha256": "1977f75dba89f068d39550313881e64e3a028bddcd2ccb38f5fc37a0e8821c43"
+        },
+        "events_por.cfg": {
+          "bytes": 369290,
+          "sha256": "2f2f34c233e6965e88d84b80c8b1e11d70e88faa227d30b0b3c24d4ab6697998"
+        },
+        "events_spa.cfg": {
+          "bytes": 386441,
+          "sha256": "5f50abdc8d40a463b37e5673a42574adbd86cfc0c430d06d3e75a10639f07484"
+        },
+        "events_swe.cfg": {
+          "bytes": 373216,
+          "sha256": "097e10417957ccf32a339d80bc2f268895ddec481226bc2c1a5ce5778169c495"
+        },
+        "first_names.dat": {
+          "bytes": 3055080,
+          "sha256": "80cf782aca055fedc7feacb4c7fcb48a690337b666bf4ccf14dbb71aabe9bc89"
+        },
+        "index.dat": {
+          "bytes": 1482,
+          "sha256": "27ad2c9c3a9c2141befe0f6cec174458773a5b1711fe715d7504491805431e3a"
+        },
+        "nat_club.dat": {
+          "bytes": 247506,
+          "sha256": "5ec1c41b18ab92fbae267a4b4d7ca7629db1d4e9cc63c0e47ae3840c2d142ef9"
+        },
+        "nation.dat": {
+          "bytes": 61770,
+          "sha256": "7978f3fe4e83e642f76c152898ff48467d5429f289e5606b4e947f50359a65e5"
+        },
+        "nation_comp.dat": {
+          "bytes": 2033,
+          "sha256": "66a49c114a882989540058c5c1737efc45f8b1bc570107243038a256ee51237c"
+        },
+        "nation_comp_history.dat": {
+          "bytes": 1430,
+          "sha256": "e79644daa3e5dbb72d709805b717a46e565c20c7b5b13115b7683f1f5c1af517"
+        },
+        "officials.dat": {
+          "bytes": 3741,
+          "sha256": "e457b3b68b24f0cc9d68ea49bed5443183024d1ee197835bf922062a1935d623"
+        },
+        "player_setup.cfg": {
+          "bytes": 5337,
+          "sha256": "adaff8ed52cdf1e86eb730d73f90869c4f4cf5ba9070a07cfe47bcfbe2cdba1a"
+        },
+        "pundit.cfg": {
+          "bytes": 15875,
+          "sha256": "ba525f2a1f0d20ea06671159362bb7f58eea9bfa950237d6883472862534c2a5"
+        },
+        "second_names.dat": {
+          "bytes": 7612080,
+          "sha256": "ac69301c3baf7aee044ddcef8c27e407a04b7a3f3c69bf94bbc0a50897642d92"
+        },
+        "stadium.dat": {
+          "bytes": 582582,
+          "sha256": "17ac92c019138d864298e40a23a8900bfd6e8e88a83a24391ea75c208103e98a"
+        },
+        "staff.dat": {
+          "bytes": 9471180,
+          "sha256": "3164fc24b0f93fbf7db2c44310780fd6c37caff543d1b886893acb32cd756cd2"
+        },
+        "staff_comp.dat": {
+          "bytes": 54742,
+          "sha256": "e4a4e08ee666c08dcc8a35cd87b7bb5c27e33755eaa331cd9ac793dfe3d7cf1b"
+        },
+        "staff_comp_history.dat": {
+          "bytes": 115884,
+          "sha256": "999935f2aa43aca916562b91481943616dea3c7d4189eb00a49202dee288e618"
+        },
+        "staff_history.dat": {
+          "bytes": 275842,
+          "sha256": "a520fccff28cde5f684b90a82cc867102a8ae17d096fe55785961f1591394fd7"
+        },
+        "weather.cfg": {
+          "bytes": 18215,
+          "sha256": "dca79d82ba0c52cbeb9c0e6045ca1d31d2673e8b716a257cc16610823a1139a4"
+        }
+      }
+    },
+    {
+      "season": 1970,
+      "label": "1970-71",
+      "archive": "1970-71.zip",
+      "archive_bytes": 2803900,
+      "archive_sha256": "0341aae2c70e3836e62e5c32dee7a01747919acb4c4985808c46b7ea807c787d",
+      "source_file": "1971 data.zip",
+      "source_sha256": "26e9b17c9d5a2a4477969683ec097e0b224fc184f63435891eaa43862feb6350",
+      "source_root": "data/",
+      "staff_records": 10416,
+      "player_roles": 10416,
+      "nonplayer_roles": 0,
+      "dual_roles": 0,
+      "review_counts": {
+        "BIRTH_DATE_INVALID": 40,
+        "AGE_OR_CAREER_REVIEW": 5
+      },
+      "tables": {
+        "city.dat": {
+          "bytes": 321944,
+          "sha256": "4865f2b6fd2731a21a90ec34831d6456e322ffbaeec43187b523b2e1fc6b84c9"
+        },
+        "club.dat": {
+          "bytes": 6077841,
+          "sha256": "8dfd35a84a1999566b5f851ce581746f6f87e438749700ac1fba2e5489ac28c6"
+        },
+        "club_comp.dat": {
+          "bytes": 42051,
+          "sha256": "d78b233501783d70f8f6e32d49f56687e25b8486abf4bb5b8595c671acefe35c"
+        },
+        "club_comp_history.dat": {
+          "bytes": 133926,
+          "sha256": "d63441f2eaa39f8c431e256bf9525593b81a59474fafd5d6b9c46123d674abc8"
+        },
+        "colour.dat": {
+          "bytes": 1972,
+          "sha256": "f0467ce970264f86701975262271c0f7518e089bf513b0d1455917cd4b413098"
+        },
+        "common_names.dat": {
+          "bytes": 1359660,
+          "sha256": "18e724f7ff1ebbb3ab8e0373dcdb2b6b58ecd5b5071faa1372e45c5fed52ebd1"
+        },
+        "continent.dat": {
+          "bytes": 1188,
+          "sha256": "82c9ccac191c2e0dc6e8f901fce1a5c6f5d12c2dd93511a94a6680a58cb6d430"
+        },
+        "euro.cfg": {
+          "bytes": 2750,
+          "sha256": "58fbe77e106c92a8c3d4b735248c94969289540dd61286301ea860cdd487c25b"
+        },
+        "events_dan.cfg": {
+          "bytes": 373490,
+          "sha256": "e799e1917d6a4e7452934c6b43c2748edbc1f4c27f3d58c56dd258af928a43ad"
+        },
+        "events_eng.cfg": {
+          "bytes": 363098,
+          "sha256": "94cb8623c6f305335b9ce7761444766f9fe374ab53b075a935cebdf595e489ed"
+        },
+        "events_fra.cfg": {
+          "bytes": 386526,
+          "sha256": "e716750aef7af983beee7d4982be787cc0dbfd0778971b7bc9a8ff393a41f347"
+        },
+        "events_ger.cfg": {
+          "bytes": 366301,
+          "sha256": "ee895cc121d695d589fa0730e441dc364674f2b6ccf6e10bef9029ce02e8cd19"
+        },
+        "events_ita.cfg": {
+          "bytes": 403991,
+          "sha256": "4f215afb6d7b28026cb977679fc177d46826a1f7f5ce741e2a5d17c4a275990a"
+        },
+        "events_ned.cfg": {
+          "bytes": 384385,
+          "sha256": "b1708d950eba1fb21bac30a8843d1d805fdcd94a30d984ae36857605398ca33b"
+        },
+        "events_nor.cfg": {
+          "bytes": 361722,
+          "sha256": "1977f75dba89f068d39550313881e64e3a028bddcd2ccb38f5fc37a0e8821c43"
+        },
+        "events_por.cfg": {
+          "bytes": 369290,
+          "sha256": "2f2f34c233e6965e88d84b80c8b1e11d70e88faa227d30b0b3c24d4ab6697998"
+        },
+        "events_spa.cfg": {
+          "bytes": 386441,
+          "sha256": "5f50abdc8d40a463b37e5673a42574adbd86cfc0c430d06d3e75a10639f07484"
+        },
+        "events_swe.cfg": {
+          "bytes": 373216,
+          "sha256": "097e10417957ccf32a339d80bc2f268895ddec481226bc2c1a5ce5778169c495"
+        },
+        "first_names.dat": {
+          "bytes": 2347920,
+          "sha256": "950be6c96d7d79ab9961415ab0d0d1ec61c7cf499bd1507689f77f47c0cf9890"
+        },
+        "index.dat": {
+          "bytes": 1482,
+          "sha256": "c43dc35303a0853218e57c91a58d6aaeba23a9412debfdc1a0a882535e8cce1b"
+        },
+        "nat_club.dat": {
+          "bytes": 247506,
+          "sha256": "64e5555f37cb468b3afff38a31f97d92924c3755c0081909cfc036285bad82b3"
+        },
+        "nation.dat": {
+          "bytes": 61770,
+          "sha256": "81c094808e359eb86a28e296105aac81241c8f724eda03f734813d90fa62b5df"
+        },
+        "nation_comp.dat": {
+          "bytes": 2033,
+          "sha256": "e2ff2654476f4fdfff2ff3687bf6a6f201a60dee739214dc17dda55bb1848182"
+        },
+        "nation_comp_history.dat": {
+          "bytes": 1690,
+          "sha256": "bd520ec9cdb180a285db9eab655230272c965fddcb13f99ced2d0669bb107a4d"
+        },
+        "nations.dat": {
+          "bytes": 61770,
+          "sha256": "822bd32474673e0e693bb9f435d1d24f4358b2bbabe1d531208647baa5e4f743"
+        },
+        "officials.dat": {
+          "bytes": 9245,
+          "sha256": "679eb167497123956034a0c49753aba54794f44753766e4a28b67fe20d9a97a3"
+        },
+        "player_setup.cfg": {
+          "bytes": 2596,
+          "sha256": "2d2b77ac55d6e35ba6f2a5ef34d72de3d7001aadf47502fed0c4aa1f5aa05025"
+        },
+        "pundit.cfg": {
+          "bytes": 15875,
+          "sha256": "ba525f2a1f0d20ea06671159362bb7f58eea9bfa950237d6883472862534c2a5"
+        },
+        "second_names.dat": {
+          "bytes": 4848600,
+          "sha256": "8d519e54f58efc6365d5d0b3d88590552923cfa25555959e71f88ba08339c46f"
+        },
+        "stadium.dat": {
+          "bytes": 605748,
+          "sha256": "8855f9b955c5215094ea2369d6094af7f87312c3b17f721f2f2e1a49f5dcb81c"
+        },
+        "staff.dat": {
+          "bytes": 2421624,
+          "sha256": "32ca99bd87865b9f44e474b398fb81b58692b1cd156762b4a9a4e850f0c6721c"
+        },
+        "staff_comp.dat": {
+          "bytes": 54742,
+          "sha256": "00deec90c61a6f30bbebd2e211a6d4962a3b2bcbbf12522c43ac5dc192e2f46f"
+        },
+        "staff_comp_history.dat": {
+          "bytes": 25114,
+          "sha256": "9418b6bff9835ef221eb7c45ef43364eb34729ce22323c617c5265f365da36fc"
+        },
+        "staff_history.dat": {
+          "bytes": 94656,
+          "sha256": "3e9d3799e08d78b97f1408497b699ffe21670661a450a3d0fe50de87add3bc45"
+        },
+        "weather.cfg": {
+          "bytes": 18215,
+          "sha256": "640e1c350aa89b5696a85e725b4ebbe63ce5f785cc8cc7c13b662e95a035e212"
+        }
+      },
+      "season_basis": "User confirmed 1970/71"
+    },
+    {
+      "season": 1984,
+      "label": "1984-85",
+      "archive": "1984-85.zip",
+      "archive_bytes": 5680785,
+      "archive_sha256": "0ca1cef8ee5f5d22554f06a1a065888ff56c481652740417fda6334715cafc7f",
+      "source_file": "84-85.rar",
+      "source_sha256": "89b8b8bd98ab66f9c63f03f2cd3efdc43d2e3fbc47315a9350df2ad8e501aaa6",
+      "source_root": "v799/",
+      "staff_records": 90129,
+      "player_roles": 72595,
+      "nonplayer_roles": 18158,
+      "dual_roles": 624,
+      "review_counts": {
+        "AGE_OR_CAREER_REVIEW": 1643,
+        "BIRTH_DATE_INVALID": 10390,
+        "NATIONALITY_MISSING": 1,
+        "NAME_MISSING": 3
+      },
+      "tables": {
+        "city.dat": {
+          "bytes": 321104,
+          "sha256": "434d470be72ffb3abec7c971798ac17cbec84f33465f9d0de86ddad9e032057f"
+        },
+        "club.dat": {
+          "bytes": 6053439,
+          "sha256": "a0cb45ecbbfe7ef19c05abcc79a649f45b0b02ec8917c5ca0ac91c8a252ab67b"
+        },
+        "club_comp.dat": {
+          "bytes": 42051,
+          "sha256": "0febd4875717223a7777373a9cf1e5f953b556ef19427fa8c8c6ce077e0dcc88"
+        },
+        "club_comp_history.dat": {
+          "bytes": 200356,
+          "sha256": "883c6944b09e21b6778ae8ab79b95c06879402ef8f50c19d7c22e7c471f66837"
+        },
+        "colour.dat": {
+          "bytes": 1972,
+          "sha256": "f0467ce970264f86701975262271c0f7518e089bf513b0d1455917cd4b413098"
+        },
+        "common_names.dat": {
+          "bytes": 350520,
+          "sha256": "e3acdaab9f1d66cce8264bb6bc7fcb15a28518a905a8d9ac536f6b5780d45c11"
+        },
+        "continent.dat": {
+          "bytes": 1188,
+          "sha256": "82c9ccac191c2e0dc6e8f901fce1a5c6f5d12c2dd93511a94a6680a58cb6d430"
+        },
+        "euro.cfg": {
+          "bytes": 2681,
+          "sha256": "30b7505948ff15e983147fe52dc0773ac99a9b4b2f6c13519c8c02c6284290aa"
+        },
+        "first_names.dat": {
+          "bytes": 2259420,
+          "sha256": "90213373e0858c2e7f62216b3108ba61410f25b50a6b7a05fdc0501ab4c870bc"
+        },
+        "index.dat": {
+          "bytes": 1483,
+          "sha256": "c8d8279e45408cf142c2d1430808158bf2d07c9117be48933b3883741b584870"
+        },
+        "nat_club.dat": {
+          "bytes": 247506,
+          "sha256": "2ac24101caaadf81179d4a8bfb731fe5659c2890c8f590a7f18e51534058d74b"
+        },
+        "nation.dat": {
+          "bytes": 61770,
+          "sha256": "a80a2abf42b1f94f2aa9c2bab7376b0ac6effcf3664551083e3638d197f04415"
+        },
+        "nation_comp.dat": {
+          "bytes": 2033,
+          "sha256": "66a49c114a882989540058c5c1737efc45f8b1bc570107243038a256ee51237c"
+        },
+        "nation_comp_history.dat": {
+          "bytes": 2366,
+          "sha256": "6eb02b168e53b4c00095ea2142300813406aead36a9a125e40a95cabf414d752"
+        },
+        "officials.dat": {
+          "bytes": 12556,
+          "sha256": "612052a183be75890648482a6d828ddc1122554fb3c6db23a5a966fd8e8c3946"
+        },
+        "player_setup.cfg": {
+          "bytes": 76520,
+          "sha256": "1c081123e54f814a29caaf6ab23653bc6f6e208ae733a2d62c73ac2ecace35c8"
+        },
+        "second_names.dat": {
+          "bytes": 4512660,
+          "sha256": "9764e1e4dd554a70fb1f5014b1f36f3e052f309b71a7821ea470ecbab5be9713"
+        },
+        "stadium.dat": {
+          "bytes": 605670,
+          "sha256": "edb38f155a08a72abb6f2dcc5fd6aaeddaad17bf735f7d8d3aad0628520cb563"
+        },
+        "staff.dat": {
+          "bytes": 20917566,
+          "sha256": "27dbb678e5f1f160ca77ee105b6e65696f2e9b14b68a33c37ce8937b5249831b"
+        },
+        "staff_comp.dat": {
+          "bytes": 54742,
+          "sha256": "e4a4e08ee666c08dcc8a35cd87b7bb5c27e33755eaa331cd9ac793dfe3d7cf1b"
+        },
+        "staff_comp_history.dat": {
+          "bytes": 115884,
+          "sha256": "b70cfaa974186cb27fd608b7c3c3fc6fbdf9c5f0886bd5b4e7f37ee83775d3ff"
+        },
+        "staff_history.dat": {
+          "bytes": 1893834,
+          "sha256": "d78e7ef58d74a1344813c5138360f29f14a057690804359393f2b4151100e25a"
+        },
+        "weather.cfg": {
+          "bytes": 18215,
+          "sha256": "640e1c350aa89b5696a85e725b4ebbe63ce5f785cc8cc7c13b662e95a035e212"
+        }
+      }
+    },
+    {
+      "season": 1993,
+      "label": "1993-94",
+      "archive": "1993-94.zip",
+      "archive_bytes": 5455619,
+      "archive_sha256": "a142bf727925f1259f99413ed6992b97130c8bd30c5637308f45ea9e3ffeefaa",
+      "source_file": "93-94.rar",
+      "source_sha256": "84c3ad3efe70ce104bee95e6c975426489103552a7f8fbdb1491357e00194e7b",
+      "source_root": "93/data/",
+      "staff_records": 61125,
+      "player_roles": 39903,
+      "nonplayer_roles": 21284,
+      "dual_roles": 62,
+      "review_counts": {
+        "BIRTH_DATE_INVALID": 3787,
+        "NATIONALITY_MISSING": 58,
+        "AGE_OR_CAREER_REVIEW": 1361,
+        "NAME_MISSING": 2
+      },
+      "tables": {
+        "city.dat": {
+          "bytes": 303408,
+          "sha256": "7894df66343830f1aa31c0f287efacb5fff4d8361ca44ec8f6cd629c7f89b2eb"
+        },
+        "club.dat": {
+          "bytes": 6153371,
+          "sha256": "182d5f3d12b06c594b655266e89b5a98434316c806cb2a400e2f7c51a87368bb"
+        },
+        "club_comp.dat": {
+          "bytes": 41730,
+          "sha256": "0e97ff590fb5f7bd8eddaf1d53a4c31d89c296b07f2b430c340fceb5d5ec8a93"
+        },
+        "club_comp_history.dat": {
+          "bytes": 148356,
+          "sha256": "de14e5d5c02a5d6f82d00633e78feea729bef72fa17e5b2e9169d56d1fea438c"
+        },
+        "colour.dat": {
+          "bytes": 1972,
+          "sha256": "426fb9dba5c5a083d4327bc44babff648deb1365b8ba671a51ed133288507a25"
+        },
+        "common_names.dat": {
+          "bytes": 559800,
+          "sha256": "bf8bcf9d79e2239d6b5addf7a91daed86e9fb75915628bbf0e097d5038b7996a"
+        },
+        "continent.dat": {
+          "bytes": 1188,
+          "sha256": "82c9ccac191c2e0dc6e8f901fce1a5c6f5d12c2dd93511a94a6680a58cb6d430"
+        },
+        "euro.cfg": {
+          "bytes": 4206,
+          "sha256": "8e7e4e1c2311df5d7e691b2810bd41bb024099ce33936781697894cb0ebeba74"
+        },
+        "events_dan.cfg": {
+          "bytes": 373490,
+          "sha256": "e799e1917d6a4e7452934c6b43c2748edbc1f4c27f3d58c56dd258af928a43ad"
+        },
+        "events_eng.cfg": {
+          "bytes": 363098,
+          "sha256": "94cb8623c6f305335b9ce7761444766f9fe374ab53b075a935cebdf595e489ed"
+        },
+        "events_fra.cfg": {
+          "bytes": 386526,
+          "sha256": "e716750aef7af983beee7d4982be787cc0dbfd0778971b7bc9a8ff393a41f347"
+        },
+        "events_ger.cfg": {
+          "bytes": 366301,
+          "sha256": "ee895cc121d695d589fa0730e441dc364674f2b6ccf6e10bef9029ce02e8cd19"
+        },
+        "events_ita.cfg": {
+          "bytes": 403991,
+          "sha256": "4f215afb6d7b28026cb977679fc177d46826a1f7f5ce741e2a5d17c4a275990a"
+        },
+        "events_ned.cfg": {
+          "bytes": 384385,
+          "sha256": "b1708d950eba1fb21bac30a8843d1d805fdcd94a30d984ae36857605398ca33b"
+        },
+        "events_nor.cfg": {
+          "bytes": 361722,
+          "sha256": "1977f75dba89f068d39550313881e64e3a028bddcd2ccb38f5fc37a0e8821c43"
+        },
+        "events_por.cfg": {
+          "bytes": 369290,
+          "sha256": "2f2f34c233e6965e88d84b80c8b1e11d70e88faa227d30b0b3c24d4ab6697998"
+        },
+        "events_spa.cfg": {
+          "bytes": 386441,
+          "sha256": "5f50abdc8d40a463b37e5673a42574adbd86cfc0c430d06d3e75a10639f07484"
+        },
+        "events_swe.cfg": {
+          "bytes": 373216,
+          "sha256": "097e10417957ccf32a339d80bc2f268895ddec481226bc2c1a5ce5778169c495"
+        },
+        "first_names.dat": {
+          "bytes": 2210700,
+          "sha256": "0c46a1220bf8a9770c44d383510777e8d7c5f431932353759a3b4012cfda4d98"
+        },
+        "index.dat": {
+          "bytes": 1482,
+          "sha256": "11d4971ef59e49afb1a3c5cdd2005c76d2605a28ea0d215fedd0aced992cc0b4"
+        },
+        "nat_club.dat": {
+          "bytes": 247506,
+          "sha256": "6d532e3aeac7c3c58fa2773f833d7c0ca5fcee7f286f924467e4b2e452f0941b"
+        },
+        "nation.dat": {
+          "bytes": 61770,
+          "sha256": "df231b6fc81917d24d57c1b47730e147eedbdb73b850210a1b4893cf80339184"
+        },
+        "nation_comp.dat": {
+          "bytes": 2033,
+          "sha256": "414f21f7ebaa65c0ee584fb85a06bef8832355b2bfde1a999e32bec9ae6af3a1"
+        },
+        "nation_comp_history.dat": {
+          "bytes": 3094,
+          "sha256": "cf1e4ae94033f99eafd0922ae1efc1a1797997e017d071651dcb4a10370567e3"
+        },
+        "officials.dat": {
+          "bytes": 134332,
+          "sha256": "b45d2177846198df8b7255aa36cb8c47ae3386bcdd15ed4fa3039217bb570ebe"
+        },
+        "player_setup.cfg": {
+          "bytes": 22369,
+          "sha256": "2ee49b20748a63a92223c26310530d904e0aaf6a5dae80a8e6a4de369692ba06"
+        },
+        "pundit.cfg": {
+          "bytes": 15875,
+          "sha256": "ba525f2a1f0d20ea06671159362bb7f58eea9bfa950237d6883472862534c2a5"
+        },
+        "second_names.dat": {
+          "bytes": 5263500,
+          "sha256": "233298ab71a8411f9f489a4567289af4fbf794fc57f3eb7d9a365119bcbdccef"
+        },
+        "stadium.dat": {
+          "bytes": 555282,
+          "sha256": "0fe4e752c6b42759d45c490f91559d482646f96f52223b4c869f88dfdfd2e7cf"
+        },
+        "staff.dat": {
+          "bytes": 14142842,
+          "sha256": "0ae14886865a3304783a6b7ce0f5ad80c2e0b2495997b50a94043204c846463e"
+        },
+        "staff_comp.dat": {
+          "bytes": 54742,
+          "sha256": "62dfbc17936e82a821f7afea3b3fcbb86e64117016cd8f7d5a5fabd893337d3e"
+        },
+        "staff_comp_history.dat": {
+          "bytes": 115884,
+          "sha256": "c0b901a75bf5630ae7d8592ae9d503274c4c05a7fadca684f83b8fa2d5253b83"
+        },
+        "staff_history.dat": {
+          "bytes": 1024862,
+          "sha256": "9368af02931d693a4a4e562e0fa91fad37052b124301148b45cf47d2773092d7"
+        },
+        "weather.cfg": {
+          "bytes": 18216,
+          "sha256": "6d41825d1aee1991079eb31b8c102ee80c21739b92e512fe073abbb155d301c5"
+        }
+      }
+    },
+    {
+      "season": 1998,
+      "label": "1998-99",
+      "archive": "1998-99.zip",
+      "archive_bytes": 4957351,
+      "archive_sha256": "c764ab9a93df847d11d6ec2e309967c77a1d9549cc18902a638282eafe09abf0",
+      "source_file": "98-99.rar",
+      "source_sha256": "15a18aba21e9a2bb1c35f32fc596b3d24e11896b6085913fc850529993d53622",
+      "source_root": "98 181126/181126/",
+      "staff_records": 58789,
+      "player_roles": 36647,
+      "nonplayer_roles": 22264,
+      "dual_roles": 122,
+      "review_counts": {
+        "NATIONALITY_MISSING": 53,
+        "BIRTH_DATE_INVALID": 1465,
+        "AGE_OR_CAREER_REVIEW": 3645,
+        "NAME_MISSING": 1
+      },
+      "tables": {
+        "city.dat": {
+          "bytes": 303408,
+          "sha256": "7894df66343830f1aa31c0f287efacb5fff4d8361ca44ec8f6cd629c7f89b2eb"
+        },
+        "club.dat": {
+          "bytes": 6164410,
+          "sha256": "7ee82b23fbf6ce09f2ac8148da7f9a9993d57b03d64ffecafcf403c5db792d6f"
+        },
+        "club_comp.dat": {
+          "bytes": 41730,
+          "sha256": "0e97ff590fb5f7bd8eddaf1d53a4c31d89c296b07f2b430c340fceb5d5ec8a93"
+        },
+        "club_comp_history.dat": {
+          "bytes": 179088,
+          "sha256": "f7019612761a4555b560fca1b1c6c77c8938fdeae0fb8998c8d18947bf6e736b"
+        },
+        "colour.dat": {
+          "bytes": 1972,
+          "sha256": "426fb9dba5c5a083d4327bc44babff648deb1365b8ba671a51ed133288507a25"
+        },
+        "common_names.dat": {
+          "bytes": 547140,
+          "sha256": "7cbe02f132d1b31b9017d401115148a07e35e221eef8db0fbd8832f3a11cafbe"
+        },
+        "continent.dat": {
+          "bytes": 1188,
+          "sha256": "82c9ccac191c2e0dc6e8f901fce1a5c6f5d12c2dd93511a94a6680a58cb6d430"
+        },
+        "euro.cfg": {
+          "bytes": 1499,
+          "sha256": "33721f771371ec17e595c0a9c77209e0e7f07f5d5c964fd4c2e6ae3b3590149a"
+        },
+        "first_names.dat": {
+          "bytes": 2177580,
+          "sha256": "6e418edf20715fe06d675e5c2516a61fa47fd99337a8cced60ae4f192d6f4439"
+        },
+        "index.dat": {
+          "bytes": 1482,
+          "sha256": "f79f84262671bef35b51b1ece2f7c06d40f2de279c74ef99b2b0cedcdf7b8e51"
+        },
+        "nat_club.dat": {
+          "bytes": 247506,
+          "sha256": "9099f2fea29332d579decdd9cc3b9dfcbffa6294099ffbb8edb52002bafde28b"
+        },
+        "nation.dat": {
+          "bytes": 61770,
+          "sha256": "79847dbb779e4f336c9de54eed31c3a1927a00c71c75b5c17e3a30a6a7a264bd"
+        },
+        "nation_comp.dat": {
+          "bytes": 2033,
+          "sha256": "414f21f7ebaa65c0ee584fb85a06bef8832355b2bfde1a999e32bec9ae6af3a1"
+        },
+        "nation_comp_history.dat": {
+          "bytes": 3718,
+          "sha256": "8514814340b319ed9903cce5700a643ca6ad214b7e7668ab4c11f6d1b308d0fc"
+        },
+        "officials.dat": {
+          "bytes": 134332,
+          "sha256": "86732d099c1f7b4d54fe7a0bfaab651ea5b1b37e366984441a099f40c98dab6a"
+        },
+        "player_setup.cfg": {
+          "bytes": 36507,
+          "sha256": "ba823f41492c227b6a601b79e404a074b0e5bb6efcb9a96023b2cab1dbf37970"
+        },
+        "second_names.dat": {
+          "bytes": 5174520,
+          "sha256": "7fcfcdaecb2d2422aa881fe726fd341882dfd0fd40e83fe5306af4aa37f9e28e"
+        },
+        "stadium.dat": {
+          "bytes": 555516,
+          "sha256": "c659d71ae9736598f676c15b18ac533bef02d16bf075ab34c90723354365a2bc"
+        },
+        "staff.dat": {
+          "bytes": 13603130,
+          "sha256": "8195fc31040e807190b33a6b8bd5a678ebe40bb336a6b824b052ab9cf29607e4"
+        },
+        "staff_comp.dat": {
+          "bytes": 54742,
+          "sha256": "62dfbc17936e82a821f7afea3b3fcbb86e64117016cd8f7d5a5fabd893337d3e"
+        },
+        "staff_comp_history.dat": {
+          "bytes": 115884,
+          "sha256": "b17b7415a569d06ccbe6f5e05b4036c45fc2aae6fd845180be7d8a5cae57ac05"
+        },
+        "staff_history.dat": {
+          "bytes": 1763937,
+          "sha256": "5549708af8c5549c184d7abb2bbdb581186ebc847f88bc0dfc60812359e2702c"
+        },
+        "weather.cfg": {
+          "bytes": 18216,
+          "sha256": "6d41825d1aee1991079eb31b8c102ee80c21739b92e512fe073abbb155d301c5"
+        }
+      }
+    },
+    {
+      "kind": "legends",
+      "order": "last",
+      "season": null,
+      "label": "Legends and Stars",
+      "archive": "legends-source.zip",
+      "archive_bytes": 14243192,
+      "archive_sha256": "9319c676ae840161e02bc9992c57a2a1497498ed8df52b0da45a56a566ba50e2",
+      "source_file": "ChampmanLegends.rar",
+      "source_sha256": "7926ab220e211346ffcde2fc23404cd959d32a96c29e234d6eb9095ae1127c6e",
+      "source_root": "data legends & stars/",
+      "intake_only": true,
+      "enabled": true,
+      "birth_policy": "Reconstruct real DOB from verified sources before intake",
+      "duplicate_policy": "Discard already present identities before adding new players",
+      "initial_club_policy": "For new people retain the club in this legends source, not a different career club",
+      "tables": {
+        "city.dat": {
+          "bytes": 462224,
+          "sha256": "485137840a7cb7f54193497b8756daffe5b6da6d0209366f7547f80c9f402699"
+        },
+        "club.dat": {
+          "bytes": 6842437,
+          "sha256": "a2b65570501c37d52919377abb6eec0ae1090b6492bcd447917aabe5c748fc41"
+        },
+        "club_comp.dat": {
+          "bytes": 46331,
+          "sha256": "6fee0eff5f38b6bf41ff857540befcf2081709e10022734dc102938181f8a186"
+        },
+        "club_comp_history.dat": {
+          "bytes": 279552,
+          "sha256": "e3c5231ba3849c114ece31f99458d1b31ce778cadf5668c54018b29045c5badb"
+        },
+        "colour.dat": {
+          "bytes": 1972,
+          "sha256": "3c06e75951fa5bce111090c14bdcc4b543f9bbfcbdb2131b8e29fc94cd9f1f0e"
+        },
+        "common_names.dat": {
+          "bytes": 814260,
+          "sha256": "4e4c2d466c9f75b6769cfaf4a5f81faeca2a1a412707c0a9fdbdcf92a667af26"
+        },
+        "continent.dat": {
+          "bytes": 1188,
+          "sha256": "c0079d3e7ab71908f99e76bc68df373e0acb4249d5367abbe8807c376a92301a"
+        },
+        "euro.cfg": {
+          "bytes": 4477,
+          "sha256": "bfe9e66d32b2e916ac8785f240116b2e43e7ce89f73d683a4e4b94daf29a28be"
+        },
+        "events_dan.cfg": {
+          "bytes": 373490,
+          "sha256": "e799e1917d6a4e7452934c6b43c2748edbc1f4c27f3d58c56dd258af928a43ad"
+        },
+        "events_eng.cfg": {
+          "bytes": 363098,
+          "sha256": "94cb8623c6f305335b9ce7761444766f9fe374ab53b075a935cebdf595e489ed"
+        },
+        "events_fra.cfg": {
+          "bytes": 386526,
+          "sha256": "e716750aef7af983beee7d4982be787cc0dbfd0778971b7bc9a8ff393a41f347"
+        },
+        "events_ger.cfg": {
+          "bytes": 366301,
+          "sha256": "ee895cc121d695d589fa0730e441dc364674f2b6ccf6e10bef9029ce02e8cd19"
+        },
+        "events_ita.cfg": {
+          "bytes": 403991,
+          "sha256": "4f215afb6d7b28026cb977679fc177d46826a1f7f5ce741e2a5d17c4a275990a"
+        },
+        "events_ned.cfg": {
+          "bytes": 384385,
+          "sha256": "b1708d950eba1fb21bac30a8843d1d805fdcd94a30d984ae36857605398ca33b"
+        },
+        "events_nor.cfg": {
+          "bytes": 361722,
+          "sha256": "1977f75dba89f068d39550313881e64e3a028bddcd2ccb38f5fc37a0e8821c43"
+        },
+        "events_por.cfg": {
+          "bytes": 369290,
+          "sha256": "2f2f34c233e6965e88d84b80c8b1e11d70e88faa227d30b0b3c24d4ab6697998"
+        },
+        "events_spa.cfg": {
+          "bytes": 386441,
+          "sha256": "5f50abdc8d40a463b37e5673a42574adbd86cfc0c430d06d3e75a10639f07484"
+        },
+        "events_swe.cfg": {
+          "bytes": 373216,
+          "sha256": "097e10417957ccf32a339d80bc2f268895ddec481226bc2c1a5ce5778169c495"
+        },
+        "first_names.dat": {
+          "bytes": 3699420,
+          "sha256": "cfa4952450e1b7006b62a272af8e44a991043cafe9a062e0ebc9d7865198dbf6"
+        },
+        "index.dat": {
+          "bytes": 1482,
+          "sha256": "e4c35807a872d2c4fa7f5aafcb7a9d947a6f12de3a7cdd21ac297663f4a3878b"
+        },
+        "nat_club.dat": {
+          "bytes": 266098,
+          "sha256": "62dd9da2eafc324c74a0feb376fde27f63e76e0ece26a75f3eec31a9ee19e5b6"
+        },
+        "nation.dat": {
+          "bytes": 66410,
+          "sha256": "be4fcc334ba462b10dd850cfa00480d11e17856586f6bddcc7a3fd976f837780"
+        },
+        "nation_comp.dat": {
+          "bytes": 2033,
+          "sha256": "79dedfc31f731790020766a16188b42f24a0b33910ed6af9c386817e172db7f0"
+        },
+        "nation_comp_history.dat": {
+          "bytes": 5072,
+          "sha256": "290f2b24398874df0e4716272f2319a9b4df497bc019571ebfc7e68fa9514492"
+        },
+        "officials.dat": {
+          "bytes": 156692,
+          "sha256": "2b6a3aadc88eed2cafb6b2d81f7f7d3278abbff944d3c9bb2598e1401400fbc1"
+        },
+        "player_setup.cfg": {
+          "bytes": 815365,
+          "sha256": "10277faab9f440c7e4b1a2b45596a3fb4741326c78ba90b7697e6ab0dcdb6516"
+        },
+        "pundit.cfg": {
+          "bytes": 15875,
+          "sha256": "ba525f2a1f0d20ea06671159362bb7f58eea9bfa950237d6883472862534c2a5"
+        },
+        "second_names.dat": {
+          "bytes": 7564080,
+          "sha256": "b35ab1f84bfe154ae1735f4cc255ac521179fd50dfca4c09b024dc9716e75ff0"
+        },
+        "stadium.dat": {
+          "bytes": 881634,
+          "sha256": "3651bba2055385ed491f5c4aa45ced5ce79668f634223a2727d9acf61c8f3a70"
+        },
+        "staff.dat": {
+          "bytes": 37857764,
+          "sha256": "b4563d1d0e23b7b7fd257866b820831bb39644e16714ed351517c2c88dee5df3"
+        },
+        "staff_comp.dat": {
+          "bytes": 54843,
+          "sha256": "89bb12bd3588aabb33ac9ef00c155596a313fe7027e1c79b2a834850c62f60c9"
+        },
+        "staff_comp_history.dat": {
+          "bytes": 130790,
+          "sha256": "603e6dd5f6321a7bc74081be9e50607675e25618bc658dd8109f06f1f8a9c75f"
+        },
+        "staff_history.dat": {
+          "bytes": 6216594,
+          "sha256": "ef0dc6e6a952274ceeb16fcea5e39d7fb335151509398aa751b486e56374b5bb"
+        },
+        "weather.cfg": {
+          "bytes": 60548,
+          "sha256": "654a023fa6a46583e6623023b5c2ce9d4110b58c99f8447c27a2af661d269920"
+        }
+      },
+      "intake_selection": "reviewed allowlist only; raw DOBs never used",
+      "reviewed_players": 25,
+      "review_file": "legends-research.json",
+      "pending_file": "legends-pending.csv",
+      "pending_players": 1931
+    }
+  ]
+}

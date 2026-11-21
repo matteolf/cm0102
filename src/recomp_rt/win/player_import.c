@@ -49,7 +49,7 @@ typedef struct {
  uint8_t detail[256], source_values[160];
  Person original, corrected;
 } ImportIssue;
-typedef struct { Person *p; uint32_t n,cap; uint8_t *sources; uint32_t ns; int old_policy; ImportSource *meta; ImportIssue *issues; uint32_t ni, issue_cap; } Catalog;
+typedef struct { Person *p; uint32_t n,cap; uint8_t *sources; uint32_t ns; int old_policy; ImportSource *meta; ImportIssue *issues; uint32_t ni, issue_cap; Person *legends; uint32_t nlegends, legends_cap, legends_omitted; } Catalog;
 typedef struct { uint8_t *p; size_t n; } Data;
 typedef struct { uint32_t n,off,size; int present; } Table;
 typedef struct {int32_t id;uint32_t row;} DatabaseId;
@@ -108,7 +108,7 @@ const char *player_import_pack_path(void)
  if((size_t)snprintf(path,sizeof path,"%s/players-%s.bin",dir,token)>=sizeof path)return NULL;
  return path;
 }
-static void catalog_free(Catalog *c){free(c->p);free(c->sources);free(c->meta);free(c->issues);memset(c,0,sizeof *c);}
+static void catalog_free(Catalog *c){free(c->p);free(c->sources);free(c->meta);free(c->issues);free(c->legends);memset(c,0,sizeof *c);}
 static int grow(Catalog *c,uint32_t count)
 {
  /* One new snapshot can overlap every existing identity. Leave merge room,
@@ -361,7 +361,9 @@ static int qualified_identity(const Person *p,uint8_t out[32])
 static int identity(Person *p)
 {
  if(gold_messi_record(p->b)){memcpy(p->b,gold_messi_identity,32);return 1;}
- Person canonical=*p;if(gold_lamine_record(p->b)){memset(canonical.b+32,0,104);strcpy((char*)canonical.b+32,"Lamine");strcpy((char*)canonical.b+84,"Yamal");return name_identity(&canonical,p->b);}
+ Person canonical=*p;
+ if(gold_pato_record(p->b)){memset(canonical.b+32,0,104);strcpy((char*)canonical.b+32,"Alexandre");strcpy((char*)canonical.b+84,"Rodrigues da Silva");return name_identity(&canonical,p->b);}
+ if(gold_lamine_record(p->b)){memset(canonical.b+32,0,104);strcpy((char*)canonical.b+32,"Lamine");strcpy((char*)canonical.b+84,"Yamal");return name_identity(&canonical,p->b);}
  uint8_t legacy[32];if(!name_identity(p,legacy))return 0;
  /* Preserve existing keys. A newly recovered nickname alone must not collide
   * with an unrelated player with the same nickname and a different birthday. */
@@ -372,8 +374,9 @@ static int identity(Person *p)
 }
 static int corrected_known_profile(Person *p)
 {
- int messi=gold_messi_record(p->b);
- if(!gold_historical_person_fix(p->b)&&!messi)return 0;
+ int messi=gold_messi_record(p->b),pato=gold_pato_record(p->b);
+ if(!gold_historical_person_fix(p->b)&&!messi&&!pato)return 0;
+ if(pato)put32(p->b+444,(u32(p->b+444)&~(FREE_AGENT|CLUB_CONFLICT))|CAREER);
  if(messi&&gold_ascii_equal((char*)p->b+196,"F.C. Barcelona")&&gold_ascii_equal((char*)p->b+248,"Spain")&&!(p->b[430]=='F'&&p->b[431]=='A'))put32(p->b+444,u32(p->b+444)&~CLUB_CONFLICT);
  return identity(p);
 }
@@ -413,6 +416,7 @@ static const SeasonKnownDb *known(const Database *d)
 }
 static uint32_t snapshot(const SeasonKnownDb *k)
 {
+ if(!strcmp(k->name,"Legends and Stars"))return 20010701;
  if(!strcmp(k->name,"3.9.60"))return 20010701;
  if(!strcmp(k->name,"3.9.65"))return 20011201;
  if(!strcmp(k->name,"3.9.68"))return 20020701;
@@ -526,6 +530,7 @@ static int add_database(Catalog *c,const Database *d,const uint8_t *source,const
   if(k==&player_import_sources[i].database){sh=&player_import_sources[i].dates;break;}
  uint32_t date=snapshot(k);if(!sh||!date)return unknown_database(c,d,source,db);
  fprintf(stderr,"recomp: player import: recognized %s; staff format %u bytes; birth shift %+d; career shift %+d\n",k->name,d->t[6].size,sh->birth,sh->staff_history);
+ int legends=!strcmp(k->name,"Legends and Stars");
  uint32_t ns=d->t[6].n;First *first=calloc(ns?ns:1,sizeof *first);if(!first)return 0;
  uint8_t *ambiguous=homonyms(d);if(!ambiguous){free(first);return 0;}
  for(uint32_t i=0;i<ns;i++)first[i].club=-1;
@@ -548,19 +553,33 @@ static int add_database(Catalog *c,const Database *d,const uint8_t *source,const
   int nickname=!last_ok&&p.b[136];
   if(nickname){memset(p.b+32,0,52);memcpy(p.b+84,p.b+136,52);last_ok=1;}
   if(!last_ok||(!nickname&&!identity(&p)))reason="NAME_MISSING";
-  int has_birth=birth(&p,s,sh,(int)(date/10000))&&!u32(p.b+192);
-  if(u16(p.b+188)&&u16(p.b+188)<PLAYER_IMPORT_MIN_BIRTH_YEAR)continue;
+  /* Legends ages are artificial. Only independently reviewed source records
+   * may enter; all other rows remain in the source/research audit. */
+  const uint8_t *legend_nat=canonical(d,4,i32(s+26));
+  if(legend_nat&&memchr(legend_nat+4,0,51))text(p.b+300,legend_nat+4,50);
+  const GoldLegend *legend=legends?gold_legend_source((unsigned)i32(s),p.b):NULL;
+  if(legends&&!legend){c->legends_omitted++;continue;}
+  int has_birth;
+  if(legend){put16(p.b+188,legend->year);put16(p.b+190,legend->day);has_birth=1;}
+  else has_birth=birth(&p,s,sh,(int)(date/10000))&&!u32(p.b+192);
+  if(u16(p.b+188)&&!gold_intake_birth_allowed(p.b))continue;
   if(!has_birth&&!reason)reason=u16(s+18)?"BIRTH_DATE_INVALID":"BIRTH_DATE_MISSING";
   const uint8_t *nat=canonical(d,4,i32(s+26));
   if(nat&&memchr(nat+4,0,51))text(p.b+300,nat+4,50);
   if(nickname&&!identity(&p)&&!reason)reason="NAME_MISSING";
   if(!p.b[300]&&!reason)reason="NATIONALITY_MISSING";
-  First *f=first+i;int unemployed=i32(s+57)==-1;int career=!unemployed&&f->club>=0&&(!has_birth||f->year>=(int)u16(p.b+188)+5);int32_t cid=career?f->club:i32(s+57);
+  First *f=first+i;int unemployed=i32(s+57)==-1;int career=!legends&&!unemployed&&f->club>=0&&(!has_birth||f->year>=(int)u16(p.b+188)+5);int32_t cid=career?f->club:i32(s+57);
   if(!unemployed&&!club(d,cid,p.b+196,p.b+248)&&!reason)reason="CLUB_MISSING";
   if((!attributes||i32(s)!=(int32_t)i)&&!reason)reason="IDENTITY_INCOMPLETE";
   put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(unemployed?FREE_AGENT:0)|(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));if(attributes)memcpy(p.b+352,attributes,70);memcpy(p.b+422,s+0x56,8);historical_best_player(p.b+352,p.b+352);historical_best_personality(p.b+422,p.b+422);
   if(unemployed){p.b[430]='F';p.b[431]='A';}
   corrected_known_profile(&p);
+  if(legends&&!reason){
+   /* Defer this add-only source until every ordinary ZIP has been merged.
+    * Input selection order cannot give Legends precedence over another DB. */
+   if(c->nlegends==c->legends_cap){uint32_t cap=c->legends_cap?c->legends_cap*2:32;Person *next=realloc(c->legends,(size_t)cap*sizeof *next);if(!next){free(first);free(ambiguous);return 0;}c->legends=next;c->legends_cap=cap;}
+   c->legends[c->nlegends++]=p;continue;
+  }
   existing_qualified_person(c,start,&p);
   if(!reason&&(u32(p.b+444)&REVIEW))reason=review_reason(u32(p.b+444));
   if(!has_birth)continue;
@@ -792,6 +811,29 @@ done:catalog_free(&c);import_unlock(held);return ok;
 }
 
 
+static int append_legends(Catalog *c)
+{
+ /* Sources are complete: only now append verified missing Legends. */
+ uint32_t baseline=c->n,legends_added=0;
+ for(uint32_t i=0;i<c->nlegends;i++){
+  Person p=c->legends[i];existing_qualified_person(c,baseline,&p);
+  const Person *prior=baseline?bsearch(&p,c->p,baseline,sizeof *c->p,person_cmp):NULL;
+  if(prior){
+   if(!memcmp(prior->b+188,p.b+188,4)&&same_text(prior->b+300,p.b+300))continue;
+   /* A reviewed Argentine born in 1916 is not the Colombian namesake born
+    * in 2007. Keep the old key intact and qualify the new complete identity. */
+   if(!qualified_identity(&p,p.b))return 0;
+   if(bsearch(&p,c->p,baseline,sizeof *c->p,person_cmp))continue;
+  }
+  int duplicate=0;for(uint32_t j=baseline;j<c->n;j++)if(!person_cmp(&p,c->p+j)){duplicate=1;break;}
+  if(duplicate)continue;
+  if(!grow(c,c->n+1)){return 0;}
+  c->p[c->n++]=p;legends_added++;
+ }
+ if(legends_added)qsort(c->p,c->n,sizeof *c->p,person_cmp);
+ fprintf(stderr,"recomp: Legends last/add-only: %u verified candidates, %u new identities; existing players untouched\n",c->nlegends,legends_added);
+ return 1;
+}
 int player_import_archives(const char *const *paths,size_t n,char *report,size_t room)
 {
  if(report&&room)*report=0;
@@ -807,20 +849,20 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
   int readable=seasons_sha_file(paths[i],&size,hex);
   if(!readable){SeasonsSha sha;seasons_sha_init(&sha);seasons_sha_update(&sha,"unreadable:",11);seasons_sha_update(&sha,paths[i],strlen(paths[i]));seasons_sha_hex(&sha,hex);}
   for(int j=0;j<32;j++){char x[3]={hex[j*2],hex[j*2+1],0};digest[j]=(uint8_t)strtoul(x,NULL,16);}
-  int exists=0;for(uint32_t j=0;j<c.ns;j++)if(!memcmp(c.sources+j*32,digest,32)){exists=1;break;}if(exists&&!retry_structure(&c,digest)){duplicates++;continue;}
+  int exists=0;for(uint32_t j=0;j<c.ns;j++)if(!memcmp(c.sources+j*32,digest,32)){exists=1;break;}if(exists&&strcmp(hex,gold_legends_archive_sha256)&&!retry_structure(&c,digest)){duplicates++;continue;}
   if(!exists&&c.ns>=10000){message(report,room,"Troppi archivi importati.");goto done;}
   /* Importing a ZIP only appends source issues; existing issue rows and
    * source metadata are untouched. Snapshot the merged players only, rather
    * than copying several GB of source history for every archive. */
   if(exists)remove_source_issues(&c,digest);
-  uint32_t before_n=c.n,before_issues=c.ni;
+  uint32_t before_n=c.n,before_issues=c.ni,before_legends=c.nlegends,before_omitted=c.legends_omitted;
   Person *before=malloc((size_t)c.n*sizeof *before+1);
   if(!before){message(report,room,"Memoria insufficiente per proteggere i giocatori prima dell'importazione.");goto done;}
   if(c.n)memcpy(before,c.p,(size_t)c.n*sizeof *before);
   fprintf(stderr,"recomp: player import: ZIP %zu/%zu: %s; %u persone, %u record fonte\n",i+1,n,paths[i],c.n,c.ni);
   err[0]=0;
   if(!readable||!import_zip(&c,paths[i],staging,digest,err,sizeof err)){
-   free(c.p);c.p=before;before=NULL;c.n=c.cap=before_n;c.ni=before_issues;failed++;
+   free(c.p);c.p=before;before=NULL;c.n=c.cap=before_n;c.ni=before_issues;c.nlegends=before_legends;c.legends_omitted=before_omitted;failed++;
    if(!issue_add(&c,digest,"",UINT32_MAX,readable?"ZIP_INVALID":"ZIP_UNREADABLE",NULL))goto done;
    snprintf((char *)c.issues[c.ni-1].detail,256,"%.255s",readable?err:"Impossibile leggere lo ZIP selezionato.");
   }
@@ -836,6 +878,7 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
   memcpy(c.sources+c.ns++*32,digest,32);imported++;
 
  }
+ if(!append_legends(&c)){message(report,room,"Memoria insufficiente per aggiungere Legends. Catalogo precedente conservato.");goto done;}
  fprintf(stderr,"recomp: player import: controllo duplicati e date: %u persone, %u record fonte\n",c.n,c.ni);
  PolicyResult policy;if(!automatic_catalog(&c,&policy)){message(report,room,"Impossibile applicare la pulizia automatica. Catalogo precedente conservato.");goto done;}
  if(policy.changed)rebuild=1;
@@ -843,6 +886,7 @@ int player_import_archives(const char *const *paths,size_t n,char *report,size_t
  if((imported||rebuild)&&!save_catalog(dir,&c,&ready)){message(report,room,"Impossibile salvare l'importazione. %s\nIl database precedente resta disponibile.",save_error);goto done;}
  if(!imported&&!rebuild)for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
  message(report,room,"Importazione completata: %u ZIP registrati, %u gia presenti.\n%u giocatori disponibili, %u identita da verificare.\nI giocatori entrano solo dai 12 anni compiuti.%s",imported,duplicates,ready,c.n-ready,c.old_policy?"\nCatalogo precedente: riseleziona tutti i vecchi ZIP per recuperare motivi ed esclusi.":"");ok=1;
+ if(c.nlegends||c.legends_omitted){size_t used=report?strlen(report):0;if(report&&used<room)snprintf(report+used,room-used,"\nLegends: %u candidati verificati elaborati per ultimi; %u record non aggiunti (presenti o non verificati).",c.nlegends,c.legends_omitted);}
  unsigned pending=0;for(uint32_t i=0;i<c.ni;i++)if(!u32(c.issues[i].state))pending++;
  size_t used=report?strlen(report):0;if(report&&used<room)snprintf(report+used,room-used,"\n%u record esclusi/da correggere; %u ZIP rifiutati. Dettagli: correzioni.csv e riepilogo.txt.",pending,failed);
  for(uint32_t j=0;j<c.ni;j++)if(!u32(c.issues[j].state)&&u32(c.issues[j].id)==UINT32_MAX){

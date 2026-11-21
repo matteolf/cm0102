@@ -1,6 +1,7 @@
 #ifndef GOLD_PLAYER_IMPORT_H
 #define GOLD_PLAYER_IMPORT_H
 #include <stddef.h>
+#include "historical_legends.h"
 /* Shared persisted-pack limit; independent of active players in a career. */
 #define PLAYER_IMPORT_MIN_BIRTH_YEAR 1980u
 #define PLAYER_IMPORT_MAX_PLAYERS 2000000u

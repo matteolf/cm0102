@@ -28,14 +28,14 @@ static int from_utf8(const char *s,uint8_t out[52])
 }
 static void birth_text(const Person *p,char out[32])
 {
- int y=(int)u16(p->b+188),day=(int)u16(p->b+190),m=1;if(y<1901||day>=365+leap(y)){out[0]=0;return;}
+ int y=(int)u16(p->b+188),day=(int)u16(p->b+190),m=1;if(y<1800||day>=365+leap(y)){out[0]=0;return;}
  while(m<12&&day>=mdays(y,m)){day-=mdays(y,m);m++;}snprintf(out,32,"%04d-%02d-%02d",y,m,day+1);
 }
 static int parse_birth(const char *s,Person *p)
 {
  if(strlen(s)!=10)return 0;
  for(int i=0;i<10;i++)if(i!=4&&i!=7&&(s[i]<'0'||s[i]>'9'))return 0;
- int y,m,d;char tail;if(strlen(s)!=10||sscanf(s,"%4d-%2d-%2d%c",&y,&m,&d,&tail)!=3||s[4]!='-'||s[7]!='-'||y<1901||y>9987||m<1||m>12||d<1||d>mdays(y,m))return 0;
+ int y,m,d;char tail;if(strlen(s)!=10||sscanf(s,"%4d-%2d-%2d%c",&y,&m,&d,&tail)!=3||s[4]!='-'||s[7]!='-'||y<1800||y>9987||m<1||m>12||d<1||d>mdays(y,m))return 0;
  int day=d-1;for(int i=1;i<m;i++)day+=mdays(y,i);put16(p->b+188,(unsigned)y);put16(p->b+190,(unsigned)day);put32(p->b+192,0);return 1;
 }
 static const char *source_name(const Catalog *c,const uint8_t *digest)
@@ -86,7 +86,7 @@ static int export_csv_guide(const char *dir)
  "Non serve action: le correzioni valide e le proposte complete dei conflitti vengono applicate al reimport.\r\n"
  "I vecchi CSV con action restano leggibili solo per compatibilita.\r\n"
  "Excel mostra ######## quando la colonna della data e stretta: allargala e verifica la data reale, non scrivere ######## nel CSV.\r\n"
- "Date reali AAAA-MM-GG oppure GG/MM/AAAA, solo dal 01-01-1980. Nome facoltativo, cognome obbligatorio.\r\n"
+ "Date reali AAAA-MM-GG oppure GG/MM/AAAA. Prima del 1980 occorre una identita storica verificata con fine carriera. Nome facoltativo, cognome obbligatorio.\r\n"
  "Club e club_nation entrambi vuoti indicano uno svincolato senza contratto.\r\n"
  "Salva in CSV UTF-8 con separatore ; e usa Reimporta correzioni CSV nel preparatore.\r\n"
  "Il pacchetto conserva profili consolidati e decisioni manuali, non milioni di copie delle fonti.\r\n"
@@ -385,7 +385,7 @@ static int import_csv_snapshot(const char *path,char *report,size_t room)
   if(!fields[14][0])memset(p.b+32,0,52);
   why="surname non valido o mancante: massimo 50 caratteri CP1252, senza formule";if(!from_utf8(fields[15],p.b+84))goto row_invalid;
   if(!db_birth(fields[16],&p)){snprintf(date_error,sizeof date_error,"birth_date non valida: '%.*s'. Usa AAAA-MM-GG oppure GG/MM/AAAA; la riga resta da correggere se manca la data reale",100,fields[16]);why=date_error;goto row_invalid;}
-  why="Nati prima del 01-01-1980 esclusi: il filtro e permanente";if(u16(p.b+188)<PLAYER_IMPORT_MIN_BIRTH_YEAR)goto row_invalid;
+  why="Nati prima del 01-01-1980: occorre una identita storica verificata con fine carriera";if(!gold_intake_birth_allowed(p.b))goto row_invalid;
   why="nationality mancante o non leggibile";if(!from_utf8(fields[17],p.b+300))goto row_invalid;
   int explicit_free=!fields[19][0]&&(!strcasecmp(fields[18],"Svincolato")||!strcasecmp(fields[18],"Free agent"));
   why="club e club_nation mancanti o non leggibili";if(explicit_free||(!fields[18][0]&&!fields[19][0])){memset(p.b+196,0,104);p.b[430]='F';p.b[431]='A';}else if(!from_utf8(fields[18],p.b+196)||!from_utf8(fields[19],p.b+248))goto row_invalid;
@@ -541,6 +541,6 @@ int player_import_prepare_catalog(char *report,size_t room)
   if(!save_catalog(dir,&c,&ready)){message(report,room,"Pulizia non salvata: %s",save_error);goto done;}
  }else for(uint32_t i=0;i<c.n;i++)if(!(u32(c.p[i].b+444)&REVIEW))ready++;
  if(!export_catalog_csv(dir,&c)){message(report,room,"Catalogo pulito e salvato; CSV non aggiornati: riprova la preparazione.");goto done;}
- message(report,room,"Pulizia: %u persone e %u record esclusi rimossi; %u disponibili. Filtro permanente: nascita dal 01-01-1980.",before>c.n?before-c.n:0,records>c.ni?records-c.ni:0,ready);ok=1;
+ message(report,room,"Pulizia: %u persone e %u record esclusi rimossi; %u disponibili. Nascita dal 01-01-1980 oppure identita storica verificata con fine carriera.",before>c.n?before-c.n:0,records>c.ni?records-c.ni:0,ready);ok=1;
 done:catalog_free(&c);import_unlock(held);return ok;
 }

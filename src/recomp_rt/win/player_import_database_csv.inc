@@ -79,7 +79,7 @@ static int db_birth(const char *s,Person *p)
  while(n&&(*s==' '||*s=='\t')){s++;n--;}
  if(n>=sizeof text)return 0;memcpy(text,s,n);text[n]=0;s=text;
  if(parse_birth(s,p))return 1;
- int d,m,y;char extra;if(sscanf(s,"%d/%d/%d%c",&d,&m,&y,&extra)!=3||y<1901||y>9987||m<1||m>12||d<1||d>mdays(y,m))return 0;
+ int d,m,y;char extra;if(sscanf(s,"%d/%d/%d%c",&d,&m,&y,&extra)!=3||y<1800||y>9987||m<1||m>12||d<1||d>mdays(y,m))return 0;
  char iso[32];snprintf(iso,sizeof iso,"%04d-%02d-%02d",y,m,d);return parse_birth(iso,p);
 }
 static const char *db_make_person(const Catalog *c,const Person *old,char fields[DB_COLS][2048],Person *p)
@@ -89,7 +89,7 @@ static const char *db_make_person(const Catalog *c,const Person *old,char fields
  if(!fields[2][0])memset(p->b+32,0,52);
  if(!from_utf8(fields[3],p->b+84))return "cognome mancante o non valido: massimo 50 caratteri CP1252, senza formule";
  if(!db_birth(fields[4],p))return "data_nascita non valida: usa AAAA-MM-GG, per esempio 2005-03-21";
- if(u16(p->b+188)<PLAYER_IMPORT_MIN_BIRTH_YEAR)return "Nati prima del 01-01-1980 esclusi: il filtro e permanente";
+ if(!gold_intake_birth_allowed(p->b))return "Nati prima del 01-01-1980: occorre una identita storica verificata con fine carriera";
  if(!from_utf8(fields[5],p->b+300))return "nazione mancante: copia il nome esatto da una riga valida";
  int unemployed=!fields[6][0]&&!fields[7][0];
  if(unemployed){memset(p->b+196,0,104);p->b[430]='F';p->b[431]='A';}
