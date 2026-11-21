@@ -19,6 +19,7 @@ void season_screen_widget_drawn(uint32_t w);
  * database is the season that the player named (season). A missing folder is 2001/02, as files.c then loads
  * 3.9.68. It hashes a folder only the first time (seasons_db_identify). */
 int season_screen_year(void);
+int season_screen_prepare_year(int year,char *error,size_t room);
 
 /* The name of the database of the next new game, for Setup Game: "3.9.68 data", "October 2003" or the name
  * of a Custom database folder. */

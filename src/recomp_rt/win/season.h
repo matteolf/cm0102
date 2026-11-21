@@ -19,6 +19,7 @@
 #ifndef RECOMP_SEASON_H
 #define RECOMP_SEASON_H
 
+#define SEASON_EARLIEST_YEAR 1900    /* selectable historical start; base year remains 2001 */
 #define SEASON_FIRST_YEAR 2001       /* the start year of the original, the base game */
 /* The year limits (0.6.2 slice 1, season_years.c). Each is its own value: the rules tables end at SEASON_RULE_LAST
  * (season_rules.h), and after a table's last row its rule stays, with no end year. */

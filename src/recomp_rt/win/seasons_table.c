@@ -159,6 +159,21 @@ const SeasonKnownDb seasons_known_dbs[] = {
     {"Empty database", "n/a", 0, SEASONS_ROLE_NOT_SEASON, 6590864u, 1846u,
      "838bc3edfb2738471c42c8182dffd67a19c6929a0b94c8108d304507f157aeaf",
      "ec878079d3224ac6d7f62d65a456519307acae9192af4fa08e92799263423853"},
+    {"July 1965", "historical", 1965, SEASONS_ROLE_HISTORICAL, 6058668u, 9471180u,
+     "dfed5f9e73e07a1ebdb57b3ce678e65b382336c49ec3e614f017ef933bee8066",
+     "3164fc24b0f93fbf7db2c44310780fd6c37caff543d1b886893acb32cd756cd2"},
+    {"July 1970", "historical", 1970, SEASONS_ROLE_HISTORICAL, 6077841u, 2421624u,
+     "8dfd35a84a1999566b5f851ce581746f6f87e438749700ac1fba2e5489ac28c6",
+     "32ca99bd87865b9f44e474b398fb81b58692b1cd156762b4a9a4e850f0c6721c"},
+    {"July 1984", "historical", 1984, SEASONS_ROLE_HISTORICAL, 6053439u, 20917566u,
+     "a0cb45ecbbfe7ef19c05abcc79a649f45b0b02ec8917c5ca0ac91c8a252ab67b",
+     "27dbb678e5f1f160ca77ee105b6e65696f2e9b14b68a33c37ce8937b5249831b"},
+    {"July 1993", "historical", 1993, SEASONS_ROLE_HISTORICAL, 6153371u, 14142842u,
+     "182d5f3d12b06c594b655266e89b5a98434316c806cb2a400e2f7c51a87368bb",
+     "0ae14886865a3304783a6b7ce0f5ad80c2e0b2495997b50a94043204c846463e"},
+    {"July 1998", "historical", 1998, SEASONS_ROLE_HISTORICAL, 6164410u, 13603130u,
+     "7ee82b23fbf6ce09f2ac8148da7f9a9993d57b03d64ffecafcf403c5db792d6f",
+     "8195fc31040e807190b33a6b8bd5a678ebe40bb336a6b824b052ab9cf29607e4"},
 };
 
-const int seasons_known_count = 52;
+const int seasons_known_count = 57;

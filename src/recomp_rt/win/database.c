@@ -42,6 +42,7 @@
 #include "season_screen.h"
 #include "seasons_db.h"
 #include "player_import_screen.h"
+#include "start_date.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -416,8 +417,9 @@ RT_WRAP(005ed300, menu_build)
         fill_item(item + 6 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
         fill_item(item + 7 * ITEM_SIZE, "Extras", EXTRAS_ID);
         fill_item(item + 8 * ITEM_SIZE, "Importa giocatori", IMPORT_ID);
-        if (setup_menu_b()) make_strip();
-        else make_top_row();
+        /* Year/date selection lives in the new-game date dialog. No season
+         * or Changing rules strip is drawn on the initial screen. */
+        memset(&rules_px,0,sizeof rules_px);memset(&strip_frame,0,sizeof strip_frame);
         wr32(g_mem, cpu.esp + 4 + 4 * 3, 535);                   /* y2 */
         wr32(g_mem, cpu.esp + 4 + 4 * 5, 5);                     /* rows */
         wr32(g_mem, cpu.esp + 4 + 4 * 7, 10);                    /* count */
@@ -530,9 +532,18 @@ static void updates_open(void)
 RT_WRAP(0081bd70, setup_input)
 {
     if(player_import_screen_sync_if_needed()){rt_ret_cdecl((uint32_t)-4);return;}
+    /* The date/year must be chosen before 0x81ce00 loads a database and
+     * constructs Select Leagues, never after its country IDs are selected. */
+    if(start_date_take_confirmation()){
+        call(0x81ce00u,0,NULL);rt_ret_cdecl((uint32_t)-4);return;
+    }
     int clicked = (int16_t)rt_arg(0);
     int id = clicked >= 0 && clicked < MAX_WIDGETS ? (int16_t)rd16(g_mem, WIDGETS + WIDGET_SIZE * (uint32_t)clicked + 8)
                                                    : 0;
+    if(id==1&&!season_game_on()&&(!getenv("RECOMP_SCRIPT")||getenv("RECOMP_INTERACTIVE_START"))){
+        int year=season_start_year();if(year<START_DATE_YEAR_FIRST||year>START_DATE_YEAR_LAST)year=2001;
+        start_date_screen_confirm(year);rt_ret_cdecl((uint32_t)-4);return;
+    }
     if (id == OPTIONS_ID) {
         options_screen_open(1);
         rt_ret_cdecl((uint32_t)-4);

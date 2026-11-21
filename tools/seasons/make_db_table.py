@@ -22,7 +22,7 @@ TSV = os.path.join(ROOT, "docs", "research", "rules-0.6.0", "databases-signature
 OUT = os.path.join(ROOT, "src", "recomp_rt", "win", "seasons_table.c")
 
 ROLES = {"official version": "SEASONS_ROLE_OFFICIAL_VERSION", "official base": "SEASONS_ROLE_OFFICIAL_BASE",
-         "season database": "SEASONS_ROLE_SEASON", "extra version": "SEASONS_ROLE_EXTRA"}
+         "historical database": "SEASONS_ROLE_HISTORICAL", "season database": "SEASONS_ROLE_SEASON", "extra version": "SEASONS_ROLE_EXTRA"}
 NOT_SEASON = "SEASONS_ROLE_NOT_SEASON"
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9. ]*$")
 HEX = re.compile(r"^[0-9a-f]{64}$")

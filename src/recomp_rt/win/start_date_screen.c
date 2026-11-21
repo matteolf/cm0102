@@ -3,6 +3,7 @@
 #include "season.h"
 #include "options.h"
 #include "start_date.h"
+#include "season_screen.h"
 #define SCREENS 0xb74450u
 #define TOP_NODE (SCREENS+0x7d4u+0x0eu)
 #define WIDGETS (0xb77c94u+0xba95eu)
@@ -34,19 +35,19 @@ static void build(void)
     invoke(0x803f30u,SCREENS,3,(uint32_t[]){rd16(g_mem,0xae31a8u),rd16(g_mem,0xae3184u),text("Championship Manager: Gold Edition")});
     invoke(0x75db00u,0,2,(uint32_t[]){4,0});
     invoke(0x803f80u,SCREENS,2,(uint32_t[]){text("Data iniziale della nuova partita"),0});
-    snprintf(line,sizeof line,"Stagione %d/%02d - data da applicare: %02d/%02d/%04d",selected_season,(selected_season+1)%100,draft.day,draft.month,draft.year);
+    snprintf(line,sizeof line,"Data da applicare: %02d/%02d/%04d",draft.day,draft.month,draft.year);
     label(155,line,3);
     label(195,"Puoi iniziare prima della data nazionale, anche a maggio.",2);
-    label(225,"L anno segue la stagione scelta. La data vale solo per nuove partite.",1);
+    label(225,"Scegli giorno, mese e anno. La data vale solo per nuove partite.",1);
     if(error[0])label(255,error,1);
-    else{snprintf(line,sizeof line,"Periodo disponibile: 01/01/%d - 31/12/%d.",selected_season,selected_season);label(255,line,1);}
+    else{snprintf(line,sizeof line,"Periodo disponibile: 01/01/%d - 31/12/%d.",START_DATE_YEAR_FIRST,START_DATE_YEAR_LAST);label(255,line,1);}
     uint32_t items=scratch+600;
-    static const char *const names[]={"Giorno -","Giorno +","Mese -","Mese +","", "","Usa data scelta","Data automatica","Annulla"};
+    static const char *const names[]={"Giorno -","Giorno +","Mese -","Mese +","Anno -", "Anno +","Usa data scelta","Data automatica","Annulla"};
     memset(g_mem+items,0,9*0xd4);
     for(unsigned i=0;i<9;i++){
         uint32_t row=items+i*0xd4;wr16(g_mem,row,0xffff);win_put_str(row+4,names[i],0xc8);wr32(g_mem,row+0xcc,FIRST_ID+i);
     }
-    invoke(0x5ed300u,0,11,(uint32_t[]){140,290,750,425,2,2,3,4,items,0,0});
+    invoke(0x5ed300u,0,11,(uint32_t[]){140,290,750,425,2,3,3,6,items,0,0});
     invoke(0x5ed300u,0,11,(uint32_t[]){120,465,770,515,3,1,2,3,items+6*0xd4,0,0});
     invoke(0x5edcc0u,0,2,(uint32_t[]){1,0});rt_ret_cdecl(0);
 }
@@ -54,15 +55,21 @@ static void input(void)
 {
     int clicked=(int16_t)rt_arg(0);
     uint32_t id=clicked>=0&&clicked<1200?rd16(g_mem,WIDGETS+(uint32_t)clicked*0x18c+8):0;
-    if(id>=FIRST_ID&&id<FIRST_ID+4){
+    if(id>=FIRST_ID&&id<FIRST_ID+6){
         unsigned field=(id-FIRST_ID)/2;int step=(id-FIRST_ID)%2?1:-1;
         if(field==0){int n=start_date_days(draft.year,draft.month);draft.day=(draft.day-1+step+n)%n+1;}
         else if(field==1){int n=12;draft.month=(draft.month-1+step+n)%n+1;}
+        else if(field==2){
+            int year=draft.year+step;
+            if(year>=START_DATE_YEAR_FIRST&&year<=START_DATE_YEAR_LAST)draft.year=year;
+        }
         int n=start_date_days(draft.year,draft.month);if(draft.day>n)draft.day=n;
         error[0]=0;rt_ret_cdecl(REBUILD);return;
     }
     if(id==APPLY||id==AUTOMATIC){
-        int ok=id==APPLY?start_date_save(selected_season,&draft):options_set(OPT_START_DATE,"auto");
+        if(!season_screen_prepare_year(draft.year,error,sizeof error)){rt_ret_cdecl(REBUILD);return;}
+        int ok=id==APPLY?start_date_save(draft.year,&draft):start_date_save_auto(draft.year);
+        if(ok&&!season_set_new_game(draft.year,-1)){snprintf(error,sizeof error,"Anno non disponibile.");rt_ret_cdecl(REBUILD);return;}
         if(ok){if(confirm_mode)confirmed=1;confirm_mode=0;rt_ret_cdecl(0xfffffffeu);return;}
         snprintf(error,sizeof error,"Data non valida: controlla giorno, mese e anno.");rt_ret_cdecl(REBUILD);return;
     }
@@ -72,7 +79,7 @@ static void input(void)
 }
 void start_date_screen_open(int season)
 {
-    if(season_game_on()||season<SEASON_FIRST_YEAR||season>season_last_start_year())return;
+    if(season_game_on()||season<START_DATE_YEAR_FIRST||season>START_DATE_YEAR_LAST)return;
     if(!scratch)scratch=win_static_alloc(600+9*0xd4);
     selected_season=season;error[0]=0;confirm_mode=confirmed=0;
     if(!start_date_read(season,&draft)){

@@ -42,13 +42,10 @@ int main(void)
  game_on=0;wr16(g_mem,0xdd6bde,0);wr32(g_mem,0x1004,7);wr32(g_mem,0xb74c4c,0x100000);
  wr16(g_mem,0x100000+7*0x18c+0xba966,0xfffd);f_0081dc30();assert(saves==2);
  wr16(g_mem,0x100000+7*0x18c+0xba966,0x39);f_0081dc30();assert(saves==2);
- /* Interactive Next asks before creation, then resumes the original action
-  * only after an accepted date. Cancel leaves the parent screen in place. */
+ /* Date confirmation happens on Start New Game, before this screen loads
+  * country IDs. Select Leagues Next must save and continue without a modal. */
  unsetenv("RECOMP_SCRIPT");game_on=0;wr32(g_mem,0xae2d04u,1);cpu.esp=0x1000;wr32(g_mem,0x1004,UINT32_MAX);wr16(g_mem,0xdd6bdeu,0xfffd);
- int old_starts=starts;f_0081dc30();assert(prompts==1&&starts==old_starts&&cpu.eax==0xfffffffcu&&!rd16(g_mem,0xdd6bdeu));
- cpu.esp=0x1000;wr16(g_mem,0xdd6bdeu,0);confirmed=1;f_0081dc30();assert(starts==old_starts+1&&prompts==1&&rd16(g_mem,0xdd6bdeu)==0);
- cpu.esp=0x1000;wr16(g_mem,0xdd6bdeu,0xfffd);f_0081dc30();assert(prompts==2&&starts==old_starts+1);
- cpu.esp=0x1000;wr16(g_mem,0xdd6bdeu,0);f_0081dc30();assert(starts==old_starts+1);
+ int old_starts=starts;f_0081dc30();assert(prompts==0&&starts==old_starts+1);
  free(g_mem);puts("PASS saved league setup: exact layout, season/database guards, counters, user edits, corrupt data and live-game isolation");
 }
 

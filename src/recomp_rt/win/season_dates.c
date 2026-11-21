@@ -476,6 +476,16 @@ static int plan_for_folder(const char *dir, int N, Plan *p)
         return 1;
     }
     const SeasonDateShifts *row = k ? season_dates_for(k->name) : NULL;
+    if(row&&k->role==SEASONS_ROLE_HISTORICAL){
+        /* Historical birthdays/careers are real dates, not shifted clones of
+         * 2001. Choosing a later year must age people, not move their DOB. */
+        p->name=k->name;p->D=k->season;p->row=row;
+        p->birth=row->birth;p->joined=row->joined;p->officials=row->officials;
+        p->careers=row->staff_history;p->kept=0;p->history=row->comp_history;
+        p->nation_history=row->nation_history;p->last_rows=row->last_rows;
+        p->contract_old=p->contract_real=row->contract;
+        return 1;
+    }
     if (row && k->season >= SEASON_FIRST_YEAR) {
         int e = N - k->season;
         p->name = k->name;

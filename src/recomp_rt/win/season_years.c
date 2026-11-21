@@ -17,7 +17,7 @@ int season_date_jump(void)
 
 int season_last_start_year(void) { return season_date_jump() ? SEASON_JUMP_LAST : SEASON_NEW_GAME_LAST; }
 
-int season_year_ok(int y) { return y >= SEASON_FIRST_YEAR && y <= SEASON_YEAR_MAX; }
+int season_year_ok(int y) { return y >= SEASON_EARLIEST_YEAR && y <= SEASON_YEAR_MAX; }
 
 int season_rule_year(int y)
 {

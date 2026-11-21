@@ -197,8 +197,11 @@ static void test_table(void)
         rows++;
     }
     fclose(f);
-    CHECK(rows == seasons_known_count && rows == 52);
+    CHECK(rows == seasons_known_count && rows == 57);
 #endif
+    CHECK(seasons_db_for_season(1970)&&seasons_db_for_season(1970)->role==SEASONS_ROLE_HISTORICAL);
+    CHECK(seasons_db_for_season(1965)&&seasons_db_for_season(1984)&&seasons_db_for_season(1993)&&seasons_db_for_season(1998));
+    CHECK(!seasons_db_for_season(1900));
     /* 24 season databases, none for 2001 (the official data); every signature is unique. Summer 2002, Summer 2004
      * and Summer 2006 are our own (Q351; Summer 2002 spec, slice 4: the 2002/03 tile starts Summer 2002). Every
      * season from 2002/03 on has one, so the screen's "No database" tile cannot appear with these tables (this
@@ -237,6 +240,11 @@ static void test_prepare_without_zip(void)
     SeasonsPrepare r;
     memset(&r, 0, sizeof r);
     CHECK(seasons_db_prepare_in(game, save, 2001, &r) == SEASONS_PREPARE_OFFICIAL);
+    CHECK(seasons_db_prepare_year_in(game,save,1900,&r)==SEASONS_PREPARE_NO_DATABASE);
+    CHECK(seasons_db_prepare_year_in(game,save,2027,&r)==SEASONS_PREPARE_NO_DATABASE);
+    CHECK(seasons_db_prepare_year_in(game,save,1970,&r)==SEASONS_PREPARE_NO_DATABASE);
+    CHECK(seasons_db_prepare_year_in(game,save,2026,&r)==SEASONS_PREPARE_OFFICIAL);
+
     CHECK(seasons_db_prepare_in(game, save, 2002, &r) == SEASONS_PREPARE_NO_ZIP && r.error[0] && !r.name[0]);
     CHECK(seasons_db_prepare_in(game, save, 2004, &r) == SEASONS_PREPARE_NO_ZIP);
     CHECK(seasons_db_prepare_in(game, save, 2006, &r) == SEASONS_PREPARE_NO_ZIP);
