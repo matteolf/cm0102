@@ -17,8 +17,8 @@ static inline int player_is_visible(uint32_t staff)
     if (!player || player == UINT32_MAX) return 1;
     int year = rd16(g_mem, 0xae2c92u), day = (int16_t)rd16(g_mem, 0xae2c90u);
     int born = rd16(g_mem, staff + 0x12u), birthday = (int16_t)rd16(g_mem, staff + 0x10u);
-    if (year < 1901 || year > 9999 || day < 0 || day >= 365 + player_visibility_leap(year) ||
-        born < 1901 || born > 9999 || birthday < 0 || birthday >= 365 + player_visibility_leap(born)) return 1;
+    if (year < 1900 || year > 9999 || day < 0 || day >= 365 + player_visibility_leap(year) ||
+        born < 1800 || born > 9999 || birthday < 0 || birthday >= 365 + player_visibility_leap(born)) return 1;
     if (year - born != 12) return year - born > 12;
     /* Stored dates use zero-based day-of-year. Translate a leap birth date
      * to this year; 29 February reaches the age on 28 February in a common year. */

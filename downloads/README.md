@@ -1,3 +1,10 @@
+# Aggiornamento Gold 2.21
+
+[Scarica il setup Windows x64 2.21](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.21/downloads/Gold-Update-2.21-1900-Title-x64-Setup.exe).
+Richiede **2.20**. Titolo della 2.10, Supercoppa storica e filtro dei giocatori
+non ancora nati nel 1900. Conserva carriere e 1.000 giocatori della 2.20.
+[Istruzioni](../docs/release/gold-2.21.md).
+
 # Aggiornamento Gold 2.20
 
 [Scarica il setup Windows x64 2.20](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.20/downloads/Gold-Update-2.20-Careers-Legends-1000-x64-Setup.exe).

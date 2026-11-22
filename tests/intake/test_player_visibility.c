@@ -79,6 +79,13 @@ int main(void)
     today(2100, 58); assert(player_is_visible(person(0)));
     born(0, 2200, 0); today(2100, 100); assert(!player_is_visible(person(0)));
     wr32(g_mem, person(0) + 0x61, 0); assert(player_is_visible(person(0)));
+    /* 1900 is a supported start year: a 1982 free agent is unborn,
+     * while a documented 1870 player is visible. */
+    born(0,1982,47);born(1,1870,100);born(2,1888,0);
+    today(1900,0);assert(!player_is_visible(person(0)));
+    assert(player_is_visible(person(1))&&player_is_visible(person(2)));
+    born(2,1888,1);assert(!player_is_visible(person(2)));
+    today(1900,1);assert(player_is_visible(person(2)));
     puts("player visibility: birthdays, future DOB, unknown dates, search counts, profile and selection guards passed");
     free(g_mem); return 0;
 }

@@ -1,0 +1,28 @@
+Test project /workspace/cm0102-intake-recovery/work/test
+    Start  33: historical_super
+1/3 Test  #33: historical_super .................   Passed    0.02 sec
+    Start 108: player_visibility
+2/3 Test #108: player_visibility ................   Passed    0.01 sec
+    Start 146: updates_screen
+3/3 Test #146: updates_screen ...................   Passed    0.01 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =   0.05 sec
+
+ok    version is 2.0.21
+ok    PE32+ for x86-64
+ok    version resource exists
+ok    fixed version block exists
+ok    fixed file version is 2.0.21
+ok    FileVersion is 2.0.21
+ok    ProductVersion is 2.0.21
+ok    icon resource and icon group exist
+ok    imports only Windows system DLLs
+ok    setup file name holds the version: Gold-Update-2.21-1900-Title-x64-Setup.exe
+ok    setup file exists and has content
+all checks passed
+
+Title widget implementation: display.c byte-identical to v2.0.10.
+Complete 2.20 source/data release retained as ancestor.
+No broad Windows gameplay tests.
