@@ -49,7 +49,7 @@ const SeasonKnownDb *seasons_db_known(const char *name)
 const SeasonKnownDb *seasons_db_for_season(int y)
 {
     for (int i = 0; i < seasons_known_count; i++)
-        if (seasons_known_dbs[i].role == SEASONS_ROLE_SEASON && seasons_known_dbs[i].season == y)
+        if ((seasons_known_dbs[i].role == SEASONS_ROLE_SEASON || seasons_known_dbs[i].role == SEASONS_ROLE_HISTORICAL) && seasons_known_dbs[i].season == y)
             return &seasons_known_dbs[i];
     return NULL;
 }
@@ -311,6 +311,8 @@ static int sizes_match(const char *folder, const SeasonKnownDb *row)
 
 static int zip_path(const char *game_dir, const SeasonKnownDb *db, char *out, size_t room)
 {
+    if(db->role==SEASONS_ROLE_HISTORICAL)
+        return snprintf(out,room,"%s/HistoricalDatabases/%d-%02d.zip",game_dir,db->season,(db->season+1)%100)<(int)room;
     return snprintf(out, room, "%s/Seasons/%s.zip", game_dir, db->name) < (int)room;
 }
 
@@ -470,6 +472,8 @@ static int unpack_zip(const char *zip, const char *tmp, const SeasonKnownDb *row
         return -1;
     }
     int seen[FILE_COUNT] = {0}, done = 0;
+    char optional_names[64][256];unsigned optional_count=0;
+    uint64_t optional_bytes=0;
     char club_hex[65] = "", staff_hex[65] = "";
     uint64_t club_size = 0, staff_size = 0;
     for (int i = 0; i < z.count; i++) {
@@ -483,7 +487,25 @@ static int unpack_zip(const char *zip, const char *tmp, const SeasonKnownDb *row
         }
         int k;
         for (k = 0; k < FILE_COUNT; k++) if (!strcasecmp(base, data_files[k])) break;
-        if (k == FILE_COUNT) continue;              /* a readme or a picture: not part of a database */
+        if(k==FILE_COUNT){
+            if(row->role!=SEASONS_ROLE_HISTORICAL)continue;
+            size_t len=strlen(base);
+            int allowed=!strcasecmp(base,"gold-historical-world.txt")||!strcasecmp(base,"gold-careers.bin")||!strcasecmp(base,"player_setup.cfg")||!strcasecmp(base,"euro.cfg")||!strcasecmp(base,"weather.cfg")||
+                (len>4&&!strcasecmp(base+len-4,".pct"));
+            if(!allowed)continue;
+            int duplicate=0;
+            for(unsigned a=0;a<optional_count;a++)if(!strcasecmp(base,optional_names[a]))duplicate=1;
+            if(duplicate||len>=sizeof optional_names[0]||optional_count>=64||e->size>4u*1024u*1024u||optional_bytes+e->size>16u*1024u*1024u){
+                say(r,"Invalid or excessive historical configuration %s.",base,"");seasons_zip_close(&z);return -1;
+            }
+            strcpy(optional_names[optional_count++],base);optional_bytes+=e->size;
+            char output[1400],hex[65];HostStat prior;
+            snprintf(output,sizeof output,"%s/%s",tmp,base);
+            if(e->size>4u*1024u*1024u||!host_stat(output,&prior)||seasons_zip_extract(&z,i,output,hex,err,sizeof err)){
+                say(r,"Could not unpack historical configuration %s: %s.",base,err);seasons_zip_close(&z);return -1;
+            }
+            continue;
+        }
         if (seen[k]) {
             say(r, "The file for %s holds %s twice.", row->name, data_files[k]);
             seasons_zip_close(&z);
@@ -509,6 +531,12 @@ static int unpack_zip(const char *zip, const char *tmp, const SeasonKnownDb *row
             return -1;
         }
     }
+    if(row->role==SEASONS_ROLE_HISTORICAL){
+        /* No historical setup file means no source events, never the 2001
+         * game's default future transfers/retirements from its Data folder. */
+        char setup[1400];HostStat st;snprintf(setup,sizeof setup,"%s/player_setup.cfg",tmp);
+        if(host_stat(setup,&st)){FILE *empty=host_fopen(setup,"wb");if(!empty){say(r,"Could not initialize historical setup for %s.",row->name,"");return -1;}fclose(empty);}
+    }
     if (club_size != row->club_size || staff_size != row->staff_size || strcmp(club_hex, row->club_sha256) ||
         strcmp(staff_hex, row->staff_sha256)) {
         say(r, "The data in the file for %s is not the expected season database.", row->name, "");
@@ -524,7 +552,7 @@ SeasonsPrepareStatus seasons_db_prepare_in(const char *game_dir, const char *sav
     memset(r, 0, sizeof *r);
     r->progress = progress;
     r->progress_ctx = progress_ctx;
-    if (year < SEASONS_FIRST || year >= SEASONS_FIRST + SEASONS_COUNT) {
+    if ((year < SEASONS_FIRST || year >= SEASONS_FIRST + SEASONS_COUNT) && !seasons_db_for_season(year)) {
         r->status = SEASONS_PREPARE_NO_DATABASE;
         snprintf(r->error, sizeof r->error, "There is no such season.");
         return r->status;
@@ -537,6 +565,13 @@ SeasonsPrepareStatus seasons_db_prepare_in(const char *game_dir, const char *sav
         return r->status;
     }
 
+    /* Auxiliary career metadata can change while club/staff bytes stay equal.
+     * Tie managed historical caches to the complete immutable source ZIP. */
+    char historical_sha[65]="";
+    if(row->role==SEASONS_ROLE_HISTORICAL){
+        char source[1100];uint64_t source_bytes;
+        if(zip_path(game_dir,row,source,sizeof source))seasons_sha_file(source,&source_bytes,historical_sha);
+    }
     /* 1. A folder of Databases that holds this database. The exact name wins. */
     static char names[DBFOLDER_MAX][DBFOLDER_NAME];
     int n = dbfolders_list(save_dir, names, DBFOLDER_MAX), pick = -1;
@@ -545,6 +580,10 @@ SeasonsPrepareStatus seasons_db_prepare_in(const char *game_dir, const char *sav
         if (!dbfolders_path(save_dir, names[i], path, sizeof path) || !sizes_match(path, row) ||
             seasons_db_identify(path) != row)
             continue;
+        if(historical_sha[0]){
+            char marker[1400],cached[65]={0};snprintf(marker,sizeof marker,"%s/gold-cache-source.sha256",path);
+            FILE *f=host_fopen(marker,"rb");int valid=f&&fread(cached,1,64,f)==64&&!memcmp(cached,historical_sha,64);if(f)fclose(f);if(!valid)continue;
+        }
         if (pick < 0 || !strcmp(names[i], row->name)) pick = i;
     }
     if (pick >= 0) {
@@ -578,6 +617,11 @@ SeasonsPrepareStatus seasons_db_prepare_in(const char *game_dir, const char *sav
         remove_flat_folder(tmp);
         host_rmdir(base);                         /* only when empty */
         return r->status;
+    }
+    if(historical_sha[0]){
+        char marker[1400];snprintf(marker,sizeof marker,"%s/gold-cache-source.sha256",tmp);FILE *f=host_fopen(marker,"wb");
+        int valid=f&&fwrite(historical_sha,1,64,f)==64;if(f&&fclose(f))valid=0;
+        if(!valid){remove_flat_folder(tmp);say(r,"Could not save historical cache identity for %s.",row->name,"");return r->status;}
     }
     if (!exists_dir(dbs)) host_mkdir(dbs);
     /* Claim a free name with mkdir, which fails when the name exists: a folder of the player is never replaced,
@@ -616,4 +660,19 @@ SeasonsPrepareStatus seasons_db_prepare_in(const char *game_dir, const char *sav
 SeasonsPrepareStatus seasons_db_prepare(int start_year, SeasonsPrepare *r)
 {
     return seasons_db_prepare_in(win_game_dir, win_databases_root(), start_year, r);
+}
+
+SeasonsPrepareStatus seasons_db_prepare_year_in(const char *game_dir,const char *save_dir,int year,SeasonsPrepare *r)
+{
+    if(year<1900||year>2026){memset(r,0,sizeof *r);r->status=SEASONS_PREPARE_NO_DATABASE;snprintf(r->error,sizeof r->error,"Anno disponibile: 1900-2026.");return r->status;}
+    for(int candidate=year;candidate>=1900;candidate--){
+        if(candidate==2001){memset(r,0,sizeof *r);return r->status=SEASONS_PREPARE_OFFICIAL;}
+        if(!seasons_db_for_season(candidate))continue;
+        SeasonsPrepareStatus status=seasons_db_prepare_in(game_dir,save_dir,candidate,r);
+        if(status==SEASONS_PREPARE_NO_ZIP)continue;
+        return status;
+    }
+    if(year<1965)return seasons_db_prepare_in(game_dir,save_dir,1965,r);
+    memset(r,0,sizeof *r);r->status=SEASONS_PREPARE_NO_DATABASE;
+    snprintf(r->error,sizeof r->error,"Nessun database disponibile per il %d o per un anno precedente.",year);return r->status;
 }

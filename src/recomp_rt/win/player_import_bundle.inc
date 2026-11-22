@@ -33,12 +33,29 @@ static uint8_t *bundle_local_keys(const Catalog *local,const Catalog *baseline,u
  }
  qsort(keys,*n,32,bundle_key_cmp);qsort(*decisions,*nd,32,bundle_key_cmp);return keys;
 }
+static const char *bundle_marker_name(const char *bundle)
+{
+ const char *leaf=strrchr(bundle,'/');if(!leaf)leaf=strrchr(bundle,'\\');leaf=leaf?leaf+1:bundle;
+ return !strcasecmp(leaf,"HistoricalImports")?"installed-historical-bundle":"installed-bundle";
+}
+static int bundle_pending_at(const char *bundle,const char *marker)
+{
+ char dir[1600],token[17],path[1800],done[17];
+ if(current(bundle,token)!=1||!folder(dir,sizeof dir))return 0;
+ snprintf(path,sizeof path,"%s/%s",dir,marker);FILE *f=host_fopen(path,"rb");if(!f)return 1;
+ int same=fread(done,1,17,f)==17&&!memcmp(done,token,16)&&done[16]=='\n';fclose(f);return !same;
+}
+int player_import_historical_installed(void)
+{
+ char dir[1600],path[1800],done[17];if(!folder(dir,sizeof dir))return 0;
+ snprintf(path,sizeof path,"%s/installed-historical-bundle",dir);FILE *f=host_fopen(path,"rb");if(!f)return 0;
+ int ok=fread(done,1,17,f)==17&&done[16]=='\n';fclose(f);return ok;
+}
 int player_import_bundle_pending(void)
 {
- char bundle[1600],dir[1600],token[17],path[1800],done[17];
- if(!bundled_folder(bundle,sizeof bundle)||current(bundle,token)!=1||!folder(dir,sizeof dir))return 0;
- snprintf(path,sizeof path,"%s/installed-bundle",dir);FILE *f=host_fopen(path,"rb");if(!f)return 1;
- int same=fread(done,1,17,f)==17&&!memcmp(done,token,16)&&done[16]=='\n';fclose(f);return !same;
+ char bundle[1600];
+ if(bundled_folder(bundle,sizeof bundle)&&bundle_pending_at(bundle,"installed-bundle"))return 1;
+ return historical_bundled_folder(bundle,sizeof bundle)&&bundle_pending_at(bundle,"installed-historical-bundle");
 }
 int player_import_install_bundle(const char *bundle,char *report,size_t room)
 {
@@ -46,7 +63,7 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
  uint8_t *protected=NULL,*corrected=NULL,*decisions=NULL;uint32_t np=0,nc=0,nd=0,ready=0,added=0;int ok=0;intptr_t held=-1;
  if(!bundle||current(bundle,token)!=1||!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Pacchetto installer non disponibile.");return 0;}
  snprintf(path,sizeof path,"%s/import.lock",dir);held=import_lock(path);if(held==-1){message(report,room,"Importazione gia in corso. Aggiornamento rinviato.");return 0;}
- snprintf(path,sizeof path,"%s/installed-bundle",dir);FILE *mark=host_fopen(path,"rb");
+ snprintf(path,sizeof path,"%s/%s",dir,bundle_marker_name(bundle));FILE *mark=host_fopen(path,"rb");
  if(mark){char done[17];int valid=fread(done,1,17,mark)==17&&done[16]=='\n';if(valid)for(unsigned i=0;i<16;i++)if(!((done[i]>='0'&&done[i]<='9')||(done[i]>='a'&&done[i]<='f')))valid=0;int same=valid&&!memcmp(done,token,16);if(valid)memcpy(previous,done,16);fclose(mark);if(same&&current(dir,old)==1){message(report,room,"Catalogo installer gia aggiornato; correzioni locali conservate.");ok=1;goto done;}}
  if(!load_catalog(bundle,&incoming)){message(report,room,"Catalogo installer danneggiato. Dati locali conservati.");goto done;}
  snprintf(path,sizeof path,"%s/players-%s.bin",bundle,token);if(!generation_crc(path,0)){message(report,room,"Pacchetto giocatori installer non valido. Dati locali conservati.");goto done;}
@@ -101,10 +118,25 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
   * accepted snapshots here would overwrite later, better attributes. The
   * saver still enforces local deletion overlays and canonical identities. */
  if(!save_catalog(dir,&local,&ready)){message(report,room,"Aggiornamento non salvato: %s. Generazione precedente conservata.",save_error);goto done;}
- snprintf(temp,sizeof temp,"%s/installed-bundle.tmp",dir);snprintf(target,sizeof target,"%s/installed-bundle",dir);
+ snprintf(temp,sizeof temp,"%s/%s.tmp",dir,bundle_marker_name(bundle));snprintf(target,sizeof target,"%s/%s",dir,bundle_marker_name(bundle));
  mark=host_fopen(temp,"wb");if(!mark){message(report,room,"Catalogo aggiornato; indicatore non salvato. Riprovare.");goto done;}
  int written=fwrite(token,1,16,mark)==16&&fputc('\n',mark)!=EOF;if(!flush_close(mark)||!written||replace_manifest(temp,target)){message(report,room,"Catalogo aggiornato; indicatore non salvato. Riprovare.");goto done;}
  message(report,room,"Database aggiornato: %u giocatori disponibili, %u identita aggiunte. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.",ready,added);ok=1;goto done;
  memory:message(report,room,"Memoria/limiti insufficienti. Database locale precedente conservato.");
  done:free(protected);free(corrected);free(decisions);catalog_free(&baseline);catalog_free(&incoming);catalog_free(&local);if(held!=-1)import_unlock(held);return ok;
+}
+
+int player_import_install_all_bundles(char *report,size_t room)
+{
+ char bundle[1600],token[17],cleanup[400];int found=0;
+ if(bundled_folder(bundle,sizeof bundle)&&current(bundle,token)==1){
+  found=1;if(!player_import_install_bundle(bundle,report,room))return 0;
+  player_import_prune_bundle(bundle,cleanup,sizeof cleanup);
+ }
+ if(historical_bundled_folder(bundle,sizeof bundle)&&current(bundle,token)==1){
+  found=1;if(!player_import_install_bundle(bundle,report,room))return 0;
+  player_import_prune_bundle(bundle,cleanup,sizeof cleanup);
+ }
+ if(found){if(player_import_prune_obsolete(cleanup,sizeof cleanup))fprintf(stderr,"recomp: %s\n",cleanup);}
+ else message(report,room,"Pacchetto installer non disponibile.");return found;
 }

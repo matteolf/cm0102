@@ -976,6 +976,9 @@ static int find_source(const char *name, char *folder, size_t room)
     return 1;
 }
 
+
+#include "historical_world.inc"
+
 void season_records_before_load(const char *dir, int start_year)
 {
     loaded_records = 0;
@@ -983,6 +986,7 @@ void season_records_before_load(const char *dir, int start_year)
     in_data_load = 1;
     win_memory_files_clear();
     season_records_free();
+    if(dir&&*dir&&historical_world_overlay(dir,start_year))return;
     const char *off = getenv("RECOMP_CLUB_RECORDS");     /* test switch: off adds no club */
     if (!season_code_on() || start_year == SEASON_FIRST_YEAR || !nrows || (off && !strcmp(off, "off"))) return;
     char log[400];

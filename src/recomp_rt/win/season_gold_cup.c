@@ -550,7 +550,12 @@ RT_WRAP(0057a500, finalissima_teams)
 {
     uint32_t self = cpu.ecx;
     if (!is_finalissima(self)) {
-        o_0057a500();
+        /* 0x57a5a8 and 0x57a619 require two European holders, which do not
+         * exist in the earliest starts. Keep the native one-match format. */
+        int seeded=season_club_cups_early_seeds(self,CONTINENT_EUROPE,CONTINENT_EUROPE,1965);
+        if(rt_unwinding)return;
+        if(seeded)rt_ret_cdecl(0);
+        else o_0057a500();
         return;
     }
     wr16(g_mem, self + F_CUP_TEAM_COUNT, 2);

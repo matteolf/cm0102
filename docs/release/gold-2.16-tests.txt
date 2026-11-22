@@ -1,0 +1,27 @@
+Test project /workspace/cm0102-intake-recovery/work/test
+      Start  30: start_date
+ 1/11 Test  #30: start_date .......................   Passed    0.01 sec
+      Start  31: early_seeding
+ 2/11 Test  #31: early_seeding ....................   Passed    0.03 sec
+      Start  41: seasons_db
+ 3/11 Test  #41: seasons_db .......................   Passed    0.04 sec
+      Start  89: import_identity_variants
+ 4/11 Test  #89: import_identity_variants .........   Passed    0.03 sec
+      Start  90: missing_player_recovery
+ 5/11 Test  #90: missing_player_recovery ..........   Passed    0.17 sec
+      Start  91: historical_creation
+ 6/11 Test  #91: historical_creation ..............   Passed    0.17 sec
+      Start  94: new_game_player_snapshot
+ 7/11 Test  #94: new_game_player_snapshot .........   Passed    0.03 sec
+      Start 106: player_import_prepare
+ 8/11 Test #106: player_import_prepare ............   Passed    0.03 sec
+      Start 115: player_import_reload
+ 9/11 Test #115: player_import_reload .............   Passed    0.01 sec
+      Start 116: player_import_reload_code_off
+10/11 Test #116: player_import_reload_code_off ....   Passed    0.01 sec
+      Start 143: updates_screen
+11/11 Test #143: updates_screen ...................   Passed    0.01 sec
+
+100% tests passed out of 11
+
+Total Test time (real) =   0.57 sec

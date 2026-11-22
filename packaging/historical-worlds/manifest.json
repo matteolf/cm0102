@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "runtime_enabled": true,
+  "competition_formats": "Gold; native competition definition tables unchanged",
+  "year_picker": [
+    1900,
+    2026
+  ],
+  "source_coverage": [
+    1965,
+    1970,
+    1984,
+    1993,
+    1998
+  ],
+  "worlds": [
+    {
+      "year": 1965,
+      "archive": "1965-66.zip",
+      "sha256": "ffe774f4a7b48a17b60df3a0fe59667d04918c9ea46790e282efaf0676ccdb46",
+      "bytes": 3840219,
+      "staff": 29590,
+      "players": 22907,
+      "nonplayers": 6771,
+      "source_archive_sha256": "d5d11570c3cec61a61c8dce93f2efe3e8c11e09bf5ac02e79692bf31bd4c0314"
+    },
+    {
+      "year": 1970,
+      "archive": "1970-71.zip",
+      "sha256": "a0fef7744a0df96e9a6d86561c0673dea0cc1cbabeba16d65c2788ccde1b26c2",
+      "bytes": 3174472,
+      "staff": 14032,
+      "players": 10368,
+      "nonplayers": 3666,
+      "source_archive_sha256": "0341aae2c70e3836e62e5c32dee7a01747919acb4c4985808c46b7ea807c787d"
+    },
+    {
+      "year": 1984,
+      "archive": "1984-85.zip",
+      "sha256": "f49c499d3d89a7df258792e2db5acdda5488a13863c381d72c668ee28df7dff9",
+      "bytes": 5808825,
+      "staff": 73099,
+      "players": 66024,
+      "nonplayers": 7731,
+      "source_archive_sha256": "0ca1cef8ee5f5d22554f06a1a065888ff56c481652740417fda6334715cafc7f"
+    },
+    {
+      "year": 1993,
+      "archive": "1993-94.zip",
+      "sha256": "d67f038ae671c3a4d94b134416c49a2c711b0dc0fcf216c7aa76027028d29d0d",
+      "bytes": 4742255,
+      "staff": 45615,
+      "players": 36630,
+      "nonplayers": 9289,
+      "source_archive_sha256": "a142bf727925f1259f99413ed6992b97130c8bd30c5637308f45ea9e3ffeefaa"
+    },
+    {
+      "year": 1998,
+      "archive": "1998-99.zip",
+      "sha256": "c947b01258593c16dc8d8bfbf5b869d224a0ac72d46b9da324824531f5170a88",
+      "bytes": 4812995,
+      "staff": 42672,
+      "players": 33206,
+      "nonplayers": 9950,
+      "source_archive_sha256": "c764ab9a93df847d11d6ec2e309967c77a1d9549cc18902a638282eafe09abf0"
+    }
+  ],
+  "supplemental_players": 185808,
+  "supplemental_generation": "4d4432ade9019107",
+  "admission_policy": "Known completed career ends when documented; otherwise new admissions stop after the latest evidenced playing year. Observation is not represented as a retirement date. Already active saved actors are never forcibly retired."
+}

@@ -51,8 +51,8 @@ static int gold_historical_person_fix(uint8_t *r)
    memset(r+32,0,156);strcpy((char*)r+32,"Alexandre");strcpy((char*)r+84,"Rodrigues da Silva");strcpy((char*)r+136,"Alexandre Pato");changed=1;
   }
   /* Explicit user choice: intake's initial club, never a live transfer. */
-  if(strcmp((char*)r+196,"Sport Club Internacional")||strcmp((char*)r+248,"Brazil")||r[430]||r[431]){
-   memset(r+196,0,104);strcpy((char*)r+196,"Sport Club Internacional");strcpy((char*)r+248,"Brazil");r[430]=r[431]=0;changed=1;
+  if(strcmp((char*)r+196,"Sport Club Internacional")||strcmp((char*)r+248,"Brazil")||(r[430]=='F'&&r[431]=='A')){
+   memset(r+196,0,104);strcpy((char*)r+196,"Sport Club Internacional");strcpy((char*)r+248,"Brazil");if(r[430]=='F'&&r[431]=='A')r[430]=r[431]=0;changed=1;
   }
  }
  if(gold_lamine_record(r)){

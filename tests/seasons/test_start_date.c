@@ -14,6 +14,9 @@ enum {STACK=0x10000,SCRATCH=0x100000,WIDGETS=0xb77c94+0xba95e};
 const char *options_string(OptionId id){assert(id==OPT_START_DATE);return preference;}
 int options_set(OptionId id,const char *s){assert(id==OPT_START_DATE);snprintf(preference,sizeof preference,"%s",s);return 1;}
 int season_start_year(void){return year;}
+static int prepare_failure;
+int season_screen_prepare_year(int y,char *error,size_t room){if(prepare_failure){snprintf(error,room,"No historical base");return 0;}return y>=1900&&y<=2026;}
+int season_set_new_game(int y,int rules){assert(rules==-1);if(y<1900||y>2026)return 0;year=y;return 1;}
 int season_game_on(void){return game;}
 int season_last_start_year(void){return 2099;}
 int season_change_is_creating(void){return creating;}
@@ -28,7 +31,7 @@ uint32_t rt_callback(uint32_t fn,int count,const uint32_t *a)
         int day=(int)a[0]-1;for(unsigned m=1;m<=a[1];m++)day+=start_date_days(a[2],m);
         wr16(g_mem,0xdd6ec8,day);wr16(g_mem,0xdd6eca,a[2]);wr32(g_mem,0xdd6ecc,start_date_days(a[2],2)==29);
     }else if(fn==0x803fd0){assert(count==11&&strlen(win_str(a[9]))<=255);}
-    else if(fn==0x5ed300){assert(count==11&&(a[7]==4||a[7]==3));}
+    else if(fn==0x5ed300){assert(count==11&&(a[7]==6||a[7]==3));}
     else assert(fn==0x7fe600||fn==0x41c0d0||fn==0x803f30||fn==0x75db00||fn==0x803f80||fn==0x5edcc0||fn==0x7615d0||fn==0x7643d0);
     memset(&cpu,0xc3,sizeof cpu);return 1;
 }
@@ -45,9 +48,11 @@ int main(void)
 {
     g_mem=calloc(1,0xe00000);assert(g_mem);StartDate d;
     assert(!start_date_read(2001,&d));
-    d=(StartDate){2001,5,1};assert(start_date_save(2001,&d));assert(!strcmp(preference,"05-01"));
+    d=(StartDate){2001,5,1};assert(start_date_save(2001,&d));assert(!strcmp(preference,"2001-05-01"));
     assert(start_date_read(2001,&d)&&d.year==2001&&d.month==5&&d.day==1);
-    assert(start_date_read(2026,&d)&&d.year==2026); /* season changes preserve day/month */
+    assert(!start_date_read(2026,&d)&&start_date_preferred_year(0)==2001);
+    strcpy(preference,"05-01");assert(start_date_read(2026,&d)&&d.year==2026);
+    assert(start_date_preferred_year(1998)==1998); /* legacy MM-DD remains relative */
     assert(!start_date_valid(2001,&(StartDate){2000,5,1}));
     assert(!start_date_valid(2001,&(StartDate){2002,7,1}));
     assert(!start_date_valid(2001,&(StartDate){2002,6,30}));
@@ -73,9 +78,24 @@ int main(void)
     /* Draft edits/cancel cannot change settings. Apply and automatic can. */
     start_date_screen_open(2001);assert(build&&input);reset();build();assert(cpu.ecx==23&&cpu.esp==STACK+4);
     press(0x7da1);assert(!strcmp(preference,"05-01"));press(0x7da8);assert(!strcmp(preference,"05-01"));
-    start_date_screen_open(2001);press(0x7da1);press(0x7da6);assert(!strcmp(preference,"05-02"));
-    start_date_screen_open(2001);press(0x7da7);assert(!strcmp(preference,"auto"));
+    start_date_screen_open(2001);press(0x7da1);press(0x7da6);assert(!strcmp(preference,"2001-05-02"));
+    start_date_screen_open(2001);press(0x7da7);assert(!strcmp(preference,"auto:2001"));
     start_date_screen_confirm(2001);assert(!start_date_take_confirmation());press(0x7da8);assert(!start_date_take_confirmation());
     start_date_screen_confirm(2001);press(0x7da7);assert(start_date_take_confirmation()&&!start_date_take_confirmation());
+    assert(start_date_valid(1900,&(StartDate){1900,2,28}));
+    assert(!start_date_valid(1900,&(StartDate){1900,2,29}));
+    assert(start_date_valid(2000,&(StartDate){2000,2,29}));
+    start_date_screen_open(1900);press(0x7da4);press(0x7da7);
+    assert(year==1900&&!strcmp(preference,"auto:1900")&&start_date_preferred_year(2001)==1900);
+    start_date_screen_open(2026);press(0x7da5);press(0x7da7);
+    assert(year==2026&&!strcmp(preference,"auto:2026"));
+    start_date_screen_open(2000);press(0x7da5);press(0x7da8);
+    assert(year==2026&&!strcmp(preference,"auto:2026")); /* cancelled year is a draft */
+    prepare_failure=1;start_date_screen_open(1970);press(0x7da6);
+    assert(year==2026&&!strcmp(preference,"auto:2026")); /* no future-base fallback or settings write */
+    press(0x7da8);prepare_failure=0;
+    strcpy(preference,"auto:1899");assert(start_date_preferred_year(2001)==2001);
+    strcpy(preference,"auto:2027");assert(start_date_preferred_year(2001)==2001);
+    strcpy(preference,"1900-02-29");assert(start_date_preferred_year(2001)==2001);
     free(g_mem);puts("Start date: May target, original delegation/ABI, leap dates, bounds, live-game guard, UI draft/apply/cancel and auto passed");
 }

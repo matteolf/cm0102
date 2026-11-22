@@ -540,12 +540,54 @@ static int fill_clubs(const ClubCup *k, uint32_t obj, int again)
 
 void o_0092b8b0(void);
 void o_0092b770(void);
+void o_00632480(void);
+
+/* Native two-team lists: club pointer and two zeroed fate/seed bytes. */
+int season_club_cups_early_seeds(uint32_t obj, uint32_t first, uint32_t second, int before)
+{
+    int year = (int16_t)rd16(g_mem, obj + YEAR_AT);
+    if (year < 1899 || year >= before) return 0;
+    uint32_t clubs[2] = {0};
+    clubs[0] = season_comps_top_club(first, clubs, 0);
+    clubs[1] = season_comps_top_club(second, clubs, 1);
+    if (!clubs[0] || !clubs[1]) return 0;
+    uint32_t list = game_new(12);
+    if (rt_unwinding || !list) return 0;
+    wr32(g_mem, list, clubs[0]);
+    wr32(g_mem, list + 6, clubs[1]);
+    wr16(g_mem, obj + CLUB_COUNT_AT, 2);
+    wr32(g_mem, obj + CLUB_LIST_AT, list);
+    fprintf(stderr, "recomp: native continental cup %d: two continental seeds before winner history\n", year);
+    return 1;
+}
+
+/* Inter_Amer_Cup::pick_clubs uses the same 2 x 6-byte list as the
+ * Intercontinental Cup (0x632480..0x6324a4); 0x632895 asserts when no previous
+ * continental winner exists. CONCACAF's Champions Cup starts in 1962. */
+RT_WRAP(00632480, inter_amer_cup_pick)
+{
+    int ok = season_club_cups_early_seeds(cpu.ecx, CONT_NORTH_AMERICA, CONT_SOUTH_AMERICA, 1962);
+    if (rt_unwinding) return;
+    if (ok) rt_ret_cdecl(1);
+    else o_00632480();
+}
 
 /* World_Club_Cup::pick_clubs (this), returns >= 0 on success (0x92b543). */
 RT_WRAP(0092b8b0, world_club_cup_pick)
 {
     const ClubCup *k = cup_of_object(cpu.ecx);
-    if (!k) { o_0092b8b0(); return; }
+    if (!k) {
+        /* The native two-club Intercontinental Cup asks for last season's
+         * continental winners. Before the Libertadores existed its second
+         * entry remains NULL (0x92bc98..0x92bcfb, assertion 209). Keep the Gold
+         * format and schedule, seeding one real club from each continent when
+         * starting in that earlier era; do not invent winner history. */
+        int ok = season_club_cups_early_seeds(cpu.ecx, CONT_EUROPE, CONT_SOUTH_AMERICA, 1960);
+        if (rt_unwinding) return;
+        if (ok) { rt_ret_cdecl(1); return; }
+        o_0092b8b0();
+        return;
+    }
     uint32_t obj = cpu.ecx;
     int ok = fill_clubs(k, obj, 0);
     if (rt_unwinding) return;

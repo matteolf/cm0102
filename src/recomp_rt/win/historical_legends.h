@@ -45,9 +45,15 @@ static inline const char *gold_legend_club_alias(const uint8_t *r) {
  const GoldLegend *v=gold_legend_record(r);return v&&v->club_alias[0]&&!strcmp(v->club,(const char *)r+196)&&!strcmp(v->club_nation,(const char *)r+248)?v->club_alias:0;
 }
 static inline int gold_intake_birth_allowed(const uint8_t *r) {
- unsigned y=r[188]|(unsigned)r[189]<<8;return y>=1980||gold_legend_record(r)!=0;
+ unsigned y=r[188]|(unsigned)r[189]<<8;return y>=1800&&y<=9987;
+}
+static inline void gold_historical_free_marker(uint8_t *r,int free_agent) {
+ unsigned value=r[430]|(unsigned)r[431]<<8,year=value&0x7fffu;
+ if(year<1800||year>2026){r[430]=free_agent?'F':0;r[431]=free_agent?'A':0;}
 }
 static inline int gold_legend_retired_before(const uint8_t *r,int year) {
+ unsigned end=r[430]|(unsigned)r[431]<<8;unsigned limit=end&0x7fffu;
+ if(limit>=1800&&limit<=2026)return year>(int)limit; /* high bit: last evidenced playing year, not a retirement claim */
  const GoldLegend *v=gold_legend_record(r);return v&&v->end&&year>(int)v->end;
 }
 #endif

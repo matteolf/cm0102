@@ -24,22 +24,17 @@ state rilette dal nuovo ZIP e confrontate byte per byte con quelle della fonte.
 
 ## Stato dell'integrazione
 
-Questi sono i **file database nella repository**. Non sono stati mescolati al
-catalogo moderno PlayerImports e non sostituiscono la cartella Data di una
-partita esistente. Il manifest mantiene `runtime_enabled: false`: la scelta
-delle partenze storiche e i filtri temporali del runtime devono ancora essere
-completati prima di distribuirli come modalità giocabile.
+Questa cartella conserva gli archivi **sorgente immutabili**, non direttamente
+avviabili: per questo il loro manifest mantiene `runtime_enabled: false`.
+Gold **2.16** distribuisce le versioni adattate in
+[historical-worlds](../historical-worlds/README.md), con chiavi native, staff,
+filtri temporali e formati delle competizioni Gold. Gli ID sorgente non sono
+riutilizzati come ID del mondo Gold.
 
-Restano necessari il controllo delle date effettive e delle anomalie puntuali,
-la fine carriera verificata per i ritiri e l'attivazione dello staff all'epoca
-corretta. L'ultima stagione trovata in una fonte non è da sola una prova di
-ritiro. Il 1965/66 contiene anche persone nate dopo l'inizio: non devono essere
-attivate subito. Il 1971 ha soltanto giocatori associati alle persone, quindi
-non si possono dichiarare allenatori importati da questa fonte.
-
-Il filtro 1980 del catalogo moderno non viene applicato a questi archivi base.
-Non è stato rimosso globalmente dal vecchio intake in assenza delle protezioni
-sui ritiri. Nessun salvataggio personale è incluso.
+Il limite di nascita 1980 è rimosso. I nuovi ingressi rispettano l'ultimo anno
+di carriera documentato; in mancanza di un ritiro documentato, l'ultima
+osservazione limita le nuove ammissioni e non è dichiarata come ritiro.
+Le persone già attive in una partita non sono ritirate forzatamente.
 
 ## Fonte Legends, sempre ultima
 
@@ -63,9 +58,7 @@ Le persone gia attive in una partita conservano club, contratti e attributi.
 
 Un nuovo ingresso storico non viene creato se l'anno corrente supera l'ultimo
 anno di carriera documentato. Non si forza il ritiro di una persona gia attiva
-nella carriera alternativa del giocatore. Il filtro precedente al 1980 conserva
-un'eccezione soltanto per le identita storiche revisionate con fine carriera;
-non viene tolto indiscriminatamente dagli archivi non verificati.
+nella carriera alternativa del giocatore. Il vecchio limite del 1980 è sostituito in 2.16 dai controlli temporali descritti sopra.
 
 La copertura completa della fonte e in `legends-research.json`: 140.566 ruoli
 giocatore associati a Staff, 22.727 persone senza ruolo giocatore. Il confronto
@@ -77,10 +70,7 @@ nativo da reimportare: le date non documentate restano vuote. Gli attributi
 orfani di una persona Staff sono elencati separatamente. La fonte completa
 resta conservata, senza riempire il CSV operativo di duplicati.
 
-Questa e un'integrazione parziale verificata, non la dichiarazione che tutti
-i record o tutte le partenze storiche siano pronti. Il pacchetto moderno nella
-repository contiene Pato corretto e 25 nuovi ingressi Legends: 395.639 giocatori
-pronti. Il confronto con la generazione precedente conferma che tutte le
-395.614 righe gia pronte sono identiche byte per byte. Le parti includono solo
-la generazione corrente; CSV, salvataggi e vecchi cataloghi non sono distribuiti.
-Le partenze storiche complete non sono ancora attivate.
+La copertura Legends rimane parziale e verificata: 25 identità revisionate
+sono già nel pacchetto 2.15, le restanti 1.931 sono sospese. Le partenze con i
+cinque database storici sono integrate dal successivo aggiornamento 2.16;
+vedere le sue note per conteggi e copertura effettiva.

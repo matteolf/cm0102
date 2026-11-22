@@ -35,7 +35,8 @@ typedef enum {
     SEASONS_ROLE_OFFICIAL_BASE,     /* 3.9.68: the data of 2001/02 (and of old 2002/03 games) */
     SEASONS_ROLE_SEASON,            /* the database that a season uses */
     SEASONS_ROLE_EXTRA,             /* an extra database of a season: shown as a version choice (Q252, Q257) */
-    SEASONS_ROLE_NOT_SEASON         /* the Empty database: no clubs, no game */
+    SEASONS_ROLE_NOT_SEASON,        /* the Empty database: no clubs, no game */
+    SEASONS_ROLE_HISTORICAL        /* historical base; never use a future epoch */
 } SeasonsRole;
 
 /* One row of the signatures table. */
@@ -149,6 +150,9 @@ typedef struct {
  * "<name> (2)". A failed unpack removes its temporary files. r->progress and r->progress_ctx
  * stay as the caller set them; the rest of r is overwritten. Returns r->status. */
 SeasonsPrepareStatus seasons_db_prepare(int start_year, SeasonsPrepare *r);
+/* Nearest available base at or before a calendar year. Never substitutes a
+ * future database, and never silently skips a corrupt candidate. */
+SeasonsPrepareStatus seasons_db_prepare_year_in(const char *game_dir,const char *save_dir,int year,SeasonsPrepare *result);
 SeasonsPrepareStatus seasons_db_prepare_in(const char *game_dir, const char *save_dir, int start_year, SeasonsPrepare *r);
 
 #endif

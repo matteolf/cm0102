@@ -99,7 +99,7 @@ void season_init(void)
     const char *v = getenv("RECOMP_START_SEASON");     /* test only, until the Choose Season screen */
     if (!v || !*v) return;
     int y = atoi(v);
-    if (y < SEASON_FIRST_YEAR || y > season_last_start_year()) {
+    if (y < SEASON_EARLIEST_YEAR || y > season_last_start_year()) {
         fprintf(stderr, "recomp: RECOMP_START_SEASON=%s is not a year from %d to %d, so 2001 is used%s\n", v,
                 SEASON_FIRST_YEAR, season_last_start_year(),
                 season_date_jump() ? "" : " (a later year needs the date jump switch RECOMP_DATE_JUMP=1)");
@@ -139,7 +139,7 @@ int season_next_rules(void)
 
 int season_set_new_game(int start_year, int changing_rules)
 {
-    if (!season_code_on() || start_year < SEASON_FIRST_YEAR || start_year > season_last_start_year()) return 0;
+    if (!season_code_on() || start_year < SEASON_EARLIEST_YEAR || start_year > season_last_start_year()) return 0;
     new_year = start_year;
     new_rules = changing_rules < 0 ? -1 : !!changing_rules;
     if (game_on) return 1;          /* a game runs: the values apply at its end, to the next new game */

@@ -25,6 +25,7 @@ const SeasonDateShifts season_date_shifts[1]={{0}};
 const int season_date_shifts_count=0;
 int season_code_on(void){return code_on;}
 int season_start_year(void){return 2001;}
+int start_date_absolute_year(void){return 0;}
 int season_game_on(void){return game_on;}
 const char *win_data_set_dir(void){return "";}
 uint32_t historical_intake_generation(void){return generation;}

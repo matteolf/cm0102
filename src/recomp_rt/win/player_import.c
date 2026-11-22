@@ -93,12 +93,20 @@ static int current(const char *dir,char token[17])
  for(int i=0;i<16;i++)if(!((line[i]>='0'&&line[i]<='9')||(line[i]>='a'&&line[i]<='f')))return -1;
  memcpy(token,line,16);token[16]=0;return 1;
 }
-static int bundled_folder(char *out,size_t room)
+static int bundled_path(char *out,size_t room,const char *relative)
 {
  char exe[1600];if(getenv("RECOMP_PLAYER_IMPORT_DIR")||!host_program_path(exe,sizeof exe))return 0;
  char *slash=strrchr(exe,'/');if(!slash)slash=strrchr(exe,'\\');if(!slash)return 0;
  int helper=!strcasecmp(slash+1,"add from downloaded database.exe");*slash=0;
- return (size_t)snprintf(out,room,"%s/%sPlayerData/PlayerImports",exe,helper?"":"game/")<room;
+ return (size_t)snprintf(out,room,"%s/%s%s",exe,helper?"":"game/",relative)<room;
+}
+static int bundled_folder(char *out,size_t room){return bundled_path(out,room,"PlayerData/PlayerImports");}
+static int historical_bundled_folder(char *out,size_t room){return bundled_path(out,room,"HistoricalImports");}
+const char *player_import_historical_pack_path(void)
+{
+ static char path[1800];char bundle[1600],token[17];
+ if(!historical_bundled_folder(bundle,sizeof bundle)||current(bundle,token)!=1)return NULL;
+ if((size_t)snprintf(path,sizeof path,"%s/players-%s.bin",bundle,token)>=sizeof path)return NULL;return path;
 }
 const char *player_import_pack_path(void)
 {
@@ -352,7 +360,7 @@ static int name_identity(const Person *p,uint8_t out[32])
 }
 static int qualified_identity(const Person *p,uint8_t out[32])
 {
- uint8_t legacy[32];if(!name_identity(p,legacy)||u16(p->b+188)<=1900||u32(p->b+192)||!p->b[300])return 0;
+ uint8_t legacy[32];if(!name_identity(p,legacy)||u16(p->b+188)<1800||u32(p->b+192)||!p->b[300])return 0;
  char nation[208];normalized(nation,p->b+300);SeasonsSha sha;seasons_sha_init(&sha);
  const char *domain=p->b[32]?"historical-person-dob-v1":"historical-mononym-v1";
  seasons_sha_update(&sha,domain,strlen(domain)+1);seasons_sha_update(&sha,legacy,32);
@@ -393,7 +401,7 @@ static void existing_qualified_person(const Catalog *c,uint32_t n,Person *p)
 static int birth(Person *p,const uint8_t *staff,const SeasonDateShifts *shifts,int snapshot_year)
 {
  int year=(int)u16(staff+18)+(int)shifts->birth,day=(int16_t)u16(staff+16),source_year=u32(staff+20)?2000:2001;
- if(year<=1900||year>9987||snapshot_year-year<0||snapshot_year-year>100)return 0;
+ if(year<1800||year>9987||snapshot_year-year<0||snapshot_year-year>100)return 0;
  unsigned flags=0;if(day<=0||day>=365+leap(source_year)){day=364+leap(year);flags=1;}
  else {int month=1;while(month<12&&day>=mdays(source_year,month)){day-=mdays(source_year,month);++month;}
   if(day>=mdays(year,month))day=mdays(year,month)-1;
@@ -463,6 +471,11 @@ static uint8_t *homonyms(const Database *d)
 }
 static void merge_person(Person *a,const Person *b)
 {
+ unsigned alife=u16(a->b+430),blife=u16(b->b+430);
+ if((alife&32767u)<1800||(alife&32767u)>2026)alife=0;
+ if((blife&32767u)<1800||(blife&32767u)>2026)blife=0;
+ unsigned life=(alife&32767u)>=(blife&32767u)?alife:blife;
+ if((life&32767u)<1800||(life&32767u)>2026)life=0;
  uint8_t skills[70],personality[8];memcpy(skills,a->b+352,70);memcpy(personality,a->b+422,8);
  historical_choose_profile(skills,b->b+352);
  /* Equal-CA profiles use a stable whole-profile tie break, independent of
@@ -485,8 +498,8 @@ static void merge_person(Person *a,const Person *b)
  if(u32(b->b+432)<u32(a->b+432)||(u32(b->b+432)==u32(a->b+432)&&memcmp(b->b,a->b,ROW)<0))memcpy(a->b,b->b,CROW);
  memcpy(skills,a->b+352,5);skills[69]=a->b[421];
  memcpy(a->b+352,skills,70);memcpy(a->b+422,personality,8);
- memcpy(a->b+188,dob,8);memcpy(a->b+196,chosenclub,104);
- if(!chosenclub[0]){flags=(flags&~CAREER)|FREE_AGENT;a->b[430]='F';a->b[431]='A';}else{flags&=~FREE_AGENT;a->b[430]=a->b[431]=0;}put32(a->b+436,first);put32(a->b+440,clubtime);put32(a->b+444,flags);
+ memcpy(a->b+188,dob,8);memcpy(a->b+196,chosenclub,104);if(life)put16(a->b+430,life);
+ if(!chosenclub[0]){flags=(flags&~CAREER)|FREE_AGENT;gold_historical_free_marker(a->b,1);}else{flags&=~FREE_AGENT;gold_historical_free_marker(a->b,0);}put32(a->b+436,first);put32(a->b+440,clubtime);put32(a->b+444,flags);
  if(!u16(a->b+188))flags|=INCOMPLETE;
  if((flags&CAREER)&&u16(a->b+188)&&first<u16(a->b+188)+5u)flags|=CLUB_CONFLICT;
  put32(a->b+444,flags);
@@ -572,7 +585,8 @@ static int add_database(Catalog *c,const Database *d,const uint8_t *source,const
   if(!unemployed&&!club(d,cid,p.b+196,p.b+248)&&!reason)reason="CLUB_MISSING";
   if((!attributes||i32(s)!=(int32_t)i)&&!reason)reason="IDENTITY_INCOMPLETE";
   put32(p.b+432,date);put32(p.b+436,career?(unsigned)f->year:date/10000);put32(p.b+440,date);put32(p.b+444,(unemployed?FREE_AGENT:0)|(career?CAREER:0)|(career&&f->ambiguous?CLUB_CONFLICT:0)|(ambiguous[i]?HOMONYM:0)|(!has_birth?INCOMPLETE:0));if(attributes)memcpy(p.b+352,attributes,70);memcpy(p.b+422,s+0x56,8);historical_best_player(p.b+352,p.b+352);historical_best_personality(p.b+422,p.b+422);
-  if(unemployed){p.b[430]='F';p.b[431]='A';}
+  if(unemployed){gold_historical_free_marker(p.b,1);}
+  if(has_birth)put16(p.b+430,legend&&legend->end?legend->end:(0x8000u|date/10000));
   corrected_known_profile(&p);
   if(legends&&!reason){
    /* Defer this add-only source until every ordinary ZIP has been merged.

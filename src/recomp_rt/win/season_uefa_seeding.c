@@ -412,6 +412,41 @@ static void cascade(char comp, const int *p, int n, const int *target, uint32_t 
 void o_00904210(void);
 void o_00904580(void);
 void o_00904e30(void);
+void o_004afd80(void);
+static uint32_t early_native_seeding;
+
+/* Gold's native access list reserves a holder slot even before continental
+ * winner history exists (0x9042e3..0x9043ba). Supply an eligible seed only
+ * during that native assignment; never write a fictitious history row. */
+RT_WRAP(004afd80, early_uefa_holder_seed)
+{
+    uint32_t rec=rt_arg(0),place=rt_arg(1),self=early_native_seeding;
+    o_004afd80();
+    if(rt_unwinding||cpu.eax||!self||place)return;
+    uint32_t records=rd32(g_mem,COMP_RECORDS);
+    if(rec!=records+0x6bu*rd32(g_mem,KEY_CL)&&rec!=records+0x6bu*rd32(g_mem,KEY_UC))return;
+    int entries=(int8_t)g_mem[self+0x438];
+    if(entries<1||entries>MAX_NATIONS)return;
+    uint32_t base=rd32(g_mem,CLUBS),n=rd32(g_mem,CLUB_COUNT),best=0;unsigned reputation=0;
+    for(uint32_t i=0;base&&i<n;i++){
+        uint32_t club=base+i*CLUB_SIZE;
+        if(has_place(club))continue;
+        uint32_t nation=rd32(g_mem,club+0x53);
+        if(rank_of_nation(self,entries,nation)>entries)continue;
+        unsigned rep=rd16(g_mem,club+0x80);
+        if(!best||rep>reputation){best=club;reputation=rep;}
+    }
+    cpu.eax=best;
+    if(best)fprintf(stderr,"recomp: early UEFA seeding: real club selected for missing holder slot; history unchanged\n");
+}
+
+static void native_early_assignment(uint32_t self,void (*original)(void))
+{
+    int year=(int16_t)rd16(g_mem,self+0x439);
+    uint32_t prior=early_native_seeding;
+    if(year>=1900&&year<1965)early_native_seeding=self;
+    original();early_native_seeding=prior;
+}
 
 /* The row of the seeding year, when it has an access list. */
 static const SeasonUefa *access_row(uint32_t self)
@@ -610,7 +645,7 @@ RT_WRAP(00904210, uefa_assign_cl)
     uint32_t self = cpu.ecx;
     const SeasonUefa *r = access_row(self);
     if (!r) {
-        o_00904210();
+        native_early_assignment(self,o_00904210);
         return;
     }
     uint32_t records = rt_arg(0);
@@ -623,7 +658,7 @@ RT_WRAP(00904210, uefa_assign_cl)
 RT_WRAP(00904580, uefa_assign_uc)
 {
     if (!access_row(cpu.ecx)) {
-        o_00904580();
+        native_early_assignment(cpu.ecx,o_00904580);
         return;
     }
     rt_ret_stdcall(0, 2);

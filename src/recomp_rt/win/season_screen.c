@@ -306,6 +306,7 @@ int season_screen_year(void)
     if (!season_code_on()) return SEASONS_FIRST;
     const char *db = options_string(OPT_DATABASE);
     int opt = option_season();
+    int chosen_year=start_date_preferred_year(0);if(chosen_year)return chosen_year;
     /* 3.9.68 is the data of the 2001/02 tile. Before Summer 2002 it was the data of the 2002/03 tile too, so the
      * option values of such a choice (database = 3.9.68, season = 2002/03) still start 3.9.68 in 2002/03. */
     int official = opt == 2002 ? 2002 : 2001;
@@ -1162,4 +1163,19 @@ void season_screen_open(void)
     set_slot(5, 0);
     handled_press = win_press_count();          /* the press that opened the screen does not click in it */
     fprintf(stderr, "recomp: choose season opened, %d custom folders\n", list.custom_count);
+}
+
+int season_screen_prepare_year(int year,char *error,size_t room)
+{
+    SeasonsPrepare result={0};
+    SeasonsPrepareStatus status=seasons_db_prepare_year_in(win_game_dir,win_databases_root(),year,&result);
+    if(status==SEASONS_PREPARE_OK){
+        char value[DBFOLDER_NAME+8];snprintf(value,sizeof value,"folder:%s",result.name);
+        if(options_set(OPT_DATABASE,value)){win_data_set_changed();return 1;}
+    }else if(status==SEASONS_PREPARE_OFFICIAL){
+        const char *value=options_string(OPT_DATABASE);
+        if(!strcmp(value,"3.9.60")||!strcmp(value,"3.9.65")||!strcmp(value,"3.9.68"))return 1;
+        if(options_set(OPT_DATABASE,"3.9.68")){win_data_set_changed();return 1;}
+    }
+    snprintf(error,room,"%s",result.error[0]?result.error:"Impossibile preparare il database. Nessuna partita avviata.");return 0;
 }

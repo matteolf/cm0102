@@ -7,6 +7,8 @@
 #include "start_date.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+int start_date_absolute_year(void){const char *v=options_string(OPT_START_DATE);return v&&((strlen(v)>=10&&v[4]=='-')||(!strncmp(v,"auto:",5)&&strlen(v)==9));}
 static int leap(int y){return y%4==0&&(y%100!=0||y%400==0);}
 int start_date_days(int year,int month)
 {
@@ -15,16 +17,32 @@ int start_date_days(int year,int month)
 }
 int start_date_valid(int season,const StartDate *d)
 {
-    return season>=SEASON_FIRST_YEAR&&season<=SEASON_JUMP_LAST&&d &&
+    return season>=SEASON_EARLIEST_YEAR&&season<=SEASON_JUMP_LAST&&d &&
         d->year==season &&
         d->day>=1&&d->day<=start_date_days(d->year,d->month);
+}
+static int saved_year(const char *s)
+{
+    if(!s)return 0;
+    if(!strncmp(s,"auto:",5))s+=5;
+    else if(strlen(s)!=10||s[4]!='-'||s[7]!='-')return 0;
+    for(unsigned i=0;i<4;i++)if(s[i]<'0'||s[i]>'9')return 0;
+    int y=(s[0]-'0')*1000+(s[1]-'0')*100+(s[2]-'0')*10+s[3]-'0';
+    return y>=START_DATE_YEAR_FIRST&&y<=START_DATE_YEAR_LAST?y:0;
+}
+int start_date_preferred_year(int fallback)
+{
+    const char *s=options_string(OPT_START_DATE);int y=saved_year(s);
+    if(!y)return fallback;
+    if(!strncmp(s,"auto:",5))return strlen(s)==9?y:fallback;
+    StartDate d;
+    return start_date_read(y,&d)?y:fallback;
 }
 int start_date_read(int season,StartDate *d)
 {
     const char *s=options_string(OPT_START_DATE);
-    if(!s || !strcmp(s,"auto"))return 0;
-    if(!strncmp(s,"next:",5))return 0; /* unsupported extended run-up: review P2 */
-    /* Fixed-width preference is relative to the season, not to today's year. */
+    if(!s||!strcmp(s,"auto")||!strncmp(s,"auto:",5)||!strncmp(s,"next:",5))return 0;
+    if(strlen(s)==10){if(saved_year(s)!=season)return 0;s+=5;}
     if(strlen(s)!=5||s[2]!='-'||s[0]<'0'||s[0]>'9'||s[1]<'0'||s[1]>'9'||
        s[3]<'0'||s[3]>'9'||s[4]<'0'||s[4]>'9')return 0;
     *d=(StartDate){season,(s[0]-'0')*10+s[1]-'0',(s[3]-'0')*10+s[4]-'0'};
@@ -32,8 +50,14 @@ int start_date_read(int season,StartDate *d)
 }
 int start_date_save(int season,const StartDate *d)
 {
-    if(!start_date_valid(season,d))return 0;
-    char value[20];snprintf(value,sizeof value,"%02d-%02d",d->month,d->day);
+    if(!start_date_valid(season,d)||season<START_DATE_YEAR_FIRST||season>START_DATE_YEAR_LAST)return 0;
+    char value[20];snprintf(value,sizeof value,"%04d-%02d-%02d",d->year,d->month,d->day);
+    return options_set(OPT_START_DATE,value);
+}
+int start_date_save_auto(int year)
+{
+    if(year<START_DATE_YEAR_FIRST||year>START_DATE_YEAR_LAST)return 0;
+    char value[20];snprintf(value,sizeof value,"auto:%04d",year);
     return options_set(OPT_START_DATE,value);
 }
 void start_date_text(int season,char *text,size_t room)
