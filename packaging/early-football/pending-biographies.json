@@ -1,0 +1,229 @@
+[
+  {
+    "name": "Charlie Roberts",
+    "ca": 179,
+    "roles": "DC/DMC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Charlie_Roberts",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Sam Hardy",
+    "ca": 184,
+    "roles": "GK",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Sam_Hardy",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Raich Carter",
+    "ca": 186,
+    "roles": "AMC/SC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Raich_Carter",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Peter Doherty",
+    "ca": 185,
+    "roles": "AMC/SC",
+    "nation": "Northern Ireland",
+    "wiki": "https://en.wikipedia.org/wiki/Peter_Doherty_(footballer)",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "George Camsell",
+    "ca": 179,
+    "roles": "SC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/George_Camsell",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Charlie Buchan",
+    "ca": 184,
+    "roles": "SC/AMC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Charlie_Buchan",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Tommy Lawton",
+    "ca": 184,
+    "roles": "SC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Tommy_Lawton",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Jimmy Dunne",
+    "ca": 177,
+    "roles": "SC",
+    "nation": "Ireland",
+    "wiki": "https://en.wikipedia.org/wiki/Jimmy_Dunne",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Leigh Richmond Roose",
+    "ca": 179,
+    "roles": "GK",
+    "nation": "Wales",
+    "wiki": "https://en.wikipedia.org/wiki/Leigh_Richmond_Roose",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Fernando Peyroteo",
+    "ca": 189,
+    "roles": "SC",
+    "nation": "Portugal",
+    "wiki": "https://en.wikipedia.org/wiki/Fernando_Peyroteo",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "José Travassos",
+    "ca": 182,
+    "roles": "AMC",
+    "nation": "Portugal",
+    "wiki": "https://en.wikipedia.org/wiki/José_Travassos",
+    "birth_date": "1926-02-22",
+    "reason": "senior_career_missing_from_view"
+  },
+  {
+    "name": "Francisco Ferreira",
+    "ca": 178,
+    "roles": "DMC/MC",
+    "nation": "Portugal",
+    "wiki": "https://en.wikipedia.org/wiki/Francisco_Ferreira",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "José Manuel Soares",
+    "ca": 180,
+    "roles": "SC",
+    "nation": "Portugal",
+    "wiki": "https://en.wikipedia.org/wiki/Pepe_(footballer,_born_1908)",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Tesourinha",
+    "ca": 182,
+    "roles": "AMR",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Tesourinha",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Vicente de la Mata",
+    "ca": 182,
+    "roles": "AMC/SC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Vicente_de_la_Mata",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Norberto Méndez",
+    "ca": 182,
+    "roles": "AMC/SC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Norberto_Méndez",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Abdón Porte",
+    "ca": 176,
+    "roles": "DMC/MC",
+    "nation": "Uruguay",
+    "wiki": "https://en.wikipedia.org/wiki/Abdón_Porte",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Alejandro Villanueva",
+    "ca": 184,
+    "roles": "AMC/SC",
+    "nation": "Peru",
+    "wiki": "https://en.wikipedia.org/wiki/Alejandro_Villanueva",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Larbi Benbarek",
+    "ca": 190,
+    "roles": "AMC/SC",
+    "nation": "Morocco",
+    "wiki": "https://en.wikipedia.org/wiki/Larbi_Benbarek",
+    "birth_date": "1917-06-16",
+    "reason": "senior_career_missing_from_view"
+  },
+  {
+    "name": "Mohammed Salim",
+    "ca": 165,
+    "roles": "AMR",
+    "nation": "India",
+    "wiki": "https://en.wikipedia.org/wiki/Mohammed_Salim_(footballer)",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Shibdas Bhaduri",
+    "ca": 170,
+    "roles": "AML/SC",
+    "nation": "India",
+    "wiki": "https://en.wikipedia.org/wiki/Shibdas_Bhaduri",
+    "birth_date": "1887-11-06",
+    "reason": "senior_career_missing_from_view"
+  },
+  {
+    "name": "Syed Abdus Samad",
+    "ca": 178,
+    "roles": "AMC/SC",
+    "nation": "India",
+    "wiki": "https://en.wikipedia.org/wiki/Syed_Abdus_Samad",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Hideo Shinojima",
+    "ca": 161,
+    "roles": "SC",
+    "nation": "Japan",
+    "wiki": "https://en.wikipedia.org/wiki/Hideo_Shinojima",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Saburo Kawada",
+    "ca": 157,
+    "roles": "GK",
+    "nation": "Japan",
+    "wiki": "https://en.wikipedia.org/wiki/Saburo_Kawada",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Yidnekatchew Tessema",
+    "ca": 167,
+    "roles": "SC/AMC",
+    "nation": "Ethiopia",
+    "wiki": "https://en.wikipedia.org/wiki/Yidnekatchew_Tessema",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Alex Gibb",
+    "ca": 164,
+    "roles": "MC",
+    "nation": "Australia",
+    "wiki": "https://en.wikipedia.org/wiki/Alex_Gibb",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Nikolai Starostin",
+    "ca": 176,
+    "roles": "AMR/SC",
+    "nation": "Russia",
+    "wiki": "https://en.wikipedia.org/wiki/Nikolai_Starostin",
+    "reason": "birth_missing_from_view"
+  },
+  {
+    "name": "Vsevolod Bobrov",
+    "ca": 186,
+    "roles": "SC",
+    "nation": "Russia",
+    "wiki": "https://en.wikipedia.org/wiki/Vsevolod_Bobrov",
+    "reason": "birth_missing_from_view"
+  }
+]

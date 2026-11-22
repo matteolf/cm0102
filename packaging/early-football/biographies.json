@@ -1,0 +1,3810 @@
+[
+  {
+    "name": "Billy Meredith",
+    "ca": 186,
+    "roles": "AMR",
+    "nation": "Wales",
+    "wiki": "https://en.wikipedia.org/wiki/Billy_Meredith",
+    "birth_date": "1874-07-30",
+    "career": [
+      {
+        "start": 1890,
+        "end": 1892,
+        "club": "Chirk"
+      },
+      {
+        "start": 1892,
+        "end": 1894,
+        "club": "Northwich Victoria"
+      },
+      {
+        "start": 1894,
+        "end": 1894,
+        "club": "Wrexham"
+      },
+      {
+        "start": 1894,
+        "end": 1894,
+        "club": "Chirk"
+      },
+      {
+        "start": 1894,
+        "end": 1906,
+        "club": "Manchester City"
+      },
+      {
+        "start": 1906,
+        "end": 1921,
+        "club": "Manchester United"
+      },
+      {
+        "start": 1921,
+        "end": 1924,
+        "club": "Manchester City"
+      }
+    ],
+    "playing_end_year": 1924,
+    "first_playing_year": 1890,
+    "biography_source": "https://en.wikipedia.org/wiki/Billy_Meredith",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Outside forward",
+    "evidence_traits": [
+      "dribbl",
+      "vision",
+      "passing",
+      "goalkeeper",
+      "scorer"
+    ]
+  },
+  {
+    "name": "José Piendibene",
+    "ca": 182,
+    "roles": "SC/AMC",
+    "nation": "Uruguay",
+    "wiki": "https://en.wikipedia.org/wiki/José_Piendibene",
+    "birth_date": "1890-06-05",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1928,
+        "club": "Peñarol"
+      }
+    ],
+    "playing_end_year": 1928,
+    "first_playing_year": 1908,
+    "biography_source": "https://en.wikipedia.org/wiki/José_Piendibene",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "dribbl",
+      "passing",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Paulino Alcántara",
+    "ca": 188,
+    "roles": "SC",
+    "nation": "Spain",
+    "wiki": "https://en.wikipedia.org/wiki/Paulino_Alcántara",
+    "birth_date": "1896-10-07",
+    "career": [
+      {
+        "start": 1912,
+        "end": 1916,
+        "club": "Barcelona"
+      },
+      {
+        "start": 1916,
+        "end": 1918,
+        "club": "Bohemian"
+      },
+      {
+        "start": 1918,
+        "end": 1927,
+        "club": "Barcelona"
+      }
+    ],
+    "playing_end_year": 1927,
+    "first_playing_year": 1912,
+    "biography_source": "https://en.wikipedia.org/wiki/Paulino_Alcántara",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "scorer"
+    ]
+  },
+  {
+    "name": "Imre Schlosser",
+    "ca": 188,
+    "roles": "SC",
+    "nation": "Hungary",
+    "wiki": "https://en.wikipedia.org/wiki/Imre_Schlosser",
+    "birth_date": "1889-10-11",
+    "career": [
+      {
+        "start": 1905,
+        "end": 1916,
+        "club": "Ferencvárosi TC"
+      },
+      {
+        "start": 1916,
+        "end": 1922,
+        "club": "MTK Hungária FC"
+      },
+      {
+        "start": 1925,
+        "end": 1926,
+        "club": "Wiener AC"
+      },
+      {
+        "start": 1926,
+        "end": 1927,
+        "club": "Ferencvárosi TC"
+      },
+      {
+        "start": 1927,
+        "end": 1928,
+        "club": "Budai 33"
+      }
+    ],
+    "playing_end_year": 1928,
+    "first_playing_year": 1905,
+    "biography_source": "https://en.wikipedia.org/wiki/Imre_Schlosser",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Poul Nielsen",
+    "ca": 181,
+    "roles": "SC",
+    "nation": "Denmark",
+    "wiki": "https://en.wikipedia.org/wiki/Poul_Nielsen",
+    "birth_date": "1891-12-25",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1927,
+        "club": "Kjøbenhavns Boldklub"
+      }
+    ],
+    "playing_end_year": 1927,
+    "first_playing_year": 1907,
+    "biography_source": "https://en.wikipedia.org/wiki/Poul_Nielsen",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "pace",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Vivian Woodward",
+    "ca": 187,
+    "roles": "SC/AMC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Vivian_Woodward",
+    "birth_date": "1879-06-03",
+    "career": [
+      {
+        "start": 1895,
+        "end": 1900,
+        "club": "Clacton Town"
+      },
+      {
+        "start": 1900,
+        "end": 1901,
+        "club": "Harwich & Parkeston"
+      },
+      {
+        "start": 1901,
+        "end": 1901,
+        "club": "Chelmsford"
+      },
+      {
+        "start": 1901,
+        "end": 1909,
+        "club": "Tottenham Hotspur"
+      },
+      {
+        "start": 1909,
+        "end": 1909,
+        "club": "Chelmsford"
+      },
+      {
+        "start": 1909,
+        "end": 1915,
+        "club": "Chelsea"
+      },
+      {
+        "start": 1919,
+        "end": 1920,
+        "club": "Clacton Town"
+      }
+    ],
+    "playing_end_year": 1920,
+    "first_playing_year": 1895,
+    "biography_source": "https://en.wikipedia.org/wiki/Vivian_Woodward",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Positions  |",
+    "evidence_traits": [
+      "vision",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Josef Uridil",
+    "ca": 177,
+    "roles": "SC",
+    "nation": "Austria",
+    "wiki": "https://en.wikipedia.org/wiki/Josef_Uridil",
+    "birth_date": "1895-12-24",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1912,
+        "club": "Romania Ottakring"
+      },
+      {
+        "start": 1912,
+        "end": 1914,
+        "club": "Blue Star"
+      },
+      {
+        "start": 1914,
+        "end": 1925,
+        "club": "Rapid Wien"
+      },
+      {
+        "start": 1925,
+        "end": 1926,
+        "club": "First Vienna"
+      },
+      {
+        "start": 1926,
+        "end": 1927,
+        "club": "Rapid Wien"
+      },
+      {
+        "start": 1929,
+        "end": 1930,
+        "club": "Bari"
+      }
+    ],
+    "playing_end_year": 1930,
+    "first_playing_year": 1910,
+    "biography_source": "https://en.wikipedia.org/wiki/Josef_Uridil",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "vision",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Gustav Wieser",
+    "ca": 174,
+    "roles": "SC",
+    "nation": "Austria",
+    "wiki": "https://en.wikipedia.org/wiki/Gustav_Wieser",
+    "birth_date": "1898-06-24",
+    "career": [
+      {
+        "start": 1914,
+        "end": 1921,
+        "club": "Rapid Wien"
+      },
+      {
+        "start": 1921,
+        "end": 1923,
+        "club": "Würzburger Kickers"
+      },
+      {
+        "start": 1923,
+        "end": 1927,
+        "club": "Amateure"
+      }
+    ],
+    "playing_end_year": 1927,
+    "first_playing_year": 1914,
+    "biography_source": "https://en.wikipedia.org/wiki/Gustav_Wieser",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Karel Pešek",
+    "ca": 183,
+    "roles": "DMC/MC",
+    "nation": "Czechoslovakia",
+    "wiki": "https://en.wikipedia.org/wiki/Karel_Pešek",
+    "birth_date": "1895-09-20",
+    "career": [
+      {
+        "start": 1913,
+        "end": 1913,
+        "club": "ČAFC Královské Vinohrady"
+      },
+      {
+        "start": 1913,
+        "end": 1933,
+        "club": "Sparta Prague"
+      },
+      {
+        "start": 1933,
+        "end": 1934,
+        "club": "SK Židenice"
+      }
+    ],
+    "playing_end_year": 1934,
+    "first_playing_year": 1913,
+    "biography_source": "https://en.wikipedia.org/wiki/Karel_Pešek",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "pace",
+      "creative"
+    ]
+  },
+  {
+    "name": "Jan Košek",
+    "ca": 179,
+    "roles": "SC",
+    "nation": "Czechoslovakia",
+    "wiki": "https://en.wikipedia.org/wiki/Jan_Košek",
+    "birth_date": "1884-07-28",
+    "career": [
+      {
+        "start": 1902,
+        "end": 1903,
+        "club": "Union Letná"
+      },
+      {
+        "start": 1903,
+        "end": 1904,
+        "club": "Slavia Prague"
+      },
+      {
+        "start": 1904,
+        "end": 1905,
+        "club": "Sparta Prague"
+      },
+      {
+        "start": 1905,
+        "end": 1914,
+        "club": "Slavia Prague"
+      }
+    ],
+    "playing_end_year": 1914,
+    "first_playing_year": 1902,
+    "biography_source": "https://en.wikipedia.org/wiki/Jan_Košek",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "speed",
+      "pace",
+      "left-foot",
+      "goalkeeper",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Jan Vaník",
+    "ca": 179,
+    "roles": "SC",
+    "nation": "Czechoslovakia",
+    "wiki": "https://en.wikipedia.org/wiki/Jan_Vaník",
+    "birth_date": "1891-05-07",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1916,
+        "club": "Sparta Prague"
+      },
+      {
+        "start": 1916,
+        "end": 1926,
+        "club": "Slavia Prague"
+      }
+    ],
+    "playing_end_year": 1926,
+    "first_playing_year": 1910,
+    "biography_source": "https://en.wikipedia.org/wiki/Jan_Vaník",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Alfréd Schaffer",
+    "ca": 185,
+    "roles": "SC/AMC",
+    "nation": "Hungary",
+    "wiki": "https://en.wikipedia.org/wiki/Alfréd_Schaffer",
+    "birth_date": "1893-02-13",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1919,
+        "club": "MTK"
+      },
+      {
+        "start": 1919,
+        "end": 1920,
+        "club": "1. FC Nürnberg"
+      },
+      {
+        "start": 1920,
+        "end": 1922,
+        "club": "Wacker München"
+      },
+      {
+        "start": 1920,
+        "end": 1920,
+        "club": "FC Basel"
+      },
+      {
+        "start": 1923,
+        "end": 1925,
+        "club": "Amateur Vienna"
+      },
+      {
+        "start": 1925,
+        "end": 1926,
+        "club": "Sparta Prague"
+      }
+    ],
+    "playing_end_year": 1926,
+    "first_playing_year": 1915,
+    "biography_source": "https://en.wikipedia.org/wiki/Alfréd_Schaffer",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "evidence_traits": [
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Hughie Gallacher",
+    "ca": 186,
+    "roles": "SC",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Hughie_Gallacher",
+    "birth_date": "1903-02-02",
+    "career": [
+      {
+        "start": 1919,
+        "end": 1919,
+        "club": "Hattonrigg Thistle"
+      },
+      {
+        "start": 1920,
+        "end": 1920,
+        "club": "Bellshill Athletic"
+      },
+      {
+        "start": 1921,
+        "end": 1921,
+        "club": "Queen of the South"
+      },
+      {
+        "start": 1921,
+        "end": 1925,
+        "club": "Airdrieonians"
+      },
+      {
+        "start": 1925,
+        "end": 1930,
+        "club": "Newcastle United"
+      },
+      {
+        "start": 1930,
+        "end": 1934,
+        "club": "Chelsea"
+      },
+      {
+        "start": 1934,
+        "end": 1936,
+        "club": "Derby County"
+      },
+      {
+        "start": 1936,
+        "end": 1937,
+        "club": "Notts County"
+      },
+      {
+        "start": 1937,
+        "end": 1938,
+        "club": "Grimsby Town"
+      },
+      {
+        "start": 1938,
+        "end": 1939,
+        "club": "Gateshead"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1919,
+    "biography_source": "https://en.wikipedia.org/wiki/Hughie_Gallacher",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Centre forward",
+    "evidence_traits": [
+      "header",
+      "vision",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Alex James",
+    "ca": 190,
+    "roles": "AMC/MC",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Alex_James_(footballer)",
+    "birth_date": "1901-09-14",
+    "career": [
+      {
+        "start": 1922,
+        "end": 1925,
+        "club": "Raith Rovers"
+      },
+      {
+        "start": 1925,
+        "end": 1929,
+        "club": "Preston North End"
+      },
+      {
+        "start": 1929,
+        "end": 1937,
+        "club": "Arsenal"
+      },
+      {
+        "start": 1939,
+        "end": 1939,
+        "club": "Drumcondra"
+      },
+      {
+        "start": 1913,
+        "end": 1920,
+        "club": "Queen's Park"
+      },
+      {
+        "start": 1920,
+        "end": 1933,
+        "club": "Rangers"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1922,
+    "biography_source": "https://en.wikipedia.org/wiki/Alex_James_(footballer)",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Inside forward",
+    "evidence_traits": [
+      "vision",
+      "passing",
+      "creative"
+    ]
+  },
+  {
+    "name": "Alan Morton",
+    "ca": 184,
+    "roles": "AML",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Alan_Morton",
+    "birth_date": "1893-04-24",
+    "career": [
+      {
+        "start": 1922,
+        "end": 1925,
+        "club": "Raith Rovers"
+      },
+      {
+        "start": 1925,
+        "end": 1929,
+        "club": "Preston North End"
+      },
+      {
+        "start": 1929,
+        "end": 1937,
+        "club": "Arsenal"
+      },
+      {
+        "start": 1939,
+        "end": 1939,
+        "club": "Drumcondra"
+      },
+      {
+        "start": 1913,
+        "end": 1920,
+        "club": "Queen's Park"
+      },
+      {
+        "start": 1920,
+        "end": 1933,
+        "club": "Rangers"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1913,
+    "biography_source": "https://en.wikipedia.org/wiki/Alan_Morton",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Outside left",
+    "evidence_traits": [
+      "speed",
+      "creative"
+    ]
+  },
+  {
+    "name": "Jimmy McGrory",
+    "ca": 186,
+    "roles": "SC",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Jimmy_McGrory",
+    "birth_date": "1904-04-26",
+    "career": [
+      {
+        "start": 1921,
+        "end": 1922,
+        "club": "St Roch's"
+      },
+      {
+        "start": 1922,
+        "end": 1937,
+        "club": "Celtic"
+      },
+      {
+        "start": 1923,
+        "end": 1924,
+        "club": "Clydebank"
+      }
+    ],
+    "playing_end_year": 1937,
+    "first_playing_year": 1921,
+    "biography_source": "https://en.wikipedia.org/wiki/Jimmy_McGrory",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Centre forward",
+    "evidence_traits": [
+      "pace",
+      "header",
+      "vision",
+      "goalkeeper",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Jimmy McMenemy",
+    "ca": 180,
+    "roles": "AMC",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Jimmy_McMenemy",
+    "birth_date": "1880-10-11",
+    "career": [
+      {
+        "start": 1901,
+        "end": 1902,
+        "club": "Rutherglen Glencairn"
+      },
+      {
+        "start": 1902,
+        "end": 1920,
+        "club": "Celtic"
+      },
+      {
+        "start": 1920,
+        "end": 1923,
+        "club": "Partick Thistle"
+      }
+    ],
+    "playing_end_year": 1923,
+    "first_playing_year": 1901,
+    "biography_source": "https://en.wikipedia.org/wiki/Jimmy_McMenemy",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Inside forward",
+    "evidence_traits": [
+      "header",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Jimmy Quinn",
+    "ca": 179,
+    "roles": "SC",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Jimmy_Quinn_(footballer,_born_1878)",
+    "birth_date": "1878-07-08",
+    "career": [
+      {
+        "start": 1900,
+        "end": 1915,
+        "club": "Celtic"
+      }
+    ],
+    "playing_end_year": 1915,
+    "first_playing_year": 1900,
+    "biography_source": "https://en.wikipedia.org/wiki/Jimmy_Quinn_(footballer,_born_1878)",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Centre forward",
+    "evidence_traits": [
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Bobby Walker",
+    "ca": 184,
+    "roles": "AMC/SC",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Bobby_Walker_(footballer,_born_1879)",
+    "birth_date": "1879-01-10",
+    "career": [
+      {
+        "start": 1896,
+        "end": 1919,
+        "club": "Heart of Midlothian"
+      }
+    ],
+    "playing_end_year": 1919,
+    "first_playing_year": 1896,
+    "biography_source": "https://en.wikipedia.org/wiki/Bobby_Walker_(footballer,_born_1879)",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "pace",
+      "vision",
+      "passing",
+      "creative"
+    ]
+  },
+  {
+    "name": "Patsy Gallacher",
+    "ca": 184,
+    "roles": "AMC",
+    "nation": "Ireland",
+    "wiki": "https://en.wikipedia.org/wiki/Patsy_Gallacher",
+    "birth_date": "1891-03-16",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1925,
+        "club": "Celtic"
+      },
+      {
+        "start": 1925,
+        "end": 1925,
+        "club": "New Bedford Whalers"
+      },
+      {
+        "start": 1926,
+        "end": 1932,
+        "club": "Falkirk"
+      }
+    ],
+    "playing_end_year": 1932,
+    "first_playing_year": 1911,
+    "biography_source": "https://en.wikipedia.org/wiki/Patsy_Gallacher",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Inside right",
+    "evidence_traits": [
+      "vision",
+      "passing",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Bob McPhail",
+    "ca": 179,
+    "roles": "SC/AMC",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Bob_McPhail",
+    "birth_date": "1905-10-25",
+    "career": [
+      {
+        "start": 1923,
+        "end": 1927,
+        "club": "Airdrieonians"
+      },
+      {
+        "start": 1927,
+        "end": 1940,
+        "club": "Rangers"
+      }
+    ],
+    "playing_end_year": 1940,
+    "first_playing_year": 1923,
+    "biography_source": "https://en.wikipedia.org/wiki/Bob_McPhail",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Inside left",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Davie Meiklejohn",
+    "ca": 179,
+    "roles": "DC/DMC",
+    "nation": "Scotland",
+    "wiki": "https://en.wikipedia.org/wiki/Davie_Meiklejohn",
+    "birth_date": "1900-12-12",
+    "career": [
+      {
+        "start": 1919,
+        "end": 1936,
+        "club": "Rangers"
+      }
+    ],
+    "playing_end_year": 1936,
+    "first_playing_year": 1919,
+    "biography_source": "https://en.wikipedia.org/wiki/Davie_Meiklejohn",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Positions  |",
+    "evidence_traits": [
+      "goalkeeper",
+      "creative"
+    ]
+  },
+  {
+    "name": "Ernest Needham",
+    "ca": 184,
+    "roles": "DMC/MC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Ernest_Needham",
+    "birth_date": "1873-01-21",
+    "career": [
+      {
+        "start": 1889,
+        "end": 1891,
+        "club": "Staveley"
+      },
+      {
+        "start": 1891,
+        "end": 1909,
+        "club": "Sheffield United"
+      },
+      {
+        "start": 1896,
+        "end": 1920,
+        "club": "Blackburn Rovers"
+      },
+      {
+        "start": 1915,
+        "end": 1916,
+        "club": "Blackpool (guest)"
+      }
+    ],
+    "playing_end_year": 1909,
+    "first_playing_year": 1889,
+    "biography_source": "https://en.wikipedia.org/wiki/Ernest_Needham",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Left half",
+    "evidence_traits": [
+      "speed",
+      "pace",
+      "vision",
+      "creative"
+    ]
+  },
+  {
+    "name": "Bob Crompton",
+    "ca": 185,
+    "roles": "DR/DC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Bob_Crompton",
+    "birth_date": "1879-09-26",
+    "career": [
+      {
+        "start": 1889,
+        "end": 1891,
+        "club": "Staveley"
+      },
+      {
+        "start": 1891,
+        "end": 1909,
+        "club": "Sheffield United"
+      },
+      {
+        "start": 1896,
+        "end": 1920,
+        "club": "Blackburn Rovers"
+      },
+      {
+        "start": 1915,
+        "end": 1916,
+        "club": "Blackpool (guest)"
+      }
+    ],
+    "playing_end_year": 1920,
+    "first_playing_year": 1889,
+    "biography_source": "https://en.wikipedia.org/wiki/Bob_Crompton",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Right back",
+    "evidence_traits": [
+      "vision",
+      "creative"
+    ]
+  },
+  {
+    "name": "Elisha Scott",
+    "ca": 185,
+    "roles": "GK",
+    "nation": "Northern Ireland",
+    "wiki": "https://en.wikipedia.org/wiki/Elisha_Scott",
+    "birth_date": "1893-08-24",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1912,
+        "club": "Broadway United"
+      },
+      {
+        "start": 1911,
+        "end": 1911,
+        "club": "Linfield"
+      },
+      {
+        "start": 1912,
+        "end": 1915,
+        "club": "Liverpool"
+      },
+      {
+        "start": 1915,
+        "end": 1916,
+        "club": "Belfast United"
+      },
+      {
+        "start": 1916,
+        "end": 1916,
+        "club": "Linfield"
+      },
+      {
+        "start": 1916,
+        "end": 1919,
+        "club": "Belfast Celtic"
+      },
+      {
+        "start": 1919,
+        "end": 1934,
+        "club": "Liverpool"
+      },
+      {
+        "start": 1934,
+        "end": 1936,
+        "club": "Belfast Celtic"
+      }
+    ],
+    "playing_end_year": 1936,
+    "first_playing_year": 1911,
+    "biography_source": "https://en.wikipedia.org/wiki/Elisha_Scott",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Goalkeeper",
+    "evidence_traits": [
+      "header",
+      "heading",
+      "vision",
+      "goalkeeper",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Frank Swift",
+    "ca": 188,
+    "roles": "GK",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Frank_Swift",
+    "birth_date": "1913-12-26",
+    "career": [
+      {
+        "start": 1933,
+        "end": 1949,
+        "club": "Manchester City"
+      },
+      {
+        "start": 1939,
+        "end": 1945,
+        "club": "Aldershot (guest)"
+      },
+      {
+        "start": 1939,
+        "end": 1940,
+        "club": "Liverpool (guest)"
+      },
+      {
+        "start": 1941,
+        "end": 1942,
+        "club": "Charlton Athletic (guest)"
+      },
+      {
+        "start": 1942,
+        "end": 1943,
+        "club": "Fulham (guest)"
+      },
+      {
+        "start": 1942,
+        "end": 1943,
+        "club": "Reading (guest)"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1933,
+    "biography_source": "https://en.wikipedia.org/wiki/Frank_Swift",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Goalkeeper",
+    "evidence_traits": [
+      "speed",
+      "header",
+      "vision",
+      "goalkeeper"
+    ]
+  },
+  {
+    "name": "Eddie Hapgood",
+    "ca": 184,
+    "roles": "DL/DC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Eddie_Hapgood",
+    "birth_date": "1908-09-24",
+    "career": [
+      {
+        "start": 1927,
+        "end": 1927,
+        "club": "Kettering Town"
+      },
+      {
+        "start": 1927,
+        "end": 1944,
+        "club": "Arsenal"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Chelsea"
+      }
+    ],
+    "playing_end_year": 1944,
+    "first_playing_year": 1927,
+    "biography_source": "https://en.wikipedia.org/wiki/Eddie_Hapgood",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Full-back",
+    "evidence_traits": [
+      "vision",
+      "goalkeeper",
+      "creative"
+    ]
+  },
+  {
+    "name": "Cliff Bastin",
+    "ca": 185,
+    "roles": "AML/SC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Cliff_Bastin",
+    "birth_date": "1912-03-14",
+    "career": [
+      {
+        "start": 1928,
+        "end": 1929,
+        "club": "Exeter City"
+      },
+      {
+        "start": 1929,
+        "end": 1947,
+        "club": "Arsenal"
+      }
+    ],
+    "playing_end_year": 1947,
+    "first_playing_year": 1928,
+    "biography_source": "https://en.wikipedia.org/wiki/Cliff_Bastin",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Left winger",
+    "evidence_traits": [
+      "vision",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Ted Drake",
+    "ca": 182,
+    "roles": "SC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/Ted_Drake",
+    "birth_date": "1912-08-16",
+    "career": [
+      {
+        "start": 1931,
+        "end": 1934,
+        "club": "Southampton"
+      },
+      {
+        "start": 1934,
+        "end": 1945,
+        "club": "Arsenal"
+      }
+    ],
+    "playing_end_year": 1945,
+    "first_playing_year": 1931,
+    "biography_source": "https://en.wikipedia.org/wiki/Ted_Drake",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Centre forward",
+    "evidence_traits": [
+      "speed",
+      "vision",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "David Jack",
+    "ca": 183,
+    "roles": "AMC/SC",
+    "nation": "England",
+    "wiki": "https://en.wikipedia.org/wiki/David_Jack",
+    "birth_date": "1898-04-03",
+    "career": [
+      {
+        "start": 1919,
+        "end": 1920,
+        "club": "Plymouth Argyle"
+      },
+      {
+        "start": 1920,
+        "end": 1928,
+        "club": "Bolton Wanderers"
+      },
+      {
+        "start": 1928,
+        "end": 1934,
+        "club": "Arsenal"
+      }
+    ],
+    "playing_end_year": 1934,
+    "first_playing_year": 1919,
+    "biography_source": "https://en.wikipedia.org/wiki/David_Jack",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Inside forward",
+    "evidence_traits": [
+      "vision",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Joe Bambrick",
+    "ca": 175,
+    "roles": "SC",
+    "nation": "Northern Ireland",
+    "wiki": "https://en.wikipedia.org/wiki/Joe_Bambrick",
+    "birth_date": "1905-11-03",
+    "career": [
+      {
+        "start": 1926,
+        "end": 1927,
+        "club": "Glentoran"
+      },
+      {
+        "start": 1927,
+        "end": 1935,
+        "club": "Linfield"
+      },
+      {
+        "start": 1935,
+        "end": 1938,
+        "club": "Chelsea"
+      },
+      {
+        "start": 1938,
+        "end": 1939,
+        "club": "Walsall"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1926,
+    "biography_source": "https://en.wikipedia.org/wiki/Joe_Bambrick",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Centre forward",
+    "evidence_traits": [
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Jesús Correia",
+    "ca": 180,
+    "roles": "AMR",
+    "nation": "Portugal",
+    "wiki": "https://en.wikipedia.org/wiki/Jesus_Correia",
+    "birth_date": "1924-04-03",
+    "career": [
+      {
+        "start": 1943,
+        "end": 1953,
+        "club": "Sporting CP"
+      },
+      {
+        "start": 1955,
+        "end": 1956,
+        "club": "CUF"
+      }
+    ],
+    "playing_end_year": 1956,
+    "first_playing_year": 1943,
+    "biography_source": "https://en.wikipedia.org/wiki/Jesus_Correia",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Albano Pereira",
+    "ca": 177,
+    "roles": "AML",
+    "nation": "Portugal",
+    "wiki": "https://en.wikipedia.org/wiki/Albano_Pereira",
+    "birth_date": "1922-12-21",
+    "career": [
+      {
+        "start": 1941,
+        "end": 1943,
+        "club": "Seixal"
+      },
+      {
+        "start": 1943,
+        "end": 1957,
+        "club": "Sporting CP"
+      }
+    ],
+    "playing_end_year": 1957,
+    "first_playing_year": 1941,
+    "biography_source": "https://en.wikipedia.org/wiki/Albano_Pereira",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Manuel Vasques",
+    "ca": 180,
+    "roles": "AMC/SC",
+    "nation": "Portugal",
+    "wiki": "https://en.wikipedia.org/wiki/Manuel_Vasques",
+    "birth_date": "1926-07-29",
+    "career": [
+      {
+        "start": 1943,
+        "end": 1946,
+        "club": "CUF"
+      },
+      {
+        "start": 1946,
+        "end": 1959,
+        "club": "Sporting CP"
+      },
+      {
+        "start": 1959,
+        "end": 1960,
+        "club": "Atlético"
+      }
+    ],
+    "playing_end_year": 1960,
+    "first_playing_year": 1943,
+    "biography_source": "https://en.wikipedia.org/wiki/Manuel_Vasques",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Josep Samitier",
+    "ca": 188,
+    "roles": "AMC/DMC",
+    "nation": "Spain",
+    "wiki": "https://en.wikipedia.org/wiki/Josep_Samitier",
+    "birth_date": "1902-02-02",
+    "career": [
+      {
+        "start": 1917,
+        "end": 1919,
+        "club": "FC Internacional"
+      },
+      {
+        "start": 1919,
+        "end": 1932,
+        "club": "Barcelona"
+      },
+      {
+        "start": 1932,
+        "end": 1934,
+        "club": "Real Madrid"
+      },
+      {
+        "start": 1936,
+        "end": 1939,
+        "club": "Nice"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1917,
+    "biography_source": "https://en.wikipedia.org/wiki/Josep_Samitier",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "vision",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Josep Escolà",
+    "ca": 181,
+    "roles": "AMC/SC",
+    "nation": "Spain",
+    "wiki": "https://en.wikipedia.org/wiki/Josep_Escolà",
+    "birth_date": "1914-08-28",
+    "career": [
+      {
+        "start": 1932,
+        "end": 1934,
+        "club": "Sants"
+      },
+      {
+        "start": 1934,
+        "end": 1934,
+        "club": "Espanyol^{[1]}"
+      },
+      {
+        "start": 1934,
+        "end": 1937,
+        "club": "Barcelona"
+      },
+      {
+        "start": 1937,
+        "end": 1939,
+        "club": "Sète"
+      },
+      {
+        "start": 1940,
+        "end": 1948,
+        "club": "Barcelona"
+      }
+    ],
+    "playing_end_year": 1948,
+    "first_playing_year": 1932,
+    "biography_source": "https://en.wikipedia.org/wiki/Josep_Escolà",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "vision"
+    ]
+  },
+  {
+    "name": "Emilio Sagi-Barba",
+    "ca": 177,
+    "roles": "AML",
+    "nation": "Spain",
+    "wiki": "https://en.wikipedia.org/wiki/Emili_Sagi-Barba",
+    "birth_date": "1900-03-15",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1932,
+        "club": "Barcelona"
+      }
+    ],
+    "playing_end_year": 1932,
+    "first_playing_year": 1915,
+    "biography_source": "https://en.wikipedia.org/wiki/Emili_Sagi-Barba",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Luigi Cevenini",
+    "ca": 181,
+    "roles": "AMC/SC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Luigi_Cevenini",
+    "birth_date": "1895-03-13",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1911,
+        "club": "Libertas Milano"
+      },
+      {
+        "start": 1911,
+        "end": 1912,
+        "club": "AC Milan"
+      },
+      {
+        "start": 1912,
+        "end": 1915,
+        "club": "Inter Milan"
+      },
+      {
+        "start": 1915,
+        "end": 1919,
+        "club": "AC Milan"
+      },
+      {
+        "start": 1919,
+        "end": 1921,
+        "club": "Inter Milan"
+      },
+      {
+        "start": 1921,
+        "end": 1922,
+        "club": "Novese"
+      },
+      {
+        "start": 1922,
+        "end": 1927,
+        "club": "Inter Milan"
+      },
+      {
+        "start": 1927,
+        "end": 1930,
+        "club": "Juventus"
+      },
+      {
+        "start": 1930,
+        "end": 1932,
+        "club": "Messina"
+      },
+      {
+        "start": 1932,
+        "end": 1933,
+        "club": "Peloro Messina"
+      },
+      {
+        "start": 1933,
+        "end": 1934,
+        "club": "Novara"
+      },
+      {
+        "start": 1934,
+        "end": 1935,
+        "club": "Comense"
+      },
+      {
+        "start": 1938,
+        "end": 1939,
+        "club": "Varese"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1910,
+    "biography_source": "https://en.wikipedia.org/wiki/Luigi_Cevenini",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "vision",
+      "creative"
+    ]
+  },
+  {
+    "name": "Carlo Rampini",
+    "ca": 174,
+    "roles": "SC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Carlo_Rampini",
+    "birth_date": "1891-10-25",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1914,
+        "club": "Pro Vercelli"
+      }
+    ],
+    "playing_end_year": 1914,
+    "first_playing_year": 1908,
+    "biography_source": "https://en.wikipedia.org/wiki/Carlo_Rampini",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Giuseppe Milano",
+    "ca": 176,
+    "roles": "DMC/MC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Giuseppe_Milano",
+    "birth_date": "1887-09-26",
+    "career": [
+      {
+        "start": 1906,
+        "end": 1915,
+        "club": "Pro Vercelli"
+      }
+    ],
+    "playing_end_year": 1915,
+    "first_playing_year": 1906,
+    "biography_source": "https://en.wikipedia.org/wiki/Giuseppe_Milano",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Virgilio Fossati",
+    "ca": 177,
+    "roles": "DMC/MC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Virgilio_Fossati",
+    "birth_date": "1891-01-03",
+    "career": [
+      {
+        "start": 1909,
+        "end": 1915,
+        "club": "Inter Milan"
+      }
+    ],
+    "playing_end_year": 1915,
+    "first_playing_year": 1909,
+    "biography_source": "https://en.wikipedia.org/wiki/Virgilio_Fossati",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Silvio Appiani",
+    "ca": 171,
+    "roles": "SC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Silvio_Appiani",
+    "birth_date": "1894-05-04",
+    "career": [
+      {
+        "start": 1913,
+        "end": 1915,
+        "club": "Padova"
+      }
+    ],
+    "playing_end_year": 1915,
+    "first_playing_year": 1913,
+    "biography_source": "https://en.wikipedia.org/wiki/Silvio_Appiani",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Renato Cesarini",
+    "ca": 181,
+    "roles": "AMC/SC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Renato_Cesarini",
+    "birth_date": "1906-04-11",
+    "career": [
+      {
+        "start": 1924,
+        "end": 1928,
+        "club": "Chacarita Juniors"
+      },
+      {
+        "start": 1928,
+        "end": 1928,
+        "club": "Alvear"
+      },
+      {
+        "start": 1929,
+        "end": 1929,
+        "club": "Club Ferrocarril Midland"
+      },
+      {
+        "start": 1929,
+        "end": 1929,
+        "club": "Chacarita Juniors"
+      },
+      {
+        "start": 1929,
+        "end": 1935,
+        "club": "Juventus^{[2]}"
+      },
+      {
+        "start": 1936,
+        "end": 1936,
+        "club": "Chacarita Juniors"
+      },
+      {
+        "start": 1936,
+        "end": 1937,
+        "club": "River Plate"
+      }
+    ],
+    "playing_end_year": 1937,
+    "first_playing_year": 1924,
+    "biography_source": "https://en.wikipedia.org/wiki/Renato_Cesarini",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Ezio Loik",
+    "ca": 183,
+    "roles": "MC/AMC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Ezio_Loik",
+    "birth_date": "1919-09-26",
+    "career": [
+      {
+        "start": 1936,
+        "end": 1937,
+        "club": "Fiumana"
+      },
+      {
+        "start": 1937,
+        "end": 1940,
+        "club": "A.C. Milan"
+      },
+      {
+        "start": 1940,
+        "end": 1942,
+        "club": "Venezia"
+      },
+      {
+        "start": 1942,
+        "end": 1949,
+        "club": "Torino"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1936,
+    "biography_source": "https://en.wikipedia.org/wiki/Ezio_Loik",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Franco Ossola",
+    "ca": 179,
+    "roles": "AML/SC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Franco_Ossola",
+    "birth_date": "1921-08-23",
+    "career": [
+      {
+        "start": 1938,
+        "end": 1939,
+        "club": "Varese"
+      },
+      {
+        "start": 1939,
+        "end": 1949,
+        "club": "Torino"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1938,
+    "biography_source": "https://en.wikipedia.org/wiki/Franco_Ossola",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "vision",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Aldo Ballarin",
+    "ca": 181,
+    "roles": "DR/DC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Aldo_Ballarin",
+    "birth_date": "1922-01-10",
+    "career": [
+      {
+        "start": 1939,
+        "end": 1941,
+        "club": "Rovigo"
+      },
+      {
+        "start": 1941,
+        "end": 1943,
+        "club": "Triestina"
+      },
+      {
+        "start": 1943,
+        "end": 1945,
+        "club": "Venezia"
+      },
+      {
+        "start": 1945,
+        "end": 1949,
+        "club": "Torino"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1939,
+    "biography_source": "https://en.wikipedia.org/wiki/Aldo_Ballarin",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Defender",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Virgilio Maroso",
+    "ca": 186,
+    "roles": "DL/DC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Virgilio_Maroso",
+    "birth_date": "1925-06-26",
+    "career": [
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Alessandria"
+      },
+      {
+        "start": 1944,
+        "end": 1949,
+        "club": "Torino"
+      },
+      {
+        "start": 1942,
+        "end": 1943,
+        "club": "Savona"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Genoa"
+      },
+      {
+        "start": 1945,
+        "end": 1949,
+        "club": "Torino"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1944,
+    "biography_source": "https://en.wikipedia.org/wiki/Virgilio_Maroso",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Defender",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Valerio Bacigalupo",
+    "ca": 183,
+    "roles": "GK",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Valerio_Bacigalupo",
+    "birth_date": "1924-02-12",
+    "career": [
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Alessandria"
+      },
+      {
+        "start": 1944,
+        "end": 1949,
+        "club": "Torino"
+      },
+      {
+        "start": 1942,
+        "end": 1943,
+        "club": "Savona"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Genoa"
+      },
+      {
+        "start": 1945,
+        "end": 1949,
+        "club": "Torino"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1942,
+    "biography_source": "https://en.wikipedia.org/wiki/Valerio_Bacigalupo",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Goalkeeper",
+    "evidence_traits": [
+      "goalkeeper",
+      "creative"
+    ]
+  },
+  {
+    "name": "Eusebio Castigliano",
+    "ca": 181,
+    "roles": "DMC/MC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Eusebio_Castigliano",
+    "birth_date": "1921-02-09",
+    "career": [
+      {
+        "start": 1939,
+        "end": 1941,
+        "club": "Pro Vercelli"
+      },
+      {
+        "start": 1941,
+        "end": 1943,
+        "club": "Spezia"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Biellese"
+      },
+      {
+        "start": 1945,
+        "end": 1949,
+        "club": "Torino"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1939,
+    "biography_source": "https://en.wikipedia.org/wiki/Eusebio_Castigliano",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Guglielmo Gabetto",
+    "ca": 181,
+    "roles": "SC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Guglielmo_Gabetto",
+    "birth_date": "1916-02-24",
+    "career": [
+      {
+        "start": 1934,
+        "end": 1941,
+        "club": "Juventus"
+      },
+      {
+        "start": 1941,
+        "end": 1949,
+        "club": "Torino"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1934,
+    "biography_source": "https://en.wikipedia.org/wiki/Guglielmo_Gabetto",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "dribbl",
+      "speed",
+      "goalkeeper",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Romeo Menti",
+    "ca": 179,
+    "roles": "AMR",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Romeo_Menti",
+    "birth_date": "1919-09-05",
+    "career": [
+      {
+        "start": 1934,
+        "end": 1938,
+        "club": "L.R. Vicenza Virtus"
+      },
+      {
+        "start": 1938,
+        "end": 1941,
+        "club": "Fiorentina"
+      },
+      {
+        "start": 1941,
+        "end": 1943,
+        "club": "Torino"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Milan"
+      },
+      {
+        "start": 1944,
+        "end": 1945,
+        "club": "Stabia"
+      },
+      {
+        "start": 1945,
+        "end": 1946,
+        "club": "Fiorentina"
+      },
+      {
+        "start": 1946,
+        "end": 1949,
+        "club": "Torino"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1934,
+    "biography_source": "https://en.wikipedia.org/wiki/Romeo_Menti",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Mario Rigamonti",
+    "ca": 182,
+    "roles": "DC/DMC",
+    "nation": "Italy",
+    "wiki": "https://en.wikipedia.org/wiki/Mario_Rigamonti",
+    "birth_date": "1922-12-17",
+    "career": [
+      {
+        "start": 1941,
+        "end": 1949,
+        "club": "Torino"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Brescia"
+      },
+      {
+        "start": 1945,
+        "end": 1945,
+        "club": "Lecco"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1941,
+    "biography_source": "https://en.wikipedia.org/wiki/Mario_Rigamonti",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Positions  |",
+    "evidence_traits": [
+      "speed",
+      "creative"
+    ]
+  },
+  {
+    "name": "Heitor",
+    "ca": 178,
+    "roles": "SC",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Heitor_(footballer,_born_1898)",
+    "birth_date": "1898-12-20",
+    "career": [
+      {
+        "start": 1916,
+        "end": 1931,
+        "club": "Palmeiras"
+      }
+    ],
+    "playing_end_year": 1931,
+    "first_playing_year": 1916,
+    "biography_source": "https://en.wikipedia.org/wiki/Heitor_(footballer,_born_1898)",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Neco",
+    "ca": 183,
+    "roles": "SC/AMC",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Neco",
+    "birth_date": "1895-03-07",
+    "career": [
+      {
+        "start": 1913,
+        "end": 1930,
+        "club": "Corinthians"
+      },
+      {
+        "start": 1915,
+        "end": 1915,
+        "club": "A.A. Mackenzie College"
+      }
+    ],
+    "playing_end_year": 1930,
+    "first_playing_year": 1913,
+    "biography_source": "https://en.wikipedia.org/wiki/Neco",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Positions  |",
+    "evidence_traits": [
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Amílcar Barbuy",
+    "ca": 181,
+    "roles": "DMC/MC",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Amílcar_Barbuy",
+    "birth_date": "1893-03-29",
+    "career": [
+      {
+        "start": 1913,
+        "end": 1922,
+        "club": "Corinthians"
+      },
+      {
+        "start": 1923,
+        "end": 1930,
+        "club": "Palestra Itália"
+      },
+      {
+        "start": 1931,
+        "end": 1932,
+        "club": "Lazio"
+      }
+    ],
+    "playing_end_year": 1932,
+    "first_playing_year": 1913,
+    "biography_source": "https://en.wikipedia.org/wiki/Amílcar_Barbuy",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Central midfielder",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Petronilho de Brito",
+    "ca": 179,
+    "roles": "SC",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Petronilho_de_Brito",
+    "birth_date": "1904-05-31",
+    "career": [
+      {
+        "start": 1933,
+        "end": 1935,
+        "club": "San Lorenzo"
+      }
+    ],
+    "playing_end_year": 1935,
+    "first_playing_year": 1933,
+    "biography_source": "https://en.wikipedia.org/wiki/Petronilho_de_Brito",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Waldemar de Brito",
+    "ca": 178,
+    "roles": "SC",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Waldemar_de_Brito",
+    "birth_date": "1913-05-17",
+    "career": [
+      {
+        "start": 1927,
+        "end": 1932,
+        "club": "Syrio^{[1]}"
+      },
+      {
+        "start": 1928,
+        "end": 1928,
+        "club": "Independência"
+      },
+      {
+        "start": 1933,
+        "end": 1934,
+        "club": "São Paulo^{[2]}"
+      },
+      {
+        "start": 1934,
+        "end": 1934,
+        "club": "Botafogo^{[3]}"
+      },
+      {
+        "start": 1935,
+        "end": 1937,
+        "club": "San Lorenzo"
+      },
+      {
+        "start": 1937,
+        "end": 1939,
+        "club": "Flamengo^{[4]}"
+      },
+      {
+        "start": 1939,
+        "end": 1941,
+        "club": "San Lorenzo"
+      },
+      {
+        "start": 1942,
+        "end": 1943,
+        "club": "São Paulo"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Fluminense^{[3]}"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Portuguesa^{[1]}"
+      },
+      {
+        "start": 1945,
+        "end": 1946,
+        "club": "Palmeiras^{[1]}"
+      },
+      {
+        "start": 1946,
+        "end": 1946,
+        "club": "Portuguesa Santista"
+      }
+    ],
+    "playing_end_year": 1946,
+    "first_playing_year": 1927,
+    "biography_source": "https://en.wikipedia.org/wiki/Waldemar_de_Brito",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "dribbl",
+      "vision",
+      "goalkeeper",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Heleno de Freitas",
+    "ca": 186,
+    "roles": "SC/AMC",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Heleno_de_Freitas",
+    "birth_date": "1920-02-12",
+    "career": [
+      {
+        "start": 1939,
+        "end": 1948,
+        "club": "Botafogo"
+      },
+      {
+        "start": 1948,
+        "end": 1948,
+        "club": "Boca Juniors"
+      },
+      {
+        "start": 1949,
+        "end": 1950,
+        "club": "Vasco da Gama"
+      },
+      {
+        "start": 1950,
+        "end": 1950,
+        "club": "Atlético Junior"
+      },
+      {
+        "start": 1951,
+        "end": 1951,
+        "club": "Santos"
+      },
+      {
+        "start": 1951,
+        "end": 1951,
+        "club": "América"
+      }
+    ],
+    "playing_end_year": 1951,
+    "first_playing_year": 1939,
+    "biography_source": "https://en.wikipedia.org/wiki/Heleno_de_Freitas",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "speed",
+      "heading",
+      "vision",
+      "passing",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Fausto dos Santos",
+    "ca": 183,
+    "roles": "DMC/MC",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Fausto_dos_Santos",
+    "birth_date": "1905-01-28",
+    "career": [
+      {
+        "start": 1926,
+        "end": 1928,
+        "club": "Bangu"
+      },
+      {
+        "start": 1928,
+        "end": 1931,
+        "club": "Vasco da Gama"
+      },
+      {
+        "start": 1931,
+        "end": 1932,
+        "club": "Barcelona"
+      },
+      {
+        "start": 1933,
+        "end": 1933,
+        "club": "YF Juventus"
+      },
+      {
+        "start": 1933,
+        "end": 1934,
+        "club": "Vasco da Gama"
+      },
+      {
+        "start": 1935,
+        "end": 1935,
+        "club": "Nacional"
+      },
+      {
+        "start": 1936,
+        "end": 1937,
+        "club": "Flamengo"
+      }
+    ],
+    "playing_end_year": 1937,
+    "first_playing_year": 1926,
+    "biography_source": "https://en.wikipedia.org/wiki/Fausto_dos_Santos",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Marcos Carneiro de Mendonça",
+    "ca": 176,
+    "roles": "GK",
+    "nation": "Brazil",
+    "wiki": "https://en.wikipedia.org/wiki/Marcos_Carneiro_de_Mendonça",
+    "birth_date": "1894-12-25",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1911,
+        "club": "Haddock Lobo"
+      },
+      {
+        "start": 1911,
+        "end": 1914,
+        "club": "América"
+      },
+      {
+        "start": 1914,
+        "end": 1928,
+        "club": "Fluminense"
+      }
+    ],
+    "playing_end_year": 1928,
+    "first_playing_year": 1910,
+    "biography_source": "https://en.wikipedia.org/wiki/Marcos_Carneiro_de_Mendonça",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Goalkeeper",
+    "evidence_traits": [
+      "goalkeeper",
+      "creative"
+    ]
+  },
+  {
+    "name": "Jorge Brown",
+    "ca": 181,
+    "roles": "SC/DC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Jorge_Brown",
+    "birth_date": "1880-04-03",
+    "career": [
+      {
+        "start": 1896,
+        "end": 1896,
+        "club": "Palermo Athletic"
+      },
+      {
+        "start": 1897,
+        "end": 1899,
+        "club": "Lanús A.C."
+      },
+      {
+        "start": 1900,
+        "end": 1911,
+        "club": "Alumni"
+      },
+      {
+        "start": 1912,
+        "end": 1914,
+        "club": "Quilmes"
+      }
+    ],
+    "playing_end_year": 1914,
+    "first_playing_year": 1896,
+    "biography_source": "https://en.wikipedia.org/wiki/Jorge_Brown",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Positions  |",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Alberto Ohaco",
+    "ca": 178,
+    "roles": "SC/AMC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Alberto_Ohaco",
+    "birth_date": "1889-01-12",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1921,
+        "club": "Racing Club^{[a]}"
+      }
+    ],
+    "playing_end_year": 1921,
+    "first_playing_year": 1911,
+    "biography_source": "https://en.wikipedia.org/wiki/Alberto_Ohaco",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Alberto Marcovecchio",
+    "ca": 176,
+    "roles": "SC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Alberto_Marcovecchio",
+    "birth_date": "1893-03-06",
+    "career": [
+      {
+        "start": 1912,
+        "end": 1922,
+        "club": "Racing Club"
+      }
+    ],
+    "playing_end_year": 1922,
+    "first_playing_year": 1912,
+    "biography_source": "https://en.wikipedia.org/wiki/Alberto_Marcovecchio",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Pedro Calomino",
+    "ca": 183,
+    "roles": "AMR",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Pedro_Calomino",
+    "birth_date": "1892-03-13",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1913,
+        "club": "Boca Juniors"
+      },
+      {
+        "start": 1914,
+        "end": 1914,
+        "club": "Hispano Argentino"
+      },
+      {
+        "start": 1915,
+        "end": 1924,
+        "club": "Boca Juniors"
+      }
+    ],
+    "playing_end_year": 1924,
+    "first_playing_year": 1911,
+    "biography_source": "https://en.wikipedia.org/wiki/Pedro_Calomino",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Winger",
+    "evidence_traits": [
+      "vision",
+      "creative"
+    ]
+  },
+  {
+    "name": "Manuel Seoane",
+    "ca": 186,
+    "roles": "SC/AMC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Manuel_Seoane",
+    "birth_date": "1902-03-19",
+    "career": [
+      {
+        "start": 1921,
+        "end": 1923,
+        "club": "Independiente"
+      },
+      {
+        "start": 1923,
+        "end": 1925,
+        "club": "El Porvenir"
+      },
+      {
+        "start": 1925,
+        "end": 1925,
+        "club": "Boca Juniors"
+      },
+      {
+        "start": 1926,
+        "end": 1933,
+        "club": "Independiente"
+      }
+    ],
+    "playing_end_year": 1933,
+    "first_playing_year": 1921,
+    "biography_source": "https://en.wikipedia.org/wiki/Manuel_Seoane",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "scorer"
+    ]
+  },
+  {
+    "name": "Bernabé Ferreyra",
+    "ca": 184,
+    "roles": "SC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Bernabé_Ferreyra",
+    "birth_date": "1909-02-12",
+    "career": [
+      {
+        "start": 1927,
+        "end": 1932,
+        "club": "Tigre"
+      },
+      {
+        "start": 1930,
+        "end": 1931,
+        "club": "Vélez Sársfield"
+      },
+      {
+        "start": 1932,
+        "end": 1939,
+        "club": "River Plate"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1927,
+    "biography_source": "https://en.wikipedia.org/wiki/Bernabé_Ferreyra",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "passing",
+      "goalkeeper",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Herminio Masantonio",
+    "ca": 181,
+    "roles": "SC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Herminio_Masantonio",
+    "birth_date": "1910-08-05",
+    "career": [
+      {
+        "start": 1943,
+        "end": 1943,
+        "club": "Defensor"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Banfield"
+      },
+      {
+        "start": 1935,
+        "end": 1946,
+        "club": "River Plate"
+      },
+      {
+        "start": 1947,
+        "end": 1947,
+        "club": "Atlanta"
+      },
+      {
+        "start": 1948,
+        "end": 1949,
+        "club": "Huracán"
+      },
+      {
+        "start": 1949,
+        "end": 1954,
+        "club": "Millonarios"
+      },
+      {
+        "start": 1954,
+        "end": 1955,
+        "club": "Huracán"
+      }
+    ],
+    "playing_end_year": 1944,
+    "first_playing_year": 1943,
+    "biography_source": "https://en.wikipedia.org/wiki/Herminio_Masantonio",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "dribbl",
+      "vision",
+      "goalkeeper",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Adolfo Pedernera",
+    "ca": 191,
+    "roles": "AMC/SC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Adolfo_Pedernera",
+    "birth_date": "1918-11-15",
+    "career": [
+      {
+        "start": 1943,
+        "end": 1943,
+        "club": "Defensor"
+      },
+      {
+        "start": 1944,
+        "end": 1944,
+        "club": "Banfield"
+      },
+      {
+        "start": 1935,
+        "end": 1946,
+        "club": "River Plate"
+      },
+      {
+        "start": 1947,
+        "end": 1947,
+        "club": "Atlanta"
+      },
+      {
+        "start": 1948,
+        "end": 1949,
+        "club": "Huracán"
+      },
+      {
+        "start": 1949,
+        "end": 1954,
+        "club": "Millonarios"
+      },
+      {
+        "start": 1954,
+        "end": 1955,
+        "club": "Huracán"
+      }
+    ],
+    "playing_end_year": 1955,
+    "first_playing_year": 1935,
+    "biography_source": "https://en.wikipedia.org/wiki/Adolfo_Pedernera",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Inside forward",
+    "evidence_traits": [
+      "passing",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Ángel Labruna",
+    "ca": 189,
+    "roles": "SC/AMC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Ángel_Labruna",
+    "birth_date": "1918-09-28",
+    "career": [
+      {
+        "start": 1939,
+        "end": 1959,
+        "club": "River Plate"
+      },
+      {
+        "start": 1960,
+        "end": 1960,
+        "club": "Rangers de Talca"
+      },
+      {
+        "start": 1960,
+        "end": 1960,
+        "club": "Rampla Juniors"
+      },
+      {
+        "start": 1961,
+        "end": 1961,
+        "club": "Platense"
+      }
+    ],
+    "playing_end_year": 1961,
+    "first_playing_year": 1939,
+    "biography_source": "https://en.wikipedia.org/wiki/Ángel_Labruna",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "vision",
+      "goalkeeper",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Félix Loustau",
+    "ca": 185,
+    "roles": "AML",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Félix_Loustau",
+    "birth_date": "1922-12-25",
+    "career": [
+      {
+        "start": 1942,
+        "end": 1957,
+        "club": "River Plate"
+      },
+      {
+        "start": 1957,
+        "end": 1958,
+        "club": "Estudiantes"
+      }
+    ],
+    "playing_end_year": 1958,
+    "first_playing_year": 1942,
+    "biography_source": "https://en.wikipedia.org/wiki/Félix_Loustau",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Left winger",
+    "evidence_traits": [
+      "vision",
+      "creative"
+    ]
+  },
+  {
+    "name": "Antonio Sastre",
+    "ca": 187,
+    "roles": "MC/AMC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Antonio_Sastre",
+    "birth_date": "1911-04-27",
+    "career": [
+      {
+        "start": 1931,
+        "end": 1942,
+        "club": "Independiente"
+      },
+      {
+        "start": 1942,
+        "end": 1946,
+        "club": "São Paulo"
+      },
+      {
+        "start": 1947,
+        "end": 1947,
+        "club": "Gimnasia (LP)"
+      }
+    ],
+    "playing_end_year": 1947,
+    "first_playing_year": 1931,
+    "biography_source": "https://en.wikipedia.org/wiki/Antonio_Sastre",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Midfielder",
+    "evidence_traits": [
+      "vision",
+      "creative"
+    ]
+  },
+  {
+    "name": "René Pontoni",
+    "ca": 181,
+    "roles": "SC/AMC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/René_Pontoni",
+    "birth_date": "1920-05-18",
+    "career": [
+      {
+        "start": 1940,
+        "end": 1944,
+        "club": "Newell's Old Boys"
+      },
+      {
+        "start": 1945,
+        "end": 1948,
+        "club": "San Lorenzo"
+      },
+      {
+        "start": 1949,
+        "end": 1952,
+        "club": "Independiente Santa Fe"
+      },
+      {
+        "start": 1953,
+        "end": 1953,
+        "club": "Portuguesa"
+      },
+      {
+        "start": 1954,
+        "end": 1954,
+        "club": "San Lorenzo"
+      }
+    ],
+    "playing_end_year": 1954,
+    "first_playing_year": 1940,
+    "biography_source": "https://en.wikipedia.org/wiki/René_Pontoni",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Rinaldo Martino",
+    "ca": 181,
+    "roles": "AMC/SC",
+    "nation": "Argentina",
+    "wiki": "https://en.wikipedia.org/wiki/Rinaldo_Martino",
+    "birth_date": "1921-11-06",
+    "career": [
+      {
+        "start": 1941,
+        "end": 1948,
+        "club": "San Lorenzo"
+      },
+      {
+        "start": 1949,
+        "end": 1950,
+        "club": "Juventus"
+      },
+      {
+        "start": 1950,
+        "end": 1950,
+        "club": "Nacional"
+      },
+      {
+        "start": 1951,
+        "end": 1951,
+        "club": "Boca Juniors"
+      },
+      {
+        "start": 1951,
+        "end": 1953,
+        "club": "Nacional"
+      },
+      {
+        "start": 1953,
+        "end": 1953,
+        "club": "São Paulo FC"
+      },
+      {
+        "start": 1953,
+        "end": 1953,
+        "club": "C.A. Cerro"
+      }
+    ],
+    "playing_end_year": 1953,
+    "first_playing_year": 1941,
+    "biography_source": "https://en.wikipedia.org/wiki/Rinaldo_Martino",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Second striker",
+    "evidence_traits": [
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Arsenio Erico",
+    "ca": 189,
+    "roles": "SC",
+    "nation": "Paraguay",
+    "wiki": "https://en.wikipedia.org/wiki/Arsenio_Erico",
+    "birth_date": "1915-03-30",
+    "career": [
+      {
+        "start": 1930,
+        "end": 1933,
+        "club": "Nacional (P)"
+      },
+      {
+        "start": 1933,
+        "end": 1946,
+        "club": "Independiente"
+      },
+      {
+        "start": 1942,
+        "end": 1942,
+        "club": "Nacional (P)"
+      },
+      {
+        "start": 1946,
+        "end": 1947,
+        "club": "Huracán"
+      },
+      {
+        "start": 1947,
+        "end": 1949,
+        "club": "Nacional (P)"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1930,
+    "biography_source": "https://en.wikipedia.org/wiki/Arsenio_Erico",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "header",
+      "heading",
+      "vision",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Isabelino Gradín",
+    "ca": 185,
+    "roles": "AML/SC",
+    "nation": "Uruguay",
+    "wiki": "https://en.wikipedia.org/wiki/Isabelino_Gradín",
+    "birth_date": "1897-07-08",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1921,
+        "club": "Peñarol"
+      },
+      {
+        "start": 1922,
+        "end": 1929,
+        "club": "Olimpia"
+      }
+    ],
+    "playing_end_year": 1929,
+    "first_playing_year": 1915,
+    "biography_source": "https://en.wikipedia.org/wiki/Isabelino_Gradín",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "pace",
+      "left-foot",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Roberto Chery",
+    "ca": 173,
+    "roles": "GK",
+    "nation": "Uruguay",
+    "wiki": "https://en.wikipedia.org/wiki/Roberto_Chery",
+    "birth_date": "1896-02-16",
+    "career": [
+      {
+        "start": 1916,
+        "end": 1919,
+        "club": "Peñarol"
+      }
+    ],
+    "playing_end_year": 1919,
+    "first_playing_year": 1916,
+    "biography_source": "https://en.wikipedia.org/wiki/Roberto_Chery",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Goalkeeper",
+    "evidence_traits": [
+      "goalkeeper",
+      "creative"
+    ]
+  },
+  {
+    "name": "Atilio García",
+    "ca": 184,
+    "roles": "SC",
+    "nation": "Uruguay",
+    "wiki": "https://en.wikipedia.org/wiki/Atilio_García",
+    "birth_date": "1914-08-26",
+    "career": [
+      {
+        "start": 1936,
+        "end": 1936,
+        "club": "Platense"
+      },
+      {
+        "start": 1937,
+        "end": 1937,
+        "club": "Boca Juniors"
+      },
+      {
+        "start": 1938,
+        "end": 1951,
+        "club": "Nacional"
+      },
+      {
+        "start": 1952,
+        "end": 1952,
+        "club": "Racing Montevideo"
+      },
+      {
+        "start": 1953,
+        "end": 1953,
+        "club": "Miramar Misiones"
+      }
+    ],
+    "playing_end_year": 1953,
+    "first_playing_year": 1936,
+    "biography_source": "https://en.wikipedia.org/wiki/Atilio_García",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Severino Varela",
+    "ca": 181,
+    "roles": "SC",
+    "nation": "Uruguay",
+    "wiki": "https://en.wikipedia.org/wiki/Severino_Varela",
+    "birth_date": "1913-09-14",
+    "career": [
+      {
+        "start": 1932,
+        "end": 1935,
+        "club": "River Plate Montevideo"
+      },
+      {
+        "start": 1935,
+        "end": 1942,
+        "club": "Peñarol"
+      },
+      {
+        "start": 1943,
+        "end": 1945,
+        "club": "Boca Juniors"
+      },
+      {
+        "start": 1946,
+        "end": 1947,
+        "club": "Peñarol"
+      }
+    ],
+    "playing_end_year": 1947,
+    "first_playing_year": 1932,
+    "biography_source": "https://en.wikipedia.org/wiki/Severino_Varela",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "header",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Aníbal Ciocca",
+    "ca": 180,
+    "roles": "AMC/SC",
+    "nation": "Uruguay",
+    "wiki": "https://en.wikipedia.org/wiki/Aníbal_Ciocca",
+    "birth_date": "1915-06-23",
+    "career": [
+      {
+        "start": 1932,
+        "end": 1947,
+        "club": "Nacional"
+      }
+    ],
+    "playing_end_year": 1947,
+    "first_playing_year": 1932,
+    "biography_source": "https://en.wikipedia.org/wiki/Aníbal_Ciocca",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "David Arellano",
+    "ca": 177,
+    "roles": "SC",
+    "nation": "Chile",
+    "wiki": "https://en.wikipedia.org/wiki/David_Arellano",
+    "birth_date": "1901-07-29",
+    "career": [
+      {
+        "start": 1919,
+        "end": 1925,
+        "club": "Magallanes"
+      },
+      {
+        "start": 1925,
+        "end": 1927,
+        "club": "Colo-Colo"
+      },
+      {
+        "start": 1946,
+        "end": 1948,
+        "club": "Sport Boys"
+      },
+      {
+        "start": 1949,
+        "end": 1950,
+        "club": "Deportivo Cali"
+      },
+      {
+        "start": 1951,
+        "end": 1952,
+        "club": "Sport Boys"
+      },
+      {
+        "start": 1953,
+        "end": 1953,
+        "club": "Huracán"
+      },
+      {
+        "start": 1954,
+        "end": 1956,
+        "club": "Alianza Lima"
+      },
+      {
+        "start": 1957,
+        "end": 1957,
+        "club": "Mariscal Castilla"
+      },
+      {
+        "start": 1958,
+        "end": 1960,
+        "club": "Sport Boys"
+      },
+      {
+        "start": 1961,
+        "end": 1961,
+        "club": "Deportivo Cali"
+      }
+    ],
+    "playing_end_year": 1927,
+    "first_playing_year": 1919,
+    "biography_source": "https://en.wikipedia.org/wiki/David_Arellano",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Positions  |",
+    "evidence_traits": [
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Valeriano López",
+    "ca": 182,
+    "roles": "SC",
+    "nation": "Peru",
+    "wiki": "https://en.wikipedia.org/wiki/Valeriano_López",
+    "birth_date": "1926-05-04",
+    "career": [
+      {
+        "start": 1919,
+        "end": 1925,
+        "club": "Magallanes"
+      },
+      {
+        "start": 1925,
+        "end": 1927,
+        "club": "Colo-Colo"
+      },
+      {
+        "start": 1946,
+        "end": 1948,
+        "club": "Sport Boys"
+      },
+      {
+        "start": 1949,
+        "end": 1950,
+        "club": "Deportivo Cali"
+      },
+      {
+        "start": 1951,
+        "end": 1952,
+        "club": "Sport Boys"
+      },
+      {
+        "start": 1953,
+        "end": 1953,
+        "club": "Huracán"
+      },
+      {
+        "start": 1954,
+        "end": 1956,
+        "club": "Alianza Lima"
+      },
+      {
+        "start": 1957,
+        "end": 1957,
+        "club": "Mariscal Castilla"
+      },
+      {
+        "start": 1958,
+        "end": 1960,
+        "club": "Sport Boys"
+      },
+      {
+        "start": 1961,
+        "end": 1961,
+        "club": "Deportivo Cali"
+      }
+    ],
+    "playing_end_year": 1961,
+    "first_playing_year": 1919,
+    "biography_source": "https://en.wikipedia.org/wiki/Valeriano_López",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "header",
+      "heading",
+      "vision",
+      "goalscorer",
+      "creative",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Alejandro Morera Soto",
+    "ca": 179,
+    "roles": "SC",
+    "nation": "Costa Rica",
+    "wiki": "https://en.wikipedia.org/wiki/Alejandro_Morera_Soto",
+    "birth_date": "1909-07-14",
+    "career": [
+      {
+        "start": 1925,
+        "end": 1927,
+        "club": "Alajuelense"
+      },
+      {
+        "start": 1927,
+        "end": 1928,
+        "club": "Centro Gallego"
+      },
+      {
+        "start": 1928,
+        "end": 1932,
+        "club": "Alajuelense"
+      },
+      {
+        "start": 1933,
+        "end": 1933,
+        "club": "Espanyol"
+      },
+      {
+        "start": 1933,
+        "end": 1935,
+        "club": "Barcelona"
+      },
+      {
+        "start": 1935,
+        "end": 1936,
+        "club": "Hércules"
+      },
+      {
+        "start": 1936,
+        "end": 1936,
+        "club": "Le Havre"
+      },
+      {
+        "start": 1936,
+        "end": 1947,
+        "club": "Alajuelense"
+      }
+    ],
+    "playing_end_year": 1947,
+    "first_playing_year": 1925,
+    "biography_source": "https://en.wikipedia.org/wiki/Alejandro_Morera_Soto",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "goalkeeper",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "José Rafael Meza",
+    "ca": 175,
+    "roles": "AMC/SC",
+    "nation": "Costa Rica",
+    "wiki": "https://en.wikipedia.org/wiki/José_Rafael_Meza",
+    "birth_date": "1920-07-06",
+    "career": [
+      {
+        "start": 1937,
+        "end": 1941,
+        "club": "Cartaginés"
+      },
+      {
+        "start": 1941,
+        "end": 1941,
+        "club": "Moctezuma"
+      },
+      {
+        "start": 1941,
+        "end": 1944,
+        "club": "Estudiantes"
+      },
+      {
+        "start": 1944,
+        "end": 1945,
+        "club": "Moctezuma"
+      },
+      {
+        "start": 1945,
+        "end": 1948,
+        "club": "Atlante"
+      },
+      {
+        "start": 1949,
+        "end": 1949,
+        "club": "Moctezuma"
+      },
+      {
+        "start": 1950,
+        "end": 1950,
+        "club": "University of Bogotá"
+      },
+      {
+        "start": 1951,
+        "end": 1952,
+        "club": "Cartaginés"
+      },
+      {
+        "start": 1955,
+        "end": 1955,
+        "club": "Cartaginés"
+      },
+      {
+        "start": 1956,
+        "end": 1956,
+        "club": "Herediano"
+      }
+    ],
+    "playing_end_year": 1956,
+    "first_playing_year": 1937,
+    "biography_source": "https://en.wikipedia.org/wiki/José_Rafael_Meza",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "scorer"
+    ]
+  },
+  {
+    "name": "Hussein Hegazi",
+    "ca": 179,
+    "roles": "SC/AMC",
+    "nation": "Egypt",
+    "wiki": "https://en.wikipedia.org/wiki/Hussein_Hegazi",
+    "birth_date": "1889-09-14",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1911,
+        "club": "Dulwich Hamlet"
+      },
+      {
+        "start": 1911,
+        "end": 1911,
+        "club": "Fulham"
+      },
+      {
+        "start": 1911,
+        "end": 1914,
+        "club": "Dulwich Hamlet"
+      },
+      {
+        "start": 1914,
+        "end": 1915,
+        "club": "Sekka"
+      },
+      {
+        "start": 1915,
+        "end": 1919,
+        "club": "Al Ahly"
+      },
+      {
+        "start": 1919,
+        "end": 1924,
+        "club": "Zamalek"
+      },
+      {
+        "start": 1924,
+        "end": 1928,
+        "club": "Al Ahly"
+      },
+      {
+        "start": 1928,
+        "end": 1931,
+        "club": "Zamalek"
+      }
+    ],
+    "playing_end_year": 1931,
+    "first_playing_year": 1911,
+    "biography_source": "https://en.wikipedia.org/wiki/Hussein_Hegazi",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Mahmoud Mokhtar El-Tetsh",
+    "ca": 181,
+    "roles": "SC/AMC",
+    "nation": "Egypt",
+    "wiki": "https://en.wikipedia.org/wiki/Mahmoud_Mokhtar_El-Tetsh",
+    "birth_date": "1905-10-12",
+    "career": [
+      {
+        "start": 1922,
+        "end": 1940,
+        "club": "Al Ahly"
+      }
+    ],
+    "playing_end_year": 1940,
+    "first_playing_year": 1922,
+    "biography_source": "https://en.wikipedia.org/wiki/Mahmoud_Mokhtar_El-Tetsh",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "goalkeeper",
+      "creative"
+    ]
+  },
+  {
+    "name": "Gostha Pal",
+    "ca": 173,
+    "roles": "DC/DR",
+    "nation": "India",
+    "wiki": "https://en.wikipedia.org/wiki/Gostha_Pal",
+    "birth_date": "1896-08-20",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1912,
+        "club": "Kumartuli AC"
+      },
+      {
+        "start": 1912,
+        "end": 1936,
+        "club": "Mohun Bagan"
+      }
+    ],
+    "playing_end_year": 1936,
+    "first_playing_year": 1907,
+    "biography_source": "https://en.wikipedia.org/wiki/Gostha_Pal",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Centre-back",
+    "evidence_traits": [
+      "vision"
+    ]
+  },
+  {
+    "name": "Lee Wai Tong",
+    "ca": 181,
+    "roles": "SC",
+    "nation": "China PR",
+    "wiki": "https://en.wikipedia.org/wiki/Lee_Wai_Tong",
+    "birth_date": "1905-10-16",
+    "career": [
+      {
+        "start": 1923,
+        "end": 1926,
+        "club": "South China"
+      },
+      {
+        "start": 1926,
+        "end": 1930,
+        "club": "Loh Hwa"
+      },
+      {
+        "start": 1930,
+        "end": 1932,
+        "club": "South China"
+      },
+      {
+        "start": 1932,
+        "end": 1933,
+        "club": "UMS Batavia"
+      },
+      {
+        "start": 1933,
+        "end": 1933,
+        "club": "VBO Batavia"
+      },
+      {
+        "start": 1933,
+        "end": 1947,
+        "club": "South China"
+      }
+    ],
+    "playing_end_year": 1947,
+    "first_playing_year": 1923,
+    "biography_source": "https://en.wikipedia.org/wiki/Lee_Wai_Tong",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "vision",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Teslim Balogun",
+    "ca": 170,
+    "roles": "SC",
+    "nation": "Nigeria",
+    "wiki": "https://en.wikipedia.org/wiki/Teslim_Balogun",
+    "birth_date": "1931-03-27",
+    "career": [
+      {
+        "start": 1947,
+        "end": 1947,
+        "club": "Marine Athletics"
+      },
+      {
+        "start": 1949,
+        "end": 1949,
+        "club": "Railways XI"
+      },
+      {
+        "start": 1951,
+        "end": 1951,
+        "club": "Jos XI"
+      },
+      {
+        "start": 1952,
+        "end": 1952,
+        "club": "Pan Bank Team"
+      },
+      {
+        "start": 1953,
+        "end": 1953,
+        "club": "Dynamos Club"
+      },
+      {
+        "start": 1955,
+        "end": 1956,
+        "club": "Peterborough United"
+      },
+      {
+        "start": 1956,
+        "end": 1956,
+        "club": "Skegness Town"
+      },
+      {
+        "start": 1956,
+        "end": 1957,
+        "club": "Queens Park Rangers"
+      },
+      {
+        "start": 1957,
+        "end": 1958,
+        "club": "Holbeach United"
+      },
+      {
+        "start": 1959,
+        "end": 1961,
+        "club": "Ibadan Lions"
+      }
+    ],
+    "playing_end_year": 1961,
+    "first_playing_year": 1947,
+    "biography_source": "https://en.wikipedia.org/wiki/Teslim_Balogun",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "creative"
+    ]
+  },
+  {
+    "name": "Gordon Hodgson",
+    "ca": 181,
+    "roles": "SC",
+    "nation": "South Africa",
+    "wiki": "https://en.wikipedia.org/wiki/Gordon_Hodgson",
+    "birth_date": "1904-04-16",
+    "career": [
+      {
+        "start": 1925,
+        "end": 1936,
+        "club": "Liverpool"
+      },
+      {
+        "start": 1936,
+        "end": 1937,
+        "club": "Aston Villa"
+      },
+      {
+        "start": 1937,
+        "end": 1939,
+        "club": "Leeds United"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1925,
+    "biography_source": "https://en.wikipedia.org/wiki/Gordon_Hodgson",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "speed",
+      "pace",
+      "heading",
+      "vision",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Berry Nieuwenhuys",
+    "ca": 177,
+    "roles": "AMR",
+    "nation": "South Africa",
+    "wiki": "https://en.wikipedia.org/wiki/Berry_Nieuwenhuys",
+    "birth_date": "1911-11-05",
+    "career": [
+      {
+        "start": 1933,
+        "end": 1947,
+        "club": "Liverpool"
+      }
+    ],
+    "playing_end_year": 1947,
+    "first_playing_year": 1933,
+    "biography_source": "https://en.wikipedia.org/wiki/Berry_Nieuwenhuys",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Outside right",
+    "evidence_traits": [
+      "pace",
+      "heading",
+      "vision",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Reg Date",
+    "ca": 169,
+    "roles": "SC",
+    "nation": "Australia",
+    "wiki": "https://en.wikipedia.org/wiki/Reg_Date",
+    "birth_date": "1921-07-26",
+    "career": [
+      {
+        "start": 1938,
+        "end": 1944,
+        "club": "Wallsend"
+      },
+      {
+        "start": 1945,
+        "end": 1947,
+        "club": "Canterbury Bankstown"
+      },
+      {
+        "start": 1948,
+        "end": 1954,
+        "club": "Wallsend"
+      }
+    ],
+    "playing_end_year": 1954,
+    "first_playing_year": 1938,
+    "biography_source": "https://en.wikipedia.org/wiki/Reg_Date",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "vision",
+      "goalscorer",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Hossein Sadaghiani",
+    "ca": 171,
+    "roles": "SC",
+    "nation": "Iran",
+    "wiki": "https://en.wikipedia.org/wiki/Hossein_Sadaghiani",
+    "birth_date": "1903-01-01",
+    "career": [
+      {
+        "start": 1924,
+        "end": 1925,
+        "club": "Ferdowsi Club"
+      },
+      {
+        "start": 1929,
+        "end": 1930,
+        "club": "CS Marchienne-Monceau"
+      },
+      {
+        "start": 1930,
+        "end": 1932,
+        "club": "Charleroi"
+      },
+      {
+        "start": 1932,
+        "end": 1933,
+        "club": "Fenerbahçe"
+      },
+      {
+        "start": 1933,
+        "end": 1934,
+        "club": "Charleroi"
+      },
+      {
+        "start": 1934,
+        "end": 1935,
+        "club": "Moignelée"
+      },
+      {
+        "start": 1935,
+        "end": 1936,
+        "club": "Peruwelz"
+      },
+      {
+        "start": 1937,
+        "end": 1939,
+        "club": "Toofan"
+      }
+    ],
+    "playing_end_year": 1939,
+    "first_playing_year": 1924,
+    "biography_source": "https://en.wikipedia.org/wiki/Hossein_Sadaghiani",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": [
+      "vision",
+      "creative"
+    ]
+  },
+  {
+    "name": "Zeki Rıza Sporel",
+    "ca": 179,
+    "roles": "SC",
+    "nation": "Turkey",
+    "wiki": "https://en.wikipedia.org/wiki/Zeki_Rıza_Sporel",
+    "birth_date": "1898-02-28",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1934,
+        "club": "Fenerbahçe"
+      },
+      {
+        "start": 1926,
+        "end": 1931,
+        "club": "Karagümrük"
+      },
+      {
+        "start": 1931,
+        "end": 1948,
+        "club": "Beşiktaş"
+      }
+    ],
+    "playing_end_year": 1934,
+    "first_playing_year": 1915,
+    "biography_source": "https://en.wikipedia.org/wiki/Zeki_Rıza_Sporel",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Striker",
+    "evidence_traits": []
+  },
+  {
+    "name": "Hakkı Yeten",
+    "ca": 181,
+    "roles": "AMC/SC",
+    "nation": "Turkey",
+    "wiki": "https://en.wikipedia.org/wiki/Hakkı_Yeten",
+    "birth_date": "1910-12-03",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1934,
+        "club": "Fenerbahçe"
+      },
+      {
+        "start": 1926,
+        "end": 1931,
+        "club": "Karagümrük"
+      },
+      {
+        "start": 1931,
+        "end": 1948,
+        "club": "Beşiktaş"
+      }
+    ],
+    "playing_end_year": 1948,
+    "first_playing_year": 1915,
+    "biography_source": "https://en.wikipedia.org/wiki/Hakkı_Yeten",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Second striker",
+    "evidence_traits": [
+      "vision",
+      "scorer"
+    ]
+  },
+  {
+    "name": "Grigory Fedotov",
+    "ca": 185,
+    "roles": "SC",
+    "nation": "Russia",
+    "wiki": "https://en.wikipedia.org/wiki/Grigory_Fedotov",
+    "birth_date": "1916-03-29",
+    "career": [
+      {
+        "start": 1934,
+        "end": 1937,
+        "club": "FC Serp i Molot Moscow"
+      },
+      {
+        "start": 1938,
+        "end": 1949,
+        "club": "CSKA Moscow"
+      }
+    ],
+    "playing_end_year": 1949,
+    "first_playing_year": 1934,
+    "biography_source": "https://en.wikipedia.org/wiki/Grigory_Fedotov",
+    "attribute_basis": "Estimated for CM0102 from documented position, career and tournament prominence; not historical measurements.",
+    "source_position": "Position  | Forward",
+    "evidence_traits": [
+      "creative"
+    ]
+  }
+]
