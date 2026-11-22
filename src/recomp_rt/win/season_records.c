@@ -977,26 +977,47 @@ static int find_source(const char *name, char *folder, size_t room)
 }
 
 
+#include "unaffiliated_clubs.inc"
+void o_0060ba80(void);
+/* Native key-club test, cdecl (old_id,new_id), returns 1 for retained keys.
+ * Read 0x60ba80..0x60bb2b and the trim's key test. Preserve native key rewrites;
+ * keep our requested clubs as well, without selecting their entire nations. */
+RT_WRAP(0060ba80, retain_unaffiliated_clubs)
+{
+ uint32_t id=rt_arg(0);o_0060ba80();
+ if(!rt_unwinding&&extra_club_trimming&&id<extra_club_keep_size&&extra_club_keep&&extra_club_keep[id])cpu.eax=1;
+}
+
 #include "historical_world.inc"
 
 void season_records_before_load(const char *dir, int start_year)
 {
     loaded_records = 0;
     loaded_season = 0;
+    memset(&result,0,sizeof result);
+    free(extra_club_keep);extra_club_keep=NULL;extra_club_keep_size=0;
     in_data_load = 1;
     win_memory_files_clear();
     season_records_free();
     if(dir&&*dir&&historical_world_overlay(dir,start_year))return;
     const char *off = getenv("RECOMP_CLUB_RECORDS");     /* test switch: off adds no club */
-    if (!season_code_on() || start_year == SEASON_FIRST_YEAR || !nrows || (off && !strcmp(off, "off"))) return;
-    char log[400];
-    int k = season_records_merge(dir, start_year, find_source, log, sizeof log);
-    if (k < 0) {
-        fprintf(stderr, "recomp: club records of %d: %s; no club records\n", start_year, log);
-        return;
+    char log[400];int k=0;
+    if(season_code_on()&&start_year!=SEASON_FIRST_YEAR&&nrows&&!(off&&!strcmp(off,"off"))){
+        k=season_records_merge(dir,start_year,find_source,log,sizeof log);
+        if(k<0){fprintf(stderr,"recomp: club records: %s; previous merge not used\n",log);k=0;}
     }
-    if (!k) return;
-    fprintf(stderr, "recomp: club records of %d: %s\n", start_year, log);
+    if(extra_clubs_available()){
+        if(!merged_ok){
+            char folder[1300];if(dir&&*dir)snprintf(folder,sizeof folder,"%s",dir);else snprintf(folder,sizeof folder,"%s/Data",win_game_dir);
+            if(!db_read(&merged,folder,log,sizeof log))rt_fatal("historical clubs: %s",log);
+        }
+        k+=extra_clubs_add(&merged);
+        for(int i=0;i<MAX_FILES;i++){free(out_data[i]);out_data[i]=NULL;out_size[i]=0;}
+        free(out_index);out_index=NULL;
+        if(!rebuild(&merged,log,sizeof log))rt_fatal("historical clubs rebuild: %s",log);
+        merged_ok=1;
+    }
+    if(!merged_ok)return;
     const char *dump = getenv("RECOMP_RECORDS_DUMP");    /* test switch: a folder for the merged files */
     for (int i = 0;; i++) {
         const char *name;
@@ -1162,7 +1183,29 @@ static void trim_rows(void);
 
 RT_WRAP(005267c0, trim_club_table)
 {
+    extra_club_trimming=1;
     o_005267c0();
+    extra_club_trimming=0;
+    if(!rt_unwinding&&extra_club_keep){
+        unsigned expected=0,kept=0,unlisted=0;
+        for(unsigned i=0;i<extra_club_keep_size;i++)expected+=extra_club_keep[i]!=0;
+        uint32_t index=rd32(g_mem,0xae23fcu),n=rd32(g_mem,0xae235cu),clubs=rd32(g_mem,0xae23b4u);
+        for(uint32_t i=0;index&&i<n;i++){
+            uint32_t old=rd32(g_mem,index+4*i);
+            if(old<extra_club_keep_size&&extra_club_keep[old]){
+                kept++;
+                if(extra_club_keep[old]==2){
+                    uint32_t c=clubs+CLUB_SIZE*i;
+                    uint32_t division=rd32(g_mem,c+87),last=rd32(g_mem,c+91),other=rd32(g_mem,c+96);
+                    if((division&&division!=UINT32_MAX)||(last&&last!=UINT32_MAX)||(other&&other!=UINT32_MAX))rt_fatal("historical club %.50s acquired a competition: division=%#x last=%#x other=%#x",win_str(c+4),division,last,other);
+                    unlisted++;
+                }
+            }
+        }
+        if(kept!=expected)rt_fatal("historical clubs lost during native trim: %u of %u",kept,expected);
+        fprintf(stderr,"recomp: historical clubs after trim: %u/%u retained, %u new/reactivated clubs with no competitions\n",kept,expected,unlisted);
+    }
+    free(extra_club_keep);extra_club_keep=NULL;extra_club_keep_size=0;
     if (rt_unwinding) return;
     if (!season_lng_fitted()) trim_rows();
     else if (getenv("RECOMP_LNG_LOG")) {                /* test only: the .lng row of each added club */

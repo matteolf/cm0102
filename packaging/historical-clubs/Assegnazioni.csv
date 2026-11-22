@@ -1,0 +1,733 @@
+﻿Giocatore;Squadra sorgente;Squadra Gold;Paese;Criterio
+Aage Brix;Los Angeles Athletic Club;Los Angeles Athletic Club;United States;create_roster_domestic
+Abdulrahman Fawzi;Al-Masry AC Port Said;Al-Masry AC Port Said;Egypt;create_roster_domestic
+Achmad Nawir;HBS Soerabaja;HBS Soerabaja;Indonesia;create_roster_domestic
+Adalbert Desu;Banatul Timișoara;Banatul Timisoara;Romania;create_roster_domestic
+Adalbert Püllöck;Crișana Oradea;Crisana Oradea;Romania;create_roster_domestic
+Adalbert Ritter;Chinezul Timişoara;Chinezul Timisoara;Romania;create_roster_domestic
+Adalbert Steiner;CA Timișoara;CA Timisoara;Romania;create_roster_domestic
+Adalbert Ströck;Stăruința Oradea;Staruinta Oradea;Romania;create_roster_domestic
+Adam Wolanin;Chicago Eagles;Chicago Fire;United States;unique_domestic_short_name_with_city
+Adãozinho;Internacional;Sport Club Internacional;Brazil;canonical_club_name
+Adolf Jäger;Altonaer FC Hamburg;Altonaer FC Hamburg;Germany;create_roster_domestic
+Adolfo Zumelzú;Sportivo Palermo;Sportivo Palermo;Argentina;create_roster_domestic
+Adolf Percl;Concordia Zagreb;Concordia Zagreb;Croatia;create_roster_domestic
+Adolfs Greble;LSB Rīga;LSB Riga;Latvia;create_roster_domestic
+Adolphe Hug;Urania Genf;Urania Genf;Switzerland;create_roster_domestic
+Adolphe Mengotti;Real Madrid CF;Real Madrid CF;Switzerland;create_roster_domestic
+Adrien Filez;US Tourcoing;Tourcoing FC;France;exact_domestic_name
+Agustín Gaínza;Atlético Bilbao;Atlético Bilbao;Spain;create_roster_domestic
+Ahmed Khan;Mysore;Mysore;India;create_roster_domestic
+Albert Heremans;Royal Daring Club Molenbeek;Royal Daring Club Molenbeek;Belgium;create_roster_domestic
+Albert Jenicot;RC Roubaix;RC Roubaix;France;create_roster_domestic
+Albert Jourda;Cette;Cette;France;create_roster_domestic
+Albert Massard;CS Fola Esch;CS Fola Esch-Alzette;Luxembourg;exact_domestic_name
+Alberto Aparicio;Ferroviario La Paz;Ferroviario La Paz;Bolivia;create_roster_domestic
+Alberto Chividini;Central Norte;Rosario Central;Argentina;unique_domestic_short_name_with_city
+Albert Snouck Hurgronje;HVV;HVV;Holland;create_roster_domestic
+Albert Weber;Berliner FC Vorwärts 1890;Berliner FC Vorwärts 1890;Germany;create_roster_domestic
+Aldo Donelli;Pittsburgh Curry Silver Tops;Pittsburgh Riverhounds;United States;unique_domestic_short_name_with_city
+Aleksandar Tirnanic;BSK Beograd;BSK Beograd;Yugoslavia;create_roster_domestic
+Aleksander Gerassimov;Sport Tallinn;Sport Tallinn;Estonia;create_roster_domestic
+Aleksei Uversky;Sport St. Petersburg;Sport St. Petersburg;Russia;create_roster_domestic
+Alexander Wood;Detroit Holley Carburetor;Detroit Holley Carburetor;United States;create_roster_domestic
+Alexandre Villaplane;RC Paris;Racing Club de Paris;France;existing
+Alexandru Cuedan;Rapid București;Rapid Bucharest;Romania;exact_domestic_name
+Alexandru Kozovits;CA Timişoara;CA Timisoara;Romania;create_roster_domestic
+Alfei Jürgenson;TJK Tallinn;Tallinna JK;Estonia;unique_domestic_short_name_with_city
+Alfons De Winter;Royal Beerschot AC;Germinal Beerschot Antwerpen;Belgium;user_chosen_successor
+Alfons Pažur;Concordia Zagreb;Concordia Zagreb;Croatia;create_roster_domestic
+Alfred Aston;Red Star Paris;Red Star Paris;France;create_roster_domestic
+Alfred Eisenbeisser;Dragoș Vodă Cernăuți;Dragos Voda Cernauti;Romania;create_roster_domestic
+Alfred Körner;SK Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Alfredo Devincenzi;Estudiantil Porteño;Estudiantil Porteño;Argentina;create_roster_domestic
+Alfredo Zibechi;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Algoth Niska;IF Kamraterna Helsingfors;IF Kamraterna Helsingfors;Finland;create_roster_domestic
+Al Harker;Philadelphia German-Americans;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+Alois Müller;Wiener Sportclub;Wiener Sportclub;Austria;create_roster_domestic
+André François;RC Roubaix;RC Roubaix;France;create_roster_domestic
+Andrei Barbulescu;Venus București;Venus Bucuresti;Romania;create_roster_domestic
+André Le Fèvre;SV Kampong;SV Kampong;Holland;create_roster_domestic
+André Roosenburg;Neptunia;Neptunia;Holland;create_roster_domestic
+André Saeys;CS Brugeois;CS Brugeois;Belgium;create_roster_domestic
+Andrés Mazali;Nacional;Club Nacional de Fútbol;Uruguay;existing
+André Tassin;RC Paris;Racing Club de Paris;France;existing
+André Vandeweyer;Union Royale Saint-Gilloise;Union Royale Saint-Gilloise;Belgium;create_roster_domestic
+Andrey Akimov;Orekhovo Klub Sport;Orekhovo Klub Sport;Russia;create_roster_domestic
+Andy Auld;Providence;Providence;United States;create_roster_domestic
+Andy Straden;Fleisher Yarn;Fleisher Yarn;United States;create_roster_domestic
+Ángel Grippa;Sportivo Alsina;Sportivo Alsina;Argentina;create_roster_domestic
+Angelo Binaschi;U.S. Pro Vercelli;Pro Vercelli;Italy;unique_full_name_domestic
+Ángel Romano;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Aníbal Ciocca;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Aníbal Paz;Nacional;Club Nacional de Fútbol;Uruguay;existing
+An Jong-soo;Chosun Electrical Industry;Chosun Electrical Industry;South Korea;create_roster_domestic
+Antal Szabó;Hungária;MTK Hungária FC;Hungary;unique_full_name_domestic
+Antoine Parachini;Cette;Cette;France;create_roster_domestic
+Antoni Gaecki;ŁKS Łódź;Lodzki Klub Sportowy;Poland;unique_domestic_short_name_with_city
+Antonio Greco;Litoral de Cochabamba;Club Deportivo Litoral (La Paz);Bolivia;unique_domestic_short_name_with_city
+Antonio Juantegui;Real Sociedad;Real Sociedad;Spain;create_roster_domestic
+Antonio Maquilón;Tarapacá Ferroviario;Tarapacá Ferroviario;Peru;create_roster_domestic
+Antonio Urdinarán;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Antoni yko;Wisła Kraków;Wisla Krakow;Poland;existing
+Anton Janda;Admira Wien;Admira Wien;Austria;create_roster_domestic
+Anton Schall;Admira Wien;Admira Wien;Austria;create_roster_domestic
+Antun Pavlekovic;Građanski Zagreb;Graanski Zagreb;Yugoslavia;create_roster_domestic
+Arcadio López;Sportivo Buenos Aires;Sportivo Buenos Aires;Argentina;create_roster_domestic
+Archie Strimel;Pittsburgh Curry Vets;Pittsburgh Riverhounds;United States;unique_domestic_short_name_with_city
+Arkadijs Pavlovs;Rīgas FK;Rigas FK;Latvia;create_roster_domestic
+Arnie Oliver;Lucitania Recreation;Lucitania Recreation;United States;create_roster_domestic
+Arnold Pihlak;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Árpád Hajós;Makkabi Brno;Makkabi Brno;Hungary;create_roster_domestic
+Árpád Weisz;Maccabi Brno;Maccabi Brno;Hungary;create_roster_domestic
+Arthur Ceuleers;Royal Beerschot AC;Germinal Beerschot Antwerpen;Belgium;user_chosen_successor
+Arthur Ginter;CS Fola Esch;CS Fola Esch-Alzette;Luxembourg;exact_domestic_name
+Arthur Rudd;Fleisher Yarn;Fleisher Yarn;United States;create_roster_domestic
+Artur Dubravcic;Concordia Zagreb;Concordia Zagreb;Croatia;create_roster_domestic
+Arturo Coddou;Lord Cochrane;Lord Cochrane;Chile;create_roster_domestic
+Arvids Barda;Rīgas FK;Rigas FK;Latvia;create_roster_domestic
+Arvids Jurgens;Rīgas FK;Rigas FK;Latvia;create_roster_domestic
+Atanasie Protopopesco;Tricolor Bucuresti;Tricolor Bucuresti;Romania;create_roster_domestic
+Attilio Demaría;Estudiantil Porteño;Estudiantil Porteño;Argentina;create_roster_domestic
+Auguste Jordan;RC Paris;Racing Club de Paris;France;existing
+Augustin Chantrel;CASG Paris;CASG Paris;France;create_roster_domestic
+August Lass;Kalev Tallinn;Tallinna Kalev;Estonia;create
+August Syrjäläinen;Viipurin Reipas;Viipurin Reipas;Finland;create_roster_domestic
+Beb Bakhuys;ZAC Zwolle;ZAC Zwolle;Holland;create_roster_domestic
+Bekir Refet;Phönix Karlsruhe;Phönix Karlsruhe;Turkey;create_roster_domestic
+Béla Guttmann;Hakoah Wien;Hakoah Wien;Hungary;create_roster_domestic
+Benedicto Godoy Véizaga;Ferroviario La Paz;Ferroviario La Paz;Bolivia;create_roster_domestic
+Benigno Gutiérrez;Litoral de Cochabamba;Club Deportivo Litoral (La Paz);Bolivia;unique_domestic_short_name_with_city
+Benito Carvajales;Centro Gallego;Centro Gallego;Cuba;create_roster_domestic
+Benjamin Maldonado;San Jose de Oruro;San Jose de Oruro;Bolivia;create_roster_domestic
+Benny McLaughlin;Philadelphia Nationals;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+Ben Verweij;HFC;HFC;Holland;create_roster_domestic
+Ber Groosjohan;VOC;VOC;Holland;create_roster_domestic
+Bernard Bienvenu;Stade Français-Red Star;Stade Français-Red Star;France;create_roster_domestic
+Bernard Voorhoof;Liersche;Liersche;Belgium;create_roster_domestic
+Bernhard Graubart;DFC Prag;DFC Prag;Czechoslovakia;create_roster_domestic
+Bernhard Rein;Sport Tallinn;Sport Tallinn;Estonia;create_roster_domestic
+Bert Patenaude;Fall River;Fall River;United States;create_roster_domestic
+Bertus Caldenhove;DWS;DWS;Holland;create_roster_domestic
+Bill Bertani;St. Louis Raiders;St. Louis Raiders;United States;create_roster_domestic
+Bill Fiedler;Philadelphia German-Americans;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+Billy Gonsalves;Fall River;Fall River;United States;create_roster_domestic
+Blagoje Marjanovic;BSK Beograd;BSK Beograd;Yugoslavia;create_roster_domestic
+Bok de Korver;Sparta Rotterdam;Sparta;Holland;unique_domestic_short_name_with_city
+Bolesaw Habowski;Wisła Kraków;Wisla Krakow;Poland;existing
+Boris Bonov;Ticha Varna;Ticha Varna;Bulgaria;create_roster_domestic
+Boris Stavrev;Vladislav Varna;Vladislav Varna;Bulgaria;create_roster_domestic
+Bram Appel;VV Sittard;VV Sittard;Holland;create_roster_domestic
+Branislav Hrnjicek;SK Jugoslavija;SK Jugoslavija;Yugoslavia;create_roster_domestic
+Branislav Sekulic;Club Français;Club Français;Yugoslavia;create_roster_domestic
+Branko Zinaja;HAŠK Zagreb;HAŠK Zagreb;Croatia;create_roster_domestic
+Bror Wiberg;IF Kamraterna Helsingfors;IF Kamraterna Helsingfors;Finland;create_roster_domestic
+Caius Welcker;HVV Quick;HVV Quick;Holland;create_roster_domestic
+Camille Wagner;CS Fola Esch;CS Fola Esch-Alzette;Luxembourg;exact_domestic_name
+Camillo Ugi;Vereinigte Breslauer Sportfreunde;Vereinigte Breslauer Sportfreunde;Germany;create_roster_domestic
+Carl Aage Præst;ØB;Odense Boldklub;Denmark;exact_domestic_name
+Carl Johnson;Swedish-American FC, Chicago;Swedish-American FC, Chicago;United States;create_roster_domestic
+Carlos Peucelle;Sportivo Buenos Aires;Sportivo Buenos Aires;Argentina;create_roster_domestic
+Carlos Vidal;Federico Schwager;Federico Schwager;Chile;create_roster_domestic
+Carl Pedersen;Urædd FK Porsgrunn;Urædd FK;Norway;unique_domestic_short_name_with_city
+Casiano Chavarría;Calavera La Paz;Calavera La Paz;Bolivia;create_roster_domestic
+Cesare Presca;U.S. Triestina Calcio;Triestina;Italy;unique_full_name_domestic
+César Espinoza;CD Santiago;Santiago de Aller;Spain;unique_existing_name
+Ceslavs Stanciks;Ķeizarmežs;Keizarmežs;Latvia;create_roster_domestic
+Cestmír Patzel;Teplitzer FK;Teplitzer FK;Czechoslovakia;create_roster_domestic
+Chacho;Deportivo La Coruña;Deportivo de La Coruña;Spain;exact_domestic_name
+Charles Bilot;CA Paris;Paris FC;France;exact_domestic_name
+Charles Colombo;St. Louis Simpkins-Ford;St. Louis Simpkins-Ford;United States;create_roster_domestic
+Charles Renaux;RC Roubaix;RC Roubaix;France;create_roster_domestic
+Charles Simons;Royal Antwerp FC;Royal Antwerp FC;Belgium;create_roster_domestic
+Charles Vanden Wouwer;Royal Beerschot AC;Germinal Beerschot Antwerpen;Belgium;user_chosen_successor
+Charlie Colombo;St. Louis Simpkins-Ford;St. Louis Simpkins-Ford;United States;create_roster_domestic
+Chung Kook-chin;Incheon;Incheon;South Korea;create_roster_domestic
+Chung Nam-sik;Chosun Electrical Industry;Chosun Electrical Industry;South Korea;create_roster_domestic
+Ciriaco;FC Madrid;FC Madrid;Spain;create_roster_domestic
+Coloman Braun-Bogdan;Juventus București;Juventus Bucharest;Romania;exact_domestic_name
+Conduelo Píriz;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Constantin Stanciu;Venus București;Venus Bucuresti;Romania;create_roster_domestic
+Constant Joacim;Royal Berchem Sport;K Berchem Sport;Belgium;unique_full_name_domestic
+Corneel Seys;Royal Beerschot AC;Germinal Beerschot Antwerpen;Belgium;user_chosen_successor
+Corneliu Robe;Olympia București;Olympia Bucuresti;Romania;create_roster_domestic
+Daaf Drok;RFC Rotterdam;RFC;Holland;unique_domestic_short_name_with_city
+David Wijnveldt;UD Deventer;UD Deventer;Holland;create_roster_domestic
+Désiré Bourgeois;Royal FC Malinois;Royal FC Malinois;Belgium;create_roster_domestic
+Dezideriu Jacobi (Dezsö Jakobi);Haggibor Cluj;Haggibor Cluj;Romania;create_roster_domestic
+Dick Been;Ajax Amsterdam;FC Amsterdam;Holland;unique_full_name_domestic
+Dick Sigmond;DFC;DFC;Holland;create_roster_domestic
+Dragan Jovanovic;Jugoslavija Belgrade;Belgrade;Yugoslavia;unique_full_name_domestic
+Dragomir Tošic;BSK Beograd;BSK Beograd;Yugoslavia;create_roster_domestic
+Dragoslav Mihajlovic;BSK Beograd;BSK Beograd;Yugoslavia;create_roster_domestic
+Dragutin Babic;Građanski Zagreb;Graanski Zagreb;Yugoslavia;create_roster_domestic
+Dragutin Friedrich;HAŠK Zagreb;HAŠK Zagreb;Croatia;create_roster_domestic
+Dragutin Najdanovic;BSK Beograd;BSK Beograd;Yugoslavia;create_roster_domestic
+Dragutin Vragovic;Građanski Zagreb;Graanski Zagreb;Yugoslavia;create_roster_domestic
+Dragutin Vruka;Građanski Zagreb;Graanski Zagreb;Yugoslavia;create_roster_domestic
+Duberty Aráoz;Litoral de Cochabamba;Club Deportivo Litoral (La Paz);Bolivia;unique_domestic_short_name_with_city
+Dumitru Pavlovici;Ripensia Timişoara;Ripensia Timisoara;Romania;create_roster_domestic
+Dušan Petkovic;Jugoslavija Belgrade;Belgrade;Yugoslavia;unique_full_name_domestic
+Eberardo Villalobos;Rangers;Club de Deportes Rangers;Chile;unique_full_name_domestic
+Ed Czerkiewicz;Pawtucket Rangers;Pawtucket Rangers;United States;create_roster_domestic
+Ed McIlvenny;Philadelphia Nationals;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+Edmond Delfour;RC Paris;Racing Club de Paris;France;existing
+Edmond Kramer;FC Cantonal Neuchâtel;FC Cantonal Neuchâtel;Switzerland;create_roster_domestic
+Edmund Conen;FV Saarbrücken;FV Saarbrücken;Germany;create_roster_domestic
+Édouard Baumann;CASG Paris;CASG Paris;France;create_roster_domestic
+Ed Souza;Ponta Delgada S.C.;Ponta Delgada S.C.;United States;create_roster_domestic
+Eduard Ellmann;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Eduardo Gutiérrez;CD Ingavi;CD Ingavi;Bolivia;create_roster_domestic
+Edu Snethlage;HVV Quick;HVV Quick;Holland;create_roster_domestic
+Edvardas Mikuciauskas;ŠŠ Kovas Kaunas;ŠŠ Kovas Kaunas;Lithuania;create_roster_domestic
+Edvins Barda;Rīgas FK;Rigas FK;Latvia;create_roster_domestic
+Edward Hart;St. Matthews F.C.;St. Matthews F.C.;United States;create_roster_domestic
+Edward Madejski;Unattached;Unattached;Poland;create_roster_domestic
+Egisto Pandolfini;SPAL 1907;S.P.A.L.;Italy;unique_domestic_short_name_with_city
+Elmar Kaljot;Kalev Tallinn;Tallinna Kalev;Estonia;create
+El-Sayed El-Dhizui;Al-Masry;Al-Masry;Egypt;create_roster_domestic
+Emerich Vogl;Juventus București;Juventus Bucharest;Romania;exact_domestic_name
+Emile Nurenberg;Progrès Niedercorn;Progrès Niedercorn;Luxembourg;create_roster_domestic
+Émile Sartorius;RC Roubaix;RC Roubaix;France;create_roster_domestic
+Émile Stijnen;Royal Olympic Club de Charleroi;Royal Olympic Club de Charleroi;Belgium;create_roster_domestic
+Émile Veinante;RC Paris;Racing Club de Paris;France;existing
+Emil Goerlitz;1. FC Kattowitz;1. FC Kattowitz;Poland;create_roster_domestic
+Emilio Recoba;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Emil Oberle;Karlsruher FC Phönix 1894;Karlsruher FC Phönix 1894;Germany;create_roster_domestic
+Emil Perška;Građanski Zagreb;Graanski Zagreb;Yugoslavia;create_roster_domestic
+Emil Plazzeriano;HAŠK Zagreb;HAŠK Zagreb;Croatia;create_roster_domestic
+Enrico Sardi;S.G. Andrea Doria;S.G. Andrea Doria;Italy;create_roster_domestic
+Erling Maartmann;Lyn Kristiania;Lyn Fotball;Norway;unique_domestic_short_name_with_city
+Ernest Gravier;Cette;Cette;France;create_roster_domestic
+Ernest Gross;Red Star Strasbourg;AS Strasbourg;France;unique_full_name_domestic
+Ernesto Albarracín;Sportivo Buenos Aires;Sportivo Buenos Aires;Argentina;create_roster_domestic
+Ernesto Mascheroni;Olimpia;Olimpia;Uruguay;create_roster_domestic
+Ernst Happel;SK Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Ernst Hollstein;Karlsruher FV;Karlsruher FV;Germany;create_roster_domestic
+Ernst Joll;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Ernst Melchior;FK Austria Wien;FK Austria Vienna;Austria;unique_full_name_domestic
+Ernst Ocwirk;FK Austria Wien;FK Austria Vienna;Austria;unique_full_name_domestic
+Ernst Stojaspal;FK Austria Wien;FK Austria Vienna;Austria;unique_full_name_domestic
+Ervin Katnic;Hajduk Split;Hajduk Rodic MB Kula;Yugoslavia;unique_domestic_short_name_with_city
+Eugen Dasovic;HAŠK Zagreb;HAŠK Zagreb;Croatia;create_roster_domestic
+Eugen Einman;Sport Tallinn;Sport Tallinn;Estonia;create_roster_domestic
+Eugen Kipp;Stuttgarter Sportfreunde 1896;Stuttgarter Kickers;Germany;unique_domestic_short_name_with_city
+Eusebio Tejera;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Evald Tipner;Sport Tallinn;Sport Tallinn;Estonia;create_roster_domestic
+Ewald Cebula;Śląsk Świętochłowice;Slask Wroclaw;Poland;unique_domestic_short_name_with_city
+Ewald Dytko;Dąb Katowice;Dab Katowice;Poland;create_roster_domestic
+Felice Berardo;U.S. Pro Vercelli;Pro Vercelli;Italy;unique_full_name_domestic
+Félix Pérez Marcos;Real Madrid CF;Real Madrid CF;Spain;create_roster_domestic
+Ferenc Hirzer;Makkabi Brno;Makkabi Brno;Hungary;create_roster_domestic
+Fernand Buyle;Daring Club de Bruxelles Societe Royale;Daring Club de Bruxelles Societe Royale;Belgium;create_roster_domestic
+Fernand Desrousseaux;US Tourcoing;Tourcoing FC;France;exact_domestic_name
+Fernand Jaccard;La Tour-de-Peilz;La Tour-de-Peilz;Switzerland;create_roster_domestic
+Fernando Figueroa;SUTAJ;SUTAJ;Mexico;create_roster_domestic
+Francisco Varallo;Gimnasia y Esgrima La Plata;Gimnasia y Esgrima de La Plata;Argentina;exact_domestic_name
+Francisc Rónnay;CA Oradea;CA Oradea;Romania;create_roster_domestic
+Francisc Zimmermann;CA Timişoara;CA Timisoara;Romania;create_roster_domestic
+Francis Ryan;Philadelphia German-Americans;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+François Bourbotte;SC Fives;SC Fives;France;create_roster_domestic
+François Devries;Royal Antwerp FC;Royal Antwerp FC;Belgium;create_roster_domestic
+François Magnani;National Schifflange;The National Schifflange;Luxembourg;unique_full_name_domestic
+François Mercurio;Olympique Littoral;Olympique Littoral;France;create_roster_domestic
+Frane Matošic;Hajduk Split;Hajduk Rodic MB Kula;Yugoslavia;unique_domestic_short_name_with_city
+Franjo Wölfl;Dinamo Zagreb;Dinamo Zagreb;Yugoslavia;create_roster_domestic
+Frank Borghi;St. Louis Simpkins-Ford;St. Louis Simpkins-Ford;United States;create_roster_domestic
+"Frank Burkhardt ""Burke"" Jones";Bridgeville FC, Pittsburgh;Bridgeville FC, Pittsburgh;United States;create_roster_domestic
+Frank Vaughn;Ben Millers;Ben Millers;United States;create_roster_domestic
+Frank Wallace;St. Louis Simpkins-Ford;St. Louis Simpkins-Ford;United States;create_roster_domestic
+Frank Wels;Unitas Gorinchem;Unitas;Holland;unique_domestic_short_name_with_city
+Frans de Bruyn Kops;HBS Craeyenhout;HBS Craeyenhout;Holland;create_roster_domestic
+Frans G. Hukom;Sparta Bandung;Sparta Bandung;Indonesia;create_roster_domestic
+Frans Gommers;Royal Beerschot AC;Germinal Beerschot Antwerpen;Belgium;user_chosen_successor
+Frans Meeng;SVBB Batavia;SVBB Batavia;Indonesia;create_roster_domestic
+Frans Peeraer;Royal Antwerp FC;Royal Antwerp FC;Belgium;create_roster_domestic
+František Šterc;Židenice;Židenice;Czechoslovakia;create_roster_domestic
+Franz Cisar;Wiener AC;Wiener AC;Austria;create_roster_domestic
+Franz Dienert;VfB Mühlburg;VfB Mühlburg;Germany;create_roster_domestic
+Franz Pelikan;SC Wacker Wien;SC Wacker Vienna;Austria;exact_domestic_name
+Franz Wagner;Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Franz Weber;Vienna;FC Wien;Austria;exact_domestic_name
+Fred O'Connor;Lynn General Electric, Massachusetts;Lynn General Electric, Massachusetts;United States;create_roster_domestic
+Friederich Franzl;Wiener SC;Wiener SC;Austria;create_roster_domestic
+Fritz Förderer;Karlsruher FV;Karlsruher FV;Germany;create_roster_domestic
+Fritz Keller;Strasbourg;Strasbourg;France;create_roster_domestic
+Fritz Szepan;Schalke 04;FC Schalke 04;Germany;unique_full_name_domestic
+Gábor Obitz;Makkabi Brno;Makkabi Brno;Hungary;create_roster_domestic
+Gabriel Alonso;Celta Vigo;Real Club Celta de Vigo;Spain;unique_full_name_domestic
+Galip Haktanr;Vefa S.K.;Vefa S.K.;Turkey;create_roster_domestic
+Gaston Cyprès;CA Paris;Paris FC;France;exact_domestic_name
+Gejus van der Meulen;HFC;HFC;Holland;create_roster_domestic
+Geoff Coombes;Chicago Vikings;Chicago Fire;United States;unique_domestic_short_name_with_city
+Georg Braun;Wiener AC;Wiener AC;Austria;create_roster_domestic
+George Robledo;Newcastle United;Newcastle United;Chile;create_roster_domestic
+Georges Bayrou;Gallia Club Paris;Gallia Club Paris;France;create_roster_domestic
+Georges Beaucourt;Olympique Lillois;Lille Olympique SC;France;user_chosen_successor
+Georges-Henri Albert;CA Paris;Paris FC;France;exact_domestic_name
+Georges Stuber;Lausanne-Sport;Lausanne-Sport;Switzerland;create_roster_domestic
+Georges Verriest;Excelsior Roubaix;Excelsior Roubaix;France;create_roster_domestic
+Georg Krogmann;Holstein Kiel;KSV Holstein Kiel;Germany;unique_full_name_domestic
+Gérard Delbeke;FC Brugeois;FC Brugeois;Belgium;create_roster_domestic
+Gérard Isbecque;RC Roubaix;RC Roubaix;France;create_roster_domestic
+Gerónimo del Campo;Real Madrid CF;Real Madrid CF;Spain;create_roster_domestic
+Gerrit Faulhaber;Go Ahead Semarang;Go Ahead Semarang;Indonesia;create_roster_domestic
+Gerrit Visser;Stormvogels;IJVV Stormvogels;Holland;unique_full_name_domestic
+Gheorghe Albu;Venus București;Venus Bucuresti;Romania;create_roster_domestic
+Gheorghe Brandabura;Juventus București;Juventus Bucharest;Romania;exact_domestic_name
+Gheorghe Ciolac;Ripensia Timișoara;Ripensia Timisoara;Romania;create_roster_domestic
+Gheorghe Rasinaru;Rapid București;Rapid Bucharest;Romania;exact_domestic_name
+Giacomo Mari;Atalanta B.C.;Atalanta;Italy;unique_domestic_short_name_with_city
+Gino Gardassanich;Chicago Slovak;Chicago Fire;United States;unique_domestic_short_name_with_city
+Gino Pariani;St. Louis Simpkins-Ford;St. Louis Simpkins-Ford;United States;create_roster_domestic
+Giuseppe Casari;Atalanta B.C.;Atalanta;Italy;unique_domestic_short_name_with_city
+Gösta Bernhard Löfgren;IF Kamraterna Helsingfors;IF Kamraterna Helsingfors;Finland;create_roster_domestic
+Gottfried Fuchs;Karlsruher FV;Karlsruher FV;Germany;create_roster_domestic
+Guillermo Riveros;La Cruz;La Cruz;Chile;create_roster_domestic
+Gumercindo Gómez;Oruro Royal;Oruro Royal;Bolivia;create_roster_domestic
+Gunnar Andersen;Lyn Kristiania;Lyn Fotball;Norway;unique_domestic_short_name_with_city
+"Gustaf ""Gurra"" Carlson (Carlsson)";Mariebergs IK;Mariebergs IK;Sweden;create_roster_domestic
+Gustaf Holmström;IF Kamraterna Helsingfors;IF Kamraterna Helsingfors;Finland;create_roster_domestic
+Gustav Blaha;SK Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Gustav Gerhart;SK Admira Wien;SK Admira Wien;Austria;create_roster_domestic
+Gusztáv Juhász;Juventus București;Juventus Bucharest;Romania;exact_domestic_name
+Gyula Prassler;AMEF Arad;AMEF Arad;Romania;create_roster_domestic
+Gyula Tóth;KAOE Budapest;KAOE Budapest;Hungary;create_roster_domestic
+Hansas Gecas;KSK Kaunas;KSK Kaunas;Lithuania;create_roster_domestic
+Hans Jakob;Jahn Regensburg;SSV 2000 Jahn Regensburg;Germany;unique_full_name_domestic
+Hans Mock;SC Ostmark Wien;SC Ostmark Wien;Germany;create_roster_domestic
+Hans Pesser;Rapid Wien;SK Rapid Vienna;Austria;unique_existing_name
+Hans-Peter Friedländer;Lausanne-Sport;Lausanne-Sport;Switzerland;create_roster_domestic
+Hans Reese;Holstein Kiel;KSV Holstein Kiel;Germany;unique_full_name_domestic
+Hans Schwartz;Viktoria Hamburg;Viktoria Hamburg;Germany;create_roster_domestic
+Hans Siegenthaler;SC Young Fellows;SC Young Fellows;Switzerland;create_roster_domestic
+Hans Walzhofer;Wacker Wien;SC Wacker Vienna;Austria;exact_domestic_name
+Harald Kaarmann;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Harry Dénis;HBS;HBS;Holland;create_roster_domestic
+Harry Keough;St. Louis McMahon;St. Louis McMahon;United States;create_roster_domestic
+Hassan Raghab;Al-Ittihad;Al-Ittihad;Egypt;create_roster_domestic
+Héctor Castro;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Héctor Socorro;Iberia Havana;Iberia Havana;Cuba;create_roster_domestic
+Heinrich Paal;Sport Tallinn;Sport Tallinn;Estonia;create_roster_domestic
+Heitor;Palmeiras;Sociedade Esportiva Palmeiras;Brazil;canonical_club_name
+Helmut Röpnack;BTuFC Viktoria 89;BTuFC Viktoria 89;Germany;create_roster_domestic
+Hendrik Isemborghs;Royal Beerschot AC;Germinal Beerschot Antwerpen;Belgium;user_chosen_successor
+"Hendrikus V. ""Henk"" Zomers";Hercules Batavia;Hercules Batavia;Indonesia;create_roster_domestic
+Henk Pellikaan;Longa Tilburg;LONGA;Holland;unique_domestic_short_name_with_city
+Henk Schijvenaar;EDO;EDO;Holland;create_roster_domestic
+Henk van Spaandonck;Neptunus Rotterdam;Neptunus Rotterdam;Holland;create_roster_domestic
+Henk Vermetten;HBS;HBS;Holland;create_roster_domestic
+Henri Bard;RC Paris;Racing Club de Paris;France;existing
+Henry Farrell;Fairhill FC, Philadelphia;Fairhill FC, Philadelphia;United States;create_roster_domestic
+Henryk Reyman;Wisła Kraków;Wisla Krakow;Poland;existing
+Henry Reinholt;Odds Ballklubb Skien;Odds Ballklubb Skien;Norway;create_roster_domestic
+Herbert Wells;Fleisher Yarn;Fleisher Yarn;United States;create_roster_domestic
+Hermann Bosch;Karlsruher FV;Karlsruher FV;Germany;create_roster_domestic
+Herman Rapp;Philadelphia German-Americans;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+Hikmet Alpaslan;Beşiktaş J.K.;Besiktas JK;Turkey;unique_domestic_short_name_with_city
+Hilario;FC Madrid;FC Madrid;Spain;create_roster_domestic
+Hugo Väli;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Huug de Groot;Sparta Rotterdam;Sparta;Holland;unique_domestic_short_name_with_city
+Iacob Felecan;Victoria Cluj;Victoria Cluj;Romania;create_roster_domestic
+Ilie Subaseanu;Olympia București;Olympia Bucuresti;Romania;create_roster_domestic
+Imre Markos;Bocskai;Bocskai;Hungary;create_roster_domestic
+Ingolf Pedersen;Odds Ballklubb Skien;Odds Ballklubb Skien;Norway;create_roster_domestic
+Ioachim Moldoveanu;Rapid București;Rapid Bucharest;Romania;exact_domestic_name
+Ion Bogdan;Rapid București;Rapid Bucharest;Romania;exact_domestic_name
+Ion Lapusneanu;Sportul Studențesc;Sportul Studentesc Bucharest;Romania;unique_domestic_short_name_with_city
+Iosif Bartha;Stăruința Oradea;Staruinta Oradea;Romania;create_roster_domestic
+Iosif Czako;Banatul Timișoara;Banatul Timisoara;Romania;create_roster_domestic
+Irving Davis;Fairhill FC, Philadelphia;Fairhill FC, Philadelphia;United States;create_roster_domestic
+"Isaak ""Tjaak"" Pattiwael";Jong Ambon Batavia;Jong Ambon Batavia;Indonesia;create_roster_domestic
+Isidro Lángara;FC Oviedo;FC Oviedo;Spain;create_roster_domestic
+István Klimek;ILSA Timișoara;ILSA Timisoara;Romania;create_roster_domestic
+István Palotás;Bocskai;Bocskai;Hungary;create_roster_domestic
+István Tóth;Nemzeti Sport Club;Nemzeti Sport Club;Hungary;create_roster_domestic
+Iuliu Baratky;Crișana Oradea;Crisana Oradea;Romania;create_roster_domestic
+Iuliu Bodola;CAO Oradea;CAO Oradea;Romania;create_roster_domestic
+Ivan Jazbinšek;Dinamo Zagreb;Dinamo Zagreb;Yugoslavia;create_roster_domestic
+Ivica Horvat;Dinamo Zagreb;Dinamo Zagreb;Yugoslavia;create_roster_domestic
+Ivo Radovnikovic;Hajduk Split;Hajduk Rodic MB Kula;Yugoslavia;unique_domestic_short_name_with_city
+Jaap Mol;Kooger FC;Kooger FC;Holland;create_roster_domestic
+Jacinto Barquín;Juventud Asturiana;Juventud Asturiana;Cuba;create_roster_domestic
+Jacinto Quincoces;FC Madrid;FC Madrid;Spain;create_roster_domestic
+Jack Samuels;Excelsior Soerabaja;Excelsior Soerabaja;Indonesia;create_roster_domestic
+Jacques Mairesse;Red Star Paris;Red Star Paris;France;create_roster_domestic
+Jacques Moeschal;Racing Bruxelles;Racing Bruxelles;Belgium;create_roster_domestic
+Jair;Palmeiras;Sociedade Esportiva Palmeiras;Brazil;canonical_club_name
+Jakes Mulholland;Scott A.A.;Scott A.A.;United States;create_roster_domestic
+James Gentle;Philadelphia Field Club;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+James Rhody;Erie A.A.;Erie A.A.;United States;create_roster_domestic
+Jan Diddens;RC de Malines;RC de Malines;Belgium;create_roster_domestic
+Jan Everse Sr;Neptunus;Neptunus;Holland;create_roster_domestic
+Jan Graafland;HBS Craeyenhout;HBS Craeyenhout;Holland;create_roster_domestic
+Jan Kok;UD Deventer;UD Deventer;Holland;create_roster_domestic
+Janko Rodin;Hajduk Split;Hajduk Rodic MB Kula;Yugoslavia;unique_domestic_short_name_with_city
+Jan Loth;Polonia Warsaw;Polonia Warszawa;Poland;unique_domestic_short_name_with_city
+Jan Novák;SK Židenice;SK Židenice;Czechoslovakia;create_roster_domestic
+János Biri;Kispesti AC;Kispesti AC;Hungary;create_roster_domestic
+János Dudás;Hungária;MTK Hungária FC;Hungary;unique_full_name_domestic
+Jan Thomée;Concordia Delft;Concordia;Holland;unique_domestic_short_name_with_city
+Jan Vos;UVV Utrecht;UVV;Holland;unique_domestic_short_name_with_city
+Jan Wasiewicz;Pogoń Lwów;Pogon Szczecin;Poland;unique_domestic_short_name_with_city
+Jarl Öhman;IF Kamraterna Helsingfors;IF Kamraterna Helsingfors;Finland;create_roster_domestic
+Jaroslav Vlcek;Čechie Karlín;Cechie Karlín;Czechoslovakia;create_roster_domestic
+Jean De Bie;Racing Bruxelles;Racing Bruxelles;Belgium;create_roster_domestic
+Jean Dubly;RC Roubaix;RC Roubaix;France;create_roster_domestic
+Jean Fievez;White Star Brüssel;White Star Brüssel;Belgium;create_roster_domestic
+Jean Palluch;Stade de Reims;Stade de Reims;France;create_roster_domestic
+Jean Petit;Royal Standard Club Liege;Royal Standard Club Liege;Belgium;create_roster_domestic
+Jean-Pierre Weber;CS Fola Esch;CS Fola Esch-Alzette;Luxembourg;exact_domestic_name
+Jean-Pierre Weisgerber;CS Fola Esch;CS Fola Esch-Alzette;Luxembourg;exact_domestic_name
+Jeno Károly;Budapesti Athlétikai Club;Budapesti Athlétikai Club;Hungary;create_roster_domestic
+Jeno Vincze;Bocskai;Bocskai;Hungary;create_roster_domestic
+Jesús Bermúdez;Oruro Royal;Oruro Royal;Bolivia;create_roster_domestic
+Jesús Castro;Deportivo Mexico;Club Deportivo México;Mexico;exact_domestic_name
+Jim Brown;New York Giants;New York Giants;United States;create_roster_domestic
+Jim Kremer;National Schifflange;The National Schifflange;Luxembourg;unique_full_name_domestic
+Jimmy Douglas;Newark Skeeters;Newark Skeeters;United States;create_roster_domestic
+Joaquín Arias;Juventud Asturiana;Juventud Asturiana;Cuba;create_roster_domestic
+Joe Ferreira;Ponta Delgada S.C.;Ponta Delgada S.C.;United States;create_roster_domestic
+Joe Gaetjens;Brookhattan;Brookhattan;United States;create_roster_domestic
+Joe Kendrick;Brooklyn F.C.;Brooklyn F.C.;Republic of Ireland;create_roster_domestic
+Joe Maca;Brooklyn Hispano;Brooklyn Hispano;United States;create_roster_domestic
+Joe Martinelli;Pawtucket Rangers;Pawtucket Rangers;United States;create_roster_domestic
+Johannes Brenner;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Johannes Kichlefeldt;Sport Tallinn;Sport Tallinn;Estonia;create_roster_domestic
+Johannes Lello;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Johann Studnicka;Wiener AC;Wiener AC;Austria;create_roster_domestic
+Johann Urbanek;Admira Wien;Admira Wien;Austria;create_roster_domestic
+John Souza;Ponta Delgada S.C.;Ponta Delgada S.C.;United States;create_roster_domestic
+John Van Alphen;Royal Beerschot AC;Germinal Beerschot Antwerpen;Belgium;user_chosen_successor
+Joop Boutmy;HBS Craeyenhout;HBS Craeyenhout;Holland;create_roster_domestic
+Jops Reeman;HVV Quick;HVV Quick;Holland;create_roster_domestic
+Jorge Pardon;Sporting Tabaco;Sporting Tabaco;Peru;create_roster_domestic
+Jorge Ruiz Aguilar;Atlas Tulancingo;Tulancingo;Mexico;unique_full_name_domestic
+Jorge Valderrama;Oruro Royal;Oruro Royal;Bolivia;create_roster_domestic
+José Bustamante;Litoral de Cochabamba;Club Deportivo Litoral (La Paz);Bolivia;unique_domestic_short_name_with_city
+Josef Brandstätter;SK Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Josef Gauchel;TuS Koblenz-Neuendorf;TuS Koblenz-Neuendorf;Germany;create_roster_domestic
+Josef Kaltenbrunner;SK Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Josef Kuchynka;DFC Prag;DFC Prag;Czechoslovakia;create_roster_domestic
+Josef Musil;SK Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Josef Novák;SK Židenice;SK Židenice;Czechoslovakia;create_roster_domestic
+Josef Orth;ŠK Slovan Bratislava;Slovan Bratislava;Slovakia;unique_full_name
+Josef Smistik;Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Josef Stroh;Austria Wien;FK Austria Vienna;Austria;unique_full_name_domestic
+José Luis Panizo;Atlético Bilbao;Atlético Bilbao;Spain;create_roster_domestic
+José Luis Rodríguez Peralta;CF Moctezuma;CF Moctezuma;Mexico;create_roster_domestic
+José Luis Zabala;RCD Espanyol;RCD Espanyol;Spain;create_roster_domestic
+José Magriñá;Centro Gallego;Centro Gallego;Cuba;create_roster_domestic
+José María Peña;Arenas Club de Getxo;Arenas Club Getxo;Spain;exact_domestic_name
+José Mercado Luna;Occidente;Occidente;Mexico;create_roster_domestic
+José Nehin;Sportivo Desamparados;Sportivo Desamparados;Argentina;create_roster_domestic
+Joseph Gonzales;Fives;Fives;France;create_roster_domestic
+Joseph Heckel;RC Strasbourg;AS Strasbourg;France;unique_full_name_domestic
+Joseph Koetz;CS Fola Esch;CS Fola Esch-Alzette;Luxembourg;exact_domestic_name
+Joseph Rego-Costa;Ponta Delgada S.C.;Ponta Delgada S.C.;United States;create_roster_domestic
+Joseph Van Ingelgem;Royal Daring Club Molenbeek;Royal Daring Club Molenbeek;Belgium;create_roster_domestic
+Józef Adamek;Wisła Kraków;Wisla Krakow;Poland;existing
+József Fogl;Újpesti TE;Újpesti TE;Hungary;create_roster_domestic
+József Moravetz;RGM Timișoara;RGM Timisoara;Romania;create_roster_domestic
+József Vágó;Bocskai;Bocskai;Hungary;create_roster_domestic
+Juan Acuña;Deportivo La Coruña;Deportivo de La Coruña;Spain;exact_domestic_name
+Juan Alonzo;Centro Gallego;Centro Gallego;Cuba;create_roster_domestic
+Juan Argote;Oruro Royal;Oruro Royal;Bolivia;create_roster_domestic
+Juan Ayra;Hispano America;Hispano America;Cuba;create_roster_domestic
+Juan Evaristo;Sportivo Palermo;Sportivo Palermo;Argentina;create_roster_domestic
+Juan Guerra;Ferroviario La Paz;Ferroviario La Paz;Bolivia;create_roster_domestic
+Juan Monjardín;Real Madrid CF;Real Madrid CF;Spain;create_roster_domestic
+Juan Pedevilla;Estudiantil Porteño;Estudiantil Porteño;Argentina;create_roster_domestic
+Juan Tuñas;Centro Gallego;Centro Gallego;Cuba;create_roster_domestic
+Jules Dewaquez;Olympique de Paris;Olympique de Paris;France;create_roster_domestic
+Jules Vandooren;Olympique Lillois;Lille Olympique SC;France;user_chosen_successor
+Jules Verlet;CA Paris;Paris FC;France;exact_domestic_name
+Julien Darui;Olympique Lillois;Lille Olympique SC;France;user_chosen_successor
+Julio Pérez;River Plate;Club Atlético River Plate;Uruguay;unique_full_name_domestic
+Julius Hirsch;Karlsruher FV;Karlsruher FV;Germany;create_roster_domestic
+Julius Hjulian;Chicago Wonderbolts;Chicago Fire;United States;unique_domestic_short_name_with_city
+Juliusz Miller;Czarni Lwów;Czarni Lwów;Poland;create_roster_domestic
+Juozas Žebrauskas;ŠŠ Kovas Kaunas;ŠŠ Kovas Kaunas;Lithuania;create_roster_domestic
+Jurgis Hardingsonas;KSK Kaunas;KSK Kaunas;Lithuania;create_roster_domestic
+Just Göbel;Vitesse Arnhem;Vitesse;Holland;unique_domestic_short_name_with_city
+Justin Vialaret;CA XIVeme;CA XIVeme;France;create_roster_domestic
+Kálmán Szury;Budapesti Athlétikai Club;Budapesti Athlétikai Club;Hungary;create_roster_domestic
+Karel Burkert;SK Židenice;SK Židenice;Czechoslovakia;create_roster_domestic
+Karl Ansén;AIK Stockholm;AIK;Sweden;unique_domestic_short_name_with_city
+Karl Braunsteiner;Wiener Sportclub;Wiener Sportclub;Austria;create_roster_domestic
+Karl Burger;SpVgg Fürth;SpVgg Fürth;Germany;create_roster_domestic
+Karl Gustafsson;IFK Köping;IFK Köping;Sweden;create_roster_domestic
+Karl Hohmann;VfL Benrath;VfL Benrath;Germany;create_roster_domestic
+Karlis Bone;Rīgas FK;Rigas FK;Latvia;create_roster_domestic
+Karl Kowanz;SK Admira Wien;SK Admira Wien;Austria;create_roster_domestic
+Karl Sesta;Wiener AC;Wiener AC;Austria;create_roster_domestic
+Karl Wegele;Karlsruher FC Phönix 1894;Karlsruher FC Phönix 1894;Germany;create_roster_domestic
+Karl Zischek;Wacker Wien;SC Wacker Vienna;Austria;exact_domestic_name
+Károly Fogl;Újpesti TE;Újpesti TE;Hungary;create_roster_domestic
+Károly Weichelt;CAO Oradea;CAO Oradea;Romania;create_roster_domestic
+Károly Zsák;33 FC Budapest;33 FC Budapest;Hungary;create_roster_domestic
+Kees Rijvers;NAC Breda;NAC;Holland;unique_domestic_short_name_with_city
+Kees van der Tuijn;Hermes DVS;Hermes DVS;Holland;create_roster_domestic
+Kim Kyu-hwan;Chosun Electrical Industry;Chosun Electrical Industry;South Korea;create_roster_domestic
+Kim Yong-sik;Chosun Electrical Industry;Chosun Electrical Industry;South Korea;create_roster_domestic
+Klaas Ooms;DWS;DWS;Holland;create_roster_domestic
+Knut Lund;IF Kamraterna Helsingfors;IF Kamraterna Helsingfors;Finland;create_roster_domestic
+Kristian Krefting;Lyn Kristiania;Lyn Fotball;Norway;unique_domestic_short_name_with_city
+Kurt Rey;SC Young Fellows;SC Young Fellows;Switzerland;create_roster_domestic
+Ladislaus Kurpiel;DFC Prag;DFC Prag;Czechoslovakia;create_roster_domestic
+Lars Schybergson;Kronohagens IF Helsingfors;Kronohagens IF Helsingfors;Finland;create_roster_domestic
+László Raffinsky;Juventus București;Juventus Bucharest;Romania;exact_domestic_name
+Laurent Grimmonprez;Royal Racing Club de Gand;Royal Racing Club de Gand;Belgium;create_roster_domestic
+Lazare Gianessi;Olympique Saint-Quentin;Olympique Saint-Quentin;France;create_roster_domestic
+Lazar Sfera;Venus București;Venus Bucuresti;Romania;create_roster_domestic
+Leen Vente;Neptunus Rotterdam;Neptunus Rotterdam;Holland;create_roster_domestic
+Lee Yoo-hyung;Incheon;Incheon;South Korea;create_roster_domestic
+Lennart Samuelsson;IF Elfsborg Borås;IF Elfsborg Borås;Sweden;create_roster_domestic
+Leo Halle;Go Ahead Eagles Deventer;Go Ahead Eagles Deventer;Holland;create_roster_domestic
+Leonas Juozapaitis;LFLS Kaunas;LFLS Kaunas;Lithuania;create_roster_domestic
+Léon Huot;Olympique Alès;Olympique Alès;France;create_roster_domestic
+Léon Schumacher;National Schifflange;The National Schifflange;Luxembourg;unique_full_name_domestic
+Leopold Gernhardt;SK Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Leopold Grundwald;SK Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Leopold Mikolasch;FK Austria Wien;FK Austria Vienna;Austria;unique_full_name_domestic
+Leopold Neubauer;Wiener Sportclub;Wiener Sportclub;Austria;create_roster_domestic
+Leopold Neumer;SC Ostmark Wien;SC Ostmark Wien;Germany;create_roster_domestic
+Leopoldo Conti;F.C. Internazionale Milano;F.C. Internazionale Milano;Italy;create_roster_domestic
+Leopold Tritsch;Brașovia Brașov;Brasovia Brasov;Romania;create_roster_domestic
+Lizardo Rodríguez Nue;Sport Progreso;Sport Progreso;Peru;create_roster_domestic
+Louis Lash;HBS;HBS;Holland;create_roster_domestic
+Louis Otten;HVV Quick;HVV Quick;Holland;create_roster_domestic
+Louis Schubart;Olympique Lillois;Lille Olympique SC;France;user_chosen_successor
+Louis Versyp;FC Brugeois;FC Brugeois;Belgium;create_roster_domestic
+Lucien Schaeffer;RC Strasbourg;AS Strasbourg;France;unique_full_name_domestic
+Ludwig Hussak;Wiener Amateure;Wiener Amateure;Austria;create_roster_domestic
+Luis Casas Pasarín;Celta de Vigo;Real Club Celta de Vigo;Spain;unique_full_name_domestic
+Luis Molowny;Real Madrid;Real Madrid;Spain;create_roster_domestic
+Luis Regueiro;FC Madrid;FC Madrid;Spain;create_roster_domestic
+Luis Reyes;Universitario de La Paz;Universitario de La Paz;Bolivia;create_roster_domestic
+Luiz Luz;Americano-RS;Americano-RS;Brazil;create_roster_domestic
+Manoelzinho;Ypiranga-RJ;Ypiranga-RJ;Brazil;create_roster_domestic
+Manuel Chorens;Centro Gallego;Centro Gallego;Cuba;create_roster_domestic
+Manuel Martin;Ponta Delgada S.C.;Ponta Delgada S.C.;United States;create_roster_domestic
+Manuel Meana;Real Sporting;Real Sporting;Spain;create_roster_domestic
+Marcel Capelle;RC Paris;Racing Club de Paris;France;existing
+Marcel Langiller;Excelsior Roubaix;Excelsior Roubaix;France;create_roster_domestic
+Marian Markiewicz;Wisła Kraków;Wisla Krakow;Poland;existing
+Marius Lund;Odds Ballklubb Skien;Odds Ballklubb Skien;Norway;create_roster_domestic
+Martín Marculeta;Donostia;Donostia;Spain;create_roster_domestic
+Matthias Kaburek;Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Maurice Cottenet;Olympique de Paris;Olympique de Paris;France;create_roster_domestic
+Maurice Tillette;US Boulogne;US Boulogne-sur-Mer;France;exact_domestic_name
+Max Breunig;Karlsruher FV;Karlsruher FV;Germany;create_roster_domestic
+Mieczysaw Batsch;Pogoń Lwów;Pogon Szczecin;Poland;unique_domestic_short_name_with_city
+Mieczysaw Wisniewski;Wisła Kraków;Wisla Krakow;Poland;existing
+Miguel Brito;Oruro Royal;Oruro Royal;Bolivia;create_roster_domestic
+Mihai Tänzer;Chinezul Timişoara;Chinezul Timisoara;Romania;create_roster_domestic
+Mike Bookie;Cleveland Slavia;Cleveland Force;United States;unique_domestic_short_name_with_city
+Mikhail Yakovlev;Unitas St. Petersburg;Unitas St. Petersburg;Russia;create_roster_domestic
+Miklós Fekete;Terézvárosi TC Budapest;Terézvárosi TC Budapest;Hungary;create_roster_domestic
+Miklós Nagy;Crişana Oradea;Crisana Oradea;Romania;create_roster_domestic
+Milan Stojanovic;BSK Beograd;BSK Beograd;Yugoslavia;create_roster_domestic
+Milorad Arsenijevic;BSK Beograd;BSK Beograd;Yugoslavia;create_roster_domestic
+Min Byung-dae;Chosun Electrical Industry;Chosun Electrical Industry;South Korea;create_roster_domestic
+Mircea David;Venus București;Venus Bucuresti;Romania;create_roster_domestic
+Modesto Valle;U.S. Pro Vercelli;Pro Vercelli;Italy;unique_full_name_domestic
+"Mohamed Diab El-Attar ""Diba""";Union Alexandria;Alexandria;Greece;unique_full_name
+Mohammed Hassan;Al-Masry AC Port Said;Al-Masry AC Port Said;Egypt;create_roster_domestic
+Momcilo okic;SK Jugoslavija;SK Jugoslavija;Yugoslavia;create_roster_domestic
+Moustafa Helmi Youssef;Al-Masry AC Port Said;Al-Masry AC Port Said;Egypt;create_roster_domestic
+Nando;Atlético Bilbao;Atlético Bilbao;Spain;create_roster_domestic
+Nena;Internacional;Sport Club Internacional;Brazil;canonical_club_name
+Nicholas DiOrio;Pittsburgh Harmarville S.C.;Pittsburgh Riverhounds;United States;unique_domestic_short_name_with_city
+Nicolae Hönigsberg;CA Oradea;CA Oradea;Romania;create_roster_domestic
+Nicolas Hoydonckx;FC Excelsior Hasselt;FC Excelsior Hasselt;Belgium;create_roster_domestic
+Nikita Khromov;Unitas St. Petersburg;Unitas St. Petersburg;Russia;create_roster_domestic
+Nikola Lyutskanov;Ticha Varna;Ticha Varna;Bulgaria;create_roster_domestic
+Noël Liétaer;Excelsior Roubaix;Excelsior Roubaix;France;create_roster_domestic
+Odd Frantzen;Hardy;Hardy;Norway;create_roster_domestic
+Oldrich Rulc;SK Židenice;SK Židenice;Czechoslovakia;create_roster_domestic
+ore Vujadinovic;BSK Beograd;BSK Beograd;Yugoslavia;create_roster_domestic
+Óscar Álvarez;Real Stadium Club Ovetense;Real Stadium Club Ovetense;Spain;create_roster_domestic
+Oscar Gustafsson;Johanneshofs IF;Johanneshofs IF;Sweden;create_roster_domestic
+Oscar Heisserer;RC Strasbourg;AS Strasbourg;France;unique_full_name_domestic
+Oscarino;Ypiranga-RJ;Ypiranga-RJ;Brazil;create_roster_domestic
+Oskar Üpraus;Sport Tallinn;Sport Tallinn;Estonia;create_roster_domestic
+Otto Krombholz;DFC Prag;DFC Prag;Czechoslovakia;create_roster_domestic
+Otto Noll;DFC Prag;DFC Prag;Czechoslovakia;create_roster_domestic
+Otto Siffling;Waldhof Mannheim;SV Waldhof Mannheim;Germany;exact_domestic_name
+Otto Silber;TJK Tallinn;Tallinna JK;Estonia;unique_domestic_short_name_with_city
+Pál Teleki;Bocskai;Bocskai;Hungary;create_roster_domestic
+Park Dae-jong;Chosun Electrical Industry;Chosun Electrical Industry;South Korea;create_roster_domestic
+Park Kyu-chung;Chosun Electrical Industry;Chosun Electrical Industry;South Korea;create_roster_domestic
+Pascual Somma;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Patesko;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Patricio Escobal;Real Madrid CF;Real Madrid CF;Spain;create_roster_domestic
+Paul Due;Lyn Kristiania;Lyn Fotball;Norway;unique_domestic_short_name_with_city
+Paul Henry;Daring Club de Bruxelles Societe Royale;Daring Club de Bruxelles Societe Royale;Belgium;create_roster_domestic
+Paul Mathaux;US Boulogne;US Boulogne-sur-Mer;France;exact_domestic_name
+Paul Zielinski;Union Hamborn;Union Hamborn;Germany;create_roster_domestic
+Pavel Mahrer;DFC Prag;DFC Prag;Czechoslovakia;create_roster_domestic
+Pedro Cea;Lito;Lito;Uruguay;create_roster_domestic
+Pedro Petrone;Charley Football Club;Charley Football Club;Uruguay;create_roster_domestic
+Pedro Vallana;Arenas Club de Getxo;Arenas Club Getxo;Spain;exact_domestic_name
+Per Haraldsen;Odds Ballklubb Skien;Odds Ballklubb Skien;Norway;create_roster_domestic
+Per Skou;Lyn Kristiania;Lyn Fotball;Norway;unique_domestic_short_name_with_city
+Peteris Lauks;Amatieris;Amatieris;Latvia;create_roster_domestic
+Peter Pietras;Philadelphia German-Americans;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+Peter Platzer;Admira Wien;Admira Wien;Austria;create_roster_domestic
+Philip Slone;New York Giants;New York Giants;United States;create_roster_domestic
+Pierre Chesneau;F.C. Blidéen (Blida, Algeria);F.C. Blidéen (Blida, Algeria);France;create_roster_domestic
+Pierre Dalem;Royal Standard Club Liège;Royal Standard Club Liège;Belgium;create_roster_domestic
+Pierre Kremer;Red Boys Differdingen;Red Boys Differdingen;Luxembourg;create_roster_domestic
+Pierre Six;Olympique Lillois;Lille Olympique SC;France;user_chosen_successor
+Piet de Boer;KFC (Kooger FC);KFC (Kooger FC);Holland;create_roster_domestic
+Piet Kraak;Stormvogels;IJVV Stormvogels;Holland;unique_full_name_domestic
+Pietro Leone;U.S. Pro Vercelli;Pro Vercelli;Italy;unique_full_name_domestic
+Pyotr Boreisha;Neva St. Petersburg;Neva St. Petersburg;Russia;create_roster_domestic
+Pyotr Sokolov;Unitas St. Petersburg;Unitas St. Petersburg;Russia;create_roster_domestic
+Ragnar Wickström;Kronohagens IF Helsingfors;Kronohagens IF Helsingfors;Finland;create_roster_domestic
+Raimond Põder;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Ralf Liivar;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Raoul Diagne;RC Paris;Racing Club de Paris;France;existing
+Raoul Gressier;Calais RUFC;Calais Racing UFC;France;unique_domestic_short_name_with_city
+Raphael Tracey;Ben Millers;Ben Millers;United States;create_roster_domestic
+Ratko Kacijan;Dinamo Zagreb;Dinamo Zagreb;Yugoslavia;create_roster_domestic
+Raúl Córdoba;San Sebastián;San Sebastián;Mexico;create_roster_domestic
+Raymond Beckman;De Andreis;De Andreis;United States;create_roster_domestic
+Raymond Braine;Royal Beerschot AC;Germinal Beerschot Antwerpen;Belgium;user_chosen_successor
+Raymond Dubly;RC Roubaix;RC Roubaix;France;create_roster_domestic
+Raymond Hornberger;Disston A.A.;Disston A.A.;United States;create_roster_domestic
+Raymond Krug;RC Strasbourg;AS Strasbourg;France;unique_full_name_domestic
+Reg Date;Wallsend;Wallsend;Australia;create_roster_domestic
+Reinhold Münzenberg;Alemannia Aachen;TSV Alemannia Aachen;Germany;exact_domestic_name
+Reinier Beeuwkes;DFC;DFC;Holland;create_roster_domestic
+René Cabrera;Lloyd Aéreo Boliviano;Lloyd Aéreo Boliviano;Bolivia;create_roster_domestic
+René Fenouillière;Red Star Amical Club;Red Star Amical Club;France;create_roster_domestic
+René Fernández;Alianza Oruro;Alianza Oruro;Bolivia;create_roster_domestic
+René Pijpers;RFC Roermond;Roermond;Holland;unique_full_name_domestic
+Rezso Somlai;Kispest;Kispest;Hungary;create_roster_domestic
+Ricardo Zamora;RCD Espanyol;RCD Espanyol;Spain;create_roster_domestic
+Rinus Schaap;'t Gooi;'t Gooi;Holland;create_roster_domestic
+Rinus Terlouw;DCV;DCV;Holland;create_roster_domestic
+Robert Annis;St. Louis Simpkins-Ford;St. Louis Simpkins-Ford;United States;create_roster_domestic
+Robert Cimera;DFC Prag;DFC Prag;Czechoslovakia;create_roster_domestic
+Robert Craddock;Pittsburgh Harmarville S.C.;Pittsburgh Riverhounds;United States;unique_domestic_short_name_with_city
+Robert Défossé;Olympique Lillois;Lille Olympique SC;France;user_chosen_successor
+Robert Lamoot;Royal Daring Club Molenbeek;Royal Daring Club Molenbeek;Belgium;create_roster_domestic
+Robert Merz;DFC Prag;DFC Prag;Czechoslovakia;create_roster_domestic
+Roberto Irañeta;Gimnasia y Esgrima de Mendoza;Club Atletico Gimnasia y Esgrima de Mendoza;Argentina;unique_full_name_domestic
+Robert Paverick;Royal Antwerp F.C.;Royal Antwerp F.C.;Belgium;create_roster_domestic
+Robert Sadowski;AMEF Arad;AMEF Arad;Romania;create_roster_domestic
+Rodolfo Orlandini;Sportivo Buenos Aires;Sportivo Buenos Aires;Argentina;create_roster_domestic
+Rodolfo Pini;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Roger Bocquet;Lausanne-Sport;Lausanne-Sport;Switzerland;create_roster_domestic
+Rolf Maartmann;Lyn Kristiania;Lyn Fotball;Norway;unique_domestic_short_name_with_city
+Rolf Valtin;Swarthmore College;Swarthmore College;United States;create_roster_domestic
+Rudolf Bürger;Chinezul Timișoara;Chinezul Timisoara;Romania;create_roster_domestic
+Rudolf Gellesch;FC Schalke 04;FC Schalke 04;Germany;unique_full_name_domestic
+Rudolf Gyger;Cantonal Neuchâtel;Cantonal Neuchâtel;Switzerland;create_roster_domestic
+Rudolf Kotormány;Ripensia Timișoara;Ripensia Timisoara;Romania;create_roster_domestic
+Rudolf Noack;SV Hamburg;SV Hamburg;Germany;create_roster_domestic
+Rudolf Raftl;Rapid Wien;SK Rapid Vienna;Austria;exact_domestic_name
+Rudolf Rupec;Građanski Zagreb;Graanski Zagreb;Yugoslavia;create_roster_domestic
+Rudolfs Barda;Rīgas FK;Rigas FK;Latvia;create_roster_domestic
+Rudolf Viertl;Austria Wien;FK Austria Vienna;Austria;unique_full_name_domestic
+Rudolf Wetzer;Unirea Timişoara;Unirea Cristuru Secuiesc;Romania;unique_domestic_short_name_with_city
+Ryszard Piec;Naprzód Lipiny;Naprzód Lipiny;Poland;create_roster_domestic
+Sadi Dastarac;Gallia Club Paris;Gallia Club Paris;France;create_roster_domestic
+Sam Dalrymple;Disston A.A.;Disston A.A.;United States;create_roster_domestic
+Samuel Zauber;Maccabi București;Maccabi Bucuresti;Romania;create_roster_domestic
+Sándor Bíró;Hungária;MTK Hungária FC;Hungary;unique_full_name_domestic
+Sándor Bodnár;Magyar Athlétikai Club Budapest;Magyar Athlétikai Club Budapest;Hungary;create_roster_domestic
+Sándor Schwartz;Ripensia Timișoara;Ripensia Timisoara;Romania;create_roster_domestic
+Santos Iriarte;Racing Club;Racing Club;Uruguay;create_roster_domestic
+Santos Urdinarán;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Schubert Gambetta;Nacional;Club Nacional de Fútbol;Uruguay;existing
+Sergei Filippov;Kolomyagi St. Petersburg;Kolomyagi St. Petersburg;Russia;create_roster_domestic
+Sergei Javorsky;Sport Tallinn;Sport Tallinn;Estonia;create_roster_domestic
+Siegfried Joksch;FK Austria Wien;FK Austria Vienna;Austria;unique_full_name_domestic
+Sigmund Haringer;Bayern Munich;Bayern Munich;Germany;create_roster_domestic
+Silviu Bindea;Ripensia Timișoara;Ripensia Timisoara;Romania;create_roster_domestic
+Simón Lecue;Betis Balompie;Betis Balompie;Spain;create_roster_domestic
+Siniša Zlatkovic;Naša Krila Zemun;Naša Krila Zemun;Yugoslavia;create_roster_domestic
+Slavin Cindric;Građanski Zagreb;Graanski Zagreb;Yugoslavia;create_roster_domestic
+Stanisaw Baran;Warszawianka Warszawa;Warszawianka Warszawa;Poland;create_roster_domestic
+Stanislav Konrad;CA Timișoara;CA Timisoara;Romania;create_roster_domestic
+Stasys Janušauskas;ŠŠ Kovas Kaunas;ŠŠ Kovas Kaunas;Lithuania;create_roster_domestic
+Stefan Barbu;Gloria Arad;Gloria Bistrita;Romania;unique_domestic_short_name_with_city
+Stefan Dobay;Ripensia Timișoara;Ripensia Timisoara;Romania;create_roster_domestic
+Stefan (István) Ströck;CA Oradea;CA Oradea;Romania;create_roster_domestic
+Stefan Skoumal;Rapid Wien;SK Rapid Vienna;Austria;unique_existing_name
+Stepas Garbaciauskas;KSK Kaunas;KSK Kaunas;Lithuania;create_roster_domestic
+Steponas Darius;LFLS Kaunas;LFLS Kaunas;Lithuania;create_roster_domestic
+Steve Grivnow;Pittsburgh Curry Vets;Pittsburgh Riverhounds;United States;unique_domestic_short_name_with_city
+Stjepan Bocak;Concordia Zagreb;Concordia Zagreb;Croatia;create_roster_domestic
+Stjepan Vrbancic;HAŠK Zagreb;HAŠK Zagreb;Croatia;create_roster_domestic
+Sükrü Gülesin;Beşiktaş J.K.;Besiktas JK;Turkey;unique_domestic_short_name_with_city
+Sutan Anwar;VIOS Batavia;VIOS Batavia;Indonesia;create_roster_domestic
+Suvarte Soedarmadji;HBS Soerabaja;HBS Soerabaja;Indonesia;create_roster_domestic
+Sven Ohlsson;Mariebergs IK;Mariebergs IK;Sweden;create_roster_domestic
+Sverre Berglie;Drafn;Drafn;Norway;create_roster_domestic
+Sverre Jensen;SK Ready Kristiania;SK Ready Kristiania;Norway;create_roster_domestic
+"Tan ""Bing"" Mo Heng";HCTNH Soerabaja;HCTNH Soerabaja;Indonesia;create_roster_domestic
+Tan Hong Djien;Tiong Hoa Soerabaja;Tiong Hoa Soerabaja;Indonesia;create_roster_domestic
+Teofilo Spasojevic;SK Jugoslavija;SK Jugoslavija;Yugoslavia;create_roster_domestic
+Theodor Brinek;SC Wacker Wien;SC Wacker Vienna;Austria;exact_domestic_name
+Théodore Nouwens;RC de Malines;RC de Malines;Belgium;create_roster_domestic
+Theodor Malm;AIK Stockholm;AIK;Sweden;unique_domestic_short_name_with_city
+Theodor Wagner;SC Wacker Wien;SC Wacker Vienna;Austria;exact_domestic_name
+Thoralf Grubbe;Odds Ballklubb Skien;Odds Ballklubb Skien;Norway;create_roster_domestic
+Tom Amrhein;Baltimore Canton;Baltimore Blast;United States;unique_domestic_short_name_with_city
+Tomás Ojeda;Boca Juniors Antofagasta;Boca Juniors Antofagasta;Chile;create_roster_domestic
+Tom Florie;New Bedford Whalers;New Bedford Whalers;United States;create_roster_domestic
+Tonie van Renterghem;HBS Craeyenhout;HBS Craeyenhout;Holland;create_roster_domestic
+Toon Oprinsen;NOAD Breda;NOAD Breda;Holland;create_roster_domestic
+Tore Svensson;IF Elfsborg Borås;IF Elfsborg Borås;Sweden;create_roster_domestic
+U Jeong-hwan;Chosun Electrical Industry;Chosun Electrical Industry;South Korea;create_roster_domestic
+Ulises Poirier;La Cruz;La Cruz;Chile;create_roster_domestic
+Ursule Wibaut;Olympique Lillois;Lille Olympique SC;France;user_chosen_successor
+Valerijonas Balciunas;ŠŠ Kovas Kaunas;ŠŠ Kovas Kaunas;Lithuania;create_roster_domestic
+Vasile Chiroiu;Ripensia Timişoara;Ripensia Timisoara;Romania;create_roster_domestic
+Vasile Deheleanu;Ripensia Timișoara;Ripensia Timisoara;Romania;create_roster_domestic
+Vasily Butusov;Unitas St. Petersburg;Unitas St. Petersburg;Russia;create_roster_domestic
+Vasily Zhitarev;Zamoskvoretsky Moscow;Zamoskvoretsky Moscow;Russia;create_roster_domestic
+Vicente Arraya;Ferroviario La Paz;Ferroviario La Paz;Bolivia;create_roster_domestic
+Vic Gonsalves;HBS Craeyenhout;HBS Craeyenhout;Holland;create_roster_domestic
+Víctor Celestino Algarañaz;Litoral de Cochabamba;Club Deportivo Litoral (La Paz);Bolivia;unique_domestic_short_name_with_city
+Victor Putmans;Royale Union Hutoise;Royale Union Hutoise;Belgium;create_roster_domestic
+Vilmos Zombori;Ripensia Timișoara;Ripensia Timisoara;Romania;create_roster_domestic
+Vincas Bartuška;LFLS Kaunas;LFLS Kaunas;Lithuania;create_roster_domestic
+Vintila Cossini;Rapid București;Rapid Bucharest;Romania;exact_domestic_name
+Virgilio Fossati;Inter Milan;Internazionale;Italy;canonical_club_name
+Vladimir Beara;Hajduk Split;Hajduk Rodic MB Kula;Yugoslavia;unique_domestic_short_name_with_city
+Vladimir Markov;Sport St. Petersburg;Sport St. Petersburg;Russia;create_roster_domestic
+Vladimir Vinek;Concordia Zagreb;Concordia Zagreb;Croatia;create_roster_domestic
+Vladimir Vlasenko;Mercur St. Petersburg;Mercur St. Petersburg;Russia;create_roster_domestic
+Voldemar Rõks;Kalev Tallinn;Tallinna Kalev;Estonia;create
+Voldemars Plade;Ķeizarmežs;Keizarmežs;Latvia;create_roster_domestic
+Wacaw Kuchar;Pogoń Lwów;Pogon Szczecin;Poland;unique_domestic_short_name_with_city
+Wadysaw Krupa;Wisła Kraków;Wisla Krakow;Poland;existing
+Walter Bahr;Philadelphia Nationals;Philadelphia Freedom;United States;unique_domestic_short_name_with_city
+Walter Dick;Pawtucket Rangers;Pawtucket Rangers;United States;create_roster_domestic
+Walter Hempel;FC Sportfreunde 1900 Leipzig;FC Sportfreunde 1900 Leipzig;Germany;create_roster_domestic
+Walter Weiler;SC Veltheim;SC Veltheim;Switzerland;create_roster_domestic
+Wawrzyniec Cyl;ŁKS Łódź;Lodzki Klub Sportowy;Poland;unique_domestic_short_name_with_city
+Werner Nilsen;St. Louis Stix, Baer & Fuller;St. Louis Stix, Baer & Fuller;United States;create_roster_domestic
+Wilhelm Hahnemann;Admira Wien;Admira Wien;Germany;create_roster_domestic
+Wilhelm Piec;Naprzód Lipiny;Naprzód Lipiny;Poland;create_roster_domestic
+Wilhelmus Martinus van Eeck;GVC Wageningen;GVC;Holland;unique_domestic_short_name_with_city
+William Demko;Fleisher Yarn;Fleisher Yarn;United States;create_roster_domestic
+William Findlay;Galicia FC, New York;Galicia FC, New York;United States;create_roster_domestic
+William Lehman;St. Louis Stix, Baer & Fuller;St. Louis Stix, Baer & Fuller;United States;create_roster_domestic
+Willie McLean;St. Louis Stix, Baer & Fuller;St. Louis Stix, Baer & Fuller;United States;create_roster_domestic
+Willi Steffen;Cantonal Neuchâtel;Cantonal Neuchâtel;Switzerland;create_roster_domestic
+Willi Worpitzky;BTuFC Viktoria 89;BTuFC Viktoria 89;Germany;create_roster_domestic
+Willy Busch;TuS Duisburg;TuS Duisburg;Germany;create_roster_domestic
+Willy Jäggi;Lausanne-Sport;Lausanne-Sport;Switzerland;create_roster_domestic
+Willy von Känel;Bienne-Biel;Bienne-Biel;Switzerland;create_roster_domestic
+Wim Groskamp;HVV Quick;HVV Quick;Holland;create_roster_domestic
+Wim Landman;Neptunus;Neptunus;Holland;create_roster_domestic
+Wim Langendaal;Xerxes Rotterdam;Xerxes;Holland;unique_domestic_short_name_with_city
+Željko Cajkovski;Dinamo Zagreb;Dinamo Zagreb;Yugoslavia;create_roster_domestic
+Zhang Banglun;Shangai Tung Hwa;Shangai Tung Hwa;China PR;create_roster_domestic
+Zvonimir Cimermancic;Dinamo Zagreb;Dinamo Zagreb;Yugoslavia;create_roster_domestic

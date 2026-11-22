@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "confirmed_by_user": [
+    {"source": "Wisła Kraków", "target": "Wisla Krakow", "nation": "Poland", "kind": "existing"},
+    {"source": "Royal Beerschot AC", "target": "Germinal Beerschot Antwerpen", "nation": "Belgium", "kind": "user_chosen_successor"},
+    {"source": "Olympique Lillois", "target": "Lille Olympique SC", "nation": "France", "kind": "user_chosen_successor"},
+    {"source": "Nacional", "target": "Club Nacional de Fútbol", "nation": "Uruguay", "kind": "existing"},
+    {"source": "RC Paris", "target": "Racing Club de Paris", "nation": "France", "kind": "existing", "note": "Supersedes the earlier Paris FC suggestion; the user's final correction selects Racing Club de Paris."},
+    {"source": "Kalev Tallinn", "target": "Tallinna Kalev", "nation": "Estonia", "kind": "create_if_absent"}
+  ],
+  "new_club_policy": "Create missing source clubs without divisions or cup affiliations; assign their documented players through the intake. Keep genuinely clubless people free agents. Never rewrite active saved-game transfers."
+}

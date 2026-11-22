@@ -1,0 +1,67 @@
+{
+  "version": "2.18",
+  "runtime_version": "2.0.18",
+  "prerequisite": "2.17",
+  "installer": {
+    "file": "downloads/Gold-Update-2.18-Historical-Clubs-x64-Setup.exe",
+    "bytes": 8615759,
+    "sha256": "7d5e822f44969212ad1ea2c7f3f4a015f249c9e9c7b8d181f2930c28826cf349"
+  },
+  "payload_verified": {
+    "CM 01-02 Gold Edition.exe": {
+      "bytes": 35213824,
+      "sha256": "7d7f7cea117b0f23917415acc3d3ed884b689330d9a17f792431ec9fc01ef8eb"
+    },
+    "game/add from downloaded database.exe": {
+      "bytes": 565248,
+      "sha256": "48efcf255779a1a82bb37010c2f9e4250cc534300f723ef7412d16b5d2bfaea6"
+    },
+    "game/Data/bosman_logo.rgn": {
+      "bytes": 540848,
+      "sha256": "edf7268d8f0cc2e971dd2fc70640fa9a956f7912e2029cae86cd677e3d891c3e"
+    },
+    "game/HistoricalClubs/clubs.tsv": {
+      "bytes": 30275,
+      "sha256": "2a971543000b3f1fb6eb8b3a7d3dcce4e6c7c2b43fbcb8e840ca1ad22358382c"
+    },
+    "game/HistoricalClubs/clubs.json": {
+      "bytes": 385685,
+      "sha256": "38feb183489e54c354e2b0c101e8edfd47657fd9872c5e37b159660588c4efcd"
+    },
+    "game/HistoricalClubs/manifest.json": {
+      "bytes": 342,
+      "sha256": "484cb22db3204576a4b9ee768c02ae476987b97365e4483d184c0611cf5e0f84"
+    },
+    "game/EarlyFootballImports/current": {
+      "bytes": 17,
+      "sha256": "a6d48f74d41ed84e0ba89e1603b2f12e0a3b7c3805c8ac700ba51be6199beb31"
+    },
+    "game/EarlyFootballImports/catalog-58bcaccb9f9d5339.dat": {
+      "bytes": 824104,
+      "sha256": "2902f5134551bd4c7c20f6811226bf6d4754282624fcddd3925f57d580b98ceb"
+    },
+    "game/EarlyFootballImports/players-58bcaccb9f9d5339.bin": {
+      "bytes": 793608,
+      "sha256": "58bcaccb9f9d5339a72ecea5c61f0767adb1232c827ed653f0c05db36a77f343"
+    },
+    "game/EarlyFootballImports/manifest.json": {
+      "bytes": 342,
+      "sha256": "484cb22db3204576a4b9ee768c02ae476987b97365e4483d184c0611cf5e0f84"
+    },
+    "game/EarlyFootballImports/Assegnazioni.csv": {
+      "bytes": 58345,
+      "sha256": "f427b3278add45fde25a71fe2a47a372b6646edb2921505380ebcffbe01f2f81"
+    }
+  },
+  "tests": {
+    "focused_asan_ubsan": 3,
+    "catalog_club_only_corrections": 732,
+    "creation_1900_with_intake": "first news; exit 0; 664/664 clubs kept; 271 new/reactivated with no competitions",
+    "creation_2001_intake_off": "first news; exit 0; 664/664 clubs kept; 318 new/reactivated with no competitions"
+  },
+  "limitations": [
+    "New clubs require a new game; existing saves are not resized or transferred",
+    "Interactive Windows installation not performed",
+    "Some club countries inferred from domestic source rosters; recorded in country_basis"
+  ]
+}

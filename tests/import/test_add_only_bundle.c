@@ -36,5 +36,18 @@ int main(void)
  assert(load_catalog(bundle,&incoming));for(unsigned i=0;i<incoming.n;i++)put16(incoming.p[i].b+357,199);
  assert(save_catalog(bundle,&incoming,&ready));catalog_free(&incoming);
  assert(player_import_install_bundle(bundle,report,sizeof report));assert(load_catalog(root,&local));assert(local.n==1&&!memcmp(local.p,&original,sizeof original));catalog_free(&local);
- puts("PASS add-only common-name match, unchanged existing profile, local deletion and independent marker");return 0;
+
+ /* A new factory revision may correct only an untouched factory free agent. */
+ assert(load_catalog(bundle,&incoming));Person newcomer=make("New","Actor","",1902,90);
+ memset(newcomer.b+196,0,104);put32(newcomer.b+444,FREE_AGENT);
+ assert(grow(&incoming,incoming.n+1));incoming.p[incoming.n++]=newcomer;
+ assert(save_catalog(bundle,&incoming,&ready));catalog_free(&incoming);
+ assert(player_import_install_bundle(bundle,report,sizeof report));assert(load_catalog(root,&local));assert(local.n==2);catalog_free(&local);
+ assert(load_catalog(bundle,&incoming));for(unsigned i=0;i<incoming.n;i++)if(!strcmp((char*)incoming.p[i].b+84,"Actor")){
+  strcpy((char*)incoming.p[i].b+196,"Unlisted FC");strcpy((char*)incoming.p[i].b+248,"England");put32(incoming.p[i].b+444,0);
+ }
+ assert(save_catalog(bundle,&incoming,&ready));catalog_free(&incoming);
+ assert(player_import_install_bundle(bundle,report,sizeof report));assert(strstr(report,"1 club corretti"));assert(load_catalog(root,&local));assert(local.n==2);
+ for(unsigned i=0;i<local.n;i++)if(!strcmp((char*)local.p[i].b+84,"Actor")){assert(!strcmp((char*)local.p[i].b+196,"Unlisted FC"));assert(u16(local.p[i].b+357)==90);}catalog_free(&local);
+ puts("PASS add-only aliases, manual decisions, independent markers and exact-baseline club corrections");return 0;
 }
