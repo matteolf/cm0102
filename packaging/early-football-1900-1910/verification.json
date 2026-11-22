@@ -1,0 +1,24 @@
+{
+  "baseline_documented": 1124,
+  "new_documented": 316,
+  "additional_existing_documented": 9,
+  "documented_after": 1449,
+  "age_eligible_before": 1412,
+  "age_eligible_after": 1750,
+  "new_players": 338,
+  "new_by_nation": {
+    "Italy": 191,
+    "Brazil": 1,
+    "Switzerland": 35,
+    "England": 11,
+    "Spain": 3,
+    "Uruguay": 85,
+    "Holland": 1,
+    "Germany": 4,
+    "Wales": 2,
+    "Scotland": 1,
+    "Belgium": 3,
+    "France": 1
+  },
+  "validation": "Native length, count, CRC, unique IDs, all 3,100 Gold 2.22 rows and all 664 prior club registrations preserved. No game execution."
+}

@@ -1,0 +1,47 @@
+{
+  "roster_observations": 1215,
+  "distinct_roster_names": 438,
+  "verified_profiles": 277,
+  "missing_new": 253,
+  "existing_enriched": 24,
+  "held": 160,
+  "held_reasons": {
+    "BIOGRAPHY_MISSING_OR_AMBIGUOUS": 49,
+    "COMPLETE_BIRTH_DATE_UNVERIFIED": 107,
+    "EXISTING_IDENTITY_OR_BIRTH_CONFLICT": 2,
+    "PLAYING_POSITION_UNVERIFIED": 2
+  },
+  "new_by_nationality": {
+    "Italy": 190,
+    "Brazil": 1,
+    "Switzerland": 35,
+    "England": 11,
+    "Spain": 2,
+    "Uruguay": 2,
+    "Holland": 1,
+    "Germany": 4,
+    "Wales": 2,
+    "Scotland": 1,
+    "Belgium": 3,
+    "France": 1
+  },
+  "new_by_documented_italian_club": {
+    "AC Milan": 64,
+    "Inter": 28,
+    "Torino": 31,
+    "FC Torinese": 13,
+    "US Milanese": 13,
+    "Mediolanum": 6,
+    "Juventus": 42,
+    "Ausonia": 6,
+    "Genoa": 44,
+    "Pro Vercelli": 15,
+    "Hellas Verona": 5,
+    "Audace Torino": 4,
+    "Vicenza": 5,
+    "Bologna": 5,
+    "Andrea Doria": 12,
+    "Ginnastica Torino": 1,
+    "Naples": 2
+  }
+}

@@ -1,0 +1,1406 @@
+[
+  {
+    "name": "Héctor Scarone",
+    "aliases": [
+      "Héctor Pedro Scarone Beretta",
+      "Héctor Pedro Scarone Berreta",
+      "Héctor Scarone"
+    ],
+    "birth_date": "1898-11-26",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1917,
+        "end": 1926,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1917–1926"
+      },
+      {
+        "start": 1926,
+        "end": 1926,
+        "club": "Barcelona",
+        "club_wiki": "FC Barcelona",
+        "source_years": "1926"
+      },
+      {
+        "start": 1927,
+        "end": 1931,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1927–1931"
+      },
+      {
+        "start": 1931,
+        "end": 1932,
+        "club": "Inter",
+        "club_wiki": "Inter Milan",
+        "source_years": "1931–1932"
+      },
+      {
+        "start": 1932,
+        "end": 1934,
+        "club": "Palermo",
+        "club_wiki": "Palermo FC",
+        "source_years": "1932–1934"
+      },
+      {
+        "start": 1934,
+        "end": 1939,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1934–1939"
+      }
+    ],
+    "initial_club": "Nacional",
+    "first_playing_year": 1917,
+    "year": 1917,
+    "latest_observed_year": 1939,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1917,
+        "to": 1930,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1381395357",
+    "revision_id": 1381395357,
+    "source_sha256": "cb41f60db8fbd95eee03f8a8628d1409d8b3a35062ac6f6a522bd75e07765f90",
+    "wikidata": "Q318172",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381395357",
+      "https://es.wikipedia.org/w/index.php?oldid=172479115"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Hector Scarone",
+        "1898-11-26"
+      ]
+    ]
+  },
+  {
+    "name": "Alberto Suppici",
+    "aliases": [
+      "Alberto Horacio Suppici",
+      "Alberto Horacio Suppici Sedes",
+      "Alberto Suppici"
+    ],
+    "birth_date": "1898-11-20",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit_biographical_nationality",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1923,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1915–1923"
+      }
+    ],
+    "initial_club": "Nacional",
+    "first_playing_year": 1915,
+    "year": 1915,
+    "latest_observed_year": 1923,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1381529374",
+    "revision_id": 1381529374,
+    "source_sha256": "88635e05d1dd992c0e3168772ddfa483a6772bf219c1ffb88c5f49057b2373ea",
+    "wikidata": "Q548629",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381529374",
+      "https://es.wikipedia.org/w/index.php?oldid=174561755"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Alfredo Ghierra",
+    "aliases": [
+      "Alfredo Ghierra",
+      "Alfredo Juan Ghierra Calcagno"
+    ],
+    "birth_date": "1891-08-31",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DC/DR/DL",
+    "career": [],
+    "initial_club": "Universal",
+    "first_playing_year": 1923,
+    "year": 1923,
+    "latest_observed_year": 1926,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1923,
+        "to": 1926,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1381537659",
+    "revision_id": 1381537659,
+    "source_sha256": "29cce92615c7d03b3454ac9bdd9046c120d1fa4516856af86e87ae7cd4096c2e",
+    "wikidata": "Q2570167",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381537659"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Alfredo Ghierra",
+        "1891-08-31"
+      ]
+    ]
+  },
+  {
+    "name": "José Naya",
+    "aliases": [
+      "José Naya"
+    ],
+    "birth_date": "1896-07-25",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [],
+    "initial_club": "Liverpool Montevideo",
+    "first_playing_year": 1924,
+    "year": 1924,
+    "latest_observed_year": 1924,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1924,
+        "to": 1924,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382858299",
+    "revision_id": 1382858299,
+    "source_sha256": "4d24cc914598420f6225375e0fbad9017e777489d5a9c59566d4277166135b77",
+    "wikidata": "Q2603273",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382858299"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "José Naya",
+        "1896-07-25"
+      ]
+    ]
+  },
+  {
+    "name": "Antonio Urdinarán",
+    "aliases": [
+      "Antonio Urdinarán",
+      "Antonio Urdinarán Barrena"
+    ],
+    "birth_date": "1898-10-30",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DC/DR/DL",
+    "career": [],
+    "initial_club": "Defensor Sporting",
+    "first_playing_year": 1916,
+    "year": 1916,
+    "latest_observed_year": 1932,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1916,
+        "to": 1932,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1381786849",
+    "revision_id": 1381786849,
+    "source_sha256": "b58528c180c34f1a7f3d92538b6edaa646f35edffc5695a710aed2aa2fea0581",
+    "wikidata": "Q2632596",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381786849"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Antonio Urdinarán",
+        "1898-10-30"
+      ]
+    ]
+  },
+  {
+    "name": "Antonio Campolo",
+    "aliases": [
+      "Antonio Campolo",
+      "Antonio Campolo 20px|Medalla de oro olímpica"
+    ],
+    "birth_date": "1897-02-07",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "AML/AMR",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1931,
+        "club": "Peñarol",
+        "club_wiki": "Peñarol",
+        "source_years": "1915 -1931"
+      }
+    ],
+    "initial_club": "Peñarol",
+    "first_playing_year": 1915,
+    "year": 1915,
+    "latest_observed_year": 1931,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1918,
+        "to": 1929,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1381693230",
+    "revision_id": 1381693230,
+    "source_sha256": "aff41c6b8b1ab26c98a9dbe074afffa2ba5dbb05ef2402ee0bbd30fdcb93fa19",
+    "wikidata": "Q2297333",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381693230",
+      "https://es.wikipedia.org/w/index.php?oldid=175055052"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Cayetano Saporiti",
+    "aliases": [
+      "Cayetano Saporiti"
+    ],
+    "birth_date": "1887-01-14",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1903,
+        "end": 1920,
+        "club": "Montevideo Wanderers",
+        "club_wiki": "Montevideo Wanderers",
+        "source_years": "1903–1920"
+      }
+    ],
+    "initial_club": "Montevideo Wanderers",
+    "first_playing_year": 1903,
+    "year": 1903,
+    "latest_observed_year": 1920,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1905,
+        "to": 1919,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382765945",
+    "revision_id": 1382765945,
+    "source_sha256": "45b4e4d635a59b5c20dfb07745097f7328e85edb4e126c1a4be7c85fc248b958",
+    "wikidata": "Q2634987",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382765945"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Isabelino Gradín",
+    "aliases": [
+      "Isabelino Gradín"
+    ],
+    "birth_date": "1897-07-08",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1921,
+        "club": "Peñarol",
+        "club_wiki": "C.A. Peñarol",
+        "source_years": "1915–1921"
+      },
+      {
+        "start": 1922,
+        "end": 1929,
+        "club": "Olimpia",
+        "club_wiki": "Club Atlético River Plate (Montevideo)",
+        "source_years": "1922–1929"
+      }
+    ],
+    "initial_club": "Peñarol",
+    "first_playing_year": 1915,
+    "year": 1915,
+    "latest_observed_year": 1929,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1915,
+        "to": 1927,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382754238",
+    "revision_id": 1382754238,
+    "source_sha256": "973541cf99fe4d0f39f6bb49ee4ae11e99fbecdfea5fe43593474a60d7a92455",
+    "wikidata": "Q919648",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382754238",
+      "https://es.wikipedia.org/w/index.php?oldid=175589088"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Isabelino Gradín",
+        "1897-07-08"
+      ]
+    ]
+  },
+  {
+    "name": "Alfredo Foglino",
+    "aliases": [
+      "Alfredo Foglino",
+      "Alfredo Foglino Bucero"
+    ],
+    "birth_date": "1893-02-01",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1925,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1911–1925"
+      }
+    ],
+    "initial_club": "Nacional",
+    "first_playing_year": 1911,
+    "year": 1911,
+    "latest_observed_year": 1925,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1912,
+        "to": 1923,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1381537656",
+    "revision_id": 1381537656,
+    "source_sha256": "077024a373eea3e8dd4fccf9b93bf99ff753663aa9bd2c72bd9d63b8d294cb0f",
+    "wikidata": "Q2094149",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381537656",
+      "https://es.wikipedia.org/w/index.php?oldid=170890165"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "José Piendibene",
+    "aliases": [
+      "José Miguel Piendibene",
+      "José Miguel Piendibene Ferrari",
+      "José Piendibene"
+    ],
+    "birth_date": "1890-06-05",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1928,
+        "club": "Peñarol",
+        "club_wiki": "Peñarol",
+        "source_years": "1908–1928"
+      }
+    ],
+    "initial_club": "Peñarol",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1928,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1909,
+        "to": 1922,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1383017665",
+    "revision_id": 1383017665,
+    "source_sha256": "5787eae9f9500e9a6d39eb88b8ae2d29419d85e1ab3e31c575cc07028194d312",
+    "wikidata": "Q923256",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1383017665",
+      "https://es.wikipedia.org/w/index.php?oldid=170890303"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "José Piendibene",
+        "1890-06-05"
+      ]
+    ]
+  },
+  {
+    "name": "José Brachi",
+    "aliases": [
+      "José Brachi"
+    ],
+    "birth_date": "1888-01-20",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1911,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1910–1911"
+      },
+      {
+        "start": 1915,
+        "end": 1918,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1915–1918"
+      }
+    ],
+    "initial_club": "Dublin (Montevideo)",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1918,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1908,
+        "to": 1916,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382857997",
+    "revision_id": 1382857997,
+    "source_sha256": "542cf73de0f04e06788116fb32243b5d40ab8bf03e7dedc4f50083c91c156958",
+    "wikidata": "Q3389162",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382857997"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Juan Delgado",
+    "aliases": [
+      "Juan Delgado"
+    ],
+    "birth_date": "1891-02-26",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1914,
+        "end": 1914,
+        "club": "Boca Juniors",
+        "club_wiki": "Boca Juniors",
+        "source_years": "1914"
+      },
+      {
+        "start": 1916,
+        "end": 1916,
+        "club": "Central Montevideo",
+        "club_wiki": "Central Montevideo",
+        "source_years": "1916"
+      },
+      {
+        "start": 1917,
+        "end": 1921,
+        "club": "Peñarol",
+        "club_wiki": "Peñarol",
+        "source_years": "1917-1921"
+      }
+    ],
+    "initial_club": "Boca Juniors",
+    "first_playing_year": 1913,
+    "year": 1913,
+    "latest_observed_year": 1921,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1913,
+        "to": 1920,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382859393",
+    "revision_id": 1382859393,
+    "source_sha256": "3e8843ac6cfbcd7163675a16231675b982f76862376d838cc87312a9ba4f903a",
+    "wikidata": "Q11728765",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382859393"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "José Pérez",
+    "aliases": [
+      "José Pérez"
+    ],
+    "birth_date": "1897-11-30",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [],
+    "initial_club": "",
+    "first_playing_year": 1913,
+    "year": 1913,
+    "latest_observed_year": 1920,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1913,
+        "to": 1920,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382442564",
+    "revision_id": 1382442564,
+    "source_sha256": "d8628b1601677fa7355027b8af9ea227f452b113fcd53ab04424ab4c1529c9bb",
+    "wikidata": "Q3460857",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382442564"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "José Vanzino",
+    "aliases": [
+      "José Vanzino",
+      "José Vanzino Gabito",
+      "José Vanzzino"
+    ],
+    "birth_date": "1893-07-05",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DMC/MC",
+    "career": [],
+    "initial_club": "",
+    "first_playing_year": 1913,
+    "year": 1913,
+    "latest_observed_year": 1927,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1913,
+        "to": 1927,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382442660",
+    "revision_id": 1382442660,
+    "source_sha256": "5ff7b709374d5f27c9e4b4a6e0b3cc70d086122d87f6ab87a32896f6d388f51b",
+    "wikidata": "Q664798",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382442660"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "José Benincasa",
+    "aliases": [
+      "José Benincasa",
+      "José Pedro Benincasa"
+    ],
+    "birth_date": "1891-06-16",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented Uruguayan football biography/selection",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1908,
+        "club": "River Plate F. C.",
+        "club_wiki": "River Plate Football Club",
+        "precision": "documented debut only"
+      }
+    ],
+    "initial_club": "River Plate F. C.",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1908,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1908,
+        "to": 1908,
+        "kind": "documented_senior_debut"
+      }
+    ],
+    "biography_source": "https://es.wikipedia.org/w/index.php?oldid=176390694",
+    "revision_id": 176390694,
+    "source_sha256": "e81600fd4acc9337d95654064db7450f93fa2e5b7cf183765f797dd785bac06c",
+    "wikidata": "Q3526224",
+    "language": "es",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382442188",
+      "https://es.wikipedia.org/w/index.php?oldid=176390694"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Edmundo Novoa",
+    "aliases": [
+      "Edmundo Basilio Novoa de María",
+      "Edmundo Novoa"
+    ],
+    "birth_date": "1887-06-14",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1908,
+        "club": "Real Madrid",
+        "club_wiki": "Real Madrid CF",
+        "source_years": "1908"
+      },
+      {
+        "start": 1908,
+        "end": 1910,
+        "club": "Galicia FC",
+        "club_wiki": "Galicia FC",
+        "source_years": "1908–1910"
+      },
+      {
+        "start": 1910,
+        "end": 1910,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1910"
+      },
+      {
+        "start": 1910,
+        "end": 1912,
+        "club": "Bristol FC",
+        "club_wiki": "Bristol Football Club",
+        "source_years": "1910–1912"
+      }
+    ],
+    "initial_club": "Real Madrid",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1912,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1911,
+        "to": 1911,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1383192299",
+    "revision_id": 1383192299,
+    "source_sha256": "5290d336deff99bb16f5770d7154783a22504fa8ba95c8915342978779debcd0",
+    "wikidata": "Q109392941",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1383192299"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Reneé Borjas",
+    "aliases": [
+      "Reneé Borjas",
+      "René Borjas"
+    ],
+    "birth_date": "1897-12-23",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [],
+    "initial_club": "Montevideo Wanderers",
+    "first_playing_year": 1926,
+    "year": 1926,
+    "latest_observed_year": 1928,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1926,
+        "to": 1928,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382883835",
+    "revision_id": 1382883835,
+    "source_sha256": "cb9abd736c0287d405b0ada74c1789d9f32276a341cadcadff7243df80172e28",
+    "wikidata": "Q2500080",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382883835"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Roberto Chery",
+    "aliases": [
+      "Roberto Chery"
+    ],
+    "birth_date": "1896-02-16",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1916,
+        "end": 1919,
+        "club": "Peñarol",
+        "club_wiki": "Peñarol",
+        "source_years": "1916–1919"
+      }
+    ],
+    "initial_club": "Peñarol",
+    "first_playing_year": 1916,
+    "year": 1916,
+    "latest_observed_year": 1919,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1919,
+        "to": 1919,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382977928",
+    "revision_id": 1382977928,
+    "source_sha256": "14ec210713ab29becdb893e0e714844594237159967b2f7a6f218f0f5964dbd8",
+    "wikidata": "Q1857321",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382977928",
+      "https://es.wikipedia.org/w/index.php?oldid=174479691"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Roberto Chery",
+        "1896-02-16"
+      ]
+    ]
+  },
+  {
+    "name": "Pedro Mazullo",
+    "aliases": [
+      "Pedro Marcelo Mazullo Pizano",
+      "Pedro Mazullo"
+    ],
+    "birth_date": "1892-02-15",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "Uruguayan national-team biography",
+    "roles": "AML/AMR",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1912,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1910–1912"
+      },
+      {
+        "start": 1912,
+        "end": 1912,
+        "club": "CURCC",
+        "club_wiki": "Central Uruguay Railway Cricket Club",
+        "source_years": "1912"
+      },
+      {
+        "start": 1913,
+        "end": 1915,
+        "club": "Defensor",
+        "club_wiki": "Defensor Sporting",
+        "source_years": "1913–1915"
+      },
+      {
+        "start": 1916,
+        "end": 1917,
+        "club": "Central FC",
+        "club_wiki": "Central Español",
+        "source_years": "1916–1917"
+      },
+      {
+        "start": 1918,
+        "end": 1919,
+        "club": "Sport Recife",
+        "club_wiki": "Sport Club do Recife",
+        "source_years": "1918–1919"
+      },
+      {
+        "start": 1920,
+        "end": 1920,
+        "club": "America-RJ",
+        "club_wiki": "America Football Club (Rio de Janeiro)",
+        "source_years": "1920"
+      },
+      {
+        "start": 1921,
+        "end": 1923,
+        "club": "Americano",
+        "club_wiki": "Americano FC",
+        "source_years": "1921–1923"
+      }
+    ],
+    "initial_club": "Nacional",
+    "first_playing_year": 1910,
+    "year": 1910,
+    "latest_observed_year": 1923,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382491279",
+    "revision_id": 1382491279,
+    "source_sha256": "d47c5b1ab2db18e0a3de6112f9f5e8c280f07aadeb034801c52d4bd1a9e6df0a",
+    "wikidata": "Q25039558",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382491279"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Pedro Casella",
+    "aliases": [
+      "Pedro Casella"
+    ],
+    "birth_date": "1898-10-31",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "GK",
+    "career": [],
+    "initial_club": "",
+    "first_playing_year": 1921,
+    "year": 1921,
+    "latest_observed_year": 1923,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1921,
+        "to": 1923,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382458661",
+    "revision_id": 1382458661,
+    "source_sha256": "a3d1783f2c75988fed4e264eedad489bf6cbd89d1c6a2282470db73e3e5502b1",
+    "wikidata": "Q15710997",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382458661"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Pedro Casella",
+        "1898-10-31"
+      ]
+    ]
+  },
+  {
+    "name": "Pablo Dacal",
+    "aliases": [
+      "Pablo Dacal"
+    ],
+    "birth_date": "1886-06-30",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1911,
+        "club": "River Plate F.C.",
+        "club_wiki": "River Plate F.C.",
+        "source_years": "1908-1911"
+      },
+      {
+        "start": 1912,
+        "end": 1916,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1912-1916"
+      },
+      {
+        "start": 1917,
+        "end": 1918,
+        "club": "Montevideo Wanderers",
+        "club_wiki": "Montevideo Wanderers",
+        "source_years": "1917-1918"
+      },
+      {
+        "start": 1920,
+        "end": 1920,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1920"
+      }
+    ],
+    "initial_club": "River Plate F.C.",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1920,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1908,
+        "to": 1916,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1383967131",
+    "revision_id": 1383967131,
+    "source_sha256": "425154e61621e10cce0ef03120cfe30ae4f19d1f8784215e9a23323282693493",
+    "wikidata": "Q11802064",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1383967131"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Rodolfo Marán",
+    "aliases": [
+      "Rodolfo Marán",
+      "Rodolfo Marán Rosendo"
+    ],
+    "birth_date": "1897-05-24",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1917,
+        "end": 1926,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1917–1926"
+      }
+    ],
+    "initial_club": "Nacional",
+    "first_playing_year": 1916,
+    "year": 1916,
+    "latest_observed_year": 1926,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1916,
+        "to": 1923,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382463244",
+    "revision_id": 1382463244,
+    "source_sha256": "0515a2a8b78542e8ebf39b6d52df854606a608c85ca4a01659bda0d041d46370",
+    "wikidata": "Q3460854",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382463244"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Manuel Varela",
+    "aliases": [
+      "Manuel Varela"
+    ],
+    "birth_date": "1892-06-17",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DC/DR/DL",
+    "career": [],
+    "initial_club": "",
+    "first_playing_year": 1914,
+    "year": 1914,
+    "latest_observed_year": 1919,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1914,
+        "to": 1919,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382449785",
+    "revision_id": 1382449785,
+    "source_sha256": "fb71d6fff46c614c4db3d4b133798681eb3a00e1da5b4b263fd6c5324b9e7e53",
+    "wikidata": "Q11767199",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382449785"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Ramón Bucetta",
+    "aliases": [
+      "Ramón Bucetta"
+    ],
+    "birth_date": "1894-09-13",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DC/DR/DL",
+    "career": [],
+    "initial_club": "",
+    "first_playing_year": 1928,
+    "year": 1928,
+    "latest_observed_year": 1928,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1928,
+        "to": 1928,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382460821",
+    "revision_id": 1382460821,
+    "source_sha256": "0a1fa14ff27c8554ecf069c8fc4bcd1a17ada140b263e8b95c14c5577662348b",
+    "wikidata": "Q2947266",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382460821"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Pedro Olivieri",
+    "aliases": [
+      "Pedro Olivieri",
+      "Pedro Olivieri Casaretto"
+    ],
+    "birth_date": "1892-03-20",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1909,
+        "end": 1909,
+        "club": "Belgrano",
+        "club_wiki": "Club Atlético Belgrano",
+        "source_years": "1909"
+      },
+      {
+        "start": 1910,
+        "end": 1912,
+        "club": "Libertad",
+        "club_wiki": "Club Atlético Libertad (San Carlos)",
+        "source_years": "1910–1912"
+      },
+      {
+        "start": 1913,
+        "end": 1913,
+        "club": "River Plate",
+        "club_wiki": "Club Atlético River Plate",
+        "source_years": "1913"
+      },
+      {
+        "start": 1914,
+        "end": 1922,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "1914–1922"
+      }
+    ],
+    "initial_club": "Belgrano",
+    "first_playing_year": 1909,
+    "year": 1909,
+    "latest_observed_year": 1922,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1916,
+        "to": 1917,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382506273",
+    "revision_id": 1382506273,
+    "source_sha256": "363ee3fc2048085b540dc2716d688c91717d04e9b8869fd3f227c73381843ea9",
+    "wikidata": "Q11815391",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382506273"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Pedro Etchegoyen",
+    "aliases": [
+      "Pedro Domingo Etchegoyen Aramburu",
+      "Pedro Etchegoyen"
+    ],
+    "birth_date": "1894-05-21",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented_first_national_team",
+    "roles": "SC/AMC",
+    "career": [],
+    "initial_club": "Liverpool",
+    "first_playing_year": 1922,
+    "year": 1922,
+    "latest_observed_year": 1924,
+    "playing_end_year": 0,
+    "period_basis": "turns 12 by 1910; later documented career",
+    "observations": [
+      {
+        "from": 1922,
+        "to": 1924,
+        "kind": "national_team"
+      }
+    ],
+    "biography_source": "https://en.wikipedia.org/w/index.php?oldid=1382458678",
+    "revision_id": 1382458678,
+    "source_sha256": "e2afe23998cacae15b034c68dbd4aa219f5158d45c719993fcf98365e919bab2",
+    "wikidata": "Q3021906",
+    "language": "en",
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382458678"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Abdón Porte",
+    "aliases": [
+      "Abdón Porte",
+      "Abdón Porte Falco"
+    ],
+    "birth_date": "1892-11-17",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented Uruguayan football biography/selection",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1910,
+        "club": "Colón",
+        "club_wiki": "Colón Fútbol Club",
+        "source_years": "Colón (1910)"
+      },
+      {
+        "start": 1911,
+        "end": 1918,
+        "club": "Nacional",
+        "club_wiki": "Club Nacional de Football",
+        "source_years": "Nacional (1911-1918)"
+      }
+    ],
+    "initial_club": "Colón Fútbol Club",
+    "first_playing_year": 1910,
+    "year": 1910,
+    "latest_observed_year": 1918,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1910,
+        "to": 1910,
+        "kind": "documented_senior_debut"
+      }
+    ],
+    "biography_source": "https://es.wikipedia.org/w/index.php?oldid=174803205",
+    "revision_id": 174803205,
+    "source_sha256": "95d67ce69ede7aa741b77566950e315c0ddc49e8e63bb33e81bd8870f8b33312",
+    "wikidata": "Q317999",
+    "language": "es",
+    "sources": [
+      "https://es.wikipedia.org/w/index.php?oldid=174803205"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "John Harley",
+    "aliases": [
+      "John Harley"
+    ],
+    "birth_date": "1886-03-05",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented Uruguayan football biography/selection",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1906,
+        "end": 1906,
+        "club": "Ferro Carril Oeste",
+        "club_wiki": "Club Ferro Carril Oeste",
+        "precision": "documented debut only"
+      }
+    ],
+    "initial_club": "Ferro Carril Oeste",
+    "first_playing_year": 1906,
+    "year": 1906,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "from": 1906,
+        "to": 1906,
+        "kind": "documented_senior_debut"
+      }
+    ],
+    "biography_source": "https://es.wikipedia.org/w/index.php?oldid=174467240",
+    "revision_id": 174467240,
+    "source_sha256": "e7d8d145410004a2288ad7f75ff48695d3e4d1b3e11d49bf8ce91de7bcbc5394",
+    "wikidata": "Q786550",
+    "language": "es",
+    "sources": [
+      "https://es.wikipedia.org/w/index.php?oldid=174467240"
+    ],
+    "status": "new",
+    "existing_matches": []
+  },
+  {
+    "name": "Julio Bavastro",
+    "aliases": [
+      "Julio Bavastro"
+    ],
+    "birth_date": "1894-04-07",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "documented Uruguayan football biography/selection",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1913,
+        "club": "Milan",
+        "club_wiki": "Associazione Calcio Milan",
+        "source_years": "Milan (1910-1913)"
+      },
+      {
+        "start": 1913,
+        "end": 1916,
+        "club": "Inter",
+        "club_wiki": "Inter de Milán",
+        "source_years": "Inter (1913-1916)"
+      }
+    ],
+    "initial_club": "",
+    "first_playing_year": 1910,
+    "year": 1910,
+    "latest_observed_year": 1916,
+    "playing_end_year": 0,
+    "period_basis": "documented activity 1900-1910",
+    "observations": [],
+    "biography_source": "https://es.wikipedia.org/w/index.php?oldid=170890031",
+    "revision_id": 170890031,
+    "source_sha256": "a3e422b0f636f660e391cc465ab3e9fd41bad5e4b12389b4b92f0bee2c06a5b6",
+    "wikidata": "Q1031972",
+    "language": "es",
+    "sources": [
+      "https://es.wikipedia.org/w/index.php?oldid=170890031"
+    ],
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Julio Bavastro",
+        "1894-04-07"
+      ]
+    ]
+  }
+]

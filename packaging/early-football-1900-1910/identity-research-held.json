@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Juan Pena",
+    "reason": "PRIMARY_BIRTH_OR_HOMONYM_CONFLICT",
+    "sources": [
+      {
+        "birth_date": "1891-07-06",
+        "source": "https://atilio.uy/jugador:1397"
+      },
+      {
+        "birth_date": "1882-08-12",
+        "source": "https://www.auf.org.uy/juan-pena/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "Chiaffredo Mastrella": {
+    "birth_date": "1885-01-01",
+    "rank": "normal",
+    "claim": "Q2963216$30ece794-7939-4621-8cf1-d47011803a5f",
+    "entity_revision": null,
+    "source": "https://www.wikidata.org/wiki/Q2963216#P569",
+    "wikidata": "Q2963216"
+  },
+  "Mario Cagliani": {
+    "birth_date": "1889-03-11",
+    "rank": "normal",
+    "claim": "Q60841308$9902BFA4-59FB-4453-971D-B1E21D4D5DEE",
+    "entity_revision": null,
+    "source": "https://www.wikidata.org/wiki/Q60841308#P569",
+    "wikidata": "Q60841308"
+  }
+}

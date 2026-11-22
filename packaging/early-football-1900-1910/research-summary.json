@@ -1,0 +1,23 @@
+{
+  "new_players": 338,
+  "existing_profiles_enriched": 32,
+  "held_identity_groups": 1,
+  "new_by_nationality": {
+    "Italy": 191,
+    "Brazil": 1,
+    "Switzerland": 35,
+    "England": 11,
+    "Spain": 3,
+    "Uruguay": 85,
+    "Holland": 1,
+    "Germany": 4,
+    "Wales": 2,
+    "Scotland": 1,
+    "Belgium": 3,
+    "France": 1
+  },
+  "new_with_documented_activity_1900_1910": 316,
+  "new_additional_age12_eligible_by1910": 22,
+  "new_from_italian_research": 253,
+  "new_from_uruguayan_research": 86
+}
