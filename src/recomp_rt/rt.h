@@ -574,6 +574,7 @@ uint32_t rt_copa_next_year(uint32_t self, uint32_t year, uint32_t step);
 extern uint32_t rt_staff_reserve;
 /* Original spare staff/player rows plus the historical catalogue capacity. */
 int rt_historical_slot_unused(uint32_t staff);
+uint32_t rt_injury_staff_population(void);
 extern uint32_t rt_historical_spare;
 extern uint32_t rt_historical_kept;
 uint32_t rt_staff_reserve_size(void);

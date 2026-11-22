@@ -1,0 +1,24 @@
+{
+  "version": "2.23",
+  "base": "e2eba53",
+  "requirements": "Gold 2.22 plus Italy-Uruguay 1900-1910 data add-on",
+  "build": "MinGW Windows x64; Ninja exit 0; NSIS exit 0",
+  "game_validation": "Not executed; two focused native regressions passed",
+  "artifacts": {
+    "setup": {
+      "file": "Gold-Update-2.23-Ratings-Injuries-x64-Setup.exe",
+      "bytes": 8657768,
+      "sha256": "c68c4758bb9fb2dd66d00507e7e64f6425a2e1b2dc3ce40a3af810e5ed3d951c"
+    },
+    "game": {
+      "file": "cm0102_recomp.exe",
+      "bytes": 35416576,
+      "sha256": "1fe3b5726c8b9eaeaf171cde2f1bef3584f21894c7e0f549bcd59dbd55998462"
+    },
+    "preparer": {
+      "file": "add from downloaded database.exe",
+      "bytes": 567808,
+      "sha256": "bbb2a51a19a4e3f75427317c2f0ac66795e563f8166adc7d9569ca85739b7824"
+    }
+  }
+}

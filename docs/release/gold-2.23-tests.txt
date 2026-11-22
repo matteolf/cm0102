@@ -1,0 +1,23 @@
+Focused validation requested by user; no career simulation or broad test suite.
+
+PASS add-only catalogue sync regression:
+- published factory CA/PA/skills update for an exact unchanged baseline
+- changed local CA retained on later factory update
+- existing alias/deletion/club correction cases remain passing
+
+PASS historical injury population regression:
+- 12,000 allocated staff, 9,000 reserved, 1,000 future -> 2,000 counted
+- native mode retains all 12,000 and native sampling count/pointer unchanged
+- reaching visible age restores future players to the population
+
+PASS prepared-pack integrity:
+- valid CRC and unchanged length
+- exactly 338 player profiles changed
+- identities, names, dates, clubs, personality, retirement and row metadata preserved
+- all other 3,100 profiles unchanged
+
+Original instruction checked with objdump:
+0x62b873 f7 2d 64 23 ae 00: imul dword ptr [0xae2364]
+Generated shard contains rt_injury_staff_population at that instruction.
+
+Windows compilation and NSIS packaging are recorded in gold-2.23-artifacts.json.

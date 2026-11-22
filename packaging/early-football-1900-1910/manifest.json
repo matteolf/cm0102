@@ -1,12 +1,12 @@
 {
-  "generation": "7594ec22d21015f6",
+  "generation": "1c504f6ddf0bd6df",
   "new_players": 338,
   "preserved_players": 3100,
   "total_players": 3438,
   "new_historical_clubs": 61,
   "club_registry_entries": 725,
-  "players_sha256": "7594ec22d21015f69cc6c33d41d8a468ddd3b21815b0cba256739d5377b0b76b",
-  "catalog_sha256": "87fa9ac679f95378614d5dbc763129cf89d4a4d2c186fe7b8093b355286db91c",
+  "players_sha256": "1c504f6ddf0bd6dfd9d767518fa76a80ed26e17f746d295c97e6f96e4bf84b4e",
+  "catalog_sha256": "15920fe6a815f8468b479574daa08a3cd190b3e94b5f2d9f9cdd895672e51008",
   "careers_sha256": "e5d46876f95a33f3f0ee0e70a5a69ed1e4efcb38f39e81efffd70e8b1c9fdb56",
   "unresolved_initial_clubs": [
     "Herbert Kilpin",
@@ -24,5 +24,7 @@
     "Juan Sardeson"
   ],
   "errors_csv": "not generated or reopened",
-  "requires": "Gold 2.22; new game for new actors"
+  "requires": "Gold 2.23 plus the previously installed 1900-1910 data add-on",
+  "previous_generation": "7594ec22d21015f6",
+  "rating_policy": "historical-evidence-v1"
 }

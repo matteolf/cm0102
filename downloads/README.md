@@ -143,3 +143,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ### Dati Italia–Uruguay 1900–1910 per Gold 2.22
 
 `Gold-Data-2.22-Italy-Uruguay-1900-1910-x64-Setup.exe`: 338 nuovi giocatori, 61 squadre storiche aggiuntive, pacchetto cumulativo che conserva tutti i 3.100 profili già distribuiti. Richiede Gold 2.22 e una nuova partita. CSV errori invariato. Dettagli: `packaging/early-football-1900-1910/README.md`.
+
+### Gold 2.23 - Valutazioni storiche e infortuni
+
+`Gold-Update-2.23-Ratings-Injuries-x64-Setup.exe`: corregge le CA/PA uniformi dei 338 giocatori Italia-Uruguay e il budget degli infortuni gonfiato dalle righe riservate. Richiede Gold 2.22 e il precedente pacchetto storico. Iniziare una nuova partita per verificare le nuove valutazioni. Modifiche manuali protette; dettagli in `docs/release/gold-2.23.md`.
