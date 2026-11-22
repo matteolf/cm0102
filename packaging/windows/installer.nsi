@@ -68,11 +68,7 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "An unofficial fan project"
   !define MUI_UNICON "${ICON}"
 !endif
 !define MUI_ABORTWARNING
-; The game starts through explorer.exe, so that it runs as the logged-in user and not as the
-; elevated installer.
-!define MUI_FINISHPAGE_RUN ""
-!define MUI_FINISHPAGE_RUN_FUNCTION StartGame
-!define MUI_FINISHPAGE_RUN_TEXT "Start the game"
+!include "gold-finish.nsh"
 
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckFolder
 !insertmacro MUI_PAGE_DIRECTORY
@@ -100,9 +96,7 @@ Function .onInit
   ${EndIf}
 FunctionEnd
 
-Function StartGame
-  Exec '"$WINDIR\explorer.exe" "$INSTDIR\${PROGRAM}"'
-FunctionEnd
+
 
 ; A folder with a "game" folder and no program of ours holds somebody else's files.
 Function CheckFolder

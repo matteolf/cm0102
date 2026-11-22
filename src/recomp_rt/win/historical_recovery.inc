@@ -108,11 +108,33 @@ static int recovery_index_step(void)
  }
  return 0;
 }
+/* Impossible CA is a corrupt live value, not a lower editorial rating.
+ * A verified catalogue identity can recover the CA only: preserve PA, every
+ * relative skill, personality, contract, IDs and all valid developed values. */
+static uint32_t recovery_invalid_ability(uint32_t id)
+{
+ uint32_t base=rd32(g_mem,PLAYER),n=rd32(g_mem,PLAYER_N),staff=rd32(g_mem,STAFF);
+ if(id>=rd32(g_mem,STAFF_N))return 0;
+ uint32_t s=staff+id*110u,p=rd32(g_mem,s+0x61);
+ if(g_mem[s+0x5f]!=2||rd32(g_mem,s)!=id||p<base||(p-base)%70u||(p-base)/70u>=n||rd32(g_mem,p)!=(p-base)/70u)return 0;
+ int ca=(int16_t)rd16(g_mem,p+5);return ca<1||ca>200?p:0;
+}
+static int recovery_repair_ability(const uint8_t *r,uint32_t id)
+{
+ uint32_t p=recovery_invalid_ability(id);int ca=(int16_t)get16(r+357);
+ if(!p||ca<1||ca>200||alias_present(r)!=id+1)return 0;
+ uint32_t s=rd32(g_mem,STAFF)+id*110u,nation=rd32(g_mem,s+0x1a);char key[416];
+ normalize(key,(char*)r+300);
+ if(!nation||map_get(&nations,key)!=nation)return 0;
+ int before=(int16_t)rd16(g_mem,p+5);wr16(g_mem,p+5,ca);
+ fprintf(stderr,"recomp: invalid player ability recovered from verified catalogue identity: staff=%u CA=%d -> %d; remaining live attributes retained\n",id,before,ca);
+ return 1;
+}
 /* Repair only the specifically reported imported identity. An employed player
  * or a player with a recorded club career keeps that employment/history. */
 static int recovery_reported_needs_repair(const uint8_t *r,uint32_t id)
 {
- uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N);if(!gold_messi_record(r)||id>=sn)return 0;
+ uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N);if(recovery_invalid_ability(id))return 1;if(!gold_messi_record(r)||id>=sn)return 0;
  uint32_t s=staff+id*110,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8),p=rd32(g_mem,s+0x61),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N);
  if(g_mem[s+0x5f]!=2||rd32(g_mem,s)!=id||!string_at(a)||!string_at(b)||!gold_ascii_equal(win_str(b),"Messi")||(!gold_ascii_equal(win_str(a),"Leo")&&!gold_ascii_equal(win_str(a),"Lionel"))||p<players||(p-players)%70u||(p-players)/70u>=pn)return 0;
  if(strcmp(win_str(a),"Lionel"))return 1;
@@ -122,7 +144,8 @@ static int recovery_reported_needs_repair(const uint8_t *r,uint32_t id)
 }
 static int recovery_repair_reported(const uint8_t *r,uint32_t id,int year,int today)
 {
- if(!recovery_reported_needs_repair(r,id))return 0;
+ if(recovery_repair_ability(r,id))return 1;
+ if(!gold_messi_record(r)||!recovery_reported_needs_repair(r,id))return 0;
  uint32_t s=rd32(g_mem,STAFF)+id*110u,p=rd32(g_mem,s+0x61),pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);char key[416];
  normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
  unsigned born=rd16(g_mem,s+18),day=rd16(g_mem,s+16);int m,d;

@@ -35,7 +35,7 @@ def build(research,baselines,previous,world,registry,output):
         if any(n in existing and any(abs(int(d[:4])-born.year)<=3 for d in existing[n]) for n in aliases):stats['existing_or_birth_conflict']+=1;continue
         if any((n,p['birth_date']) in seen for n in aliases):stats['duplicate_alias']+=1;continue
         firstclub=min(p['career'],key=lambda c:c['start'])['club']
-        key=clubkey(firstclub);options=set().union(*(clubs.get(k,set()) for k in (key,CLUB_ALIASES.get(key,''))))
+        key=clubkey(firstclub);options=set().union(*(clubs.get(k,set()) for k in (key,CLUB_ALIASES.get(key,'')) if k))
         club=next(iter(options)) if len(options)==1 else None
         display=cp(p['name']);parts=display.split(' ',1);first,last=parts if len(parts)==2 else ('',display)
         ca=STAR_RATINGS.get(norm(display),min(166,126+min(24,(p.get('caps') or 0)//2)))

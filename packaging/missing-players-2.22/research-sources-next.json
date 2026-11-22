@@ -1,0 +1,9 @@
+{
+ "user_supplied": ["https://www.datinumeridelcalcio.it/a/calciatori/index.html", "https://www.tuttocalciatori.net/", "Barinedita: best players by birth year 1889–1989"],
+ "search_findings": [
+  {"url":"https://anaforas.fic.edu.uy/jspui/bitstream/123456789/37208/1/100_de_futbol_N1.pdf","scope":"Uruguay, nineteenth-century footballers; candidate discovery, not yet merged"},
+  {"url":"https://anaforas.fic.edu.uy/jspui/bitstream/123456789/37185/1/100_de_futbol_N17.pdf","scope":"South American championships and 1910 squads; candidate discovery, not yet merged"},
+  {"url":"https://github.com/openfootball/players","scope":"Open structured player data; coverage/identity checks required"}
+ ],
+ "policy":"A search snippet is not sufficient identity evidence. Check DOB, nationality and club before adding a missing identity. Gianpiero Combi is Italian. Do not assign nationality from claimed ancestry."
+}

@@ -1,0 +1,17 @@
+Test project /workspace/cm0102-intake-recovery/work/test
+    Start  91: early_football_add_only
+1/6 Test  #91: early_football_add_only ..........   Passed    0.03 sec
+    Start  92: import_identity_variants
+2/6 Test  #92: import_identity_variants .........   Passed    0.02 sec
+    Start  93: missing_player_recovery
+3/6 Test  #93: missing_player_recovery ..........   Passed    0.05 sec
+    Start 105: historical_career_ends
+4/6 Test #105: historical_career_ends ...........   Passed    0.01 sec
+    Start 106: ability_pool_growth
+5/6 Test #106: ability_pool_growth ..............   Passed    0.01 sec
+    Start 148: updates_screen
+6/6 Test #148: updates_screen ...................   Passed    0.01 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   0.13 sec

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Pierino Prati",
+    "birth_date": "1946-12-13",
+    "nation": "Italy",
+    "career": [
+      {
+        "start": 1979,
+        "end": 1981,
+        "source_years": "1979–1981",
+        "club": "Savona"
+      }
+    ],
+    "biography_source": "https://www.treccani.it/enciclopedia/pierino-prati_%28Enciclopedia-dello-Sport%29/"
+  },
+  {
+    "name": "Gianpiero Combi",
+    "aliases": [
+      "Gianpiero Combi",
+      "Giampiero Combi"
+    ],
+    "birth_date": "1902-11-20",
+    "nation": "Italy",
+    "roles": "GK",
+    "year": 1921,
+    "observed_club": "Juventus",
+    "caps": 47,
+    "biography_source": "https://www.juventus.com/it/news/articoli/a-111-anni-dalla-nascita-di-combi",
+    "source_title": "Juventus: A 111 anni dalla nascita di Combi",
+    "career": [
+      {
+        "start": 1921,
+        "end": 1934,
+        "source_years": "1921–1934",
+        "club": "Juventus"
+      }
+    ]
+  },
+  {
+    "name": "Américo Tesoriere",
+    "aliases": [
+      "Américo Tesoriere",
+      "Américo Miguel Tesoriere"
+    ],
+    "birth_date": "1899-03-18",
+    "nation": "Argentina",
+    "roles": "GK",
+    "year": 1917,
+    "observed_club": "Boca Juniors",
+    "caps": 0,
+    "biography_source": "https://historiadeboca.com.ar/jugadores/americo-miguel-tesoriere/7131/1905/2026/6/0/3/0/0.html",
+    "source_title": "Historia de Boca: Américo Miguel Tesoriere",
+    "career": [
+      {
+        "start": 1917,
+        "end": 1927,
+        "source_years": "1917–1927",
+        "club": "Boca Juniors"
+      }
+    ]
+  }
+]
