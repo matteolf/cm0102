@@ -1,0 +1,632 @@
+[
+  {
+    "name": "Cayetano Saporiti",
+    "url": "https://www.auf.org.uy/cayetano-saporiti/",
+    "role": "Golero",
+    "first_national": "15/08/1905",
+    "last_national": "29/05/1919",
+    "list_birth": "14/01/1887",
+    "birth_date": "1887-01-14"
+  },
+  {
+    "name": "José Piendibene",
+    "url": "https://www.auf.org.uy/jose-piendibene/",
+    "role": "Delantero",
+    "first_national": "10/10/1909",
+    "last_national": "22/01/1922",
+    "list_birth": "05/06/1890",
+    "birth_date": "1890-06-05"
+  },
+  {
+    "name": "José Benincasa",
+    "url": "https://www.auf.org.uy/jose-benincasa/",
+    "role": "Defensa",
+    "first_national": "12/06/1910",
+    "last_national": "22/01/1922",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Jorge Pacheco",
+    "url": "https://www.auf.org.uy/jorge-pacheco/",
+    "role": "Defensa",
+    "first_national": "15/08/1910",
+    "last_national": "14/10/1917",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Pablo Dacal",
+    "url": "https://www.auf.org.uy/pablo-dacal/",
+    "role": "Delantero",
+    "first_national": "15/08/1908",
+    "last_national": "15/08/1916",
+    "list_birth": "30/06/1886",
+    "birth_date": "1886-06-30"
+  },
+  {
+    "name": "Carlos Scarone",
+    "url": "https://www.auf.org.uy/carlos-scarone/",
+    "role": "Delantero",
+    "first_national": "15/08/1909",
+    "last_national": "17/12/1922",
+    "list_birth": "11/12/1890",
+    "birth_date": "1890-12-11"
+  },
+  {
+    "name": "John Harley",
+    "url": "https://www.auf.org.uy/john-harley/",
+    "role": "Mediocampista",
+    "first_national": "19/09/1909",
+    "last_national": "01/10/1916",
+    "list_birth": "05/03/1886",
+    "birth_date": "1886-03-05"
+  },
+  {
+    "name": "Martín Aphesteguy",
+    "url": "https://www.auf.org.uy/martin-aphesteguy/",
+    "role": "Defensa",
+    "first_national": "21/10/1906",
+    "last_national": "18/07/1915",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Vicente Módena",
+    "url": "https://www.auf.org.uy/vicente-modena/",
+    "role": "Delantero",
+    "first_national": "15/08/1908",
+    "last_national": "09/07/1913",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "José Brachi",
+    "url": "https://www.auf.org.uy/jose-brachi/",
+    "role": "Delantero",
+    "first_national": "13/09/1908",
+    "last_national": "18/07/1916",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Pedro Zuazú",
+    "url": "https://www.auf.org.uy/juan-zuazu/",
+    "role": "Mediocampista",
+    "first_national": "15/08/1907",
+    "last_national": "13/07/1913",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Juan Carlos Bertone",
+    "url": "https://www.auf.org.uy/juan-carlos-bertone/",
+    "role": "Defensa",
+    "first_national": "21/10/1906",
+    "last_national": "30/04/1911",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Juan Pena",
+    "url": "https://www.auf.org.uy/juan-pena/",
+    "role": "Delantero",
+    "first_national": "15/08/1905",
+    "last_national": "15/08/1910",
+    "list_birth": "12/08/1882",
+    "birth_date": "1882-08-12"
+  },
+  {
+    "name": "Felipe Canavessi",
+    "url": "https://www.auf.org.uy/felipe-canavessi/",
+    "role": "Delantero",
+    "first_national": "19/09/1909",
+    "last_national": "25/02/1912",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Pedro Zibechi",
+    "url": "https://www.auf.org.uy/pedro-zibechi/",
+    "role": "Delantero",
+    "first_national": "15/08/1906",
+    "last_national": "05/10/1913",
+    "list_birth": "09/09/1887",
+    "birth_date": "1887-09-09"
+  },
+  {
+    "name": "Santiago Demarchi",
+    "url": "https://www.auf.org.uy/santiago-demarchi/",
+    "role": "Golero",
+    "first_national": "15/08/1907",
+    "last_national": "01/10/1916",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Pedro Seoane",
+    "url": "https://www.auf.org.uy/pedro-seoane/",
+    "role": "Delantero",
+    "first_national": "13/11/1910",
+    "last_national": "09/07/1913",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Ceferino Camacho",
+    "url": "https://www.auf.org.uy/ceferino-camacho/",
+    "role": "Defensa",
+    "first_national": "15/08/1905",
+    "last_national": "04/10/1908",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Luis Carbone",
+    "url": "https://www.auf.org.uy/luis-carbone/",
+    "role": "Defensa",
+    "first_national": "20/07/1902",
+    "last_national": "04/10/1908",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Santiago Raymonda",
+    "url": "https://www.auf.org.uy/santiago-raymonda/",
+    "role": "Delantero",
+    "first_national": "19/09/1909",
+    "last_national": "25/02/1912",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Alberto Zumarán",
+    "url": "https://www.auf.org.uy/alberto-zumaran/",
+    "role": "Mediocampista",
+    "first_national": "21/10/1906",
+    "last_national": "15/08/1909",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Luis Quaglia",
+    "url": "https://www.auf.org.uy/luis-quaglia/",
+    "role": "Mediocampista",
+    "first_national": "13/11/1910",
+    "last_national": "01/12/1912",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Carlos Ronzoni",
+    "url": "https://www.auf.org.uy/carlos-ronzoni/",
+    "role": "Defensa",
+    "first_national": "15/08/1909",
+    "last_national": "08/10/1911",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Alberto Cantury",
+    "url": "https://www.auf.org.uy/alberto-cantury/",
+    "role": "Delantero",
+    "first_national": "06/10/1907",
+    "last_national": "04/10/1908",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Aníbal Zapicán Falco",
+    "url": "https://www.auf.org.uy/anibal-zapican-falco/",
+    "role": "Defensa",
+    "first_national": "04/10/1908",
+    "last_national": "10/10/1909",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Ernesto Boutón Reyes",
+    "url": "https://www.auf.org.uy/ernesto-bouton-reyes/",
+    "role": "Mediocampista",
+    "first_national": "20/07/1902",
+    "last_national": "15/08/1906",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Carlos Carve Urioste",
+    "url": "https://www.auf.org.uy/carlos-carve-urioste/",
+    "role": "Defensa",
+    "first_national": "20/07/1902",
+    "last_national": "15/08/1906",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Francisco Branda",
+    "url": "https://www.auf.org.uy/francisco-branda/",
+    "role": "Mediocampista",
+    "first_national": "21/10/1906",
+    "last_national": "06/10/1907",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Robert Buck",
+    "url": "https://www.auf.org.uy/robert-buck/",
+    "role": "Delantero",
+    "first_national": "19/09/1909",
+    "last_national": "12/06/1910",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Rafael De Miquelerena",
+    "url": "https://www.auf.org.uy/rafael-de-miquelerena/",
+    "role": "Delantero",
+    "first_national": "21/10/1906",
+    "last_national": "06/10/1907",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Marcos Frommel",
+    "url": "https://www.auf.org.uy/marcos-frommel/",
+    "role": "Defensa",
+    "first_national": "15/08/1907",
+    "last_national": "13/09/1908",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Félix Lourtet",
+    "url": "https://www.auf.org.uy/felix-lourtet/",
+    "role": "Mediocampista",
+    "first_national": "15/08/1906",
+    "last_national": "10/10/1909",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Carlos Marques Castro",
+    "url": "https://www.auf.org.uy/carlos-marques-castro/",
+    "role": "Defensa",
+    "first_national": "15/08/1908",
+    "last_national": "13/07/1913",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Aniceto Camacho",
+    "url": "https://www.auf.org.uy/aniceto-camacho/",
+    "role": "Delantero",
+    "first_national": "15/08/1905",
+    "last_national": "15/08/1907",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Alejandro Cordero",
+    "url": "https://www.auf.org.uy/alejandro-cordero/",
+    "role": "Delantero",
+    "first_national": "13/09/1903",
+    "last_national": "15/08/1906",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Cándido Hernández Bentancor",
+    "url": "https://www.auf.org.uy/candido-hernandez-bentancor/",
+    "role": "Delantero",
+    "first_national": "15/08/1905",
+    "last_national": "21/10/1906",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Miguel Ángel Cavallotti",
+    "url": "https://www.auf.org.uy/miguel-angel-cavallotti/",
+    "role": "Golero",
+    "first_national": "10/10/1909",
+    "last_national": "30/08/1914",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Bolívar Céspedes",
+    "url": "https://www.auf.org.uy/bolivar-cespedes/",
+    "role": "Delantero",
+    "first_national": "20/07/1902",
+    "last_national": "13/09/1903",
+    "list_birth": "10/12/1883",
+    "birth_date": "1883-12-10"
+  },
+  {
+    "name": "Carlos Céspedes",
+    "url": "https://www.auf.org.uy/carlos-cespedes/",
+    "role": "Delantero",
+    "first_national": "20/07/1902",
+    "last_national": "13/09/1903",
+    "list_birth": "31/12/1884",
+    "birth_date": "1884-12-31"
+  },
+  {
+    "name": "Federico Crocker",
+    "url": "https://www.auf.org.uy/federico-crocker/",
+    "role": "Defensa",
+    "first_national": "04/10/1908",
+    "last_national": "29/05/1910",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Leonardo Crossley",
+    "url": "https://www.auf.org.uy/leonardo-crossley/",
+    "role": "Golero",
+    "first_national": "27/11/1910",
+    "last_national": "30/04/1911",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Alberto García",
+    "url": "https://www.auf.org.uy/alberto-garcia/",
+    "role": "Defensa",
+    "first_national": "19/09/1909",
+    "last_national": "10/10/1909",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Miguel Nebel",
+    "url": "https://www.auf.org.uy/miguel-nebel/",
+    "role": "Mediocampista",
+    "first_national": "20/07/1902",
+    "last_national": "13/09/1903",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Luis Piñeyro Carve",
+    "url": "https://www.auf.org.uy/luis-pineyro-carve/",
+    "role": "Defensa",
+    "first_national": "21/10/1906",
+    "last_national": "06/10/1907",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Gonzalo Rincón",
+    "url": "https://www.auf.org.uy/gonzalo-rincon/",
+    "role": "Delantero",
+    "first_national": "20/07/1902",
+    "last_national": "13/09/1903",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Enrique Sardeson",
+    "url": "https://www.auf.org.uy/enrique-sardeson/",
+    "role": "Golero",
+    "first_national": "20/07/1902",
+    "last_national": "21/10/1906",
+    "list_birth": "22/02/1881",
+    "birth_date": "1881-02-22"
+  },
+  {
+    "name": "Germán Arímalo",
+    "url": "https://www.auf.org.uy/german-arimalo/",
+    "role": "Defensa",
+    "first_national": "20/07/1902",
+    "last_national": "20/07/1902",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Amílcar Céspedes",
+    "url": "https://www.auf.org.uy/amilcar-cespedes/",
+    "role": "Golero",
+    "first_national": "13/09/1903",
+    "last_national": "13/09/1903",
+    "list_birth": "15/05/1882",
+    "birth_date": "1882-05-15"
+  },
+  {
+    "name": "Carlos Cibils Juárez",
+    "url": "https://www.auf.org.uy/carlos-cibils-juarez/",
+    "role": "Defensa",
+    "first_national": "15/08/1906",
+    "last_national": "15/08/1906",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Eduardo De Castro",
+    "url": "https://www.auf.org.uy/eduardo-de-castro/",
+    "role": "Mediocampista",
+    "first_national": "13/09/1903",
+    "last_national": "13/09/1903",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Juan Fernández De La Sierra",
+    "url": "https://www.auf.org.uy/juan-fernandez-de-la-sierra/",
+    "role": "Defensa",
+    "first_national": "06/10/1907",
+    "last_national": "06/10/1907",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Eugenio Mañana",
+    "url": "https://www.auf.org.uy/eugenio-manana/",
+    "role": "Mediocampista",
+    "first_national": "15/08/1907",
+    "last_national": "15/08/1907",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Guillermo Manito",
+    "url": "https://www.auf.org.uy/guillermo-manito/",
+    "role": "Defensa",
+    "first_national": "13/09/1908",
+    "last_national": "13/09/1908",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Luis Panizzi",
+    "url": "https://www.auf.org.uy/luis-panizzi/",
+    "role": "Delantero",
+    "first_national": "06/10/1907",
+    "last_national": "06/10/1907",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Alberto Peixoto",
+    "url": "https://www.auf.org.uy/alberto-peixoto/",
+    "role": "Mediocampista",
+    "first_national": "20/07/1902",
+    "last_national": "20/07/1902",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Gilberto Peralta",
+    "url": "https://www.auf.org.uy/gilberto-peralta/",
+    "role": "Delantero",
+    "first_national": "21/10/1906",
+    "last_national": "21/10/1906",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Gaudencio Pigni",
+    "url": "https://www.auf.org.uy/gaudencio-pigni/",
+    "role": "Defensa",
+    "first_national": "13/09/1903",
+    "last_national": "13/09/1903",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Raúl Ribeiro",
+    "url": "https://www.auf.org.uy/raul-ribeiro/",
+    "role": "Mediocampista",
+    "first_national": "15/08/1908",
+    "last_national": "15/08/1908",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Oscar Sanz",
+    "url": "https://www.auf.org.uy/oscar-sanz/",
+    "role": "Mediocampista",
+    "first_national": "15/08/1910",
+    "last_national": "15/08/1910",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Juan Sardeson",
+    "url": "https://www.auf.org.uy/juan-sardeson/",
+    "role": "Delantero",
+    "first_national": "20/07/1902",
+    "last_national": "20/07/1902",
+    "list_birth": "16/10/1879",
+    "birth_date": "1879-10-16"
+  },
+  {
+    "name": "Carlos Cuadra",
+    "url": "https://www.auf.org.uy/carlos-cuadra/",
+    "role": "Delantero",
+    "first_national": "15/08/1905",
+    "last_national": "15/08/1905",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Arturo Rovegno",
+    "url": "https://www.auf.org.uy/arturo-rovegno/",
+    "role": "Defensa",
+    "first_national": "15/08/1905",
+    "last_national": "15/08/1905",
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Amílcar Acevedo",
+    "url": "https://www.auf.org.uy/amilcar-acevedo/",
+    "role": "Mediocampista",
+    "first_national": null,
+    "last_national": null,
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Narciso Cerato",
+    "url": "https://www.auf.org.uy/narciso-cerato/",
+    "role": "Defensa",
+    "first_national": null,
+    "last_national": null,
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "L. Costa",
+    "url": "https://www.auf.org.uy/l-costa/",
+    "role": "Delantero",
+    "first_national": null,
+    "last_national": null,
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Guillermo Davies",
+    "url": "https://www.auf.org.uy/guillermo-davies/",
+    "role": "Defensa",
+    "first_national": null,
+    "last_national": null,
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Walter Friedrich",
+    "url": "https://www.auf.org.uy/walter-friedrich/",
+    "role": "Delantero",
+    "first_national": null,
+    "last_national": null,
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Alberto Lindeblad",
+    "url": "https://www.auf.org.uy/alberto-lindeblad/",
+    "role": "Golero",
+    "first_national": null,
+    "last_national": null,
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "A. Parravicini",
+    "url": "https://www.auf.org.uy/a-parravicini/",
+    "role": "Mediocampista",
+    "first_national": null,
+    "last_national": null,
+    "list_birth": null,
+    "birth_date": null
+  },
+  {
+    "name": "Carlos Zanezzi",
+    "url": "https://www.auf.org.uy/carlos-zanezzi/",
+    "role": "Mediocampista",
+    "first_national": null,
+    "last_national": null,
+    "list_birth": null,
+    "birth_date": null
+  }
+]

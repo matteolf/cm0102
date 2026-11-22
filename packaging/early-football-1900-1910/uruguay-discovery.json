@@ -1,0 +1,2230 @@
+{
+  "query": "SELECT DISTINCT ?person ?birth ?article ?lang WHERE {\n ?person wdt:P27 wd:Q77; wdt:P569 ?birth; wdt:P106/wdt:P279* wd:Q937857.\n FILTER(?birth >= \"1850-01-01T00:00:00Z\"^^xsd:dateTime && ?birth < \"1899-01-01T00:00:00Z\"^^xsd:dateTime)\n ?article schema:about ?person; schema:inLanguage ?lang.\n FILTER(?lang IN (\"en\",\"es\"))\n} ORDER BY ?birth",
+  "results": {
+    "bindings": [
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q6167672"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1866-11-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/William_Leslie_Poole"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q6167672"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1866-11-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/William_Leslie_Poole"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2917649"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1870-07-17T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:H%C3%A9ctor_Rivadavia_G%C3%B3mez"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2917649"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1870-07-17T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Rivadavia_G%C3%B3mez"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2917649"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1870-07-17T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/H%C3%A9ctor_Rivadavia_G%C3%B3mez"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q38197600"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1871-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Carlos_Sturzenegger"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2917649"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1880-07-17T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:H%C3%A9ctor_Rivadavia_G%C3%B3mez"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2917649"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1880-07-17T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Rivadavia_G%C3%B3mez"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2917649"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1880-07-17T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/H%C3%A9ctor_Rivadavia_G%C3%B3mez"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q9015879"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1882-08-13T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Juan_Pena"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q9015879"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1882-08-13T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Juan_Pena_(futbolista_uruguayo)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q786550"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1886-05-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:John_Harley"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q786550"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1886-05-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/John_Harley_(footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q786550"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1886-05-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/John_Harley"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11802064"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1886-06-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Pablo_Dacal"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11802064"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1886-06-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Pablo_Dacal"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2634987"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1887-02-14T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Cayetano_Saporiti"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2634987"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1887-02-14T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Cayetano_Saporiti"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2634987"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1887-02-17T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Cayetano_Saporiti"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2634987"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1887-02-17T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Cayetano_Saporiti"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q109392941"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1887-06-14T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Edmundo_Novoa"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q4483455"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1888-08-21T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Ernesto_F%C3%ADgoli"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q4483455"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1888-08-21T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Ernesto_F%C3%ADgoli"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q4483455"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1888-08-21T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Ernesto_F%C3%ADgoli"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2601916"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1888-11-11T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Carlos_Scarone"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2601916"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1888-11-11T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Carlos_Scarone"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11780534"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1888-11-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Miguel_Benincasa"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11728765"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1889-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Juan_Delgado_(Uruguayan_footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11728765"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1889-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Juan_Delgado_(futbolista_uruguayo)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3736863"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1889-10-26T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jorge_Pacheco_(footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q923256"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1890-06-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Jos%C3%A9_Piendibene"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q923256"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1890-06-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_Piendibene"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q923256"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1890-06-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Jos%C3%A9_Piendibene"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q923256"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Jos%C3%A9_Piendibene"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q923256"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_Piendibene"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q923256"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Jos%C3%A9_Piendibene"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11728765"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-02-26T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Juan_Delgado_(Uruguayan_footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11728765"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-02-26T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Juan_Delgado_(futbolista_uruguayo)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3526224"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-06-16T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Jos%C3%A9_Benincasa"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3526224"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-06-16T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_Benincasa"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3526224"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-06-16T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Jos%C3%A9_Benincasa"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2570167"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-08-31T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Alfredo_Ghierra"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2570167"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-08-31T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Alfredo_Ghierra"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2570167"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1891-08-31T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Alfredo_Ghierra"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11767199"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Manuel_Varela_(footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11767199"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Manuel_Varela_(footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2094149"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-02-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Alfredo_Foglino"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2094149"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-02-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Alfredo_Foglino"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q25039558"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-02-15T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Pedro_Mazullo"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q25039558"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-02-15T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Pedro_Mazullo"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11815391"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-03-20T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Pedro_Olivieri"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11815391"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-03-20T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Pedro_Olivieri"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q10282960"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-09-11T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Flor%C3%AAncio_Ygartua"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3389162"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1892-12-26T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_Brachi"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q317999"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Abd%C3%B3n_Porte"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q317999"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Abd%C3%B3n_Porte"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q317999"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Abd%C3%B3n_Porte"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q9015708"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Juan_Legnazzi"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q732423"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-04-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/An%C3%ADbal_Tejada"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q664798"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-07-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Jos%C3%A9_Vanzzino"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q664798"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-07-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_Vanzzino"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q664798"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-07-05T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Jos%C3%A9_Vanzzino"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q251881"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-08-02T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:%C3%81ngel_Romano"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q251881"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-08-02T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/%C3%81ngel_Romano"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q251881"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1893-08-02T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/%C3%81ngel_Romano"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3389162"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-01-01T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_Brachi"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q1031972"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-04-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Julio_Bavastro"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3021906"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-05-21T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Pedro_Etchegoyen"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q919648"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-07-08T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Isabelino_Grad%C3%ADn"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q919648"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-07-08T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Isabelino_Grad%C3%ADn"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q919648"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-07-08T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Isabelino_Grad%C3%ADn"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q251881"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-08-02T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:%C3%81ngel_Romano"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q251881"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-08-02T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/%C3%81ngel_Romano"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q251881"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-08-02T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/%C3%81ngel_Romano"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2947266"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-09-13T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Ram%C3%B3n_Bucetta"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q9303938"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-12-31T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Ram%C3%B3n_Platero"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q9303938"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1894-12-31T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Ram%C3%B3n_Platero"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2300393"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1895-10-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Alfredo_Zibechi"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2300393"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1895-10-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Alfredo_Zibechi"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2300393"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1895-10-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Alfredo_Zibechi"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2706710"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-02-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Pascual_Somma"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2706710"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-02-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Pascual_Somma"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q1857321"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-02-16T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Roberto_Chery"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q1857321"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-02-16T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Roberto_Chery"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q1857321"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-02-16T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Roberto_Chery"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2603273"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-07-25T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_Naya"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2603273"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-07-25T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Jos%C3%A9_Naya"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2601004"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-12-15T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Jos%C3%A9_Vidal_(footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2601004"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-12-15T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_Vidal_(Uruguayan_footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2601004"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1896-12-15T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Jos%C3%A9_Vidal_(futbolista)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2297333"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-02-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Antonio_Campolo"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2297333"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-02-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Antonio_Campolo"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2297333"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-02-07T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Antonio_Campolo"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q9258826"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-04-08T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Felipe_Buffoni"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3460854"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-05-24T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Rodolfo_Mar%C3%A1n"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q919648"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-07-08T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Isabelino_Grad%C3%ADn"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q919648"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-07-08T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Isabelino_Grad%C3%ADn"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q919648"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-07-08T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Isabelino_Grad%C3%ADn"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3460857"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-11-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Jos%C3%A9_P%C3%A9rez_(Uruguayan_footballer)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3460857"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-11-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Jos%C3%A9_P%C3%A9rez_(futbolista_uruguayo)"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2500080"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-12-23T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Ren%C3%A9_Borjas"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2500080"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-12-23T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Ren%C3%A9_Borjas"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2500080"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1897-12-23T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Ren%C3%A9_Borjas"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q732440"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-03-22T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Domingo_Lombardi"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2603296"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-09-12T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Humberto_Tomassina"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2603296"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-09-12T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Humberto_Tomasina"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2603296"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-09-12T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Humberto_Tomassina"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2632596"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-10-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Antonio_Urdinar%C3%A1n"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2632596"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-10-30T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Antonio_Urdinar%C3%A1n"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q15710997"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-10-31T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Pedro_Casella"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q15710997"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-10-31T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Pedro_Casella"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q548629"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-11-20T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:Alberto_Horacio_Suppici"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q548629"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-11-20T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/Alberto_Suppici"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q548629"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-11-20T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/Alberto_Suppici"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q318172"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-11-26T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://commons.wikimedia.org/wiki/Category:H%C3%A9ctor_Scarone"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q318172"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-11-26T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Scarone"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "en"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q318172"
+        },
+        "birth": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1898-11-26T00:00:00Z"
+        },
+        "article": {
+          "type": "uri",
+          "value": "https://es.wikipedia.org/wiki/H%C3%A9ctor_Scarone"
+        },
+        "lang": {
+          "type": "literal",
+          "value": "es"
+        }
+      }
+    ]
+  }
+}

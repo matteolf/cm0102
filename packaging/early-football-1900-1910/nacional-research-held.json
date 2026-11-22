@@ -1,0 +1,527 @@
+[
+  {
+    "name": "Martín Lázaro",
+    "birth_date": "1892-12-27",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing izquierdo"
+  },
+  {
+    "name": "Alfredo Lista",
+    "birth_date": "1891-08-23",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing izquierdo"
+  },
+  {
+    "name": "Julio López",
+    "source": "https://atilio.uy/jugador:1038",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Helbert Luckey",
+    "source": "https://atilio.uy/jugador:1054",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "N. Fredman",
+    "source": "https://atilio.uy/jugador:10656",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Alejandro Nin Lavalleja",
+    "source": "https://atilio.uy/jugador:10658",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Guillermo Machado",
+    "source": "https://atilio.uy/jugador:1068",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Madalena",
+    "source": "https://atilio.uy/jugador:1074",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Pedro Seoane",
+    "source": "https://atilio.uy/jugador:10773",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Guillermo Manito",
+    "source": "https://atilio.uy/jugador:1092",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Valentín Manzini",
+    "source": "https://atilio.uy/jugador:1096",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Rodolfo Marán",
+    "birth_date": "1897-05-24",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing izquierdo"
+  },
+  {
+    "name": "Marcelo Mariño",
+    "birth_date": "1889-09-22",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Entreal izquierdo"
+  },
+  {
+    "name": "Oscar Martínez",
+    "source": "https://atilio.uy/jugador:1127",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Venancio Maumús",
+    "source": "https://atilio.uy/jugador:1146",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Pedro Masullo",
+    "birth_date": "1893-05-30",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing derecho"
+  },
+  {
+    "name": "Juan Montecoral",
+    "source": "https://atilio.uy/jugador:1204",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "C. Montero",
+    "source": "https://atilio.uy/jugador:1209",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Alberto Arrachaedra",
+    "source": "https://atilio.uy/jugador:122",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Andrés Moreau",
+    "source": "https://atilio.uy/jugador:1233",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Juan Munichelli",
+    "source": "https://atilio.uy/jugador:1251",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Ubalidino Nóblega",
+    "source": "https://atilio.uy/jugador:1283",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Alberto Nogara",
+    "source": "https://atilio.uy/jugador:1286",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Romeo Nucci",
+    "source": "https://atilio.uy/jugador:1290",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Numa Nuñez",
+    "birth_date": "1888-01-19",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing derecho"
+  },
+  {
+    "name": "Antonio Ascunzi",
+    "source": "https://atilio.uy/jugador:130",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Ramón Oromí",
+    "source": "https://atilio.uy/jugador:1332",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Darío Parra",
+    "source": "https://atilio.uy/jugador:1371",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Emilio Peppo",
+    "source": "https://atilio.uy/jugador:1402",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Alberto Pérez Frage",
+    "source": "https://atilio.uy/jugador:1433",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Ramón Pesquera",
+    "source": "https://atilio.uy/jugador:1458",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Eleutelio Pintos",
+    "source": "https://atilio.uy/jugador:1473",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Pedro Porro",
+    "source": "https://atilio.uy/jugador:1500",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Héctor Baltar",
+    "source": "https://atilio.uy/jugador:153",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Juan Carlos Risso",
+    "source": "https://atilio.uy/jugador:1570",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Ángel Romano",
+    "birth_date": "1893-08-02",
+    "reason": "EXISTING_IDENTITY_OR_BIRTH_CONFLICT"
+  },
+  {
+    "name": "Félix Rosati",
+    "source": "https://atilio.uy/jugador:1658",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "José Sánchez",
+    "source": "https://atilio.uy/jugador:1687",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Oscar Sanz",
+    "source": "https://atilio.uy/jugador:1701",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Martín Sartuntun",
+    "source": "https://atilio.uy/jugador:1709",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Francisco Scarmichia",
+    "source": "https://atilio.uy/jugador:1718",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "José María Seoane",
+    "birth_date": "1895-11-23",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing izquierdo"
+  },
+  {
+    "name": "Pascual Somma",
+    "birth_date": "1891-02-02",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing izquierdo"
+  },
+  {
+    "name": "Enrique Soreida",
+    "source": "https://atilio.uy/jugador:1775",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Ruperto Sosa",
+    "source": "https://atilio.uy/jugador:1790",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Gaspar Swinden",
+    "source": "https://atilio.uy/jugador:1811",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Charles Taylor",
+    "source": "https://atilio.uy/jugador:1825",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Eduardo Thumberg",
+    "source": "https://atilio.uy/jugador:1837",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Héctor Torresella",
+    "source": "https://atilio.uy/jugador:1849",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Eduardo Bastos",
+    "source": "https://atilio.uy/jugador:186",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "José Vanzino",
+    "birth_date": "1893-05-12",
+    "reason": "EXISTING_IDENTITY_OR_BIRTH_CONFLICT"
+  },
+  {
+    "name": "Francisco Varela",
+    "source": "https://atilio.uy/jugador:1885",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Manuel Varela",
+    "source": "https://atilio.uy/jugador:1887",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "José María Viamont",
+    "birth_date": "1892-06-06",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing derecho"
+  },
+  {
+    "name": "Edwin White",
+    "source": "https://atilio.uy/jugador:1960",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Charles Williams",
+    "source": "https://atilio.uy/jugador:1961",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Felipe Zaffaroni",
+    "source": "https://atilio.uy/jugador:1969",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Carlos Zanessi",
+    "source": "https://atilio.uy/jugador:1973",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Juan Zuazú",
+    "source": "https://atilio.uy/jugador:1984",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Eduardo Beheregaray",
+    "birth_date": "1895-05-25",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing derecho"
+  },
+  {
+    "name": "Alfonso Beiro",
+    "source": "https://atilio.uy/jugador:200",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Bautista Besuzzo",
+    "source": "https://atilio.uy/jugador:232",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Julio Boggiani",
+    "source": "https://atilio.uy/jugador:246",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "José Brachi",
+    "birth_date": "1888-01-20",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing derecho/izquierdo"
+  },
+  {
+    "name": "Julio Buschiazo",
+    "source": "https://atilio.uy/jugador:298",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Domingo Cabuto",
+    "source": "https://atilio.uy/jugador:318",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Juan Carlos Campisteguy",
+    "birth_date": "1891-05-15",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing izquierdo"
+  },
+  {
+    "name": "Alberto Canturi",
+    "source": "https://atilio.uy/jugador:355",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Rafael Casaravilla",
+    "source": "https://atilio.uy/jugador:398",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Antonio Castro",
+    "source": "https://atilio.uy/jugador:408",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Bolívar Céspedes",
+    "birth_date": "1883-12-10",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing derecho"
+  },
+  {
+    "name": "Arturo Corradi",
+    "source": "https://atilio.uy/jugador:474",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Manuel Allende",
+    "source": "https://atilio.uy/jugador:48",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Arturo Costa",
+    "source": "https://atilio.uy/jugador:485",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Bernardino Daglio",
+    "source": "https://atilio.uy/jugador:527",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Cayetano Daglio",
+    "source": "https://atilio.uy/jugador:528",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Eduardo De Castro",
+    "source": "https://atilio.uy/jugador:542",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Jorge De Valois",
+    "source": "https://atilio.uy/jugador:564",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Arturo De Vecchi",
+    "source": "https://atilio.uy/jugador:565",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Ramón Álvarez",
+    "source": "https://atilio.uy/jugador:60",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "John Diggs",
+    "source": "https://atilio.uy/jugador:600",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Rogelio Duarte",
+    "source": "https://atilio.uy/jugador:625",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "M. Estévez",
+    "source": "https://atilio.uy/jugador:654",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Manuel Ferreiro",
+    "source": "https://atilio.uy/jugador:707",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Alfredo Foglino",
+    "birth_date": "1891-02-01",
+    "reason": "EXISTING_IDENTITY_OR_BIRTH_CONFLICT"
+  },
+  {
+    "name": "Walter Friedrich",
+    "source": "https://atilio.uy/jugador:754",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Marcos Frommel",
+    "source": "https://atilio.uy/jugador:756",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Alberto García",
+    "source": "https://atilio.uy/jugador:779",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Garrastarazu",
+    "source": "https://atilio.uy/jugador:800",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Miguel Garré",
+    "source": "https://atilio.uy/jugador:801",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Valentín Gatti",
+    "source": "https://atilio.uy/jugador:806",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Oscar Ghio",
+    "source": "https://atilio.uy/jugador:819",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Jaime Gianetto",
+    "birth_date": "1880-07-07",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Wing derecho"
+  },
+  {
+    "name": "Santiago Gómez",
+    "source": "https://atilio.uy/jugador:844",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Camilo Aps",
+    "source": "https://atilio.uy/jugador:97",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Humberto Lago",
+    "source": "https://atilio.uy/jugador:977",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Carlos Lagusci",
+    "source": "https://atilio.uy/jugador:979",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Ángel Landoni",
+    "birth_date": "1890-10-02",
+    "reason": "COUNTRY_OR_PLAYING_POSITION_UNVERIFIED",
+    "country": "Uruguay",
+    "position": "Polifuncional"
+  },
+  {
+    "name": "Francisco Aramendi",
+    "source": "https://atilio.uy/jugador:99",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  }
+]

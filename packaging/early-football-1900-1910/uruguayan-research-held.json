@@ -1,0 +1,154 @@
+[
+  {
+    "name": "Humberto Tomasina",
+    "birth_date": "1898-09-12",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "José Vidal (Uruguayan footballer)",
+    "birth_date": "1896-12-15",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "Abdón Porte",
+    "language": "en",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "John Harley (footballer)",
+    "birth_date": "1886-03-05",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "Ernesto Fígoli",
+    "birth_date": "1888-08-21",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "Jorge Pacheco (footballer)",
+    "birth_date": "1889-10-26",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "Juan Carlos Bertone",
+    "language": "en",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Miguel Benincasa",
+    "birth_date": "1888-11-30",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "Ramón Platero",
+    "birth_date": "1894-12-23",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "José Vanzzino",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Juan Pena (futbolista uruguayo)",
+    "birth_date": "1885-08-13",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "Juan Legnazzi",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "René Borjas",
+    "birth_date": "1897-12-23",
+    "reason": "CAREER_YEARS_UNVERIFIED"
+  },
+  {
+    "name": "Alfredo Ghierra",
+    "birth_date": "1891-08-31",
+    "reason": "PLAYING_POSITION_UNVERIFIED"
+  },
+  {
+    "name": "José Vidal (futbolista)",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "José Naya",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Juan Delgado (futbolista uruguayo)",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Antonio Urdinarán",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Pablo Dacal",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "José Pérez (futbolista uruguayo)",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Felipe Buffoni",
+    "language": "es",
+    "reason": "COMPLETE_BIRTH_DATE_UNVERIFIED"
+  },
+  {
+    "name": "Alfredo Zibechi",
+    "reason": "BIRTH_DATE_SOURCE_CONFLICT",
+    "sources": [
+      {
+        "date": "1894-10-30",
+        "source": "https://en.wikipedia.org/w/index.php?oldid=1381537851"
+      },
+      {
+        "date": "1895-10-30",
+        "source": "https://es.wikipedia.org/w/index.php?oldid=170890422"
+      }
+    ]
+  },
+  {
+    "name": "Carlos Scarone",
+    "reason": "BIRTH_DATE_SOURCE_CONFLICT",
+    "sources": [
+      {
+        "date": "1888-11-10",
+        "source": "https://en.wikipedia.org/w/index.php?oldid=1382765794"
+      },
+      {
+        "date": "1888-11-11",
+        "source": "https://es.wikipedia.org/w/index.php?oldid=175906670"
+      }
+    ]
+  },
+  {
+    "name": "Ángel Romano",
+    "birth_date": "1893-08-02",
+    "reason": "EXISTING_IDENTITY_OR_BIRTH_CONFLICT"
+  },
+  {
+    "name": "Pascual Somma",
+    "reason": "BIRTH_DATE_SOURCE_CONFLICT",
+    "sources": [
+      {
+        "date": "1891-02-02",
+        "source": "https://en.wikipedia.org/w/index.php?oldid=1386401614"
+      },
+      {
+        "date": "1896-02-07",
+        "source": "https://es.wikipedia.org/w/index.php?oldid=161254067"
+      }
+    ]
+  }
+]

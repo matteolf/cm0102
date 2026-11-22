@@ -139,3 +139,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ## Aggiornamento 2.12 — Descrizione ruoli originale
 
 [Scarica il setup 2.12](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.12/downloads/Gold-Update-2.12-Role-Description-x64-Setup.exe). Richiede **2.11**. Ripristina i nomi estesi originali nel profilo dopo le modifiche dei ruoli, senza mostrare ruoli aggiuntivi. Conserva le esclusioni salvate. [Istruzioni](../docs/release/gold-2.12.md).
+
+### Dati Italia–Uruguay 1900–1910 per Gold 2.22
+
+`Gold-Data-2.22-Italy-Uruguay-1900-1910-x64-Setup.exe`: 338 nuovi giocatori, 61 squadre storiche aggiuntive, pacchetto cumulativo che conserva tutti i 3.100 profili già distribuiti. Richiede Gold 2.22 e una nuova partita. CSV errori invariato. Dettagli: `packaging/early-football-1900-1910/README.md`.

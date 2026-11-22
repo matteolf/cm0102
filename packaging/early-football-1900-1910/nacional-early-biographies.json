@@ -1,0 +1,2921 @@
+[
+  {
+    "first_name": "Germán",
+    "surname": "Arímalo",
+    "name": "Germán Arímalo",
+    "aliases": [
+      "Germán Arímalo",
+      "Germán Francisco Ignacio Vicente Arímalo Elorriaga"
+    ],
+    "birth_date": "1883-07-19",
+    "birth_source": "https://atilio.uy/jugador:115",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1904,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1904"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1904,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:115",
+    "source_sha256": "fa513991a28f8e76e4bfc3f9bc2fcff256eda040a910f4f57960f18604a4f533",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1904,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:115"
+      }
+    ]
+  },
+  {
+    "first_name": "Emilio",
+    "surname": "Mongay",
+    "name": "Emilio Mongay",
+    "aliases": [
+      "Emilio Mongay",
+      "Emilio Mongay Brisson"
+    ],
+    "birth_date": "1883-04-19",
+    "birth_source": "https://atilio.uy/jugador:1198",
+    "nation": "Spain",
+    "nationality": "Spain",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1904,
+        "end": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1904-1906"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1904,
+    "year": 1904,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1198",
+    "source_sha256": "6cf56b447f80b6640ee9503daa2fe0b44d5bcd41eab870decc6e0addd39732ad",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1904,
+        "end_year": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1198"
+      }
+    ]
+  },
+  {
+    "first_name": "Julio",
+    "surname": "Montecoral",
+    "name": "Julio Montecoral",
+    "aliases": [
+      "Julio Montecoral",
+      "Julio Sinforoso Montecoral Zipitria"
+    ],
+    "birth_date": "1886-07-18",
+    "birth_source": "https://atilio.uy/jugador:1205",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1905,
+        "end": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1905-1907"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1905,
+    "year": 1905,
+    "latest_observed_year": 1907,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1205",
+    "source_sha256": "8c44f1f6bfa4510ce8e4db7a19e654c980cdc6e8a5dbed5269dfc9be382edb2b",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1905,
+        "end_year": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1205"
+      }
+    ]
+  },
+  {
+    "first_name": "Ángel",
+    "surname": "Muñoz",
+    "name": "Ángel Muñoz",
+    "aliases": [
+      "Ángel Muñoz",
+      "Ángel Muñoz Gómez"
+    ],
+    "birth_date": "1885-01-19",
+    "birth_source": "https://atilio.uy/jugador:1257",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1903,
+        "end": 1905,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1903/1905"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1903,
+    "year": 1903,
+    "latest_observed_year": 1905,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1257",
+    "source_sha256": "5c8c65c82f6a1f74191cd7272ed0e6aa817200025a4fd0ff1e323b16bb2c7e8e",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1903,
+        "end_year": 1905,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1257"
+      }
+    ]
+  },
+  {
+    "first_name": "Miguel",
+    "surname": "Nebel",
+    "name": "Miguel Nebel",
+    "aliases": [
+      "Enrique Leoncio Miguel Nebel Álvarez",
+      "Miguel Nebel"
+    ],
+    "birth_date": "1881-09-17",
+    "birth_source": "https://atilio.uy/jugador:1271",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1900,
+        "end": 1905,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1900-1903/1905"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1900,
+    "year": 1900,
+    "latest_observed_year": 1905,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1271",
+    "source_sha256": "5a327a140eef742dd081178c0fd6261029073d8b37d73e69aa6cefd4697552c8",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1900,
+        "end_year": 1905,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1271"
+      }
+    ]
+  },
+  {
+    "first_name": "Pedro",
+    "surname": "Olivieri",
+    "name": "Pedro Olivieri",
+    "aliases": [
+      "Pedro Olivieri",
+      "Pedro Olivieri Casaretto"
+    ],
+    "birth_date": "1892-03-20",
+    "birth_source": "https://atilio.uy/jugador:1324",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1914,
+        "end": 1922,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1914-1922"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1914,
+    "year": 1914,
+    "latest_observed_year": 1922,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1324",
+    "source_sha256": "481f47684be962b335ca1b8fade5bf41b9b624299435c549504632e7102e9b22",
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Pedro Olivieri",
+        "1892-03-20"
+      ]
+    ],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1914,
+        "end_year": 1922,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1324"
+      }
+    ]
+  },
+  {
+    "first_name": "Mario",
+    "surname": "Ortiz Garzón",
+    "name": "Mario Ortiz Garzón",
+    "aliases": [
+      "Mario Fausto Ortiz Garzón",
+      "Mario Ortiz Garzón"
+    ],
+    "birth_date": "1878-11-27",
+    "birth_source": "https://atilio.uy/jugador:1335",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1900,
+        "end": 1903,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1900-1903"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1900,
+    "year": 1900,
+    "latest_observed_year": 1903,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1335",
+    "source_sha256": "8fc06e3ad8815938b8731f320550efca3e36309731a70b20497b3df23b8500cd",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1900,
+        "end_year": 1903,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1335"
+      }
+    ]
+  },
+  {
+    "first_name": "Arturo",
+    "surname": "Otero",
+    "name": "Arturo Otero",
+    "aliases": [
+      "Arturo Otero",
+      "Arturo Washington Otero Pérez"
+    ],
+    "birth_date": "1884-04-02",
+    "birth_source": "https://atilio.uy/jugador:1343",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1900,
+        "end": 1901,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1900-1901"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1900,
+    "year": 1900,
+    "latest_observed_year": 1901,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1343",
+    "source_sha256": "337e78514568ba7ae3899d571bfd91e7553f648bee0b0c3bb5b0981af6f2501c",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1900,
+        "end_year": 1901,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1343"
+      }
+    ]
+  },
+  {
+    "first_name": "Jorge",
+    "surname": "Pacheco",
+    "name": "Jorge Pacheco",
+    "aliases": [
+      "Jorge Germán Pacheco",
+      "Jorge Pacheco"
+    ],
+    "birth_date": "1890-10-27",
+    "birth_source": "https://atilio.uy/jugador:1351",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1908-1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1351",
+    "source_sha256": "2fb034fe2d6c324655f270e8fb4d4024757bdd225a08a27f2b12ca71bed9c0a7",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1908,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1351"
+      }
+    ]
+  },
+  {
+    "first_name": "Nicolás",
+    "surname": "Papariello",
+    "name": "Nicolás Papariello",
+    "aliases": [
+      "Nicolás Alberto Papariello Pugliese",
+      "Nicolás Papariello"
+    ],
+    "birth_date": "1895-01-12",
+    "birth_source": "https://atilio.uy/jugador:1362",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1914,
+        "end": 1922,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1914/1920/1922"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1914,
+    "year": 1914,
+    "latest_observed_year": 1922,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1362",
+    "source_sha256": "ab421a38f89eede60fe7de1d1e526f43eb840a04fff1faf71a6e2a8974b38908",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1914,
+        "end_year": 1922,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1362"
+      }
+    ]
+  },
+  {
+    "first_name": "Alejo",
+    "surname": "Pascual",
+    "name": "Alejo Pascual",
+    "aliases": [
+      "Alejo Pascual",
+      "Alejo Pascual Vidal"
+    ],
+    "birth_date": "1889-04-16",
+    "birth_source": "https://atilio.uy/jugador:1373",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1909,
+        "end": 1911,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1909-1911"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1909,
+    "year": 1909,
+    "latest_observed_year": 1911,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1373",
+    "source_sha256": "80a155a6cdce56609399e1b3446dc75565bdb2399e7c59a07e27a80b90d5854c",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1909,
+        "end_year": 1911,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1373"
+      }
+    ]
+  },
+  {
+    "first_name": "Orlando",
+    "surname": "Pedragosa Sierra",
+    "name": "Orlando Pedragosa Sierra",
+    "aliases": [
+      "Orlando Pedragosa Sierra"
+    ],
+    "birth_date": "1885-10-31",
+    "birth_source": "https://atilio.uy/jugador:1387",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1904,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1904-1905/1908/1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1904,
+    "year": 1904,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1387",
+    "source_sha256": "0959f7281f3ebcb35e5453fd8bb55bd93f3dc8123910c2829f8a22f4846fe992",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1904,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1387"
+      }
+    ]
+  },
+  {
+    "first_name": "Juan",
+    "surname": "Pena",
+    "name": "Juan Pena",
+    "aliases": [
+      "Juan Pena",
+      "Juan Pena Marta"
+    ],
+    "birth_date": "1891-07-06",
+    "birth_source": "https://atilio.uy/jugador:1397",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1907/1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1907,
+    "year": 1907,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1397",
+    "source_sha256": "b4458eff89baf06864002c456a1ac8008448120eecbacef299e0be9197253c8b",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1907,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1397"
+      }
+    ]
+  },
+  {
+    "first_name": "Gaudencio",
+    "surname": "Pigni",
+    "name": "Gaudencio Pigni",
+    "aliases": [
+      "Carlos Gaudencio Pigni Soracco",
+      "Gaudencio Pigni"
+    ],
+    "birth_date": "1886-04-06",
+    "birth_source": "https://atilio.uy/jugador:1465",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1902,
+        "end": 1904,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1902-1904"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1902,
+    "year": 1902,
+    "latest_observed_year": 1904,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1465",
+    "source_sha256": "b54ed106f1abf687316b2f68ae76e8fcddf61e2cc0486ad23137f2214929771d",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1902,
+        "end_year": 1904,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1465"
+      }
+    ]
+  },
+  {
+    "first_name": "Jorge",
+    "surname": "Ballesteros",
+    "name": "Jorge Ballesteros",
+    "aliases": [
+      "Jorge Alberto Ballesteros Roldán",
+      "Jorge Ballesteros"
+    ],
+    "birth_date": "1880-08-16",
+    "birth_source": "https://atilio.uy/jugador:148",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1902,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1902"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1902,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:148",
+    "source_sha256": "9caa773b193f557faec7e54c11c6d56414374930e3896774a1b56369db44d012",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1902,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:148"
+      }
+    ]
+  },
+  {
+    "first_name": "Abdón",
+    "surname": "Porte",
+    "name": "Abdón Porte",
+    "aliases": [
+      "Abdón Porte",
+      "Abdón Porte Falco"
+    ],
+    "birth_date": "1892-11-17",
+    "birth_source": "https://atilio.uy/jugador:1503",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1918,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1911-1918"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1911,
+    "year": 1911,
+    "latest_observed_year": 1918,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1503",
+    "source_sha256": "c65178a3148da6517dd6c98691d7c1bd2f000e88b4b66915f91fec951d1c5141",
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Abdón Porte",
+        "1892-11-17"
+      ]
+    ],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1911,
+        "end_year": 1918,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1503"
+      }
+    ]
+  },
+  {
+    "first_name": "Domingo",
+    "surname": "Prat",
+    "name": "Domingo Prat",
+    "aliases": [
+      "Domingo Prat",
+      "Domingo Prat Bessonat"
+    ],
+    "birth_date": "1882-09-27",
+    "birth_source": "https://atilio.uy/jugador:1507",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1901,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1901"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1901,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1507",
+    "source_sha256": "c52f6b1021afeba01ac1121397533c11d42be38ae30922da1c0feee3c3684673",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1901,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1507"
+      }
+    ]
+  },
+  {
+    "first_name": "Sebastián",
+    "surname": "Puppo",
+    "name": "Sebastián Puppo",
+    "aliases": [
+      "Sebastián L. Puppo Demichelli",
+      "Sebastián Puppo"
+    ],
+    "birth_date": "1879-07-23",
+    "birth_source": "https://atilio.uy/jugador:1518",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1900,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1900"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1900,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1518",
+    "source_sha256": "ad18dc40064b2ec96f259c4392182173f51b514a10fca8f1843acff4948cf050",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1900,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1518"
+      }
+    ]
+  },
+  {
+    "first_name": "Gonzalo",
+    "surname": "Rincón",
+    "name": "Gonzalo Rincón",
+    "aliases": [
+      "Gonzalo Baldomiro Rincón Taladriz",
+      "Gonzalo Rincón"
+    ],
+    "birth_date": "1885-05-14",
+    "birth_source": "https://atilio.uy/jugador:1567",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1901,
+        "end": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1901-1903/1905-1906"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1901,
+    "year": 1901,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1567",
+    "source_sha256": "0df68e88c9d4c3aca18fae5ab3a48c626be5f006a01662dfc24c6bf84be5b7fa",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1901,
+        "end_year": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1567"
+      }
+    ]
+  },
+  {
+    "first_name": "Nicanor",
+    "surname": "Rodríguez",
+    "name": "Nicanor Rodríguez",
+    "aliases": [
+      "Felipe Nicanor Rodríguez López",
+      "Nicanor Rodríguez"
+    ],
+    "birth_date": "1892-07-30",
+    "birth_source": "https://atilio.uy/jugador:1622",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1918,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1911/1915-1918"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1911,
+    "year": 1911,
+    "latest_observed_year": 1918,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1622",
+    "source_sha256": "a1a03fde39de6d378d69c6c5ff057d3d8ae9e2fce3a95daaa2bad752db9ada2e",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1911,
+        "end_year": 1918,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1622"
+      }
+    ]
+  },
+  {
+    "first_name": "Melitón",
+    "surname": "Romero",
+    "name": "Melitón Romero",
+    "aliases": [
+      "Melitón Ignacio Romero Echevarría",
+      "Melitón Romero"
+    ],
+    "birth_date": "1879-07-31",
+    "birth_source": "https://atilio.uy/jugador:1647",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1900,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1900"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1900,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1647",
+    "source_sha256": "f397a80db9b92912d35e8ece340fa7d98adbf272cb2763cceea131e4fcd5d0d6",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1900,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1647"
+      }
+    ]
+  },
+  {
+    "first_name": "Aníbal",
+    "surname": "Rovegno",
+    "name": "Aníbal Rovegno",
+    "aliases": [
+      "Aníbal Antonio Rovegno Masone",
+      "Aníbal Rovegno"
+    ],
+    "birth_date": "1883-06-20",
+    "birth_source": "https://atilio.uy/jugador:1662",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1904,
+        "end": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1904-1906"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1904,
+    "year": 1904,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1662",
+    "source_sha256": "7c2ec1e7282c3e16986b71e3e8e57a122cdc3cc9ad6070b8a3bfc72ac7a17997",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1904,
+        "end_year": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1662"
+      }
+    ]
+  },
+  {
+    "first_name": "Arturo",
+    "surname": "Rovegno",
+    "name": "Arturo Rovegno",
+    "aliases": [
+      "Arturo Rovegno",
+      "Arturo Rovegno Masone"
+    ],
+    "birth_date": "1885-07-14",
+    "birth_source": "https://atilio.uy/jugador:1663",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1904,
+        "end": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1904-1906"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1904,
+    "year": 1904,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1663",
+    "source_sha256": "79cb2dfb9d554f06a76e92ce8939ba4db0c2cb8d35f5bc8d65cdd6ba88aac412",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1904,
+        "end_year": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1663"
+      }
+    ]
+  },
+  {
+    "first_name": "Arturo",
+    "surname": "Barlocco",
+    "name": "Arturo Barlocco",
+    "aliases": [
+      "Arturo Barlocco"
+    ],
+    "birth_date": "1891-08-12",
+    "birth_source": "https://atilio.uy/jugador:168",
+    "nation": "Italy",
+    "nationality": "Italy",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1913,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1908-1911/1913"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1913,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:168",
+    "source_sha256": "52b46f012290fd7fa7575939156826a0b05b322859669fd79ab4525e01e4852f",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1908,
+        "end_year": 1913,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:168"
+      }
+    ]
+  },
+  {
+    "first_name": "Emilio",
+    "surname": "Saú",
+    "name": "Emilio Saú",
+    "aliases": [
+      "Emilio Saú",
+      "Emilio Saú Ricart"
+    ],
+    "birth_date": "1890-01-31",
+    "birth_source": "https://atilio.uy/jugador:1711",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1912,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1910-1912"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1910,
+    "year": 1910,
+    "latest_observed_year": 1912,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1711",
+    "source_sha256": "31ebc5ab1470d0cfde2caa724e4f2e6872de13e490a4401d789e3e276038b3a1",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1910,
+        "end_year": 1912,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1711"
+      }
+    ]
+  },
+  {
+    "first_name": "Carlos",
+    "surname": "Scarone",
+    "name": "Carlos Scarone",
+    "aliases": [
+      "Carlos Adán Scarone Berreta",
+      "Carlos Scarone"
+    ],
+    "birth_date": "1890-12-11",
+    "birth_source": "https://atilio.uy/jugador:1719",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1914,
+        "end": 1926,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1914-1926"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1914,
+    "year": 1914,
+    "latest_observed_year": 1926,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1719",
+    "source_sha256": "7c62bf44ea15fb25288442ca0d6fd4c2c3e0755b0a6d096a1a96e3a57ff8ba2d",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1914,
+        "end_year": 1926,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1719"
+      }
+    ]
+  },
+  {
+    "first_name": "Buenaventura",
+    "surname": "Silva Ferrer",
+    "name": "Buenaventura Silva Ferrer",
+    "aliases": [
+      "Buenaventura Francisco Pantaleón Silva Ferrer",
+      "Buenaventura Silva Ferrer"
+    ],
+    "birth_date": "1885-07-27",
+    "birth_source": "https://atilio.uy/jugador:1743",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1906,
+        "end": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1906-1908"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1906,
+    "year": 1906,
+    "latest_observed_year": 1908,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1743",
+    "source_sha256": "195be70f84701000e9fa0879258987cb58426a7e7872a01c191c5596eda71e14",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1906,
+        "end_year": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1743"
+      }
+    ]
+  },
+  {
+    "first_name": "Horacio",
+    "surname": "Torres",
+    "name": "Horacio Torres",
+    "aliases": [
+      "Horacio Torres"
+    ],
+    "birth_date": "1886-01-08",
+    "birth_source": "https://atilio.uy/jugador:1847",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1913,
+        "end": 1914,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1913-1914"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1913,
+    "year": 1913,
+    "latest_observed_year": 1914,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1847",
+    "source_sha256": "b3b0193da576cc772119becdd6640a4d4ca5dffd7601fccd89040cab0596d2f0",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1913,
+        "end_year": 1914,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1847"
+      }
+    ]
+  },
+  {
+    "first_name": "José Pedro",
+    "surname": "Urrestarazú",
+    "name": "José Pedro Urrestarazú",
+    "aliases": [
+      "José Pedro Urrestarazú",
+      "José Pedro Urrestarazú Goicochea"
+    ],
+    "birth_date": "1889-05-02",
+    "birth_source": "https://atilio.uy/jugador:1866",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1907-1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1907,
+    "year": 1907,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1866",
+    "source_sha256": "8d43a83a324783e4a356a49750cd8451c26ab2ae1aefe5e77963bf584019673f",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1907,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1866"
+      }
+    ]
+  },
+  {
+    "first_name": "Juan Carlos",
+    "surname": "Vallarino",
+    "name": "Juan Carlos Vallarino",
+    "aliases": [
+      "Juan Carlos Vallarino",
+      "Juan Carlos Vallarino Pastorino"
+    ],
+    "birth_date": "1884-07-20",
+    "birth_source": "https://atilio.uy/jugador:1877",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1900,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1900"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1900,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1877",
+    "source_sha256": "6b94fec9f054fd0900fa8d326e7e61bfcd88a08f022017381bacab63e1e4eff7",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1900,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1877"
+      }
+    ]
+  },
+  {
+    "first_name": "Ricardo",
+    "surname": "Vallarino",
+    "name": "Ricardo Vallarino",
+    "aliases": [
+      "Ricardo Vallarino",
+      "Ricardo Vallarino Gambetta"
+    ],
+    "birth_date": "1893-04-03",
+    "birth_source": "https://atilio.uy/jugador:1879",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1917,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1911-1915/1917"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1911,
+    "year": 1911,
+    "latest_observed_year": 1917,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1879",
+    "source_sha256": "9f70c03847fec7cd6fe2835d8487a756f5e3fd3bddd797b112ad1c7a99e54ddd",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1911,
+        "end_year": 1917,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1879"
+      }
+    ]
+  },
+  {
+    "first_name": "Luis",
+    "surname": "Zerbino",
+    "name": "Luis Zerbino",
+    "aliases": [
+      "Luis Saturno Zerbino Stagnero",
+      "Luis Zerbino"
+    ],
+    "birth_date": "1889-11-29",
+    "birth_source": "https://atilio.uy/jugador:1978",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1908/1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1978",
+    "source_sha256": "96c1b8226208d7e89ca125bf27f3a741141cab6f18419b54bf4392bfe91e4912",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1908,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1978"
+      }
+    ]
+  },
+  {
+    "first_name": "José Pedro",
+    "surname": "Zuazú",
+    "name": "José Pedro Zuazú",
+    "aliases": [
+      "José Pedro Zuazú",
+      "José Pedro Zuazú Olaizola"
+    ],
+    "birth_date": "1885-05-02",
+    "birth_source": "https://atilio.uy/jugador:1985",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1906,
+        "end": 1911,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1906-1911"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1906,
+    "year": 1906,
+    "latest_observed_year": 1911,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:1985",
+    "source_sha256": "beb3037f52f0f8c8b6bed1972b2bcf5abac94f7268ddeaa4f8679d07d3583e47",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1906,
+        "end_year": 1911,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:1985"
+      }
+    ]
+  },
+  {
+    "first_name": "José",
+    "surname": "Benincasa",
+    "name": "José Benincasa",
+    "aliases": [
+      "José Benincasa",
+      "José Benincasa Aseretta"
+    ],
+    "birth_date": "1891-06-16",
+    "birth_source": "https://atilio.uy/jugador:208",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1914,
+        "end": 1916,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1914/1916"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1914,
+    "year": 1914,
+    "latest_observed_year": 1916,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:208",
+    "source_sha256": "f0e2b2268fd4a3d556a0818e31839ee1d838101d9b6a95a74f935b1903d1277b",
+    "status": "existing",
+    "existing_matches": [
+      [
+        "José Benincasa",
+        "1891-06-16"
+      ]
+    ],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1914,
+        "end_year": 1916,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:208"
+      }
+    ]
+  },
+  {
+    "first_name": "Julián",
+    "surname": "Bértola",
+    "name": "Julián Bértola",
+    "aliases": [
+      "Julián Bértola",
+      "Julián Bértola Alareo"
+    ],
+    "birth_date": "1895-02-25",
+    "birth_source": "https://atilio.uy/jugador:227",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1913,
+        "end": 1921,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1913-1914/1916-1919/1921"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1913,
+    "year": 1913,
+    "latest_observed_year": 1921,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:227",
+    "source_sha256": "6a0e329293e501d9af670fe8147996cecb1dc698cf61696f13834304958b2297",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1913,
+        "end_year": 1921,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:227"
+      }
+    ]
+  },
+  {
+    "first_name": "Atilio",
+    "surname": "Bianchi",
+    "name": "Atilio Bianchi",
+    "aliases": [
+      "Atilio Bianchi",
+      "Atilio Gerónimo Bianchi Steneri"
+    ],
+    "birth_date": "1880-01-02",
+    "birth_source": "https://atilio.uy/jugador:233",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1904,
+        "end": 1905,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1904-1905"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1904,
+    "year": 1904,
+    "latest_observed_year": 1905,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:233",
+    "source_sha256": "ed1a1f5ff468c0169a5888579ca11da0825ed4b27acee0e4ec1708402baf627d",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1904,
+        "end_year": 1905,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:233"
+      }
+    ]
+  },
+  {
+    "first_name": "Apeles",
+    "surname": "Bordabehere",
+    "name": "Apeles Bordabehere",
+    "aliases": [
+      "Apeles Bordabehere",
+      "Apeles Bordabehere Echarte"
+    ],
+    "birth_date": "1884-12-25",
+    "birth_source": "https://atilio.uy/jugador:255",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1904,
+        "end": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1904-1907"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1904,
+    "year": 1904,
+    "latest_observed_year": 1907,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:255",
+    "source_sha256": "32f564df14cb143d5ee64b522e64f22239b7d65edd6e183e7de110a677614faf",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1904,
+        "end_year": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:255"
+      }
+    ]
+  },
+  {
+    "first_name": "Rafael",
+    "surname": "Bordabehere",
+    "name": "Rafael Bordabehere",
+    "aliases": [
+      "Rafael Bordabehere",
+      "Rafael Bordabehere Echarte"
+    ],
+    "birth_date": "1886-04-22",
+    "birth_source": "https://atilio.uy/jugador:256",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1905,
+        "end": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1905-1908"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1905,
+    "year": 1905,
+    "latest_observed_year": 1908,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:256",
+    "source_sha256": "1e6eb28e374a836762025c2e577eb178ff74efce203e77e1509f3aad01d3b4b4",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1905,
+        "end_year": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:256"
+      }
+    ]
+  },
+  {
+    "first_name": "Ernesto",
+    "surname": "Boutón Reyes",
+    "name": "Ernesto Boutón Reyes",
+    "aliases": [
+      "Ernesto Boutón Reyes"
+    ],
+    "birth_date": "1882-11-28",
+    "birth_source": "https://atilio.uy/jugador:264",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1900,
+        "end": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1900-1906"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1900,
+    "year": 1900,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:264",
+    "source_sha256": "f728119efe164af34cefb35d601d6d9f33860b5fd727a8dd3a040267fdea051b",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1900,
+        "end_year": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:264"
+      }
+    ]
+  },
+  {
+    "first_name": "Antonio",
+    "surname": "Brienza",
+    "name": "Antonio Brienza",
+    "aliases": [
+      "Antonio Brienza",
+      "Antonio Gerardo Brienza Erani"
+    ],
+    "birth_date": "1893-02-22",
+    "birth_source": "https://atilio.uy/jugador:270",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1910,
+        "end": 1911,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1910-1911"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1910,
+    "year": 1910,
+    "latest_observed_year": 1911,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:270",
+    "source_sha256": "3b8d83dc0a428210c0c0c5930053991db1946ecc5cb131b4c9d615680670cf4a",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1910,
+        "end_year": 1911,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:270"
+      }
+    ]
+  },
+  {
+    "first_name": "Julio",
+    "surname": "Cambre",
+    "name": "Julio Cambre",
+    "aliases": [
+      "Julio Cambre",
+      "Julio Cambre Ramos"
+    ],
+    "birth_date": "1897-06-18",
+    "birth_source": "https://atilio.uy/jugador:338",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1914,
+        "end": 1919,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1914-1919"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1914,
+    "year": 1914,
+    "latest_observed_year": 1919,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:338",
+    "source_sha256": "e37234451e298b106e93ce737c1ba093a6840c1c31ee0dc90a31b49856d11562",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1914,
+        "end_year": 1919,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:338"
+      }
+    ]
+  },
+  {
+    "first_name": "Ernesto",
+    "surname": "Caprario",
+    "name": "Ernesto Caprario",
+    "aliases": [
+      "Ernesto Caprario",
+      "Ernesto Caprario Echeverria"
+    ],
+    "birth_date": "1882-11-22",
+    "birth_source": "https://atilio.uy/jugador:357",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1900,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1900"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1900,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:357",
+    "source_sha256": "9a94ebc2ec228bc672b3ea59012f077f0fa326160dfdd930342d56320c660dd8",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1900,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:357"
+      }
+    ]
+  },
+  {
+    "first_name": "Luis",
+    "surname": "Carbone",
+    "name": "Luis Carbone",
+    "aliases": [
+      "Luis Carbone",
+      "Luis Ireneo Carbone Brune"
+    ],
+    "birth_date": "1883-03-25",
+    "birth_source": "https://atilio.uy/jugador:367",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1902,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1902-1904/1908-1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1902,
+    "year": 1902,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:367",
+    "source_sha256": "d1f072a02b43037a3b5a899820cd5ed17229c206eeefc8acaa2b37406c920ea3",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1902,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:367"
+      }
+    ]
+  },
+  {
+    "first_name": "Pedro",
+    "surname": "Carbone",
+    "name": "Pedro Carbone",
+    "aliases": [
+      "Oscar Pedro Carbone Brune",
+      "Pedro Carbone"
+    ],
+    "birth_date": "1886-06-07",
+    "birth_source": "https://atilio.uy/jugador:368",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1904,
+        "end": 1909,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1904/1909"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1904,
+    "year": 1904,
+    "latest_observed_year": 1909,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:368",
+    "source_sha256": "349b056adca2b4f392684038264e93806d9cf80b98c02c8a9a2b4941d44677d0",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1904,
+        "end_year": 1909,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:368"
+      }
+    ]
+  },
+  {
+    "first_name": "Carlos",
+    "surname": "Carve Urioste",
+    "name": "Carlos Carve Urioste",
+    "aliases": [
+      "Carlos Alberto Carve Urioste",
+      "Carlos Carve Urioste"
+    ],
+    "birth_date": "1882-06-28",
+    "birth_source": "https://atilio.uy/jugador:395",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1907"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1907,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:395",
+    "source_sha256": "15df4c819c18ddec23d87bb9c40476cb16bec8d32ec24e252e48347a770cea2b",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:395"
+      }
+    ]
+  },
+  {
+    "first_name": "Oscar",
+    "surname": "Caserza",
+    "name": "Oscar Caserza",
+    "aliases": [
+      "Oscar Caserza",
+      "Oscar Caserza Sarmoria"
+    ],
+    "birth_date": "1886-12-22",
+    "birth_source": "https://atilio.uy/jugador:402",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1907-1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1907,
+    "year": 1907,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:402",
+    "source_sha256": "6d865a91c7bfdc99f89a0032919b0dc8d4c262ebccddd831295b010792fe23e7",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1907,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:402"
+      }
+    ]
+  },
+  {
+    "first_name": "Francisco",
+    "surname": "Castellino",
+    "name": "Francisco Castellino",
+    "aliases": [
+      "Bernardo Francisco Rogelio Castellino Donades",
+      "Francisco Castellino"
+    ],
+    "birth_date": "1893-02-20",
+    "birth_source": "https://atilio.uy/jugador:406",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1918,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1911-1918"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1911,
+    "year": 1911,
+    "latest_observed_year": 1918,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:406",
+    "source_sha256": "f30e8f78367b5274b0eabf8480279c546123e41ad083d8bea01436afbf2ff7b5",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1911,
+        "end_year": 1918,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:406"
+      }
+    ]
+  },
+  {
+    "first_name": "Amílcar",
+    "surname": "Céspedes",
+    "name": "Amílcar Céspedes",
+    "aliases": [
+      "Amílcar Céspedes",
+      "Amílcar Céspedes Polanco"
+    ],
+    "birth_date": "1882-05-15",
+    "birth_source": "https://atilio.uy/jugador:432",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1901,
+        "end": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1901-1907"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1901,
+    "year": 1901,
+    "latest_observed_year": 1907,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:432",
+    "source_sha256": "5fc0019ca711947b40eb6f062f9d4d7ea0e2e902b0cbcde32b59d8fd1d27bee8",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1901,
+        "end_year": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:432"
+      }
+    ]
+  },
+  {
+    "first_name": "Carlos",
+    "surname": "Céspedes",
+    "name": "Carlos Céspedes",
+    "aliases": [
+      "Carlos Céspedes",
+      "Carlos Céspedes Polanco"
+    ],
+    "birth_date": "1884-12-31",
+    "birth_source": "https://atilio.uy/jugador:434",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1901,
+        "end": 1905,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1901-1905"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1901,
+    "year": 1901,
+    "latest_observed_year": 1905,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:434",
+    "source_sha256": "85db4d57e989556a808387942febdbfab7b2e09b08d8acf7c8ba336ef6880eb7",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1901,
+        "end_year": 1905,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:434"
+      }
+    ]
+  },
+  {
+    "first_name": "Carlos",
+    "surname": "Cibils Juárez",
+    "name": "Carlos Cibils Juárez",
+    "aliases": [
+      "Carlos Cibils Juárez",
+      "César Carlos Cibils Juárez"
+    ],
+    "birth_date": "1886-11-04",
+    "birth_source": "https://atilio.uy/jugador:451",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1906,
+        "end": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1906-1908"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1906,
+    "year": 1906,
+    "latest_observed_year": 1908,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:451",
+    "source_sha256": "23ccf4d6937dae60e305f97c1a6223209b90a90074581037a2947649c09a2601",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1906,
+        "end_year": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:451"
+      }
+    ]
+  },
+  {
+    "first_name": "Alejandro",
+    "surname": "Cordero",
+    "name": "Alejandro Cordero",
+    "aliases": [
+      "Alejandro Cordero",
+      "Alejandro Cordero Estévez"
+    ],
+    "birth_date": "1883-09-21",
+    "birth_source": "https://atilio.uy/jugador:471",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1899-1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1899,
+    "year": 1899,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:471",
+    "source_sha256": "fd0e1ee11fb474dabec4d5d961512a505183cbd9d5d1d78747a261ad794575df",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1899,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:471"
+      }
+    ]
+  },
+  {
+    "first_name": "Federico",
+    "surname": "Crocker",
+    "name": "Federico Crocker",
+    "aliases": [
+      "Federico Clemente Crocker Allen",
+      "Federico Crocker"
+    ],
+    "birth_date": "1889-07-08",
+    "birth_source": "https://atilio.uy/jugador:490",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1906,
+        "end": 1914,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1906/1912-1914"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1906,
+    "year": 1906,
+    "latest_observed_year": 1914,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:490",
+    "source_sha256": "e6fa1ecf0fcace55b8cf88df9b5c8488c8c4d402be8e0c16ba9fdb2f3616cb49",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1906,
+        "end_year": 1914,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:490"
+      }
+    ]
+  },
+  {
+    "first_name": "Carlos María",
+    "surname": "Cuadra",
+    "name": "Carlos María Cuadra",
+    "aliases": [
+      "Carlos María Cuadra",
+      "Domingo Carlos María Cuadra Díaz"
+    ],
+    "birth_date": "1886-05-12",
+    "birth_source": "https://atilio.uy/jugador:498",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1902,
+        "end": 1909,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1902/1904-1907/1909"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1902,
+    "year": 1902,
+    "latest_observed_year": 1909,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:498",
+    "source_sha256": "6d6f186efaf16ed6fb9a299ca65abb5d47edd5a2d69bf96eee8729de708cb272",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1902,
+        "end_year": 1909,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:498"
+      }
+    ]
+  },
+  {
+    "first_name": "Pablo",
+    "surname": "Dacal",
+    "name": "Pablo Dacal",
+    "aliases": [
+      "Pablo Dacal",
+      "Pablo Dacal Riotorto"
+    ],
+    "birth_date": "1886-06-30",
+    "birth_source": "https://atilio.uy/jugador:524",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1920,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1908/1912-1916/1920"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1908,
+    "year": 1908,
+    "latest_observed_year": 1920,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:524",
+    "source_sha256": "cd41ace5197b9d322ee97b74bde1201ad3e1486af0df2b0911a496d8c7fbc6db",
+    "status": "existing",
+    "existing_matches": [
+      [
+        "Pablo Dacal",
+        "1886-06-30"
+      ]
+    ],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1908,
+        "end_year": 1920,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:524"
+      }
+    ]
+  },
+  {
+    "first_name": "Antonio",
+    "surname": "Daglio",
+    "name": "Antonio Daglio",
+    "aliases": [
+      "Antonio Daglio",
+      "Antonio Daglio Prego"
+    ],
+    "birth_date": "1883-09-11",
+    "birth_source": "https://atilio.uy/jugador:526",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1905,
+        "end": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1905-1907"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1905,
+    "year": 1905,
+    "latest_observed_year": 1907,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:526",
+    "source_sha256": "8f43baaa512179a6d1c29331a178e58eaa1c4f85f0879736b908881135190047",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1905,
+        "end_year": 1907,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:526"
+      }
+    ]
+  },
+  {
+    "first_name": "Santiago",
+    "surname": "Demarchi",
+    "name": "Santiago Demarchi",
+    "aliases": [
+      "Santiago Demarchi",
+      "Santiago Demarchi Fabiani"
+    ],
+    "birth_date": "1887-02-16",
+    "birth_source": "https://atilio.uy/jugador:577",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1918,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1907-1909/1911-1918"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1907,
+    "year": 1907,
+    "latest_observed_year": 1918,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:577",
+    "source_sha256": "c267de3c938045e01953c7b3392b22087c4112e0de7c1734c514da6362632b27",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1907,
+        "end_year": 1918,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:577"
+      }
+    ]
+  },
+  {
+    "first_name": "Rafael",
+    "surname": "Di Paulo",
+    "name": "Rafael Di Paulo",
+    "aliases": [
+      "Rafael Di Paulo",
+      "Rafael Di Paulo Sacca"
+    ],
+    "birth_date": "1894-06-15",
+    "birth_source": "https://atilio.uy/jugador:588",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "GK",
+    "career": [
+      {
+        "start": 1911,
+        "end": 1914,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1911/1914"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1911,
+    "year": 1911,
+    "latest_observed_year": 1914,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:588",
+    "source_sha256": "f7e0be8c1e74dea17c59de42c49d5ddbc1e47f9306d7a5d19dabf764c4f09f76",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1911,
+        "end_year": 1914,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:588"
+      }
+    ]
+  },
+  {
+    "first_name": "José María",
+    "surname": "Durán",
+    "name": "José María Durán",
+    "aliases": [
+      "José María Durán",
+      "José María Hugo Durán Guani"
+    ],
+    "birth_date": "1890-04-09",
+    "birth_source": "https://atilio.uy/jugador:628",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1909,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1909-1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1909,
+    "year": 1909,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:628",
+    "source_sha256": "4c359487de3597e0145a6c282a627b23908a8f92929e200355bd934fc8d3793d",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1909,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:628"
+      }
+    ]
+  },
+  {
+    "first_name": "Sagunto",
+    "surname": "Espinosa",
+    "name": "Sagunto Espinosa",
+    "aliases": [
+      "Sagunto Espinosa",
+      "Sagunto Rey Espinosa Beloso"
+    ],
+    "birth_date": "1885-01-14",
+    "birth_source": "https://atilio.uy/jugador:650",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1907-1908"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1907,
+    "year": 1907,
+    "latest_observed_year": 1908,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:650",
+    "source_sha256": "6492aadd0815b21be69608f834bcfcc995f4f9569c45c08d58d47edd05692897",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1907,
+        "end_year": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:650"
+      }
+    ]
+  },
+  {
+    "first_name": "Aníbal Zapicán",
+    "surname": "Falco",
+    "name": "Aníbal Zapicán Falco",
+    "aliases": [
+      "Aníbal Zapicán César Falco Fonseca",
+      "Aníbal Zapicán Falco"
+    ],
+    "birth_date": "1888-09-25",
+    "birth_source": "https://atilio.uy/jugador:659",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1905,
+        "end": 1911,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1905/1907-1911"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1905,
+    "year": 1905,
+    "latest_observed_year": 1911,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:659",
+    "source_sha256": "a8b9631f6da65f1e83a817ea7c68319839a0f9ca8f4cdf83f4710b1f1a7ce103",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1905,
+        "end_year": 1911,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:659"
+      }
+    ]
+  },
+  {
+    "first_name": "Alcides",
+    "surname": "Fuentes",
+    "name": "Alcides Fuentes",
+    "aliases": [
+      "Alcides Fuentes",
+      "Alcides Manuel Fuentes"
+    ],
+    "birth_date": "1896-08-01",
+    "birth_source": "https://atilio.uy/jugador:758",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1919,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1915-1919"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1915,
+    "year": 1915,
+    "latest_observed_year": 1919,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:758",
+    "source_sha256": "959dc5d087ed74e414b648e668f509a9e992797907378b23c65d892a6dca3cac",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1915,
+        "end_year": 1919,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:758"
+      }
+    ]
+  },
+  {
+    "first_name": "Hipólito",
+    "surname": "Gallinal",
+    "name": "Hipólito Gallinal",
+    "aliases": [
+      "Hipólito Gallinal",
+      "Hipólito León Gallinal Carbajal"
+    ],
+    "birth_date": "1888-02-20",
+    "birth_source": "https://atilio.uy/jugador:769",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1907-1908"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1907,
+    "year": 1907,
+    "latest_observed_year": 1908,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:769",
+    "source_sha256": "1abd986b437983d7955f793d5463960ceb059c6244a3f7bccd9be7422d7f5bdd",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1907,
+        "end_year": 1908,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:769"
+      }
+    ]
+  },
+  {
+    "first_name": "Julián",
+    "surname": "González Suero",
+    "name": "Julián González Suero",
+    "aliases": [
+      "Julián González Suero",
+      "Julián Máximo González Suero"
+    ],
+    "birth_date": "1887-04-15",
+    "birth_source": "https://atilio.uy/jugador:850",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DMC/MC",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1907-1910"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1907,
+    "year": 1907,
+    "latest_observed_year": 1910,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:850",
+    "source_sha256": "49564c7e67813f900ec2c5ea89c8300ae330694fcd6d022efd06f1283c190070",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1907,
+        "end_year": 1910,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:850"
+      }
+    ]
+  },
+  {
+    "first_name": "Lucio",
+    "surname": "Gorla",
+    "name": "Lucio Gorla",
+    "aliases": [
+      "Lucio Gorla"
+    ],
+    "birth_date": "1892-12-13",
+    "birth_source": "https://atilio.uy/jugador:881",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1912,
+        "end": 1917,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1912-1917"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1912,
+    "year": 1912,
+    "latest_observed_year": 1917,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:881",
+    "source_sha256": "e344a14d52e88485634c3f0946ad0b0f9402ba7423ed327477d9c5b4813afe39",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1912,
+        "end_year": 1917,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:881"
+      }
+    ]
+  },
+  {
+    "first_name": "Juan Carlos",
+    "surname": "Jaume",
+    "name": "Juan Carlos Jaume",
+    "aliases": [
+      "Juan Carlos Jaume",
+      "Juan Carlos Jaume Barceló"
+    ],
+    "birth_date": "1885-04-02",
+    "birth_source": "https://atilio.uy/jugador:952",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "SC/AMC",
+    "career": [
+      {
+        "start": 1904,
+        "end": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1904-1906"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1904,
+    "year": 1904,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:952",
+    "source_sha256": "8d0a8d8cbb7d7a889d6057b6c5a4681f1fb17aeccb4ce90733d2271639aeb730",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "documented activity 1900-1910",
+    "observations": [
+      {
+        "year": 1904,
+        "end_year": 1906,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:952"
+      }
+    ]
+  },
+  {
+    "first_name": "Enrique",
+    "surname": "Lanzaro",
+    "name": "Enrique Lanzaro",
+    "aliases": [
+      "Enrique Lanzaro",
+      "Enrique Ángel Lanzaro Todesca"
+    ],
+    "birth_date": "1894-10-27",
+    "birth_source": "https://atilio.uy/jugador:989",
+    "nation": "Uruguay",
+    "nationality": "Uruguay",
+    "nationality_basis": "explicit País field in Nacional historical archive",
+    "roles": "DC/DR/DL",
+    "career": [
+      {
+        "start": 1915,
+        "end": 1921,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source_years": "1915/1921"
+      }
+    ],
+    "initial_club": "Nacional",
+    "initial_club_policy": "earliest dated club in the cited archive; earlier career is not invented",
+    "first_playing_year": 1915,
+    "year": 1915,
+    "latest_observed_year": 1921,
+    "playing_end_year": 0,
+    "biography_source": "https://atilio.uy/jugador:989",
+    "source_sha256": "7835190a00770e65089458e6082c5d254600d2c2eae6b363188dab6a9bc18258",
+    "status": "new",
+    "existing_matches": [],
+    "period_basis": "turns 12 by 1910; later or incomplete documented career",
+    "observations": [
+      {
+        "year": 1915,
+        "end_year": 1921,
+        "club": "Nacional",
+        "club_nation": "Uruguay",
+        "source": "https://atilio.uy/jugador:989"
+      }
+    ]
+  }
+]
