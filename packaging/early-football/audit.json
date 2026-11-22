@@ -370,6 +370,17 @@
     ]
   },
   {
+    "name": "Gregorio Gómez",
+    "birth_date": "1924-06-26",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "e561e469e518e6f96ae80e92df163a0c809e16ea15dbdde832b43f942ef710d1"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
     "name": "Gunnar Gren",
     "birth_date": "1920-10-31",
     "reason": "ALREADY_PRESENT",
@@ -387,6 +398,18 @@
     "nationality": "Great Britain",
     "sources": [
       "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "György Sárosi",
+    "birth_date": "1912-09-15",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "46a02b6c71ab90058a9654605e9b00ceb24b60c42b27ba2c75acbdb36eca778f"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
     ]
   },
   {
@@ -502,6 +525,17 @@
     ]
   },
   {
+    "name": "Jimmy Dickinson",
+    "birth_date": "1925-04-25",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "6c16ff9ad37ba238bc8b7222aeb1c497dee28dba590125eb5c22a9eb208e81f2"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
     "name": "John Boyd",
     "birth_date": "1926-09-10",
     "reason": "NATIONALITY_UNRESOLVED",
@@ -594,6 +628,17 @@
     "birth_date": "1913-11-17",
     "reason": "NATIONALITY_UNRESOLVED",
     "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Lefter Küçükandonyadis",
+    "birth_date": "1925-12-29",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "88f933827c7294f00e6a8ae43931804d37db975e8835980318233255189fa9a9"
+    ],
     "sources": [
       "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
     ]
@@ -741,6 +786,17 @@
     "reason": "BIRTH_DATE_CONFLICT",
     "sources": [
       "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Pablo Centurión",
+    "birth_date": "1929-02-02",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "7c29d3a9273e910dbcac0b7a5dca5a09d4d3fe9d85639042888ff1ead44f2e3e"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
     ]
   },
   {

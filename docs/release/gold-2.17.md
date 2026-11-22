@@ -7,7 +7,7 @@ Avvia **Avvia Gold Edition.lnk**: nelle impostazioni compare **2.17**.
 Non serve importare nuovamente ZIP o CSV; il preparatore sincronizza il nuovo
 pacchetto e il gioco riprova con l'account corrente se necessario.
 
-Il primo lotto comprende **1.843 profili** da Mondiali, Olimpiadi e biografie:
+Il primo lotto comprende **1.837 profili** da Mondiali, Olimpiadi e biografie:
 CA, PA e abilità sono stime per il gioco, distinte dai dati biografici
 verificati. Gli attributi dei giocatori già presenti vengono conservati.
 Correzioni, eliminazioni locali, salvataggi e formati Gold rimangono invariati.
@@ -18,10 +18,10 @@ Alcántara, Imre Schlosser, Hughie Gallacher, Alex James, Frank Swift,
 Adolfo Pedernera, Ángel Labruna, Arsenio Erico, Heleno de Freitas e numerosi
 componenti del Grande Torino. I giocatori già presenti vengono saltati.
 
-**1.111** profili hanno una squadra riconosciuta; **732** sono svincolati.
+**1.105** profili hanno una squadra riconosciuta; **732** sono svincolati.
 Il lavoro sui club non identificati resta alla prossima sessione: elenco
 conservato con giocatori e fonti. I 94 profili con fine carriera documentata
-usano quel termine; gli altri 1.749 limitano i nuovi ingressi all'ultima
+usano quel termine; gli altri 1.743 limitano i nuovi ingressi all'ultima
 presenza osservata, senza dichiararla come ritiro. Una persona già attiva
 nella partita non viene ritirata forzatamente.
 

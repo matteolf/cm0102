@@ -1,9 +1,9 @@
 # Primo pacchetto 1900–1950 — Gold 2.17
 
-**1.843 profili candidati all'aggiunta**, raccolti da quattro Mondiali
+**1.837 profili candidati all'aggiunta**, raccolti da quattro Mondiali
 (1930, 1934, 1938, 1950), dalle Olimpiadi 1908, 1912, 1924, 1936 e 1948,
 e da 95 biografie individuali con nascita e carriera leggibili nelle fonti.
-Il confronto iniziale ha escluso 28 persone già presenti, 30 casi con date
+Il confronto iniziale ha escluso 28 persone già presenti, 35 casi con date
 contrastanti e 46 con nazionalità non risolta. L'importatore ricontrolla anche
 le identità aggiunte localmente: non aggiorna gli attributi delle persone già
 presenti. Il numero effettivo sul singolo PC può quindi essere inferiore.
@@ -17,13 +17,13 @@ i protagonisti hanno valutazioni individuali. Dove il piede non è verificato
 si usa una valutazione neutra sui due piedi, senza attribuire una dominanza.
 
 94 nuovi profili hanno una fine carriera ricavata dalle biografie. Gli altri
-1.749 sono limitati, per la nuova ammissione, all'ultima presenza documentata
+1.743 sono limitati, per la nuova ammissione, all'ultima presenza documentata
 nelle rose raccolte. Questa **non è dichiarata una data di ritiro**. Le persone
 già nella partita proseguono la loro carriera e non vengono ritirate da questa
 patch. I casi senza informazioni sufficienti sono conservati per la prossima
 sessione, senza inventare nascite o ritiri.
 
-1.111 profili hanno un club riconosciuto dal mondo Gold; 732 sono pronti come
+1.105 profili hanno un club riconosciuto dal mondo Gold; 732 sono pronti come
 svincolati, perché la vecchia squadra non è associabile con certezza a un club
 esistente. Nessun club moderno viene sostituito con un predecessore soltanto
 per somiglianza. Il file `Club-da-identificare.csv` conserva 374 gruppi

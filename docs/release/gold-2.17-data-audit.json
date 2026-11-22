@@ -1,10 +1,10 @@
 {
   "baseline_ready_players": 581061,
-  "merged_ready_players": 582904,
-  "added": 1843,
+  "merged_ready_players": 582898,
+  "added": 1837,
   "baseline_ready_records_byte_identical": 581061,
   "existing_changed": 0,
   "existing_removed": 0,
   "sanitizers": "ASan/UBSan",
-  "generation": "a4f6df213935f9b8"
+  "generation": "4d8817968102d9ac"
 }

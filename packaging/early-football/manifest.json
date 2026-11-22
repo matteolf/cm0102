@@ -1,19 +1,20 @@
 {
-  "generation": "a4f6df213935f9b8",
+  "generation": "4d8817968102d9ac",
   "counts": {
     "free_agents": 732,
-    "added": 1843,
-    "observation_limit": 1749,
-    "with_club": 1111,
+    "added": 1837,
+    "observation_limit": 1743,
+    "with_club": 1105,
     "documented_career_end": 94,
     "unmapped_nation_held": 46,
     "existing_skipped": 28,
-    "birth_conflicts_held": 30
+    "birth_conflicts_held": 30,
+    "existing_date_conflicts_held": 5
   },
   "baseline_generation": "000660d6923e449c",
   "baseline_pack_sha256": "5bdf4b84847265f92b11ceeb044ef6a4a739c492a06254282c1fb35dc8613d95",
-  "players_sha256": "a4f6df213935f9b8899408225571092f13851f4b1b99c77bb9df3ad1346944fb",
-  "catalog_sha256": "f64d8a345477efd310cf1a674909a7b9a9cbaee89d34c4e6fe0e5c5550141a57",
+  "players_sha256": "4d8817968102d9ac4d02e496d366fcb30473423ebcac102f12bd3367ae04d1d3",
+  "catalog_sha256": "347fb011d7e3c3cf6dbe2f110ade4d40a13f2f9af0ce1b4cf05068ce45290fcf",
   "attribute_policy": "Editorial estimates, not historical measurements; existing people are never upgraded by this add-only bundle.",
   "sources": [
     "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads",
