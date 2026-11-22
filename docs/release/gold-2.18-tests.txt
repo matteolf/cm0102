@@ -1,0 +1,26 @@
+Gold 2.18 targeted validation
+
+3/3 ASan/UBSan tests passed: unaffiliated_clubs, early_football_add_only, updates_screen.
+Native PE inspected: 0x60ba80..0x60bb2b key club test; 0x5267c0 native club trim.
+Key rewrites preserved; registered clubs retained only during trim.
+National club references shifted in clubs/staff/preferences/histories before native ID resolution.
+New/reactivated clubs excluded from all named/filler automatic league moves.
+1900 historical creation + intake: exit 0, first news, 664/664 retained; 258 new + 13 reactivated with no competitions.
+2001 original data creation, intake off to isolate club loading: exit 0, first news, 664/664 retained; 296 new + 22 reactivated without competitions.
+Real bundle sync: 582898 ready, zero identities added, 732 clubs corrected.
+Catalog byte audit: 582908 total profiles (including 10 excluded), exactly732 club-only changes. No name/DOB/attribute/identity change.
+Windows x64 runtime and preparer compiled. NSIS setup compiled; eleven payload files byte-identical after extraction.
+Interactive Windows install not run. Existing saves not resized.
+
+ok    version is 2.0.18
+ok    PE32+ for x86-64
+ok    version resource exists
+ok    fixed version block exists
+ok    fixed file version is 2.0.18
+ok    FileVersion is 2.0.18
+ok    ProductVersion is 2.0.18
+ok    icon resource and icon group exist
+ok    imports only Windows system DLLs
+ok    setup file name holds the version: Gold-Update-2.18-Historical-Clubs-x64-Setup.exe
+ok    setup file exists and has content
+all checks passed

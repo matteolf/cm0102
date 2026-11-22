@@ -23,6 +23,8 @@ void season_records_after_load(void);
 /* The club id (its row before the club trim) of the new record that the club moves list of `season` names
  * `real` (the real column of Seasons/clubs.tsv), or -1. */
 int season_records_club(int season, const char *real);
+/* New/reactivated historical clubs stay outside all automatic league moves. */
+int season_records_unaffiliated(uint32_t original_id);
 
 /* Test log of FIXTURE_MANAGER::add_fixture 0x5aa680 (season_kind_cup_breaks.c calls it). */
 void season_records_fixture_log(uint32_t fixture, uint32_t ret);

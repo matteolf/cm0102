@@ -1,3 +1,10 @@
+# Aggiornamento Gold 2.18
+
+[Scarica il setup Windows x64 2.18](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.18/downloads/Gold-Update-2.18-Historical-Clubs-x64-Setup.exe).
+Richiede **2.17**. Corregge 732 club e crea le squadre mancanti senza
+competizioni. **Nuova partita necessaria per le nuove squadre.**
+[Istruzioni e verifiche](../docs/release/gold-2.18.md).
+
 # Aggiornamento Gold 2.17
 
 [Scarica il setup Windows x64 2.17](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.17/downloads/Gold-Update-2.17-Early-Football-x64-Setup.exe).

@@ -74,7 +74,7 @@ static int bundle_existing_signature(const Person *p,int which,uint8_t out[32])
 int player_import_install_bundle(const char *bundle,char *report,size_t room)
 {
  Catalog local={0},incoming={0},baseline={0};char dir[1600],token[17],old[17],previous[17]={0},path[1800],temp[1800],target[1800];
- uint8_t *protected=NULL,*corrected=NULL,*decisions=NULL,*existing=NULL;uint32_t np=0,nc=0,nd=0,ne=0,ready=0,added=0;int ok=0;intptr_t held=-1;
+ uint8_t *protected=NULL,*corrected=NULL,*decisions=NULL,*existing=NULL;uint32_t np=0,nc=0,nd=0,ne=0,ready=0,added=0,reassigned=0;int ok=0;intptr_t held=-1;
  if(!bundle||current(bundle,token)!=1||!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Pacchetto installer non disponibile.");return 0;}
  snprintf(path,sizeof path,"%s/import.lock",dir);held=import_lock(path);if(held==-1){message(report,room,"Importazione gia in corso. Aggiornamento rinviato.");return 0;}
  snprintf(path,sizeof path,"%s/%s",dir,bundle_marker_name(bundle));FILE *mark=host_fopen(path,"rb");
@@ -110,6 +110,16 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
   Person *p=incoming.p+i,*prior=original?bsearch(p,local.p,original,sizeof *p,person_cmp):NULL;
   if(bundle_has(protected,np,p))continue;
   if(add_only){
+   /* A later factory bundle may attach its formerly clubless profiles to the
+    * newly created clubs. Only an exact unchanged factory row qualifies;
+    * local edits, exclusions, attributes and live careers remain authoritative. */
+   if(prior&&baseline.n&&!prior->b[196]&&p->b[196]){
+    Person *base=bsearch(prior,baseline.p,baseline.n,sizeof *prior,person_cmp);
+    if(base&&!memcmp(prior,base,sizeof *prior)){
+     Person next=*base;memcpy(next.b+196,p->b+196,104);put32(next.b+444,u32(next.b+444)&~FREE_AGENT);
+     if(!memcmp(&next,p,sizeof next)){*prior=next;reassigned++;}
+    }
+   }
    uint8_t key[32];int known=prior!=NULL;
    for(int j=0;j<2&&!known;j++)if(bundle_existing_signature(p,j,key)&&ne&&bsearch(key,existing,ne,32,bundle_key_cmp))known=1;
    if(known)continue;
@@ -146,7 +156,7 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
  snprintf(temp,sizeof temp,"%s/%s.tmp",dir,bundle_marker_name(bundle));snprintf(target,sizeof target,"%s/%s",dir,bundle_marker_name(bundle));
  mark=host_fopen(temp,"wb");if(!mark){message(report,room,"Catalogo aggiornato; indicatore non salvato. Riprovare.");goto done;}
  int written=fwrite(token,1,16,mark)==16&&fputc('\n',mark)!=EOF;if(!flush_close(mark)||!written||replace_manifest(temp,target)){message(report,room,"Catalogo aggiornato; indicatore non salvato. Riprovare.");goto done;}
- message(report,room,"Database aggiornato: %u giocatori disponibili, %u identita aggiunte. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.",ready,added);ok=1;goto done;
+ message(report,room,"Database aggiornato: %u giocatori disponibili, %u identita aggiunte, %u club corretti. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.",ready,added,reassigned);ok=1;goto done;
  memory:message(report,room,"Memoria/limiti insufficienti. Database locale precedente conservato.");
  done:free(protected);free(corrected);free(decisions);free(existing);catalog_free(&baseline);catalog_free(&incoming);catalog_free(&local);if(held!=-1)import_unlock(held);return ok;
 }

@@ -454,7 +454,9 @@ static void move_clubs(int season)
         c->id = (int)rd32(g_mem, c->at);
         c->nation = rd32(g_mem, c->at + CLUB_NATION);
         c->db_div = c->div = rd32(g_mem, c->at + CLUB_DIVISION);
-        c->national = c->id >= national_from;
+        /* Both national sides and explicitly unaffiliated historical clubs are
+         * excluded from every named-list and automatic filler selection below. */
+        c->national = c->id >= national_from || season_records_unaffiliated((uint32_t)c->id);
     }
     /* The divisions: every club_comp record, its club count in the database and the count it keeps. */
     for (int i = 0; i < ncomps; i++) {
