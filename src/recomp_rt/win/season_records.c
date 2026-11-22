@@ -1190,8 +1190,11 @@ RT_WRAP(005267c0, trim_club_table)
         unsigned expected=0,kept=0,unlisted=0;
         for(unsigned i=0;i<extra_club_keep_size;i++)expected+=extra_club_keep[i]!=0;
         uint32_t index=rd32(g_mem,0xae23fcu),n=rd32(g_mem,0xae235cu),clubs=rd32(g_mem,0xae23b4u);
-        for(uint32_t i=0;index&&i<n;i++){
-            uint32_t old=rd32(g_mem,index+4*i);
+        /* Force-load-all (starter.py, 0x5269ef -> 0x527229) leaves
+         * the original table intact and creates no old-row map. Check its
+         * actual unchanged IDs instead of reporting every club as missing. */
+        for(uint32_t i=0;i<n;i++){
+            uint32_t old=index?rd32(g_mem,index+4*i):rd32(g_mem,clubs+CLUB_SIZE*i);
             if(old<extra_club_keep_size&&extra_club_keep[old]){
                 kept++;
                 if(extra_club_keep[old]==2){

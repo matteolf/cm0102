@@ -164,6 +164,14 @@ static int from_comp_text(void)
 /* Widget create, thiscall: (flags, x1, y1, x2, y2, column, row, ...). */
 RT_WRAP(0055f990, widget_create)
 {
+    /* 0x803f30 passes font 7 at argument 11 (0x803f46) and its title
+     * at argument 13. Use the ordinary readable UI face for Gold branding;
+     * the decorative title face can merge its glyphs at desktop scale. */
+    uint32_t title = rt_arg(13);
+    if (title && !strcmp(win_str(title), "Championship Manager: Gold Edition")) {
+        wr32(g_mem, cpu.esp + 4 + 11 * 4, 1);
+        wr32(g_mem, cpu.esp + 4 + 12 * 4, 0xffffu);
+    }
     club_teams_selector_widget_before();
     columns_widget_before();
     foreign_widget_before();    /* the tactics screen's names (foreign.c) */

@@ -1,0 +1,12 @@
+{
+  "version": "2.19",
+  "prerequisite": "2.18",
+  "installer": {
+    "file": "downloads/Gold-Update-2.19-Readable-Title-x64-Setup.exe",
+    "bytes": 8319677,
+    "sha256": "a2d45724347b5410b0972c2952b28a1c5da148348f0c61d4241a867e45709a15"
+  },
+  "runtime_sha256": "e072e79b9663a340d67066f451cfc8a5f52be4cb8ef7348efaddb569eef3e070",
+  "validation": "Windows x64 build, PE version and installer packaging; no broad gameplay test run",
+  "local_invalid_pack": "reported separately in supplied log; not repaired without its contents"
+}

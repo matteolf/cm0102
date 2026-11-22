@@ -1,3 +1,10 @@
+# Aggiornamento Gold 2.19
+
+[Scarica il setup Windows x64 2.19](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.19/downloads/Gold-Update-2.19-Readable-Title-x64-Setup.exe).
+Richiede **2.18**. Titolo iniziale leggibile e correzione del blocco sui club
+con «Carica tutti i giocatori» attivo.
+[Istruzioni](../docs/release/gold-2.19.md).
+
 # Aggiornamento Gold 2.18
 
 [Scarica il setup Windows x64 2.18](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.18/downloads/Gold-Update-2.18-Historical-Clubs-x64-Setup.exe).
