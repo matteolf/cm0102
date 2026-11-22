@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "date_rules": 3,
+  "people": 391034,
+  "interval_rows": 1189769,
+  "ambiguous_seasons_held": 226625,
+  "sources": [
+    {
+      "source": "1965-66.zip",
+      "sha256": "ffe774f4a7b48a17b60df3a0fe59667d04918c9ea46790e282efaf0676ccdb46",
+      "birth_and_career_shift": 0,
+      "shift_consensus": 0,
+      "history_observations": 16043
+    },
+    {
+      "source": "1970-71.zip",
+      "sha256": "a0fef7744a0df96e9a6d86561c0673dea0cc1cbabeba16d65c2788ccde1b26c2",
+      "birth_and_career_shift": 0,
+      "shift_consensus": 0,
+      "history_observations": 5559
+    },
+    {
+      "source": "1984-85.zip",
+      "sha256": "f49c499d3d89a7df258792e2db5acdda5488a13863c381d72c668ee28df7dff9",
+      "birth_and_career_shift": 0,
+      "shift_consensus": 5,
+      "history_observations": 107860
+    },
+    {
+      "source": "1993-94.zip",
+      "sha256": "d67f038ae671c3a4d94b134416c49a2c711b0dc0fcf216c7aa76027028d29d0d",
+      "birth_and_career_shift": 0,
+      "shift_consensus": 933,
+      "history_observations": 59430
+    },
+    {
+      "source": "1998-99.zip",
+      "sha256": "c947b01258593c16dc8d8bfbf5b869d224a0ac72d46b9da324824531f5170a88",
+      "birth_and_career_shift": 0,
+      "shift_consensus": 1648,
+      "history_observations": 94379
+    },
+    {
+      "source": "3.9.68.zip",
+      "sha256": "c9739b6b3c3e76d4a693f786291cc8fbcee6f68c37a0a385af1c1206d062a057",
+      "birth_and_career_shift": 0,
+      "shift_consensus": 31345,
+      "history_observations": 292437
+    },
+    {
+      "source": "Autumn 2013.zip",
+      "sha256": "45271fb3d865184eae829c6c911a68552b001f7f98581e469e63e31ec1d704bf",
+      "birth_and_career_shift": 12,
+      "shift_consensus": 65155,
+      "history_observations": 110030
+    },
+    {
+      "source": "December 2025.zip",
+      "sha256": "53505447c87483eee701f21556ca2eb3bd45aa307b8e058b4f4468ac2b8e45f6",
+      "birth_and_career_shift": 24,
+      "shift_consensus": 138300,
+      "history_observations": 741003
+    },
+    {
+      "source": "November 2007.zip",
+      "sha256": "4c3b72cc5295f204618f235afbab9029cf5b1f5d5673725b58f8fb5b89f985ed",
+      "birth_and_career_shift": 6,
+      "shift_consensus": 50086,
+      "history_observations": 218644
+    },
+    {
+      "source": "November 2020.zip",
+      "sha256": "dbe4923dbcfd0ad8d2936e30daa57d418bc4d15dd712f6c660d7d8bb389ceb6b",
+      "birth_and_career_shift": 19,
+      "shift_consensus": 119797,
+      "history_observations": 644202
+    },
+    {
+      "source": "October 2003.zip",
+      "sha256": "0d600e5f5f198ded2871a02d47655f1ed279d9d1c440c227b7f8c556d4d24fde",
+      "birth_and_career_shift": 0,
+      "shift_consensus": 31535,
+      "history_observations": 289400
+    },
+    {
+      "source": "October 2014.zip",
+      "sha256": "e7e45ce1b4aacb91f1cec32b4ded7a06d0ad1ec7d039ff56da6ab30d10251a59",
+      "birth_and_career_shift": 13,
+      "shift_consensus": 65198,
+      "history_observations": 181974
+    },
+    {
+      "source": "October 2015.zip",
+      "sha256": "69ac2c6a268bb694ab2f414f96255a2260b6785d746276f3701255dca58a1195",
+      "birth_and_career_shift": 14,
+      "shift_consensus": 64767,
+      "history_observations": 242714
+    },
+    {
+      "source": "October 2016.zip",
+      "sha256": "18106f994f2be6a4cd95e31b267c7ea935b70a10d4a9db86137d9c051150d059",
+      "birth_and_career_shift": 15,
+      "shift_consensus": 68258,
+      "history_observations": 241105
+    },
+    {
+      "source": "October 2017.zip",
+      "sha256": "2ddce0a6716b18c6afde335ced1aee5e08584406761ab8e801a0bc29c1df8d0f",
+      "birth_and_career_shift": 16,
+      "shift_consensus": 102279,
+      "history_observations": 412430
+    },
+    {
+      "source": "October 2018.zip",
+      "sha256": "90281c72038b454308950aa4b45ba6118e8d50d6d08a28c8f17f2aa46b0fab94",
+      "birth_and_career_shift": 17,
+      "shift_consensus": 116698,
+      "history_observations": 357955
+    },
+    {
+      "source": "October 2019.zip",
+      "sha256": "e1a7846bbf26947fcb55571f6136a58762e53589ecc3cbfb3973d3a3e6a6dc64",
+      "birth_and_career_shift": 18,
+      "shift_consensus": 112336,
+      "history_observations": 500595
+    },
+    {
+      "source": "October 2021.zip",
+      "sha256": "766cd9279929b49f3d67ffc3b177ae7c8dfa526548999d870a61ae7f1ec25462",
+      "birth_and_career_shift": 20,
+      "shift_consensus": 102761,
+      "history_observations": 589444
+    },
+    {
+      "source": "October 2022.zip",
+      "sha256": "e1b3506fa5f4afbfd8a10177f8a2e2fd286ac604d4ef57e319495513ecc2a0aa",
+      "birth_and_career_shift": 21,
+      "shift_consensus": 111196,
+      "history_observations": 689798
+    },
+    {
+      "source": "October 2023.zip",
+      "sha256": "a9bb0522da077350ab9ad959f4cc9ab1855e0f29299bbc5e8de1042729275b94",
+      "birth_and_career_shift": 22,
+      "shift_consensus": 92074,
+      "history_observations": 672246
+    },
+    {
+      "source": "October 2024.zip",
+      "sha256": "fab1e83f7884570c427914f2c37665b70a6291a469d4d5b2ce57fa7b46f95206",
+      "birth_and_career_shift": 23,
+      "shift_consensus": 104937,
+      "history_observations": 800602
+    },
+    {
+      "source": "September 2005.zip",
+      "sha256": "c63e258c511cabd6c5485f66e5cb91eca22279e865c58c3b76c963e1d7de5a30",
+      "birth_and_career_shift": 3,
+      "shift_consensus": 32231,
+      "history_observations": 278942
+    },
+    {
+      "source": "September 2008.zip",
+      "sha256": "af2d488956ff46bfd9c9c4cb059844908fa44631bccac2edde257ba37c62e861",
+      "birth_and_career_shift": 7,
+      "shift_consensus": 47907,
+      "history_observations": 178606
+    },
+    {
+      "source": "September 2009.zip",
+      "sha256": "0ea95698c063a04719a21d2684936db6ba92ff151bdb61606d24e91c6b48a97d",
+      "birth_and_career_shift": 8,
+      "shift_consensus": 48915,
+      "history_observations": 88658
+    },
+    {
+      "source": "September 2010 ODB.zip",
+      "sha256": "ecd0c4f6bb662b4ae5164fabe81e8da9b35b4862c164e917d82bedb33bab8cc4",
+      "birth_and_career_shift": 9,
+      "shift_consensus": 52645,
+      "history_observations": 103249
+    },
+    {
+      "source": "September 2011 ODB.zip",
+      "sha256": "8de4e5b3bea70ef823b433bd975faf6a9b77cf7d41dbe50197976be912370930",
+      "birth_and_career_shift": 10,
+      "shift_consensus": 54918,
+      "history_observations": 104700
+    },
+    {
+      "source": "September 2012.zip",
+      "sha256": "8ca72638d6d45785f76dd4604d8b38c7d2f3aee5b9fa6393fbc658ba30e067b1",
+      "birth_and_career_shift": 11,
+      "shift_consensus": 60552,
+      "history_observations": 109918
+    },
+    {
+      "source": "Summer 2002.zip",
+      "sha256": "c10764bc9caed0ed38ad5738b8e263ba7a0474f1a1d309ea1fc074569fdc1a76",
+      "birth_and_career_shift": 0,
+      "shift_consensus": 31262,
+      "history_observations": 292074
+    },
+    {
+      "source": "Summer 2004.zip",
+      "sha256": "96b22b095f4f97c7aab8c346b966b68a4f90488d5d1fc2933560849d7ff51ee3",
+      "birth_and_career_shift": 3,
+      "shift_consensus": 36260,
+      "history_observations": 390710
+    },
+    {
+      "source": "Summer 2006.zip",
+      "sha256": "d66ab6b3881a5654eea78427cfd981785a59fe747ed2af25d7537dfd3d498ca1",
+      "birth_and_career_shift": 5,
+      "shift_consensus": 48839,
+      "history_observations": 388069
+    }
+  ],
+  "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
+  "save_policy": "New careers only; existing saves keep game transfers.",
+  "sha256": "39b2fa82f5c6efe7ffbe2fd120c74818f1e2fef7d5445c330a30aa44e17322d9",
+  "biography_inputs": [
+    {
+      "file": "packaging/early-football/biographies.json",
+      "sha256": "5e53478ce7a90ad5656beacace7e38fcb8d98a50f6c3c37f0176f4133c35cd1d"
+    },
+    {
+      "file": "packaging/early-football-1000/players.json",
+      "sha256": "c12d3b6af274414f5ab8077cc488bce70961fb18745bbcc6df800c6766d0cee8"
+    },
+    {
+      "file": "packaging/historical-careers/biographies.json",
+      "sha256": "ca518a5b2e9bb1b2069be1f7003c4856f24e8fef7726dc4025dbab12c0141857"
+    }
+  ],
+  "baseline_sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769"
+}

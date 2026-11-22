@@ -1,0 +1,26 @@
+{
+  "new_players": 1000,
+  "preserved_players": 1837,
+  "total_players": 2837,
+  "generation": "14fa8627982f00f1",
+  "players_sha256": "14fa8627982f00f10bc3e7d568559dc2119cf47491157eebb84b217d666729a3",
+  "catalog_sha256": "4294c4a33cc4c4056cf29ec17a155af2dba5d7cbe2f02d7b8947a22801597f41",
+  "counts": {
+    "unresolved_club_free_agent": 944,
+    "assigned_club": 56,
+    "existing_or_birth_conflict": 34,
+    "identity_collision": 6
+  },
+  "errors_csv": "not generated or reopened",
+  "previous_generation": "58bcaccb9f9d5339",
+  "baseline_packs": [
+    {
+      "file": "modern.bin",
+      "sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769"
+    },
+    {
+      "file": "historical.bin",
+      "sha256": "4d4432ade90191073ec4cc9c38972e82a534ff4f9bede6028d6436f5a0d86475"
+    }
+  ]
+}

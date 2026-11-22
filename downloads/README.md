@@ -1,3 +1,10 @@
+# Aggiornamento Gold 2.20
+
+[Scarica il setup Windows x64 2.20](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.20/downloads/Gold-Update-2.20-Careers-Legends-1000-x64-Setup.exe).
+Richiede **2.19**. Carriere alla data iniziale, maturazione CA/PA e attributi
+delle Leggende, 1.000 nuovi giocatori storici. **Nuova partita necessaria.**
+Il CSV degli errori resta chiuso. [Dettagli e controlli](../docs/release/gold-2.20.md).
+
 # Aggiornamento Gold 2.19
 
 [Scarica il setup Windows x64 2.19](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.19/downloads/Gold-Update-2.19-Readable-Title-x64-Setup.exe).
