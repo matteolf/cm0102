@@ -6,14 +6,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'recomp'))
 from pe import Image
 repo=Path(__file__).resolve().parents[2];
 import argparse
-p=argparse.ArgumentParser(description='Audit historical source names against the original native engine keys; does not alter databases.');p.add_argument('--exe',required=True,type=Path);p.add_argument('--output',required=True,type=Path);args=p.parse_args();im=Image(str(args.exe));src=(repo/'src/cm3/key_ids_table.c').read_text()
+p=argparse.ArgumentParser(description='Audit historical source names against the original native engine keys; does not alter databases.');p.add_argument('--exe',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--databases',type=Path,default=repo/'packaging/historical-databases');args=p.parse_args();im=Image(str(args.exe));src=(repo/'src/cm3/key_ids_table.c').read_text()
 globals=[tuple(int(a,0) for a in row) for row in re.findall(r'\{(0x[0-9a-f]+), (-?\d+), (\d), (\d)\}',src.split('const key_id_entry_t')[0])]
 chains={}
 for name,body in re.findall(r'const key_id_entry_t g_key_(\w+)_chain\[\] = \{(.*?)\};',src,re.S):
  chains[name]=[(im.read(int(a,0),160).split(b'\0')[0],int(b),int(c),int(d)) for a,b,c,d in re.findall(r'\{(0x[0-9a-f]+), (-?\d+), (-?\d+), (\d+)\}',body)]
 files={'colour':['colour.dat'],'nation':['nation.dat'],'club_comp':['club_comp.dat','nation_comp.dat'],'continent':['continent.dat'],'staff_comp':['staff_comp.dat'],'club':['club.dat']}
 reports={}
-for zpath in sorted((repo/'packaging/historical-databases').glob('*.zip')):
+for zpath in sorted(args.databases.glob('*.zip')):
  if zpath.name.startswith('legends'):continue
  with zipfile.ZipFile(zpath) as z: data={Path(n).name.lower():z.read(n) for n in z.namelist() if not n.endswith('/')}
  index=data['index.dat'];tables={}

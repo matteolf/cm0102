@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.15 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.16 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.15")
+set(CM0102_DISPLAY_VERSION "2.16")
 
 find_package(SDL2 REQUIRED)
 
@@ -238,6 +238,15 @@ if(NOT WIN32)
         src/recomp_rt/win/start_date.c src/recomp_rt/win/start_date_screen.c)
     target_include_directories(start_date_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME start_date COMMAND start_date_test)
+    add_executable(early_seeding_test tests/seasons/test_early_seeding.c)
+    target_include_directories(early_seeding_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_compile_options(early_seeding_test PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        target_link_options(early_seeding_test PRIVATE "LINKER:-dead_strip")
+    else()
+        target_link_options(early_seeding_test PRIVATE "LINKER:--gc-sections")
+    endif()
+    add_test(NAME early_seeding COMMAND early_seeding_test)
     add_executable(youth_leagues_ui_test tests/teams/test_youth_leagues_ui.c
         src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_leagues_runtime.c
         src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c)
@@ -481,6 +490,11 @@ if(NOT WIN32)
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(missing_player_recovery_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME missing_player_recovery COMMAND missing_player_recovery_test)
+    add_executable(historical_creation_test tests/intake/test_historical_creation.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
+    target_include_directories(historical_creation_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME historical_creation COMMAND historical_creation_test)
     add_executable(reported_messi_test tests/intake/test_reported_messi.c
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)

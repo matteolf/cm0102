@@ -1,0 +1,87 @@
+{
+  "version": "2.16",
+  "runtime_version": "2.0.16",
+  "prerequisite": "2.15",
+  "installer": {
+    "file": "downloads/Gold-Update-2.16-Historical-Databases-x64-Setup.exe",
+    "bytes": 49397919,
+    "sha256": "8ebeec22620dbd381638cfef24efb4b43ceaf82d0c80bd0f6a5abcb02acf762e"
+  },
+  "payload_verified": {
+    "CM 01-02 Gold Edition.exe": {
+      "bytes": 35207680,
+      "sha256": "7680ff8583402599e549efffa69dc87ce5e0ae52755512e4ac686b69fd8f6965"
+    },
+    "game/add from downloaded database.exe": {
+      "bytes": 564224,
+      "sha256": "9b39f4413f3e3e62733dc30da62225f7ab46318ee008a2ec861966ddb497dfb0"
+    },
+    "game/Data/bosman_logo.rgn": {
+      "bytes": 540848,
+      "sha256": "edf7268d8f0cc2e971dd2fc70640fa9a956f7912e2029cae86cd677e3d891c3e"
+    },
+    "game/HistoricalDatabases/manifest.json": {
+      "bytes": 2313,
+      "sha256": "089bb1eaec03f828b4559b5f1aadc60a0ff615b283a6ecdcaada0ee359a79cf6"
+    },
+    "game/HistoricalDatabases/1965-66.zip": {
+      "bytes": 3840219,
+      "sha256": "ffe774f4a7b48a17b60df3a0fe59667d04918c9ea46790e282efaf0676ccdb46"
+    },
+    "game/HistoricalDatabases/1970-71.zip": {
+      "bytes": 3174472,
+      "sha256": "a0fef7744a0df96e9a6d86561c0673dea0cc1cbabeba16d65c2788ccde1b26c2"
+    },
+    "game/HistoricalDatabases/1984-85.zip": {
+      "bytes": 5808825,
+      "sha256": "f49c499d3d89a7df258792e2db5acdda5488a13863c381d72c668ee28df7dff9"
+    },
+    "game/HistoricalDatabases/1993-94.zip": {
+      "bytes": 4742255,
+      "sha256": "d67f038ae671c3a4d94b134416c49a2c711b0dc0fcf216c7aa76027028d29d0d"
+    },
+    "game/HistoricalDatabases/1998-99.zip": {
+      "bytes": 4812995,
+      "sha256": "c947b01258593c16dc8d8bfbf5b869d224a0ac72d46b9da324824531f5170a88"
+    },
+    "game/HistoricalImports/current": {
+      "bytes": 17,
+      "sha256": "cdd77cbcc52a32936c90977569ed8a5b893d302d82c16a62568ce499b4c9e59a"
+    },
+    "game/HistoricalImports/catalog-4d4432ade9019107.dat": {
+      "bytes": 83243112,
+      "sha256": "531d84f1ab02b6b05629be83014199dfb72c4aed1a11a16423d6097b1a83a68a"
+    },
+    "game/HistoricalImports/players-4d4432ade9019107.bin": {
+      "bytes": 80269080,
+      "sha256": "4d4432ade90191073ec4cc9c38972e82a534ff4f9bede6028d6436f5a0d86475"
+    }
+  },
+  "generation": "4d4432ade9019107",
+  "supplemental_players": 185808,
+  "merged_with_2_15_ready_players": 581061,
+  "tests": {
+    "focused_asan_ubsan": 11,
+    "native_new_game_first_news": [
+      1900,
+      1970,
+      1984
+    ],
+    "native_keys_missing": 0,
+    "unchanged_gold_competition_tables": [
+      11,
+      12,
+      16
+    ],
+    "windows_pe_version_system_dlls_icon": "passed",
+    "nsis_extraction_hashes": "passed"
+  },
+  "limits": [
+    "No interactive Windows install test",
+    "No complete pre-1965 squads",
+    "No exhaustive multiyear simulation of all nations",
+    "1931 unverified Legends candidates remain pending",
+    "Last playing observation is not a documented retirement date"
+  ],
+  "private_saves_or_logs_included": false
+}

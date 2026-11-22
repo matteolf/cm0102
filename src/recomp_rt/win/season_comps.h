@@ -186,4 +186,8 @@ void season_comps_reset(void);
  * of 0x8386f0 is in season_names.c and calls this before the original. */
 void season_comps_before_comp_table(void);
 
+/* Native two-club cups before continental winner history; continental keys,
+ * not record IDs. Leaves the competition's format and schedule unchanged. */
+int season_club_cups_early_seeds(uint32_t obj,uint32_t first,uint32_t second,int before);
+
 #endif

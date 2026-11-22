@@ -31,6 +31,7 @@
  *   year goes below 1901, so no date becomes empty. */
 #include "win.h"
 #include "season.h"
+#include "start_date.h"
 #include "season_dates.h"
 #include "season_comps.h"
 #include "season_history.h"
@@ -491,11 +492,11 @@ static int plan_for_folder(const char *dir, int N, Plan *p)
         p->name = k->name;
         p->D = k->season;
         p->row = row;
-        p->birth = row->birth + e;
-        p->joined = row->joined + e;
+        p->birth = row->birth + (start_date_absolute_year()?0:e);
+        p->joined = row->joined + (start_date_absolute_year()?0:e);
         p->officials = row->officials + e;
-        p->careers = row->staff_history + e;
-        p->kept = e;
+        p->careers = row->staff_history + (start_date_absolute_year()?0:e);
+        p->kept = start_date_absolute_year()?0:e;
         p->history = row->comp_history + e;
         p->nation_history = row->nation_history + e;
         p->last_rows = row->last_rows ? row->last_rows + e : 0;
@@ -513,7 +514,7 @@ static int plan_for_folder(const char *dir, int N, Plan *p)
     p->name = "Custom database";
     p->D = D;
     p->birth = p->joined = p->careers = d + e;
-    p->kept = e;
+    p->kept = start_date_absolute_year()?0:e;
     p->officials = (D >= 2020) + e;
     p->history = p->nation_history = (D >= 2010 ? d : 0) + e;
     p->contract_old = d + e;

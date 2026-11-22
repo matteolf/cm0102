@@ -61,13 +61,17 @@ int main(void)
  assert(!memcmp(ability_before,pb.b+352,70));
  Person namesake=pb;put16(namesake.b+190,243);strcpy((char*)namesake.b+32,"Alexandre Rodrigues");strcpy((char*)namesake.b+84,"da Silva");identity(&namesake);assert(memcmp(namesake.b,pa.b,32));
  /* Legends are add-only, preserve source club, and have a reviewed lifetime. */
+ Person timeline=person("Historical","Player",1950,69);put16(timeline.b+430,0x8000u|1970u);
+ assert(!gold_legend_retired_before(timeline.b,1970)&&gold_legend_retired_before(timeline.b,1971));
+ gold_historical_free_marker(timeline.b,1);assert(u16(timeline.b+430)==(0x8000u|1970u));
+ Person marker=timeline;put16(marker.b+430,0x4146u);merge_person(&marker,&timeline);assert(u16(marker.b+430)==(0x8000u|1970u));
  Catalog legends_catalog={0};const GoldLegend *lv=gold_legends;
  Person reviewed=person(lv->first,lv->last,lv->year,lv->day);
  strcpy((char*)reviewed.b+300,lv->nation);identity(&reviewed);
  assert(gold_intake_birth_allowed(reviewed.b)&&usable_birth(&reviewed));
  assert(!gold_legend_retired_before(reviewed.b,lv->end));
  assert(gold_legend_retired_before(reviewed.b,lv->end+1));
- Person invalid=reviewed;put16(invalid.b+190,lv->day+1);assert(!gold_intake_birth_allowed(invalid.b));
+ Person invalid=reviewed;put16(invalid.b+190,lv->day+1);assert(!gold_legend_record(invalid.b)&&gold_intake_birth_allowed(invalid.b));
  legends_catalog.legends=malloc(2*sizeof(Person));assert(legends_catalog.legends);
  legends_catalog.legends[0]=reviewed;legends_catalog.legends[1]=reviewed;legends_catalog.nlegends=2;
  assert(append_legends(&legends_catalog)&&legends_catalog.n==1);

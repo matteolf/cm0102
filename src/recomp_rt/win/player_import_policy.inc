@@ -53,7 +53,7 @@ static int automatic_catalog(Catalog *c,PolicyResult *result)
   if(!u32(v->recoverable)||!p.b[84]||!p.b[300]||!identity(&p))continue;
   if(nd&&bsearch(p.b,removed,nd,32,person_cmp))continue;
   int free=(u32(p.b+444)&FREE_AGENT)||(p.b[430]=='F'&&p.b[431]=='A')||strstr((char *)v->source_values,"club_id=-1;")!=NULL;
-  if(!p.b[196]&&!p.b[248]&&free){put32(p.b+444,(u32(p.b+444)&~(CAREER|CLUB_CONFLICT))|FREE_AGENT);p.b[430]='F';p.b[431]='A';}
+  if(!p.b[196]&&!p.b[248]&&free){put32(p.b+444,(u32(p.b+444)&~(CAREER|CLUB_CONFLICT))|FREE_AGENT);gold_historical_free_marker(p.b,1);}
   else if(!p.b[196]||!p.b[248])continue;
   if(memcmp(&v->corrected,&p,sizeof p)){v->corrected=p;result->changed=1;}
   memcpy(sources[n].key,p.b,32);sources[n++].issue=i;

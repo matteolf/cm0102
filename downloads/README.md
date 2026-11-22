@@ -1,3 +1,12 @@
+# Aggiornamento Gold 2.16
+
+[Scarica il setup Windows x64 2.16](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.16/downloads/Gold-Update-2.16-Historical-Databases-x64-Setup.exe).
+Richiede **2.15**. Aggiunge i cinque database storici con giocatori e staff,
+la scelta della data **1900–2026** e il catalogo storico modificabile.
+Mantiene i formati dei campionati Gold. Prima del 1965 la copertura riguarda
+le persone documentate, senza rose complete dell'epoca.
+[Istruzioni, verifiche e limiti](../docs/release/gold-2.16.md).
+
 # Aggiornamento Gold 2.15
 
 [Scarica il setup Windows x64 2.15](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.15/downloads/Gold-Update-2.15-Reviewed-Legends-x64-Setup.exe).

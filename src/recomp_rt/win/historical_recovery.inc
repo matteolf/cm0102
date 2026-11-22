@@ -53,7 +53,7 @@ static int recovery_pack_step(void)
   uint32_t kept=0;
   /* Compact only validated legacy rows; normal current packs take no copy. */
   for(uint32_t i=0;i<recovery.n;i++)if(gold_intake_birth_allowed(recovery.data+i*ROW)){gold_historical_person_fix(recovery.data+i*ROW);if(kept!=i)memcpy(recovery.data+kept*ROW,recovery.data+i*ROW,ROW);kept++;}
-  free(pack);pack=recovery.data;recovery.data=NULL;count=kept;attempted=1;
+  free(pack);pack=recovery.data;recovery.data=NULL;count=kept;attempted=1;append_historical_pack();
   snprintf(pack_source,sizeof pack_source,"%s",recovery.source);++generation;
   fprintf(stderr,"recomp: missing-player recovery: validated %u catalogue players in background slices\n",count);
  }
@@ -91,7 +91,7 @@ static int recovery_index_step(void)
    pair_key(key,a?win_str(a):"",win_str(b));if(!map_put(&present,key,i+1))return -1;
    if(!nat||nation<nat||(nation-nat)%290u||(nation-nat)/290u>=nn)continue;
    unsigned born=rd16(g_mem,s+18),day=rd16(g_mem,s+16);int m,d;
-   if(born<1901||born>9987||day>=365u+(rd32(g_mem,s+20)!=0))continue;
+   if(born<1800||born>9987||day>=365u+(rd32(g_mem,s+20)!=0))continue;
    month_day(rd32(g_mem,s+20)?2000:2001,day,&m,&d);if(d>month_days(born,m))continue;
    char country[32];snprintf(country,sizeof country,"nation%u",rd32(g_mem,nation));
    if(!index_aliases(a?win_str(a):"",win_str(b),string_at(common)?win_str(common):"",born,doy(born,m,d),country,i+1))return -1;

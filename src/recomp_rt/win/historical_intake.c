@@ -105,7 +105,7 @@ static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_
 static void alias_key(char out[416],const char *name,unsigned born,unsigned day,const char *nation)
 {
  char n[208],country[208];normalize(n,name);normalize(country,nation);
- if(strlen(n)<6||!*country||born<1800||day>=(unsigned)(365+leap(born))){*out=0;return;}
+ if(strlen(n)<3||!*country||born<1800||day>=(unsigned)(365+leap(born))){*out=0;return;}
  snprintf(out,416,"%u:%u:%.100s:%.200s",born,day,country,n);
 }
 static void variant_first(char out[208],char head[208],const char *first,const char *last,unsigned born,unsigned day)
@@ -162,10 +162,23 @@ static uint32_t alias_present(const uint8_t *r)
    }
   }
  }
+ if(!id){
+  pair_key(key,(char*)r+32,(char*)r+84);uint32_t candidate=map_get(&present,key);
+  if(candidate&&candidate!=UINT32_MAX){
+   uint32_t s=rd32(g_mem,STAFF)+(candidate-1)*110u;unsigned born=rd16(g_mem,s+18),day=rd16(g_mem,s+16);int m,d;
+   if(born==get16(r+188)&&day<365u+(rd32(g_mem,s+20)!=0)&&np&&np!=UINT32_MAX&&rd32(g_mem,s+26)==np){
+    month_day(rd32(g_mem,s+20)?2000:2001,day,&m,&d);
+    if(d<=month_days(born,m)&&doy(born,m,d)==(int)get16(r+190))id=candidate;
+   }
+  }
+ }
  return id;
 }
 static int string_at(uint32_t p){return p && p < 0xef000000u-51u && memchr(g_mem+p,0,51)!=NULL;}
-static int free_agent(const uint8_t *r){return r[430]=='F'&&r[431]=='A';}
+static int free_agent(const uint8_t *r){return (r[430]=='F'&&r[431]=='A')||(!r[196]&&!r[248]);}
+
+#include "historical_pack.inc"
+
 static int load_pack(void)
 {
  if(attempted)return pack!=NULL;
@@ -190,7 +203,7 @@ static int load_pack(void)
  uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(gold_intake_birth_allowed(p+i*ROW)){gold_historical_person_fix(p+i*ROW);if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
  if(kept<n){uint8_t *smaller=realloc(p,kept?(size_t)kept*ROW:1);if(smaller)p=smaller;}
  n=kept;
- fclose(f);pack=p;count=n;snprintf(pack_source,sizeof pack_source,"%s",path);fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
+ fclose(f);pack=p;count=n;append_historical_pack();snprintf(pack_source,sizeof pack_source,"%s",path);fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
 bad:fclose(f);fprintf(stderr,"recomp: historical intake: rejected damaged player pack %s\n",path);return 0;
 }
 int historical_intake_prepare(const char *dir)
@@ -219,7 +232,7 @@ static void apply_starting_profiles(void)
   pair_key(key,win_str(first+a*60),win_str(last+b*60));if(!map_put(&live,key,i+1))rt_fatal("cannot index starting player identity");
   uint32_t ci=rd32(g_mem,at+12),cb=rd32(g_mem,0xae23f8u),cn=rd32(g_mem,0xae23a0u),ni=rd32(g_mem,at+0x1a),nb=rd32(g_mem,0xae23a8u),nn=rd32(g_mem,0xae2350u);
   int born=rd16(g_mem,at+18),day=(int16_t)rd16(g_mem,at+16),m,d;
-  if(ni<nn&&nb&&born>=1901&&day>=0&&day<365+(rd32(g_mem,at+20)!=0)){
+  if(ni<nn&&nb&&born>=1800&&day>=0&&day<365+(rd32(g_mem,at+20)!=0)){
    month_day(rd32(g_mem,at+20)?2000:2001,day,&m,&d);
    if(string_at(nb+ni*290u+4)&&!index_aliases(win_str(first+a*60),win_str(last+b*60),ci<cn&&string_at(cb+ci*60)?win_str(cb+ci*60):"",born,doy(born,m,d),win_str(nb+ni*290u+4),i+1))rt_fatal("cannot index starting player aliases");
   }
@@ -698,14 +711,22 @@ void historical_intake_new_game(void)
  uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0,partial=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
   if(!(i%512u)){historical_intake_progress(100+(uint32_t)((uint64_t)i*899u/count),1000);if(rt_unwinding)break;}
-  const uint8_t *r=pack+i*ROW;if(gold_legend_retired_before(r,year))continue;char key[416];pair_key(key,(char*)r+32,(char*)r+84);
-  if(map_get(&present,key)&&!gold_legend_record(r)){existing++;continue;}
+  const uint8_t *r=pack+i*ROW;if(gold_legend_retired_before(r,year))continue;
+  int early_bd;if(year<2001&&born_age(r,year,day,&early_bd)<12){pending++;continue;}
+  char key[416];pair_key(key,(char*)r+32,(char*)r+84);
   uint32_t alias=alias_present(r);
   if(alias){
    if(alias==UINT32_MAX){failed++;if(placement_warnings++<16)fprintf(stderr,"recomp: ambiguous existing player alias %.51s %.51s; birth/nation match multiple IDs; insertion deferred\n",r+32,r+84);}
-   else{existing++;if(placement_warnings++<16)fprintf(stderr,"recomp: existing player alias matched staff=%u name=%.51s %.51s; same birth date and nationality; no duplicate inserted\n",alias-1,r+32,r+84);}
+   else{if(!intake_ledger_record(r,alias-1))rt_fatal("cannot record existing historical identity");existing++;if(placement_warnings++<16)fprintf(stderr,"recomp: existing player alias matched staff=%u name=%.51s %.51s; same birth date and nationality; no duplicate inserted\n",alias-1,r+32,r+84);}
    continue;
   }
+  uint32_t named=map_get(&present,key);
+  if(named){
+   if(named==UINT32_MAX){failed++;continue;}
+   unsigned by=rd16(g_mem,rd32(g_mem,STAFF)+(named-1)*110u+18);
+   if(by<1800||by==1900||get32(r+192)){existing++;continue;} /* unresolved birthday cannot justify a duplicate */
+  }
+  if(year<2001){pending++;continue;} /* bounded idle recovery, never bulk insertion during historical creation */
   normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
   if(!nation||nation==UINT32_MAX){failed++;continue;}
   uint32_t club=initial_club(r);

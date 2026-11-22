@@ -89,10 +89,10 @@ static const char *db_make_person(const Catalog *c,const Person *old,char fields
  if(!fields[2][0])memset(p->b+32,0,52);
  if(!from_utf8(fields[3],p->b+84))return "cognome mancante o non valido: massimo 50 caratteri CP1252, senza formule";
  if(!db_birth(fields[4],p))return "data_nascita non valida: usa AAAA-MM-GG, per esempio 2005-03-21";
- if(!gold_intake_birth_allowed(p->b))return "Nati prima del 01-01-1980: occorre una identita storica verificata con fine carriera";
+ if(!gold_intake_birth_allowed(p->b))return "Data di nascita non valida (intervallo 1800-9987)";
  if(!from_utf8(fields[5],p->b+300))return "nazione mancante: copia il nome esatto da una riga valida";
  int unemployed=!fields[6][0]&&!fields[7][0];
- if(unemployed){memset(p->b+196,0,104);p->b[430]='F';p->b[431]='A';}
+ if(unemployed){memset(p->b+196,0,104);gold_historical_free_marker(p->b,1);}
  else if(!from_utf8(fields[6],p->b+196)||!from_utf8(fields[7],p->b+248))return "club e nazione_club sono obbligatori: copia la coppia esatta da una riga valida";
  if(!identity(p))return "nome e cognome non formano un'identita valida";
  if(!mapping_known(c,p))return "nazione o coppia club/nazione_club non presenti nel catalogo: non usare sigle o traduzioni diverse";
@@ -108,7 +108,7 @@ static const char *db_make_person(const Catalog *c,const Person *old,char fields
  if(!old){put32(p->b+432,(year+12)*10000+701);put32(p->b+436,year+12);put32(p->b+440,u32(p->b+432));}
  else if(snap&&(year>snap||snap-year>100))return "data_nascita incompatibile con la data del database originale: controlla anno e versione della fonte";
  unsigned flags=(old&&!unemployed)?(u32(old->b+444)&CAREER):0;
- if(unemployed)flags|=FREE_AGENT;else p->b[430]=p->b[431]=0;
+ if(unemployed)flags|=FREE_AGENT;else gold_historical_free_marker(p->b,0);
  if((flags&CAREER)&&u32(p->b+436)<year+5u)return "data_nascita incompatibile con l'anno del primo club: correggi la fonte senza inventare una data";
  put32(p->b+444,flags);return NULL;
 }

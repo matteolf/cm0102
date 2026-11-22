@@ -46,6 +46,8 @@ static int free_agents;
 static int daily_windows;static unsigned fixed_contracts;
 static const char *import_path;
 const char *player_import_pack_path(void){return import_path;}
+int player_import_historical_installed(void){return 0;}
+const char *player_import_historical_pack_path(void){return NULL;}
 static const char *history_path,*english_path;
 int win_existing_file(const char *p,char *out,size_t n){const char *path=!strcmp(p,"eng.lng")?english_path:history_path;if(!path)return 0;snprintf(out,n,"%s",path);return 1;}
 FILE *host_fopen(const char *path,const char *mode){return fopen(path,mode);}

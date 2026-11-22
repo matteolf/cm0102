@@ -1,0 +1,52 @@
+{
+  "1965-66.zip": {
+    "sha256": "ffe774f4a7b48a17b60df3a0fe59667d04918c9ea46790e282efaf0676ccdb46",
+    "native_competition_tables_identical": [
+      11,
+      12,
+      16
+    ],
+    "career_metadata": "GHTM0002",
+    "staff": 29590
+  },
+  "1970-71.zip": {
+    "sha256": "a0fef7744a0df96e9a6d86561c0673dea0cc1cbabeba16d65c2788ccde1b26c2",
+    "native_competition_tables_identical": [
+      11,
+      12,
+      16
+    ],
+    "career_metadata": "GHTM0002",
+    "staff": 14032
+  },
+  "1984-85.zip": {
+    "sha256": "f49c499d3d89a7df258792e2db5acdda5488a13863c381d72c668ee28df7dff9",
+    "native_competition_tables_identical": [
+      11,
+      12,
+      16
+    ],
+    "career_metadata": "GHTM0002",
+    "staff": 73099
+  },
+  "1993-94.zip": {
+    "sha256": "d67f038ae671c3a4d94b134416c49a2c711b0dc0fcf216c7aa76027028d29d0d",
+    "native_competition_tables_identical": [
+      11,
+      12,
+      16
+    ],
+    "career_metadata": "GHTM0002",
+    "staff": 45615
+  },
+  "1998-99.zip": {
+    "sha256": "c947b01258593c16dc8d8bfbf5b869d224a0ac72d46b9da324824531f5170a88",
+    "native_competition_tables_identical": [
+      11,
+      12,
+      16
+    ],
+    "career_metadata": "GHTM0002",
+    "staff": 42672
+  }
+}

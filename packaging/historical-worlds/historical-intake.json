@@ -1,0 +1,13 @@
+{
+  "players": 185808,
+  "bytes": 80269080,
+  "sha256": "4d4432ade90191073ec4cc9c38972e82a534ff4f9bede6028d6436f5a0d86475",
+  "policy": "Known completed career ends when documented; otherwise new admissions stop after the latest evidenced playing year. Observation is not represented as a retirement date. Already active saved actors are never forcibly retired.",
+  "counts": {
+    "no_confirmed_playing_year": 33,
+    "merged_repeated_identity": 60442,
+    "already_in_modern_pack": 37282
+  },
+  "generation": "4d4432ade9019107",
+  "catalog_sha256": "531d84f1ab02b6b05629be83014199dfb72c4aed1a11a16423d6097b1a83a68a"
+}

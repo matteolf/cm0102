@@ -19,10 +19,10 @@ int main(void)
  assert(issue_add(&c,c.sources,"CSV",UINT32_MAX,"",&boundary));c.issues[2].corrected=person("Boundary",1970,100);put32(c.issues[2].state,1);
  assert(issue_add(&c,c.sources,"Data/",3,"",&raw));c.issues[3].corrected=fixed;put32(c.issues[3].state,1);
  uint32_t ready;assert(save_catalog(dir,&c,&ready));assert(ready==3);catalog_free(&c);
- assert(player_import_prepare_catalog(report,sizeof report));assert(strstr(report,"1980"));
- assert(load_catalog(dir,&c));assert(c.n==2&&c.ni==1&&c.ns==1);assert(valid_pack(&c));for(uint32_t i=0;i<c.n;i++)assert(u16(c.p[i].b+188)==1980&&!u16(c.p[i].b+190));
- int correction=0;for(uint32_t i=0;i<c.ni;i++)if(u32(c.issues[i].state)==1){assert(u16(c.issues[i].original.b+188)==1979&&u16(c.issues[i].corrected.b+188)==1980);correction++;}assert(correction==1);catalog_free(&c);
+ assert(player_import_prepare_catalog(report,sizeof report));assert(strstr(report,"Pulizia"));
+ assert(load_catalog(dir,&c));assert(c.n==3&&c.ni==2&&c.ns==1);assert(valid_pack(&c));unsigned old_kept=0,manual_kept=0;for(uint32_t i=0;i<c.n;i++){old_kept+=u16(c.p[i].b+188)==1979;manual_kept+=u16(c.p[i].b+188)==1970;}assert(old_kept==1&&manual_kept==1);
+ int correction=0;for(uint32_t i=0;i<c.ni;i++)if(u32(c.issues[i].state)==1&&u16(c.issues[i].original.b+188)==1979){assert(u16(c.issues[i].corrected.b+188)==1980);correction++;}assert(correction==1);catalog_free(&c);
  char before[17],after[17];assert(current(dir,before)==1);assert(player_import_prepare_catalog(report,sizeof report));assert(current(dir,after)==1&&!strcmp(before,after));
  HostDir *entries=host_opendir(dir);assert(entries);const char *name;while((name=host_readdir(entries))){if(!strcmp(name,".")||!strcmp(name,".."))continue;snprintf(path,sizeof path,"%s/%s",dir,name);assert(!host_unlink(path));}host_closedir(entries);assert(!rmdir(dir));
- puts("PASS: legacy catalogue cleanup, January 1980 boundary, preserved valid correction, old manual overlay removed, idempotent prepare");return 0;
+ puts("PASS: legacy catalogue cleanup, historical births admitted, preserved valid correction, old manual overlay removed, idempotent prepare");return 0;
 }

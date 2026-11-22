@@ -6,6 +6,7 @@
 #define START_DATE_YEAR_LAST 2026
 typedef struct { int year, month, day; } StartDate;
 int start_date_preferred_year(int fallback);
+int start_date_absolute_year(void);
 int start_date_save_auto(int year);
 int start_date_days(int year,int month);
 /* Calendar year of the selected season only; extended run-up is unsupported. */

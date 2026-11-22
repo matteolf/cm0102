@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+int start_date_absolute_year(void){const char *v=options_string(OPT_START_DATE);return v&&((strlen(v)>=10&&v[4]=='-')||(!strncmp(v,"auto:",5)&&strlen(v)==9));}
 static int leap(int y){return y%4==0&&(y%100!=0||y%400==0);}
 int start_date_days(int year,int month)
 {

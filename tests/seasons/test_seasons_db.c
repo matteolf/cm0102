@@ -240,7 +240,7 @@ static void test_prepare_without_zip(void)
     SeasonsPrepare r;
     memset(&r, 0, sizeof r);
     CHECK(seasons_db_prepare_in(game, save, 2001, &r) == SEASONS_PREPARE_OFFICIAL);
-    CHECK(seasons_db_prepare_year_in(game,save,1900,&r)==SEASONS_PREPARE_NO_DATABASE);
+    CHECK(seasons_db_prepare_year_in(game,save,1900,&r)==SEASONS_PREPARE_NO_ZIP);
     CHECK(seasons_db_prepare_year_in(game,save,2027,&r)==SEASONS_PREPARE_NO_DATABASE);
     CHECK(seasons_db_prepare_year_in(game,save,1970,&r)==SEASONS_PREPARE_NO_DATABASE);
     CHECK(seasons_db_prepare_year_in(game,save,2026,&r)==SEASONS_PREPARE_OFFICIAL);
