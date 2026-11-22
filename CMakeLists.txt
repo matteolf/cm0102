@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.19 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.21 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.19")
+set(CM0102_DISPLAY_VERSION "2.21")
 
 find_package(SDL2 REQUIRED)
 
@@ -256,6 +256,15 @@ if(NOT WIN32)
         target_link_options(unaffiliated_clubs_test PRIVATE "LINKER:--gc-sections")
     endif()
     add_test(NAME unaffiliated_clubs COMMAND unaffiliated_clubs_test)
+    add_executable(historical_super_test tests/seasons/test_historical_super.c )
+    target_include_directories(historical_super_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_compile_options(historical_super_test PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        target_link_options(historical_super_test PRIVATE "LINKER:-dead_strip")
+    else()
+        target_link_options(historical_super_test PRIVATE "LINKER:--gc-sections")
+    endif()
+    add_test(NAME historical_super COMMAND historical_super_test)
     add_executable(youth_leagues_ui_test tests/teams/test_youth_leagues_ui.c
         src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_leagues_runtime.c
         src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c)

@@ -178,6 +178,8 @@ static int string_at(uint32_t p){return p && p < 0xef000000u-51u && memchr(g_mem
 static int free_agent(const uint8_t *r){return (r[430]=='F'&&r[431]=='A')||(!r[196]&&!r[248]);}
 
 #include "historical_pack.inc"
+#include "start_date.h"
+#include "historical_careers.inc"
 
 static int load_pack(void)
 {
@@ -197,7 +199,13 @@ static int load_pack(void)
  for(uint32_t i=0;i<n;i++){
   uint8_t *r=p+i*ROW;unsigned year=get16(r+188),day=get16(r+190);uint8_t any=0;for(int k=0;k<32;k++)any|=r[k];
   if(!any||year<1800||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(i&&memcmp(r-ROW,r,32)>=0)){free(p);goto bad;}
-  const unsigned offsets[]={32,84,136,196,248,300};for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=0&&k!=2&&!(free_agent(r)&&(k==3||k==4))&&!r[offsets[k]])){free(p);goto bad;}
+  /* A historical club can have an unresolved country. That is a placement
+   * issue, not a corrupt payload: initial_club defers that person safely.
+   * Rejecting the whole pack here also disabled every valid modern player. */
+  if(!recovery_row_valid(r,i?r-ROW:NULL)){
+   fprintf(stderr,"recomp: historical intake: invalid row %u (birth=%u day=%u name=%.51s %.51s)\n",i+1,year,day,r+32,r+84);
+   free(p);goto bad;
+  }
  }
  /* Filter legacy packs too, after validating their entire CRC and layout. */
  uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(gold_intake_birth_allowed(p+i*ROW)){gold_historical_person_fix(p+i*ROW);if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
@@ -237,7 +245,8 @@ static void apply_starting_profiles(void)
    if(string_at(nb+ni*290u+4)&&!index_aliases(win_str(first+a*60),win_str(last+b*60),ci<cn&&string_at(cb+ci*60)?win_str(cb+ci*60):"",born,doy(born,m,d),win_str(nb+ni*290u+4),i+1))rt_fatal("cannot index starting player aliases");
   }
  }
- unsigned changed=0;
+ historical_starting_careers();
+ unsigned changed=0,matured=0;
  for(uint32_t i=0;i<count;i++){
   const uint8_t *r=pack+i*ROW;pair_key(key,(char*)r+32,(char*)r+84);uint32_t id=map_get(&live,key);if(!id)id=alias_present(r);if(!id||id==UINT32_MAX)continue;
   uint32_t at=staff+(id-1)*110,pid=rd32(g_mem,at+0x61);int born=rd16(g_mem,at+0x12),day=(int16_t)rd16(g_mem,at+0x10),m,d;
@@ -248,7 +257,21 @@ static void apply_starting_profiles(void)
   if(historical_choose_profile(g_mem+p,r+352))historical_best_personality(g_mem+at+0x56,r+422);
   changed+=memcmp(before,g_mem+p,70)!=0;
  }
- map_free(&live);map_free(&aliases);fprintf(stderr,"recomp: new-career base profiles: %u updated before native initialization; highest CA profile and independent maximum PA\n",changed);
+ /* Apply after all source comparisons, once, while attributes are absolute.
+  * A restored save never enters this path. */
+ StartDate initial={season_start_year(),1,1};start_date_read(season_start_year(),&initial);
+ int initial_day=doy(initial.year,initial.month,initial.day);
+ for(uint32_t i=0;i<sn;i++){
+  uint32_t at=staff+i*110,pid=rd32(g_mem,at+0x61);
+  int born=rd16(g_mem,at+18),bd=(int16_t)rd16(g_mem,at+16);
+  if(pid>=pn||born<1800||born==1900||bd<0)continue;
+  uint8_t *p=g_mem+players+pid*70;int before=(int16_t)get16(p+5);
+  int bm,dd;month_day(rd32(g_mem,at+20)?2000:2001,bd,&bm,&dd);
+  int birthday=doy(initial.year,bm,dd>month_days(initial.year,bm)?month_days(initial.year,bm):dd);
+  historical_database_mature(p,initial.year-born-(initial_day<birthday));
+  matured+=(int16_t)get16(p+5)!=before;
+ }
+ map_free(&live);map_free(&aliases);fprintf(stderr,"recomp: new-career base profiles: %u source updates, %u age/potential corrections before native initialization\n",changed,matured);
 }
 void historical_intake_before_id_pass(void)
 {
@@ -373,6 +396,7 @@ static int build_maps(void)
 }
 static uint32_t initial_club(const uint8_t *r)
 {
+ uint32_t dated=historical_career_club(r);if(dated)return dated;
  if(free_agent(r))return 0;
  char key[416];pair_key(key,(char*)r+196,(char*)r+248);uint32_t c=map_get(&clubs,key);if(c)return c;
  const char *legend_alias=gold_legend_club_alias(r);
@@ -611,17 +635,19 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   resolved[off]=(uint8_t)call(0x544380u,0,2,rating);if(rt_unwinding)return 0;
  }
  int scale=age>=20?100:25+(age-12)*75/8;
- int scaled_ca=ca*scale/100;if(scaled_ca<1)scaled_ca=1;
- historical_attributes_prepare(g_mem+pdata,r+352,resolved,scaled_ca);wr32(g_mem,pdata,pn);
+ int scaled_ca=historical_ability_at_age(ca,pa,age);
+ /* Anchor relative skills to the observed source CA, then set the age-based
+  * CA. Anchoring to the target froze a young legend's displayed attributes. */
+ historical_attributes_prepare(g_mem+pdata,r+352,resolved,ca);wr32(g_mem,pdata,pn);
  {uint32_t tm=rd32(g_mem,0xde1f44u),tr=tm?rd32(g_mem,tm+0x651d):0;
   if(tr){memset(g_mem+tr+pn*6u,0,6);g_mem[tr+pn*6u]=g_mem[pdata+0xf]>=15?6:1;}}
- wr16(g_mem,pdata+5,(unsigned)(ca*scale/100)>0?(unsigned)(ca*scale/100):1);wr16(g_mem,pdata+7,pa);
+ wr16(g_mem,pdata+5,scaled_ca);wr16(g_mem,pdata+7,pa);
  for(int off=9;off<=13;off+=2){int rep=(int16_t)rd16(g_mem,pdata+off);if(rep<1)rep=1;if(rep>10000)rep=10000;rep=rep*scale/100;wr16(g_mem,pdata+off,rep?rep:1);}
  wr32(g_mem,s+4,first);wr32(g_mem,s+8,last);wr32(g_mem,s+12,common);date_set(s+16,get16(r+188),birth_day);
  for(unsigned i=0;i<8;i++)if(r[422+i]>=1&&r[422+i]<=20)g_mem[s+0x56+i]=r[422+i];
  wr16(g_mem,s+0x18,age);wr32(g_mem,s+0x1a,nation);wr32(g_mem,s+0x1e,0);g_mem[s+0x3d]=11;g_mem[s+0x6d]=0;
  call(0x538ec0u,0,1,&s);if(rt_unwinding)return 0;call(0x538bc0u,0,1,&s);if(rt_unwinding)return 0;
- if(free_agent(r)){
+ if(!club){
   /* Native regeneration had its random placement disabled. A free agent must
    * retain absent contract indexes, no squad and no synthetic club history. */
   uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return 0;
@@ -730,7 +756,7 @@ void historical_intake_new_game(void)
   normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
   if(!nation||nation==UINT32_MAX){failed++;continue;}
   uint32_t club=initial_club(r);
-  if(!free_agent(r)&&(!club||club==UINT32_MAX)){failed++;if(placement_warnings++<16)fprintf(stderr,"recomp: initial club unavailable: %.51s %.51s -> %.51s; retained for retry, not a free agent\n",r+32,r+84,r+196);continue;}
+  if(club==UINT32_MAX||(!free_agent(r)&&!club)){failed++;if(placement_warnings++<16)fprintf(stderr,"recomp: initial club unavailable: %.51s %.51s -> %.51s; retained for retry, not a free agent\n",r+32,r+84,r+196);continue;}
   int bd,age=born_age(r,year,day,&bd);uint8_t seed[ROW];memcpy(seed,r,ROW);
   if(age<12||!club){memset(seed+196,0,104);seed[430]='F';seed[431]='A';}
   int inserted=insert_player(seed,age<12?0:club,nation,age<12?12:age,bd);

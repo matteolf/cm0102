@@ -268,6 +268,41 @@ static void rounds_made(uint32_t cup, uint32_t stage, uint32_t count_ptr)
     fprintf(stderr, "recomp: super cups: %s %u/%02u: semi-finals and final\n", file, year, (year + 1) % 100);
 }
 
+/* Before the source database's era, cup history can legitimately be absent
+ * (Italy's cup did not exist in 1899). 0x65fb86..0x65fbbb asserts at line
+ * 212 on a missing winner. Keep the Gold format without inventing history:
+ * preserve available qualifiers, fill only missing places from the league. */
+static int historical_super_teams(uint32_t self,const SuperCup *cup)
+{
+    if(!season_game()||season_start_year()>=2001||!readable(self))return 0;
+    uint32_t out[2]={placed(cup->league,0),placed(cup->cup,0)};
+    if(rt_unwinding)return 0;
+    if(out[0]&&out[0]==out[1])out[1]=placed(cup->cup,1);
+    if(rt_unwinding|| (out[0]&&out[1]&&out[0]!=out[1]))return 0;
+    uint32_t base=rd32(g_mem,CLUBS);
+    int32_t count=(int32_t)rd32(g_mem,CLUB_COUNT)-2*(int32_t)rd32(g_mem,CLUB_COUNT_LESS);
+    int32_t key=(int32_t)rd32(g_mem,cup->league);
+    for(int slot=0;slot<2;slot++){
+        if(out[slot])continue;uint32_t best=0;int rank=1000000;
+        for(int32_t i=0;readable(base)&&i<count&&i<200000;i++){
+            uint32_t club=base+(uint32_t)i*CLUB_SIZE,division=rd32(g_mem,club+0x57);
+            if(club==out[0]||club==out[1]||!readable(division)||(int32_t)rd32(g_mem,division)!=key)continue;
+            int place=(int8_t)g_mem[club+CLUB_LAST_PLACE];
+            uint32_t last=rd32(g_mem,club+CLUB_LAST_DIVISION);
+            int r=readable(last)&&(int32_t)rd32(g_mem,last)==key&&place>0?place:1000+i;
+            if(r<rank){rank=r;best=club;}
+        }
+        out[slot]=best;
+    }
+    if(!out[0]||!out[1]||out[0]==out[1])return 0;
+    uint32_t list=game_malloc(12);if(!list)return 0;
+    /* Match the native picker: its caller owns any previous list. */
+    wr32(g_mem,list,out[0]);wr32(g_mem,list+6,out[1]);
+    wr32(g_mem,self+CUP_TEAM_LIST,list);wr16(g_mem,self+CUP_TEAMS,2);
+    fprintf(stderr,"recomp: historical super cup %s: missing qualifiers filled from its league; history unchanged\n",cup->file);
+    rt_ret_stdcall(1,0);return 1;
+}
+
 void o_0065fa60(void);
 void o_00858aa0(void);
 void o_0065f920(void);
@@ -292,6 +327,7 @@ RT_WRAP(0065fa60, super_ita_teams)
         rt_ret_stdcall(1, 0);
         return;
     }
+    if(historical_super_teams(self,&cups[0]))return;
     o_0065fa60();
     if (!rt_unwinding) teams_made(self);
 }
@@ -299,6 +335,7 @@ RT_WRAP(0065fa60, super_ita_teams)
 RT_WRAP(00858aa0, super_spa_teams)
 {
     uint32_t self = cpu.ecx;
+    if(historical_super_teams(self,&cups[1]))return;
     o_00858aa0();
     if (!rt_unwinding) teams_made(self);
 }

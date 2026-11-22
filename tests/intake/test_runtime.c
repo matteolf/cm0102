@@ -6,6 +6,7 @@
 #include "historical_capacity.h"
 #include "intake_ledger.h"
 #include "club_teams.h"
+#include "start_date.h"
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
@@ -21,6 +22,8 @@ unsigned youth_team_for_club(unsigned club,int age){(void)club;if(!youth_playabl
 const uint32_t rt_site_main_poll=0x123456u;
 uint64_t host_unix_time_us(void){static uint64_t now;return now+=10;}
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;uint32_t rt_historical_spare=1325,rt_historical_kept;
+int season_start_year(void){return g_mem&&rd16(g_mem,0xae2c92)?rd16(g_mem,0xae2c92):2001;}
+int start_date_read(int season,StartDate *date){(void)season;(void)date;return 0;}
 void rt_attribute_audit(const char *stage){(void)stage;}
 static unsigned arrival_notices;
 void intake_arrival_news(uint32_t staff,uint32_t club,unsigned team,int age,int birthday){(void)staff;(void)club;(void)team;assert(age>=12);assert(!birthday||age==12);arrival_notices++;}

@@ -27,7 +27,7 @@ static int recovery_row_valid(const uint8_t *r,const uint8_t *previous)
  unsigned year=get16(r+188),day=get16(r+190);uint8_t any=0;for(int k=0;k<32;k++)any|=r[k];
  if(!any||year<1800||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(previous&&memcmp(previous,r,32)>=0))return 0;
  const unsigned offsets[]={32,84,136,196,248,300};
- for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||(k!=0&&k!=2&&!(free_agent(r)&&(k==3||k==4))&&!r[offsets[k]]))return 0;
+ for(int k=0;k<6;k++)if(!memchr(r+offsets[k],0,51)||((k==1||k==5)&&!r[offsets[k]]))return 0;
  return 1;
 }
 /* Return 0 while reading, 1 when the immutable pack is ready, -1 on failure.
@@ -220,7 +220,7 @@ static void recovery_poll_inner(void)
   if((r[32]&&!first)||!last){recovery_problem(r,"canonical name missing in saved database");goto next;}
   uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);player_end=rt_block_size(rd32(g_mem,PLAYER))/70u;
   if(pn>=player_end||!intake_ledger_reserve(1)||!club_teams_reserve(1)||!contracts_reserve(1)){recovery_problem(r,"reserved capacity unavailable; live tables kept in place");goto next;}
-  uint32_t club=initial_club(r);if(!free_agent(r)&&(!club||club==UINT32_MAX)){recovery_problem(r,"assigned source club unavailable; not converted to a free agent");goto next;}
+  uint32_t club=initial_club(r);if(club==UINT32_MAX||(!free_agent(r)&&!club)){recovery_problem(r,"assigned source club unavailable; not converted to a free agent");goto next;}
   uint8_t seed[ROW];memcpy(seed,r,ROW);
   if(!club){memset(seed+196,0,104);seed[430]='F';seed[431]='A';}
   if(seed[136]&&!map_get(names+2,(char*)seed+136))memset(seed+136,0,52); /* optional display alias */

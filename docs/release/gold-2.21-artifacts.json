@@ -1,0 +1,27 @@
+{
+  "version": "2.21",
+  "prerequisite": "2.20",
+  "preserved_release": "4d8496d0 (v2.0.20)",
+  "installer": {
+    "file": "downloads/Gold-Update-2.21-1900-Title-x64-Setup.exe",
+    "bytes": 8320458,
+    "sha256": "6e49976a4fb2b03085fdbed163e921894874792f8bb8d5e9da7abe5c7ebd8f75"
+  },
+  "runtime_sha256": "97b42e11847f2d26e71cf6c903af5526fa4c9a55c47fa0ff24069df5d62f7103",
+  "title_code": "display.c byte-identical to v2.0.10",
+  "targeted_tests": {
+    "asan_ubsan": [
+      "historical_super",
+      "player_visibility",
+      "updates_screen"
+    ],
+    "passed": 3,
+    "seconds": 0.05
+  },
+  "new_players_added_by_this_update": 0,
+  "players_from_220_preserved": 1000,
+  "limitations": [
+    "No full interactive Windows gameplay run",
+    "Club mapping and worldwide roster gaps of 2.20 are preserved; not claimed resolved"
+  ]
+}
