@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "people": [{
+    "first_name": "Francesco", "surname": "Antonioli", "nation": "Italy",
+    "birth_date": "1969-09-14",
+    "recognized_source_dates": ["1969-09-13", "1969-09-14", "1969-09-15"],
+    "source_ids_found": ["01af191d7a100d2277408a510600890d75481df3a40899f301b5a02a09cd20b8", "52c29cf235a41ad42084416098e648a6d7eb03f6fe4f0f10c05af8e8c7383b36", "85c71e70c7e895b01b8463d06cc2160e894238b5860c8e3f14e34e3c55665d81"],
+    "sources": ["https://www.olympedia.org/athletes/25982", "https://www.rsssf.org/players/antoniolidata.html", "https://www.magliarossonera.it/protagonisti/Gioc-Antonioli.html"],
+    "policy": "Normalize these verified source dates only. Use one DOB-qualified identity; best whole CA profile and independent maximum PA. Explicit local edits or deletions take precedence. No live save records are deleted."
+  }]
+}

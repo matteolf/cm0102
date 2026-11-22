@@ -3,6 +3,7 @@
 #define GOLD_HISTORICAL_LEGENDS_H
 #include <stdint.h>
 #include <string.h>
+#include "career_ends.h"
 typedef struct { unsigned id,year,day,end; const char *first,*last,*nation,*club,*club_nation,*club_alias; } GoldLegend;
 static const char gold_legends_archive_sha256[] = "9319c676ae840161e02bc9992c57a2a1497498ed8df52b0da45a56a566ba50e2";
 static const GoldLegend gold_legends[] = {
@@ -52,6 +53,7 @@ static inline void gold_historical_free_marker(uint8_t *r,int free_agent) {
  if(year<1800||year>2026){r[430]=free_agent?'F':0;r[431]=free_agent?'A':0;}
 }
 static inline int gold_legend_retired_before(const uint8_t *r,int year) {
+ unsigned known=gold_career_end((char*)r+32,(char*)r+84,(char*)r+136,r[188]|(unsigned)r[189]<<8,r[190]|(unsigned)r[191]<<8,(char*)r+300);if(known)return year>(int)known;
  unsigned end=r[430]|(unsigned)r[431]<<8;unsigned limit=end&0x7fffu;
  if(limit>=1800&&limit<=2026)return year>(int)limit; /* high bit: last evidenced playing year, not a retirement claim */
  const GoldLegend *v=gold_legend_record(r);return v&&v->end&&year>(int)v->end;

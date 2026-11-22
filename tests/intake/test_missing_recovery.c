@@ -41,6 +41,15 @@ int main(void)
  unsigned calls=regen_calls;date(2015,202);historical_intake_day();polls(100);assert(regen_calls==(int)calls); /* repeat detects no duplicates */
  uint32_t n=intake_ledger_tail_size(),base;uint8_t *saved=malloc(n);intake_ledger_tail_write(saved);intake_ledger_reset();assert(intake_ledger_tail_split(saved,n,&base)&&intake_ledger_tail_read(saved,n,base));free(saved);
  historical_intake_reset();historical_intake_loaded();polls(100);assert(regen_calls==(int)calls); /* ledger survives reload */
+ /* Invalid CA recovery must restore only the CA, not raw skills or PA.
+  * Exercise both screenshot signatures and the valid developed-value guard. */
+ for(unsigned pass=0;pass<3;pass++){
+  int bad_ca=pass==0?-32:pass==1?-21152:167;
+  wr16(g_mem,PLAYER_BASE+5,(unsigned)bad_ca);memcpy(original,g_mem+PLAYER_BASE,70);
+  historical_intake_reset();historical_intake_loaded();polls(100);
+  if(pass<2)wr16(original,5,120); /* record()'s verified source CA */
+  assert(!memcmp(original,g_mem+PLAYER_BASE,70));
+ }
  /* A later catalogue generation adds a 35-year-old, no birthday/window gate. */
  record(rows+1296,4,"Late","July",1980,183,"AC Milan");
  char second[]="/tmp/missing-next-XXXXXX";fd=mkstemp(second);assert(fd>=0);close(fd);write_pack(second,rows,7,0);setenv("RECOMP_INTAKE_PACK",second,1);
@@ -64,7 +73,7 @@ int main(void)
   game_on=0;assert(historical_intake_reload());game_on=1;intake_ledger_reset();club_teams_reset();setup();
   strcpy((char*)g_mem+0x1700000+2*60,native_first[variant]);strcpy((char*)g_mem+0x1701000+2*60,native_last[variant]);
   wr16(g_mem,STAFF_BASE+18,years[variant]);wr16(g_mem,STAFF_BASE+16,days[variant]);wr32(g_mem,STAFF_BASE+20,variant==0);wr32(g_mem,STAFF_BASE+0x1a,NATION);
-  memcpy(original,g_mem+PLAYER_BASE,70);record(rows,1,source_first[variant],source_last[variant],years[variant],days[variant],"AC Milan");
+  wr16(g_mem,PLAYER_BASE+5,143);memcpy(original,g_mem+PLAYER_BASE,70);record(rows,1,source_first[variant],source_last[variant],years[variant],days[variant],"AC Milan");
   write_pack(path,rows,1,0);setenv("RECOMP_INTAKE_PACK",path,1);date(2015,200);
   historical_intake_loaded();polls(100);assert(regen_calls==(int)calls+1&&rd32(g_mem,0xae236c)==1);
   assert(!memcmp(original,g_mem+PLAYER_BASE,70));uint32_t matched;assert(intake_ledger_find(rows,&matched)&&matched==0);

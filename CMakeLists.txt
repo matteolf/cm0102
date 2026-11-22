@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.21 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.22 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.21")
+set(CM0102_DISPLAY_VERSION "2.22")
 
 find_package(SDL2 REQUIRED)
 
@@ -536,6 +536,12 @@ if(NOT WIN32)
     add_test(NAME starting_profile_higher_pa COMMAND starting_profile_merge_test)
     add_test(NAME starting_profile_higher_ca COMMAND starting_profile_merge_test --better-ca)
     add_test(NAME starting_profile_alias COMMAND starting_profile_merge_test --better-ca --alias)
+    add_executable(career_ends_test tests/intake/test_career_ends.c)
+    target_include_directories(career_ends_test PRIVATE src/recomp_rt/win)
+    add_test(NAME historical_career_ends COMMAND career_ends_test)
+    add_executable(ability_pool_test tests/intake/test_ability_pool.c src/recomp_rt/win/ability_pool.c)
+    target_include_directories(ability_pool_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME ability_pool_growth COMMAND ability_pool_test)
     add_executable(historical_positions_test tests/intake/test_positions.c src/recomp_rt/win/historical_attributes.c)
     target_include_directories(historical_positions_test PRIVATE src/recomp_rt/win)
     add_test(NAME historical_positions COMMAND historical_positions_test)

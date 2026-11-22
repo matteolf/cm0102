@@ -791,8 +791,10 @@ done:
 #include "player_import_policy.inc"
 #include "player_import_recovery.inc"
 #include "player_import_variants.inc"
+#include "player_import_verified_births.inc"
 static int consolidate_catalog(Catalog *c)
 {
+ verified_catalog_births(c);
  /* Normalize known source aliases once, preserving raw source snapshots. */
  for(uint32_t i=0;i<c->n;i++)corrected_known_profile(c->p+i);
  for(uint32_t i=0;i<c->ni;i++){

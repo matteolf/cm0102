@@ -34,7 +34,7 @@ RT_WRAP(005ce060, diagnostic_daily_competitions)
 {uint64_t t=begin("original competitions");o_005ce060();end("original competitions",t);}
 void o_005ce2d0(void);
 RT_WRAP(005ce2d0, diagnostic_daily_staff)
-{uint64_t t=begin("original staff update");o_005ce2d0();end("original staff update",t);}
+{uint64_t t=begin("original staff update");historical_ability_pool_prepare();o_005ce2d0();end("original staff update",t);}
 void o_004c7ac0(void);
 RT_WRAP(004c7ac0, diagnostic_daily_contracts)
 {uint64_t t=begin("original contracts");database_integrity_loaded();historical_intake_day();o_004c7ac0();end("original contracts",t);}

@@ -74,7 +74,7 @@ static int bundle_existing_signature(const Person *p,int which,uint8_t out[32])
 int player_import_install_bundle(const char *bundle,char *report,size_t room)
 {
  Catalog local={0},incoming={0},baseline={0};char dir[1600],token[17],old[17],previous[17]={0},path[1800],temp[1800],target[1800];
- uint8_t *protected=NULL,*corrected=NULL,*decisions=NULL,*existing=NULL;uint32_t np=0,nc=0,nd=0,ne=0,ready=0,added=0,reassigned=0;int ok=0;intptr_t held=-1;
+ uint8_t *protected=NULL,*corrected=NULL,*decisions=NULL,*existing=NULL;uint32_t np=0,nc=0,nd=0,ne=0,ready=0,added=0,reassigned=0,consolidated=0;int ok=0;intptr_t held=-1;
  if(!bundle||current(bundle,token)!=1||!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Pacchetto installer non disponibile.");return 0;}
  snprintf(path,sizeof path,"%s/import.lock",dir);held=import_lock(path);if(held==-1){message(report,room,"Importazione gia in corso. Aggiornamento rinviato.");return 0;}
  snprintf(path,sizeof path,"%s/%s",dir,bundle_marker_name(bundle));FILE *mark=host_fopen(path,"rb");
@@ -152,11 +152,13 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
  /* Profiles are already consolidated on both sides. Replaying historical
   * accepted snapshots here would overwrite later, better attributes. The
   * saver still enforces local deletion overlays and canonical identities. */
+ uint32_t before_save=local.n;
  if(!save_catalog(dir,&local,&ready)){message(report,room,"Aggiornamento non salvato: %s. Generazione precedente conservata.",save_error);goto done;}
+ consolidated=before_save-local.n;
  snprintf(temp,sizeof temp,"%s/%s.tmp",dir,bundle_marker_name(bundle));snprintf(target,sizeof target,"%s/%s",dir,bundle_marker_name(bundle));
  mark=host_fopen(temp,"wb");if(!mark){message(report,room,"Catalogo aggiornato; indicatore non salvato. Riprovare.");goto done;}
  int written=fwrite(token,1,16,mark)==16&&fputc('\n',mark)!=EOF;if(!flush_close(mark)||!written||replace_manifest(temp,target)){message(report,room,"Catalogo aggiornato; indicatore non salvato. Riprovare.");goto done;}
- message(report,room,"Database aggiornato: %u giocatori disponibili, %u identita aggiunte, %u club corretti. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.",ready,added,reassigned);ok=1;goto done;
+ message(report,room,"Database aggiornato: %u giocatori disponibili, %u identita aggiunte, %u club corretti, %u duplicati consolidati. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.",ready,added,reassigned,consolidated);ok=1;goto done;
  memory:message(report,room,"Memoria/limiti insufficienti. Database locale precedente conservato.");
  done:free(protected);free(corrected);free(decisions);free(existing);catalog_free(&baseline);catalog_free(&incoming);catalog_free(&local);if(held!=-1)import_unlock(held);return ok;
 }

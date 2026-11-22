@@ -14,6 +14,7 @@
 #include "season_rules.h"
 #include "seasons_db.h"
 #include "../host.h"
+#include "career_ends.h"
 
 #include <stdio.h>
 #include <stdlib.h>

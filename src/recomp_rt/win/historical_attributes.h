@@ -6,6 +6,7 @@ int historical_attribute_relative(unsigned offset);
 /* Source profiles may describe a teenage legend rather than his peak. */
 int historical_ability_at_age(int source_ca,int potential,int age);
 void historical_database_mature(uint8_t database[70],int age);
+void historical_ability_pool_prepare(void);
 void rt_attribute_audit(const char *stage);
 /* Database bytes are absolute 1..20; the running game stores 18 fields relative
  * to CA. Resolved contains the original regen's displayed absolute values. */

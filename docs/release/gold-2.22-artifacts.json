@@ -1,0 +1,44 @@
+{
+  "version": "2.22",
+  "prerequisite": "2.21",
+  "baseline": "eb35237782833cd0605055c372c6266219e2dcfb",
+  "installer": {
+    "file": "downloads/Gold-Update-2.22-Players-Careers-x64-Setup.exe",
+    "bytes": 8658806,
+    "sha256": "8da02b718192bebc75b9d08e9c272412061f43b5c3fae4bec9569564c0b18727"
+  },
+  "payload": {
+    "CM 01-02 Gold Edition.exe": {
+      "bytes": 35415040,
+      "sha256": "71bdc36fb44545ea6730bd098e748239e4c3499d2cb83b91e612c635e480e5bb",
+      "machine": "AMD64"
+    },
+    "add from downloaded database.exe": {
+      "bytes": 567296,
+      "sha256": "4098a72c3d0645b7c4b0e9b5b5a5cea68c6435ea24c6d4412f76dd6033d29b9b",
+      "machine": "AMD64"
+    }
+  },
+  "new_profiles": 263,
+  "preserved_previous_factory_records": 2837,
+  "total_factory_records": 3100,
+  "bundle_generation": "27be1d4e4b4b9a0c",
+  "bundle_hashes": {
+    "current": "4b09bfa78d90ee9c784b6b3f98552ad2b532be3a272645b2318417c0c381bf06",
+    "players-27be1d4e4b4b9a0c.bin": "27be1d4e4b4b9a0cc1f9e5bd9708cc90aed550f00cafb9da73050bd0df0b730b",
+    "catalog-27be1d4e4b4b9a0c.dat": "3c7a116647afe3311c489918668099741130a3dd82db341d1e90da6707e10fa3"
+  },
+  "career_end_biography_observations": 1115,
+  "targeted_tests": {
+    "asan_ubsan_passed": 6,
+    "log": "gold-2.22-tests.txt"
+  },
+  "installer_finish_run_checked": true,
+  "limitations": [
+    "No complete interactive Windows season tested.",
+    "The screenshot CA corruption was not reproduced end-to-end; a confirmed stale native CA pool defect is fixed and invalid CA source recovery is covered by tests.",
+    "Valid developed CA and existing saved actors are preserved; existing live duplicate actors are not deleted.",
+    "Source fallback cannot reconstruct an exact lost pre-corruption CA.",
+    "93 unresolved clubs remain free-agent admissions as authorized."
+  ]
+}

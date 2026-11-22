@@ -86,5 +86,17 @@ int main(void)
  int retained=0;for(unsigned i=0;i<2;i++)if(!memcmp(&young_namesake,legends_catalog.p+i,sizeof(Person)))retained++;
  assert(retained==1&&append_legends(&legends_catalog)&&legends_catalog.n==2);
  catalog_free(&legends_catalog);
+ /* Verified multi-day source drift must become one correctly dated player,
+  * keeping the strongest whole profile and independent PA. */
+ Catalog av={0};assert(grow(&av,4));
+ for(unsigned i=0;i<3;i++){av.p[i]=person("Francesco","Antonioli",1969,255+i);assert(qualified_identity(av.p+i,av.p[i].b));put16(av.p[i].b+357,145-i*10);put16(av.p[i].b+359,160+i*5);}
+ av.p[3]=person("Paolo","Antonioli",1977,319);av.n=4;
+ assert(consolidate_catalog(&av)&&av.n==2);
+ unsigned found=0;for(unsigned i=0;i<av.n;i++)if(!strcmp((char*)av.p[i].b+32,"Francesco")){found++;assert(u16(av.p[i].b+190)==256&&u16(av.p[i].b+357)==145&&u16(av.p[i].b+359)==170);}
+ assert(found==1);catalog_free(&av);
+ Catalog manual={0};assert(grow(&manual,1));manual.p[0]=person("Francesco","Antonioli",1969,255);manual.n=1;
+ manual.issues=calloc(1,sizeof *manual.issues);manual.ni=manual.issue_cap=1;manual.issues[0].original=manual.issues[0].corrected=manual.p[0];put32(manual.issues[0].state,1);
+ Person explicit_edit=manual.p[0];verified_catalog_births(&manual);assert(!memcmp(&explicit_edit,manual.p,sizeof explicit_edit));
+ put32(manual.issues[0].state,4);verified_catalog_births(&manual);assert(manual.n==0&&u32(manual.issues[0].state)==4);catalog_free(&manual);
  puts("PASS repeated letters, middle names, pairwise ambiguity, DOB/nation/club guards, manual decisions and verified Sarr aliases");return 0;
 }

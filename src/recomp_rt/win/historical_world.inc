@@ -17,6 +17,12 @@ static int historical_world_overlay(const char *dir,int year)
  for(unsigned i=0;i<n;i++){
   uint8_t *s=row(&merged,T_STAFF,(int)i);int born=get16(s+18),day=get16(s+16),has_player=gets32(s+145)>=0;
   int age=year-born-(day>0);unsigned metadata=get32(ends+8+8u*i),end=metadata&65535u;int future_np=(metadata&65536u)!=0;unsigned np_from=get32(ends+12+8u*i);
+  char identity[3][64]={{0}},country[64]="";
+  for(unsigned k=0;k<3;k++){int id=gets32(s+4+k*4);if(id>=0&&id<count(&merged,T_FIRST+k))field(row(&merged,T_FIRST+k,id),51,identity[k]);}
+  int ni=gets32(s+26);if(ni>=0&&ni<count(&merged,T_NATION))field(row(&merged,T_NATION,ni)+4,51,country);
+  int birth_day=day,actual_leap=born%4==0&&(born%100!=0||born%400==0),source_leap=get32(s+20)!=0;
+  if(day>=59)birth_day+=actual_leap-source_leap;
+  unsigned known=gold_career_end(identity[0],identity[1],identity[2],born,birth_day,country);if(known)end=known;
   int finished=has_player&&end&&year>(int)end;
   if(finished&&future_np&&gets32(s+153)>=0){
    put32(s+145,UINT32_MAX);put32(s+57,UINT32_MAX);s[61]=14;s[95]=1;has_player=0;finished=0;inactive[i]=2;retired++;

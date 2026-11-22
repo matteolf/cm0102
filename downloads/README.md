@@ -1,3 +1,5 @@
+[Gold 2.22 — Giocatori, carriere e abilità (richiede 2.21)](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.22/downloads/Gold-Update-2.22-Players-Careers-x64-Setup.exe).
+
 # Aggiornamento Gold 2.21
 
 [Scarica il setup Windows x64 2.21](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.21/downloads/Gold-Update-2.21-1900-Title-x64-Setup.exe).
