@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.16 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.17 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.16")
+set(CM0102_DISPLAY_VERSION "2.17")
 
 find_package(SDL2 REQUIRED)
 
@@ -483,6 +483,9 @@ if(NOT WIN32)
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_executable(import_variants_test tests/import/test_variants.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
+    add_executable(add_only_bundle_test tests/import/test_add_only_bundle.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
+    target_include_directories(add_only_bundle_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME early_football_add_only COMMAND add_only_bundle_test)
     target_include_directories(import_variants_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME import_identity_variants COMMAND import_variants_test)
     add_executable(missing_player_recovery_test tests/intake/test_missing_recovery.c

@@ -1,0 +1,60 @@
+{
+  "version": "2.17",
+  "runtime_version": "2.0.17",
+  "prerequisite": "2.16",
+  "installer": {
+    "file": "downloads/Gold-Update-2.17-Early-Football-x64-Setup.exe",
+    "bytes": 8590756,
+    "sha256": "bf3e116abd5b6cfe56393f2082b9e98bb43e4be35760a9723833e99441271e10"
+  },
+  "payload_verified": {
+    "CM 01-02 Gold Edition.exe": {
+      "bytes": 35209216,
+      "sha256": "a8c63597a101b431b3cada9019ecce65aa3f89bcbb96ef296666791ae9028af5"
+    },
+    "game/add from downloaded database.exe": {
+      "bytes": 565248,
+      "sha256": "0a3369909c300ac291cdac2dc42a3634f3695634d45614fd823395cefba1b04a"
+    },
+    "game/Data/bosman_logo.rgn": {
+      "bytes": 540848,
+      "sha256": "edf7268d8f0cc2e971dd2fc70640fa9a956f7912e2029cae86cd677e3d891c3e"
+    },
+    "game/EarlyFootballImports/manifest.json": {
+      "bytes": 6538,
+      "sha256": "feb8b6b3fe1ddce538700caabb458af3e7aede8a14057469cea2d969f88f909b"
+    },
+    "game/EarlyFootballImports/Giocatori-aggiunti.csv": {
+      "bytes": 133148,
+      "sha256": "80d53e5b5f64c7eff32d95b2e0244659cda411600c95c56490046606791cf89d"
+    },
+    "game/EarlyFootballImports/current": {
+      "bytes": 17,
+      "sha256": "3121e543aff3e342010ff4e0fc7f6a8b3238919c9fb488e970dc9668de3302a4"
+    },
+    "game/EarlyFootballImports/catalog-4d8817968102d9ac.dat": {
+      "bytes": 824104,
+      "sha256": "347fb011d7e3c3cf6dbe2f110ade4d40a13f2f9af0ce1b4cf05068ce45290fcf"
+    },
+    "game/EarlyFootballImports/players-4d8817968102d9ac.bin": {
+      "bytes": 793608,
+      "sha256": "4d8817968102d9ac4d02e496d366fcb30473423ebcac102f12bd3367ae04d1d3"
+    }
+  },
+  "tests": {
+    "focused_asan_ubsan": 3,
+    "real_bundle_merge": "passed",
+    "existing_ready_records_byte_identical": 581061,
+    "added_players": 1837,
+    "merged_ready_players": 582898,
+    "pe_version_dlls_icons": "passed",
+    "nsis_payload_hashes": "passed"
+  },
+  "limitations": [
+    "Interactive Windows installation not performed",
+    "732 unresolved-club profiles imported as free agents",
+    "1743 new profiles use last evidenced playing year rather than an invented retirement date",
+    "Historical worldwide squads remain incomplete"
+  ],
+  "generation": "4d8817968102d9ac"
+}

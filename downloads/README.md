@@ -1,3 +1,10 @@
+# Aggiornamento Gold 2.17
+
+[Scarica il setup Windows x64 2.17](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.17/downloads/Gold-Update-2.17-Early-Football-x64-Setup.exe).
+Richiede **2.16**. Primo lotto di giocatori 1900–1950 da Mondiali, Olimpiadi
+e biografie. Non serve reimportare ZIP o CSV.
+[Istruzioni, conteggi e limiti](../docs/release/gold-2.17.md).
+
 # Aggiornamento Gold 2.16
 
 [Scarica il setup Windows x64 2.16](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.16/downloads/Gold-Update-2.16-Historical-Databases-x64-Setup.exe).

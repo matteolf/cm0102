@@ -1,0 +1,1032 @@
+[
+  {
+    "name": "Albert Scothern",
+    "birth_date": "1882-09-12",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Alcides Ghiggia",
+    "birth_date": "1926-12-22",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "59b4f489fe1ae0665cd1f54594e94045d1c9335862f00fe98cae7b5af73a1a93"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "André Strappe",
+    "birth_date": "1928-02-23",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "5806f3ee3560289c9dfb4050f144114fa3a39b06201f08ca778453842f997922"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Andy Aitken",
+    "birth_date": "1919-10-15",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Angus Carmichael",
+    "birth_date": "1925-06-12",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Antonio Carbajal",
+    "birth_date": "1929-06-07",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "0573acb2653e87704916816e1a45a9729fd755e9d8ae72f763fc9f3532e0d616"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Arnold Badjou",
+    "birth_date": "1909-06-25",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Arnold Badjou",
+    "birth_date": "1909-06-26",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Arthur Berry",
+    "birth_date": "1888-01-03",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads",
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Arthur Knight",
+    "birth_date": "1887-09-07",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "August Hellemans",
+    "birth_date": "1907-06-21",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "August Hellemans",
+    "birth_date": "1907-09-14",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Bernard Vukas",
+    "birth_date": "1927-05-01",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "eccbbbf491fc9b379d066af78da82b58a4c8b35dfdbd5f404c3dd5c1240462b8"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Bill Amor",
+    "birth_date": "1919-11-06",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Bob Hardisty",
+    "birth_date": "1921-12-01",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Božo Broketa",
+    "birth_date": "1921-12-24",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Božo Broketa",
+    "birth_date": "1922-12-24",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Castilho",
+    "birth_date": "1927-11-27",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "6c8b2fe26716d36cd94220ea24c26e9c65b19213a01f0bb9338ed5c64597a9bb"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Charles Neale",
+    "birth_date": "1917-02-11",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Clyde Purnell",
+    "birth_date": "1877-05-14",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "David Letham",
+    "birth_date": "1922-05-07",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Dennis Kelleher",
+    "birth_date": "1918-11-20",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Domingos da Guia",
+    "birth_date": "1912-11-19",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "072c8afab116a9d1fe031bc6afd830f2908095445b47b96fd4af18edb9ef1784"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Douglas McBain",
+    "birth_date": "1924-09-22",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Douglas McWhirter",
+    "birth_date": "1886-08-13",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Edward Hanney",
+    "birth_date": "1889-01-19",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Eric Fright",
+    "birth_date": "1917-09-10",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Eric Lee",
+    "birth_date": "1922-10-18",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Ernst Wilimowski",
+    "birth_date": "1916-06-23",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "f7bf0cfa7bb997b639a3b8bb5208fd667e824bd4ee5b57c5552ef7aeb8e93f16"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Ferdinand Daučík",
+    "birth_date": "1910-05-30",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Ferdinand Daučík",
+    "birth_date": "1910-05-31",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Frank Donovan",
+    "birth_date": "1919-02-21",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Frederick Chapman",
+    "birth_date": "1883-05-10",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "George Barlow",
+    "birth_date": "1885-09-19",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "George Moorhouse",
+    "birth_date": "1901-04-04",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "George Moorhouse",
+    "birth_date": "1901-05-04",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Gianpiero Combi",
+    "birth_date": "1902-11-20",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Gianpiero Combi",
+    "birth_date": "1902-12-20",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1924_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Giuseppe Meazza",
+    "birth_date": "1910-08-23",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "f54261335e3501a4bca0da0231dace1ba02b8e60fd296890cba8baa241cadf84"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Gordon Hoare",
+    "birth_date": "1884-04-18",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Gregorio Gómez",
+    "birth_date": "1924-06-26",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "e561e469e518e6f96ae80e92df163a0c809e16ea15dbdde832b43f942ef710d1"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Gunnar Gren",
+    "birth_date": "1920-10-31",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "6e39afa0bf6bced939091dea9946404d6403bfe6557c6397e91930ea37f083d9"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Gwyn Manning",
+    "birth_date": "1915-08-19",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "György Sárosi",
+    "birth_date": "1912-09-15",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "46a02b6c71ab90058a9654605e9b00ceb24b60c42b27ba2c75acbdb36eca778f"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Harold Hardman",
+    "birth_date": "1882-04-04",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Harold McIlvenny",
+    "birth_date": "1922-10-05",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Harold Stamper",
+    "birth_date": "1889-10-06",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Harold Stapley",
+    "birth_date": "1883-04-29",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Harold Walden",
+    "birth_date": "1889-10-10",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Héctor Scarone",
+    "birth_date": "1898-11-26",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "91e4208ba14de370c74a7e8bae32946f158d0d2abec7549f1e6405a7dab448ea"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/Football_at_the_1924_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Henry Littlewort",
+    "birth_date": "1882-07-07",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Herbert Smith",
+    "birth_date": "1877-11-22",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Horace Bailey",
+    "birth_date": "1881-07-03",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads",
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Ivan Sharpe",
+    "birth_date": "1889-06-15",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Jack Rawlings",
+    "birth_date": "1923-06-18",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "James McColl",
+    "birth_date": "1924-11-13",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Jimmy Dickinson",
+    "birth_date": "1925-04-25",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "6c16ff9ad37ba238bc8b7222aeb1c497dee28dba590125eb5c22a9eb208e81f2"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "John Boyd",
+    "birth_date": "1926-09-10",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "José Antonio Roca",
+    "birth_date": "1928-05-24",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "0465870df9738e06f4694602db698109901d2801a3108a38aa63d340d835b2fc"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Josef Bican",
+    "birth_date": "1913-09-25",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "00ed777fefd6b093d51b725fc2d845886342d487851ad848194304125b4ae083"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "José Leandro Andrade",
+    "birth_date": "1901-11-22",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "923e0b3ba090ea6812e9deacd4f1f3ecf207af50143908111de4a5fa961888ef"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/Football_at_the_1924_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "José Nasazzi",
+    "birth_date": "1901-03-24",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "José Nasazzi",
+    "birth_date": "1901-05-24",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1924_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Joseph Dines",
+    "birth_date": "1886-04-12",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Juan Alberto Schiaffino",
+    "birth_date": "1925-07-28",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "ac074553994035a9c9bf56fa66a19bea86a8023458ba636efd5e65f90d9f1b2f"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Kenneth Hunt",
+    "birth_date": "1884-02-24",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Kevin McAlinden",
+    "birth_date": "1913-11-17",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Lefter Küçükandonyadis",
+    "birth_date": "1925-12-29",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "88f933827c7294f00e6a8ae43931804d37db975e8835980318233255189fa9a9"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Lennart Skoglund",
+    "birth_date": "1929-12-24",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "e5842aada6323a918738f72c668de614d8fcb1d57ee0ad5ae0c5ec0e20c8caaf"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Leonard Dawe",
+    "birth_date": "1889-11-03",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Leônidas",
+    "birth_date": "1913-09-06",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Leônidas",
+    "birth_date": "1913-11-06",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Mahmoud Mokhtar El Tetsh",
+    "birth_date": "1905-09-29",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1924_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Mahmoud Mokhtar El-Tetsh",
+    "birth_date": "1905-10-12",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mahmoud_Mokhtar_El-Tetsh"
+    ]
+  },
+  {
+    "name": "Martim",
+    "birth_date": "1911-03-02",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Martim",
+    "birth_date": "1911-04-21",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Matthias Sindelar",
+    "birth_date": "1903-02-10",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "2f6b1341e9558df8c17df46be7562481a043cb6fa4fde27394e6f20a2e6e61cd"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Mick Clavan",
+    "birth_date": "1929-03-11",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "8faee680c13b84636e57ee744051545d812a56efcdf9256e8abae4f25075932d"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Nicolae Kovács",
+    "birth_date": "1911-10-29",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Nicolae Kovács",
+    "birth_date": "1911-12-29",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads",
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Nílton Santos",
+    "birth_date": "1925-05-16",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "dbff0a42fbc6a42818c367960e777ac239538c20d8e01b06dee780f2954b687a"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Obdulio Varela",
+    "birth_date": "1917-09-20",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "e4f726f68aac1b090e94adc2d986be33d1b591a2a0d372b05725ec4e28bb29e1"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Oldřich Nejedlý",
+    "birth_date": "1909-12-25",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Oldřich Nejedlý",
+    "birth_date": "1909-12-26",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Pablo Centurión",
+    "birth_date": "1929-02-02",
+    "reason": "EXISTING_IDENTITY_BIRTH_CONFLICT",
+    "existing_ids": [
+      "7c29d3a9273e910dbcac0b7a5dca5a09d4d3fe9d85639042888ff1ead44f2e3e"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Peter Kippax",
+    "birth_date": "1922-07-17",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Rajko Mitić",
+    "birth_date": "1922-09-06",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Rajko Mitić",
+    "birth_date": "1922-11-19",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Renzo De Vecchi",
+    "birth_date": "1894-02-03",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "f927fe9b47724f163d9ff48d0c3b13bd5599aed0036c306ab0ba20d015963575"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads",
+      "https://en.wikipedia.org/wiki/Football_at_the_1924_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Robert Hawkes",
+    "birth_date": "1880-10-18",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Ronald Brebner",
+    "birth_date": "1881-09-23",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads",
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Ronnie Simpson",
+    "birth_date": "1930-10-11",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "2db5820db32e3a0a03713910dd1a9c045d6be31e3d90ce857bdb4d4c9fa9a922"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Silvio Piola",
+    "birth_date": "1913-09-29",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "789012084e446e63be997c372b4ec1fc9ca70d5faaf008b73194ac8128c65e9e"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Stanley Matthews",
+    "birth_date": "1915-02-01",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "f6078befd850f791738dfa0051cb2f87f0132a5fbee19bece9249891261887e7"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Stellan Nilsson",
+    "birth_date": "1922-05-22",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1948_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Stellan Nilsson",
+    "birth_date": "1922-05-28",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Sydney Sanders",
+    "birth_date": "1890-06-09",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Ted Ditchburn",
+    "birth_date": "1921-10-24",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "38c3fb5ea0adf0886308905e86199caa7637b481ce7ab95210bf9790ce955381"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Telmo Zarra",
+    "birth_date": "1921-01-20",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "fd4d8deb9803e8f22b48f312b5046eb2e4de487557aed1805e26a5f5933ab74e"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Thomas Burn",
+    "birth_date": "1888-11-29",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Thomas Porter",
+    "birth_date": "1885-10-25",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Víctor Agustín Ugarte",
+    "birth_date": "1926-05-05",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "957b121467d2c1d56d7ef0882988e093d7e02706f4db7dbd9e644f83a1d2257c"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Víctor Rodríguez Andrade",
+    "birth_date": "1927-05-02",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "df0587c2c129bdaf7181b99cf7fcd6b707322373907177b73f6074a58d19f0cb"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Walter Corbett",
+    "birth_date": "1880-11-26",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "Wilfrid Crabtree",
+    "birth_date": "1885-02-01",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1908_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "William Martin",
+    "birth_date": "1885-03-23",
+    "reason": "NATIONALITY_UNRESOLVED",
+    "nationality": "Great Britain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1912_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  },
+  {
+    "name": "William Martínez",
+    "birth_date": "1928-01-13",
+    "reason": "ALREADY_PRESENT",
+    "existing_ids": [
+      "678e4b92d64df89d72be59196e4870ed4c5d0608af2dd54fc4c749a022e00f05"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Zoilo Saldombide",
+    "birth_date": "1903-10-26",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup_squads"
+    ]
+  },
+  {
+    "name": "Zoilo Saldombide",
+    "birth_date": "1905-03-18",
+    "reason": "BIRTH_DATE_CONFLICT",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_at_the_1924_Summer_Olympics_%E2%80%93_Men%27s_team_squads"
+    ]
+  }
+]
