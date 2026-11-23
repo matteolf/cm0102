@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.22 LANGUAGES C)
+project(cm0102-mac VERSION 2.0.23 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.22")
+set(CM0102_DISPLAY_VERSION "2.23")
 
 find_package(SDL2 REQUIRED)
 
@@ -504,6 +504,12 @@ if(NOT WIN32)
     add_executable(add_only_bundle_test tests/import/test_add_only_bundle.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(add_only_bundle_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME early_football_add_only COMMAND add_only_bundle_test)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        add_executable(injury_population_test tests/intake/test_injury_population.c)
+        target_compile_options(injury_population_test PRIVATE -ffunction-sections -fdata-sections)
+        target_link_options(injury_population_test PRIVATE -Wl,--gc-sections)
+        add_test(NAME historical_injury_population COMMAND injury_population_test)
+    endif()
     target_include_directories(import_variants_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME import_identity_variants COMMAND import_variants_test)
     add_executable(missing_player_recovery_test tests/intake/test_missing_recovery.c

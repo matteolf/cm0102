@@ -49,5 +49,16 @@ int main(void)
  assert(save_catalog(bundle,&incoming,&ready));catalog_free(&incoming);
  assert(player_import_install_bundle(bundle,report,sizeof report));assert(strstr(report,"1 club corretti"));assert(load_catalog(root,&local));assert(local.n==2);
  for(unsigned i=0;i<local.n;i++)if(!strcmp((char*)local.p[i].b+84,"Actor")){assert(!strcmp((char*)local.p[i].b+196,"Unlisted FC"));assert(u16(local.p[i].b+357)==90);}catalog_free(&local);
+ /* A revised shipped estimate updates only the exact untouched baseline. */
+ assert(load_catalog(bundle,&incoming));for(unsigned i=0;i<incoming.n;i++)if(!strcmp((char*)incoming.p[i].b+84,"Actor")){put16(incoming.p[i].b+357,150);put16(incoming.p[i].b+359,180);incoming.p[i].b[400]=17;}
+ assert(save_catalog(bundle,&incoming,&ready));catalog_free(&incoming);
+ assert(player_import_install_bundle(bundle,report,sizeof report));assert(strstr(report,"1 profili rivalutati"));assert(load_catalog(root,&local));
+ for(unsigned i=0;i<local.n;i++)if(!strcmp((char*)local.p[i].b+84,"Actor")){assert(u16(local.p[i].b+357)==150);assert(u16(local.p[i].b+359)==180);assert(local.p[i].b[400]==17);put16(local.p[i].b+357,151);}
+ assert(save_catalog(root,&local,&ready));catalog_free(&local);
+ assert(load_catalog(bundle,&incoming));for(unsigned i=0;i<incoming.n;i++)if(!strcmp((char*)incoming.p[i].b+84,"Actor"))put16(incoming.p[i].b+357,160);
+ assert(save_catalog(bundle,&incoming,&ready));catalog_free(&incoming);
+ assert(player_import_install_bundle(bundle,report,sizeof report));assert(load_catalog(root,&local));
+ for(unsigned i=0;i<local.n;i++)if(!strcmp((char*)local.p[i].b+84,"Actor"))assert(u16(local.p[i].b+357)==151);
+ catalog_free(&local);
  puts("PASS add-only aliases, manual decisions, independent markers and exact-baseline club corrections");return 0;
 }

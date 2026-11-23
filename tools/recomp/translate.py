@@ -13,6 +13,12 @@ from callsites import SITES
 from crashguards import GUARDS
 from widescreen import INSNS, PATCHES, TRUE_WIDTH
 
+# Injury::daily_update: only the population for its trial budget changes.
+INSNS[0x62b873] = ('imul dword ptr [0xae2364]',
+    'q0 = (uint64_t)((int64_t)(int32_t)eax * (int64_t)(int32_t)rt_injury_staff_population()); '
+    'eax = (uint32_t)q0; edx = (uint32_t)(q0 >> 32); '
+    'SETF(K_RES | SZ4, 0, 0, eax, ((int64_t)q0 != (int64_t)(int32_t)q0) ? 3u : 0u);')
+
 PATCHED = set()     # the addresses of PATCHES that a translation used
 GUARDS_SEEN = set()  # the addresses of crashguards.py GUARDS that a translation used
 NICK_SEEN = set()

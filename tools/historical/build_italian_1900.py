@@ -2,13 +2,15 @@
 """Prepare the Italian and Uruguayan 1900-1910 add-on without touching correction CSVs."""
 from pathlib import Path
 import collections,datetime as dt,hashlib,json,re,struct,zipfile,zlib
-from early_football import norm,cp,clubkey,attributes,STAR_RATINGS
+from early_football import norm,cp,clubkey,attributes
 from build_worlds import DB,read,txt,i32
+from historical_ratings import assess
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'packaging/early-football-1900-1910'
 
 def build():
     people=json.loads((OUT/'profiles.json').read_text())
+    ratings={p['name']:assess(p) for p in json.loads((OUT/'rating-evidence.json').read_text())}
     references=json.loads((OUT/'club-references.json').read_text())
     db=DB(read(ROOT/'packaging/historical-worlds/1965-66.zip'))
     known=collections.defaultdict(set)
@@ -63,14 +65,14 @@ def build():
             if len(b)>50:raise ValueError((p['name'],value))
             r[off:off+len(b)]=b
         struct.pack_into('<HHI',r,188,born.year,(born-dt.date(born.year,1,1)).days,0)
-        ca=STAR_RATINGS.get(norm(p['name']),126);profile,skills=attributes(p['roles'],ca,p['name']);r[352:422]=profile
+        rating=ratings[p['name']];ca=rating['ca'];profile,skills=attributes(p['roles'],ca,p['name']);struct.pack_into('<h',profile,7,rating['pa']);r[352:422]=profile
         r[422:430]=bytes((12,12,16,12,12,13,12,12));struct.pack_into('<H',r,430,p.get('playing_end_year') or 0)
         identity=hashlib.sha256(b'historical-player-v1\0'+(norm(first)+'|'+norm(last)).encode()).digest()
         if identity in ids:identity=hashlib.sha256(b'historical-person-dob-v1\0'+identity+r[188:192]+norm(p['nation']).encode()+b'\0').digest()
         if identity in ids:raise ValueError('Repeated identity: '+p['name'])
         ids.add(identity);r[:32]=identity;year=p['first_playing_year']
         rows.append(bytes(r)+struct.pack('<4I',year*10000+101,year,year*10000+101,0 if club else 64))
-        added.append({**p,'identity':identity.hex(),'club':club[0] if club else '', 'club_nation':club[1] if club else '', 'source_initial_club':firstclub,'ca':ca,'pa':min(198,ca+6),'attributes':skills,'attribute_policy':'Editorial estimates using the existing Gold 2.17 policy; not historical measurements.'})
+        added.append({**p,'identity':identity.hex(),'club':club[0] if club else '', 'club_nation':club[1] if club else '', 'source_initial_club':firstclub,'ca':ca,'pa':rating['pa'],'attributes':skills,'attribute_policy':rating['policy']})
     rows.sort(key=lambda r:r[:32]);payload=b''.join(r[:432] for r in rows)
     pack=b'BOSINPK1'+struct.pack('<4I',1,len(rows),432,zlib.crc32(payload))+payload
     digest=hashlib.sha256(pack).digest();gen=digest.hex()[:16];meta=digest+b'Italian club football 1900-1910; sourced season rosters and biographies'.ljust(1024,b'\0')+bytes(8)

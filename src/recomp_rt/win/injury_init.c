@@ -24,6 +24,7 @@
 #include "win.h"
 #include "season_names.h"
 #include "tier_a.h"
+#include "player_visibility.h"
 
 #include <stdio.h>
 
@@ -33,6 +34,29 @@
 static int in_init;                 /* init_records runs */
 static int loop_row = -1;           /* the staff row of the loop: the row of the outer add_injury call */
 static int depth;                   /* add_injury calls in progress */
+
+/* 0x62b86e..0x62b8b2 budgets STAFF_N/150 trials, minimum 10; the
+ * sampling loop retries empty rows at 0x62b8e5..0x62b8ed. Exclude reserved
+ * and future rows from that budget, never from allocation or sampling. */
+uint32_t rt_injury_staff_population(void)
+{
+    uint32_t n=rd32(g_mem,0xae2364u),base=rd32(g_mem,STAFF_TABLE),omitted=0,future=0,players=0,clubless=0;
+    if(!season_game_changes()||!base||n>2000000u)return n;
+    for(uint32_t i=0;i<n;i++){
+        uint32_t s=base+i*STAFF_SIZE;
+        if(rt_historical_slot_unused(s)){omitted++;continue;}
+        if(!player_is_visible(s)){future++;continue;}
+        if(g_mem[s+0x5f]==2&&rd32(g_mem,s+0x61)){players++;if(!rd32(g_mem,s+0x39))clubless++;}
+    }
+    uint32_t active=n-omitted-future;
+    static uint32_t last_n,last_active;
+    if(last_n!=n||last_active!=active){
+        fprintf(stderr,"recomp: injury daily population: staff=%u reserved=%u future_players=%u eligible=%u trials=%u (previous=%u) visible_players=%u free_agents=%u\n",
+                n,omitted,future,active,active/150u<10?10:active/150u,n/150u<10?10:n/150u,players,clubless);
+        last_n=n;last_active=active;
+    }
+    return active;
+}
 
 void o_0062cf70(void);
 void o_0062d250(void);
