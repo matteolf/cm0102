@@ -21,6 +21,12 @@
 #include "hidden_search.h"
 #include "role_editor.h"
 #include "attribute_trends.h"
+#include "player_market.h"
+const uint32_t rt_site_main_poll=0x12345678;
+int tier_a_in_play(void){return 0;}
+uint64_t host_unix_time_us(void){return 0;}
+void o_008423f0(void){}
+void o_00843e10(void){}
 void historical_intake_reset(void){}
 void historical_intake_day(void){}
 int youth_leagues_sync(void){return 0;}
@@ -377,10 +383,16 @@ static void regen_test(void)
  wr32(g_mem,0xae23bc,staff-110);wr32(g_mem,0xae23c4,0x20000);wr32(g_mem,0xae236c,1);wr16(g_mem,0xae2c92,2001);
  attribute_trends_begin(staff);check(attribute_trends_tail_size()>24,"record profile history beside other save suffixes");
  uint16_t hidden[HIDDEN_SEARCH_COUNT];hidden_search_get(9,0,hidden);hidden[11]=150;hidden_search_set(9,0,hidden);
+ uint8_t market_tail[56]={0};put32(market_tail,1);put32(market_tail+4,1);
+ const uint32_t market_fields[]={1,2,1234,5678,1,42,40,3};for(unsigned i=0;i<8;i++)put32(market_tail+8+i*4,market_fields[i]);
+ uint32_t market_hash=2166136261u;for(unsigned i=0;i<40;i++)market_hash=(market_hash^market_tail[i])*16777619u;
+ put32(market_tail+40,40);put32(market_tail+44,market_hash);memcpy(market_tail+48,"GOLDMRKT",8);
+ check(player_market_tail_read(market_tail,sizeof market_tail,0),"pending all-club offer seeded beside the existing suffixes");
  uint32_t n=season_change_part_size(),form=season_change_part_form();uint8_t *p=malloc(n+16),*q=malloc(n+16);
  memset(p,0xa5,n+16);season_change_part_write(p);
  for(unsigned i=0;i<16;i++)check(p[n+i]==0xa5,"regen suffix stays within allocated season part");
  season_change_reset();check(season_change_part_read(p,n,form),"season part reads regen suffix");
+ check(player_market_tail_size()==56,"pending all-club offer survives the full season-part chain");
  check(attribute_trends_tail_size()>24,"profile history survives the full native season-part chain");
  check(!role_editor_allowed(staff,2,4)&&role_editor_allowed(staff,4,4),"role exclusions survive full season-part roundtrip without removing another role");
  hidden_search_get(9,0,hidden);check(hidden[11]==150,"hidden search survives full season-part roundtrip beside regen data");

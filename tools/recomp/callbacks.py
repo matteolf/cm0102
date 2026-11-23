@@ -11,7 +11,7 @@ such check, so a wrong address would only fail at run time. This list closes the
 import os
 import re
 
-CALLBACK_FILES = ("prospect_arrivals.c", "shirt_numbers.c", "intake_news.c", "hidden_search.c", "hidden_search_ui.c", "attribute_trends.c", "youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
+CALLBACK_FILES = ("player_market.c", "prospect_arrivals.c", "shirt_numbers.c", "intake_news.c", "hidden_search.c", "hidden_search_ui.c", "attribute_trends.c", "youth_club_screen.c", "start_date.c", "start_date_screen.c", "manager_teams.c", "picker.c", "assistant.c", "commentary.c", "holiday_next.c", "views.c", "print_pdf.c", "best_xi.c",
                   "tactics.c", "groups.c", "compare.c", "compare_screen.c", "names.c", "pdf.c", "dbfolders.c",
                   "foreign.c", "season.c", "season_dates.c", "season_history.c",
                   "season_change.c", "season_kind_club_world.c", "season_comps.c", "season_bra_states.c",
@@ -24,6 +24,13 @@ CALLBACK_FILES = ("prospect_arrivals.c", "shirt_numbers.c", "intake_news.c", "hi
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x842320: ("535556578b7c2414", "native transfer listing and listing news"),
+    0x842C00: ("83ec14535556578b", "native player broadcast to club shortlists"),
+    0x842E10: ("6aff68f824960064", "native club shortlist suitability and budget checks"),
+    0x8442B0: ("8b4424048b0d5010", "native loan-list flag setter"),
+    0x849CE0: ("8b4424048b91dc00", "native per-club shortlist entry lookup"),
+    0x5B7D20: ("8b4c240481ec0402", "native player position and side mask"),
+    0x600A50: ("81ec000200005355", "native human-managed club check"),
     0x897250: ("8a81f005000084c0", "selection undo query; Tactics Assistant, 0x897250..0x8972b7"),
     0x85A760: ("538b5c2408565785", "Get contract shirt number, thiscall(person, club), ret 8"),
     0x85A850: ("81ec000200005355", "Set contract shirt number, thiscall(person, club, signed number), ret 12"),
