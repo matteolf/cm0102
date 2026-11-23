@@ -1,0 +1,24 @@
+{
+  "version": "2.24",
+  "base": "b83f28e",
+  "requires": "Gold 2.23",
+  "build": "Windows x64 MinGW/Ninja exit 0; NSIS exit 0",
+  "validation": [
+    "Player Actions menu/order/left-opening regression passed",
+    "All-club broadcast, native-service boundary, bounded slicing, queue save/resume, cancellation and interest counter passed",
+    "Complete season save-part roundtrip, suffix checksum and allocation guards passed"
+  ],
+  "live_game_validation": "Not executed; UI appearance and market frequency need playtesting",
+  "artifacts": {
+    "setup": {
+      "file": "Gold-Update-2.24-Offers-Loans-x64-Setup.exe",
+      "bytes": 8348687,
+      "sha256": "1e0f34ead2ed8661108e4fc99f600eef932028d97282cf00019b5cda14c9516e"
+    },
+    "game": {
+      "file": "cm0102_recomp.exe",
+      "bytes": 35425792,
+      "sha256": "2b4e98f53f5682b696f88bc08f198c934cfd3a3ff9084515d6d13789a0b52699"
+    }
+  }
+}

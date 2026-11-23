@@ -19,6 +19,10 @@ INSNS[0x62b873] = ('imul dword ptr [0xae2364]',
     'eax = (uint32_t)q0; edx = (uint32_t)(q0 >> 32); '
     'SETF(K_RES | SZ4, 0, 0, eax, ((int64_t)q0 != (int64_t)(int32_t)q0) ? 3u : 0u);')
 
+# The original AI's final random loan-attempt gate; all subsequent checks stay native.
+INSNS[0x84ab50] = ('jle 0x84ab99',
+    'if (cc_le(F) && !rt_market_loan_chance(esi, ebx, eax, edi)) goto L_84ab99;')
+
 PATCHED = set()     # the addresses of PATCHES that a translation used
 GUARDS_SEEN = set()  # the addresses of crashguards.py GUARDS that a translation used
 NICK_SEEN = set()

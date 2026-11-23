@@ -13,10 +13,12 @@
 #include "attribute_trends.h"
 #include "options.h"
 #include "role_editor.h"
+#include "player_market.h"
 #include <stdlib.h>
 #define S 0xb74450u
 #define MOVE_ID 0x7dc9u
 #define ROLE_ID 0x7e70u
+#define MARKET_ID 0x7e71u
 #define NUMBER_ID 0x7dcau
 #define OPEN_ID 0x7dc8u
 #define NO_POPUP UINT32_MAX
@@ -32,7 +34,7 @@ static Context contexts[16],*building;
 static uint32_t root_popup,root_button,pending,saved_hook,saved_id;
 static unsigned pending_channel;
 static uint32_t labels[CLUB_TEAMS],move_label;
-static uint32_t menu_node,menu_display,number_button,role_button;
+static uint32_t menu_node,menu_display,number_button,role_button,market_button;
 static unsigned channel(void){return (uint16_t)rd16(g_mem,S+0x382a);}
 static uint32_t top(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7e2+c*0x300):0;}
 static uint32_t display(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7fc+c*0x300):0;}
@@ -173,9 +175,9 @@ static void destinations(uint32_t person,uint32_t popup)
         unsigned id=rd16(g_mem,root+0x212+i*2);if(id>=1200)continue;
         uint32_t w=widget(d,id);if(rd16(g_mem,w)==3){button=id;break;}
     }
-    /* Reserve two native rows for the separate number/role entries. Remove
+    /* Reserve native rows for number, market and optional role entries. Remove
      * only blank separators when a native menu already uses all 30 rows. */
-    unsigned cap=30-2-(options_bool(OPT_ROLE_EDITOR)?1:0);
+    unsigned cap=30-3-(options_bool(OPT_ROLE_EDITOR)?1:0);
     unsigned kept=0,removed=0;uint32_t step=n?(rd32(g_mem,root+0xc)-rd32(g_mem,root+4))/n:0;
     for(unsigned i=0;i<n&&i<1200;i++){
         unsigned id=rd16(g_mem,root+0x212+i*2);uint32_t w=widget(d,id);
@@ -193,19 +195,27 @@ static void destinations(uint32_t person,uint32_t popup)
         item(sub,labels[t],MOVE_ID,t);
     }
     if(!rt_unwinding)numbers(popup);
+    if(!rt_unwinding&&player_market_can_offer(person)){
+        static uint32_t heading,sale,loan;
+        if(!heading){heading=rt_alloc_str("Trasferimenti");sale=rt_alloc_str("Offri in trasferimento");loan=rt_alloc_str("Offri in prestito");}
+        uint32_t market=submenu(popup,heading);
+        if(!rt_unwinding&&market!=UINT32_MAX){market_button=rd16(g_mem,area(d,market)+0x20e);item(market,sale,MARKET_ID,PLAYER_MARKET_TRANSFER);item(market,loan,MARKET_ID,PLAYER_MARKET_LOAN);}
+    }
     if(!rt_unwinding)role_commands(person,popup);
     if(rt_unwinding)return;
     /* Native list order and local row keys agree; native popup layout then
      * calculates text size, hit boxes and scrolling normally. Release = ID 9
      * (0x87207d text / 0x872160 item), independent of UI language. */
     unsigned ordered[30],k=0;ordered[k++]=button;
-    n=rd16(g_mem,root+0xb74);int number_added=0;
+    n=rd16(g_mem,root+0xb74);int number_added=0,market_added=0;
     for(unsigned i=0;i<n&&k<30;i++){
         unsigned id=rd16(g_mem,root+0x212+i*2);
-        if(id==button||id==number_button||id==role_button)continue;
+        if(id==button||id==number_button||id==role_button||id==market_button)continue;
         if(rd16(g_mem,widget(d,id))==9&&number_button<1200&&k<29){ordered[k++]=number_button;number_added=1;}
         ordered[k++]=id;
+        if(rd16(g_mem,widget(d,id))==5&&market_button<1200&&k<30){ordered[k++]=market_button;market_added=1;}
     }
+    if(!market_added&&market_button<1200&&k<30)ordered[k++]=market_button;
     if(!number_added&&number_button<1200&&k<30)ordered[k++]=number_button;
     if(role_button<1200&&k<30)ordered[k++]=role_button;
     for(unsigned i=0;i<k;i++){wr16(g_mem,root+0x212+i*2,(uint16_t)ordered[i]);wr32(g_mem,widget(d,ordered[i])+0x1c,i);}
@@ -266,7 +276,7 @@ RT_WRAP(00870700, player_actions_profile_build)
     Context marker={0};Context *c=context(),*old=building;building=c?c:&marker;root_popup=NO_POPUP;root_button=NO_POPUP;
     o_00870700();if(rt_unwinding){building=old;return;}
     Cpu result=cpu;uint32_t popup=root_popup,button=root_button;
-    number_button=role_button=UINT32_MAX;
+    number_button=role_button=market_button=UINT32_MAX;
     if(popup!=NO_POPUP)destinations(slot(0),popup);
     menu_node=top();menu_display=display();
     building=old;if(rt_unwinding)return;
@@ -306,6 +316,14 @@ RT_WRAP(00888260, player_actions_profile_input)
 {
     Context *c=context();uint32_t d=display();int w=(int16_t)rt_arg(0);
     uint32_t id=w>=0&&w<1200?rd16(g_mem,widget(d,(unsigned)w)):0;
+    if(id==MARKET_ID){
+        uint32_t person=slot(0),kind=rd32(g_mem,widget(d,(unsigned)w)+0x40);
+        int ok=player_market_offer(person,kind);if(rt_unwinding)return;
+        static uint32_t title,done,failed;
+        if(!title){title=rt_alloc_str("Offri ad altre squadre");done=rt_alloc_str("Invio della proposta a tutti i club avviato. Ogni squadra valutera interesse e condizioni. Eventuali richieste arriveranno tramite le normali trattative. Il trasferimento usa il prezzo richiesto gia impostato.");failed=rt_alloc_str("Operazione non disponibile. Verifica il contratto, la squadra gestita e che il giocatore non sia gia in prestito.");}
+        call(0x5e8290u,0,3,(uint32_t[]){title,ok?done:failed,0});if(rt_unwinding)return;
+        if(c)discard(c);rt_ret_cdecl(c?0xfffffffeu:0xfffffff5u);return;
+    }
     if(id==ROLE_ID){
         uint32_t person=slot(0),club=person?rd32(g_mem,person+0x39):0,code=rd32(g_mem,widget(d,(unsigned)w)+0x40);
         uint32_t owner[]={club,0,1};int ok=0;

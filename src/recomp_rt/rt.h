@@ -575,6 +575,7 @@ extern uint32_t rt_staff_reserve;
 /* Original spare staff/player rows plus the historical catalogue capacity. */
 int rt_historical_slot_unused(uint32_t staff);
 uint32_t rt_injury_staff_population(void);
+int rt_market_loan_chance(uint32_t person,uint32_t buyer,uint32_t roll,uint32_t threshold);
 extern uint32_t rt_historical_spare;
 extern uint32_t rt_historical_kept;
 uint32_t rt_staff_reserve_size(void);
