@@ -48,6 +48,7 @@
  * new player changes the counts of his slot. A queued slot keeps its old player data until the new player takes
  * it. The wrap takes the old player out of the counts before it decides. */
 #include "win.h"
+#include "../rt_host.h"
 #include "regen_origin.h"
 #include "youth_pool.h"
 #include "historical_intake.h"
@@ -164,17 +165,48 @@ static void native_regen_with_origin(uint32_t slot)
     o_007abac0();
     if(!rt_unwinding && rd32(g_mem,slot+0x61) && rd32(g_mem,slot+0x10)!=old_birth)regen_origin_record(slot,origin);
 }
+/* The original attaches the first pool row as player_base + id * 70
+ * without checking the ID. A stale entry can point into another table.
+ * Drop only invalid entries at the head and keep the order of the rest. */
+static uint32_t discard_invalid_pool_head(uint32_t self, uint32_t pool, uint32_t count)
+{
+    uint32_t players = rd32(g_mem, 0xae23c4u);
+    uint32_t active = rd32(g_mem, 0xae236cu);
+    uint32_t capacity = players ? rt_block_size(players) / 70u : 0;
+    if (active > capacity) active = capacity;
+    uint32_t skipped = 0;
+    while (skipped < count) {
+        uint32_t id = rd32(g_mem, pool + skipped * 16u);
+        if (id < active && rd32(g_mem, players + id * 70u) == id) break;
+        skipped++;
+    }
+    if (skipped) {
+        uint32_t remaining = count - skipped;
+        memmove(g_mem + pool, g_mem + pool + skipped * 16u, remaining * 16u);
+        memset(g_mem + pool + remaining * 16u, 0xff, skipped * 16u);
+        wr32(g_mem, self + 0x40, remaining);
+        fprintf(stderr, "recomp: youth pool: discarded %u invalid player references\n", skipped);
+    }
+    return count - skipped;
+}
+
 /* PLAYER_REGEN::regenerate_as_youth_player 0x7abac0, thiscall (ret 4), the staff slot on the stack. */
 RT_WRAP(007abac0, youth_pool_new_player)
 {
-    if (historical_intake_regenerating()) { o_007abac0(); return; }
+    int intake = historical_intake_regenerating();
     /* The queue removes its entry after this call, even when no player is
      * generated. Leave the retired slot and spare player pool untouched. */
-    if (options_bool(OPT_PRESERVE_STARTING_PLAYERS)) {rt_ret_stdcall(0,1);return;}
-    Now t = now();
+    if (!intake && options_bool(OPT_PRESERVE_STARTING_PLAYERS)) {rt_ret_stdcall(0,1);return;}
     uint32_t self = cpu.ecx, slot = rt_arg(0);
     uint32_t pool = rd32(g_mem, self + 0x3c), pool_count = rd32(g_mem, self + 0x40);
-    int nation = pool && pool_count && t.nations ? (int)rd32(g_mem, pool + 4) : -1;
+    if (!pool || !pool_count || pool_count > rt_block_size(pool) / 16u ||
+        !(pool_count = discard_invalid_pool_head(self, pool, pool_count))) {
+        rt_ret_stdcall(0, 1);
+        return;
+    }
+    if (intake) { o_007abac0(); return; }
+    Now t = now();
+    int nation = t.nations ? (int)rd32(g_mem, pool + 4) : -1;
     if (nation < 0 || nation >= t.count) {
         native_regen_with_origin(slot);
         return;

@@ -241,8 +241,8 @@ static void recovery_poll_inner(void)
   if(!nation||nation==UINT32_MAX){recovery_problem(r,"nationality unavailable/ambiguous in this career");goto next;}
   uint32_t first=map_get(names,(char*)r+32),last=map_get(names+1,(char*)r+84);
   if((r[32]&&!first)||!last){recovery_problem(r,"canonical name missing in saved database");goto next;}
-  uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);player_end=rt_block_size(rd32(g_mem,PLAYER))/70u;
-  if(pn>=player_end||!intake_ledger_reserve(1)||!club_teams_reserve(1)||!contracts_reserve(1)){recovery_problem(r,"reserved capacity unavailable; live tables kept in place");goto next;}
+  uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N),players=rd32(g_mem,PLAYER);
+  if(!players||pn>=rt_block_size(players)/70u||!intake_ledger_reserve(1)||!club_teams_reserve(1)||!contracts_reserve(1)){recovery_problem(r,"reserved capacity unavailable; live tables kept in place");goto next;}
   uint32_t club=initial_club(r);if(club==UINT32_MAX||(!free_agent(r)&&!club)){recovery_problem(r,"assigned source club unavailable; not converted to a free agent");goto next;}
   uint8_t seed[ROW];memcpy(seed,r,ROW);
   if(!club){memset(seed+196,0,104);seed[430]='F';seed[431]='A';}
