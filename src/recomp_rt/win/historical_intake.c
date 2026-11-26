@@ -306,7 +306,7 @@ void historical_intake_after_load(void)
 }
 void historical_intake_reset(void)
 {
- recovery_reset();
+ recovery_reset();historical_careers_reset();
  free(contract_owners);contract_owners=NULL;contract_owner_count=0;
  map_free(&present);map_free(&aliases);map_free(&clubs);map_free(&nations);for(int i=0;i<3;i++)map_free(names+i);
  reconcile_active=0;reconcile_cursor=reconcile_added=0;reconcile_wait=0;
@@ -748,6 +748,8 @@ void historical_intake_new_game(void)
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
   if(!(i%512u)){historical_intake_progress(100+(uint32_t)((uint64_t)i*899u/count),1000);if(rt_unwinding)break;}
   const uint8_t *r=pack+i*ROW;if(gold_legend_retired_before(r,year))continue;
+  int admission_bd,admission_age=born_age(r,year,day,&admission_bd);
+  if(admission_age>65){if(placement_warnings++<16)fprintf(stderr,"recomp: admission rejected: %.51s %.51s birth year=%u current year=%d age=%d exceeds 65; original date retained\n",r+32,r+84,get16(r+188),year,admission_age);continue;}
   int early_bd;if(year<2001&&born_age(r,year,day,&early_bd)<12){pending++;continue;}
   char key[416];pair_key(key,(char*)r+32,(char*)r+84);
   uint32_t alias=alias_present(r);
