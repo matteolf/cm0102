@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.5.0 LANGUAGES C)
+project(cm0102-mac VERSION 2.5.1 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.5")
+set(CM0102_DISPLAY_VERSION "2.5.1")
 
 find_package(SDL2 REQUIRED)
 
@@ -525,6 +525,11 @@ if(NOT WIN32)
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(historical_creation_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME historical_creation COMMAND historical_creation_test)
+    add_executable(historical_rosters_test tests/intake/test_historical_rosters.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
+    target_include_directories(historical_rosters_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME historical_rosters COMMAND historical_rosters_test)
     add_executable(reported_messi_test tests/intake/test_reported_messi.c
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)

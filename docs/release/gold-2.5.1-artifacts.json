@@ -1,0 +1,18 @@
+{
+  "version": "2.5.1",
+  "requires": "Gold 2.5 complete",
+  "source_commit": "916d6a8",
+  "installer": {
+    "file": "Gold-Update-2.5.1-Historical-Age-Squads-x64-Setup.exe",
+    "bytes": 8351167,
+    "sha256": "4dd6a22e99387cf822f2226b016bcfff1f70b5c75e4bf6b3f75a2d3442d73d38"
+  },
+  "runtime_sha256": "51a4be194fb1bf728462b493a0d90a1674ab4e37779cf484ec48961c21050e9b",
+  "validation": [
+    "historical_creation native harness",
+    "historical_rosters native harness",
+    "Windows x64 cross-build",
+    "NSIS compilation"
+  ],
+  "interactive_windows_test": false
+}
