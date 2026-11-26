@@ -153,3 +153,10 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ### Gold 2.24 — Offerte ai club e prestiti
 
 `Gold-Update-2.24-Offers-Loans-x64-Setup.exe`: menu giocatore > Trasferimenti, sotto Imposta stato nella rosa, apertura a sinistra. Offri in trasferimento / Offri in prestito propongono il giocatore a tutti gli altri club. Richieste di prestito favorite per i club minori; invio in corso conservato nel salvataggio. Richiede Gold 2.23. Dettagli: `docs/release/gold-2.24.md`.
+
+## Gold 2.5.1 — intake age and historical squads
+
+`Gold-Update-2.5.1-Historical-Age-Squads-x64-Setup.exe` updates complete Gold 2.5.
+It blocks new admissions above age 65 and fixes dated historical club assignment,
+full-club swaps and extra roster members. Start a new career to rebuild initial
+squads. Existing saved players are not deleted. Details: `docs/release/gold-2.5.1.md`.
