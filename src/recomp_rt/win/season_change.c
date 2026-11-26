@@ -23,6 +23,7 @@
  * are money and counts). The runtime answers the first four for this type, so no switch of the original
  * meets it. The news screen build calls only write_text, get_action_button and NewsItem::get_date 0x789280
  * with an item. */
+#include "player_market.h"
 #include "training_assignments.h"
 #include "club_teams.h"
 #include "youth_tactics.h"
@@ -451,6 +452,7 @@ int season_friendly_part_read(const uint8_t *in, uint32_t n);
 
 void season_change_reset(void)
 {
+    player_market_reset();
     historical_intake_reset();
     intake_ledger_reset();
     regen_origin_reset();
@@ -484,10 +486,10 @@ static int part_caps(void) { return caps_wide_form() != 0; }
 uint32_t season_change_part_size(void)
 {
     uint32_t pending = season_friendly_part_size(), caps = caps_wide_part_size(), coaches = coach_assignment_tail_size();
-    uint32_t youth = club_teams_tail_size(), tactics = youth_tactics_tail_size(), leagues = youth_leagues_tail_size(), intake = intake_ledger_tail_size(), regen = regen_origin_tail_size(), hidden = hidden_search_tail_size(), roles = role_editor_tail_size(), trends = attribute_trends_tail_size();
-    if (!news_count && !rename_count && season_point <= season_start_year() && !pending && !caps && !coaches && !youth && !tactics && !leagues && !intake && !regen && !hidden && !roles && !trends) return 0;
-    if ((caps || coaches || youth || tactics || leagues || intake || regen || hidden || roles || trends) && !pending) pending = 4;          /* the count 0 of an empty list */
-    uint32_t n = 4 + 4 + (uint32_t)rename_count * (4 + NAME_ROOM) + 4 + pending + caps + coaches + youth + tactics + leagues + intake + regen + hidden + roles + trends;
+    uint32_t youth = club_teams_tail_size(), tactics = youth_tactics_tail_size(), leagues = youth_leagues_tail_size(), intake = intake_ledger_tail_size(), regen = regen_origin_tail_size(), hidden = hidden_search_tail_size(), roles = role_editor_tail_size(), trends = attribute_trends_tail_size(), market = player_market_tail_size();
+    if (!news_count && !rename_count && season_point <= season_start_year() && !pending && !caps && !coaches && !youth && !tactics && !leagues && !intake && !regen && !hidden && !roles && !trends && !market) return 0;
+    if ((caps || coaches || youth || tactics || leagues || intake || regen || hidden || roles || trends || market) && !pending) pending = 4;          /* the count 0 of an empty list */
+    uint32_t n = 4 + 4 + (uint32_t)rename_count * (4 + NAME_ROOM) + 4 + pending + caps + coaches + youth + tactics + leagues + intake + regen + hidden + roles + trends + market;
     for (int i = 0; i < news_count; i++) n += 12 + news[i].len;
     return n;
 }
@@ -523,7 +525,7 @@ void season_change_part_write(uint8_t *out)
     uint32_t pending = season_friendly_part_size();
     season_friendly_part_write(out + at);       /* row A18: the qualifiers that wait for the first running season */
     uint32_t coaches = coach_assignment_tail_size();
-    if ((part_caps() || coaches || club_teams_tail_size() || youth_tactics_tail_size() || youth_leagues_tail_size() || intake_ledger_tail_size() || regen_origin_tail_size() || hidden_search_tail_size() || role_editor_tail_size() || attribute_trends_tail_size()) && !pending) {
+    if ((part_caps() || coaches || club_teams_tail_size() || youth_tactics_tail_size() || youth_leagues_tail_size() || intake_ledger_tail_size() || regen_origin_tail_size() || hidden_search_tail_size() || role_editor_tail_size() || attribute_trends_tail_size() || player_market_tail_size()) && !pending) {
         put32(out + at, 0);
         pending = 4;
     }
@@ -537,6 +539,7 @@ void season_change_part_write(uint8_t *out)
     if(hidden_search_tail_size())hidden_search_tail_write(out+at+pending+caps_wide_part_size()+coaches+club_teams_tail_size()+youth_tactics_tail_size()+youth_leagues_tail_size()+intake_ledger_tail_size()+regen_origin_tail_size());
     if(role_editor_tail_size())role_editor_tail_write(out+at+pending+caps_wide_part_size()+coaches+club_teams_tail_size()+youth_tactics_tail_size()+youth_leagues_tail_size()+intake_ledger_tail_size()+regen_origin_tail_size()+hidden_search_tail_size());
     if(attribute_trends_tail_size())attribute_trends_tail_write(out+at+pending+caps_wide_part_size()+coaches+club_teams_tail_size()+youth_tactics_tail_size()+youth_leagues_tail_size()+intake_ledger_tail_size()+regen_origin_tail_size()+hidden_search_tail_size()+role_editor_tail_size());
+    if(player_market_tail_size())player_market_tail_write(out+at+pending+caps_wide_part_size()+coaches+club_teams_tail_size()+youth_tactics_tail_size()+youth_leagues_tail_size()+intake_ledger_tail_size()+regen_origin_tail_size()+hidden_search_tail_size()+role_editor_tail_size()+attribute_trends_tail_size());
 }
 
 static int season_change_part_read_base(const uint8_t *in, uint32_t n, uint32_t form)
@@ -604,6 +607,9 @@ static int season_change_part_read_base(const uint8_t *in, uint32_t n, uint32_t 
  * order; the existing season and caps parsers retain their exact input range. */
 int season_change_part_read(const uint8_t *in, uint32_t n, uint32_t form)
 {
+    uint32_t market_n=n, without_market;
+    if(!player_market_tail_split(in,n,&without_market)){season_change_reset();return 0;}
+    n=without_market;
     uint32_t trends_n=n, without_trends;
     if(!attribute_trends_tail_split(in,n,&without_trends)){season_change_reset();return 0;}
     n=without_trends;
@@ -631,7 +637,8 @@ int season_change_part_read(const uint8_t *in, uint32_t n, uint32_t form)
         !regen_origin_tail_read(in,original_n,without_regen) ||
         !hidden_search_tail_read(in,hidden_n,without_hidden) ||
         !role_editor_tail_read(in,roles_n,without_roles) ||
-        !attribute_trends_tail_read(in,trends_n,without_trends)) {
+        !attribute_trends_tail_read(in,trends_n,without_trends) ||
+        !player_market_tail_read(in,market_n,without_market)) {
         season_change_reset();
         caps_wide_reset();
         return 0;

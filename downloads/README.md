@@ -1,3 +1,5 @@
+[Gold Edition 2.5 — installazione completa Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.5.0-installer.zip). Estrai tutto e avvia Setup.exe; non richiede aggiornamenti precedenti.
+
 [Gold 2.22 — Giocatori, carriere e abilità (richiede 2.21)](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.22/downloads/Gold-Update-2.22-Players-Careers-x64-Setup.exe).
 
 # Aggiornamento Gold 2.21
@@ -147,3 +149,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 ### Gold 2.23 - Valutazioni storiche e infortuni
 
 `Gold-Update-2.23-Ratings-Injuries-x64-Setup.exe`: corregge le CA/PA uniformi dei 338 giocatori Italia-Uruguay e il budget degli infortuni gonfiato dalle righe riservate. Richiede Gold 2.22 e il precedente pacchetto storico. Iniziare una nuova partita per verificare le nuove valutazioni. Modifiche manuali protette; dettagli in `docs/release/gold-2.23.md`.
+
+### Gold 2.24 — Offerte ai club e prestiti
+
+`Gold-Update-2.24-Offers-Loans-x64-Setup.exe`: menu giocatore > Trasferimenti, sotto Imposta stato nella rosa, apertura a sinistra. Offri in trasferimento / Offri in prestito propongono il giocatore a tutti gli altri club. Richieste di prestito favorite per i club minori; invio in corso conservato nel salvataggio. Richiede Gold 2.23. Dettagli: `docs/release/gold-2.24.md`.

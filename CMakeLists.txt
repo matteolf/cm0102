@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.0.23 LANGUAGES C)
+project(cm0102-mac VERSION 2.5.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.23")
+set(CM0102_DISPLAY_VERSION "2.5")
 
 find_package(SDL2 REQUIRED)
 
@@ -230,6 +230,9 @@ if(NOT WIN32)
         target_link_options(player_actions_test PRIVATE -Wl,--gc-sections)
     endif()
     add_test(NAME player_actions COMMAND player_actions_test)
+    add_executable(player_market_test tests/transfers/test_player_market.c)
+    target_include_directories(player_market_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME player_market COMMAND player_market_test)
     add_executable(youth_club_screen_test tests/teams/test_youth_club_screen.c
         src/recomp_rt/win/youth_club_screen.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c)
     target_include_directories(youth_club_screen_test PRIVATE src/recomp_rt src/recomp_rt/win)
@@ -470,7 +473,7 @@ if(NOT WIN32)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
         src/recomp_rt/win/season_change.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
-        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/role_editor.c src/recomp_rt/win/attribute_trends.c src/recomp_rt/win/draw.c src/recomp_rt/win/intake_arrival_news.c)
+        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/role_editor.c src/recomp_rt/win/attribute_trends.c src/recomp_rt/win/draw.c src/recomp_rt/win/intake_arrival_news.c src/recomp_rt/win/player_market.c)
     target_include_directories(season_part_test PRIVATE include src/recomp_rt/win src/recomp_rt src/cm3)
     target_link_libraries(season_part_test PRIVATE m)
     add_test(NAME season_part COMMAND season_part_test)
@@ -535,6 +538,7 @@ if(NOT WIN32)
     add_test(NAME new_game_player_b_team_contract COMMAND historical_intake_test --b-team)
     add_test(NAME new_game_player_complete_attributes COMMAND historical_intake_test --complete-attributes)
     add_test(NAME new_game_player_partial_identity COMMAND historical_intake_test --partial-placement)
+    add_test(NAME new_game_player_full_table COMMAND historical_intake_test --full-player-table)
     add_executable(starting_profile_merge_test tests/intake/test_starting_profile_merge.c
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)

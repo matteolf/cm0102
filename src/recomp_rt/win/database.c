@@ -489,9 +489,11 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.22"),0});
-    static uint32_t items;if(!items)items=win_static_alloc(28*ITEM_SIZE);
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.5"),0});
     const char *lines[]={
+        "Agg. 2.5 Aggiornati installer completo e velocita commento condivisa tra Gold e match.",
+        "Agg. 2.24 Aggiornati offerte ai club, prestiti e limiti delle tabelle giocatori.",
+        "Agg. 2.23 Aggiornati profili storici e popolazione per gli eventi infortuni.",
         "Agg. 2.22 Aggiornati giocatori, ritiri storici, CA non valide, duplicati Antonioli e avvio dal setup.",
         "Agg. 2.21 Aggiornati titolo stile 2.10, Supercoppa storica e visibilita giocatori nel 1900.",
         "Agg. 2.20 Aggiornati carriere, profili Leggende e 1000 giocatori storici.",
@@ -521,8 +523,10 @@ static void updates_build(void)
         "Agg. 2.02 Aggiornate Under: colonne, caratteri e geometria dei pannelli nativi.",
         "Agg. 2.01 Aggiornato profilo: CA e potenziale allineati nella prima colonna.",
     };
-    for(unsigned i=0;i<28;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
-    call(MENU,11,(uint32_t[]){110,145,780,505,1,15,2,28,items,0,0});
+    const unsigned count=sizeof lines/sizeof *lines;
+    static uint32_t items;if(!items)items=win_static_alloc(count*ITEM_SIZE);
+    for(unsigned i=0;i<count;i++)fill_item(items+i*ITEM_SIZE,lines[i],0);
+    call(MENU,11,(uint32_t[]){110,145,780,505,1,15,2,count,items,0,0});
     uint32_t back=call_this(CANNOT_GO_BACK,SCREENS,1,(uint32_t[]){0})==0;
     call(BACK_BAR,2,(uint32_t[]){back,0});rt_ret_cdecl(0);
 }

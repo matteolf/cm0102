@@ -163,7 +163,21 @@ int main(int argc,char **argv)
  char path[]="/tmp/new-game-players-XXXXXX";int fd=mkstemp(path);assert(fd>=0);FILE *f=fdopen(fd,"wb");assert(f);
  assert(fwrite(header,1,24,f)==24&&fwrite(rows,1,sizeof rows,f)==sizeof rows);fclose(f);setenv("RECOMP_INTAKE_PACK",path,1);
  memset(g_mem+0x16a0000,0xa5,3*80);
+ const int full_table=argc>1&&!strcmp(argv[1],"--full-player-table");
+ if(full_table){
+  /* The advertised reserve is larger than the current allocation. */
+  player_bytes=70;
+  memset(g_mem+PLAYER_BASE+70,0xa5,70);
+ }
  date(year,0);historical_intake_new_game();
+ if(full_table){
+  assert(rd32(g_mem,0xae236c)==1 && regen_calls==0);
+  assert(!memcmp(original,g_mem+PLAYER_BASE,70));
+  for(unsigned i=0;i<70;i++)assert(g_mem[PLAYER_BASE+70+i]==0xa5);
+  unlink(path);historical_intake_reset();intake_ledger_reset();club_teams_reset();free(g_mem);
+  puts("Existing players and the adjacent memory survived a full player table");
+  return 0;
+ }
  assert(rd32(g_mem,0x1688004)>=8);
  for(unsigned i=0;i<3*80;i++)assert(g_mem[rd32(g_mem,0x1688000)+i]==0xa5);
  if(!partial_mode)assert(rd16(g_mem,0x1800000+0x27)==year&&rd16(g_mem,0x1800000+0x2f)==year+2);
