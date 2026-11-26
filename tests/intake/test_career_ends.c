@@ -11,5 +11,11 @@ int main(void){
  /* A stale later ZIP observation cannot extend a completed playing career. */
  r[430]=1998&255;r[431]=1998>>8;
  assert(!gold_legend_retired_before(r,1981)&&gold_legend_retired_before(r,1982)&&gold_legend_retired_before(r,1989));
+ memset(r,0,sizeof r);strcpy((char*)r+32,"Recorded");strcpy((char*)r+84,"Career");strcpy((char*)r+300,"Italy");
+ r[188]=1875&255;r[189]=1875>>8;r[430]=1912&255;r[431]=1912>>8;
+ assert(!gold_legend_retired_before(r,1912));assert(gold_legend_retired_before(r,1913));
+ /* Last documented playing year also bounds new admission, not saved retirement. */
+ r[431]|=0x80;assert(!gold_legend_retired_before(r,1912)&&gold_legend_retired_before(r,1913));
+ r[430]=0;r[431]=0;assert(!gold_legend_retired_before(r,2000));
  puts("PASS closed biography careers, exact DOB/nation identity, Prati retirement and stale source admission");
 }

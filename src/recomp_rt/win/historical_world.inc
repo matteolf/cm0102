@@ -33,7 +33,7 @@ static int historical_world_overlay(const char *dir,int year)
   if(finished&&future_np&&gets32(s+153)>=0){
    put32(s+145,UINT32_MAX);put32(s+57,UINT32_MAX);s[61]=14;s[95]=1;has_player=0;finished=0;inactive[i]=2;retired++;
   }else if((future_np||np_from>(unsigned)year)&&has_player){put32(s+153,UINT32_MAX);s[95]=2;}
-  if(age<(has_player?12:18)||age>(has_player?65:110)||finished||(!has_player&&np_from>(unsigned)year)){
+  if(age<(has_player?12:18)||(!has_player&&age>110)||finished||(!has_player&&np_from>(unsigned)year)){
    inactive[i]=1;hidden++;retired+=finished;
    memset(s,0,STAFF_FILE_SIZE);put32(s,i);
    for(int k=4;k<16;k+=4)put32(s+k,UINT32_MAX);

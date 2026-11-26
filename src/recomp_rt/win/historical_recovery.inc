@@ -215,8 +215,6 @@ static void recovery_poll_inner(void)
   }
   if(gold_legend_retired_before(r,year))goto next;
   int bd,age=born_age(r,year,today,&bd);if(age<12){recovery.young++;goto next;}
-  /* Admission only: saved players retain the native retirement lifecycle. */
-  if(age>65){if(recovery.failed++<20)fprintf(stderr,"recomp: admission rejected: %.51s %.51s birth year=%u current year=%d age=%d exceeds 65; original date retained\n",r+32,r+84,get16(r+188),year,age);goto next;}
   if(!recovery.indexed){recovery.phase=0;int result=recovery_index_step();if(result<0){recovery.active=0;return;}recovery.indexed=result;if(result)intake_preference_sort_begin(rd32(g_mem,0xb74350u),rd32(g_mem,STAFF_N));return;}
   char same_name[416];pair_key(same_name,(char*)r+32,(char*)r+84);
   if(get32(r+192)&&map_get(&present,same_name)){recovery_problem(r,"estimated birthday cannot safely distinguish existing namesake");goto next;}
@@ -265,7 +263,7 @@ next:
   if(!(visited%64)&&host_unix_time_us()-start>=1500)return;
  }
  if(recovery.cursor>=count){
-  fprintf(stderr,"recomp: missing-player recovery complete: checked=%u added=%u existing=%u under12=%u deferred=%u; missing players checked against career dates and admission age\n",recovery.cursor,recovery.added,recovery.existing,recovery.young,recovery.failed);
+  fprintf(stderr,"recomp: missing-player recovery complete: checked=%u added=%u existing=%u under12=%u deferred=%u; missing players checked against recorded career end dates\n",recovery.cursor,recovery.added,recovery.existing,recovery.young,recovery.failed);
   intake_preference_sort_end();recovery.active=0;
  }
 }
