@@ -167,3 +167,10 @@ squads. Existing saved players are not deleted. Details: `docs/release/gold-2.5.
 Admission uses recorded career ends, including 328 additional early-football careers.
 There is no maximum admission age. This supersedes the age rule in 2.5.1.
 Details: `docs/release/gold-2.5.2.md`.
+
+## Gold 2.5.2 — initial career dates, data revision 4
+
+`Gold-Career-Data-2.5.2-r4-x64-Setup.exe` corrects sourced initial club affiliations.
+Requires Gold 2.5.2; changes only historical career data, with a backup.
+No automatic future real-world transfers or historical European cup changes are included.
+See `docs/release/gold-2.5.2-career-data-r4.md`.
