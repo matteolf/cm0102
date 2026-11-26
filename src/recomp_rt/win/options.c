@@ -20,7 +20,7 @@ typedef struct {
 
 static const OptionDef defs[OPT_COUNT] = {
     [OPT_COMMENTARY_SPEED] = {"commentary_speed", KIND_ENUM, "native", "native|10|20|55|90|125|150",
-        "commentary_speed = Last speed selected on the match screen; retained across halves and matches."},
+        "commentary_speed = Shared Gold/match-screen choice; retained across halves, tactics, matches and restarts."},
     [OPT_PRESTIGE_INTEREST] = {"prestige_interest", KIND_SWITCH, "off", NULL,
         "prestige_interest = on makes players interested in joining clubs with greater reputation; contracts and fees still require agreement."},
 #define NICK_OPTION(symbol, key, label, choices) [OPT_NICK_##symbol] = {key, KIND_ENUM, "off", choices, key " = Optional Nick behaviour. off preserves the original behaviour. Saved game changes cannot be undone by disabling."},

@@ -39,7 +39,7 @@ static void active_step(uint32_t human)
 }
 #ifdef TEST_COMMENTARY_HOOKS
 unsigned hook_zf;
-void speed_ctor_hook(void);void speed_copy_hook(void);void speed_pause_hook(void);void speed_choice_hook(void);
+void speed_delay_hook(void);void speed_ctor_hook(void);void speed_copy_hook(void);void speed_pause_hook(void);void speed_choice_hook(void);
 static void hooks(unsigned speed)
 {
     const uint32_t match=0x60000;
@@ -50,7 +50,7 @@ static void hooks(unsigned speed)
     assert(g_mem[match+0x2db0]==speed && !memcmp(&cpu,&before,sizeof(Cpu)));
     for(unsigned value=0;value<256;value++){
         cpu=before;g_mem[match+0x2db0]=(uint8_t)value;speed_pause_hook();
-        assert(hook_zf==(value==10||value==20));
+        assert(hook_zf==(speed==10||speed==20));
         assert(!memcmp(&cpu,&before,sizeof(Cpu)) && g_mem[match+0x2db0]==value);
     }
     cpu=before;cpu.eax=0x98760000u|speed;before=cpu;speed_choice_hook();
@@ -94,6 +94,35 @@ int main(void){
  unsigned before_steps=steps;active_step(0);assert(steps==before_steps+1);
  assert(options_set(OPT_COMMENTARY_SPEED,"native"));expected_speed=125;
  assert(rt_commentary_speed(150)==150);wr32(g_mem,context+0x8f7a,new_match);g_mem[new_match+0x2db0]=125;active_step(human);
+ /* Gold and match controls share the SAME saved option. Recover any native
+  * write occurring after renderer entry without losing the latest user choice. */
+ assert(options_set(OPT_COMMENTARY_SPEED,"55"));
+ for(unsigned i=0;i<6;i++){
+  char word[16];snprintf(word,sizeof word,"%u",speeds[i]);
+  assert(options_set(OPT_COMMENTARY_SPEED,word));options_load(path);
+  rt_commentary_choose(speeds[(i+1)%6]);
+  char changed[16];snprintf(changed,sizeof changed,"%u",speeds[(i+1)%6]);
+  assert(!strcmp(options_string(OPT_COMMENTARY_SPEED),changed));options_load(path);
+  assert(get(0)==speeds[(i+1)%6]);
+  assert(options_set(OPT_COMMENTARY_SPEED,word));expected_speed=speeds[i];
+  wr32(g_mem,context+0x8f7a,new_match);g_mem[new_match+0x2db0]=150;
+  active_step(human);assert(g_mem[new_match+0x2db0]==speeds[i]);
+#ifdef TEST_COMMENTARY_HOOKS
+  for(unsigned raw=0;raw<256;raw++){
+   cpu=(Cpu){.esp=0x2000,.esi=new_match,.ecx=new_match,.eax=0x12345600u|raw,.ebx=13,.edx=17};Cpu before=cpu;
+   g_mem[new_match+0x2db0]=(uint8_t)raw;speed_delay_hook();
+   assert(cpu.eax==((before.eax&0xffffff00u)|speeds[i]));before.eax=cpu.eax;
+   assert(!memcmp(&cpu,&before,sizeof cpu)&&g_mem[new_match+0x2db0]==speeds[i]);
+   g_mem[new_match+0x2db0]=(uint8_t)raw;speed_pause_hook();
+   assert(hook_zf==(speeds[i]==10||speeds[i]==20));
+  }
+  cpu=(Cpu){.esp=0x2000,.ecx=new_match,.eax=125};Cpu before=cpu;
+  speed_choice_hook();assert(g_mem[new_match+0x2db0]==125&&!memcmp(&cpu,&before,sizeof cpu));
+  assert(!strcmp(options_string(OPT_COMMENTARY_SPEED),"125"));
+#endif
+ }
+ assert(options_set(OPT_COMMENTARY_SPEED,"native"));
+ rt_commentary_choose(90);assert(get(0)==90); /* Match changes are reflected in Gold after reloading settings. */
  uint32_t f=0x10000,c=0x11000,friendly=0x12000;
  wr32(g_mem,0xae2c74,friendly);wr32(g_mem,friendly+4,c);wr32(g_mem,0xae2378,1000);wr32(g_mem,f+0x14,c);wr32(g_mem,c,42);
  wr16(g_mem,0xae2c92,2001);wr16(g_mem,0xae2c90,5);wr16(g_mem,f+0x28,2001);wr16(g_mem,f+0x2a,5);

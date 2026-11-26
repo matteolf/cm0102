@@ -104,7 +104,7 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 
 #define TEXT_SIZE 0x200u
 
-typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW, ROW_NICK } RowKind;
+typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW, ROW_NICK, ROW_COMMENTARY } RowKind;
 
 typedef struct {
     int tab;                        /* 1 Graphics, 2 Game */
@@ -115,6 +115,7 @@ typedef struct {
 } Row;
 
 static const Row rows[] = {
+    {2, OPT_COMMENTARY_SPEED, ROW_COMMENTARY, "Velocita commento", "Salvata anche dal menu del match. Vale nelle partite successive."},
     {4, OPT_PRESTIGE_INTEREST, ROW_SWITCH, "Interesse verso club piu prestigiosi", "Anche giocatori giovani\nContratto da negoziare"},
 #define NICK_OPTION(symbol, key, label, choices) {5, OPT_NICK_##symbol, ROW_NICK, label, "Scelta / Disattiva\nSalvato immediatamente"},
 #include "nicks_options.inc"
@@ -165,6 +166,8 @@ static const Row rows[] = {
 static const char *const switch_text[] = {"On", "Off"}, *const switch_word[] = {"on", "off"};
 static const char *const window_text[] = {"Schermo intero", "Finestra"};
 static const char *const display_text[] = {"1280x800", "Classic", "Desktop"};
+static const char *const commentary_text[] = {"Dal match", "Massima", "Molto veloce", "Veloce", "Media", "Lenta", "Molto lenta"};
+static const char *const commentary_word[] = {"native", "10", "20", "55", "90", "125", "150"};
 static const char *const display_word[] = {"widescreen", "classic", "desktop"};
 
 /* Game memory for the texts and the column weights. The create functions copy each text. */
@@ -292,7 +295,7 @@ static int open_save_folder(const char *dir)
 static int current_index(const Row *r)
 {
     if (r->kind == ROW_SWITCH || r->kind == ROW_WINDOW) return options_bool(r->id) ? 0 : 1;
-    if (r->kind == ROW_DISPLAY || r->kind == ROW_YOUTH) return options_enum(r->id);
+    if (r->kind == ROW_DISPLAY || r->kind == ROW_YOUTH || r->kind == ROW_COMMENTARY) return options_enum(r->id);
     return 0;
 }
 
@@ -319,6 +322,16 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
     int note_height = large ? 19 : 15;
     uint32_t label_font = large ? 1u : 2u;
     box_text(LABEL_X1, y1, LABEL_X2, y2, 1, 0, 1, label_font, light, r->label);
+    if (r->kind == ROW_COMMENTARY) {
+        static const uint8_t weights[] = {15,70,15};
+        int a = area(CONTROL_X1, y1, ROW_X2, y2, 3, weights, 1, 0);
+        int selected = current_index(r);if(selected<0||selected>6)selected=0;
+        choice(a, 0, "-", VALUE_ID, (uint32_t)index*16u, green);
+        current(a, 1, commentary_text[selected]);
+        choice(a, 2, "+", VALUE_ID, (uint32_t)index*16u+1u, green);
+        row_note(index==failed_row?"Impostazione non salvata: settings.txt non scrivibile":r->note,y2+2,note_height,light);
+        return;
+    }
     if (r->kind == ROW_NICK) {
         int a = area(CONTROL_X1, y1, ROW_X2, y2, 3, NULL, 1, 0);
         current(a, 0, options_string(r->id));
@@ -467,6 +480,10 @@ static void apply(const Row *r, int index, int value)
     }
     const char *word = NULL;
     char nick_word[32];
+    if (r->kind == ROW_COMMENTARY) {
+        if(value<0||value>1)return;
+        int next=(current_index(r)+(value?1:6))%7;word=commentary_word[next];
+    }
     if (r->kind == ROW_NICK) {
         const char *choices = options_choices(r->id);
         int next = value == 1 ? 0 : options_enum(r->id) + 1;

@@ -48,11 +48,14 @@ ManifestDPIAware true
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102GoldEdition"
 !define APP_KEY "Software\CM0102GoldEdition"
 
+!ifndef DISPLAY_VERSION
+ !define DISPLAY_VERSION "${VERSION}"
+!endif
 Name "${PRODUCT}"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\${FILE_NAME}"
 RequestExecutionLevel admin
-BrandingText "${PRODUCT} ${VERSION}"
+BrandingText "${PRODUCT} ${DISPLAY_VERSION}"
 
 VIProductVersion "${VERSION}.0"
 VIFileVersion "${VERSION}.0"
@@ -163,7 +166,7 @@ Section "Install"
 
   WriteRegStr HKLM "${APP_KEY}" "InstallDir" "$INSTDIR"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayName" "${PRODUCT}"
-  WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayVersion" "${DISPLAY_VERSION}"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "Publisher" "An unofficial fan project"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\${PROGRAM}"
   WriteRegStr HKLM "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
@@ -179,10 +182,16 @@ Section "Uninstall"
   Delete "$DESKTOP\${FILE_NAME}.lnk"
 
   Delete "$INSTDIR\${PROGRAM}"
+  Delete "$INSTDIR\Avvia Gold Edition.lnk"
   Delete "$INSTDIR\add from downloaded database.exe"
   Delete "$INSTDIR\add from downloaded database.lnk"
   Delete "$INSTDIR\Pulisci ZIP.lnk"
-  RMDir /r "$INSTDIR\game"
+!ifdef UNINSTALL_FILES
+  !include "${UNINSTALL_FILES}"
+!else
+  ; Legacy builds have no owned-file inventory: preserve the game directory,
+  ; which can contain user-chosen saves and source archives.
+!endif
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
 

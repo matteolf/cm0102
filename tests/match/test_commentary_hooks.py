@@ -15,7 +15,8 @@ image = Image(root / 'original/cm0102.exe')
 analyzer = Analyzer(image)
 blocks = ['#include "rt.h"', 'extern unsigned hook_zf;', 'void stop_hook(void);']
 for address, name in ((0x6D5C21, 'speed_ctor_hook'), (0x719C4E, 'speed_copy_hook'),
-                      (0x6B5686, 'speed_pause_hook'), (0x71A3D5, 'speed_choice_hook')):
+                      (0x6B5686, 'speed_pause_hook'), (0x71A3D5, 'speed_choice_hook'),
+                      (0x6D8BC7, 'speed_delay_hook')):
     insn = next(analyzer.md.disasm(image.read(address, 16), address, count=1))
     f = Function(address)
     f.insns = {address: insn}

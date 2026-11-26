@@ -343,7 +343,7 @@ INSNS[0x84BBB6] = (
 # original byte store. The helper uses host settings and does not alter CPU state.
 INSNS[0x71A3D5] = (
     "mov byte ptr [ecx + 0x2db0], al",
-    "{ extern void rt_commentary_choose(uint32_t); rt_commentary_choose(eax & 0xffu); } W8(ecx + 0x2db0u, eax);",
+    "{ extern void rt_commentary_choose(uint32_t); rt_commentary_choose(eax & 0xffu); extern uint32_t rt_commentary_speed(uint32_t); W8(ecx + 0x2db0u, rt_commentary_speed(eax & 0xffu)); }",
 )
 
 # New commentary objects and rebuilt match views must start at the explicit
@@ -360,5 +360,12 @@ INSNS[0x719C4E] = (
 # 20 into the match. No transient speed can leak into rebuilt menus/preferences.
 INSNS[0x6B5686] = (
     "cmp byte ptr [ecx + 0x2db0], 0x14",
-    "t0 = R8(ecx + 0x2db0u); if (t0 == 10u) t0 = 20u; t1 = 20u; t2 = (t0 - t1) & 0xffu; SETF(K_SUB | SZ1,t0,t1,t2,0);",
+    "{ extern uint32_t rt_commentary_fixed(uint32_t); t0 = rt_commentary_fixed(R8(ecx + 0x2db0u)); } if (t0 == 10u) t0 = 20u; t1 = 20u; t2 = (t0 - t1) & 0xffu; SETF(K_SUB | SZ1,t0,t1,t2,0);",
+)
+
+# Enforce at the actual delay read too: native UI callbacks can reset the byte
+# after entering the renderer. Registers/flags retain the original AL semantics.
+INSNS[0x6D8BC7] = (
+    "mov al, byte ptr [esi + 0x2db0]",
+    "{ extern uint32_t rt_commentary_speed(uint32_t); t0 = rt_commentary_speed(R8(esi + 0x2db0u)); W8(esi + 0x2db0u,t0); eax = (eax & 0xffffff00u) | (t0 & 0xffu); }",
 )

@@ -1,3 +1,5 @@
+[Gold Edition 2.5 — installazione completa Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.5.0-installer.zip). Estrai tutto e avvia Setup.exe; non richiede aggiornamenti precedenti.
+
 [Gold 2.22 — Giocatori, carriere e abilità (richiede 2.21)](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.22/downloads/Gold-Update-2.22-Players-Careers-x64-Setup.exe).
 
 # Aggiornamento Gold 2.21

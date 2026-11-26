@@ -30,9 +30,14 @@ extern const uint32_t rt_site_speed_very_fast;
 #define VERY_FAST 20
 
 static int readable(uint32_t p) { return p >= 0x10000u && p < 0xfff00000u; }
-static int preference(void)
+uint32_t rt_commentary_fixed(uint32_t native)
 {
     int speed = atoi(options_string(OPT_COMMENTARY_SPEED));
+    return speed == 10 || speed == 20 || speed == 55 || speed == 90 || speed == 125 || speed == 150 ? (uint32_t)speed : native;
+}
+static int preference(void)
+{
+    int speed = (int)rt_commentary_fixed((uint32_t)atoi(options_string(OPT_COMMENTARY_SPEED)));
     return speed == 10 || speed == 20 || speed == 55 || speed == 90 || speed == 125 || speed == 150 ? speed : 0;
 }
 /* Pure host helper for checked constructor/build instruction hooks. */

@@ -1,0 +1,43 @@
+{
+  "version": "2.5",
+  "numeric_version": "2.5.0",
+  "requires_previous_installation": false,
+  "base_main": "db8d4956",
+  "included_player_table_tag": "v2.0.24-player-table",
+  "included_player_table_commit": "9d277bad",
+  "installer": {
+    "file": "Gold-Edition-2.5.0-x64-Setup.exe",
+    "bytes": 282070274,
+    "sha256": "2550850b103f102914e798d3aca27e38cebbbd905e8af8d811fcba00576a4295"
+  },
+  "offline_transport": {
+    "tag": "v2.5.0-installer",
+    "launcher": "Setup.exe",
+    "launcher_sha256": "5b85a8de617749a10847d65dcfde655de579d3b0269a1339e216f654b828e589",
+    "parts": 14,
+    "archive_url": "https://github.com/matteolf/cm0102/archive/refs/tags/v2.5.0-installer.zip"
+  },
+  "payload": {
+    "CM 01-02 Gold Edition.exe": {
+      "sha256": "3d2633f5b12392bff263659d961675bd9fa3be687c46760e1095ec6800aa53ca",
+      "bytes": 35427328,
+      "machine": "AMD64"
+    },
+    "add from downloaded database.exe": {
+      "sha256": "d4825d0a79d647d9d831143b0e423f629d137c47d3c139889b85589e386c2513",
+      "bytes": 567808,
+      "machine": "AMD64"
+    }
+  },
+  "owned_game_files_verified": 1095,
+  "game_payload_bytes": 1676423536,
+  "factory_ready_players": 584374,
+  "cumulative_historical_profiles": 3438,
+  "uninstall_policy": "Delete enumerated owned files; never recursively delete game or user saves",
+  "finish_launch_checked": true,
+  "targeted_asan_ubsan_tests_passed": 5,
+  "limitations": [
+    "No complete interactive Windows match/season run.",
+    "Earlier Database.cpp 6424/index.cpp 5809 save errors are not claimed reproduced or repaired by this release."
+  ]
+}

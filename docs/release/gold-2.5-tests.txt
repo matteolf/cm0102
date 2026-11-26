@@ -1,0 +1,15 @@
+Test project /workspace/cm0102-intake-recovery/work/test
+    Start  11: match_preferences
+1/5 Test  #11: match_preferences ................   Passed    0.03 sec
+    Start  12: options
+2/5 Test  #12: options ..........................   Passed    0.08 sec
+    Start  14: options_layout
+3/5 Test  #14: options_layout ...................   Passed    0.01 sec
+    Start 151: updates_screen
+4/5 Test #151: updates_screen ...................   Passed    0.01 sec
+    Start 155: commentary_hooks
+5/5 Test #155: commentary_hooks .................   Passed    1.50 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   1.64 sec
