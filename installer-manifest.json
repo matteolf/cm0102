@@ -1,0 +1,78 @@
+{
+  "version": "2.5.0",
+  "file": "Gold-Edition-2.5.0-x64-Setup.exe",
+  "bytes": 282070274,
+  "sha256": "2550850b103f102914e798d3aca27e38cebbbd905e8af8d811fcba00576a4295",
+  "parts": [
+    {
+      "name": "Gold-Edition-2.5.0.001",
+      "bytes": 20971520,
+      "sha256": "330ec22e9ac6f0dd4650906db80b217ae4d55a97851e42fa6ac401bfab1e4e71"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.002",
+      "bytes": 20971520,
+      "sha256": "62aec15e7da8204d2e68d10ed5e09f0130bb731cfd586b9d6936cb5de8202f7f"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.003",
+      "bytes": 20971520,
+      "sha256": "c2176cf078f547aab16de518e8fd75e47d17732d9059dc2d37d12db40e91081b"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.004",
+      "bytes": 20971520,
+      "sha256": "3802acc5b316e88eae3941a37db429ec003a7ec08deabbaaa4c52cb50f774fc7"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.005",
+      "bytes": 20971520,
+      "sha256": "15d6396b9859514669436ddd44cf0b5e335668b6ef26f739077a57e3fc1e255d"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.006",
+      "bytes": 20971520,
+      "sha256": "f583ea2f295bf0bd124359565e38564b33bfaba4bdb96c24215bf281afab14cd"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.007",
+      "bytes": 20971520,
+      "sha256": "9b4807ec7553c0b8578283620afead7ef49be8194ad29a780b55db4a49010176"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.008",
+      "bytes": 20971520,
+      "sha256": "1cffb72ae2fd4fb35354d9dce655236f128f1391c6594b5526f36bb5e6c936ea"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.009",
+      "bytes": 20971520,
+      "sha256": "948913adf80b1b84eceaed99513caf241f85c68be820a6206f83988769b0a8cb"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.010",
+      "bytes": 20971520,
+      "sha256": "bf5e578df84aacab094b51c9e59660489f2cfd4aeb2d32dc7c67b990efae9d3d"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.011",
+      "bytes": 20971520,
+      "sha256": "f164164baa6f42dba904ffda600e08b255cdb31fe5cb3971e1123b8442a314fd"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.012",
+      "bytes": 20971520,
+      "sha256": "3a2e8d846d4f7e0b1168d745a17cfadd263d25cecf85f70d054b05b25383a88e"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.013",
+      "bytes": 20971520,
+      "sha256": "ed4bc51471747910abb3c2747c1b90c2a3e68b7a985a0bcf42017c0b39bd1534"
+    },
+    {
+      "name": "Gold-Edition-2.5.0.014",
+      "bytes": 9440514,
+      "sha256": "b722442e8190c4205454db257cee608e5dda3f23e54b66843466626d4c48ae7a"
+    }
+  ]
+}
