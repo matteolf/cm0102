@@ -36,7 +36,7 @@ typedef struct {Key *rows;size_t mask;} Map;
 static uint8_t *pack;
 static uint32_t *contract_owners,contract_owner_count;
 static unsigned placement_warnings;
-static uint32_t count,player_end,staff_cursor,generation;
+static uint32_t count,staff_cursor,generation;
 static int attempted,regenerating,last_year,last_day=-1,preparing_data;
 static uint32_t reconcile_cursor,reconcile_added;
 static unsigned reconcile_wait;
@@ -301,7 +301,7 @@ void historical_intake_before_id_pass(void)
 void historical_intake_after_load(void)
 {
  preparing_data=0;
- historical_names_after_load();player_end=rd32(g_mem,PLAYER_N)+rt_historical_spare;
+ historical_names_after_load();
  historical_names_release();
 }
 void historical_intake_reset(void)
@@ -319,7 +319,7 @@ int historical_intake_reload(void)
   * world. The caller reloads any retained start-screen database separately. */
  if(season_game_on()||season_change_is_creating()||preparing_data||regenerating)return 0;
  historical_intake_reset();historical_names_release();
- free(pack);pack=NULL;count=0;player_end=0;attempted=0;pack_source[0]=0;
+ free(pack);pack=NULL;count=0;attempted=0;pack_source[0]=0;
  historical_capacity_prepare(0);
  ++generation;
  return 1;
@@ -595,7 +595,7 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
 {
  uint32_t first=map_get(names,(char *)r+32),last=map_get(names+1,(char *)r+84),common=r[136]?map_get(names+2,(char *)r+136):0;
  uint32_t self=rd32(g_mem,REGEN),states=rd32(g_mem,STATES),players=rd32(g_mem,PLAYER),pn=rd32(g_mem,PLAYER_N),staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N);
- if((r[32]&&!first)||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=player_end||sn<16)return 0;
+ if((r[32]&&!first)||!last||first==UINT32_MAX||last==UINT32_MAX||(r[136]&&!common)||!self||!states||!players||pn>=rt_block_size(players)/70u||sn<16)return 0;
  uint32_t s=0,id=0;for(;staff_cursor<sn-16;staff_cursor++){
   uint32_t at=staff+staff_cursor*110;
   if(free_staff(at,staff_cursor)){s=at;id=staff_cursor++;break;}
@@ -691,10 +691,12 @@ rollback:
  * for contracts and statistics of the appended people. */
 static uint8_t *preserve_live_players(uint32_t pn,uint32_t sn)
 {
- if(pn>1000000u||sn>2000000u)rt_fatal("historical intake: invalid live player count");
+ uint32_t players=rd32(g_mem,PLAYER);
+ if(pn>1000000u||sn>2000000u||(pn&&(!players||pn>rt_block_size(players)/70u)))
+  rt_fatal("historical intake: invalid live player count");
  uint8_t *copy=malloc((size_t)pn*70u+(size_t)sn*8u+1u);
  if(!copy)rt_fatal("historical intake: cannot preserve live player values");
- memcpy(copy,g_mem+rd32(g_mem,PLAYER),(size_t)pn*70u);
+ memcpy(copy,g_mem+players,(size_t)pn*70u);
  uint32_t staff=rd32(g_mem,STAFF);
  for(uint32_t i=0;i<sn;i++)memcpy(copy+(size_t)pn*70u+i*8u,g_mem+staff+i*110u+0x56,8);
  return copy;
@@ -731,8 +733,16 @@ void historical_intake_new_game(void)
  if(!build_maps())rt_fatal("cannot index the new-game player database");
  historical_intake_progress(30,1000);
  if(rt_unwinding)return;
- uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);player_end=pn+rt_historical_spare;staff_cursor=0;
- if(count>player_end-pn||!stats_reserve(pn+count)||!training_reserve(pn+count)||!contracts_reserve(count))rt_fatal("cannot reserve the new-game player database");
+ uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N),players=rd32(g_mem,PLAYER);
+ uint32_t capacity=players?rt_block_size(players)/70u:0;
+ if(pn>capacity)rt_fatal("historical intake: invalid live player count");
+ /* Database compaction can change the allocation. Only reserve related tables
+  * for rows the current player allocation can actually hold. */
+ uint32_t available=capacity-pn;
+ if(available>count)available=count;
+ staff_cursor=0;
+ if(!stats_reserve(pn+available)||!training_reserve(pn+available)||!contracts_reserve(available))
+  rt_fatal("cannot reserve the new-game player database");
  intake_preference_sort_begin(rd32(g_mem,0xb74350u),sn);
  uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0,partial=0;
  for(uint32_t i=0;i<count&&!rt_unwinding;i++){
@@ -851,7 +861,6 @@ void historical_intake_loaded(void)
  deferred_year=deferred_days=0;
  stats_repair_loaded();if(rt_unwinding)return;
  if(!training_reserve(rd32(g_mem,PLAYER_N)))rt_fatal("cannot extend loaded training references");
- player_end=rt_block_size(rd32(g_mem,PLAYER))/70u;
  uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),base=rd32(g_mem,0xae23b4u),nc=rd32(g_mem,0xae235cu);unsigned repaired=0;
  for(uint32_t i=0;i<sn;i++){
   uint32_t person=staff+i*110u,club=rd32(g_mem,person+0x39);unsigned old;

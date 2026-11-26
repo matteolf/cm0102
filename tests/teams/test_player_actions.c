@@ -2,6 +2,7 @@
 #include "win.h"
 #include "player_actions.h"
 #include "role_editor.h"
+#include "player_market.h"
 #include "club_teams.h"
 #include "options.h"
 #ifdef NDEBUG
@@ -16,6 +17,9 @@ enum {S=0xb74450,D=0x200000,PERSON=0x10000,CLUB=0x11000,NODE=0x12000,STACK=0x100
 static RtFn hook;static uint32_t heap=0x900000,press,slots[60],moves,move_team,original_inputs,leaves,background_calls;
 static int owner=1,age=13,playable=1,categories=4,full_menu;
 static uint32_t native_result=0xfffffff5u;
+static unsigned market_offers,market_kind;
+int player_market_can_offer(uint32_t p){return p==PERSON&&owner;}
+int player_market_offer(uint32_t p,unsigned kind){if(!player_market_can_offer(p)||kind>1)return 0;market_offers++;market_kind=kind;return 1;}
 static uint32_t item_ids[128],item_data[128],items;
 static unsigned changed_number,number_changes,next_widget,next_area;
 int shirt_number_change(uint32_t club,uint32_t person,unsigned number){assert(club==CLUB&&person==PERSON);changed_number=number;number_changes++;return owner;}
@@ -49,10 +53,10 @@ void o_00870700(void)
  wr16(g_mem,D+0x12f4f6,2);wr16(g_mem,D+0x12e9a2,0);wr16(g_mem,D+0x12e9a4,1);wr16(g_mem,D+0x12f4f8,3);
  memset(g_mem+PIXELS,0xaa,64);items=0;
  next_widget=full_menu?40:10;next_area=2;wr16(g_mem,D+0x12e99e,2);
- unsigned ids[]={7,8,9},commands[]={3,0x1f,9};
+ unsigned ids[]={7,8,9},commands[]={3,5,9};
  unsigned rows=full_menu?30:3;wr16(g_mem,area(1)+0xb74,rows);wr8(g_mem,area(1)+0xbab,1);wr8(g_mem,area(1)+0xbac,rows);wr32(g_mem,area(1)+0xc,rows*21);
  for(unsigned i=0;i<rows;i++){unsigned id=i<3?ids[i]:10+i;uint32_t q=widget(id);wr16(g_mem,area(1)+0x212+2*i,id);wr16(g_mem,q,i<3?commands[i]:0);wr16(g_mem,q+0x72,1);wr16(g_mem,q+0x74,UINT16_MAX);wr32(g_mem,q+0x1c,i);g_mem[q+0x78]=0;}
- item_ids[items]=3;item_data[items++]=0;item_ids[items]=0x1f;item_data[items++]=0;item_ids[items]=9;item_data[items++]=0;
+ item_ids[items]=3;item_data[items++]=0;item_ids[items]=5;item_data[items++]=0;item_ids[items]=9;item_data[items++]=0;
  rt_ret_cdecl(0);
 }
 void o_00403760(void){wr32(g_mem,rt_arg(0),111);wr32(g_mem,rt_arg(1),222);rt_ret_stdcall(42,2);}
@@ -92,11 +96,15 @@ static void input(uint32_t id,uint32_t data){wr16(g_mem,widget(5),(uint16_t)id);
 static void menu_order_and_left(void)
 {
  uint32_t root=area(1);unsigned n=rd16(g_mem,root+0xb74);assert(n<=30);unsigned first=rd16(g_mem,root+0x212);assert(!strcmp(win_str(widget(first)+0x78),"Squadre"));
- int release=-1,number=-1;for(unsigned i=0;i<n;i++){unsigned id=rd16(g_mem,root+0x212+i*2);assert(rd32(g_mem,widget(id)+0x1c)==i);if(rd16(g_mem,widget(id))==9)release=(int)i;if(!strcmp(win_str(widget(id)+0x78),"Modifica numeri"))number=(int)i;}
- assert(release>=0&&number==release-1);
+ int release=-1,number=-1,status=-1,market=-1;for(unsigned i=0;i<n;i++){unsigned id=rd16(g_mem,root+0x212+i*2);assert(rd32(g_mem,widget(id)+0x1c)==i);if(rd16(g_mem,widget(id))==9)release=(int)i;if(rd16(g_mem,widget(id))==5)status=(int)i;if(!strcmp(win_str(widget(id)+0x78),"Trasferimenti"))market=(int)i;if(!strcmp(win_str(widget(id)+0x78),"Modifica numeri"))number=(int)i;}
+ assert(release>=0&&number==release-1);assert(status>=0&&market==status+1);
  unsigned last=rd16(g_mem,root+0x212+(n-1)*2);if(role_enabled)assert(!strcmp(win_str(widget(last)+0x78),"Modifica ruoli"));
  unsigned child=rd16(g_mem,widget(first)+0x74);uint32_t ar=area(child);wr32(g_mem,root,700);wr32(g_mem,ar,0);wr32(g_mem,ar+8,200);wr32(g_mem,ar+4,0);wr32(g_mem,ar+12,100);wr32(g_mem,widget(first)+0xc,25);
  uint32_t a[]={0x16000,0x16004};args(2,a,0x40000000);cpu.ecx=ar;f_00403760();assert(rd32(g_mem,a[0])==497&&rd32(g_mem,a[1])==25&&cpu.eax==42&&cpu.esp==STACK+12);
+ unsigned market_widget=rd16(g_mem,root+0x212+(unsigned)market*2),market_area=rd16(g_mem,widget(market_widget)+0x74);ar=area(market_area);
+ wr32(g_mem,ar,0);wr32(g_mem,ar+8,220);wr32(g_mem,ar+4,0);wr32(g_mem,ar+12,100);wr32(g_mem,widget(market_widget)+0xc,42);
+ args(2,a,0x40000000);cpu.ecx=ar;f_00403760();assert(rd32(g_mem,a[0])==477&&rd32(g_mem,a[1])==42);
+
 }
 static uint32_t heading_object;
 void f_004aeaf0(void);
@@ -116,11 +124,12 @@ int main(void)
  wr16(g_mem,widget(0)+0x72,0xffff);open();
  assert(rd32(g_mem,D)==1&&rd16(g_mem,D+0x12f52d)==1);assert(rd16(g_mem,D+0x12f4f6)==1&&rd16(g_mem,D+0x12e9a2)==1&&!rd16(g_mem,D+0x12f4f8));
  for(unsigned i=0;i<64;i++)assert(g_mem[PIXELS+i]==0x55);
- assert(item_ids[0]==3&&item_ids[1]==0x1f&&items==64); /* Native commands, squad destinations and the 54-widget number submenu. */
+ assert(item_ids[0]==3&&item_ids[1]==5&&items==67); /* Native commands, squad destinations and the 54-widget number submenu. */
  menu_order_and_left();
  for(unsigned t=0;t<CLUB_TEAMS;t++)assert(item_ids[4+t]==0x7dc9&&item_data[4+t]==t);
  args(0,NULL,rt_site_profile_background);f_005e3fd0();assert(!background_calls);args(0,NULL,123);f_005e3fd0();assert(background_calls==1);
  input(0x7dc9,CLUB_U14);assert(moves==1&&move_team==CLUB_U14&&cpu.eax==0xfffffffeu&&!original_inputs);
+ prepare(0);open();input(0x7e71,PLAYER_MARKET_LOAN);assert(market_offers==1&&market_kind==PLAYER_MARKET_LOAN&&cpu.eax==0xfffffffeu);
  /* Editing is Off by default; when enabled, commands are independent. */
  prepare(0);role_enabled=1;wr8(g_mem,0x14000+0x11,20);wr8(g_mem,0x14000+0x13,20);wr8(g_mem,0x14000+0x17,20);wr8(g_mem,0x14000+0x19,20);open();menu_order_and_left();
  int whole_d=0,right_d=0,right_side=0;for(unsigned i=0;i<items;i++)if(item_ids[i]==0x7e70){whole_d|=item_data[i]==17;right_d|=item_data[i]==16;right_side|=item_data[i]==52;}assert(whole_d&&right_d&&right_side);
@@ -132,14 +141,14 @@ int main(void)
  role_editor_reset();
  prepare(0);open();input(0x7dca,42);assert(number_changes==1&&changed_number==42&&cpu.eax==0xfffffffeu);
  /* Same builder and original handler for the ordinary top-right menu. */
- args(0,NULL,0x40000000);f_00870700();assert(items==64);input(0x1f,0);assert(original_inputs==1&&cpu.eax==0xfffffff5u);
- prepare(3);age=19;wr16(g_mem,PERSON+0x18,19);open();assert(items==61); /* U20 only, plus first/reserves */
- input(0x1f,0);assert(original_inputs==2&&cpu.eax==0xfffffff5u);
- prepare(3);open();native_result=0;input(0x1f,0);assert(cpu.eax==0xfffffff5u);native_result=0xfffffff5u; /* keep native confirmation parent */
- age=13;prepare(0);full_menu=1;open();assert(items==64&&!rd16(g_mem,widget(7))&&rd16(g_mem,widget(7)+0x72)==UINT16_MAX&&rd16(g_mem,area(1)+0xb74)<=30);input(0x7dc9,CLUB_U14);assert(cpu.eax==0xfffffffeu);full_menu=0;
+ args(0,NULL,0x40000000);f_00870700();assert(items==67);input(5,0);assert(original_inputs==1&&cpu.eax==0xfffffff5u);
+ prepare(3);age=19;wr16(g_mem,PERSON+0x18,19);open();assert(items==64); /* U20 only, plus first/reserves */
+ input(5,0);assert(original_inputs==2&&cpu.eax==0xfffffff5u);
+ prepare(3);open();native_result=0;input(5,0);assert(cpu.eax==0xfffffff5u);native_result=0xfffffff5u; /* keep native confirmation parent */
+ age=13;prepare(0);full_menu=1;open();assert(items==67&&!rd16(g_mem,widget(7))&&rd16(g_mem,widget(7)+0x72)==UINT16_MAX&&rd16(g_mem,area(1)+0xb74)<=30);input(0x7dc9,CLUB_U14);assert(cpu.eax==0xfffffffeu);full_menu=0;
  prepare(0);owner=0;open();assert(items==3);input(0x7dc9,CLUB_U14);assert(cpu.eax==0xfffffffeu);owner=1;
- prepare(0);playable=0;open();assert(items==60);wr32(g_mem,D,0);uint32_t a[]={UINT32_MAX};args(1,a,0x40000000);f_00888260();assert(cpu.eax==0xfffffffeu);
- prepare(0);playable=1;categories=0;open();assert(items==60);args(0,NULL,0x40000000);f_0088b8a0();assert(leaves==1);
+ prepare(0);playable=0;open();assert(items==63);wr32(g_mem,D,0);uint32_t a[]={UINT32_MAX};args(1,a,0x40000000);f_00888260();assert(cpu.eax==0xfffffffeu);
+ prepare(0);playable=1;categories=0;open();assert(items==63);args(0,NULL,0x40000000);f_0088b8a0();assert(leaves==1);
  prepare(0);slots[0]=PERSON;wr32(g_mem,CLUB,123);wr32(g_mem,0x9eb2dc,4);
  for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
   age=t==CLUB_U20?19:t==CLUB_U18?17:t==CLUB_U16?15:13;wr16(g_mem,PERSON+0x18,age);

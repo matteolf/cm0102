@@ -10,6 +10,14 @@
 #include <stdio.h>
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;
 static int protect=1, fake, shuffled,real_intake,generated;
+static uint32_t player_capacity=3*70;
+uint32_t rt_block_size(uint32_t p)
+{
+    assert(p==0x30000 || p==0x61000);
+    return p==0x61000 ? 3*16 : player_capacity;
+}
+const char *regen_origin_pool_name(uint32_t id){(void)id;return NULL;}
+void regen_origin_record(uint32_t staff,const char *source){(void)staff;(void)source;}
 int historical_intake_regenerating(void){return real_intake;}
 void o_007a65d0(void){rt_ret_stdcall(0,0);}
 void o_007abac0(void){generated++;rt_ret_stdcall(11,1);}
@@ -59,11 +67,28 @@ int main(void)
  protect=0;starting_players_capture();g_mem[0x30004]=20;starting_players_restore();assert(g_mem[0x30004]==20);
  invoke(f_00532e00);invoke(f_00533710);assert(fake==1 && shuffled==1);
  protect=1;invoke(f_00532e00);invoke(f_00533710);assert(fake==1 && shuffled==1);
+ const uint32_t pool=0x61000, self=0x60000;
+ wr32(g_mem,self+0x3c,pool);wr32(g_mem,self+0x40,1);
+ wr32(g_mem,pool,1);
  for(int real=0;real<2;real++){
   real_intake=real;cpu.esp=0x80000;cpu.ecx=0x60000;wr32(g_mem,cpu.esp,RT_RETURN_ADDR);wr32(g_mem,cpu.esp+4,s);
   f_007abac0();assert(cpu.esp==0x80008 && generated==real);
  }
  protect=0;real_intake=0;cpu.esp=0x80000;cpu.ecx=0x60000;wr32(g_mem,cpu.esp,RT_RETURN_ADDR);wr32(g_mem,cpu.esp+4,s);
  f_007abac0();assert(generated==2);
+ /* A stale ID must never be multiplied by the player record size by the native writer. */
+ wr32(g_mem,self+0x40,3);
+ wr32(g_mem,pool,67160);wr32(g_mem,pool+16,2);wr32(g_mem,pool+32,1);
+ wr32(g_mem,pool+40,42);
+ player_capacity=2*70; /* the active count still says three */
+ cpu.esp=0x80000;cpu.ecx=self;
+ f_007abac0();assert(cpu.esp==0x80008 && generated==3);
+ assert(rd32(g_mem,self+0x40)==1 && rd32(g_mem,pool)==1 && rd32(g_mem,pool+8)==42);
+ assert(rd32(g_mem,pool+16)==UINT32_MAX);
+ wr32(g_mem,pool,67161);
+ cpu.esp=0x80000;cpu.ecx=self;
+ f_007abac0();assert(cpu.esp==0x80008 && generated==3 && !rd32(g_mem,self+0x40));
+ cpu.esp=0x80000;cpu.ecx=self;
+ f_007abac0();assert(cpu.esp==0x80008 && generated==3);
  starting_players_reset();free(g_mem);puts("starting players: exact database values, dates, relocated tables, new intake, development and fake-player guards passed");
 }
