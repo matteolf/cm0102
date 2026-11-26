@@ -160,3 +160,10 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 It blocks new admissions above age 65 and fixes dated historical club assignment,
 full-club swaps and extra roster members. Start a new career to rebuild initial
 squads. Existing saved players are not deleted. Details: `docs/release/gold-2.5.1.md`.
+
+## Gold 2.5.2 — recorded career end
+
+`Gold-Update-2.5.2-Recorded-Career-End-x64-Setup.exe` updates complete Gold 2.5 or 2.5.1.
+Admission uses recorded career ends, including 328 additional early-football careers.
+There is no maximum admission age. This supersedes the age rule in 2.5.1.
+Details: `docs/release/gold-2.5.2.md`.

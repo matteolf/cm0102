@@ -10,7 +10,7 @@ InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
 VIProductVersion "2.5.2.0"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
-VIAddVersionKey "FileDescription" "Gold 2.5.2 - Eta e rose storiche"
+VIAddVersionKey "FileDescription" "Gold 2.5.2 - Fine carriera e rose storiche"
 VIAddVersionKey "FileVersion" "2.5.2.0"
 VIAddVersionKey "ProductVersion" "2.5.2"
 VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
