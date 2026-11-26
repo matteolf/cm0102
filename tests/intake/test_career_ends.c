@@ -6,6 +6,7 @@ int main(void){
  assert(!gold_career_end("Other","Prati","",1946,346,"Italy"));
  assert(!gold_career_end("Pierino","Prati","",1947,346,"Italy"));
  assert(!gold_career_end("Pierino","Prati","",1946,346,"France"));
+ assert(gold_career_end("Adolph","Bachmann","",1890,143,"Switzerland")==1912);
  uint8_t r[432]={0};strcpy((char*)r+32,"Pierino");strcpy((char*)r+84,"Prati");strcpy((char*)r+300,"Italy");
  r[188]=1946&255;r[189]=1946>>8;r[190]=346&255;r[191]=346>>8;
  /* A stale later ZIP observation cannot extend a completed playing career. */
