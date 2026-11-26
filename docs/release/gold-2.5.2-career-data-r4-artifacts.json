@@ -1,0 +1,13 @@
+{
+  "component": "historical-career-data",
+  "revision": 4,
+  "requires_game_version": "2.5.2",
+  "installer": {
+    "file": "Gold-Career-Data-2.5.2-r4-x64-Setup.exe",
+    "bytes": 9649213,
+    "sha256": "f95b980563d86226b4d4f356ef2b5f7d51a5644170f899f2d4b476cb381c6cc9"
+  },
+  "timeline_sha256": "a981475c014de3776f48fafce569d25be9323e1581e547e71d68ce133103d3dd",
+  "scheduled_historical_transfers": false,
+  "historical_europe_runtime_included": false
+}

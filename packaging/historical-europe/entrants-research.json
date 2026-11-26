@@ -1,0 +1,1390 @@
+{
+  "schema": 1,
+  "purpose": "Initial real-world entrants, not future simulated qualification",
+  "runtime_ready": false,
+  "identity_resolution": "Pending; retain source country and club labels",
+  "copyright_attribution": "Match archive by James M. Ross / RSSSF; factual participant extraction with attribution",
+  "seasons": [
+    {
+      "season_start": 1987,
+      "season_end": 1988,
+      "competitions": [
+        {
+          "competition": "champions_cup",
+          "source_edition": "Champions' Cup 1987-88",
+          "entrants": [
+            {
+              "club": "SK Rapid Vienna",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Hamrun Spartans",
+              "source_country": "Mlt",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AGF (Aarhus)",
+              "source_country": "Den",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "La Jeunesse D'Esch",
+              "source_country": "Lux",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Shamrock Rovers",
+              "source_country": "Irl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Omonia (Nicosia)",
+              "source_country": "Cyp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Real Madrid",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SSC Napoli",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Girondins Bordeaux",
+              "source_country": "Fra",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Berliner FC Dynamo",
+              "source_country": "GDR",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Olympiakos (Pireus)",
+              "source_country": "Gre",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Gornik Zabrze",
+              "source_country": "Pol",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Fram (Reykjavik)",
+              "source_country": "Isl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Sparta Prague",
+              "source_country": "Tch",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Lillestrom SK",
+              "source_country": "Nor",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Linfield",
+              "source_country": "Nir",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "PSV (Eindhoven)",
+              "source_country": "Ned",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Galatasaray",
+              "source_country": "Tur",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SL Benfica",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "KS Partizani (Tirana)",
+              "source_country": "Alb",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Porto",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FK Vardar (Skoplje)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Bayern Munich",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "CFKA Sredets (Sofia)",
+              "source_country": "Bul",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Steaua Bucharest",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "MTK-VM (Budapest)",
+              "source_country": "Hun",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Malmo FF",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "RSC Anderlecht",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Neuchatel Xamax",
+              "source_country": "Sui",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Kuusysi (Lahti)",
+              "source_country": "Fin",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dinamo Kiev",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Rangers",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            }
+          ],
+          "source_match_rows_by_stage": {
+            "First Round": 16,
+            "Second Round": 8,
+            "Quarter-Finals": 4,
+            "Semi-Finals": 2
+          }
+        },
+        {
+          "competition": "cup_winners_cup",
+          "source_edition": "Cup Winners' Cup 1987-88",
+          "entrants": [
+            {
+              "club": "AEL (Limassol)",
+              "source_country": "Cyp",
+              "entry_stage": "Preliminary Round"
+            },
+            {
+              "club": "DAC Dunajska Streda",
+              "source_country": "Tch",
+              "entry_stage": "Preliminary Round"
+            },
+            {
+              "club": "KS Vllaznia (Shkoder)",
+              "source_country": "Alb",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Sliema Wanderers",
+              "source_country": "Mlt",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "KV Mechelen",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dinamo Bucharest",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Vitosha (Sofia)",
+              "source_country": "Bul",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "OFI (Crete)",
+              "source_country": "Gre",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Aab (Aalborg)",
+              "source_country": "Den",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "NK Hajduk (Split)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "St. Mirren",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Tromso IL",
+              "source_country": "Nor",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Real Sociedad",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Slask Wroclaw",
+              "source_country": "Pol",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "RoPS (Rovaniemi)",
+              "source_country": "Fin",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Glentoran",
+              "source_country": "Nir",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Merthyr Tydfil",
+              "source_country": "Wal",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Atalanta",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Ujpesti Dozsa",
+              "source_country": "Hun",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Den Haag",
+              "source_country": "Ned",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "IA (Akranes)",
+              "source_country": "Isl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Kalmar FF",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Avenir Beggen",
+              "source_country": "Lux",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Hamburger SV",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Ajax",
+              "source_country": "Ned",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dundalk",
+              "source_country": "Irl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Sporting CP (Lisbon)",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Tirol-Innsbruck",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "BSC Young Boys",
+              "source_country": "Sui",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dinamo Minsk",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Genclerbirligi",
+              "source_country": "Tur",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "1.FC Lokomotive Leipzig",
+              "source_country": "GDR",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Olympique Marseille",
+              "source_country": "Fra",
+              "entry_stage": "First Round"
+            }
+          ],
+          "source_match_rows_by_stage": {
+            "Preliminary Round": 1,
+            "First Round": 16,
+            "Second Round": 8,
+            "Quarter-Finals": 4,
+            "Semi-Finals": 2
+          }
+        },
+        {
+          "competition": "uefa_cup",
+          "source_edition": "UEFA Cup 1987-88",
+          "entrants": [
+            {
+              "club": "KS Flamurtari (Vlore)",
+              "source_country": "Alb",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FK Partizan (Belgrade)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Linzer",
+              "source_country": "ASK",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Aut  FC Utrecht",
+              "source_country": "Ned",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FK Austria (Vienna)",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Bayer Leverkusen",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SK Beveren",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Bohemians Prague",
+              "source_country": "Tch",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Lokomotiv (Sofia)",
+              "source_country": "Bul",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dinamo Tbilisi",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "EPA (Larnaca)",
+              "source_country": "Cyp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Victoria Bucharest",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Brondby IF",
+              "source_country": "Den",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "IFK Gothenburg",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Celtic",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Borussia Dortmund",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Bohemians",
+              "source_country": "Irl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Aberdeen",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Barcelona",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "CF \"Os Belenenses\"",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Sporting Gijon",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AC Milan",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "TPS (Turku)",
+              "source_country": "Fin",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Admira Wacker",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Toulouse FC",
+              "source_country": "Fra",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Panionios",
+              "source_country": "Gre",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Panathinaikos",
+              "source_country": "Gre",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AJ Auxerre",
+              "source_country": "Fra",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Honved",
+              "source_country": "Hun",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "KSC Lokeren",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Tatabanyai Banyasz SC",
+              "source_country": "Hun",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Vitoria SC (Guimaraes)",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Coleraine",
+              "source_country": "Nir",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dundee United",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Valletta",
+              "source_country": "Mlt",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Juventus",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Mjondalen IF",
+              "source_country": "Nor",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SV Werder Bremen",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Feyenoord",
+              "source_country": "Ned",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "CA Spora Luxembourg",
+              "source_country": "Lux",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Pogon Szczecin",
+              "source_country": "Pol",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Hellas-Verona",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Borussia Monchengladbach",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "RCD Espanol",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "CF Sportul Studentesc",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "GKS Katowice",
+              "source_country": "Pol",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Universitatea Craiova",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "GD Chaves",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Grasshopper-Club Zurich",
+              "source_country": "Sui",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dinamo Moscow",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "TJ Vitkovice",
+              "source_country": "Tch",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AIK (Stockholm)",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Besiktas",
+              "source_country": "Tur",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Internazionale",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Zenit Leningrad",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Club Brugge KV",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Spartak Moscow",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SG Dynamo Dresden",
+              "source_country": "GDR",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Red Star (Belgrade)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Trakia (Plovdiv)",
+              "source_country": "Bul",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FK Velez (Mostar)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Sion",
+              "source_country": "Sui",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "BSG Wismut",
+              "source_country": "Aue",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "GDR  Valur (Reykjavik)",
+              "source_country": "Isl",
+              "entry_stage": "First Round"
+            }
+          ],
+          "source_match_rows_by_stage": {
+            "First Round": 32,
+            "Second Round": 16,
+            "Third Round": 8,
+            "Quarter-Finals": 4,
+            "Semi-Finals": 2
+          }
+        }
+      ],
+      "source": "https://rsssf.org/ec/ec198788.html",
+      "source_sha256": "61dcc7e14ab6c77944ceb264a1e34c2f7b078a0a220d89733e155dd3918bdf85",
+      "attribution": "James M. Ross and contributors / RSSSF"
+    },
+    {
+      "season_start": 1988,
+      "season_end": 1989,
+      "competitions": [
+        {
+          "competition": "champions_cup",
+          "source_edition": "Champions' Cup 1988-89",
+          "entrants": [
+            {
+              "club": "Berliner FC Dynamo",
+              "source_country": "GDR",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SV Werder Bremen",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Sparta Prague",
+              "source_country": "Tch",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Steaua Bucharest",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Real Madrid",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Moss FK",
+              "source_country": "Nor",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Pezoporikos (Larnaca)",
+              "source_country": "Cyp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "IFK Gothenburg",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Club Brugge KV",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Brondby IF",
+              "source_country": "Den",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Porto",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "HJK (Helsinki)",
+              "source_country": "Fin",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SK Rapid Vienna",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Galatasaray",
+              "source_country": "Tur",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Spartak Moscow",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Glentoran",
+              "source_country": "Nir",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Vitosha (Sofia)",
+              "source_country": "Bul",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AC Milan",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Hamrun Spartans",
+              "source_country": "Mlt",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "17 Nentori (Tirane)",
+              "source_country": "Alb",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Gornik Zabrze",
+              "source_country": "Pol",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "La Jeunesse D'Esch",
+              "source_country": "Lux",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Larissa",
+              "source_country": "Gre",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Neuchatel Xamax",
+              "source_country": "Sui",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Honved",
+              "source_country": "Hun",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Celtic",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dundalk",
+              "source_country": "Irl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Red Star (Belgrade)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Valur (Reykjavik)",
+              "source_country": "Isl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AS Monaco",
+              "source_country": "Fra",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "PSV (Eindhoven)",
+              "source_country": "Ned",
+              "entry_stage": "Second Round",
+              "bye_from_stage": "First Round"
+            }
+          ],
+          "source_match_rows_by_stage": {
+            "First Round": 15,
+            "Second Round": 8,
+            "Quarter-Finals": 4,
+            "Semi-Finals": 2
+          }
+        },
+        {
+          "competition": "cup_winners_cup",
+          "source_edition": "Cup Winners' Cup 1988-89",
+          "entrants": [
+            {
+              "club": "Bekescsabai ESSC",
+              "source_country": "Hun",
+              "entry_stage": "Preliminary Round"
+            },
+            {
+              "club": "Bryne IL",
+              "source_country": "Nor",
+              "entry_stage": "Preliminary Round"
+            },
+            {
+              "club": "Grasshopper-Club Zurich",
+              "source_country": "Sui",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Eintracht Frankfurt",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Fram (Reykjavik)",
+              "source_country": "Isl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Barcelona",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Omonia (Nicosia)",
+              "source_country": "Cyp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Panathinaikos",
+              "source_country": "Gre",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Floriana",
+              "source_country": "Mlt",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dundee United",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "KV Mechelen",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Avenir Beggen",
+              "source_country": "Lux",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dinamo Bucharest",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Kuusysi (Lahti)",
+              "source_country": "Fin",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Metz",
+              "source_country": "Fra",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "RSC Anderlecht",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Glenavon",
+              "source_country": "Nir",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AGF (Aarhus)",
+              "source_country": "Den",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "KS Flamurtari (Vlore)",
+              "source_country": "Alb",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Lech Poznan",
+              "source_country": "Pol",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "IFK Norrkoping",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "UC Sampdoria",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Carl Zeiss Jena",
+              "source_country": "GDR",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SC Krems",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Derry City",
+              "source_country": "Irl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Cardiff City",
+              "source_country": "Wal",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FK Borac (Banja Luka)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Metalist Kharkov",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Roda JC (Kerkrade)",
+              "source_country": "Ned",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Vitoria SC (Guimaraes)",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Inter. ZTS Bratislava",
+              "source_country": "Tch",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "CFKA Sredets (Sofia)",
+              "source_country": "Bul",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Sakaryaspor",
+              "source_country": "Tur",
+              "entry_stage": "First Round"
+            }
+          ],
+          "source_match_rows_by_stage": {
+            "Preliminary Round": 1,
+            "First Round": 16,
+            "Second Round": 8,
+            "Quarter-Finals": 4,
+            "Semi-Finals": 2
+          }
+        },
+        {
+          "competition": "uefa_cup",
+          "source_edition": "UEFA Cup 1988-89",
+          "entrants": [
+            {
+              "club": "VfB Stuttgart",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Tatabanyai Banyasz SC",
+              "source_country": "Hun",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Royal Antwerp",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "1.FC Cologne",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Bayern Munich",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Legia Warsaw",
+              "source_country": "Pol",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Bayer Leverkusen",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "CF \"Os Belenenses\"",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AS Roma",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "1.FC Nuremberg",
+              "source_country": "FRG",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Groningen",
+              "source_country": "Ned",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Atletico Madrid",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Aarau",
+              "source_country": "Sui",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "1.FC Lokomotive Leipzig",
+              "source_country": "GDR",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "St. Patrick's Athletic",
+              "source_country": "Irl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Heart Of Midlothian",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Zalgiris Vilnius",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FK Austria (Vienna)",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Sporting CP (Lisbon)",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Ajax",
+              "source_country": "Ned",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Real Sociedad",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dukla Prague",
+              "source_country": "Tch",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "US Luxembourg",
+              "source_country": "Lux",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "RFC Liegeois",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Internazionale",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "IK Brage",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "IA (Akranes)",
+              "source_country": "Isl",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Ujpesti Dozsa",
+              "source_country": "Hun",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Rangers",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "GKS Katowice",
+              "source_country": "Pol",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Aberdeen",
+              "source_country": "Sco",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SG Dynamo Dresden",
+              "source_country": "GDR",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dnepr Dnepropetrovsk",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Girondins Bordeaux",
+              "source_country": "Fra",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Osters IF",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "DAC Dunajska Streda",
+              "source_country": "Tch",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "TPS (Turku)",
+              "source_country": "Fin",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Linfield",
+              "source_country": "Nir",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Molde FK",
+              "source_country": "Nor",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "KSV Waregem",
+              "source_country": "Bel",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Malmo FF",
+              "source_country": "Swe",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Torpedo Moscow",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "First Vienna FC",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Ikast FS",
+              "source_country": "Den",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Otelul Galati",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Juventus",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FK Velez (Mostar)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Apoel (Nicosia)",
+              "source_country": "Cyp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "AEK (Athens)",
+              "source_country": "Gre",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Athletic Bilbao",
+              "source_country": "Esp",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Montpellier",
+              "source_country": "PSC",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Fra  SL Benfica",
+              "source_country": "Por",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Sliema Wanderers",
+              "source_country": "Mlt",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Victoria Bucharest",
+              "source_country": "Rom",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SSC Napoli",
+              "source_country": "Ita",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "PAOK (Salonika)",
+              "source_country": "Gre",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FK Partizan (Belgrade)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Slavia (Sofia)",
+              "source_country": "Bul",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Servette FC Geneva",
+              "source_country": "Sui",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "SK Sturm Graz",
+              "source_country": "Aut",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "FC Trakia (Plovdiv)",
+              "source_country": "Bul",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Dinamo Minsk",
+              "source_country": "URS",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "Besiktas",
+              "source_country": "Tur",
+              "entry_stage": "First Round"
+            },
+            {
+              "club": "NK Dinamo (Zagreb)",
+              "source_country": "Yug",
+              "entry_stage": "First Round"
+            }
+          ],
+          "source_match_rows_by_stage": {
+            "First Round": 32,
+            "Second Round": 16,
+            "Third Round": 8,
+            "Quarter-Finals": 4,
+            "Semi-Finals": 2
+          }
+        }
+      ],
+      "source": "https://rsssf.org/ec/ec198889.html",
+      "source_sha256": "106bdaa08a45cbbfa90f4de3af3a26632b68fcf99b4df2b3c2e62181145f19d4",
+      "attribution": "James M. Ross and contributors / RSSSF"
+    }
+  ],
+  "source_failures": []
+}

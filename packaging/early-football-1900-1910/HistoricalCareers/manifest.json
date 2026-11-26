@@ -24,5 +24,11 @@
     "Juan Sardeson"
   ],
   "errors_csv": "not generated or reopened",
-  "requires": "Gold 2.22; new game for new actors"
+  "requires": "Gold 2.22; new game for new actors",
+  "date_rules": 4,
+  "interval_rows": 1191285,
+  "sha256": "a981475c014de3776f48fafce569d25be9323e1581e547e71d68ce133103d3dd",
+  "biography_identities_repaired": 413,
+  "ambiguous_identities_preserved": 66,
+  "future_transfer_policy": "Initial-date affiliations only; no scheduled real-world transfers in saved careers."
 }
