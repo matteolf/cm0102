@@ -11,7 +11,7 @@ def surname(s):
  s=norm(s.split()[-1] if s.split() else s)
  for a,b in [("kh","h"),("iy","i"),("yi","i"),("ii","i"),("ou","u"),("zh","j"),("y","i")]:s=s.replace(a,b)
  return re.sub(r"(.)\1+",r"\1",s)
-def create_bundle(people,previous,world,registry,output,baseline_paths,audit,staff_count):
+def create_bundle(people,previous,world,registry,output,baseline_paths,audit,staff_count,limit=None,require_count=None):
  from early_football import cp,clubkey,CLUB_ALIASES,attributes,STAR_RATINGS
  from build_worlds import DB,read,txt,i32
  import hashlib,zlib,csv
@@ -29,6 +29,7 @@ def create_bundle(people,previous,world,registry,output,baseline_paths,audit,sta
  overrides={norm('Gianpiero Combi'):(190,'https://www.juventus.com/it/news/articoli/a-111-anni-dalla-nascita-di-combi'),norm('Américo Tesoriere'):(185,'https://historiadeboca.com.ar/jugadores/americo-miguel-tesoriere/7131/1927/1927/1011.html'),norm('Fritz Walter'):(190,'https://www.uefa.com/uefaeuro/history/news/0252-0cddc122cf37-daa9097ffd64-1000--germany-s-marvellous-captain/'),norm('Gyula Grosics'):(185,'https://www.fifa.com/en/articles/gyula-grosics-hungary-goalkeeping-legacy'),norm('Nándor Hidegkuti'):(188,'https://www.uefa.com/news-media/news/0182-0f843740d946-db3d74ac82d3-1000--magic-magyar-hidegkuti-dies/'),norm('József Bozsik'):(190,'https://www.olympedia.org/athletes/25670')}
  added=[];accepted=[];held=[];counts=collections.Counter()
  for p in people:
+  if limit is not None and len(added)>=limit:break
   nt=nations.get(norm(p['nation']))
   if not nt:held.append({'name':p['name'],'reason':'unmapped_verified_nation','nation':p['nation']});continue
   observations=sorted(p['observations'],key=lambda o:o['year']);first=observations[0];latest=max(max(o['year'],o.get('latest_observed_year',o['year'])) for o in observations)
@@ -65,6 +66,8 @@ def create_bundle(people,previous,world,registry,output,baseline_paths,audit,sta
    accepted.append({**p,'name':display,'identity':row[:32].hex(),'nationality':nt,'club':club[0] if club else '', 'club_nation':club[1] if club else '', 'club_basis':'unique existing club matching the earliest roster observation' if club else 'unresolved source club; no guessed country','ca':ca,'pa':pa,'attributes':skills,'attribute_policy':'Editorial estimates; roster role or documented biography position; neutral feet unless verified.','last_evidenced_playing_year':latest,'playing_end_year':end or None,'sources':sources})
    continue
   held.append({'name':p['name'],'reason':'native_text_length_limit'})
+ if require_count is not None and len(added)!=require_count:
+  raise ValueError(f'Incomplete research batch: {len(added)} accepted players; {require_count} required. No bundle written.')
  token=(previous/'current').read_text().strip();raw=(previous/f'catalog-{token}.dat').read_bytes();n,ns=struct.unpack_from('<II',raw,12);start=32+ns*32;old=[raw[start+i*448:start+(i+1)*448] for i in range(n)]
  combined=sorted(old+added,key=lambda r:r[:32]);assert len({r[:32] for r in combined})==len(combined),'identity collision'
  body=b''.join(r[:432] for r in combined);pack=b'BOSINPK1'+struct.pack('<4I',1,len(combined),432,zlib.crc32(body))+body;digest=hashlib.sha256(pack).digest();gen=digest.hex()[:16]
@@ -87,7 +90,12 @@ parser.add_argument('--previous',type=Path,required=True)
 parser.add_argument('--world',type=Path,default=Path('packaging/historical-worlds/1965-66.zip'))
 parser.add_argument('--registry',type=Path,default=Path('packaging/historical-clubs/clubs.json'))
 parser.add_argument('--output',type=Path,required=True)
+parser.add_argument('--limit',type=int,help='Maximum newly accepted players, after identity and native-format checks')
+parser.add_argument('--require-count',type=int,help='Refuse to write a bundle unless this many new players are accepted')
 args=parser.parse_args()
+if args.limit is not None and args.limit<1:parser.error('--limit must be positive')
+if args.require_count is not None and args.require_count<1:parser.error('--require-count must be positive')
+if args.limit is not None and args.require_count is not None and args.limit!=args.require_count:parser.error('--limit and --require-count must agree when both are specified')
 old_token=(args.previous/'current').read_text().strip()
 paths=args.baseline+[args.previous/f'players-{old_token}.bin']
 exact=collections.defaultdict(set);birthnames=collections.defaultdict(set);allids=set();total=0;details=collections.defaultdict(list)
@@ -149,4 +157,4 @@ for p in people:
  if key in new:new[key]['observations'].append(p);continue
  new[key]={**p,'observations':[p]}
 result=list(new.values())
-create_bundle(result,args.previous,args.world,args.registry,args.output,paths,audit,staff_indexed)
+create_bundle(result,args.previous,args.world,args.registry,args.output,paths,audit,staff_indexed,args.limit,args.require_count)

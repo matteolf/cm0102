@@ -39,7 +39,7 @@ def nationality(p,body):
   if team=='Netherlands':return 'Holland','documented_first_national_team'
   if team.startswith('Republic of Ireland'):return 'Republic of Ireland','documented_first_national_team'
  lead=clean(body)[:5000]
- match=re.search(r'\b(?:was|is)\s+(?:an?|the)\s+([^.;]{0,150}?)\b(?:footballer|football player|association football)',lead,re.I)
+ match=re.search(r'\b(?:was|is)\s+(?:an?|the)\s+([^.;]{0,150}?)\b(?:footballer|football player|association football|football)',lead,re.I)
  if match:
   phrase=match.group(1);found={v for k,v in ADJECTIVES.items() if re.search(r'\b'+re.escape(k)+r'\b',phrase)}
   if len(found)==1:
@@ -52,7 +52,10 @@ def position(value):
  s=clean(value).lower().replace('–','-');roles=[]
  if 'goalkeep' in s:roles+=['GK']
  if any(x in s for x in ('half-back','half back','halfback','centre-half','center-half')) or re.search(r'\b(?:left|right|wing|centre|center)[ -]half\b',s):roles+=['DMC','MC']
- elif any(x in s for x in ('full-back','full back','fullback','defender','centre-back','center-back','back')):roles+=['DC','DR','DL']
+ elif re.search(r'\bleft[ -]back\b',s):roles+=['DL']
+ elif re.search(r'\bright[ -]back\b',s):roles+=['DR']
+ elif any(x in s for x in ('full-back','full back','fullback')):roles+=['DR','DL']
+ elif any(x in s for x in ('defender','centre-back','center-back','back')):roles+=['DC']
  if any(x in s for x in ('outside right','right winger','right wing','right-winger')):roles+=['AMR']
  elif any(x in s for x in ('outside left','left winger','left wing','left-winger')):roles+=['AML']
  elif 'winger' in s or 'outside forward' in s:roles+=['AMR','AML']
@@ -61,7 +64,7 @@ def position(value):
  if 'midfield' in s:roles+=['MC','DMC']
  return '/'.join(dict.fromkeys(roles))
 
-def extract(page,expected):
+def extract(page,expected,max_first_year=1910):
  revision=page.get('revisions',[{}])[0];raw=revision.get('slots',{}).get('main',{}).get('content','')
  if not raw:return None,'NO_CONTENT'
  code=mw.parse(raw);templates=code.filter_templates();football=[t for t in templates if norm(str(t.name)) in {'infoboxfootballbiography','infoboxfootballer'}]
@@ -89,13 +92,13 @@ def extract(page,expected):
   numbers=[int(n) for n in re.findall(r'(?<!\d)(18\d{2}|19\d{2})(?!\d)',y)]
   if not numbers or not club or '???' in club:continue
   links=mw.parse(club_raw).filter_wikilinks();wiki=str(links[0].title) if links else None
-  if not 1800<=numbers[0]<=1940:continue
+  if not 1800<=numbers[0]<=max(1940,max_first_year):continue
   career.append({'start':numbers[0],'end':numbers[-1],'club':club,'club_wiki':wiki,'source_years':y})
  if not career:return None,'PLAYING_CAREER_UNVERIFIED'
  first=min(c['start'] for c in career);last=max(c['end'] for c in career)
  for i in range(1,30):
   for value in re.findall(r'(?<!\d)(18\d{2}|19\d{2})(?!\d)',clean(p.get('nationalyears'+str(i),''))):last=max(last,int(value))
- if first>1910 or last<1900 or int(born[:4])+12>last:return None,'OUTSIDE_EARLY_1900_COHORT'
+ if first>max_first_year or last<1900 or int(born[:4])+12>last:return None,'OUTSIDE_EARLY_1900_COHORT'
  name=clean(p.get('name','')) or next((clean(q['name']) for q in parents if q.get('name')),page['title'].split(' (')[0])
  full=clean(p.get('fullname','')) or next((clean(q['birthname']) for q in parents if q.get('birthname')),'')
  aliases=sorted({v for v in (name,full,page['title'].split(' (')[0]) if v})
@@ -106,7 +109,7 @@ def extract(page,expected):
  caps=0
  for i in range(1,30):
   n=clean(p.get('nationalcaps'+str(i),''));team=clean(p.get('nationalteam'+str(i),''))
-  if n.isdigit() and any(team.startswith(c) for c in set(ADJECTIVES.values())):caps+=int(n)
+  if n.isdigit() and any(team in (c,c+' national football team') for c in set(ADJECTIVES.values())):caps+=int(n)
  source='https://en.wikipedia.org/w/index.php?oldid='+str(revision['revid'])
  return {'name':name,'aliases':aliases,'birth_date':born,'nation':country,'nationality_basis':basis,'roles':roles,'career':career,'first_playing_year':first,'year':first,'latest_observed_year':last,'playing_end_year':end,'caps':caps,'biography_source':source,'wiki':'https://en.wikipedia.org/wiki/'+urllib.parse.quote(page['title'].replace(' ','_')),'revision_id':revision['revid'],'revision_timestamp':revision.get('timestamp'),'source_sha256':hashlib.sha256(raw.encode()).hexdigest(),'wikidata':known.get('wikidata') if known else None},None
 

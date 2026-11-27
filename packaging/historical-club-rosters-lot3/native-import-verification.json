@@ -1,0 +1,17 @@
+{
+  "preserved": 3554,
+  "added": 202,
+  "idempotent": true,
+  "runs": [
+    {
+      "run": 1,
+      "returncode": 0,
+      "report": "recomp: pacchetto consolidato: 3756 persone; storico 0 -> 0 errori/correzioni\nrecomp: player import: calcolo CRC catalogo (3756 persone, 0 record fonte)\nrecomp: player import: scrittura catalogo: 0 / 1.6 MiB; /workspace/research-500/native-local/catalog-000661404ad8f148.dat\nrecomp: player import: scrittura catalogo: 1.6 / 1.6 MiB (100%)\nrecomp: player import: sincronizzazione catalogo su disco\nrecomp: player import: catalogo scritto e sincronizzato\nrecomp: player import: scrittura pacchetto giocatori\nDatabase aggiornato: 3756 giocatori disponibili, 202 identita aggiunte, 0 club corretti, 0 profili rivalutati, 0 duplicati consolidati. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.\n"
+    },
+    {
+      "run": 2,
+      "returncode": 0,
+      "report": "Catalogo installer gia aggiornato; correzioni locali conservate.\n"
+    }
+  ]
+}

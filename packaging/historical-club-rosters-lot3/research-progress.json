@@ -1,0 +1,16 @@
+{
+  "unique_pages": 559,
+  "verified_candidates": 207,
+  "status": "research only; not the count of new native imports",
+  "excluded": {
+    "INDEPENDENT_BIRTH_CONFLICT": 34,
+    "FOOTBALL_INFOBOX_MISSING_OR_AMBIGUOUS": 136,
+    "TRUNCATED_PAGE": 20,
+    "SOURCE_IDENTITY_NOT_IN_REGISTRY": 53,
+    "POSITION_UNVERIFIED": 27,
+    "NATIONALITY_UNVERIFIED": 50,
+    "PRECISE_BIRTH_MISSING": 15,
+    "PLAYING_CAREER_UNVERIFIED": 37,
+    "RESPONSE_NOT_JSON": 1
+  }
+}
