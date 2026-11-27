@@ -1,0 +1,151 @@
+[
+  {
+    "name": "James Gorman",
+    "club": "Liverpool",
+    "season": "1905/06",
+    "reason": "only_birth_year_1882_documented",
+    "sources": [
+      "https://www.lfchistory.net/players/639"
+    ]
+  },
+  {
+    "name": "James Hughes",
+    "club": "Liverpool",
+    "season": "1905/06",
+    "reason": "only_birth_month_December_1885_documented",
+    "sources": [
+      "https://www.lfchistory.net/players/676"
+    ]
+  },
+  {
+    "name": "Tommy Blackstock",
+    "club": "Manchester United",
+    "season": "1904/05",
+    "reason": "only_birth_year_1882_documented",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tommy_Blackstock",
+      "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/blackstock_thomas.html"
+    ]
+  },
+  {
+    "name": "Jack Fitchett",
+    "club": "Manchester United",
+    "season": "1904/05",
+    "reason": "approximate_birth_circa_1879",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jack_Fitchett"
+    ]
+  },
+  {
+    "name": "Harry Moger",
+    "club": "Manchester United",
+    "season": "1904/05",
+    "reason": "birth_day_missing_and_year_conflict_1878_1879",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Harry_Moger",
+      "https://www.11v11.com/players/harry-moger-46899/"
+    ]
+  },
+  {
+    "name": "Dick Wombwell",
+    "club": "Manchester United",
+    "season": "1904/05",
+    "reason": "only_birth_year_1877_documented",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dick_Wombwell"
+    ]
+  },
+  {
+    "name": "Tommy Arkesden",
+    "club": "Manchester United",
+    "season": "1904/05",
+    "reason": "birth_day_missing_and_month_conflict_March_July_1878",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tommy_Arkesden",
+      "https://www.11v11.com/players/thomas-arkesden-43341/"
+    ]
+  },
+  {
+    "name": "John Thomas Allan",
+    "club": "Manchester United",
+    "season": "1904/05",
+    "reason": "archive_profile_1883_01_16_but_same_page_prose_1883_01_01",
+    "sources": [
+      "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/allan_john.html"
+    ]
+  },
+  {
+    "name": "Alexander Robertson",
+    "club": "Manchester United",
+    "season": "1904/05",
+    "reason": "zero_placeholder_birth_date",
+    "sources": [
+      "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/robertson_alexander.html"
+    ]
+  },
+  {
+    "name": "William Hartwell",
+    "club": "Manchester United",
+    "season": "1904/05",
+    "reason": "zero_placeholder_birth_date",
+    "sources": [
+      "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/hartwell_william.html"
+    ]
+  },
+  {
+    "name": "Bartomeu Terradas",
+    "club": "F.C. Barcelona",
+    "season": "1899/1900",
+    "reason": "only_birth_year_1874_documented",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bartomeu_Terradas"
+    ]
+  },
+  {
+    "name": "Luis de Osso",
+    "club": "F.C. Barcelona",
+    "season": "1899/1900",
+    "reason": "only_birth_year_1877_documented",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Luis_de_Oss%C3%B3"
+    ]
+  },
+  {
+    "name": "Arthur Witty",
+    "club": "F.C. Barcelona",
+    "season": "1899/1900",
+    "reason": "only_birth_year_1878_documented",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Arthur_Witty"
+    ]
+  },
+  {
+    "name": "Roma Forns",
+    "club": "F.C. Barcelona",
+    "season": "1904/05",
+    "reason": "precise_birth_not_documented",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rom%C3%A0_Forns"
+    ]
+  },
+  {
+    "name": "Carles Comamala",
+    "club": "F.C. Barcelona",
+    "season": "1904/05",
+    "reason": "birth_year_conflict_1887_1889",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Carles_Comamala",
+      "https://www.wikidata.org/wiki/Q2612390"
+    ]
+  },
+  {
+    "name": "Stanley Harris",
+    "club": "F.C. Barcelona",
+    "season": "1899/1900",
+    "reason": "roster_link_not_sufficient_to_match_English_international_biography",
+    "sources": [
+      "https://en.wikipedia.org/wiki/1899%E2%80%931900_FC_Barcelona_season",
+      "https://en.wikipedia.org/wiki/Stanley_Harris_(footballer)"
+    ]
+  }
+]

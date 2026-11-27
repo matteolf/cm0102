@@ -164,3 +164,7 @@ squads. Existing saved players are not deleted. Details: `docs/release/gold-2.5.
 ## Database storici — lotto 1 (27 novembre 2026)
 
 `Gold-Database-Storici-Lotto-1-x64-Setup.exe` aggiunge 102 identità ricercate a Gold 2.5/2.5.1, senza sostituire il gioco. Chiudere gioco e preparatore, installare nella stessa cartella e attendere la sincronizzazione. Dettagli e casi sospesi: `packaging/missing-players-1900-1999/README.md`.
+
+## Rose annuali dei club — lotto 2 (27 novembre 2026)
+
+`Gold-Database-Storici-Lotto-2-x64-Setup.exe`: 14 nuovi giocatori e lotto 1 conservato, per Gold 2.5/2.5.1. Chiudere gioco e preparatore, installare nella stessa cartella e attendere la sincronizzazione. Fonti, elenco e casi sospesi: `packaging/historical-club-rosters-lot2/README.md`.

@@ -16,6 +16,9 @@ VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 Icon "${ICON}"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !include "gold-finish.nsh"
+!define GOLD_HISTORICAL_DATA "../missing-players-1900-1999"
+!define GOLD_HISTORICAL_GENERATION "c388b4bfea2c012a"
+!define GOLD_HISTORICAL_PREVIOUS "1c504f6ddf0bd6df"
 !include "historical-additions.nsh"
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckInstallation
 !insertmacro MUI_PAGE_DIRECTORY

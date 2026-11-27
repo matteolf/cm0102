@@ -148,8 +148,7 @@ Section "Install"
 !ifdef PREPARER
   ExecWait '"$INSTDIR\game\add from downloaded database.exe" --sync-bundled' $0
   ${If} $0 == 0
-    Delete "$INSTDIR\game\EarlyFootballImports\catalog-${GOLD_HISTORICAL_PREVIOUS}.dat"
-    Delete "$INSTDIR\game\EarlyFootballImports\players-${GOLD_HISTORICAL_PREVIOUS}.bin"
+    !insertmacro CleanHistoricalPlayerAdditions
   ${Else}
     DetailPrint "Ripetere la sincronizzazione dal preparatore prima di creare una partita."
   ${EndIf}

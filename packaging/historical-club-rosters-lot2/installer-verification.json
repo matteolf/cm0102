@@ -1,0 +1,9 @@
+{
+  "file": "Gold-Database-Storici-Lotto-2-x64-Setup.exe",
+  "bytes": 359907,
+  "sha256": "8e2cbe179d383927d976a067e7d7bbe77fbbf12b8eecf4e8d2b37f778e758987",
+  "generation": "7c28fa0bd59d3e49",
+  "payload_byte_comparison": "passed",
+  "old_lot1_recipe_compilation": "passed with pinned generation",
+  "interactive_windows": "not performed in Linux environment"
+}
