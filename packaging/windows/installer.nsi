@@ -1,5 +1,6 @@
 !include "gold-branding.nsh"
 !include "player-data.nsh"
+!include "historical-additions.nsh"
 ; The Windows installer of CM 01/02: Gold Edition (NSIS 3, made on the Mac with makensis).
 ; packaging/windows/windows.cmake runs it with these defines:
 ;   VERSION   the project version, for example 1.0.0
@@ -143,6 +144,16 @@ Section "Install"
   CreateShortCut "$INSTDIR\game\Pulisci ZIP.lnk" "$INSTDIR\game\add from downloaded database.exe" "--clean-zips"
 !endif
   !insertmacro InstallPreparedPlayerData
+  !insertmacro InstallHistoricalPlayerAdditions
+!ifdef PREPARER
+  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --sync-bundled' $0
+  ${If} $0 == 0
+    Delete "$INSTDIR\game\EarlyFootballImports\catalog-${GOLD_HISTORICAL_PREVIOUS}.dat"
+    Delete "$INSTDIR\game\EarlyFootballImports\players-${GOLD_HISTORICAL_PREVIOUS}.bin"
+  ${Else}
+    DetailPrint "Ripetere la sincronizzazione dal preparatore prima di creare una partita."
+  ${EndIf}
+!endif
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"

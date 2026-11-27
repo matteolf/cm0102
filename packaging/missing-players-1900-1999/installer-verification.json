@@ -1,0 +1,12 @@
+{
+  "file": "Gold-Database-Storici-Lotto-1-x64-Setup.exe",
+  "bytes": 372861,
+  "sha256": "9b53a2a04cd7ea47cd5e91680a4c391221fa56c3dd3ac8ac8fe16fa99cb282e3",
+  "extracted_current_generation": "c388b4bfea2c012a",
+  "verified_files": [
+    "current",
+    "catalog-c388b4bfea2c012a.dat",
+    "players-c388b4bfea2c012a.bin"
+  ],
+  "windows_interactive_test": "not run in Linux environment"
+}

@@ -1,0 +1,238 @@
+[
+  {
+    "name": "Bill Perkins",
+    "aliases": [
+      "Bill Perkins",
+      "William Henry Perkins",
+      "William Perkins"
+    ],
+    "birth_date": "1876-01-26",
+    "nation": "England",
+    "roles": "GK",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1899,
+    "latest_observed_year": 1906,
+    "playing_end_year": 1906,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/798",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/86",
+      "https://en.wikipedia.org/wiki/Bill_Perkins_(footballer,_born_1876)"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 143,
+    "editorial_pa": 153,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  },
+  {
+    "name": "Bill Goldie",
+    "aliases": [
+      "Bill Goldie",
+      "William Glover Goldie",
+      "William Goldie"
+    ],
+    "birth_date": "1878-01-22",
+    "nation": "Scotland",
+    "roles": "ML/MC/DMC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1897,
+    "latest_observed_year": 1911,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/636",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/86",
+      "https://en.wikipedia.org/wiki/William_Goldie"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 145,
+    "editorial_pa": 155,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  },
+  {
+    "name": "Maurice Parry",
+    "aliases": [
+      "Maurice Parry",
+      "Maurice Perry"
+    ],
+    "birth_date": "1877-11-07",
+    "nation": "Wales",
+    "roles": "MR/MC/DMC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1900,
+    "latest_observed_year": 1914,
+    "playing_end_year": 1914,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/791",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/86",
+      "https://en.wikipedia.org/wiki/Maurice_Parry"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 150,
+    "editorial_pa": 160,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  },
+  {
+    "name": "Tom Robertson",
+    "aliases": [
+      "Tom Robertson",
+      "John Thomas Robertson",
+      "Thomas Robertson",
+      "Jack Robertson"
+    ],
+    "birth_date": "1877-06-06",
+    "nation": "Scotland",
+    "roles": "DR/DC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1900,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/817",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/86",
+      "https://en.wikipedia.org/wiki/Thomas_Robertson_(footballer,_born_1877)"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 138,
+    "editorial_pa": 150,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  },
+  {
+    "name": "Charlie Wilson",
+    "aliases": [
+      "Charlie Wilson",
+      "Charles Wilson"
+    ],
+    "birth_date": "1873-04-27",
+    "nation": "England",
+    "roles": "DC/DMC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1898,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/887",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/86"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 136,
+    "editorial_pa": 148,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  },
+  {
+    "name": "Johnny Walker",
+    "aliases": [
+      "Johnny Walker",
+      "John Walker"
+    ],
+    "birth_date": "1873-08-24",
+    "nation": "Scotland",
+    "roles": "SC/AMC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1898,
+    "latest_observed_year": 1906,
+    "playing_end_year": 1906,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/875",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/86"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 158,
+    "editorial_pa": 168,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  },
+  {
+    "name": "Tommy Robertson",
+    "aliases": [
+      "Tommy Robertson",
+      "Thomas Robertson"
+    ],
+    "birth_date": "1876-10-17",
+    "nation": "Scotland",
+    "roles": "AMR/AML",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1898,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/818",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/86",
+      "https://en.wikipedia.org/wiki/Tommy_Robertson"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 148,
+    "editorial_pa": 158,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  },
+  {
+    "name": "Pedro Parages",
+    "aliases": [
+      "Pedro Parages",
+      "Pedro Parages Diego-Madrazo"
+    ],
+    "birth_date": "1883-12-17",
+    "nation": "France",
+    "roles": "SC",
+    "observed_club": "Real Madrid",
+    "observed_club_nation": "Spain",
+    "year": 1902,
+    "latest_observed_year": 1909,
+    "playing_end_year": 1909,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Pedro_Parages",
+    "additional_sources": [
+      "https://en.wikipedia.org/wiki/1902%E2%80%9303_Madrid_FC_season",
+      "https://en.wikipedia.org/wiki/Pedro_Parages"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 150,
+    "editorial_pa": 164,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  },
+  {
+    "name": "Armando Giralt",
+    "aliases": [
+      "Armando Giralt",
+      "Armando Giralt Iduate"
+    ],
+    "birth_date": "1885-03-23",
+    "nation": "Spain",
+    "roles": "SC",
+    "observed_club": "Real Madrid",
+    "observed_club_nation": "Spain",
+    "year": 1902,
+    "latest_observed_year": 1912,
+    "playing_end_year": 1912,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Armando_Giralt",
+    "additional_sources": [
+      "https://en.wikipedia.org/wiki/1902%E2%80%9303_Madrid_FC_season",
+      "https://www.realmadrid.com/es-ES/el-club/historia/leyendas-futbol/armando-giralt-iduate"
+    ],
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 145,
+    "editorial_pa": 160,
+    "rating_basis": "Editorial assessment of documented senior club service and contemporary playing descriptions; not a sourced numerical measurement.",
+    "research_method": "annual_club_squad_and_individual_biography"
+  }
+]

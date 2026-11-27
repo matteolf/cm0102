@@ -1,0 +1,39 @@
+{
+  "current_step": "annual main-club squads; first researched seasons Liverpool 1900/01 and Madrid 1902/03",
+  "club_archive_sources": [
+    {
+      "url": "https://www.lfchistory.net/season-archive/squad/86",
+      "status": "roster and individual biographies checked; new identities in annual-club-research.json"
+    },
+    {
+      "url": "https://www.acmilan.com/it/archivio-rosa/prima-squadra-maschile/rosa-milan-1901",
+      "status": "roster consulted; no additional identities claimed from this page in this lot"
+    },
+    {
+      "url": "https://players.fcbarcelona.com/en/chronology/1900",
+      "status": "fetch unavailable; continue later"
+    },
+    {
+      "url": "https://www.transfermarkt.it/ac-mailand/startseite/verein/5/saison_id/1900",
+      "status": "historical squad page consulted; no player rows present"
+    },
+    {
+      "url": "https://www.transfermarkt.it/real-madrid/kader/verein/418/saison_id/1902",
+      "status": "page unavailable to research tool"
+    }
+  ],
+  "next_step": "club competition participants, then annual squads and individual identity evidence",
+  "competitions": [
+    "European Cup / Champions League",
+    "Cup Winners Cup",
+    "UEFA Cup",
+    "Copa Libertadores"
+  ],
+  "later_step": {
+    "scope": "U15, U16, U17 national-team prospects",
+    "user_source": "https://www.transfermarkt.it/italien-u15/startseite/verein/28461",
+    "status": "page consulted; JavaScript verification required; no new prospects claimed",
+    "cross_check": "FIGC official call-ups and club profiles"
+  },
+  "do_not_claim": "complete coverage of all clubs, seasons or eras"
+}

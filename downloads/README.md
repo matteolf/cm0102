@@ -160,3 +160,7 @@ Questa cartella mantiene i database e gli strumenti di esportazione necessari. G
 It blocks new admissions above age 65 and fixes dated historical club assignment,
 full-club swaps and extra roster members. Start a new career to rebuild initial
 squads. Existing saved players are not deleted. Details: `docs/release/gold-2.5.1.md`.
+
+## Database storici — lotto 1 (27 novembre 2026)
+
+`Gold-Database-Storici-Lotto-1-x64-Setup.exe` aggiunge 102 identità ricercate a Gold 2.5/2.5.1, senza sostituire il gioco. Chiudere gioco e preparatore, installare nella stessa cartella e attendere la sincronizzazione. Dettagli e casi sospesi: `packaging/missing-players-1900-1999/README.md`.

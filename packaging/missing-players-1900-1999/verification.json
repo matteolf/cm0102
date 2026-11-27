@@ -1,0 +1,15 @@
+{
+  "added": 102,
+  "preserved_byte_identical": 3438,
+  "total": 3540,
+  "checks": [
+    "pack/catalog CRC and correspondence",
+    "unique sorted IDs",
+    "DOB",
+    "signed CA/PA",
+    "attribute ranges",
+    "career boundary",
+    "sources",
+    "Excel UTF-8 BOM"
+  ]
+}
