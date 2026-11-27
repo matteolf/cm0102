@@ -1,0 +1,701 @@
+[
+  {
+    "name": "George Fleming",
+    "aliases": [
+      "George Fleming"
+    ],
+    "birth_date": "1869-05-20",
+    "nation": "Scotland",
+    "roles": "DC/DR/DL",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1901,
+    "latest_observed_year": 1907,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/621",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://en.wikipedia.org/wiki/George_Fleming_(footballer,_born_1869)"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 138,
+    "editorial_pa": 150,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "Harry Griffiths",
+    "aliases": [
+      "Harry Griffiths"
+    ],
+    "birth_date": "1886-02-01",
+    "nation": "England",
+    "roles": "DC/DR/DL",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1905,
+    "latest_observed_year": 1912,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/645",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://en.wikipedia.org/wiki/Harry_Griffiths_(footballer,_born_1886)"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 112,
+    "editorial_pa": 130,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "LFChistory and biography agree on 1 February. Transfermarkt has 2 January; retain the corroborated date, do not silently alter existing identities."
+  },
+  {
+    "name": "James Garside",
+    "aliases": [
+      "James Garside",
+      "James Arthur Garside",
+      "Jimmy Garside"
+    ],
+    "birth_date": "1885-01-24",
+    "nation": "England",
+    "roles": "SC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1904,
+    "latest_observed_year": 1921,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/626",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://en.wikipedia.org/wiki/James_Garside",
+      "https://grecianarchive.exeter.ac.uk/items/show/1630"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 115,
+    "editorial_pa": 132,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Grecian Archive documents Witton Albion appearances in 1920/21; Liverpool departure is not retirement."
+  },
+  {
+    "name": "James Bradley",
+    "aliases": [
+      "James Bradley",
+      "James Edwin Bradley",
+      "Jimmy Bradley"
+    ],
+    "birth_date": "1881-05-05",
+    "nation": "England",
+    "roles": "MC/DMC/ML",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1905,
+    "latest_observed_year": 1915,
+    "playing_end_year": 1915,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/545",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://en.wikipedia.org/wiki/James_Bradley_(footballer)"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 146,
+    "editorial_pa": 158,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "John Carlin",
+    "aliases": [
+      "John Carlin"
+    ],
+    "birth_date": "1878-08-30",
+    "nation": "England",
+    "roles": "SC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1902,
+    "latest_observed_year": 1909,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/566",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://en.wikipedia.org/wiki/John_Carlin_(footballer)"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 124,
+    "editorial_pa": 138,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "David Murray",
+    "aliases": [
+      "David Murray",
+      "David Bruce Murray",
+      "Dave Murray"
+    ],
+    "birth_date": "1882-12-04",
+    "nation": "Scotland",
+    "roles": "DR/DL",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1904,
+    "latest_observed_year": 1915,
+    "playing_end_year": 1915,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/777",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://en.wikipedia.org/wiki/David_Murray_(footballer,_born_1882)",
+      "https://efcheritagesociety.com/private-david-bruce-murray-a-first-world-war-casualty-who-crossed-the-park/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 125,
+    "editorial_pa": 140,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "George Latham",
+    "aliases": [
+      "George Latham"
+    ],
+    "birth_date": "1881-01-01",
+    "nation": "Wales",
+    "roles": "MC/DMC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1902,
+    "latest_observed_year": 1922,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/710",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://en.wikipedia.org/wiki/George_Latham_(footballer)",
+      "https://www.olympedia.org/athletes/5000284"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 132,
+    "editorial_pa": 148,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Playing appearances continued during coaching, including emergency Cardiff appearance in 1922. Do not mistake start of coaching for retirement."
+  },
+  {
+    "name": "Alf West",
+    "aliases": [
+      "Alf West",
+      "Alfred West"
+    ],
+    "birth_date": "1881-12-15",
+    "nation": "England",
+    "roles": "DR/DL",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1903,
+    "latest_observed_year": 1920,
+    "playing_end_year": 1920,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/880",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://en.wikipedia.org/wiki/Alf_West"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 140,
+    "editorial_pa": 152,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "Bobby Robinson",
+    "aliases": [
+      "Bobby Robinson",
+      "Robert Smith Robinson",
+      "Robert Robinson"
+    ],
+    "birth_date": "1879-10-01",
+    "nation": "England",
+    "roles": "SC/MC/DC",
+    "observed_club": "Liverpool",
+    "observed_club_nation": "England",
+    "year": 1904,
+    "latest_observed_year": 1915,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.lfchistory.net/players/819",
+    "additional_sources": [
+      "https://www.lfchistory.net/season-archive/squad/91",
+      "https://www.transfermarkt.co.uk/bobby-robinson/profil/spieler/1338011"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 150,
+    "editorial_pa": 164,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "LFChistory documents both forward and defender service; Transfermarkt lists central midfield. Preserve documented positional range, neutral feet."
+  },
+  {
+    "name": "Bob Bonthron",
+    "aliases": [
+      "Bob Bonthron",
+      "Robert Pollock Bonthron",
+      "Robert Bonthron"
+    ],
+    "birth_date": "1880-07-14",
+    "nation": "Scotland",
+    "roles": "DR",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1903,
+    "latest_observed_year": 1913,
+    "playing_end_year": 1913,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Bob_Bonthron",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 142,
+    "editorial_pa": 154,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "Alex Downie",
+    "aliases": [
+      "Alex Downie",
+      "Alexander Leck Brown Downie",
+      "Alexander Downie"
+    ],
+    "birth_date": "1876-10-08",
+    "nation": "Scotland",
+    "roles": "MC/DMC/MR/ML",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1902,
+    "latest_observed_year": 1915,
+    "playing_end_year": 1915,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Alex_Downie_(footballer)",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/",
+      "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/downie_alex.html"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 143,
+    "editorial_pa": 155,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Biography explicitly documents all three half-back positions."
+  },
+  {
+    "name": "Billy Grassam",
+    "aliases": [
+      "Billy Grassam",
+      "William Grassam",
+      "Willie Grassam"
+    ],
+    "birth_date": "1878-11-20",
+    "nation": "Scotland",
+    "roles": "SC/AMC/AMR",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1903,
+    "latest_observed_year": 1910,
+    "playing_end_year": 1910,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Billy_Grassam",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 146,
+    "editorial_pa": 158,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "Billy Griffiths",
+    "aliases": [
+      "Billy Griffiths",
+      "William Griffiths"
+    ],
+    "birth_date": "1876-04-16",
+    "nation": "England",
+    "roles": "MC/DMC",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1899,
+    "latest_observed_year": 1905,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/griffiths_william.html",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/",
+      "https://en.wikipedia.org/wiki/Billy_Griffiths_(footballer,_born_1876)"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 142,
+    "editorial_pa": 154,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Departure to Atherton Church House in 1905 does not document retirement."
+  },
+  {
+    "name": "Vince Hayes",
+    "aliases": [
+      "Vince Hayes",
+      "James Vincent Hayes",
+      "Vic Hayes"
+    ],
+    "birth_date": "1879-03-24",
+    "nation": "England",
+    "roles": "DR/DL",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1901,
+    "latest_observed_year": 1919,
+    "playing_end_year": 1919,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Vince_Hayes",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 138,
+    "editorial_pa": 150,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Player-manager at Rochdale through 1919; managerial career after this is not a playing interval."
+  },
+  {
+    "name": "Dick Duckworth",
+    "aliases": [
+      "Dick Duckworth",
+      "Richard Hargreaves Duckworth",
+      "Richard Duckworth"
+    ],
+    "birth_date": "1882-09-14",
+    "nation": "England",
+    "roles": "MR/MC/DMC",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1903,
+    "latest_observed_year": 1915,
+    "playing_end_year": 1915,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Dick_Duckworth_(footballer,_born_1882)",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 154,
+    "editorial_pa": 166,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "Richard Holden",
+    "aliases": [
+      "Richard Holden"
+    ],
+    "birth_date": "1885-06-12",
+    "nation": "England",
+    "roles": "DR/DL",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1904,
+    "latest_observed_year": 1914,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/holden_richard.html",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 130,
+    "editorial_pa": 146,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "1914 is last documented United service, not a claimed complete career end."
+  },
+  {
+    "name": "George Lyons",
+    "aliases": [
+      "George Lyons"
+    ],
+    "birth_date": "1884-03-31",
+    "nation": "England",
+    "roles": "SC",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1904,
+    "latest_observed_year": 1906,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/lyons_george.html",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 112,
+    "editorial_pa": 130,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Source records move to Oldham in July 1906; no invented retirement date."
+  },
+  {
+    "name": "Charles Mackie",
+    "aliases": [
+      "Charles Mackie",
+      "Charlie Mackie"
+    ],
+    "birth_date": "1880-05-09",
+    "nation": "Scotland",
+    "roles": "SC",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1904,
+    "latest_observed_year": 1905,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/mackie_charles.html",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 125,
+    "editorial_pa": 142,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Precise birth from club archive, not a synthetic 1 January from a year-only biography."
+  },
+  {
+    "name": "Robert Valentine",
+    "aliases": [
+      "Robert Valentine",
+      "Bob Valentine"
+    ],
+    "birth_date": "1877-12-21",
+    "nation": "England",
+    "roles": "GK",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1903,
+    "latest_observed_year": 1908,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/valentine_robert.html",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 115,
+    "editorial_pa": 132,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Only last United observation known; later admission awaits evidence."
+  },
+  {
+    "name": "Alf Schofield",
+    "aliases": [
+      "Alf Schofield",
+      "Alfred John Schofield",
+      "Alfred Schofield"
+    ],
+    "birth_date": "1876-07-16",
+    "nation": "England",
+    "roles": "AMR",
+    "observed_club": "Manchester United",
+    "observed_club_nation": "England",
+    "year": 1900,
+    "latest_observed_year": 1908,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://www.mufcinfo.com/manupag/a-z_player_archive/a-z_player_archive_pages/schofield_alfred.html",
+    "additional_sources": [
+      "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/",
+      "https://efcheritagesociety.com/alfred-john-schofield-tony-onslow/"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 140,
+    "editorial_pa": 152,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "MUFC archive and Everton Heritage research agree on 16 July 1876. Wikipedia only gives 1873; existing near-year names are held for review, not duplicated."
+  },
+  {
+    "name": "Juan de Urruela",
+    "aliases": [
+      "Juan de Urruela",
+      "Juan de Urruela Morales",
+      "Juan Francisco José de Urruela y Morales",
+      "Juan Francisco José de Urruela Morales"
+    ],
+    "birth_date": "1881-01-29",
+    "nation": "Guatemala",
+    "roles": "GK",
+    "observed_club": "F.C. Barcelona",
+    "observed_club_nation": "Spain",
+    "year": 1899,
+    "latest_observed_year": 1900,
+    "playing_end_year": 1900,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Juan_de_Urruela",
+    "additional_sources": [
+      "https://en.wikipedia.org/wiki/1899%E2%80%931900_FC_Barcelona_season"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 116,
+    "editorial_pa": 132,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "Guatemalan identity documented by biography; do not infer nationality from Catalan roster flag."
+  },
+  {
+    "name": "Walter Wild",
+    "aliases": [
+      "Walter Wild",
+      "Gualteri Wild"
+    ],
+    "birth_date": "1872-10-13",
+    "nation": "Switzerland",
+    "roles": "DC/MC",
+    "observed_club": "F.C. Barcelona",
+    "observed_club_nation": "Spain",
+    "year": 1899,
+    "latest_observed_year": 1900,
+    "playing_end_year": 0,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Walter_Wild",
+    "additional_sources": [
+      "https://en.wikipedia.org/wiki/1899%E2%80%931900_FC_Barcelona_season"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 115,
+    "editorial_pa": 130,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": "First club president also played. Presidency dates do not prove continued playing career."
+  },
+  {
+    "name": "Otto Maier",
+    "aliases": [
+      "Otto Maier",
+      "Otto Karl Christian Maier Zeuner",
+      "Otto Mayer"
+    ],
+    "birth_date": "1877-09-02",
+    "nation": "Germany",
+    "roles": "MC",
+    "observed_club": "F.C. Barcelona",
+    "observed_club_nation": "Spain",
+    "year": 1899,
+    "latest_observed_year": 1902,
+    "playing_end_year": 1902,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Otto_Maier_(footballer)",
+    "additional_sources": [
+      "https://en.wikipedia.org/wiki/1899%E2%80%931900_FC_Barcelona_season"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 122,
+    "editorial_pa": 138,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "Francisco Cruzate",
+    "aliases": [
+      "Francisco Cruzate",
+      "Francisco Cruzate Grenzner",
+      "Francesc Cruzate i Grenzner"
+    ],
+    "birth_date": "1878-07-07",
+    "nation": "Spain",
+    "roles": "SC",
+    "observed_club": "F.C. Barcelona",
+    "observed_club_nation": "Spain",
+    "year": 1899,
+    "latest_observed_year": 1902,
+    "playing_end_year": 1902,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Francisco_Cruzate",
+    "additional_sources": [
+      "https://en.wikipedia.org/wiki/1899%E2%80%931900_FC_Barcelona_season"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 112,
+    "editorial_pa": 130,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  },
+  {
+    "name": "Miguel Valdés",
+    "aliases": [
+      "Miguel Valdés",
+      "Miguel Valdés Padró",
+      "Miquel Valdés Padró"
+    ],
+    "birth_date": "1867-10-13",
+    "nation": "Spain",
+    "roles": "MC",
+    "observed_club": "F.C. Barcelona",
+    "observed_club_nation": "Spain",
+    "year": 1900,
+    "latest_observed_year": 1904,
+    "playing_end_year": 1904,
+    "caps": 0,
+    "biography_source": "https://en.wikipedia.org/wiki/Miguel_Valdés_(footballer)",
+    "additional_sources": [
+      "https://en.wikipedia.org/wiki/1899%E2%80%931900_FC_Barcelona_season"
+    ],
+    "source_title": "Annual club roster and individual biography",
+    "retrieved_on": "2026-11-27",
+    "editorial_ca": 118,
+    "editorial_pa": 132,
+    "rating_basis": "Editorial estimate based on documented senior club service, appearances and contemporary role; no numerical rating attributed to historical sources.",
+    "research_method": "annual_club_squad_and_individual_biography",
+    "evidence_note": ""
+  }
+]

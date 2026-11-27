@@ -1,0 +1,91 @@
+{
+  "current_step": "lot 2: annual club squads Liverpool 1905/06, Manchester United 1904/05, Barcelona 1899/1900 and 1904/05; no claim of complete rosters",
+  "club_archive_sources": [
+    {
+      "url": "https://www.lfchistory.net/season-archive/squad/86",
+      "status": "roster and individual biographies checked; new identities in annual-club-research.json"
+    },
+    {
+      "url": "https://www.acmilan.com/it/archivio-rosa/prima-squadra-maschile/rosa-milan-1901",
+      "status": "roster consulted; no additional identities claimed from this page in this lot"
+    },
+    {
+      "url": "https://players.fcbarcelona.com/en/chronology/1900",
+      "status": "fetch unavailable; continue later"
+    },
+    {
+      "url": "https://www.transfermarkt.it/ac-mailand/startseite/verein/5/saison_id/1900",
+      "status": "historical squad page consulted; no player rows present"
+    },
+    {
+      "url": "https://www.transfermarkt.it/real-madrid/kader/verein/418/saison_id/1902",
+      "status": "page unavailable to research tool"
+    }
+  ],
+  "next_step": "club competition participants, then annual squads and individual identity evidence",
+  "competitions": [
+    "European Cup / Champions League",
+    "Cup Winners Cup",
+    "UEFA Cup",
+    "Copa Libertadores"
+  ],
+  "later_step": {
+    "scope": "U15, U16, U17 national-team prospects",
+    "user_source": "https://www.transfermarkt.it/italien-u15/startseite/verein/28461",
+    "status": "page consulted; JavaScript verification required; no new prospects claimed",
+    "cross_check": "FIGC official call-ups and club profiles"
+  },
+  "do_not_claim": "complete coverage of all clubs, seasons or eras",
+  "additional_user_sources": [
+    {
+      "url": "https://bukimage.com/history-of-football-in-africa/",
+      "scope": "African football history; discovery of clubs, periods and candidate players; individual identity evidence required"
+    }
+  ],
+  "new_sources": [
+    {
+      "url": "https://bukimage.com/history-of-football-in-africa/",
+      "status": "consulted; contextual discovery source for future African club and biography research, not primary evidence for DOB"
+    },
+    {
+      "url": "https://www.footballdatabase.eu/en/players",
+      "status": "directory consulted; targeted searches for this early cohort yielded no corroborating indexed profiles"
+    },
+    {
+      "url": "https://fbref.com/en/",
+      "status": "attempted; access returned HTTP 403; no player facts attributed to unavailable content"
+    },
+    {
+      "url": "https://legendsdatabase.com/",
+      "status": "consulted; archive describes coverage from 1950 onwards, retained for later cohorts; ratings not imported as historical facts"
+    }
+  ],
+  "excluded_sources": [
+    {
+      "url": "https://www.pro-football-reference.com/",
+      "reason": "American football, withdrawn by user"
+    }
+  ],
+  "annual_roster_sources": [
+    {
+      "club": "Liverpool",
+      "season": "1905/06",
+      "url": "https://www.lfchistory.net/season-archive/squad/91"
+    },
+    {
+      "club": "Manchester United",
+      "season": "1904/05",
+      "url": "https://www.11v11.com/teams/manchester-united/tab/players/season/1905/"
+    },
+    {
+      "club": "F.C. Barcelona",
+      "season": "1899/1900",
+      "url": "https://en.wikipedia.org/wiki/1899%E2%80%931900_FC_Barcelona_season"
+    },
+    {
+      "club": "F.C. Barcelona",
+      "season": "1904/05",
+      "url": "https://en.wikipedia.org/wiki/1904%E2%80%9305_FC_Barcelona_season"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "added_players": 14,
+  "preserved_factory_players": 3540,
+  "total_factory_players": 3554,
+  "generation": "7c28fa0bd59d3e49",
+  "previous_generation": "c388b4bfea2c012a",
+  "players_sha256": "7c28fa0bd59d3e495d3572acc0ff81d2fc98d084af4222a6383694d6eadabbe9",
+  "catalog_sha256": "7394e906e0edcc932c3ed7d8d1545f3660dcd29a97f51698276589b6573d7d02",
+  "new_by_first_observation": {
+    "1899": 3,
+    "1900": 1,
+    "1901": 1,
+    "1902": 1,
+    "1903": 2,
+    "1904": 5,
+    "1905": 1
+  },
+  "club_resolution": {
+    "assigned_club": 14
+  },
+  "baseline_packs": [
+    {
+      "file": "players-00066129ef03c516.bin",
+      "sha256": "635137a7a5a37eaf8bdb1df2501a8646091a71c0029da2ea4b96e9b3fcf35f99"
+    },
+    {
+      "file": "players-c388b4bfea2c012a.bin",
+      "sha256": "c388b4bfea2c012a807fffb122a4d57d56cbe3f8481dbc3112736d816325c909"
+    }
+  ],
+  "native_staff_observations_checked": 205008,
+  "held_during_build": 0,
+  "excluded_candidates": {
+    "existing_name_and_birth": 11
+  },
+  "lifetime_policy": "High-bit last-observed-year metadata, not an invented retirement date. Admission after that year awaits further evidence. Existing live careers are not forcibly retired."
+}
