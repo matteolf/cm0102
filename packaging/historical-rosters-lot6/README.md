@@ -12,9 +12,13 @@ fuori dal Lotto 5. Le schede riportano i riferimenti e il tipo di osservazione.
   documentate costituiscono un minimo di presenze, aggregato per club e stagione.
 - Reti in nazionale da [International Football Results di Mart Jürisoo](https://github.com/martj42/international_results).
 
-Il club iniziale è quello della prima osservazione di club disponibile. Quando
-la documentazione riguarda soltanto una nazionale o il club non è identificabile
-in Gold, il giocatore parte svincolato. Le date con precisione al solo anno sono
+La revisione club assegna 74 giocatori, registra 34 società mancanti
+fuori dalle competizioni e conserva 435 svincolati il cui club non emerge
+dalle fonti consultate. Il registro viene unito a quello già installato.
+Le affiliazioni olimpiche vengono da [Olympedia](https://www.olympedia.org/).
+Il foglio Assegnazioni-club.csv riporta le fonti e i nomi usati in Gold.
+I profili già installati ricevono il club se corrispondono ancora esattamente
+alla versione originale del Lotto 6. Le date con precisione al solo anno sono
 rappresentate dal 1º luglio. CA e PA sono stime editoriali.
 
 Compatibile con Gold 2.5, 2.5.1 e 2.5.2. L'installer aggiunge le nuove

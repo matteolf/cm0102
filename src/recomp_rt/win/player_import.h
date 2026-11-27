@@ -25,6 +25,7 @@ int player_import_prune_bundle(const char *bundle,char *report,size_t room);
 int player_import_bundle_pending(void);
 int player_import_historical_installed(void);
 int player_import_install_all_bundles(char *report,size_t room);
+int player_import_merge_historical_clubs(const char *incoming,const char *installed);
 int player_import_install_bundle(const char *bundle,char *report,size_t room);
 void player_import_history(char *out,size_t room);
 #endif

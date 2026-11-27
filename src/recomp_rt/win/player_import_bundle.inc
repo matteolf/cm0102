@@ -90,6 +90,17 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
   for(uint32_t i=0;i<local.n;i++)for(int j=0;j<2;j++)if(bundle_existing_signature(local.p+i,j,existing+32u*ne))ne++;
   qsort(existing,ne,32,bundle_key_cmp);
  }
+ /* This installer names the exact immutable generation its corrections
+  * were based on. Another independent lot may have moved the marker. */
+ snprintf(path,sizeof path,"%s/factory-previous",bundle);
+ FILE *reference=host_fopen(path,"rb");
+ if(reference){
+  char pinned[17];int valid=fread(pinned,1,17,reference)==17&&pinned[16]=='\n'&&fgetc(reference)==EOF;
+  fclose(reference);
+  for(unsigned i=0;valid&&i<16;i++)if(!((pinned[i]>='0'&&pinned[i]<='9')||(pinned[i]>='a'&&pinned[i]<='f')))valid=0;
+  if(!valid){message(report,room,"Riferimento storico non valido. Dati locali conservati.");goto done;}
+  memcpy(previous,pinned,16);previous[16]=0;
+ }
  /* The previous immutable bundled generation remains in the installer cache
   * until synchronization succeeds. Compare against it to separate shipped
   * corrections from real local edits. Missing reference -> conservative keep. */

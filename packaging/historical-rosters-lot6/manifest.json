@@ -4,10 +4,10 @@
   "baseline_factory_players": 6261,
   "standalone_additions": true,
   "total_factory_players": 1461,
-  "generation": "2bfdab2dfb6d697f",
-  "previous_generation": "fed3ab4403b57eb7",
-  "players_sha256": "2bfdab2dfb6d697fa6834d12dcfaf41247b893c7f20df82f40546fa2b53136a5",
-  "catalog_sha256": "4413da0048fe9a817b56d4633a94d53cb148f86a52240eed5dda4bb6214161bf",
+  "generation": "ff1baada2b84d3aa",
+  "previous_generation": "2bfdab2dfb6d697f",
+  "players_sha256": "ff1baada2b84d3aaa5119ce6c5e8ecfa270faa0013a60124d8b458281cccea21",
+  "catalog_sha256": "858033f60b01135b5c1253a28d83d023e6c8256f474eb1b0ee1d3db140877c35",
   "new_by_first_observation": {
     "1916": 3,
     "1917": 3,
@@ -73,8 +73,8 @@
     "1980": 22
   },
   "club_resolution": {
-    "assigned_club": 952,
-    "unresolved_club_free_agent": 509
+    "assigned_club": 1026,
+    "unknown_club_free_agent": 435
   },
   "baseline_packs": [
     {
@@ -94,5 +94,9 @@
     "existing_name_and_birth": 2250,
     "existing_name_near_birth_held": 171
   },
-  "lifetime_policy": "High-bit last-observed-year metadata, not an invented retirement date. Admission after that year awaits further evidence. Existing live careers are not forcibly retired."
+  "lifetime_policy": "High-bit last-observed-year metadata, not an invented retirement date. Admission after that year awaits further evidence. Existing live careers are not forcibly retired.",
+  "club_revision": {
+    "profiles_assigned": 74,
+    "new_clubs": 34
+  }
 }

@@ -6,6 +6,8 @@ lotto da 500. I lotti 2, 3 e 4 aggiungono 500 profili ciascuno. Il lotto 5
 aggiunge 500 profili. Il lotto 6 aggiunge 1.461 profili,
 compresi i 128 verificati rimasti fuori dal lotto 5.
 Le edizioni complete del setup Windows installano questo catalogo.
+La revisione del Lotto 6 assegna 74 giocatori e registra 34 club storici
+fuori dalle competizioni.
 
 Gli installer dei lotti dal 2 al 6 distribuiscono solo i profili del
 rispettivo lotto. Conservano i profili già importati e mantengono separati i pacchetti

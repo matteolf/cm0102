@@ -130,14 +130,14 @@ Ubaldo Novembre;1950-01-29;Italy;Brindisi;Italy;GK;96;112;1972
 Pierluigi Consonni;1949-01-14;Italy;Ponte San Pietro;Italy;DC;138;150;1979
 Tiziano Panozzo;1949-05-26;Italy;Valdagno;Italy;SC;137;150;1980
 Luigi Raschi;1948-04-23;Italy;Salernitana;Italy;DC;111;130;1972
-Raffaele Schicchi;1947-04-09;Italy;;;DC;142;150;1978
+Raffaele Schicchi;1947-04-09;Italy;Fabriano;Italy;DC;142;150;1978
 Giancarlo Castiglioni;1949-09-28;Italy;Solbiatese;Italy;DC;122;140;1974
-Eugenio Gamba;1951-02-08;Italy;;;DC;137;150;1983
+Eugenio Gamba;1951-02-08;Italy;Cisanese;Italy;DC;137;150;1983
 Stefano Luteriani;1953-03-24;Italy;Meda;Italy;SC;132;150;1979
 Mario Barbaresi;1948-02-24;Italy;Fano;Italy;MC;127;140;1976
 Roberto Benincasa;1951-01-05;Italy;Reggiana;Italy;DC;120;140;1976
-Leonardo Generoso;1951-02-23;Italy;;;DC;138;150;1983
-Furio Flora;1950-02-08;Italy;;;MC;132;150;1979
+Leonardo Generoso;1951-02-23;Italy;Giovinazzo;Italy;DC;138;150;1983
+Furio Flora;1950-02-08;Italy;Ponziana Trieste;Italy;MC;132;150;1979
 Giampaolo Merciai;1946-10-24;Italy;Seregno;Italy;GK;106;122;1973
 Fabio Arrigucci;1950-02-13;Italy;VJS Velletri;Italy;GK;110;122;1975
 Maurizio Pagliacci;1952-08-30;Italy;Cesena;Italy;MC;125;140;1978
@@ -151,13 +151,13 @@ Paolo Vegni;1949-01-13;Italy;Catania;Italy;MC;96;112;1972
 Cristino Chigioni;1953-05-02;Italy;Cremonese;Italy;SC;127;140;1979
 Fausto Grespi;1954-02-06;Italy;Mantova 1994;Italy;SC;107;122;1974
 Antonio Furlan;1944-08-31;Italy;Savoia 1908;Italy;MC;137;150;1977
-Angelo Raffaelli;1949-11-12;Italy;;;SC;125;140;1975
+Angelo Raffaelli;1949-11-12;Italy;Forte dei Marmi;Italy;SC;125;140;1975
 Bruno Graziani;1943-08-25;Italy;Salernitana;Italy;SC;142;150;1979
 Franco Polizzo;1940-04-15;Italy;Messina;Italy;MC;142;150;1976
 Giuseppe Molinari;1946-01-18;Italy;Tevere Roma;Italy;MC;136;150;1977
 Maurizio Marchini;1948-05-09;Italy;Sambenedettese;Italy;DC;129;150;1977
 Sergio Cini;1950-05-08;Italy;Pietrasanta;Italy;SC;132;150;1980
-Vito Iosche;1947-07-22;Italy;;;DC;142;150;1981
+Vito Iosche;1947-07-22;Italy;Molfetta;Italy;DC;142;150;1981
 Roberto Cascavilla;1948-09-28;Italy;Livorno;Italy;SC;117;130;1974
 Nicola Del Piano;1951-09-06;Italy;Modena;Italy;DC;99;112;1971
 Virgilio Bertoni;1951-02-02;Italy;Novara;Italy;MC;99;112;1971
@@ -168,21 +168,21 @@ Cesare Cavalletti;1951-03-11;Italy;Reggiana;Italy;DC;104;122;1972
 Antonino Fiorile;1946-01-06;Italy;Sorrento;Italy;DC;142;150;1979
 Leo Taccetti;1946-01-15;Italy;Casertana;Italy;SC;117;130;1970
 Ivan Chiossi;1946-02-08;Italy;Lucchese-Libertas;Italy;DC;123;140;1971
-Aldo Dalla Turca;1947-05-09;Italy;;;SC;124;140;1974
-Raimondo Alduina;1947-01-20;Italy;;;MC;139;150;1977
+Aldo Dalla Turca;1947-05-09;Italy;San Secondo Parmense;Italy;SC;124;140;1974
+Raimondo Alduina;1947-01-20;Italy;Termitana;Italy;MC;139;150;1977
 Alessandro Taddei;1948-05-15;Italy;Arezzo;Italy;MC;122;140;1975
 Viscardo Porcari;1951-02-01;Italy;Fidenza;Italy;MC;134;150;1983
 Pietro Noris;1952-06-22;Italy;Atalanta;Italy;MC;109;122;1973
 Claudio Agnetti;1950-01-02;Italy;Sestri Levante;Italy;DC;132;150;1981
 Doriano Vannoni;1947-05-06;Italy;Livorno;Italy;GK;99;112;1969
-Fulvio Donatello;1948-02-11;Italy;;;MC;130;150;1974
+Fulvio Donatello;1948-02-11;Italy;Asti;Italy;MC;130;150;1974
 Miro Zulich;1946-05-08;Italy;Monfalcone;Italy;MC;117;130;1971
 Emilio Ferranti;1949-11-28;Italy;Piacenza;Italy;SC;134;150;1978
 Aurelio Filippi;1951-09-15;Italy;Livorno;Italy;DC;122;140;1977
 Alessandro Veracini;1950-07-11;Italy;Tevere Roma;Italy;SC;138;150;1981
 Mario Chirchetti;1951-05-16;Italy;Livorno;Italy;MC;97;112;1969
 Angelo Borghi;1950-03-25;Italy;Reggiana;Italy;MC;105;122;1972
-Gilberto Antonioli;1945-08-01;Italy;;;MC;125;140;1973
+Gilberto Antonioli;1945-08-01;Italy;Cervia;Italy;MC;125;140;1973
 Giacomo Alessio;1946-05-13;Italy;Livorno;Italy;MC;113;130;1971
 Antonio Toffanin;1950-01-19;Italy;Reggiana;Italy;SC;132;150;1977
 Luciano Ghezzo;1947-09-03;Italy;Mestre;Italy;DC;107;122;1968
@@ -229,10 +229,10 @@ Alessandro Romani;1942-10-24;Italy;Parma;Italy;MC;110;122;1969
 Gianfranco Gazza;1939-10-22;Italy;Biellese;Italy;SC;120;140;1965
 Giacomo Canova;1937-11-06;Italy;Pro Vercelli;Italy;MC;126;140;1967
 Luigi De Pase;1936-02-07;Italy;Campobasso;Italy;DC;126;140;1962
-Giuseppe Sala;1943-02-16;Italy;;;SC;119;140;1970
+Giuseppe Sala;1943-02-16;Italy;Magenta;Italy;SC;119;140;1970
 Cesare Bogazzi;1931-01-31;Italy;Cagliari;Italy;GK;102;122;1962
 Gianfranco Galvanin;1939-01-09;Italy;Schio;Italy;DC;116;130;1967
-Angelo Orsi;1941-04-14;Italy;;;SC;127;140;1970
+Angelo Orsi;1941-04-14;Italy;Sammargheritese;Italy;SC;127;140;1970
 Filippo Regni;1936-08-29;Italy;Arezzo;Italy;DC;117;130;1965
 Maurilio Valpreda;1935-10-22;Italy;Como;Italy;DC;120;140;1962
 Renato Cardillo;1934-06-06;Italy;Messina;Italy;MC;116;130;1963
@@ -240,7 +240,7 @@ Enzo Laurenzi;1939-05-05;Italy;Sambenedettese;Italy;SC;100;112;1963
 Addis Savoldi;1936-05-10;Italy;Forlì;Italy;SC;118;130;1962
 Franco Ghiadoni;1933-08-23;Italy;Piacenza;Italy;SC;120;140;1963
 Angelo Bellemo;1939-02-13;Italy;Mestre;Italy;MC;126;140;1968
-Silvano Piancastelli;1932-05-18;Italy;;;GK;127;140;1962
+Silvano Piancastelli;1932-05-18;Italy;Colleferro;Italy;GK;127;140;1962
 Pietro Lomazzi;1938-03-26;Italy;Varese;Italy;DC;119;140;1963
 Enrico Bergonti;1938-04-01;Italy;Como;Italy;DC;101;112;1962
 Sergio Nundini;1938-05-05;Italy;Reggiana;Italy;MC;122;140;1967
@@ -421,17 +421,17 @@ Cesare Pollastri;1935-04-27;Italy;Catanzaro;Italy;MC;118;140;1961
 Nilo Palazzoli;1934-11-05;Italy;Como;Italy;MC;107;122;1955
 Bruno Barberi;1933-09-22;Italy;Monza;Italy;DC;132;150;1964
 Ermanno Vairani;1932-07-30;Italy;Pavia;Italy;DC;123;140;1959
-Nando Barchiesi;1934-02-08;Italy;;;MC;133;150;1963
+Nando Barchiesi;1934-02-08;Italy;Jesina;Italy;MC;133;150;1963
 Silvano Togni;1933-01-04;Italy;Brescia;Italy;MC;99;112;1954
 Bruno Piemonte;1933-10-09;Italy;Como;Italy;SC;96;112;1953
-Elio Blinda;1929-02-28;Italy;;;MC;127;140;1958
+Elio Blinda;1929-02-28;Italy;Parabiago;Italy;MC;127;140;1958
 Franco Daprat;1927-01-20;Italy;Messina;Italy;SC;107;122;1952
 Licio Luigi Genero;1932-10-19;Italy;Fanfulla Lodi;Italy;SC;118;140;1957
 Alfredo Pastore;1934-06-07;Italy;Salernitana;Italy;SC;126;140;1960
 Corrado Danti;1931-10-07;Italy;Reggiana;Italy;GK;119;140;1958
 Aldo Perni;1932-07-23;Italy;Catania;Italy;MC;128;140;1960
 Carlo Scaccabarozzi;1932-07-05;Italy;Padova;Italy;DC;130;150;1960
-Giovanbattista Fracassetti;1931-02-23;Italy;;;MC;135;150;1963
+Giovanbattista Fracassetti;1931-02-23;Italy;Vita Nova;Italy;MC;135;150;1963
 Erberto Galeotti;1933-10-01;Italy;Carrarese;Italy;DC;134;150;1962
 Giancarlo Colombini;1931-09-18;Italy;Brescia;Italy;MC;101;112;1952
 Giuseppe Ongaro;1927-07-07;Italy;Brescia;Italy;SC;118;140;1956
@@ -513,12 +513,12 @@ Vincenzo Monaldi;1915-09-01;Italy;Ascoli;Italy;DC;123;140;1947
 Carlo Cattaneo;1915-07-22;Italy;AC Crema 1908;Italy;SC;140;150;1947
 Ido Biasibetti;1921-05-01;Italy;Mestre;Italy;DC;108;122;1946
 Giuseppe Grilli;1921-02-08;Italy;Prato;Italy;SC;110;122;1946
-Giuseppe Casati;1918-11-25;Italy;;;MC;114;130;1947
+Giuseppe Casati;1918-11-25;Italy;Falck Arcore;Italy;MC;114;130;1947
 Giulio Fenzi;1920-02-01;Italy;Hellas Verona;Italy;MC;117;130;1947
-Renzo Chiodi;1920-02-26;Italy;;;DC;133;150;1953
-Ottorino Paulinich;1922-03-02;Italy;;;SC;134;150;1954
+Renzo Chiodi;1920-02-26;Italy;Codogno;Italy;DC;133;150;1953
+Ottorino Paulinich;1922-03-02;Italy;Fiumana;Italy;SC;134;150;1954
 Sergio Braccianti;1919-08-12;Italy;Pisa;Italy;SC;108;122;1947
-Vincenzo Faticoni;1921-12-04;Italy;;;GK;112;130;1947
+Vincenzo Faticoni;1921-12-04;Italy;Colleferro;Italy;GK;112;130;1947
 Eugenio Calleri;1919-12-25;Italy;Casale;Italy;SC;124;140;1951
 Giancarlo Castelli;1918-03-14;Italy;Casale;Italy;MC;134;150;1953
 Franco Magri;1923-09-01;Italy;Seregno;Italy;DC;125;140;1953
@@ -527,8 +527,8 @@ Augusto Olliaro;1915-06-21;Italy;Casale;Italy;DC;114;130;1950
 Renato Zorzolo;1922-03-17;Italy;Vigevano;Italy;SC;127;140;1950
 Ardemio Marangoni;1926-09-28;Italy;Udinese;Italy;DC;120;140;1951
 Giuseppe Matassoni;1926-11-08;Italy;Cesena;Italy;MC;135;150;1959
-Michele Catalano;1925-08-01;Italy;;;SC;129;150;1955
-Enrico Schiffini;1919-03-17;Italy;;;GK;121;140;1946
+Michele Catalano;1925-08-01;Italy;Molfetta;Italy;SC;129;150;1955
+Enrico Schiffini;1919-03-17;Italy;Grion Pola;Italy;GK;121;140;1946
 Severino Flebus;1920-05-07;Italy;Prato;Italy;SC;115;130;1948
 Pantaleo Magurano;1922-05-18;Italy;Lecce;Italy;SC;115;130;1949
 Lino Taioli;1923-02-06;Italy;Mantova 1994;Italy;MC;106;122;1946
@@ -558,7 +558,7 @@ Bruno Facchin;1920-10-21;Italy;Hellas Verona;Italy;DC;122;140;1949
 Fortunato Pesenti;1917-02-14;Italy;Parma;Italy;MC;118;130;1947
 Giuseppe Bussi;1921-06-21;Italy;Vicenza;Italy;SC;109;122;1946
 Bruno Bobbo;1921-11-27;Italy;Mestre;Italy;MC;109;122;1949
-Cesare Rubinato;1920-05-09;Italy;;;DC;122;140;1960
+Cesare Rubinato;1920-05-09;Italy;Fiumana;Italy;DC;122;140;1960
 Lelio Novello;1917-12-04;Italy;Teramo;Italy;GK;108;122;1946
 Stelio Paliaga;1921-08-28;Italy;Mestre;Italy;SC;103;122;1946
 Ermanno Mucchi;1919-12-08;Italy;Pistoiese;Italy;SC;108;122;1947
@@ -585,7 +585,7 @@ Giovanni Benedetto;1927-04-15;Italy;Novara;Italy;MC;127;140;1954
 Gino Caramelli;1918-04-10;Italy;Prato;Italy;MC;114;130;1946
 Cesare Pilla;1920-12-19;Italy;Reggiana;Italy;MC;104;122;1946
 Vittorio Pin;1926-05-31;Italy;Udinese;Italy;SC;131;150;1959
-Umberto Mangolini;1919-01-14;Italy;;;SC;119;140;1949
+Umberto Mangolini;1919-01-14;Italy;Grion Pola;Italy;SC;119;140;1949
 Emiliano Miecchi;1926-09-26;Italy;Ancona;Italy;MC;109;122;1952
 Gino Abatematteo;1926-03-25;Italy;Brindisi;Italy;SC;101;112;1946
 Giambattista Servidati;1927-06-06;Italy;Fanfulla Lodi;Italy;GK;140;150;1960
@@ -639,7 +639,7 @@ Franco Torregiani;1921-11-21;Italy;Piacenza;Italy;DC;110;122;1948
 Flaminio Antoniani;1923-02-16;Italy;Carbonia;Italy;GK;118;140;1950
 James Tedeschi;1922-07-30;Italy;Reggiana;Italy;MC;97;112;1946
 Aldo Grumetti;1924-08-31;Italy;Seregno;Italy;DC;97;112;1946
-Lorenzo Alderotti;1917-08-05;Italy;;;SC;117;130;1946
+Lorenzo Alderotti;1917-08-05;Italy;Orbetello;Italy;SC;117;130;1946
 Francesco Albano;1920-11-12;Italy;Taranto 1906;Italy;SC;99;112;1946
 Ettore Zanier;1923-06-09;Italy;Treviso;Italy;MC;100;112;1947
 Vittorio De Paoli;1917-02-14;Italy;Belluno;Italy;SC;103;122;1946
@@ -673,7 +673,7 @@ Giuseppe Chiodo;1923-09-22;Italy;Trani;Italy;SC;110;122;1948
 Pietro Pucci;1920-09-04;Italy;Carrarese;Italy;MC;106;122;1945
 Giuseppe Fregosi;1920-05-28;Italy;Piacenza;Italy;MC;103;122;1945
 Sergio Del Pinto;1923-11-14;Italy;Lazio;Italy;MC;104;122;1947
-Vittorio Falconi;1919-12-01;Italy;;;MC;116;130;1945
+Vittorio Falconi;1919-12-01;Italy;Redaelli Rogoredo;Italy;MC;116;130;1945
 Giovanni Peano;1922-08-06;Italy;Cuneo;Italy;SC;114;130;1950
 Giovanni De Giovanni;1920-01-20;Italy;Casale;Italy;MC;111;130;1945
 Renato Riolino;1921-02-19;Italy;Casale;Italy;GK;101;112;1947
@@ -697,7 +697,7 @@ Sergio Previde Massara;1925-07-01;Italy;Vigevano;Italy;MC;98;112;1945
 Dino Pavanello;1925-09-12;Italy;Padova;Italy;MC;132;150;1955
 Carlo Matteucci;1927-12-14;Italy;Bologna 1909;Italy;SC;128;150;1960
 Luigi Villari;1918-09-04;Italy;Novara;Italy;SC;107;122;1945
-Ervinio Loik;1915-03-15;Italy;;;MC;124;140;1942
+Ervinio Loik;1915-03-15;Italy;Fiumana;Italy;MC;124;140;1942
 Domenico Spadoni;1912-07-07;Italy;Molinella;Italy;SC;117;130;1942
 Mario Jacometti;1916-09-15;Italy;Bari;Italy;MC;96;112;1941
 Ettore Vecchietti;1919-01-29;Italy;Maceratese;Italy;SC;108;122;1942
@@ -707,7 +707,7 @@ Italo Famea;1919-10-21;Italy;Venezia;Italy;MC;108;122;1941
 Urbano Rovida;1915-05-25;Italy;Casale;Italy;SC;104;122;1938
 Amelio Albertini;1905-01-04;Italy;Taranto 1906;Italy;MC;102;122;1937
 Silvio Brioschi;1910-09-26;Italy;Salernitana;Italy;MC;129;150;1937
-Mario Forlani;1916-10-22;Italy;;;MC;109;122;1941
+Mario Forlani;1916-10-22;Italy;Sesto Calende;Italy;MC;109;122;1941
 Alberto Guasconi;1910-12-02;Italy;Livorno;Italy;SC;109;122;1937
 Nello Bechelli;1913-04-21;Italy;S.P.A.L.;Italy;MC;97;112;1935
 Giovanni Landini;1915-01-11;Italy;Empoli;Italy;DC;121;140;1939
@@ -793,7 +793,7 @@ Hans Zengerle;1947-04-12;Germany;Hertha BSC Berlin;Germany;DC;97;112;1971
 Hans-Georg Kraus;1949-10-25;Germany;Tennis Borussia Berlin;Germany;MC;96;112;1976
 Hans-Günter Etterich;1951-08-16;Germany;VfL Bochum;Germany;MC;102;122;1980
 Hans-Günther Kroth;1949-02-22;Germany;1.FC Nürnberg;Germany;DC;98;112;1975
-Hans-Günther Plücken;1954-11-15;Germany;;;SC;99;112;1979
+Hans-Günther Plücken;1954-11-15;Germany;1.FC Union Solingen;Germany;SC;99;112;1979
 Hans-Joachim Förster;1955-08-01;Germany;Hertha BSC Berlin;Germany;DC;97;112;1979
 Hans-Joachim Pochstein;1952-10-30;Germany;VfL Bochum;Germany;SC;101;112;1977
 Hans-Joachim Wagner;1955-01-31;Germany;BV Borussia Dortmund;Germany;DC;101;112;1979
@@ -826,7 +826,7 @@ Helmut Balke;1949-11-22;Germany;Bonner SC;Germany;MC;97;112;1978
 Helmut Bergfelder;1946-11-21;Germany;Fortuna Köln;Germany;SC;100;112;1979
 Helmut Horsch;1948-10-12;Germany;SG Wattenscheid 09;Germany;SC;96;112;1976
 Helmut Lausen;1952-06-09;Germany;Wuppertaler SV;Germany;SC;98;112;1979
-Herbert Bals;1949-03-14;Germany;;;MC;100;112;1978
+Herbert Bals;1949-03-14;Germany;1. FC Mülheim;Germany;MC;100;112;1978
 Herbert Demange;1959-05-24;Germany;FC Schalke 04;Germany;SC;100;112;1980
 Herbert Horn;1949-01-21;Germany;SpVgg Bayreuth;Germany;MC;99;112;1979
 Herbert Ney;1955-09-07;Germany;FC 08 Homburg;Germany;MC;97;112;1979
@@ -932,7 +932,7 @@ Reinhard Adler;1947-02-09;Germany;SV Arminia Hannover;Germany;MC;98;112;1974
 Reinhard Lippert;1948-02-27;Germany;FC Bayern Hof;Germany;SC;97;112;1976
 Reinhard Majgl;1949-12-04;Germany;VfL Bochum;Germany;SC;102;122;1979
 Reinhard Meier;1946-03-11;Germany;1.FC Kaiserslautern;Germany;DC;105;122;1980
-Reinhard Skandera;1953-06-29;Germany;;;SC;96;112;1975
+Reinhard Skandera;1953-06-29;Germany;Sterkrade 06/07;Germany;SC;96;112;1975
 Reinhard Ziegler;1955-05-08;Germany;FC 08 Homburg;Germany;MC;97;112;1976
 Richard Albrecht;1936-05-26;Germany;1.FC Nürnberg;Germany;SC;99;112;1964
 Richard Kreß;1925-03-06;Germany;Eintracht Frankfurt;Germany;SC;140;158;1963
@@ -966,7 +966,7 @@ Werner Seubert;1950-01-23;Germany;VfR Wormatia Worms;Germany;SC;99;112;1979
 Werner Steinkirchner;1960-08-01;Germany;Stuttgarter Kickers;Germany;SC;96;112;1979
 Wilfried Ahnefeld;1948-10-08;Germany;Hannover 96;Germany;MC;96;112;1967
 Wilhelm Mense;1957-09-08;Germany;SV Werder Bremen;Germany;SC;99;112;1977
-Willi Göddertz;1956-01-24;Germany;;;DC;96;112;1980
+Willi Göddertz;1956-01-24;Germany;1.FC Union Solingen;Germany;DC;96;112;1980
 Willi Wagner;1951-08-05;Germany;SV Darmstadt 98;Germany;DC;96;112;1978
 Willi Zander;1946-03-05;Germany;SC Jülich 1910;West Germany;SC;96;112;1975
 Willibald Weiss;1948-07-18;Germany;SC Rot-Weiss Essen;Germany;MC;100;112;1978
@@ -989,34 +989,34 @@ Abdul Hamid Tajik;1923-01-01;Afghanistan;;;SC;97;119;1948
 Abdul Shacour Azimi;1923-01-01;Afghanistan;;;MC;97;119;1948
 Abdullah Othman;1945-03-13;Malaysia;;;DC;97;119;1972
 Achad Arifin;1936-11-01;Indonesia;;;SC;97;119;1956
-Achille Schelstraete;1897-01-31;Belgium;;;MC;97;119;1924
-Adevildo De Marchi;1894-03-16;Italy;;;MC;97;119;1920
-Adolf Laudon;1912-12-13;Austria;;;SC;97;119;1936
+Achille Schelstraete;1897-01-31;Belgium;KSV Cercle Brugge;Belgium;MC;97;119;1924
+Adevildo De Marchi;1894-03-16;Italy;S.G. Andrea Doria;Italy;MC;97;119;1920
+Adolf Laudon;1912-12-13;Austria;SAK 1914;Austria;SC;97;119;1936
 Ahmed Bushara Wahba;1943-07-23;Sudan;;;MC;140;158;1972
 Ahmed Mohamed El-Bashir;1950-08-27;Sudan;;;MC;97;119;1972
-Akira Matsunaga;1914-09-21;Japan;;;SC;97;119;1936
+Akira Matsunaga;1914-09-21;Japan;Tokyo Higher Normal School;Japan;SC;97;119;1936
 Albert Beier;1900-09-28;Germany;;;DC;97;119;1928
 Albert Eloy;1927-06-30;France;;;DC;97;119;1952
-Albert Reuter;1907-09-11;Luxembourg;;;MC;97;119;1928
+Albert Reuter;1907-09-11;Luxembourg;FC Red Black Pfaffenthal;Luxembourg;MC;97;119;1928
 Aleksandrs Roge;1896-04-19;Latvia;;;DC;97;119;1924
 Alfred Post;1926-08-20;Germany;;;DC;97;119;1952
-Anton Krenn;1911-04-18;Austria;;;MC;97;119;1936
-Anton Urban;1934-01-16;Czechoslovakia;;;DC;97;119;1964
+Anton Krenn;1911-04-18;Austria;Polizei SV;Austria;MC;97;119;1936
+Anton Urban;1934-01-16;Czechoslovakia;Slovan Bratislava;Slovakia;DC;97;119;1964
 Antonio Rivas;1951-11-04;Colombia;;;GK;97;119;1972
 Arnold Kieffer;1910-09-30;Luxembourg;;;MC;97;119;1936
-Arthur Leesch;1894-01-23;Luxembourg;;;SC;97;119;1920
+Arthur Leesch;1894-01-23;Luxembourg;US Hollerich-Bonneweg;Luxembourg;SC;97;119;1920
 Ashari Danoe;1932-10-21;Indonesia;;;SC;97;119;1956
-August Lenz;1910-11-29;Germany;;;SC;97;119;1936
+August Lenz;1910-11-29;Germany;BV Borussia Dortmund;Germany;SC;97;119;1936
 Avtandil Ch'k'uaseli;1931-12-31;Soviet Union;;;SC;97;119;1952
 Avtandil Gogoberidze;1922-08-03;Soviet Union;;;SC;97;119;1952
 Bahwandi Hiralal;1951-06-01;Malaysia;;;DC;97;119;1972
 Benito Contreras;1905-05-16;Mexico;;;MC;97;119;1928
 Bernard Fischer;1902-05-30;Luxembourg;;;MC;97;119;1928
 Brendan O'Kelly;1928-06-10;Republic of Ireland;;;SC;97;119;1948
-Camille Schumacher;1896-05-06;Luxembourg;;;MC;97;119;1920
+Camille Schumacher;1896-05-06;Luxembourg;CS Fola Esch-Alzette;Luxembourg;MC;97;119;1920
 Carlos Alberto Bulla;1943-10-06;Argentina;;;SC;97;119;1964
 Carlos Lugo;1953-09-01;Colombia;;;SC;97;119;1972
-Carlos Tovar Venegas;1914-04-02;Peru;;;MC;97;119;1936
+Carlos Tovar Venegas;1914-04-02;Peru;Club Universitario de Deportes;Peru;MC;97;119;1936
 Celso Ferreira;1950-10-02;Brazil;;;DC;97;119;1972
 Chatchai Paholpat;1952-11-30;Thailand;;;DC;97;119;1968
 Choi Seong-Gon;1922-05-06;South Korea;;;MC;97;119;1948
@@ -1024,32 +1024,32 @@ Danijel Premerl;1904-01-23;Yugoslavia;;;MC;97;119;1928
 Domingo Pillado;1928-01-25;Chile;;;DC;97;119;1952
 Dumas Guette;1952-12-25;Colombia;;;DC;97;119;1972
 Eduard Kainberger;1911-11-20;Austria;;;GK;97;119;1936
-Emilio Badini;1897-08-04;Italy;;;MC;97;119;1920
+Emilio Badini;1897-08-04;Italy;Bologna 1909;Italy;MC;97;119;1920
 Erich Habitzl;1923-10-09;Austria;;;SC;97;119;1948
 Erik Holmberg;1922-05-23;Norway;;;DC;97;119;1952
 Ernest Mengel;1913-03-27;Luxembourg;;;SC;140;158;1936
 Ettore Reynaudi;1895-11-04;Italy;;;MC;97;119;1920
 Eugen Iordache;1922-04-30;Romania;;;SC;97;119;1952
 Fabio Espinosa;1948-06-13;Colombia;;;MC;97;119;1972
-Florimond Van Halme;1895-03-21;Belgium;;;MC;140;158;1928
+Florimond Van Halme;1895-03-21;Belgium;KSV Cercle Brugge;Belgium;MC;140;158;1928
 Francesco La Rosa;1926-12-09;Italy;;;SC;97;119;1952
 Franjo Giler;1907-09-01;Yugoslavia;;;MC;97;119;1928
-Franz Elbern;1910-11-01;Germany;;;SC;97;119;1936
+Franz Elbern;1910-11-01;Germany;SV Beuel 06;Germany;SC;97;119;1936
 Franz Feldinger;1928-08-22;Austria;;;MC;97;119;1952
-Franz Fuchsberger;1910-09-28;Austria;;;SC;97;119;1936
-Franz Mandl;1916-08-04;Austria;;;SC;97;119;1936
-Fredrik Horn;1916-06-08;Norway;;;DC;97;119;1936
+Franz Fuchsberger;1910-09-28;Austria;SV Urfahr 1912;Austria;SC;97;119;1936
+Franz Mandl;1916-08-04;Austria;First Vienna FC 1894;Austria;SC;97;119;1936
+Fredrik Horn;1916-06-08;Norway;Lyn Fotball;Norway;DC;97;119;1936
 Fritz Semmelmann;1928-07-24;Germany;;;MC;97;119;1956
 Garry Ayre;1953-10-12;Canada;;;DC;97;119;1976
-Gaston Tschirren;1906-02-03;Switzerland;;;SC;97;119;1928
+Gaston Tschirren;1906-02-03;Switzerland;Grasshopper Club Zurich;Switzerland;SC;97;119;1928
 George Nemchik;1915-03-14;United States;;;SC;97;119;1936
-Georges De Spae;1900-09-30;Belgium;;;MC;97;119;1928
+Georges De Spae;1900-09-30;Belgium;KAA Gent;Belgium;MC;97;119;1928
 Gerd Weber;1956-05-31;East Germany;;;MC;97;119;1976
-Giulio Cappelli;1911-03-04;Italy;;;MC;97;119;1936
-Giuseppe Forlivesi;1894-03-28;Italy;;;MC;97;119;1920
-Giuseppe Parodi;1892-12-17;Italy;;;MC;97;119;1920
-Giustiniano Marucco;1899-08-22;Italy;;;SC;97;119;1920
-Gustave Boesman;1899-01-19;Belgium;;;MC;97;119;1928
+Giulio Cappelli;1911-03-04;Italy;Viareggio;Italy;MC;97;119;1936
+Giuseppe Forlivesi;1894-03-28;Italy;Modena;Italy;MC;97;119;1920
+Giuseppe Parodi;1892-12-17;Italy;Pro Vercelli;Italy;MC;97;119;1920
+Giustiniano Marucco;1899-08-22;Italy;Novara;Italy;SC;97;119;1920
+Gustave Boesman;1899-01-19;Belgium;KAA Gent;Belgium;MC;97;119;1928
 Guy Delhumeau;1947-01-14;France;;;GK;97;119;1968
 Gyula Kiss;1916-05-04;Hungary;;;SC;97;119;1936
 Hans Kalb;1899-08-03;Germany;;;DC;97;119;1928
@@ -1057,7 +1057,7 @@ Harry Boye Karlsen;1920-03-14;Norway;;;DC;97;119;1952
 Hassan Nayebagha;1950-09-17;Iran;;;MC;97;119;1976
 Heinrich Stuhlfauth;1896-01-11;Germany;;;GK;97;119;1928
 Heinrich Weber;1900-07-21;Germany;;;DC;97;119;1928
-Heinz Ditgens;1914-07-03;Germany;;;DC;97;119;1936
+Heinz Ditgens;1914-07-03;Germany;Borussia M'gladbach;Germany;DC;97;119;1936
 Henri Ribul;1941-03-01;France;;;GK;97;119;1968
 Henri Scharry;1904-12-10;Luxembourg;;;GK;97;119;1928
 Henryk Alszer;1918-05-07;Poland;;;SC;97;119;1952
@@ -1072,7 +1072,7 @@ James Crockett;1910-02-17;United States;;;MC;97;119;1936
 Jasrin Jusron;1936-02-02;Indonesia;;;SC;97;119;1956
 Javier Caceres;1939-09-08;Peru;;;SC;97;119;1960
 Jean Caudron;1895-11-15;Belgium;;;GK;97;119;1928
-Jean Massard;1894-09-17;Luxembourg;;;SC;97;119;1920
+Jean Massard;1894-09-17;Luxembourg;US Hollerich-Bonneweg;Luxembourg;SC;97;119;1920
 Jean Wettstein;1933-03-13;France;;;GK;97;119;1960
 Jean-Claude Larrieu;1946-09-23;France;;;GK;97;119;1976
 Jean-Pierre Frisch;1908-05-07;Luxembourg;;;DC;97;119;1936
@@ -1080,19 +1080,19 @@ Johann Zeitler;1927-04-30;Germany;;;SC;97;119;1956
 John Connor;1953-06-08;Canada;;;MC;97;119;1976
 Jorge Caetano Rubens;1941-06-19;Brazil;;;DC;97;119;1960
 Jorge Gomes Vieira;1898-11-23;Portugal;;;DC;97;119;1928
-Josef Hornauer;1908-01-14;Germany;;;SC;140;158;1928
+Josef Hornauer;1908-01-14;Germany;TSV 1860 München;Germany;SC;140;158;1928
 Joseph Agyemang-Gyau;1939-06-03;Ghana;;;DC;97;119;1964
 Joseph Fischer;1909-02-24;Luxembourg;;;MC;97;119;1936
 Joseph Wilson;1929-12-02;Ghana;;;MC;97;119;1968
 Juan Terrazas;1909-12-05;Mexico;;;SC;97;119;1928
-Jules Lavigne;1901-03-10;Belgium;;;DC;97;119;1928
-Juste Brouzes;1894-01-20;France;;;MC;140;158;1928
+Jules Lavigne;1901-03-10;Belgium;Royal Racing Club de Bruxelles;Belgium;DC;97;119;1928
+Juste Brouzes;1894-01-20;France;Red Star Paris;France;MC;140;158;1928
 Karl Kainberger;1912-12-01;Austria;;;SC;97;119;1936
 Karl Klug;1925-04-08;Germany;;;SC;97;119;1952
 Khalifa El-Bakhti;1950-01-01;Morocco;;;DC;97;119;1972
-Klement Steinmetz;1915-03-23;Austria;;;SC;97;119;1936
+Klement Steinmetz;1915-03-23;Austria;Kapfenberger SV;Austria;SC;97;119;1936
 Kurt Ehrmann;1922-06-07;Germany;;;SC;97;119;1952
-Kurt Pichler;1898-04-08;Switzerland;;;DC;97;119;1928
+Kurt Pichler;1898-04-08;Switzerland;Servette FC;Switzerland;DC;97;119;1928
 Kurt Sommerlatt;1928-12-25;Germany;;;MC;97;119;1952
 Kwee Kiat Sek;1934-01-11;Indonesia;;;MC;97;119;1956
 Ladislav Pajerchin;1944-11-04;Czechoslovakia;;;MC;97;119;1968
@@ -1100,30 +1100,30 @@ Lloyd Monsen;1931-05-07;United States;;;SC;97;119;1956
 Lucien Bochard;1925-08-10;France;;;DC;97;119;1952
 Ludovico Bidoglio;1900-02-05;Argentina;;;DC;97;119;1928
 Ludwig Hinterstocker;1931-04-11;Germany;;;SC;97;119;1952
-Ludwig Hofmann;1900-06-09;Germany;;;MC;97;119;1928
+Ludwig Hofmann;1900-06-09;Germany;FC Bayern München;Germany;MC;97;119;1928
 Luis Cerrilla;1906-02-01;Mexico;;;DC;97;119;1928
 Luis Montano;1950-08-11;Colombia;;;SC;97;119;1972
 Mahabir Prasad;1918-01-01;India;;;MC;97;119;1948
 Mamadi Sano;1944-01-01;Guinea;;;GK;97;119;1968
 Mansour Amirasefi;1933-07-19;Iran;;;SC;97;119;1964
-Martin Kargl;1912-12-30;Austria;;;DC;97;119;1936
-Mathieu Bragard;1895-03-10;Belgium;;;SC;97;119;1920
+Martin Kargl;1912-12-30;Austria;SC Kores;Austria;DC;97;119;1936
+Mathieu Bragard;1895-03-10;Belgium;RCS Verviétois;Belgium;SC;97;119;1920
 Matthias Mauritz;1924-11-13;Germany;;;SC;97;119;1956
-Mauritz Sandberg;1895-11-15;Sweden;;;SC;97;119;1920
+Mauritz Sandberg;1895-11-15;Sweden;IFK Göteborg;Sweden;SC;97;119;1920
 Mauro Torres Homem Rodrigues;1932-03-22;Brazil;;;DC;97;119;1952
 Max Hofmeister;1913-03-22;Austria;;;MC;97;119;1936
 Max Samper;1938-06-29;France;;;MC;97;119;1960
 Michel Delafosse;1943-11-25;France;;;DC;97;119;1968
 Michel Parmentier;1948-04-01;France;;;SC;97;119;1968
 Michel Pottier;1948-01-12;France;;;DC;97;119;1976
-Michel Ungeheuer;1890-06-16;Luxembourg;;;MC;97;119;1920
+Michel Ungeheuer;1890-06-16;Luxembourg;US Hollerich-Bonneweg;Luxembourg;MC;97;119;1920
 Mohamed Chandran;1942-05-04;Malaysia;;;DC;97;119;1972
 Mohamed Ouamar Ghrib;1960-01-24;Algeria;;;MC;97;119;1980
 Myint Kyu;1950-08-20;Myanmar;;;SC;97;119;1972
 Myong Dong-Chan;1948-01-08;North Korea;;;SC;97;119;1976
 Nikolaos Kaloudis;1899-01-01;Greece;;;DC;97;119;1920
 Orlando Rivas;1950-07-17;Colombia;;;DC;97;119;1972
-Paul de Lavallaz;1901-02-28;Switzerland;;;MC;97;119;1928
+Paul de Lavallaz;1901-02-28;Switzerland;Grasshopper Club Zurich;Switzerland;MC;97;119;1928
 Pauls Sokolovs;1902-07-17;Latvia;;;MC;97;119;1924
 Pavlos Emmanouilidis;1929-01-01;Greece;;;SC;97;119;1952
 Pedro Suinaga;1907-04-05;Mexico;;;MC;97;119;1928
@@ -1132,14 +1132,14 @@ Pierre Mousel;1915-05-10;Luxembourg;;;DC;97;119;1936
 Pio Ferraris;1899-05-19;Italy;;;SC;97;119;1920
 Rafael Reyes;1951-07-17;Colombia;;;DC;97;119;1972
 Raymond Baratto;1934-01-23;France;;;MC;97;119;1960
-Richard Hofmann;1906-02-08;Germany;;;SC;140;158;1928
-Rinaldo Roggero;1891-08-21;Italy;;;SC;97;119;1920
+Richard Hofmann;1906-02-08;Germany;SpVgg Meerane 07;Germany;SC;140;158;1928
+Rinaldo Roggero;1891-08-21;Italy;Savona;Italy;SC;97;119;1920
 Robert Bernard;1913-03-10;Germany;;;MC;97;119;1936
 Robert Geib;1911-11-02;Luxembourg;;;SC;97;119;1936
-Robert Theissen;1906-07-20;Luxembourg;;;SC;140;158;1928
-Roberto Figueroa;1906-03-20;Uruguay;;;SC;140;158;1928
+Robert Theissen;1906-07-20;Luxembourg;Spora Luxembourg;Luxembourg;SC;140;158;1928
+Roberto Figueroa;1906-03-20;Uruguay;Montevideo Wanderers;Uruguay;SC;140;158;1928
 Roger Colliot;1925-09-02;France;;;DC;97;119;1952
-Rudolf Klapka;1895-02-24;Czechoslovakia;;;GK;97;119;1920
+Rudolf Klapka;1895-02-24;Czechoslovakia;FK Viktoria Zizkov;Czech Republic;GK;97;119;1920
 Shmuel Malika-Aharon;1947-01-01;Israel;;;GK;97;119;1968
 Silvio Quintero;1950-04-13;Colombia;;;GK;97;119;1972
 Tadao Kobayashi;1930-07-07;Japan;;;SC;97;119;1956

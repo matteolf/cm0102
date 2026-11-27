@@ -1,5 +1,5 @@
 {
-  "generation": "75e3a8e21a484d16",
+  "generation": "b805fb633f57908a",
   "total_factory_players": 7722,
   "inputs": [
     {
@@ -29,10 +29,15 @@
     },
     {
       "bundle": "historical-rosters-lot6",
-      "generation": "2bfdab2dfb6d697f",
+      "generation": "ff1baada2b84d3aa",
       "players": 1461
     }
   ],
-  "players_sha256": "75e3a8e21a484d16afd1357ca8c2f027f1eb076ae07a6eac483b27f61e406a4b",
-  "catalog_sha256": "a206e3ec019d6481b7cbf315eb6f7357939ce1bbaa3f426ec4b07e69b872f86e"
+  "players_sha256": "b805fb633f57908a0d7d458fe12e60ae5eedc64eae3da60419f389d93d3d2e93",
+  "catalog_sha256": "07fe27790abcd2c92e5c5242369153272db366d56bd70219e8eb81300d781dbe",
+  "previous_generation": "75e3a8e21a484d16",
+  "club_revision": {
+    "profiles_assigned": 74,
+    "new_clubs": 34
+  }
 }

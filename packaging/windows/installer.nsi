@@ -146,6 +146,17 @@ Section "Install"
   !insertmacro InstallPreparedPlayerData
   !insertmacro InstallHistoricalPlayerAdditions
 !ifdef PREPARER
+  InitPluginsDir
+  SetOutPath "$PLUGINSDIR"
+  File "/oname=gold-historical-clubs.tsv" "../historical-rosters-lot6/HistoricalClubs/clubs.tsv"
+  CreateDirectory "$INSTDIR\game\HistoricalClubs"
+  ClearErrors
+  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --merge-historical-clubs "$PLUGINSDIR\gold-historical-clubs.tsv" "$INSTDIR\game\HistoricalClubs\clubs.tsv"' $0
+  ${If} ${Errors}
+  ${OrIf} $0 != 0
+    MessageBox MB_OK|MB_ICONSTOP "Historical club registry could not be updated."
+    Abort
+  ${EndIf}
   ExecWait '"$INSTDIR\game\add from downloaded database.exe" --sync-bundled' $0
   ${If} $0 == 0
     !insertmacro CleanHistoricalPlayerAdditions

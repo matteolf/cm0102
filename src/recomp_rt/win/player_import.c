@@ -964,3 +964,4 @@ done:
 }
 
 #include "player_import_bundle.inc"
+#include "player_import_clubs.inc"
