@@ -1,0 +1,14 @@
+{
+  "file": "Gold-Database-Storici-Lotto-3-x64-Setup.exe",
+  "bytes": 424540,
+  "sha256": "e898ec7ac34d9e94762cb677a54bbc05935510e8d7565c9b6f6db8c6ff55f9ac",
+  "extracted_payload_identical": [
+    "catalog-7c28fa0bd59d3e49.dat",
+    "catalog-c8c99df931159729.dat",
+    "players-7c28fa0bd59d3e49.bin",
+    "current",
+    "players-c8c99df931159729.bin"
+  ],
+  "readme_identical": true,
+  "interactive_windows_test": false
+}

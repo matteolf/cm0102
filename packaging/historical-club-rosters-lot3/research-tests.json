@@ -1,0 +1,8 @@
+{
+  "source_roster_tests_passed": 4,
+  "biography_batch_tests_passed": 3,
+  "incomplete_exact_batch_refused_without_output": true,
+  "native_import_added": 202,
+  "native_import_preserved": 3554,
+  "repeat_sync_idempotent": true
+}

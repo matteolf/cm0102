@@ -16,6 +16,10 @@ VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 Icon "${ICON}"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !include "gold-finish.nsh"
+; Keep this released installer reproducible when the default advances.
+!define GOLD_HISTORICAL_DATA "../historical-club-rosters-lot2"
+!define GOLD_HISTORICAL_GENERATION "7c28fa0bd59d3e49"
+!define GOLD_HISTORICAL_PREVIOUS "c388b4bfea2c012a"
 !include "historical-additions.nsh"
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckInstallation
 !insertmacro MUI_PAGE_DIRECTORY
