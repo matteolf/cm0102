@@ -171,9 +171,10 @@ squads. Existing saved players are not deleted. Details: `docs/release/gold-2.5.
 
 ## Catalogo storico Gold e lotti indipendenti
 
-Il catalogo storico usato dal setup completo contiene 6.261 profili.
+Il catalogo storico usato dal setup completo contiene 7.722 profili.
 I lotti 2, 3 e 4 si aggiungono al catalogo già installato e contengono
 500 identità nuove ciascuno. Il lotto 5 aggiunge 500 identità.
+Il lotto 6 aggiunge 1.461 identità, incluse le 128 rimaste in attesa.
 Chiudere Gold e il preparatore prima di installare e avviare una nuova partita per usare i nuovi profili.
 
 - [Rose 1902 con Agar](https://github.com/matteolf/cm0102/raw/refs/tags/v2.5.1-rose-1902-agar/downloads/Gold-Database-Rose-1902-Agar-x64-Setup.exe)
@@ -182,3 +183,4 @@ Chiudere Gold e il preparatore prima di installare e avviare una nuova partita p
 - [Lotto 3 indipendente](https://github.com/matteolf/cm0102/raw/refs/tags/v2.5.2-storici-lotto-500-3/downloads/Gold-Database-Storici-Lotto-500-3-x64-Setup.exe)
 - [Lotto 4 indipendente](https://github.com/matteolf/cm0102/raw/refs/tags/v2.5.2-storici-lotto-500-4/downloads/Gold-Database-Storici-Lotto-500-4-x64-Setup.exe)
 - [Lotto 5 indipendente](https://github.com/matteolf/cm0102/raw/refs/tags/v2.5.2-storici-lotto-500-5/downloads/Gold-Database-Storici-Lotto-500-5-x64-Setup.exe)
+- [Lotto 6 indipendente](https://github.com/matteolf/cm0102/raw/refs/tags/v2.5.2-storici-lotto-1461-6/downloads/Gold-Database-Storici-Lotto-1461-6-x64-Setup.exe)

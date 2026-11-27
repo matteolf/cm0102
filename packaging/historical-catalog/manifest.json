@@ -1,6 +1,6 @@
 {
-  "generation": "fed3ab4403b57eb7",
-  "total_factory_players": 6261,
+  "generation": "75e3a8e21a484d16",
+  "total_factory_players": 7722,
   "inputs": [
     {
       "bundle": "historical-rosters-lot500",
@@ -26,8 +26,13 @@
       "bundle": "historical-rosters-lot5",
       "generation": "32f378dddee8cb72",
       "players": 500
+    },
+    {
+      "bundle": "historical-rosters-lot6",
+      "generation": "2bfdab2dfb6d697f",
+      "players": 1461
     }
   ],
-  "players_sha256": "fed3ab4403b57eb7b4ca11e8cc131a259f164175e8928890aa196ff917365973",
-  "catalog_sha256": "b75ef1e57cbe38bd61d7eba14072bad196f4e7e6a2b4375f116eadbfa59847e9"
+  "players_sha256": "75e3a8e21a484d16afd1357ca8c2f027f1eb076ae07a6eac483b27f61e406a4b",
+  "catalog_sha256": "a206e3ec019d6481b7cbf315eb6f7357939ce1bbaa3f426ec4b07e69b872f86e"
 }

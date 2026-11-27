@@ -7,10 +7,10 @@
  !define GOLD_HISTORICAL_PREVIOUS_DATA "${GOLD_HISTORICAL_DATA}"
 !endif
 !ifndef GOLD_HISTORICAL_GENERATION
- !define GOLD_HISTORICAL_GENERATION "fed3ab4403b57eb7"
+ !define GOLD_HISTORICAL_GENERATION "75e3a8e21a484d16"
 !endif
 !ifndef GOLD_HISTORICAL_PREVIOUS
- !define GOLD_HISTORICAL_PREVIOUS "4d15fba052fe24c8"
+ !define GOLD_HISTORICAL_PREVIOUS "fed3ab4403b57eb7"
 !endif
 !macro InstallHistoricalPlayerAdditions
  SetOutPath "$INSTDIR\game\EarlyFootballImports"
