@@ -37,6 +37,7 @@ static const char *bundle_marker_name(const char *bundle)
 {
  const char *leaf=strrchr(bundle,'/');if(!leaf)leaf=strrchr(bundle,'\\');leaf=leaf?leaf+1:bundle;
  if(!strcasecmp(leaf,"EarlyFootballImports"))return "installed-early-football-bundle";
+ if(!strcasecmp(leaf,"IndependentHistoricalImports"))return "installed-independent-historical-bundle";
  return !strcasecmp(leaf,"HistoricalImports")?"installed-historical-bundle":"installed-bundle";
 }
 static int bundle_pending_at(const char *bundle,const char *marker)
@@ -82,7 +83,8 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
  if(!load_catalog(bundle,&incoming)){message(report,room,"Catalogo installer danneggiato. Dati locali conservati.");goto done;}
  snprintf(path,sizeof path,"%s/players-%s.bin",bundle,token);if(!generation_crc(path,0)){message(report,room,"Pacchetto giocatori installer non valido. Dati locali conservati.");goto done;}
  int exists=current(dir,old);if(exists<0||(exists==1&&!load_catalog(dir,&local))){message(report,room,"Catalogo locale non valido: nessuna sostituzione automatica.");goto done;}
- int add_only=!strcmp(bundle_marker_name(bundle),"installed-early-football-bundle");
+ const char *marker=bundle_marker_name(bundle);
+ int add_only=!strcmp(marker,"installed-early-football-bundle")||!strcmp(marker,"installed-independent-historical-bundle");
  if(add_only&&local.n){
   existing=malloc((size_t)local.n*2*32);if(!existing)goto memory;
   for(uint32_t i=0;i<local.n;i++)for(int j=0;j<2;j++)if(bundle_existing_signature(local.p+i,j,existing+32u*ne))ne++;

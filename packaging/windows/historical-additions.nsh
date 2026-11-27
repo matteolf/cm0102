@@ -1,17 +1,21 @@
 ; Default cumulative historical data; an older lot can pin its own inputs.
 !ifndef GOLD_HISTORICAL_DATA
- !define GOLD_HISTORICAL_DATA "../historical-club-rosters-lot3"
+ !define GOLD_HISTORICAL_DATA "../historical-catalog"
+ !define GOLD_HISTORICAL_PREVIOUS_DATA "../historical-club-rosters-lot3"
+!endif
+!ifndef GOLD_HISTORICAL_PREVIOUS_DATA
+ !define GOLD_HISTORICAL_PREVIOUS_DATA "${GOLD_HISTORICAL_DATA}"
 !endif
 !ifndef GOLD_HISTORICAL_GENERATION
- !define GOLD_HISTORICAL_GENERATION "c8c99df931159729"
+ !define GOLD_HISTORICAL_GENERATION "4d15fba052fe24c8"
 !endif
 !ifndef GOLD_HISTORICAL_PREVIOUS
- !define GOLD_HISTORICAL_PREVIOUS "7c28fa0bd59d3e49"
+ !define GOLD_HISTORICAL_PREVIOUS "c8c99df931159729"
 !endif
 !macro InstallHistoricalPlayerAdditions
  SetOutPath "$INSTDIR\game\EarlyFootballImports"
- File "${__FILEDIR__}/${GOLD_HISTORICAL_DATA}/EarlyFootballImports/catalog-${GOLD_HISTORICAL_PREVIOUS}.dat"
- File "${__FILEDIR__}/${GOLD_HISTORICAL_DATA}/EarlyFootballImports/players-${GOLD_HISTORICAL_PREVIOUS}.bin"
+ File "${__FILEDIR__}/${GOLD_HISTORICAL_PREVIOUS_DATA}/EarlyFootballImports/catalog-${GOLD_HISTORICAL_PREVIOUS}.dat"
+ File "${__FILEDIR__}/${GOLD_HISTORICAL_PREVIOUS_DATA}/EarlyFootballImports/players-${GOLD_HISTORICAL_PREVIOUS}.bin"
  File "${__FILEDIR__}/${GOLD_HISTORICAL_DATA}/EarlyFootballImports/catalog-${GOLD_HISTORICAL_GENERATION}.dat"
  File "${__FILEDIR__}/${GOLD_HISTORICAL_DATA}/EarlyFootballImports/players-${GOLD_HISTORICAL_GENERATION}.bin"
  File "${__FILEDIR__}/${GOLD_HISTORICAL_DATA}/EarlyFootballImports/current"

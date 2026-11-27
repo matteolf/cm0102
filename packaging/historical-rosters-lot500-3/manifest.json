@@ -1,0 +1,56 @@
+{
+  "added_players": 500,
+  "preserved_factory_players": 0,
+  "baseline_factory_players": 4261,
+  "standalone_additions": true,
+  "total_factory_players": 500,
+  "generation": "b67e8ceb35be0ea4",
+  "previous_generation": "ad126fdc83eec357",
+  "players_sha256": "b67e8ceb35be0ea4d1a634bb8d94d9a4d45055421eaccd8945294414dd7ec92e",
+  "catalog_sha256": "7acaab312c24fd33301ccb0044f68409ed9fcfe942aca03f46e84b384cfc6242",
+  "new_by_first_observation": {
+    "1929": 1,
+    "1931": 5,
+    "1932": 8,
+    "1933": 9,
+    "1934": 13,
+    "1935": 20,
+    "1936": 46,
+    "1937": 48,
+    "1938": 45,
+    "1939": 63,
+    "1940": 45,
+    "1941": 46,
+    "1942": 35,
+    "1945": 57,
+    "1946": 51,
+    "1947": 8
+  },
+  "club_resolution": {
+    "assigned_club": 461,
+    "unresolved_club_free_agent": 39
+  },
+  "baseline_packs": [
+    {
+      "file": "players-000660d03e8f3284.bin",
+      "sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769"
+    },
+    {
+      "file": "players-3f0dbaa06162cd72.bin",
+      "sha256": "3f0dbaa06162cd72b188f29e1456a0d9e57caab5730e5732cb637934926ff3d7"
+    },
+    {
+      "file": "players-ad126fdc83eec357.bin",
+      "sha256": "ad126fdc83eec3575f8c78eacd3f4358e8dcd65e6e49675eb4e9420020a98c05"
+    }
+  ],
+  "native_staff_observations_checked": 205008,
+  "held_during_build": 0,
+  "excluded_candidates": {
+    "existing_name_and_birth": 24,
+    "existing_name_near_birth_held": 3,
+    "existing_long_short_name_same_birth": 2,
+    "existing_surname_alias_same_birth": 8
+  },
+  "lifetime_policy": "High-bit last-observed-year metadata, not an invented retirement date. Admission after that year awaits further evidence. Existing live careers are not forcibly retired."
+}

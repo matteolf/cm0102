@@ -1,0 +1,57 @@
+{
+  "season": 1900,
+  "source": "https://storia.calcioitaliastory.it/dal-1890-al-1915/1900gna/il-campionato-del-1900/",
+  "lineup_cross_reference": "https://www.rsssf.org/tablesi/italhist98-25.html",
+  "genoa_existing": [
+    "James Richardson Spensley",
+    "Paolo Rossi",
+    "Fausto Ghigliotti",
+    "Edoardo Giacomo Giuseppe Carlo Pasteur",
+    "Enrico Eugenio Camillo Pasteur",
+    "Carlo Howard L. Passadoro",
+    "Giovanni Bocciardo",
+    "Henri Dapples",
+    "George Dormer Fawcus"
+  ],
+  "new_candidates": [
+    {
+      "name": "Joseph William Agar",
+      "first_name": "Joseph William",
+      "surname": "Agar",
+      "club": "Genoa",
+      "club_nation": "Italy",
+      "nation": "England",
+      "roles": "SC",
+      "birth_year": 1874,
+      "proposed_birth_date": "1874-07-01",
+      "birth_precision": "anno",
+      "first_observed_year": 1899,
+      "last_observed_year": 1905,
+      "sources": [
+        "https://it.wikipedia.org/wiki/Joseph_William_Agar",
+        "https://it.wikipedia.org/wiki/Genoa_Cricket_and_Football_Club_1900",
+        "https://rsssf.org/players/eng-players-in-it.html"
+      ]
+    }
+  ],
+  "other_confirmations": [
+    {
+      "name": "Edoardo Johann Peter Bosio",
+      "club": "FC Torinese",
+      "status": "Assegnazione già coperta nel 1900 da HistoricalCareers."
+    }
+  ],
+  "held": [
+    {
+      "label": "Henman",
+      "reason": "Nome di battesimo non identificato.",
+      "source": "https://it.wikipedia.org/wiki/Henman_(calciatore)"
+    },
+    {
+      "label": "Vittorio Pozzo",
+      "reason": "Il legame con FC Torinese è documentato, ma la presenza nel campionato 1900 richiede un riscontro indipendente.",
+      "source": "https://archiviodistatotorino.cultura.gov.it/upload/Inventario%20archivio%20Vittorio%20Pozzo.pdf"
+    }
+  ],
+  "match_result_status": "Calcioitaliastory descrive una rinuncia. RSSSF riporta una finale disputata e vinta dal Genoa 3-1. La formazione del Genoa trova riscontro, mentre l'esito non viene usato per aggiornare le competizioni."
+}

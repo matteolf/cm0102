@@ -1,0 +1,1644 @@
+[
+  {
+    "club": "AC Milan",
+    "label": "Walty Paul Arnold",
+    "year": 1881,
+    "page": 1,
+    "name": "Paul Arnold Walty",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Wagner Luigi",
+    "year": null,
+    "page": 1,
+    "name": "Louis Wagner",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Angeloni I Daniele",
+    "year": 1875,
+    "page": 1,
+    "name": "Daniele Angeloni",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Armano I",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Beaton Giorgio",
+    "year": null,
+    "page": 1,
+    "decision": "Gold",
+    "name": "George Beaton",
+    "target": "FC Torinese",
+    "club_reference": "https://it.wikipedia.org/wiki/George_Beaton"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Alziator Cesare",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Angeloni II Francesco",
+    "year": 1877,
+    "page": 1,
+    "decision": "nuovo",
+    "first_name": "Francesco",
+    "surname": "Angeloni",
+    "birth": "1877-09-30",
+    "nation": "Italy",
+    "roles": "MC",
+    "last_evidenced_playing_year": 1902,
+    "birth_reference": "https://www.magliarossonera.it/protagonisti/Gioc-Angelonif.html"
+  },
+  {
+    "club": "Juventus",
+    "label": "Armano II",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Beltrami Guido",
+    "year": null,
+    "page": 1,
+    "name": "Guido Antonio Beltrami",
+    "decision": "Gold",
+    "target": "FC Torinese"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Ansaldo Vittorio",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Camperio Giovanni",
+    "year": 1876,
+    "page": 1,
+    "name": "Giannino Camperio",
+    "decision": "Gold",
+    "target": "AC Milan",
+    "birth_reference": "https://www.magliarossonera.it/protagonisti/All-Camperio.html"
+  },
+  {
+    "club": "Juventus",
+    "label": "Artinglee",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Bosio Edoardo",
+    "year": null,
+    "page": 1,
+    "name": "Edoardo Johann Peter Bosio",
+    "decision": "Gold",
+    "target": "FC Torinese"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Assereto Angelo",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Cartier Alfred Paul",
+    "year": 1882,
+    "page": 1,
+    "name": "Alfred Paul Cartier",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Barberis",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Cagnassi Uberto",
+    "year": null,
+    "page": 1,
+    "name": "Uberto Francesco Giuseppe Cagnassi",
+    "decision": "Gold",
+    "target": "FC Torinese"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Bolognini Guido",
+    "year": null,
+    "page": 1,
+    "name": "Damiano Giovanni Guido Bolognini",
+    "decision": "Gold",
+    "target": "Andrea Doria"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Cederna Giulio",
+    "year": 1876,
+    "page": 1,
+    "name": "Giulio Cederna",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Barberis L.",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Colongo Marcello",
+    "year": null,
+    "page": 1,
+    "name": "Marcellino Luigi Giuseppe Colongo",
+    "decision": "Gold",
+    "target": "FC Torinese"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Cali Francesco",
+    "year": null,
+    "page": 1,
+    "name": "Francesco Calì",
+    "decision": "Gold",
+    "target": "Andrea Doria"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Colombo Guerriero",
+    "year": 1880,
+    "page": 1,
+    "name": "Italo Guerriero Colombo",
+    "decision": "Gold",
+    "target": "AC Milan",
+    "birth_reference": "https://it.wikipedia.org/wiki/Guerriero_Colombo"
+  },
+  {
+    "club": "Juventus",
+    "label": "Barberis Al.",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "De Femex Carlo",
+    "year": null,
+    "page": 1,
+    "name": "Charles Jules De Fernex",
+    "decision": "Gold",
+    "target": "FC Torinese"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Cali Salvatore",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Davies Samuel Richard",
+    "year": 1867,
+    "page": 1,
+    "name": "Samuel Richard Davies",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Bosio",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "De Femex Giovanni",
+    "year": null,
+    "page": 1,
+    "decision": "nuovo",
+    "first_name": "Jean Emile Gustave",
+    "surname": "De Fernex",
+    "birth": "1885-05-03",
+    "nation": "Italy",
+    "roles": "MC",
+    "last_evidenced_playing_year": 1905,
+    "birth_reference": "https://it.wikipedia.org/wiki/Jean_De_Fernex",
+    "role_conventional": true
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Cozzi Domenico",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Dubini Antonio",
+    "year": 1877,
+    "page": 1,
+    "name": "Antonio Dubini",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Botto",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "De Fernex Eugenio",
+    "year": null,
+    "page": 1,
+    "name": "Eugène Jules De Fernex",
+    "decision": "Gold",
+    "target": "FC Torinese"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "D'Amato Federico",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Ermolli Giulio",
+    "year": 1881,
+    "page": 1,
+    "name": "Giulio Giuseppe Luigi Ermolli",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Canfari Enrico",
+    "year": null,
+    "page": 1,
+    "name": "Enrico Canfari",
+    "decision": "Gold",
+    "target": "Juventus"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Dobbie E. D.",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Ghiglione Vallis",
+    "year": null,
+    "page": 1,
+    "decision": "Gold",
+    "name": "Wallys Ghiglione",
+    "target": "Andrea Doria",
+    "club_reference": "https://it.wikipedia.org/wiki/Societ%C3%A0_Ginnastica_Andrea_Doria_-_Sezione_Calcio_1902"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Ferrarese Carlo",
+    "year": 1882,
+    "page": 1,
+    "name": "Carlo Ferrarese",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Corbelli",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Lubatti Giuseppe",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Lancerotto Carlo",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Formenti Attilio",
+    "year": null,
+    "page": 1,
+    "name": "Attilio Formenti",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Corradini",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Mutzler Ugo",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Neuberth Kurt",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Galli Domenico",
+    "year": 1885,
+    "page": 1,
+    "name": "Domenico Galli",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Donna",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Nicola Costantino",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Olivari Riccardo",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Gregoletto Guido Bernardino",
+    "year": 1877,
+    "page": 1,
+    "name": "Bernardino Guido Gregoletto",
+    "decision": "Gold",
+    "target": "AC Milan",
+    "birth_reference": "https://it.wikipedia.org/wiki/Guido_Gregoletto"
+  },
+  {
+    "club": "Juventus",
+    "label": "Duprà",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Nicola Rencomino",
+    "year": null,
+    "page": 1,
+    "decision": "Gold",
+    "name": "Beniamino Andrea Mario Nicola",
+    "target": "FC Torinese",
+    "club_reference": "https://it.wikipedia.org/wiki/Football_Club_Torinese_1902"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Pavesi Antonio",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Hoode Hóberlin",
+    "year": null,
+    "page": 1,
+    "decision": "identità e data non confermate",
+    "birth_reference": "https://www.magliarossonera.it/protagonisti/Gioc-Hood.html"
+  },
+  {
+    "club": "Juventus",
+    "label": "Durante",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Savage Tour Gordon",
+    "year": null,
+    "page": 1,
+    "decision": "Gold",
+    "name": "Tom Gordon Savage",
+    "target": "Juventus",
+    "club_reference": "https://www.myjuve.it/giocatori-juventus/john-savage-673.aspx"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Schmid Albert",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Kilpin Herbert",
+    "year": 1870,
+    "page": 1,
+    "name": "Herbert Kilpin",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Ferrari",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Schonbrod Franz",
+    "year": null,
+    "page": 1,
+    "decision": "nuovo",
+    "first_name": "Franz Josef",
+    "surname": "Schönbrod",
+    "birth": "1874",
+    "nation": "Germany",
+    "roles": "DC",
+    "last_evidenced_playing_year": 1904,
+    "birth_reference": "https://it.wikipedia.org/wiki/Franz_Josef_Sch%C3%B6nbrod"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Sciaccaluga Angelo",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Luzzato",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Juventus",
+    "label": "Ferraris",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Tobler Fritz",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Van Praag B.",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Maedler Johann Ferdinand",
+    "year": 1879,
+    "page": 1,
+    "decision": "Gold",
+    "birth_reference": "https://www.magliarossonera.it/protagonisti/Gioc-Madler.html",
+    "name": "Johann Ferdinand Mädler",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Ferrero",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Verdun Ernesto",
+    "year": null,
+    "page": 1,
+    "name": "Ernesto Carlo Verdun",
+    "decision": "Gold",
+    "target": "FC Torinese"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Vassalli Michele",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Malaguzzi",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Juventus",
+    "label": "Forlano Luigi",
+    "year": null,
+    "page": 1,
+    "name": "Luigi Forlano",
+    "decision": "Gold",
+    "target": "Juventus"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Von Carlo",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Vassallo Angelo",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Mayer",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Juventus",
+    "label": "Franzini",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "FC Torinese",
+    "label": "Weber Alberto",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Venturini Giorgio",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Neef",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Juventus",
+    "label": "Gibezzi",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Venturini Giuseppe",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Negretti Ettore",
+    "year": 1883,
+    "page": 1,
+    "decision": "nuovo",
+    "first_name": "Ettore",
+    "surname": "Negretti",
+    "birth": "1883",
+    "nation": "Switzerland",
+    "roles": "SC",
+    "last_evidenced_playing_year": 1902,
+    "birth_reference": "https://www.magliarossonera.it/protagonisti/Gioc-Negretti.html"
+  },
+  {
+    "club": "Juventus",
+    "label": "Goccione",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Andrea Doria",
+    "label": "Vico Mario",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Nordi Carlo",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Juventus",
+    "label": "Hess",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Parodi Delfino",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Juventus",
+    "label": "Malvano Umberto",
+    "year": null,
+    "page": 1,
+    "name": "Umberto Malvano",
+    "decision": "Gold",
+    "target": "Juventus"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Pedroni Guido",
+    "year": 1883,
+    "page": 1,
+    "name": "Guido Pedroni",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Mattioli",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Pirelli II Alberto",
+    "year": 1880,
+    "page": 1,
+    "name": "Alberto Pirelli",
+    "decision": "Gold",
+    "target": "AC Milan",
+    "birth_reference": "https://www.fondazionepirelli.org/it/archivio-storico/140-anni-fa-nasceva-alberto-pirelli-uno-dei-protagonisti-della-storia-industriale-italiana/"
+  },
+  {
+    "club": "Juventus",
+    "label": "Mazzia",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Radice Gerolamo",
+    "year": 1883,
+    "page": 1,
+    "name": "Gerolamo Radice Fossati",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Pennano",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Spreafico",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Juventus",
+    "label": "Rolandi",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Suter Hans Heinrich",
+    "year": 1878,
+    "page": 1,
+    "name": "Hans Heinrich Suter",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Savage",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Valerio Guido",
+    "year": 1876,
+    "page": 1,
+    "name": "Guido Valerio",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Juventus",
+    "label": "Varetto",
+    "year": null,
+    "page": 1,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "AC Milan",
+    "label": "Wade Edward",
+    "year": null,
+    "page": 1,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Juventus",
+    "label": "Vigo",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Boffi",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Dubini Antonio",
+    "year": null,
+    "page": 2,
+    "name": "Antonio Dubini",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Baravaglio",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Agar",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Abate Daga Eugenio",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Bosisio Luigi",
+    "year": null,
+    "page": 2,
+    "name": "Luigi Salvatore Bosisio",
+    "decision": "Gold",
+    "target": "Mediolanum"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Ermolli Giulio",
+    "year": null,
+    "page": 2,
+    "name": "Giulio Giuseppe Luigi Ermolli",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Brignaud",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Bayon",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Aymar P.",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Ciminelli",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Ferrarese Carlo",
+    "year": null,
+    "page": 2,
+    "name": "Carlo Ferrarese",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Colombo",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Beretta",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Bertoli Federico",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Cremonesi Armando",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Firpi Attilio",
+    "year": null,
+    "page": 2,
+    "name": "Attilio Angelo Firpi",
+    "decision": "Gold",
+    "target": "Squadra Studenti di Milano"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Fomara",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Bertollo",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Camillo Andrea",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Della Lunga",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Galimberti",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Fortino",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Bocciardo",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Civalleri Ippolito",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Fornaroli",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Galli Domenico",
+    "year": null,
+    "page": 2,
+    "name": "Domenico Galli",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Merlotti",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Cartier",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Cortevesio Cario",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Franziosi",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Gavazzi",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Nay Carlo",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Genoa",
+    "label": "D'Amato",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Davico Severino",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Gadda Emilio",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Luzzato",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Nay Miro",
+    "year": null,
+    "page": 2,
+    "decision": "Gold",
+    "name": "Casimiro Nay",
+    "target": "Audace Torino",
+    "club_reference": "https://it.wikipedia.org/wiki/Sport_Club_Audace_Torino_1902"
+  },
+  {
+    "club": "Genoa",
+    "label": "Dapples",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "De Giuli Giulio",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Ghinelli Enrico",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Meschia Andrea",
+    "year": null,
+    "page": 2,
+    "name": "Andrea Meschia",
+    "decision": "Gold",
+    "target": "Squadra Studenti di Milano"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Nicola Andrea",
+    "year": null,
+    "page": 2,
+    "name": "Andrea Nicola",
+    "decision": "Gold",
+    "target": "Audace Torino"
+  },
+  {
+    "club": "Genoa",
+    "label": "De Galleani",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Ferreri Vincenzo",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Ghinelli Federico",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Necchi",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Nicola Mario",
+    "year": null,
+    "page": 2,
+    "name": "Mario Nicola",
+    "decision": "Gold",
+    "target": "Audace Torino"
+  },
+  {
+    "club": "Genoa",
+    "label": "Delaware",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Fornaseri Giovanni",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Lanfranchi",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Neef",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Regno",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Fawcus",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Garabello Michele",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Locati",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Parodi Delfino",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Taragna",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Foffani",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Raparelli E.",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Luzzato",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Perego",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Tarella",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Ghigliotti",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Ravelli Carlo",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Magni",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Pirelli Alberto",
+    "year": null,
+    "page": 2,
+    "name": "Alberto Pirelli",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Audace Torino",
+    "label": "Vallauri",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Gótzioff",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Ravelli Pietro",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Mandelli",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Radice Gerolamo",
+    "year": null,
+    "page": 2,
+    "name": "Gerolamo Radice Fossati",
+    "decision": "Gold",
+    "target": "AC Milan"
+  },
+  {
+    "club": "Genoa",
+    "label": "Lavarello",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Ravelli Giovanni",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Masseroni Giovanni",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Rietmann Ugo",
+    "year": null,
+    "page": 2,
+    "name": "Hugo Eugen Rietmann",
+    "decision": "Gold",
+    "target": "Mediolanum"
+  },
+  {
+    "club": "Genoa",
+    "label": "Paganelli",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Rolando Silvio",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Masseroni Maurizio",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Sala I Antonio",
+    "year": null,
+    "page": 2,
+    "name": "Antonio Sala",
+    "decision": "Gold",
+    "target": "Mediolanum"
+  },
+  {
+    "club": "Genoa",
+    "label": "Parodi",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Scoffone Oreste",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Meazza Umberto",
+    "year": null,
+    "page": 2,
+    "name": "Umberto Meazza",
+    "decision": "Gold",
+    "target": "Mediolanum"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Sala II Marco",
+    "year": null,
+    "page": 2,
+    "name": "Marco Sala",
+    "decision": "Gold",
+    "target": "Squadra Studenti di Milano"
+  },
+  {
+    "club": "Genoa",
+    "label": "Passadoro",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Trombetta Giovanni",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Mornati",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Scotti Umberto",
+    "year": null,
+    "page": 2,
+    "name": "Umberto Scotti",
+    "decision": "Gold",
+    "target": "Squadra Studenti di Milano"
+  },
+  {
+    "club": "Genoa",
+    "label": "Pasteur I",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Varetto Pietro",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Pirovano",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Spreafico",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Pasteur II",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Ginnastica Torino",
+    "label": "Zorzaud Alfredo",
+    "year": null,
+    "page": 2,
+    "decision": "anno di nascita non accertato"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Recalcati Agostino",
+    "year": null,
+    "page": 2,
+    "name": "Agostino Recalcati",
+    "decision": "Gold",
+    "target": "Mediolanum"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Trerè I Alessandro",
+    "year": null,
+    "page": 2,
+    "name": "Alessandro Trerè",
+    "decision": "Gold",
+    "target": "Squadra Studenti di Milano"
+  },
+  {
+    "club": "Genoa",
+    "label": "Queirolo",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Rietmann Ugo",
+    "year": null,
+    "page": 2,
+    "name": "Hugo Eugen Rietmann",
+    "decision": "Gold",
+    "target": "Mediolanum"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Trerè II Attilio",
+    "year": null,
+    "page": 2,
+    "name": "Attilio Trerè",
+    "decision": "Gold",
+    "target": "Squadra Studenti di Milano"
+  },
+  {
+    "club": "Genoa",
+    "label": "Rossi I",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Sala I Antonio",
+    "year": null,
+    "page": 2,
+    "name": "Antonio Sala",
+    "decision": "Gold",
+    "target": "Mediolanum"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Varisco",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Rossi II",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Mediolanum",
+    "label": "Trezzi",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Venosta",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Salvadè",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Squadra Studenti di Milano",
+    "label": "Viganò",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Scholler",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Senft",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  },
+  {
+    "club": "Genoa",
+    "label": "Spensley",
+    "year": null,
+    "page": 2,
+    "decision": "nome assente nella voce del PDF"
+  }
+]

@@ -83,6 +83,12 @@ static int run(int argc,char **argv)
  int interactive=argc==1||(clean_only&&argc==2)||from_game;
  if(!host_program_path(root,sizeof root))return 1;
  char *slash=strrchr(root,'/');if(!slash)slash=strrchr(root,'\\');if(slash)*slash=0;else strcpy(root,".");
+ if(argc==4&&!strcmp(argv[1],"--sync-independent-historical")){
+  int ok=player_import_install_bundle(argv[2],report,sizeof report);
+  puts(report);
+  if(ok&&!prepare_names(argv[3]))fprintf(stderr,"Preparazione nomi rinviata: ripetere Prepara database prima di una nuova carriera.\n");
+  return ok?0:1;
+ }
  if(argc>1&&!strcmp(argv[1],"--sync-bundled")){
   char bundle[1900];snprintf(bundle,sizeof bundle,"%s/PlayerData/PlayerImports",root);
   int ok=player_import_install_all_bundles(report,sizeof report);puts(report);

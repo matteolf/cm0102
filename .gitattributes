@@ -1,3 +1,4 @@
 
 # Excel CSV files intentionally retain CRLF line endings.
 packaging/early-football/*.csv whitespace=cr-at-eol
+packaging/historical-rosters-1902/*.csv whitespace=cr-at-eol
