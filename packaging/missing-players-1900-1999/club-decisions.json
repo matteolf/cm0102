@@ -1,0 +1,45 @@
+{
+  "Alessandria U.S.": {
+    "club": "Alessandria",
+    "nation": "Italy",
+    "sources": [
+      "https://alessandriacalcio1912.it/la-societa/chi-siamo/la-storia-della-societa/"
+    ]
+  },
+  "Bologna Sportiva": {
+    "club": "Bologna 1909",
+    "nation": "Italy",
+    "sources": [
+      "https://www.museogrigio.it/partite_dett.php?id=3408",
+      "https://www.rsssf.org/tablesi/ital29.html"
+    ]
+  },
+  "Newcastle United": {
+    "club": "Newcastle United",
+    "nation": "England",
+    "sources": [
+      "https://www.nufc-history.co.uk/nufc-1958-59-season.html"
+    ]
+  },
+  "Real Sociedad": {
+    "club": "Real Sociedad C.F.",
+    "nation": "Spain",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chol%C3%ADn"
+    ]
+  },
+  "River Plate": {
+    "club": "River Plate",
+    "nation": "Argentina",
+    "sources": [
+      "https://todoriver.com.ar/jugadores/?tr_jugador=jose-tiburcio-serrizuela"
+    ]
+  },
+  "Sporting CP": {
+    "club": "Sporting Clube de Portugal",
+    "nation": "Portugal",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sporting_CP"
+    ]
+  }
+}

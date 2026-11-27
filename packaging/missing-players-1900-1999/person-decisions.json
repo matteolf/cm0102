@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Pepe",
+    "birth_date": "1908-01-30",
+    "aliases": [
+      "José Manuel Soares Louro",
+      "José Manoel Soares",
+      "Pepe Soares"
+    ],
+    "sources": [
+      "https://www.olympedia.org/athletes/27033",
+      "https://en.wikipedia.org/wiki/Pepe_Soares"
+    ]
+  },
+  {
+    "name": "Tamanqueiro",
+    "birth_date": "1903-01-22",
+    "aliases": [
+      "Raul Soares de Figueiredo"
+    ],
+    "sources": [
+      "https://www.olympedia.org/athletes/27032"
+    ]
+  },
+  {
+    "name": "José Martins",
+    "birth_date": "1906-09-02",
+    "aliases": [
+      "José Manuel Martins"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jos%C3%A9_Martins_(footballer,_born_1906)"
+    ]
+  },
+  {
+    "name": "Cholín",
+    "birth_date": "1906-12-13",
+    "aliases": [
+      "Ignacio María Alcorta Hermoso",
+      "Ignacio Alcorta"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chol%C3%ADn"
+    ]
+  },
+  {
+    "name": "Jorge Vieira",
+    "birth_date": "1898-02-23",
+    "aliases": [
+      "Jorge Gomes Vieira"
+    ],
+    "hold_reason": "conflicting_birth_date_biography_1898_11_23_roster_1898_02_23",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jorge_Vieira_(footballer,_born_1898)"
+    ]
+  }
+]

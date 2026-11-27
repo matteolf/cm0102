@@ -1,0 +1,4484 @@
+[
+  {
+    "name": "Kenneth Hunt",
+    "year": 1908,
+    "source_line": 142,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Thomas Porter",
+    "year": 1908,
+    "source_line": 143,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Clyde Purnell",
+    "year": 1908,
+    "source_line": 144,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Albert Scothern",
+    "year": 1908,
+    "source_line": 145,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Herbert Smith",
+    "year": 1908,
+    "source_line": 146,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Harold Stapley",
+    "year": 1908,
+    "source_line": 147,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Vivian Woodward",
+    "year": 1908,
+    "source_line": 148,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paul Mathaux",
+    "year": 1908,
+    "source_line": 261,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pierre Six",
+    "year": 1908,
+    "source_line": 262,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jules Verlet",
+    "year": 1908,
+    "source_line": 264,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Justin Vialaret",
+    "year": 1908,
+    "source_line": 265,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Léon Vandermeiren",
+    "year": 1920,
+    "source_line": 152,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oscar Verbeeck",
+    "year": 1920,
+    "source_line": 153,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Fernand Wertz",
+    "year": 1920,
+    "source_line": 154,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "René Petit",
+    "year": 1920,
+    "source_line": 271,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Maurice Bunyan",
+    "year": 1920,
+    "source_line": 286,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Charles Harbidge",
+    "year": 1920,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jackie Hegan",
+    "year": 1920,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kenneth Hunt",
+    "year": 1920,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arthur Knight",
+    "year": 1920,
+    "source_line": 294,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "James Mitchell",
+    "year": 1920,
+    "source_line": 295,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Frederick Nicholas",
+    "year": 1920,
+    "source_line": 296,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "John Payne",
+    "year": 1920,
+    "source_line": 297,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Herbert Prince",
+    "year": 1920,
+    "source_line": 298,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Richard Sloley",
+    "year": 1920,
+    "source_line": 299,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Humphrey Ward",
+    "year": 1920,
+    "source_line": 300,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Giannis Andrianopoulos",
+    "year": 1920,
+    "source_line": 312,
+    "reason": "invalid_source_birth_date"
+  },
+  {
+    "name": "Georgios Chatziandreou",
+    "year": 1920,
+    "source_line": 313,
+    "reason": "invalid_source_birth_date"
+  },
+  {
+    "name": "Theodoros Dimitriou",
+    "year": 1920,
+    "source_line": 316,
+    "reason": "invalid_source_birth_date"
+  },
+  {
+    "name": "Antonis Fotiadis",
+    "year": 1920,
+    "source_line": 317,
+    "reason": "invalid_source_birth_date"
+  },
+  {
+    "name": "Agamenon Gilis",
+    "year": 1920,
+    "source_line": 318,
+    "reason": "invalid_source_birth_date"
+  },
+  {
+    "name": "Dimitris Gotis",
+    "year": 1920,
+    "source_line": 319,
+    "reason": "invalid_source_birth_date"
+  },
+  {
+    "name": "Nikolaos Kaloudis",
+    "year": 1920,
+    "source_line": 321,
+    "reason": "invalid_source_birth_date"
+  },
+  {
+    "name": "Evert Jan Bulder",
+    "year": 1920,
+    "source_line": 396,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jaap Bulder",
+    "year": 1920,
+    "source_line": 397,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Harry Dénis",
+    "year": 1920,
+    "source_line": 398,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joop van Dort",
+    "year": 1920,
+    "source_line": 399,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ber Groosjohan",
+    "year": 1920,
+    "source_line": 400,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Felix von Heijden",
+    "year": 1920,
+    "source_line": 401,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Eb van der Kluft",
+    "year": 1920,
+    "source_line": 402,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Frits Kuipers",
+    "year": 1920,
+    "source_line": 403,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Evert van Linge",
+    "year": 1920,
+    "source_line": 404,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dick MacNeill",
+    "year": 1920,
+    "source_line": 406,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jan de Natris",
+    "year": 1920,
+    "source_line": 407,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Piet Peereboom",
+    "year": 1920,
+    "source_line": 408,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oscar van Rappard",
+    "year": 1920,
+    "source_line": 409,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Henk Steeman",
+    "year": 1920,
+    "source_line": 410,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Frans Tempel",
+    "year": 1920,
+    "source_line": 411,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ben Verweij",
+    "year": 1920,
+    "source_line": 412,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Stanko Tavčar",
+    "year": 1920,
+    "source_line": 514,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dragutin Vragović",
+    "year": 1920,
+    "source_line": 515,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dragutin Vrđuka",
+    "year": 1920,
+    "source_line": 516,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Vjekoslav Župančić",
+    "year": 1920,
+    "source_line": 517,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Laurent Grimmonprez",
+    "year": 1924,
+    "source_line": 149,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joseph Musch",
+    "year": 1924,
+    "source_line": 155,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joseph Paty",
+    "year": 1924,
+    "source_line": 156,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Auguste Pelsmaeker",
+    "year": 1924,
+    "source_line": 157,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Achille Schelstraete",
+    "year": 1924,
+    "source_line": 158,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Armand Swartenbroeks",
+    "year": 1924,
+    "source_line": 159,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ivan Thys",
+    "year": 1924,
+    "source_line": 160,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Florimond Vanhalme",
+    "year": 1924,
+    "source_line": 161,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Louis Van Hege",
+    "year": 1924,
+    "source_line": 162,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oscar Verbeeck",
+    "year": 1924,
+    "source_line": 163,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Johannes Lello",
+    "year": 1924,
+    "source_line": 279,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ralf Liivar",
+    "year": 1924,
+    "source_line": 280,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Heinrich Paal",
+    "year": 1924,
+    "source_line": 281,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arnold Pihlak",
+    "year": 1924,
+    "source_line": 282,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernhard Rein",
+    "year": 1924,
+    "source_line": 283,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Voldemar Rõks",
+    "year": 1924,
+    "source_line": 284,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Otto Silber",
+    "year": 1924,
+    "source_line": 285,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Evald Tipner",
+    "year": 1924,
+    "source_line": 286,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oskar Üpraus",
+    "year": 1924,
+    "source_line": 287,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hugo Väli",
+    "year": 1924,
+    "source_line": 288,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Raimond Põder",
+    "year": 1924,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ottavio Barbieri",
+    "year": 1924,
+    "source_line": 397,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Bruna",
+    "year": 1924,
+    "source_line": 398,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luigi Burlando",
+    "year": 1924,
+    "source_line": 399,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Umberto Caligaris",
+    "year": 1924,
+    "source_line": 400,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gianpiero Combi",
+    "year": 1924,
+    "source_line": 401,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Leopoldo Conti",
+    "year": 1924,
+    "source_line": 402,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Giuseppe Della Valle",
+    "year": 1924,
+    "source_line": 403,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Giovanni De Prà",
+    "year": 1924,
+    "source_line": 404,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Renzo De Vecchi",
+    "year": 1924,
+    "source_line": 405,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Fayenz",
+    "year": 1924,
+    "source_line": 406,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Janni",
+    "year": 1924,
+    "source_line": 407,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Virgilio Levratto",
+    "year": 1924,
+    "source_line": 408,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario Magnozzi",
+    "year": 1924,
+    "source_line": 409,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Cesare Martin",
+    "year": 1924,
+    "source_line": 410,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Feliciano Monti",
+    "year": 1924,
+    "source_line": 411,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Virginio Rosetta",
+    "year": 1924,
+    "source_line": 412,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Severino Rosso",
+    "year": 1924,
+    "source_line": 413,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ok Formenoy",
+    "year": 1924,
+    "source_line": 517,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ber Groosjohan",
+    "year": 1924,
+    "source_line": 518,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gerrit Horsten",
+    "year": 1924,
+    "source_line": 519,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Albert Snouck Hurgronje",
+    "year": 1924,
+    "source_line": 520,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Peer Krom",
+    "year": 1924,
+    "source_line": 521,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "André Le Fèvre",
+    "year": 1924,
+    "source_line": 522,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Evert van Linge",
+    "year": 1924,
+    "source_line": 523,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gejus van der Meulen",
+    "year": 1924,
+    "source_line": 524,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jan de Natris",
+    "year": 1924,
+    "source_line": 525,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jan Oosthoek",
+    "year": 1924,
+    "source_line": 526,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kees Pijl",
+    "year": 1924,
+    "source_line": 527,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dick Sigmond",
+    "year": 1924,
+    "source_line": 528,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hans Tetzner",
+    "year": 1924,
+    "source_line": 529,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Henk Vermetten",
+    "year": 1924,
+    "source_line": 530,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ben Verweij",
+    "year": 1924,
+    "source_line": 531,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gerrit Visser",
+    "year": 1924,
+    "source_line": 532,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Louis Lash",
+    "year": 1924,
+    "source_line": 533,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Henk Roomberg",
+    "year": 1924,
+    "source_line": 534,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Henri Bierna",
+    "year": 1928,
+    "source_line": 161,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gustave Boesman",
+    "year": 1928,
+    "source_line": 162,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pierre Braine",
+    "year": 1928,
+    "source_line": 163,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Raymond Braine",
+    "year": 1928,
+    "source_line": 164,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jean Caudron",
+    "year": 1928,
+    "source_line": 165,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jean De Bie",
+    "year": 1928,
+    "source_line": 166,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Henri De Deken",
+    "year": 1928,
+    "source_line": 168,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Georges De Spae",
+    "year": 1928,
+    "source_line": 169,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gérard Devos",
+    "year": 1928,
+    "source_line": 170,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jan Diddens",
+    "year": 1928,
+    "source_line": 171,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Auguste Hellemans",
+    "year": 1928,
+    "source_line": 173,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Nicolas Hoydonckx",
+    "year": 1928,
+    "source_line": 174,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jules Lavigne",
+    "year": 1928,
+    "source_line": 175,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jacques Moeschal",
+    "year": 1928,
+    "source_line": 176,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "August Ruyssevelt",
+    "year": 1928,
+    "source_line": 177,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Henri Van Averbeke",
+    "year": 1928,
+    "source_line": 178,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Florimond Vanhalme",
+    "year": 1928,
+    "source_line": 179,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Sébastien Verhulst",
+    "year": 1928,
+    "source_line": 180,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Louis Versyp",
+    "year": 1928,
+    "source_line": 181,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernard Voorhoof",
+    "year": 1928,
+    "source_line": 182,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Franz Horn",
+    "year": 1928,
+    "source_line": 279,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Josef Hornauer",
+    "year": 1928,
+    "source_line": 280,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hans Kalb",
+    "year": 1928,
+    "source_line": 281,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Georg Knöpfle",
+    "year": 1928,
+    "source_line": 282,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Emil Kutterer",
+    "year": 1928,
+    "source_line": 283,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ernst Kuzorra",
+    "year": 1928,
+    "source_line": 284,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ludwig Leinberger",
+    "year": 1928,
+    "source_line": 285,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Josef Müller",
+    "year": 1928,
+    "source_line": 286,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ernst Nagelschmitz",
+    "year": 1928,
+    "source_line": 287,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Josef Pöttinger",
+    "year": 1928,
+    "source_line": 288,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Baptist Reinmann",
+    "year": 1928,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Josef Schmitt",
+    "year": 1928,
+    "source_line": 290,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Heinrich Stuhlfauth",
+    "year": 1928,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Heinrich Weber",
+    "year": 1928,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hans Wentorf",
+    "year": 1928,
+    "source_line": 293,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Harry Schreurs",
+    "year": 1928,
+    "source_line": 393,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Felix Smeets",
+    "year": 1928,
+    "source_line": 394,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wim Tap",
+    "year": 1928,
+    "source_line": 395,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rens Vis",
+    "year": 1928,
+    "source_line": 396,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jaap Weber",
+    "year": 1928,
+    "source_line": 397,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kees van der Zalm",
+    "year": 1928,
+    "source_line": 398,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Arremón",
+    "year": 1928,
+    "source_line": 520,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Fausto Batignani",
+    "year": 1928,
+    "source_line": 522,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "René Borjas",
+    "year": 1928,
+    "source_line": 523,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Campolo",
+    "year": 1928,
+    "source_line": 524,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Adhemar Canavesi",
+    "year": 1928,
+    "source_line": 525,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Héctor Castro",
+    "year": 1928,
+    "source_line": 526,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pedro Cea",
+    "year": 1928,
+    "source_line": 527,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lorenzo Fernández",
+    "year": 1928,
+    "source_line": 528,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roberto Figueroa",
+    "year": 1928,
+    "source_line": 529,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Álvaro Gestido",
+    "year": 1928,
+    "source_line": 530,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Andrés Mazali",
+    "year": 1928,
+    "source_line": 531,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ángel Melogno",
+    "year": 1928,
+    "source_line": 532,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Nasazzi",
+    "year": 1928,
+    "source_line": 533,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pedro Petrone",
+    "year": 1928,
+    "source_line": 534,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Piriz",
+    "year": 1928,
+    "source_line": 535,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Héctor Scarone",
+    "year": 1928,
+    "source_line": 536,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Domingo Tejera",
+    "year": 1928,
+    "source_line": 537,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Santos Urdinarán",
+    "year": 1928,
+    "source_line": 538,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ángel Bossio",
+    "year": 1930,
+    "source_line": 163,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Botasso",
+    "year": 1930,
+    "source_line": 164,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roberto Cherro",
+    "year": 1930,
+    "source_line": 165,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alberto Chividini",
+    "year": 1930,
+    "source_line": 166,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Attilio Demaría",
+    "year": 1930,
+    "source_line": 167,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Della Torre",
+    "year": 1930,
+    "source_line": 168,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Evaristo",
+    "year": 1930,
+    "source_line": 169,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario Evaristo",
+    "year": 1930,
+    "source_line": 170,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Manuel Ferreira",
+    "year": 1930,
+    "source_line": 171,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Monti",
+    "year": 1930,
+    "source_line": 172,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ramón Muttis",
+    "year": 1930,
+    "source_line": 173,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rodolfo Orlandini",
+    "year": 1930,
+    "source_line": 174,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Fernando Paternoster",
+    "year": 1930,
+    "source_line": 175,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Natalio Perinetti",
+    "year": 1930,
+    "source_line": 176,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Peucelle",
+    "year": 1930,
+    "source_line": 177,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Edmundo Piaggio",
+    "year": 1930,
+    "source_line": 178,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alejandro Scopelli",
+    "year": 1930,
+    "source_line": 179,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Spadaro",
+    "year": 1930,
+    "source_line": 180,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Guillermo Stábile",
+    "year": 1930,
+    "source_line": 181,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arico Suárez",
+    "year": 1930,
+    "source_line": 182,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Francisco Varallo",
+    "year": 1930,
+    "source_line": 183,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Adolfo Zumelzú",
+    "year": 1930,
+    "source_line": 184,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Célestin Delmer",
+    "year": 1930,
+    "source_line": 222,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Marcel Langiller",
+    "year": 1930,
+    "source_line": 223,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jean Laurent",
+    "year": 1930,
+    "source_line": 224,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lucien Laurent",
+    "year": 1930,
+    "source_line": 225,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ernest Libérati",
+    "year": 1930,
+    "source_line": 226,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "André Maschinot",
+    "year": 1930,
+    "source_line": 227,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Étienne Mattler",
+    "year": 1930,
+    "source_line": 228,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Marcel Pinel",
+    "year": 1930,
+    "source_line": 229,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "André Tassin",
+    "year": 1930,
+    "source_line": 230,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alex Thépot",
+    "year": 1930,
+    "source_line": 231,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Efraín Amézcua",
+    "year": 1930,
+    "source_line": 241,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Óscar Bonfiglio",
+    "year": 1930,
+    "source_line": 242,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Carreño",
+    "year": 1930,
+    "source_line": 243,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jesús Castro",
+    "year": 1930,
+    "source_line": 244,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dionisio Mejía",
+    "year": 1930,
+    "source_line": 249,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Felipe Olivares",
+    "year": 1930,
+    "source_line": 250,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Pérez",
+    "year": 1930,
+    "source_line": 251,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Raymundo Rodríguez",
+    "year": 1930,
+    "source_line": 252,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Felipe Rosas",
+    "year": 1930,
+    "source_line": 253,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Manuel Rosas",
+    "year": 1930,
+    "source_line": 254,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alfredo Sánchez",
+    "year": 1930,
+    "source_line": 256,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Isidoro Sota",
+    "year": 1930,
+    "source_line": 257,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Teofilo Spasojević",
+    "year": 1930,
+    "source_line": 279,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ljubiša Stefanović",
+    "year": 1930,
+    "source_line": 280,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Milan Stojanović",
+    "year": 1930,
+    "source_line": 281,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Aleksandar Tirnanić",
+    "year": 1930,
+    "source_line": 282,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dragomir Tošić",
+    "year": 1930,
+    "source_line": 283,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Đorđe Vujadinović",
+    "year": 1930,
+    "source_line": 284,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lorenzo Fernández",
+    "year": 1930,
+    "source_line": 359,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Álvaro Gestido",
+    "year": 1930,
+    "source_line": 360,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Santos Iriarte",
+    "year": 1930,
+    "source_line": 361,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ernesto Mascheroni",
+    "year": 1930,
+    "source_line": 362,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ángel Melogno",
+    "year": 1930,
+    "source_line": 363,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Nasazzi",
+    "year": 1930,
+    "source_line": 364,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pedro Petrone",
+    "year": 1930,
+    "source_line": 365,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Conduelo Píriz",
+    "year": 1930,
+    "source_line": 366,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Emilio Recoba",
+    "year": 1930,
+    "source_line": 367,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Riolfo",
+    "year": 1930,
+    "source_line": 368,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Zoilo Saldombide",
+    "year": 1930,
+    "source_line": 369,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Héctor Scarone",
+    "year": 1930,
+    "source_line": 370,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Domingo Tejera",
+    "year": 1930,
+    "source_line": 371,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Santos Urdinarán",
+    "year": 1930,
+    "source_line": 372,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "László Raffinsky",
+    "year": 1930,
+    "source_line": 387,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Corneliu Robe",
+    "year": 1930,
+    "source_line": 388,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Constantin Stanciu",
+    "year": 1930,
+    "source_line": 389,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Adalbert Steiner",
+    "year": 1930,
+    "source_line": 390,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Eduardo Astengo",
+    "year": 1930,
+    "source_line": 402,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Cillóniz",
+    "year": 1930,
+    "source_line": 403,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario de las Casas",
+    "year": 1930,
+    "source_line": 404,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alberto Denegri",
+    "year": 1930,
+    "source_line": 405,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arturo Fernández",
+    "year": 1930,
+    "source_line": 406,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Plácido Galindo",
+    "year": 1930,
+    "source_line": 407,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Domingo García",
+    "year": 1930,
+    "source_line": 408,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José María Lavalle",
+    "year": 1930,
+    "source_line": 409,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Julio Lores",
+    "year": 1930,
+    "source_line": 410,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Maquilón",
+    "year": 1930,
+    "source_line": 411,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Demetrio Neyra",
+    "year": 1930,
+    "source_line": 412,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pablo Pacheco",
+    "year": 1930,
+    "source_line": 413,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jorge Pardon",
+    "year": 1930,
+    "source_line": 414,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Julio Quintana",
+    "year": 1930,
+    "source_line": 415,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lizardo Rodríguez Nue",
+    "year": 1930,
+    "source_line": 416,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jorge Sarmiento",
+    "year": 1930,
+    "source_line": 417,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alberto Soria",
+    "year": 1930,
+    "source_line": 418,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis de Souza",
+    "year": 1930,
+    "source_line": 419,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Valdivieso",
+    "year": 1930,
+    "source_line": 420,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alejandro Villanueva",
+    "year": 1930,
+    "source_line": 421,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jan Diddens",
+    "year": 1930,
+    "source_line": 492,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "August Hellemans",
+    "year": 1930,
+    "source_line": 493,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Nicolas Hoydonckx",
+    "year": 1930,
+    "source_line": 494,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jacques Moeschal",
+    "year": 1930,
+    "source_line": 495,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alfredo Foni",
+    "year": 1938,
+    "source_line": 163,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario Genta",
+    "year": 1938,
+    "source_line": 164,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ugo Locatelli",
+    "year": 1938,
+    "source_line": 165,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Guido Masetti",
+    "year": 1938,
+    "source_line": 166,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Giuseppe Meazza",
+    "year": 1938,
+    "source_line": 167,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Eraldo Monzeglio",
+    "year": 1938,
+    "source_line": 168,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Aldo Olivieri",
+    "year": 1938,
+    "source_line": 169,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Renato Olmi",
+    "year": 1938,
+    "source_line": 170,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Piero Pasinati",
+    "year": 1938,
+    "source_line": 171,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario Perazzolo",
+    "year": 1938,
+    "source_line": 172,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Silvio Piola",
+    "year": 1938,
+    "source_line": 173,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pietro Rava",
+    "year": 1938,
+    "source_line": 174,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pietro Serantoni",
+    "year": 1938,
+    "source_line": 175,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Afonsinho",
+    "year": 1938,
+    "source_line": 212,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Argemiro",
+    "year": 1938,
+    "source_line": 213,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Batatais",
+    "year": 1938,
+    "source_line": 214,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Brandão",
+    "year": 1938,
+    "source_line": 215,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lopes",
+    "year": 1938,
+    "source_line": 221,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luisinho",
+    "year": 1938,
+    "source_line": 222,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Machado",
+    "year": 1938,
+    "source_line": 223,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Martim",
+    "year": 1938,
+    "source_line": 224,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Nariz",
+    "year": 1938,
+    "source_line": 225,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Knut Hansson^{}",
+    "year": 1938,
+    "source_line": 252,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Sven Jacobsson",
+    "year": 1938,
+    "source_line": 253,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Sven Jonasson",
+    "year": 1938,
+    "source_line": 254,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Olle Källgren",
+    "year": 1938,
+    "source_line": 255,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Tore Keller",
+    "year": 1938,
+    "source_line": 256,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Karel Kolský",
+    "year": 1938,
+    "source_line": 283,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Vlastimil Kopecký",
+    "year": 1938,
+    "source_line": 284,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Josef Košťálek",
+    "year": 1938,
+    "source_line": 285,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arnošt Kreuz",
+    "year": 1938,
+    "source_line": 286,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Josef Ludl",
+    "year": 1938,
+    "source_line": 287,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oldřich Nejedlý",
+    "year": 1938,
+    "source_line": 288,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Otakar Nožíř",
+    "year": 1938,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Josef Orth",
+    "year": 1938,
+    "source_line": 290,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "František Plánička",
+    "year": 1938,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonín Puč",
+    "year": 1938,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jan Říha",
+    "year": 1938,
+    "source_line": 293,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oldřich Rulc",
+    "year": 1938,
+    "source_line": 294,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Karel Senecký",
+    "year": 1938,
+    "source_line": 295,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ladislav Šimůnek",
+    "year": 1938,
+    "source_line": 296,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Josef Zeman",
+    "year": 1938,
+    "source_line": 297,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Magriñá",
+    "year": 1938,
+    "source_line": 346,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Héctor Socorro",
+    "year": 1938,
+    "source_line": 349,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alfred Aston",
+    "year": 1938,
+    "source_line": 362,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jean Bastien",
+    "year": 1938,
+    "source_line": 363,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Abdelkader Ben Bouali",
+    "year": 1938,
+    "source_line": 364,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oscar Heisserer",
+    "year": 1938,
+    "source_line": 373,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lucien Jasseron",
+    "year": 1938,
+    "source_line": 374,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Auguste Jordan",
+    "year": 1938,
+    "source_line": 375,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ignace Kowalczyk",
+    "year": 1938,
+    "source_line": 376,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "René Llense",
+    "year": 1938,
+    "source_line": 377,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Iuliu Baratky",
+    "year": 1938,
+    "source_line": 391,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Andrei Bărbulescu",
+    "year": 1938,
+    "source_line": 392,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Silviu Bindea",
+    "year": 1938,
+    "source_line": 393,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Coloman Braun-Bogdan",
+    "year": 1938,
+    "source_line": 402,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Iacob Felecan",
+    "year": 1938,
+    "source_line": 403,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Nicolae Kovács",
+    "year": 1938,
+    "source_line": 404,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ioachim Moldoveanu",
+    "year": 1938,
+    "source_line": 405,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "László Raffinsky",
+    "year": 1938,
+    "source_line": 410,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Robert Sadowski",
+    "year": 1938,
+    "source_line": 411,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lazăr Sfera",
+    "year": 1938,
+    "source_line": 412,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bolesław Habowski^{}",
+    "year": 1938,
+    "source_line": 463,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Józef Korbas^{}",
+    "year": 1938,
+    "source_line": 464,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kazimierz Lis^{}",
+    "year": 1938,
+    "source_line": 465,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antoni Łyko^{}",
+    "year": 1938,
+    "source_line": 466,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kristian Henriksen",
+    "year": 1938,
+    "source_line": 492,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rolf Holmberg",
+    "year": 1938,
+    "source_line": 493,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Øivind Holmsen",
+    "year": 1938,
+    "source_line": 494,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arne Ileby",
+    "year": 1938,
+    "source_line": 495,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Magnar Isaksen",
+    "year": 1938,
+    "source_line": 496,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Fernand Buyle",
+    "year": 1938,
+    "source_line": 523,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jean Capelle",
+    "year": 1938,
+    "source_line": 524,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arthur Ceuleers",
+    "year": 1938,
+    "source_line": 525,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pierre Dalem",
+    "year": 1938,
+    "source_line": 526,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Corneel Seys",
+    "year": 1938,
+    "source_line": 535,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Philibert Smellinckx",
+    "year": 1938,
+    "source_line": 536,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Émile Stijnen",
+    "year": 1938,
+    "source_line": 537,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "John Van Alphen",
+    "year": 1938,
+    "source_line": 538,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Charles Vanden Wouwer",
+    "year": 1938,
+    "source_line": 539,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "André Vandeweyer",
+    "year": 1938,
+    "source_line": 540,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernard Voorhoof",
+    "year": 1938,
+    "source_line": 541,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Danilo",
+    "year": 1950,
+    "source_line": 158,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bigode",
+    "year": 1950,
+    "source_line": 159,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Friaça",
+    "year": 1950,
+    "source_line": 160,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Zizinho",
+    "year": 1950,
+    "source_line": 161,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ademir",
+    "year": 1950,
+    "source_line": 162,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jair",
+    "year": 1950,
+    "source_line": 163,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Chico",
+    "year": 1950,
+    "source_line": 164,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Adãozinho",
+    "year": 1950,
+    "source_line": 165,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alfredo",
+    "year": 1950,
+    "source_line": 166,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Baltazar",
+    "year": 1950,
+    "source_line": 167,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Castilho",
+    "year": 1950,
+    "source_line": 168,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ely",
+    "year": 1950,
+    "source_line": 169,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juvenal",
+    "year": 1950,
+    "source_line": 170,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Maneca",
+    "year": 1950,
+    "source_line": 171,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Nena",
+    "year": 1950,
+    "source_line": 172,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Noronha",
+    "year": 1950,
+    "source_line": 173,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rodrigues",
+    "year": 1950,
+    "source_line": 174,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rui",
+    "year": 1950,
+    "source_line": 175,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ervin Katnić",
+    "year": 1950,
+    "source_line": 224,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Prvoslav Mihajlović",
+    "year": 1950,
+    "source_line": 225,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rajko Mitić",
+    "year": 1950,
+    "source_line": 226,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Srđan Mrkušić",
+    "year": 1950,
+    "source_line": 227,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Luis Borbolla",
+    "year": 1950,
+    "source_line": 242,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Carbajal",
+    "year": 1950,
+    "source_line": 243,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Horacio Casarín",
+    "year": 1950,
+    "source_line": 244,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario Ochoa",
+    "year": 1950,
+    "source_line": 255,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Héctor Ortiz",
+    "year": 1950,
+    "source_line": 256,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario Pérez",
+    "year": 1950,
+    "source_line": 257,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Max Prieto",
+    "year": 1950,
+    "source_line": 258,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Antonio Roca",
+    "year": 1950,
+    "source_line": 259,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Marià Gonzalvo",
+    "year": 1950,
+    "source_line": 282,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rosendo Hernández",
+    "year": 1950,
+    "source_line": 283,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Silvestre Igoa",
+    "year": 1950,
+    "source_line": 284,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ignacio Eizaguirre",
+    "year": 1950,
+    "source_line": 285,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Juncosa",
+    "year": 1950,
+    "source_line": 286,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rafael Lesmes",
+    "year": 1950,
+    "source_line": 287,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Molowny",
+    "year": 1950,
+    "source_line": 288,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Nando",
+    "year": 1950,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Luis Panizo",
+    "year": 1950,
+    "source_line": 290,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Parra",
+    "year": 1950,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Puchades",
+    "year": 1950,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antoni Ramallets",
+    "year": 1950,
+    "source_line": 293,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alfonso Silva",
+    "year": 1950,
+    "source_line": 294,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Telmo Zarra",
+    "year": 1950,
+    "source_line": 295,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Manuel Machuca",
+    "year": 1950,
+    "source_line": 342,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Mayanés",
+    "year": 1950,
+    "source_line": 343,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Manuel Muñoz",
+    "year": 1950,
+    "source_line": 344,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Andrés Prieto",
+    "year": 1950,
+    "source_line": 345,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Robert Annis",
+    "year": 1950,
+    "source_line": 360,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Walter Bahr",
+    "year": 1950,
+    "source_line": 361,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Frank Borghi",
+    "year": 1950,
+    "source_line": 362,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "John Souza",
+    "year": 1950,
+    "source_line": 375,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Frank Wallace",
+    "year": 1950,
+    "source_line": 376,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Adam Wolanin",
+    "year": 1950,
+    "source_line": 377,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Sune Andersson",
+    "year": 1950,
+    "source_line": 389,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ingvar Gärd",
+    "year": 1950,
+    "source_line": 390,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hasse Jeppson",
+    "year": 1950,
+    "source_line": 391,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kalle Svensson",
+    "year": 1950,
+    "source_line": 405,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kurt Svensson",
+    "year": 1950,
+    "source_line": 406,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Tore Svensson",
+    "year": 1950,
+    "source_line": 407,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Börje Tapper",
+    "year": 1950,
+    "source_line": 408,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Olle Åhlund",
+    "year": 1950,
+    "source_line": 409,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Darío Jara Saguier",
+    "year": 1950,
+    "source_line": 464,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Francisco Sosa",
+    "year": 1950,
+    "source_line": 465,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Leongino Unzaim",
+    "year": 1950,
+    "source_line": 466,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Julio César Britos",
+    "year": 1950,
+    "source_line": 478,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Burgueño",
+    "year": 1950,
+    "source_line": 479,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Schubert Gambetta",
+    "year": 1950,
+    "source_line": 480,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Romero",
+    "year": 1950,
+    "source_line": 494,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Alberto Schiaffino",
+    "year": 1950,
+    "source_line": 495,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Eusebio Tejera",
+    "year": 1950,
+    "source_line": 496,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Obdulio Varela",
+    "year": 1950,
+    "source_line": 497,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Duberty Aráoz",
+    "year": 1950,
+    "source_line": 510,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Vicente Arraya",
+    "year": 1950,
+    "source_line": 511,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Víctor Brown",
+    "year": 1950,
+    "source_line": 512,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Bustamante",
+    "year": 1950,
+    "source_line": 513,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Benjamin Maldonado",
+    "year": 1950,
+    "source_line": 522,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario Mena",
+    "year": 1950,
+    "source_line": 523,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Humberto Saavedra",
+    "year": 1950,
+    "source_line": 524,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Víctor Agustín Ugarte",
+    "year": 1950,
+    "source_line": 525,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Valencia",
+    "year": 1950,
+    "source_line": 526,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Helmut Rahn",
+    "year": 1958,
+    "source_line": 166,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Fritz Walter",
+    "year": 1958,
+    "source_line": 167,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Aki Schmidt",
+    "year": 1958,
+    "source_line": 168,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hans Schäfer",
+    "year": 1958,
+    "source_line": 169,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Uwe Seeler",
+    "year": 1958,
+    "source_line": 170,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernhard Klodt",
+    "year": 1958,
+    "source_line": 171,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hans Cieslarczyk",
+    "year": 1958,
+    "source_line": 172,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alfred Kelbassa",
+    "year": 1958,
+    "source_line": 173,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hans Sturm",
+    "year": 1958,
+    "source_line": 174,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Karl-Heinz Schnellinger",
+    "year": 1958,
+    "source_line": 175,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rudi Hoffmann*",
+    "year": 1958,
+    "source_line": 176,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wolfgang Peters*",
+    "year": 1958,
+    "source_line": 177,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hermann Nuber*",
+    "year": 1958,
+    "source_line": 178,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Günter Sawitzki*",
+    "year": 1958,
+    "source_line": 179,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Heinz Kwiatkowski",
+    "year": 1958,
+    "source_line": 180,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernard Chiarelli",
+    "year": 1958,
+    "source_line": 287,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kazimir Hnatow",
+    "year": 1958,
+    "source_line": 288,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Robert Jonquet",
+    "year": 1958,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Maurice Lafont",
+    "year": 1958,
+    "source_line": 290,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jean-Jacques Marcel",
+    "year": 1958,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Armand Penverne",
+    "year": 1958,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Raymond Bellot",
+    "year": 1958,
+    "source_line": 293,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Stéphane Bruey",
+    "year": 1958,
+    "source_line": 294,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Yvon Douis",
+    "year": 1958,
+    "source_line": 295,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Just Fontaine",
+    "year": 1958,
+    "source_line": 296,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Raymond Kopa",
+    "year": 1958,
+    "source_line": 297,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Célestin Oliver",
+    "year": 1958,
+    "source_line": 298,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roger Piantoni",
+    "year": 1958,
+    "source_line": 299,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jean Vincent",
+    "year": 1958,
+    "source_line": 300,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Maryan Wisnieski",
+    "year": 1958,
+    "source_line": 301,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gunnar Gren",
+    "year": 1958,
+    "source_line": 407,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Agne Simonsson",
+    "year": 1958,
+    "source_line": 408,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arne Selmosson",
+    "year": 1958,
+    "source_line": 409,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lennart Skoglund",
+    "year": 1958,
+    "source_line": 410,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Prawitz Öberg",
+    "year": 1958,
+    "source_line": 412,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bengt Gustavsson",
+    "year": 1958,
+    "source_line": 413,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Reino Börjesson",
+    "year": 1958,
+    "source_line": 414,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ingemar Haraldsson",
+    "year": 1958,
+    "source_line": 415,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Olle Håkansson",
+    "year": 1958,
+    "source_line": 416,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gösta Löfgren",
+    "year": 1958,
+    "source_line": 417,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Henry Källgren",
+    "year": 1958,
+    "source_line": 418,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bror Mellberg",
+    "year": 1958,
+    "source_line": 419,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bengt Berndtsson",
+    "year": 1958,
+    "source_line": 420,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Owe Ohlsson",
+    "year": 1958,
+    "source_line": 421,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "De Sordi",
+    "year": 1958,
+    "source_line": 534,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Orlando",
+    "year": 1958,
+    "source_line": 535,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mauro Ramos",
+    "year": 1958,
+    "source_line": 536,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joel Antônio Martins",
+    "year": 1958,
+    "source_line": 537,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Altafini",
+    "year": 1958,
+    "source_line": 538,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Zito",
+    "year": 1958,
+    "source_line": 539,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Vavá",
+    "year": 1958,
+    "source_line": 540,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dida",
+    "year": 1958,
+    "source_line": 541,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pepe",
+    "year": 1958,
+    "source_line": 542,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jimmy Greaves",
+    "year": 1966,
+    "source_line": 161,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bobby Charlton",
+    "year": 1966,
+    "source_line": 162,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Geoff Hurst",
+    "year": 1966,
+    "source_line": 163,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "John Connelly",
+    "year": 1966,
+    "source_line": 164,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ron Springett",
+    "year": 1966,
+    "source_line": 165,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Peter Bonetti",
+    "year": 1966,
+    "source_line": 166,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jimmy Armfield",
+    "year": 1966,
+    "source_line": 167,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gerry Byrne",
+    "year": 1966,
+    "source_line": 168,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Martin Peters",
+    "year": 1966,
+    "source_line": 169,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ron Flowers",
+    "year": 1966,
+    "source_line": 170,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Norman Hunter",
+    "year": 1966,
+    "source_line": 171,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Terry Paine",
+    "year": 1966,
+    "source_line": 172,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ian Callaghan",
+    "year": 1966,
+    "source_line": 173,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roger Hunt",
+    "year": 1966,
+    "source_line": 174,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "George Eastham",
+    "year": 1966,
+    "source_line": 175,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alberto González",
+    "year": 1966,
+    "source_line": 288,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Juan Carlos Sarnari",
+    "year": 1966,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alfredo Rojas",
+    "year": 1966,
+    "source_line": 290,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Artime",
+    "year": 1966,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ermindo Onega",
+    "year": 1966,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oscar Más",
+    "year": 1966,
+    "source_line": 293,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Aníbal Tarabini",
+    "year": 1966,
+    "source_line": 294,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Silva Batuta",
+    "year": 1966,
+    "source_line": 410,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Tostão",
+    "year": 1966,
+    "source_line": 411,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paraná",
+    "year": 1966,
+    "source_line": 412,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Edu",
+    "year": 1966,
+    "source_line": 413,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Enrico Albertosi",
+    "year": 1966,
+    "source_line": 540,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roberto Anzolin",
+    "year": 1966,
+    "source_line": 541,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paolo Barison",
+    "year": 1966,
+    "source_line": 542,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Giacomo Bulgarelli",
+    "year": 1966,
+    "source_line": 543,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Tarcisio Burgnich",
+    "year": 1966,
+    "source_line": 544,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Giacinto Facchetti",
+    "year": 1966,
+    "source_line": 545,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Romano Fogli",
+    "year": 1966,
+    "source_line": 546,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Aristide Guarneri",
+    "year": 1966,
+    "source_line": 547,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Francesco Janich",
+    "year": 1966,
+    "source_line": 548,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonio Juliano",
+    "year": 1966,
+    "source_line": 549,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Spartaco Landini",
+    "year": 1966,
+    "source_line": 550,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gianfranco Leoncini",
+    "year": 1966,
+    "source_line": 551,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Giovanni Lodetti",
+    "year": 1966,
+    "source_line": 552,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Sandro Mazzola",
+    "year": 1966,
+    "source_line": 553,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luigi Meroni",
+    "year": 1966,
+    "source_line": 554,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ezio Pascutti",
+    "year": 1966,
+    "source_line": 555,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Marino Perani",
+    "year": 1966,
+    "source_line": 556,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pierluigi Pizzaballa",
+    "year": 1966,
+    "source_line": 557,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gianni Rivera",
+    "year": 1966,
+    "source_line": 558,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Francesco Rizzo",
+    "year": 1966,
+    "source_line": 559,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roberto Rosato",
+    "year": 1966,
+    "source_line": 560,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Sandro Salvadore",
+    "year": 1966,
+    "source_line": 561,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernhard Cullmann",
+    "year": 1974,
+    "source_line": 163,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jürgen Grabowski",
+    "year": 1974,
+    "source_line": 164,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Günter Netzer",
+    "year": 1974,
+    "source_line": 165,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jupp Heynckes",
+    "year": 1974,
+    "source_line": 166,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wolfgang Overath",
+    "year": 1974,
+    "source_line": 167,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gerd Müller",
+    "year": 1974,
+    "source_line": 168,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Uli Hoeneß",
+    "year": 1974,
+    "source_line": 169,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Heinz Flohe",
+    "year": 1974,
+    "source_line": 170,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rainer Bonhof",
+    "year": 1974,
+    "source_line": 171,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernd Hölzenbein",
+    "year": 1974,
+    "source_line": 172,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dieter Herzog",
+    "year": 1974,
+    "source_line": 173,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jupp Kapellmann",
+    "year": 1974,
+    "source_line": 174,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Helmut Kremers",
+    "year": 1974,
+    "source_line": 175,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Norbert Nigbur",
+    "year": 1974,
+    "source_line": 176,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wolfgang Kleff",
+    "year": 1974,
+    "source_line": 177,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jürgen Croy",
+    "year": 1974,
+    "source_line": 185,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lothar Kurbjuweit",
+    "year": 1974,
+    "source_line": 186,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernd Bransch",
+    "year": 1974,
+    "source_line": 187,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Konrad Weise",
+    "year": 1974,
+    "source_line": 188,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joachim Fritsche",
+    "year": 1974,
+    "source_line": 189,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rüdiger Schnuphase",
+    "year": 1974,
+    "source_line": 190,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jürgen Pommerenke",
+    "year": 1974,
+    "source_line": 191,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wolfram Löwe",
+    "year": 1974,
+    "source_line": 192,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Peter Ducke",
+    "year": 1974,
+    "source_line": 193,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hans-Jürgen Kreische",
+    "year": 1974,
+    "source_line": 194,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joachim Streich",
+    "year": 1974,
+    "source_line": 195,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Siegmar Wätzlich",
+    "year": 1974,
+    "source_line": 196,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Reinhard Lauck",
+    "year": 1974,
+    "source_line": 197,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jürgen Sparwasser",
+    "year": 1974,
+    "source_line": 198,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Eberhard Vogel",
+    "year": 1974,
+    "source_line": 199,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Harald Irmscher",
+    "year": 1974,
+    "source_line": 200,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Erich Hamann",
+    "year": 1974,
+    "source_line": 201,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gerd Kische",
+    "year": 1974,
+    "source_line": 202,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wolfgang Seguin",
+    "year": 1974,
+    "source_line": 203,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rivellino",
+    "year": 1974,
+    "source_line": 284,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paulo Cézar",
+    "year": 1974,
+    "source_line": 285,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Renato",
+    "year": 1974,
+    "source_line": 286,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Valdomiro",
+    "year": 1974,
+    "source_line": 287,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Nelinho",
+    "year": 1974,
+    "source_line": 288,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alfredo",
+    "year": 1974,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Marco Antônio",
+    "year": 1974,
+    "source_line": 290,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carpegiani",
+    "year": 1974,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ademir da Guia",
+    "year": 1974,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mirandinha",
+    "year": 1974,
+    "source_line": 293,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Edu",
+    "year": 1974,
+    "source_line": 294,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dirceu",
+    "year": 1974,
+    "source_line": 295,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Waldir Peres",
+    "year": 1974,
+    "source_line": 296,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wim Rijsbergen",
+    "year": 1974,
+    "source_line": 410,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Piet Schrijvers",
+    "year": 1974,
+    "source_line": 411,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pleun Strik",
+    "year": 1974,
+    "source_line": 412,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wim Suurbier",
+    "year": 1974,
+    "source_line": 413,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Eddy Treijtel",
+    "year": 1974,
+    "source_line": 414,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Harry Vos",
+    "year": 1974,
+    "source_line": 415,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Zdzisław Kapka",
+    "year": 1974,
+    "source_line": 535,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kazimierz Kmiecik",
+    "year": 1974,
+    "source_line": 536,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Marek Kusto",
+    "year": 1974,
+    "source_line": 537,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Thomas N'Kono",
+    "year": 1982,
+    "source_line": 167,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Michel Kaham",
+    "year": 1982,
+    "source_line": 168,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Edmond Enoka",
+    "year": 1982,
+    "source_line": 169,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "René N'Djeya",
+    "year": 1982,
+    "source_line": 170,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Elie Onana",
+    "year": 1982,
+    "source_line": 171,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Emmanuel Kundé",
+    "year": 1982,
+    "source_line": 172,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ephrem M'Bom",
+    "year": 1982,
+    "source_line": 173,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Grégoire M'Bida",
+    "year": 1982,
+    "source_line": 174,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roger Milla",
+    "year": 1982,
+    "source_line": 175,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jean-Pierre Tokoto",
+    "year": 1982,
+    "source_line": 176,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Charles Toubé",
+    "year": 1982,
+    "source_line": 177,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joseph-Antoine Bell",
+    "year": 1982,
+    "source_line": 178,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paul Bahoken",
+    "year": 1982,
+    "source_line": 179,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Théophile Abega",
+    "year": 1982,
+    "source_line": 180,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "François N'Doumbé",
+    "year": 1982,
+    "source_line": 181,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ibrahim Aoudou",
+    "year": 1982,
+    "source_line": 182,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joseph Kamga",
+    "year": 1982,
+    "source_line": 183,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jacques N'Guea",
+    "year": 1982,
+    "source_line": 184,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Joseph Enanga",
+    "year": 1982,
+    "source_line": 185,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Oscar Eyobo",
+    "year": 1982,
+    "source_line": 186,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ernest Ebongué",
+    "year": 1982,
+    "source_line": 187,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Simon Tchobang",
+    "year": 1982,
+    "source_line": 188,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Noureddine Kourichi",
+    "year": 1982,
+    "source_line": 290,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Chaâbane Merzekane",
+    "year": 1982,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ali Bencheikh",
+    "year": 1982,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Salah Assad",
+    "year": 1982,
+    "source_line": 293,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ali Fergani",
+    "year": 1982,
+    "source_line": 294,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Tedj Bensaoula",
+    "year": 1982,
+    "source_line": 295,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lakhdar Belloumi",
+    "year": 1982,
+    "source_line": 296,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rabah Madjer",
+    "year": 1982,
+    "source_line": 297,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Salah Larbès",
+    "year": 1982,
+    "source_line": 298,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Hocine Yahi",
+    "year": 1982,
+    "source_line": 299,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Djamel Zidane",
+    "year": 1982,
+    "source_line": 300,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mustapha Dahleb",
+    "year": 1982,
+    "source_line": 301,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Faouzi Mansouri",
+    "year": 1982,
+    "source_line": 302,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Abdelkader Horr",
+    "year": 1982,
+    "source_line": 303,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Karim Maroc",
+    "year": 1982,
+    "source_line": 304,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Djamel Tlemçani",
+    "year": 1982,
+    "source_line": 305,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Abdelmajid Bourebbou",
+    "year": 1982,
+    "source_line": 306,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mourad Amara",
+    "year": 1982,
+    "source_line": 307,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Yacine Bentalaa",
+    "year": 1982,
+    "source_line": 308,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Galván",
+    "year": 1982,
+    "source_line": 414,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Américo Gallego",
+    "year": 1982,
+    "source_line": 415,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Diego Maradona",
+    "year": 1982,
+    "source_line": 416,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mario Kempes",
+    "year": 1982,
+    "source_line": 417,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Patricio Hernández",
+    "year": 1982,
+    "source_line": 418,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Julio Olarticoechea",
+    "year": 1982,
+    "source_line": 419,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jorge Olguín",
+    "year": 1982,
+    "source_line": 420,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Daniel Passarella",
+    "year": 1982,
+    "source_line": 421,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Nery Pumpido",
+    "year": 1982,
+    "source_line": 422,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Santiago Santamaría",
+    "year": 1982,
+    "source_line": 423,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alberto Tarantini",
+    "year": 1982,
+    "source_line": 424,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Enzo Trossero",
+    "year": 1982,
+    "source_line": 425,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jorge Valdano",
+    "year": 1982,
+    "source_line": 426,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Daniel Valencia",
+    "year": 1982,
+    "source_line": 427,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Van Tuyne",
+    "year": 1982,
+    "source_line": 428,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Antonín Panenka",
+    "year": 1982,
+    "source_line": 534,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ladislav Vízek",
+    "year": 1982,
+    "source_line": 535,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Tomáš Kříž",
+    "year": 1982,
+    "source_line": 536,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Přemysl Bičovský",
+    "year": 1982,
+    "source_line": 538,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jan Berger",
+    "year": 1982,
+    "source_line": 539,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Libor Radimec",
+    "year": 1982,
+    "source_line": 540,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jozef Kukučka",
+    "year": 1982,
+    "source_line": 541,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pavel Chaloupka",
+    "year": 1982,
+    "source_line": 542,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "František Štambachr",
+    "year": 1982,
+    "source_line": 543,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Petr Janečka",
+    "year": 1982,
+    "source_line": 544,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Marián Masný",
+    "year": 1982,
+    "source_line": 545,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Vlastimil Petržela",
+    "year": 1982,
+    "source_line": 546,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Zdeněk Hruška",
+    "year": 1982,
+    "source_line": 547,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Karel Stromšík",
+    "year": 1982,
+    "source_line": 548,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bruce Murray",
+    "year": 1990,
+    "source_line": 277,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Marcelo Balboa",
+    "year": 1990,
+    "source_line": 278,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Kasey Keller",
+    "year": 1990,
+    "source_line": 279,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Chris Henderson",
+    "year": 1990,
+    "source_line": 280,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paul Caligiuri",
+    "year": 1990,
+    "source_line": 281,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Neil Covone",
+    "year": 1990,
+    "source_line": 282,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "David Vanole",
+    "year": 1990,
+    "source_line": 283,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Cláudio Taffarel",
+    "year": 1990,
+    "source_line": 417,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jorginho",
+    "year": 1990,
+    "source_line": 418,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ricardo Gomes",
+    "year": 1990,
+    "source_line": 419,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Dunga",
+    "year": 1990,
+    "source_line": 420,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alemão",
+    "year": 1990,
+    "source_line": 421,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Branco",
+    "year": 1990,
+    "source_line": 422,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bismarck",
+    "year": 1990,
+    "source_line": 423,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Valdo",
+    "year": 1990,
+    "source_line": 424,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Careca",
+    "year": 1990,
+    "source_line": 425,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paulo Silas",
+    "year": 1990,
+    "source_line": 426,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Romário",
+    "year": 1990,
+    "source_line": 427,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Acácio",
+    "year": 1990,
+    "source_line": 428,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Mozer",
+    "year": 1990,
+    "source_line": 429,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Aldair",
+    "year": 1990,
+    "source_line": 430,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Müller",
+    "year": 1990,
+    "source_line": 431,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bebeto",
+    "year": 1990,
+    "source_line": 432,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Renato Gaúcho",
+    "year": 1990,
+    "source_line": 433,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mazinho",
+    "year": 1990,
+    "source_line": 434,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ricardo Rocha",
+    "year": 1990,
+    "source_line": 435,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Tita",
+    "year": 1990,
+    "source_line": 436,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mauro Galvão",
+    "year": 1990,
+    "source_line": 437,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Zé Carlos",
+    "year": 1990,
+    "source_line": 438,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Herrera",
+    "year": 1990,
+    "source_line": 540,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "León Villa",
+    "year": 1990,
+    "source_line": 541,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "José Ricardo Pérez",
+    "year": 1990,
+    "source_line": 542,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Estrada",
+    "year": 1990,
+    "source_line": 543,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gabriel Gómez",
+    "year": 1990,
+    "source_line": 544,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Miguel Guerrero",
+    "year": 1990,
+    "source_line": 545,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Valderrama",
+    "year": 1990,
+    "source_line": 546,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Bernardo Redín",
+    "year": 1990,
+    "source_line": 547,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Eduardo Niño",
+    "year": 1990,
+    "source_line": 548,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Carlos Hoyos",
+    "year": 1990,
+    "source_line": 549,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Leonel Álvarez",
+    "year": 1990,
+    "source_line": 550,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Carlos Perea",
+    "year": 1990,
+    "source_line": 551,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Arnoldo Iguarán",
+    "year": 1990,
+    "source_line": 552,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Geovanis Cassiani",
+    "year": 1990,
+    "source_line": 553,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Wílmer Cabrera",
+    "year": 1990,
+    "source_line": 554,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Freddy Rincón",
+    "year": 1990,
+    "source_line": 555,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luis Fajardo",
+    "year": 1990,
+    "source_line": 556,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Alexis Mendoza",
+    "year": 1990,
+    "source_line": 557,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Rubén Darío Hernández",
+    "year": 1990,
+    "source_line": 558,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Abdullah Musa",
+    "year": 1990,
+    "source_line": 566,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Khalil Ghanim",
+    "year": 1990,
+    "source_line": 567,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Ali Thani Jumaa",
+    "year": 1990,
+    "source_line": 568,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Mubarak Ghanim",
+    "year": 1990,
+    "source_line": 569,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Abdualla Sultan",
+    "year": 1990,
+    "source_line": 570,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Abdulrahman Mohamed",
+    "year": 1990,
+    "source_line": 571,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Fahad Khamees",
+    "year": 1990,
+    "source_line": 572,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Khalid Ismail",
+    "year": 1990,
+    "source_line": 573,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Abdulaziz Mohamed",
+    "year": 1990,
+    "source_line": 574,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Adnan Al Talyani",
+    "year": 1990,
+    "source_line": 575,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Zuhair Bakheet",
+    "year": 1990,
+    "source_line": 576,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Craig Burley",
+    "year": 1998,
+    "source_line": 288,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gordon Durie",
+    "year": 1998,
+    "source_line": 289,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Darren Jackson",
+    "year": 1998,
+    "source_line": 290,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "John Collins",
+    "year": 1998,
+    "source_line": 291,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Neil Sullivan",
+    "year": 1998,
+    "source_line": 292,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Simon Donnelly",
+    "year": 1998,
+    "source_line": 293,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paul Lambert",
+    "year": 1998,
+    "source_line": 294,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Scot Gemmill",
+    "year": 1998,
+    "source_line": 295,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "David Weir",
+    "year": 1998,
+    "source_line": 296,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Billy McKinlay",
+    "year": 1998,
+    "source_line": 297,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Matt Elliott",
+    "year": 1998,
+    "source_line": 298,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Derek Whyte",
+    "year": 1998,
+    "source_line": 299,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Scott Booth",
+    "year": 1998,
+    "source_line": 300,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jonathan Gould",
+    "year": 1998,
+    "source_line": 301,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Christian Dailly",
+    "year": 1998,
+    "source_line": 302,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gianluca Pagliuca",
+    "year": 1998,
+    "source_line": 411,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Sandro Cois",
+    "year": 1998,
+    "source_line": 412,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Luigi Di Biagio",
+    "year": 1998,
+    "source_line": 413,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Angelo Di Livio",
+    "year": 1998,
+    "source_line": 414,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roberto Di Matteo",
+    "year": 1998,
+    "source_line": 415,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Francesco Moriero",
+    "year": 1998,
+    "source_line": 416,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Roberto Baggio",
+    "year": 1998,
+    "source_line": 417,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Filippo Inzaghi",
+    "year": 1998,
+    "source_line": 418,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Enrico Chiesa",
+    "year": 1998,
+    "source_line": 419,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Christian Vieri",
+    "year": 1998,
+    "source_line": 420,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Gianluigi Buffon",
+    "year": 1998,
+    "source_line": 421,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Brendan Augustine",
+    "year": 1998,
+    "source_line": 530,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Delron Buckley",
+    "year": 1998,
+    "source_line": 531,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Jerry Sikhosana",
+    "year": 1998,
+    "source_line": 532,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Doctor Khumalo",
+    "year": 1998,
+    "source_line": 533,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Brian Baloyi",
+    "year": 1998,
+    "source_line": 534,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Benni McCarthy",
+    "year": 1998,
+    "source_line": 535,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lebogang Morula",
+    "year": 1998,
+    "source_line": 536,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Lucas Radebe",
+    "year": 1998,
+    "source_line": 537,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "William Mokoena",
+    "year": 1998,
+    "source_line": 538,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Pierre Issa",
+    "year": 1998,
+    "source_line": 539,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Paul Evans*",
+    "year": 1998,
+    "source_line": 540,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  },
+  {
+    "name": "Simon Gopane*",
+    "year": 1998,
+    "source_line": 541,
+    "reason": "nationality_section_or_position_not_in_contiguous_evidence"
+  }
+]

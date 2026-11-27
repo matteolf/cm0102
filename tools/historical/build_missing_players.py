@@ -15,12 +15,14 @@ def create_bundle(people,previous,world,registry,output,baseline_paths,audit,sta
  from early_football import cp,clubkey,CLUB_ALIASES,attributes,STAR_RATINGS
  from build_worlds import DB,read,txt,i32
  import hashlib,zlib,csv
- db=DB(read(world));nations={norm(txt(r[4:55])):txt(r[4:55]) for r in db.tables[4]};clubs=collections.defaultdict(set)
+ db=DB(read(world));nations={norm(txt(r[4:55])):txt(r[4:55]) for r in db.tables[4]};clubs=collections.defaultdict(set);native_labels=collections.defaultdict(set)
  for r in db.tables[0]:
   ni=i32(r,83)
   if 0<=ni<len(db.tables[4]):
    for label in (txt(r[4:55]),txt(r[56:82])):
-    if label:clubs[clubkey(label)].add((txt(r[4:55]),txt(db.tables[4][ni][4:55])))
+    if label:
+     target=(txt(r[4:55]),txt(db.tables[4][ni][4:55]));clubs[clubkey(label)].add(target);native_labels[norm(label)].add(target)
+ native_clubs={key:set(values) for key,values in clubs.items()}
  for c in json.loads(registry.read_text())['clubs']:
   for label in [c['name'],*c.get('source_names',[])]:clubs[clubkey(label)].add((c['name'],c['nation']))
  def encode(s):return cp(s.translate(str.maketrans({'ł':'l','Ł':'L','đ':'dj','Đ':'Dj','ı':'i','ø':'o','Ø':'O'})))
@@ -29,28 +31,38 @@ def create_bundle(people,previous,world,registry,output,baseline_paths,audit,sta
  for p in people:
   nt=nations.get(norm(p['nation']))
   if not nt:held.append({'name':p['name'],'reason':'unmapped_verified_nation','nation':p['nation']});continue
-  observations=sorted(p['observations'],key=lambda o:o['year']);first=observations[0];latest=max(o['year'] for o in observations)
+  observations=sorted(p['observations'],key=lambda o:o['year']);first=observations[0];latest=max(max(o['year'],o.get('latest_observed_year',o['year'])) for o in observations)
   rawclub=first['observed_club'];k=clubkey(rawclub);options=set().union(*(clubs.get(t,set()) for t in (k,CLUB_ALIASES.get(k,'')) if t))
   if first.get('observed_club_nation'):options={c for c in options if norm(c[1])==norm(first['observed_club_nation'])}
+  # A sourced country plus one existing native club outranks registry spelling
+  # variants; never prefer a country merely from the player's nationality.
+  if len(options)>1 and first.get('observed_club_nation'):
+   native=options & native_labels.get(norm(rawclub),set())
+   if not native:native=options & set().union(*(native_clubs.get(t,set()) for t in (k,CLUB_ALIASES.get(k,'')) if t))
+   if len(native)==1:options=native
   club=next(iter(options)) if len(options)==1 else None
   display=encode(p['name']);parts=display.split(' ',1);a,b=parts if len(parts)==2 else ('',display)
   ca=STAR_RATINGS.get(norm(display),min(166,126+min(24,max(o.get('caps') or 0 for o in observations)//2)))
   extra=[]
   if norm(display) in overrides:ca,url=overrides[norm(display)];extra=[url]
-  profile,skills=attributes(p['roles'],ca,display);row=bytearray(432)
+  ca=p.get('editorial_ca',ca);pa=p.get('editorial_pa',min(198,ca+6))
+  if not 1<=ca<=pa<=200:raise ValueError('Invalid editorial CA/PA: '+p['name'])
+  profile,skills=attributes(p['roles'],ca,display);struct.pack_into('<h',profile,7,pa);row=bytearray(432)
   for off,value in ((32,a),(84,b),(136,display if not a else ''),(196,club[0] if club else ''),(248,club[1] if club else ''),(300,nt)):
    value=encode(value).encode('cp1252')
    if len(value)>50:break
    row[off:off+len(value)]=value
   else:
    born=dt.date.fromisoformat(p['birth_date']);struct.pack_into('<HHI',row,188,born.year,(born-dt.date(born.year,1,1)).days,0)
-   row[352:422]=profile;row[422:430]=bytes((12,12,16,12,12,13,12,12));struct.pack_into('<H',row,430,0x8000|latest)
+   row[352:422]=profile;row[422:430]=bytes((12,12,16,12,12,13,12,12));end=p.get('playing_end_year') or 0
+   if end and not first['year']<=end<=latest:raise ValueError('Invalid documented career end: '+p['name'])
+   struct.pack_into('<H',row,430,end or (0x8000|latest))
    # DOB-qualified key: never combine real same-name people of different ages/nations.
    row[:32]=hashlib.sha256(b'gold-researched-person-v1\0'+norm(display).encode()+row[188:192]+norm(nt).encode()).digest()
    tail=struct.pack('<4I',first['year']*10000+101,first['year'],first['year']*10000+101,0 if club else 64)
    added.append(bytes(row)+tail);counts['assigned_club' if club else 'unresolved_club_free_agent']+=1
    sources=sorted({o['biography_source'] for o in observations}|{u for o in observations for u in o.get('additional_sources',[])}|set(extra))
-   accepted.append({**p,'name':display,'identity':row[:32].hex(),'nationality':nt,'club':club[0] if club else '', 'club_nation':club[1] if club else '', 'club_basis':'unique existing club matching the earliest roster observation' if club else 'unresolved source club; no guessed country','ca':ca,'pa':min(198,ca+6),'attributes':skills,'attribute_policy':'Editorial estimates; roster role or documented biography position; neutral feet unless verified.','last_evidenced_playing_year':latest,'playing_end_year':None,'sources':sources})
+   accepted.append({**p,'name':display,'identity':row[:32].hex(),'nationality':nt,'club':club[0] if club else '', 'club_nation':club[1] if club else '', 'club_basis':'unique existing club matching the earliest roster observation' if club else 'unresolved source club; no guessed country','ca':ca,'pa':pa,'attributes':skills,'attribute_policy':'Editorial estimates; roster role or documented biography position; neutral feet unless verified.','last_evidenced_playing_year':latest,'playing_end_year':end or None,'sources':sources})
    continue
   held.append({'name':p['name'],'reason':'native_text_length_limit'})
  token=(previous/'current').read_text().strip();raw=(previous/f'catalog-{token}.dat').read_bytes();n,ns=struct.unpack_from('<II',raw,12);start=32+ns*32;old=[raw[start+i*448:start+(i+1)*448] for i in range(n)]

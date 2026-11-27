@@ -1,0 +1,53 @@
+[
+  {
+    "name": "Thomas John Hunter",
+    "club": "Liverpool",
+    "season": "1900/01",
+    "reason": "only_birth_year_1881_documented",
+    "sources": [
+      "https://www.lfchistory.net/players/681",
+      "https://www.lfchistory.net/season-archive/squad/86"
+    ]
+  },
+  {
+    "name": "John Davies",
+    "club": "Liverpool",
+    "season": "1900/01",
+    "reason": "only_birth_month_July_1881_documented",
+    "sources": [
+      "https://www.lfchistory.net/players/596",
+      "https://www.lfchistory.net/season-archive/squad/86"
+    ]
+  },
+  {
+    "name": "Federico Revuelto",
+    "club": "Real Madrid",
+    "season": "1902/03",
+    "reason": "only_birth_year_1883_documented",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Federico_Revuelto",
+      "https://en.wikipedia.org/wiki/1902%E2%80%9303_Madrid_FC_season"
+    ]
+  },
+  {
+    "name": "Arthur Johnson",
+    "club": "Real Madrid",
+    "season": "1902/03",
+    "reason": "conflicting_birth_dates_1879_04_12_and_1878_08_31",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Arthur_Johnson_(footballer,_born_1879)",
+      "https://en.wikipedia.org/wiki/1902%E2%80%9303_Madrid_FC_season"
+    ]
+  },
+  {
+    "name": "Rab Howell",
+    "club": "Liverpool",
+    "season": "1900/01",
+    "reason": "conflicting_birth_dates_1867_10_12_and_1867_10_25",
+    "sources": [
+      "https://www.lfchistory.net/players/675",
+      "https://en.wikipedia.org/wiki/Rab_Howell",
+      "https://www.lfchistory.net/season-archive/squad/86"
+    ]
+  }
+]
