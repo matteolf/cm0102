@@ -295,7 +295,7 @@ static void write_season(int season, const char *phase)
         snprintf(slot, sizeof slot, "t%d", i);
         write_comp(report, season, phase, slot, obj);
     }
-    for (uint32_t e = 0; e < SEASON_LEAGUE_ENTRY_COUNT; e++) {
+    for (uint32_t e = 0; e < rt_league_entry_count(); e++) {
         uint32_t entry = season_league_entry_address(e);
         int32_t n = (int32_t)rd32(g_mem, entry + 0xc);
         uint32_t arr = rd32(g_mem, entry + 0x10);

@@ -202,7 +202,7 @@ static uint32_t cup_club(uint32_t nation, uint32_t off, int k)
 {
     uint32_t a[1] = {nation};
     int idx = (int8_t)call_cdecl(F_NATION_INDEX, 1, a);
-    if (rt_unwinding || idx < 0 || idx >= SEASON_LEAGUE_ENTRY_COUNT) return 0;
+    if (rt_unwinding || idx < 0 || idx >= (int)rt_league_entry_count()) return 0;
     uint32_t entry = season_league_entry_address((unsigned)idx);
     uint32_t rec = rd32(g_mem, entry + off);
     if (rd32(g_mem, entry) != nation || !readable(rec)) return 0;

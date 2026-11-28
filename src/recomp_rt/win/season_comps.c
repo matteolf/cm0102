@@ -381,7 +381,7 @@ void season_comps_set_slot(uint32_t vtable, int slot, const char *name, void (*f
  * world entry with at least one object of the original. */
 static int entry_in_game(int entry)
 {
-    if (entry < 0 || entry >= SEASON_LEAGUE_ENTRY_COUNT) return 0;
+    if (entry < 0 || entry >= (int)rt_league_entry_count()) return 0;
     uint32_t e = season_league_entry_address(entry);
     uint32_t nation = rd32(g_mem, e);
     if (nation) return g_mem[nation + 0x11c] != 0;     /* the selected flag, as the pass reads it (0x5d5be5) */

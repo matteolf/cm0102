@@ -234,7 +234,7 @@ static void date_plus(int n, int *doy, int *year)
 static int days_to_change(uint32_t obj)
 {
     uint32_t buf[COMPS_MAX];
-    for (int e = 0; e < SEASON_LEAGUE_ENTRY_COUNT; e++) {
+    for (int e = 0; e < (int)rt_league_entry_count(); e++) {
         int n = season_change_entry_comps(e, buf, COMPS_MAX);
         for (int i = 0; i < n; i++) {
             if (buf[i] != obj) continue;
@@ -631,10 +631,10 @@ void season_playoffs_rules(uint32_t obj)
  * while a lower division is not complete, so the chain stays one season behind (the doc's test). A play-off of 12
  * days cannot normally take 60 days. */
 
-static int16_t held_day[SEASON_LEAGUE_ENTRY_COUNT];
-static int held[SEASON_LEAGUE_ENTRY_COUNT];
-static int logged[SEASON_LEAGUE_ENTRY_COUNT];         /* the day of the last log line of an entry, +1 */
-static int held_net[SEASON_LEAGUE_ENTRY_COUNT];       /* 1 while an entry waits through the net (entry_unfinished) */
+static int16_t held_day[SEASON_LEAGUE_ENTRY_CAPACITY];
+static int held[SEASON_LEAGUE_ENTRY_CAPACITY];
+static int logged[SEASON_LEAGUE_ENTRY_CAPACITY];         /* the day of the last log line of an entry, +1 */
+static int held_net[SEASON_LEAGUE_ENTRY_CAPACITY];       /* 1 while an entry waits through the net (entry_unfinished) */
 
 /* The marked leagues of an entry with a built stage and a year before the game year. 0: none; 1: all their
  * stages are complete; 2: one is not (*file gets its file). */
@@ -682,7 +682,7 @@ int season_playoffs_hold(void)
 {
     if (!season_game_changes()) return 0;
     int today = (int16_t)rd16(g_mem, GAME_DATE), year = (int16_t)rd16(g_mem, GAME_DATE + 2), any = 0;
-    for (int e = 0; e < SEASON_LEAGUE_ENTRY_COUNT && !rt_unwinding; e++) {
+    for (int e = 0; e < (int)rt_league_entry_count() && !rt_unwinding; e++) {
         uint32_t at = season_league_entry_address(e);
         int upd = (int16_t)rd16(g_mem, at + ENTRY_UPDATE_DAY);
         held[e] = 0;
@@ -725,7 +725,7 @@ int season_playoffs_hold(void)
 void season_playoffs_release(int any)
 {
     if (!any) return;
-    for (int e = 0; e < SEASON_LEAGUE_ENTRY_COUNT; e++)
+    for (int e = 0; e < (int)rt_league_entry_count(); e++)
         if (held[e]) {
             wr16(g_mem, season_league_entry_address(e) + ENTRY_UPDATE_DAY, (uint16_t)held_day[e]);
             held[e] = 0;

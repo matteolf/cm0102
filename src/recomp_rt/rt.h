@@ -34,6 +34,10 @@ uint32_t rt_squad_three_weights(uint32_t original);
 
 /* Extended ordinary-club coaches; original five slots remain a cache. */
 uint32_t rt_club_coach_data(uint32_t club, uint32_t need_free);
+uint32_t rt_league_entry_count(void);
+uint32_t rt_league_entry_capacity(void);
+uint32_t rt_league_entries_end(void);
+uint32_t rt_league_start_season_frame_extra(void);
 uint32_t rt_club_coach_capacity(uint32_t club);
 uint32_t rt_club_coach_count(uint32_t club);
 void rt_club_coach_write(uint32_t club, uint32_t index, uint32_t staff);

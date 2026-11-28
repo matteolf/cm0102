@@ -148,7 +148,7 @@ static int update_day(uint32_t rec)
     uint32_t obj = rd32(g_mem, table + 4u * (uint32_t)id);
     if (!readable(obj)) return -1;
     uint32_t comps[128];
-    for (int e = 0; e < SEASON_LEAGUE_ENTRY_COUNT; e++) {
+    for (int e = 0; e < (int)rt_league_entry_count(); e++) {
         int n = season_change_entry_comps(e, comps, 128);
         for (int i = 0; i < n; i++)
             if (comps[i] == obj) return (int16_t)rd16(g_mem, season_league_entry_address(e) + ENTRY_UPDATE_DAY);

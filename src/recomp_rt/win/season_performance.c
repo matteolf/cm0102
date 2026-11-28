@@ -18,7 +18,7 @@ static uint64_t begin(const char *phase)
     if(!active)return 0;
     uint32_t entry=rt_arg(0);
     uint32_t offset = entry - SEASON_LEAGUE_ENTRY_BASE;
-    int index = offset < SEASON_LEAGUE_ENTRY_COUNT * SEASON_LEAGUE_ENTRY_SIZE &&
+    int index = offset < rt_league_entry_count() * SEASON_LEAGUE_ENTRY_SIZE &&
         offset % SEASON_LEAGUE_ENTRY_SIZE == 0 ? (int)(offset / SEASON_LEAGUE_ENTRY_SIZE) : -1;
     fprintf(stderr,"recomp: season step BEGIN %s: entry=%d date=%u/%u\n",phase,index,
         rd16(g_mem,0xae2c90u),rd16(g_mem,0xae2c92u));fflush(stderr);return startup_clock();

@@ -228,7 +228,7 @@ int season_comp_objects(uint32_t *out, int max)
         uint32_t obj = rd32(g_mem, table + 4u * (uint32_t)i);
         if (readable(obj)) out[n++] = obj;
     }
-    for (uint32_t e = 0; e < SEASON_LEAGUE_ENTRY_COUNT; e++) {
+    for (uint32_t e = 0; e < rt_league_entry_count(); e++) {
         uint32_t entry = season_league_entry_address(e);
         int32_t count = (int32_t)rd32(g_mem, entry + 0xc);
         uint32_t arr = rd32(g_mem, entry + 0x10);
