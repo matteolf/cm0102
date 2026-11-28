@@ -1,0 +1,25 @@
+{
+  "nation": "New Zealand",
+  "edition": 2026,
+  "competition": "Dettol National League Championship",
+  "selection": "regional qualification",
+  "regional_leagues": ["Northern League", "Central League", "Southern League"],
+  "participants": [
+    {"name": "Auckland City FC"},
+    {"name": "Auckland FC Reserves", "parent": "Auckland FC"},
+    {"name": "Auckland United"},
+    {"name": "Birkenhead United"},
+    {"name": "Cashmere Technical"},
+    {"name": "Eastern Suburbs AFC", "gold_name": "Eastern Suburbs (NZL)"},
+    {"name": "Ferrymead Bays"},
+    {"name": "Miramar Rangers"},
+    {"name": "Napier City Rovers"},
+    {"name": "Wellington Olympic AFC", "gold_name": "Wellington Olympic"},
+    {"name": "Wellington Phoenix Reserves", "parent": "Wellington Phoenix"}
+  ],
+  "sources": [
+    "https://www.nzfootball.co.nz/newsarticle/170010?newsfeedId=1275538",
+    "https://www.nzfootball.co.nz/newsarticle/170609?newsfeedId=1275538"
+  ],
+  "runtime_ready": false
+}
