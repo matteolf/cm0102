@@ -61,3 +61,13 @@ for address, (original, code) in INSNS.items():
     functions = dict.fromkeys(re.findall(r"\b(rt_league_\w+)\(\)", code))
     declarations = " ".join(f"extern uint32_t {name}(void);" for name in functions)
     INSNS[address] = (original, f"{{ {declarations} {code} }}")
+
+# Group the native sort order only on Select Leagues, then add a label row
+# immediately before the first nation of each continent.
+INSNS[0x81D719] = ("mov dword ptr [esp + 0x14], edx",
+                  "{ extern void rt_setup_group_leagues(uint32_t); "
+                  "rt_setup_group_leagues(edx); W32(esp + 0x14u, edx); }")
+INSNS[0x81D76D] = ("cmp dword ptr [0xdd7118], ebx",
+                  "{ extern uint32_t rt_setup_continent_heading(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); "
+                  "SYNC(); t3 = rt_setup_continent_heading(edx, ecx, ebp, esi, edi); LOAD(); RT_AFTER_CALL(); "
+                  "edi = t3; t0 = R32(0xdd7118u); t1 = ebx; t2 = t0 - t1; SETF(K_SUB | SZ4,t0,t1,t2,0); }")
