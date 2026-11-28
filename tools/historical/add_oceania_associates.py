@@ -205,6 +205,7 @@ def main():
                         help="assign the documented Tuvalu A-Division roster for this edition")
     parser.add_argument("--cook-2023", action="store_true", help="assign the documented 2023 Cook Islands Round Cup")
     parser.add_argument("--fiji-2023", action="store_true", help="assign the documented 2023 Fiji Premier League")
+    parser.add_argument("--solomon-2023", action="store_true", help="assign the documented 2023 Telekom S-League")
     args = parser.parse_args()
     if args.destination.exists():
         parser.error("destination must be a new directory")
@@ -216,6 +217,8 @@ def main():
         assign_catalog_division(db, "cook-islands-2023.json", "Round Cup")
     if args.fiji_2023:
         assign_catalog_division(db, "fiji-2023.json", "Premier League")
+    if args.solomon_2023:
+        assign_catalog_division(db, "solomon-islands-2023.json", "S-League")
     files = db.output()
     args.destination.mkdir(parents=True)
     for name, data in files.items():
