@@ -2,18 +2,21 @@
 #include "win.h"
 #include "start_date.h"
 #include "season.h"
+#include "season_league_entries.h"
 #include "options.h"
 #include "seasons_zip.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+/* Preferences format v2 stores exactly 35 two-character flag values. */
+_Static_assert(SEASON_LEAGUE_ENTRY_COUNT == 35, "version saved league preferences before expanding the table");
 static int restore_pending;
-static int layout(char digest[65],uint32_t nations[35])
+static int layout(char digest[65],uint32_t nations[SEASON_LEAGUE_ENTRY_COUNT])
 {
  SeasonsSha sha;seasons_sha_init(&sha);
  const char *db=options_string(OPT_DATABASE);seasons_sha_update(&sha,db,strlen(db)+1);
- for(unsigned i=0;i<35;i++){
-  uint32_t n=rd32(g_mem,0xb63d60u+i*0x48u);nations[i]=n;
+ for(unsigned i=0;i<SEASON_LEAGUE_ENTRY_COUNT;i++){
+  uint32_t n=rd32(g_mem,season_league_entry_address(i));nations[i]=n;
   if(n){seasons_sha_update(&sha,g_mem+n,4);seasons_sha_update(&sha,g_mem+n+4,51);}
   else{unsigned char zero[55]={0};seasons_sha_update(&sha,zero,sizeof zero);}
  }
@@ -22,15 +25,15 @@ static int layout(char digest[65],uint32_t nations[35])
 static void save_setup(void)
 {
  if(season_game_on() || !options_bool(OPT_REMEMBER_SETUP))return;
- char key[65],flags[71],value[200];uint32_t nations[35];
+ char key[65],flags[71],value[200];uint32_t nations[SEASON_LEAGUE_ENTRY_COUNT];
  if(!layout(key,nations))return;
- for(unsigned i=0;i<35;i++)snprintf(flags+2*i,3,"%02x",nations[i]?g_mem[nations[i]+0x11c]&7u:0);
- unsigned preferred=35;
- for(unsigned i=0;i<35;i++)if(nations[i] && (g_mem[nations[i]+0x11c]&2u)){
-  if(preferred==35)preferred=i;
+ for(unsigned i=0;i<SEASON_LEAGUE_ENTRY_COUNT;i++)snprintf(flags+2*i,3,"%02x",nations[i]?g_mem[nations[i]+0x11c]&7u:0);
+ unsigned preferred=SEASON_LEAGUE_ENTRY_COUNT;
+ for(unsigned i=0;i<SEASON_LEAGUE_ENTRY_COUNT;i++)if(nations[i] && (g_mem[nations[i]+0x11c]&2u)){
+  if(preferred==SEASON_LEAGUE_ENTRY_COUNT)preferred=i;
   if(nations[i]==rd32(g_mem,0xae2d08u)){preferred=i;break;}
  }
- if(preferred==35)return;
+ if(preferred==SEASON_LEAGUE_ENTRY_COUNT)return;
  snprintf(value,sizeof value,"2:%d:%u:%u:%u:%s:%s",season_start_year(),g_mem[0x9b5981u]!=0,g_mem[0x9cc270u]!=0,preferred,key,flags);
  (void)options_set(OPT_LAST_SETUP,value);
 }
@@ -40,11 +43,11 @@ static void restore_setup(void)
  if(!restore_pending || season_game_on())return;restore_pending=0;
  if(!options_bool(OPT_REMEMBER_SETUP))return;
  char key[65],saved[65],flags[71],tail;int version,year,real,mask,preferred;
- uint32_t nations[35];unsigned char values[35];unsigned selected=0,total=0;uint32_t first=0;
+ uint32_t nations[SEASON_LEAGUE_ENTRY_COUNT];unsigned char values[SEASON_LEAGUE_ENTRY_COUNT];unsigned selected=0,total=0;uint32_t first=0;
  if(!layout(key,nations))return;
  if(sscanf(options_string(OPT_LAST_SETUP),"%d:%d:%d:%d:%d:%64[0-9a-f]:%70[0-9a-f]%c",&version,&year,&real,&mask,&preferred,saved,flags,&tail)!=7 ||
-    version!=2 || preferred<0 || preferred>=35 || year!=season_start_year() || (real!=0&&real!=1) || (mask!=0&&mask!=1) || strcmp(saved,key) || strlen(flags)!=70)return;
- for(unsigned i=0;i<35;i++){
+    version!=2 || preferred<0 || preferred>=SEASON_LEAGUE_ENTRY_COUNT || year!=season_start_year() || (real!=0&&real!=1) || (mask!=0&&mask!=1) || strcmp(saved,key) || strlen(flags)!=70)return;
+ for(unsigned i=0;i<SEASON_LEAGUE_ENTRY_COUNT;i++){
   int a=hex(flags[i*2]),b=hex(flags[i*2+1]);if(a<0||b<0)return;
   unsigned f=(unsigned)(a*16+b);if(f>7 || (f&3u)==3u || f==4u || (!nations[i]&&f))return;values[i]=(unsigned char)f;
   if(f){total++;if(f&4u)total++;}
@@ -52,7 +55,7 @@ static void restore_setup(void)
  }
  if(!selected || !(values[preferred]&2u))return;
  first=nations[preferred];
- for(unsigned i=0;i<35;i++)if(nations[i])g_mem[nations[i]+0x11c]=values[i];
+ for(unsigned i=0;i<SEASON_LEAGUE_ENTRY_COUNT;i++)if(nations[i])g_mem[nations[i]+0x11c]=values[i];
  wr32(g_mem,0xae2d00u,total);wr32(g_mem,0xae2d04u,selected);wr32(g_mem,0xae2d08u,first);
  g_mem[0x9b5981u]=(uint8_t)real;g_mem[0x9cc270u]=(uint8_t)mask;
  fprintf(stderr,"recomp: setup: reused saved league selection (%u playable nations)\n",selected);

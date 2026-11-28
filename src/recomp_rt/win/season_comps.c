@@ -2,6 +2,7 @@
 #include "starting_players.h"
 /* New competitions (0.6.0; season_comps.h, design docs/research/2026-10-18-new-comps.md). */
 #include "win.h"
+#include "season_league_entries.h"
 #include "season.h"
 #include "season_change.h"
 #include "season_comps.h"
@@ -18,9 +19,6 @@
 #define COMP_SLOTS 0xadadf8u            /* s32 */
 #define RECORD_SIZE 0x6bu
 #define NAME_AT 4u
-#define ENTRIES 0xb63d60u               /* league table entries, 0x48 bytes */
-#define ENTRY_SIZE 0x48u
-#define ENTRY_COUNT 35
 #define GAME_YEAR 0xae2c92u             /* s16 */
 #define NEVER 2999
 
@@ -383,8 +381,8 @@ void season_comps_set_slot(uint32_t vtable, int slot, const char *name, void (*f
  * world entry with at least one object of the original. */
 static int entry_in_game(int entry)
 {
-    if (entry < 0 || entry >= ENTRY_COUNT) return 0;
-    uint32_t e = ENTRIES + (uint32_t)entry * ENTRY_SIZE;
+    if (entry < 0 || entry >= SEASON_LEAGUE_ENTRY_COUNT) return 0;
+    uint32_t e = season_league_entry_address(entry);
     uint32_t nation = rd32(g_mem, e);
     if (nation) return g_mem[nation + 0x11c] != 0;     /* the selected flag, as the pass reads it (0x5d5be5) */
     return (int32_t)rd32(g_mem, e + 0xc) > 0;

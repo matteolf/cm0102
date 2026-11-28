@@ -64,6 +64,7 @@
  * date of each covered move later in the same year as the update day, so that the free day search and the kept date
  * act on every such move (forced case of the retest). */
 #include "win.h"
+#include "season_league_entries.h"
 #include "../rt.h"
 #include "../rt_host.h"
 #include "season_change.h"
@@ -74,9 +75,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define ENTRIES 0x00b63d60u     /* league table entries, 0x48 bytes each (0x5d5bc8) */
-#define ENTRY_SIZE 0x48u
-#define ENTRY_COUNT 35
 #define ENTRY_UPDATE_DAY 0x15u
 #define COMP_OBJECTS 0x00adadfcu
 #define TODAY 0x00ae2c90u       /* Date: day of the year +0, year +2 */
@@ -150,10 +148,10 @@ static int update_day(uint32_t rec)
     uint32_t obj = rd32(g_mem, table + 4u * (uint32_t)id);
     if (!readable(obj)) return -1;
     uint32_t comps[128];
-    for (int e = 0; e < ENTRY_COUNT; e++) {
+    for (int e = 0; e < SEASON_LEAGUE_ENTRY_COUNT; e++) {
         int n = season_change_entry_comps(e, comps, 128);
         for (int i = 0; i < n; i++)
-            if (comps[i] == obj) return (int16_t)rd16(g_mem, ENTRIES + ENTRY_SIZE * (uint32_t)e + ENTRY_UPDATE_DAY);
+            if (comps[i] == obj) return (int16_t)rd16(g_mem, season_league_entry_address(e) + ENTRY_UPDATE_DAY);
     }
     return -1;
 }
