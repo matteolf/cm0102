@@ -1,0 +1,25 @@
+{
+  "nation": "Cook Islands",
+  "competition": "Cook Islands Round Cup",
+  "season": 2023,
+  "meetings": 3,
+  "participants": [
+    {"name": "Avatiu FC", "gold_name": "Avatiu"},
+    {"name": "Matavera-Ngatangiia FC", "gold_name": "Matavera"},
+    {"name": "Nikao Sokattak FC", "gold_name": "Nikao"},
+    {"name": "Puaikura FC", "gold_name": "Arorangi"},
+    {"name": "Titikaveka FC", "gold_name": "Titikaveka"},
+    {"name": "Tupapa Maraerenga FC", "gold_name": "Tupapa FC"}
+  ],
+  "matchday_anchors": [
+    "2023-08-11", "2023-08-18", "2023-08-22", "2023-09-02", "2023-09-08",
+    "2023-09-15", "2023-09-22", "2023-09-29", "2023-10-06", "2023-10-13",
+    "2023-10-20", "2023-10-27", "2023-11-03", "2023-11-10", "2023-11-17"
+  ],
+  "calendar_note": "One native date per round; documented rescheduling within a round is not reproduced.",
+  "sources": [
+    "https://www.rsssf.org/tablesc/cook2023.html",
+    "https://www.rsssf.org/tablesc/cookfound.html",
+    "https://www.cookislandsfootball.com/privacy-policy/about-cifa/"
+  ]
+}

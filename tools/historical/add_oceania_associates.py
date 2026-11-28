@@ -135,6 +135,29 @@ def assign_tuvalu_division(db, year):
     if len(by_name) != len(clubs) or not set(season["participants"]).issubset(by_name):
         raise ValueError("Tuvalu season has missing or ambiguous clubs")
     name = catalog["competition"]
+    assign_division(db, nation, name, "A-Division", by_name, season["participants"])
+
+
+def assign_cook_division(db):
+    catalog = json.loads((CATALOG / "cook-islands-2023.json").read_text())
+    nation = next(i for i, row in enumerate(db.tables[4]) if txt(row[4:55]) == catalog["nation"])
+    clubs = {txt(row[4:55]): row for row in db.tables[0] if i32(row, 83) == nation}
+    participants = []
+    for item in catalog["participants"]:
+        canonical = item["name"]
+        if canonical in clubs and item["gold_name"] in clubs:
+            raise ValueError(f"Two Gold records for {canonical}")
+        row = clubs.get(canonical, clubs.get(item["gold_name"]))
+        if row is None:
+            raise ValueError(f"Cook Islands season missing {canonical}")
+        put_name(row, 4, 51, canonical)
+        put_name(row, 56, 26, canonical)
+        participants.append(canonical)
+    clubs = {txt(row[4:55]): row for row in clubs.values()}
+    assign_division(db, nation, catalog["competition"], "Round Cup", clubs, participants)
+
+
+def assign_division(db, nation, name, short_name, by_name, participants):
     matches = [r for table in (12, 16) for r in db.tables[table] if txt(r[4:55]) == name]
     if len(matches) > 1 or (matches and i32(matches[0], 93) != nation):
         raise ValueError(f"Ambiguous competition record: {name}")
@@ -147,14 +170,14 @@ def assign_tuvalu_division(db, year):
         row = bytearray(107)
         put(row, 0, division)
         put_name(row, 4, 52, name)
-        put_name(row, 56, 27, "A-Division")
+        put_name(row, 56, 27, short_name)
         put(row, 89, i32(db.tables[4][nation], 113))
         put(row, 93, nation)
         for offset in (97, 101):
             put(row, offset, -2)
         struct.pack_into("<h", row, 105, 1)
         db.tables[16].append(row)
-    active = set(season["participants"])
+    active = set(participants)
     for club_name, club in by_name.items():
         if club_name in active:
             put(club, 87, division)
@@ -167,6 +190,7 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--tuvalu-season", type=int, choices=(2021, 2023),
                         help="assign the documented Tuvalu A-Division roster for this edition")
+    parser.add_argument("--cook-2023", action="store_true", help="assign the documented 2023 Cook Islands Round Cup")
     args = parser.parse_args()
     if args.destination.exists():
         parser.error("destination must be a new directory")
@@ -174,6 +198,8 @@ def main():
     append_associates(db)
     if args.tuvalu_season:
         assign_tuvalu_division(db, args.tuvalu_season)
+    if args.cook_2023:
+        assign_cook_division(db)
     files = db.output()
     args.destination.mkdir(parents=True)
     for name, data in files.items():
