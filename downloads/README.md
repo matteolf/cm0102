@@ -1,13 +1,14 @@
-[Gold Edition 2.5 — installazione completa Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.5.0-installer.zip). Estrai tutto e avvia Setup.exe; non richiede aggiornamenti precedenti.
+# Download Gold Edition
 
-## Gold Edition 2.6 — installazione completa Windows x64
+[Gold Edition 2.6 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-offline.zip).
+Estrai tutto e avvia Setup.exe. Puoi installare da zero o aggiornare Gold.
+[Note di versione](../docs/release/gold-2.6.md)
 
-Un solo setup per l'installazione da zero e l'aggiornamento della 2.5.2.
-Include carriere r4, lotti storici, club mancanti e i nuovi giovani.
+## Versioni precedenti
 
-- [Scarica Setup.exe](https://github.com/matteolf/cm0102/raw/refs/tags/v2.6.0-installer/downloads/Gold-Edition-2.6.0-x64-Setup.exe)
-- [Archivio offline completo](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-installer.zip)
-- [Note di versione](../docs/release/gold-2.6.md)
+[Gold Edition 2.5 — pacchetto completo](https://github.com/matteolf/cm0102/archive/refs/tags/v2.5.0-installer.zip).
+
+I setup sostituiti dalla 2.6 restano consultabili nell’[archivio degli installer](ARCHIVIO.md).
 
 [Gold 2.22 — Giocatori, carriere e abilità (richiede 2.21)](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.22/downloads/Gold-Update-2.22-Players-Careers-x64-Setup.exe).
 

@@ -1,10 +1,6 @@
 # Gold Edition 2.6 — installazione completa Windows x64
 
-[Scarica Setup.exe](https://github.com/matteolf/cm0102/raw/refs/tags/v2.6.0-installer/downloads/Gold-Edition-2.6.0-x64-Setup.exe)
-oppure [scarica il pacchetto offline](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-installer.zip).
-Con il pacchetto offline, estrai tutto e avvia Setup.exe dalla cartella estratta.
-L'EXE scaricato da solo recupera i file della stessa pubblicazione e verifica
-lo SHA-256 del setup completo prima di avviarlo.
+[Scarica il pacchetto completo offline](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-offline.zip). Estrai tutto e avvia Setup.exe dalla cartella estratta. I file del gioco sono inclusi nello ZIP e il setup verifica lo SHA-256 prima di installare.
 
 Puoi installare da zero oppure selezionare la cartella Gold già in uso.
 Il setup unisce il registro dei club, conserva un backup della precedente

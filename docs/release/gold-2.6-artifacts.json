@@ -11,7 +11,7 @@
   "gold_intro_sha256": "edf7268d8f0cc2e971dd2fc70640fa9a956f7912e2029cae86cd677e3d891c3e",
   "catalogue_generation": "6c9ae659c44eafc8",
   "compatibility_reference": "75e3a8e21a484d16",
-  "launcher_sha256": "dbc48d5b57437b87335c2d65adee9ce313cb8de506408006ac540031ad6ba31b",
+  "launcher_sha256": "cd92f4e6983288bd205e4ceb2a7e953f0c6bdebb1fdffb1a795a4204a1672f2c",
   "version": "2.6",
   "historical_profiles": 7722,
   "academy_profiles": 141,
@@ -24,7 +24,7 @@
     "0b2928f9ee4e65e5b7f58b3684acdadf968a5084"
   ],
   "offline_transport": {
-    "tag": "v2.6.0-installer",
+    "tag": "v2.6.0-offline",
     "parts": 19,
     "launcher": "Setup.exe"
   },
