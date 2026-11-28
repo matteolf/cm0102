@@ -24,7 +24,7 @@ uint32_t season_domestic_make(uint32_t record, uint32_t nation, unsigned year,
                               unsigned meetings, int weekday, SeasonDomesticDates calendar);
 void season_domestic_reset(void);
 
-unsigned rt_domestic_club_count(uint32_t league);
+unsigned rt_domestic_club_count(uint32_t league, unsigned original);
 unsigned rt_domestic_meetings(uint32_t league);
 
 #endif

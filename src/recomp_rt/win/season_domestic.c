@@ -98,10 +98,10 @@ void season_domestic_reset(void)
     memset(domestic, 0, sizeof domestic);
 }
 
-unsigned rt_domestic_club_count(uint32_t league)
+unsigned rt_domestic_club_count(uint32_t league, unsigned original)
 {
     const DomesticLeague *rules = domain(league);
-    return rules ? rules->clubs : 10;
+    return rules ? rules->clubs : original;
 }
 
 unsigned rt_domestic_meetings(uint32_t league)

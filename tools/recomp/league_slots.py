@@ -74,9 +74,7 @@ INSNS[0x81D76D] = ("cmp dword ptr [0xdd7118], ebx",
 
 # The same constructor is used on a new game and when reading the league's
 # temporary save file. The original Korean object keeps its original sizes.
-INSNS[0x66BBAB] = ("push 0x24e", "{ extern unsigned rt_domestic_club_count(uint32_t); "
-                  "esp -= 4; W32(esp, 0x3bu * rt_domestic_club_count(esi)); }")
-INSNS[0x66BBB2] = ("mov word ptr [esi + 0x3e], 0xa", "{ extern unsigned rt_domestic_club_count(uint32_t); "
-                  "W16(esi + 0x3eu, rt_domestic_club_count(esi)); }")
+INSNS[0x66BBAB] = ("push 0x24e", "{ extern unsigned rt_domestic_club_count(uint32_t, unsigned); "
+                  "esp -= 4; W32(esp, 0x3bu * rt_domestic_club_count(esi, 10u)); }")
 INSNS[0x66BCF1] = ("mov word ptr [esi + 0x3c], cx", "{ extern unsigned rt_domestic_meetings(uint32_t); "
                   "W16(esi + 0x3cu, rt_domestic_meetings(esi)); }")

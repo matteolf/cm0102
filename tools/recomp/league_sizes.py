@@ -258,3 +258,9 @@ INSNS[0x5B92E8] = ("cmp word ptr [esp + 0x10], 0x22",
                    "t0 = R16(esp + 0x10u); t1 = rt_fra_cfa_lower_cap(0x22u) & 0xffffu; t2 = ((t0 - t1 - 0) & 0xffffu); "
                    "SETF(K_SUB | SZ2, t0, t1, t2, 0);")
 INSNS.update(CUP_INSNS)
+
+
+# Retain the Korean rules table lookup when no domestic configuration exists.
+original, _ = INSNS[0x66BBB2]
+INSNS[0x66BBB2] = (original, "{ extern unsigned rt_domestic_club_count(uint32_t, unsigned); "
+                    "W16(esi + 0x3eu, rt_domestic_club_count(esi, rt_league_clubs(esi, 0xau))); }")
