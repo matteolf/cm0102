@@ -68,6 +68,7 @@
  * - +0x1c and +0x20 (s32) the record ids of the divisions above and below: EngFirst 0x572dea and 0x572df6
  *   store the key ids [0x9cf5bc] (English Premier Division) and [0x9cf5c4]; EngPrm 0x574bd0 stores -1. */
 #include "win.h"
+#include "season_league_entries.h"
 #include "season_comps.h"
 #include "season.h"
 #include "season_rules.h"
@@ -86,9 +87,6 @@
 #define MATCH_ENGINE_ON 0xa5a390u   /* u8, 1 in the exe data */
 #define COMP_TABLE 0xadadfcu        /* Comp ** */
 #define COMP_SLOTS 0xadadf8u        /* s32 */
-#define ENTRIES 0xb63d60u           /* league table entries */
-#define ENTRY_SIZE 0x48u
-#define ENTRY_COUNT 35u
 #define MAX_COMPS 4096
 
 static int jump_to = -1;            /* -1: off */
@@ -297,8 +295,8 @@ static void write_season(int season, const char *phase)
         snprintf(slot, sizeof slot, "t%d", i);
         write_comp(report, season, phase, slot, obj);
     }
-    for (uint32_t e = 0; e < ENTRY_COUNT; e++) {
-        uint32_t entry = ENTRIES + e * ENTRY_SIZE;
+    for (uint32_t e = 0; e < rt_league_entry_count(); e++) {
+        uint32_t entry = season_league_entry_address(e);
         int32_t n = (int32_t)rd32(g_mem, entry + 0xc);
         uint32_t arr = rd32(g_mem, entry + 0x10);
         for (int32_t k = 0; readable(arr) && k < n && k < 256; k++) {

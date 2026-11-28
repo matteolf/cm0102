@@ -1,0 +1,21 @@
+{
+  "nation": "New Zealand",
+  "edition": 2027,
+  "competition": "Dettol Men's National League",
+  "participants": 12,
+  "rounds": 2,
+  "first_match_month": 3,
+  "final_series": true,
+  "qualification": {
+    "regional_places": {"Northern League": 4, "Central League": 3, "Southern League": 2},
+    "regional_weights_percent": {"2022": 10, "2023": 15, "2024": 20, "2025": 25, "2026": 30},
+    "automatic_reserves": ["Auckland FC Reserves", "Wellington Phoenix Reserves"],
+    "playoff_places": 1,
+    "playoff_regional_ranks": {"Northern League": 5, "Central League": 4, "Southern League": 3}
+  },
+  "sources": [
+    "https://www.nzfootball.co.nz/newsarticle/168426?newsfeedId=569425",
+    "https://www.nzfootball.co.nz/newsarticle/163883?newsfeedId=1275538"
+  ],
+  "runtime_ready": false
+}

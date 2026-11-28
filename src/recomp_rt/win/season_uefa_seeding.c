@@ -53,6 +53,7 @@
  * Each club gets +0x1db and the entry code of season_uefa.h (SEASON_UEFA_CL_*, SEASON_UEFA_EL_*,
  * SEASON_UEFA_ECL_*), and its nation entry +0x11 one more. Entry +0xc and +0xd get the nation's league places of the list (the table
  * marks), +0xe 0. */
+#include "season_league_entries.h"
 #include "win.h"
 #include "season.h"
 #include "season_uefa.h"
@@ -64,9 +65,8 @@
 #define KEY_CL 0x9cf6e8u
 #define KEY_UC 0x9cf6f0u
 #define COMP_RECORDS 0xae23d0u          /* comp records, 0x6b bytes each */
-#define LEAGUE_TABLE 0xb63d60u          /* league table entries, 0x48 bytes: +0 nation, +0x1e cup, +0x22 league cup */
-#define LEAGUE_ENGLAND 0xb64150u        /* the England entry's nation (key_nation_build_table 0x667150) */
-#define LEAGUE_FRANCE 0xb641e0u
+#define LEAGUE_ENGLAND (season_league_entry_address(14))
+#define LEAGUE_FRANCE (season_league_entry_address(16))
 /* The club table and its count, as collect_european_clubs 0x904040 walks them (count [0xae235c] at 0x9040df,
  * table [0xae23b4] at 0x9040e5, 0x245 bytes a club at 0x9041b9). */
 #define CLUBS 0xae23b4u
@@ -202,8 +202,8 @@ static uint32_t cup_club(uint32_t nation, uint32_t off, int k)
 {
     uint32_t a[1] = {nation};
     int idx = (int8_t)call_cdecl(F_NATION_INDEX, 1, a);
-    if (rt_unwinding || idx < 0 || idx >= 35) return 0;
-    uint32_t entry = LEAGUE_TABLE + 0x48u * (uint32_t)idx;
+    if (rt_unwinding || idx < 0 || idx >= (int)rt_league_entry_count()) return 0;
+    uint32_t entry = season_league_entry_address((unsigned)idx);
     uint32_t rec = rd32(g_mem, entry + off);
     if (rd32(g_mem, entry) != nation || !readable(rec)) return 0;
     uint32_t b[2] = {rec, (uint32_t)k};

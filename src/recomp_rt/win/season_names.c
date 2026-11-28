@@ -1,6 +1,7 @@
 /* Competition names of each season (season_names.h). The table lives in host memory. The names go into the
  * competition records of the game's memory only in a season game. */
 #include "win.h"
+#include "season_league_entries.h"
 #include "season.h"
 #include "season_names.h"
 #include "season_change.h"
@@ -24,9 +25,6 @@
 #define ABBR_SIZE 4u
 #define COMP_TABLE 0xadadfcu        /* g_comp_object_table: Comp ** */
 #define COMP_SLOTS 0xadadf8u        /* its slot count, s32 */
-#define ENTRIES 0xb63d60u           /* the 35 league table entries, 0x48 bytes each: +0xc count, +0x10 array */
-#define ENTRY_SIZE 0x48u
-#define ENTRY_COUNT 35u
 #define MAX_OBJECTS 4096
 
 typedef struct {
@@ -230,8 +228,8 @@ int season_comp_objects(uint32_t *out, int max)
         uint32_t obj = rd32(g_mem, table + 4u * (uint32_t)i);
         if (readable(obj)) out[n++] = obj;
     }
-    for (uint32_t e = 0; e < ENTRY_COUNT; e++) {
-        uint32_t entry = ENTRIES + e * ENTRY_SIZE;
+    for (uint32_t e = 0; e < rt_league_entry_count(); e++) {
+        uint32_t entry = season_league_entry_address(e);
         int32_t count = (int32_t)rd32(g_mem, entry + 0xc);
         uint32_t arr = rd32(g_mem, entry + 0x10);
         for (int32_t k = 0; readable(arr) && k < count && k < 256 && n < max; k++) {

@@ -624,7 +624,8 @@ if(NOT WIN32)
     add_test(NAME player_import_reload COMMAND player_import_reload_test)
     add_test(NAME player_import_reload_code_off COMMAND player_import_reload_test --season-code-off)
     add_executable(setup_preset_test tests/options/test_setup_preset.c
-        src/recomp_rt/win/setup_preset.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
+        src/recomp_rt/win/setup_preset.c src/recomp_rt/win/season_league_entries.c
+        src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(setup_preset_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME setup_preset COMMAND setup_preset_test)
     add_executable(historical_names_test tests/intake/test_names.c

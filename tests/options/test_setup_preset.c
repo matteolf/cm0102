@@ -1,5 +1,6 @@
 #include "win.h"
 #include "options.h"
+#include "season_league_entries.h"
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
@@ -25,9 +26,9 @@ static void enter(void){f_00827d50();f_0081d010();}
 int main(void)
 {
  setenv("RECOMP_SCRIPT","test",1);
- g_mem=calloc(1,0x1000000);assert(g_mem);cpu.esp=0x1000;wr32(g_mem,0x1004,(uint32_t)-1);wr16(g_mem,0xdd6bde,0xfffd);
+ g_mem=calloc(1,SEASON_LEAGUE_STORAGE_END);assert(g_mem);cpu.esp=0x1000;wr32(g_mem,0x1004,(uint32_t)-1);wr16(g_mem,0xdd6bde,0xfffd);
  wr32(g_mem,0xae23a8,0x20000);
- for(unsigned i=0;i<3;i++){uint32_t p=0x20000+i*290;wr32(g_mem,p,i);snprintf((char *)g_mem+p+4,51,"Nation %u",i);wr32(g_mem,0xb63d60+i*0x48,p);}
+ for(unsigned i=0;i<3;i++){uint32_t p=0x20000+i*290;wr32(g_mem,p,i);snprintf((char *)g_mem+p+4,51,"Nation %u",i);wr32(g_mem,season_league_entry_address(i),p);}
  g_mem[0x2011c]=2;g_mem[0x20000+290+0x11c]=5;g_mem[0x9b5981]=0;g_mem[0x9cc270]=1;
  f_0081dc30();assert(saves==1 && saved[0]);char good[1100];strcpy(good,saved);
  enter();assert(g_mem[0x2011c]==2 && g_mem[0x20000+290+0x11c]==5 && !g_mem[0x9b5981]);
@@ -46,6 +47,17 @@ int main(void)
   * country IDs. Select Leagues Next must save and continue without a modal. */
  unsetenv("RECOMP_SCRIPT");game_on=0;wr32(g_mem,0xae2d04u,1);cpu.esp=0x1000;wr32(g_mem,0x1004,UINT32_MAX);wr16(g_mem,0xdd6bdeu,0xfffd);
  int old_starts=starts;f_0081dc30();assert(prompts==0&&starts==old_starts+1);
+ /* Additional rows round-trip on v3. The old layout rejects their preset. */
+ uint32_t extra=season_league_entry_address(SEASON_LEAGUE_ENTRY_COUNT),nation=0x26000;
+ wr32(g_mem,extra,nation);wr32(g_mem,extra+8,0x500000);wr32(g_mem,nation,42);
+ strcpy((char *)g_mem+nation+4,"New Zealand");
+ g_mem[nation+0x11c]=2;wr32(g_mem,0xae2d08,nation);
+ f_0081dc30();assert(!strncmp(saved,"3:",2));
+ g_mem[nation+0x11c]=0;enter();
+ assert(g_mem[nation+0x11c]==2 && rd32(g_mem,0xae2d08)==nation);
+ wr32(g_mem,extra+8,0);enter();
+ assert(rd32(g_mem,0xae2d08)==nation && g_mem[0x9b5981]);
+ strcpy(saved,good);enter();assert(rd32(g_mem,0xae2d08)==0x20000);
  free(g_mem);puts("PASS saved league setup: exact layout, season/database guards, counters, user edits, corrupt data and live-game isolation");
 }
 

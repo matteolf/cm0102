@@ -41,6 +41,7 @@
  * stage count, and both wraps pass to the original (a league with +0x2c 0 is never marked). The test switch
  * RECOMP_PLAYOFFS=off turns the kind off. */
 #include "win.h"
+#include "season_league_entries.h"
 #include "season.h"
 #include "season_change.h"
 #include "season_league.h"
@@ -68,9 +69,6 @@
 #define F_NEW 0x00944cf1u               /* operator new, cdecl (size) */
 
 #define GAME_DATE 0x00ae2c90u           /* s16 day of the year (0 = 1 January), +2 s16 year */
-#define ENTRIES 0x00b63d60u             /* the league table entries, 35 x 0x48 */
-#define ENTRY_SIZE 0x48u
-#define ENTRY_COUNT 35
 #define ENTRY_UPDATE_DAY 0x15u          /* s16 day of the year of the season change (compared at 0x5d5bc8) */
 #define LATE_DAY 273                    /* 1 October: an update day from here is a calendar-year change */
 #define WAIT_DAYS 60                    /* the longest wait of a season change for a play-off */
@@ -236,11 +234,11 @@ static void date_plus(int n, int *doy, int *year)
 static int days_to_change(uint32_t obj)
 {
     uint32_t buf[COMPS_MAX];
-    for (int e = 0; e < ENTRY_COUNT; e++) {
+    for (int e = 0; e < (int)rt_league_entry_count(); e++) {
         int n = season_change_entry_comps(e, buf, COMPS_MAX);
         for (int i = 0; i < n; i++) {
             if (buf[i] != obj) continue;
-            int upd = (int16_t)rd16(g_mem, ENTRIES + (uint32_t)e * ENTRY_SIZE + ENTRY_UPDATE_DAY);
+            int upd = (int16_t)rd16(g_mem, season_league_entry_address(e) + ENTRY_UPDATE_DAY);
             int today = (int16_t)rd16(g_mem, GAME_DATE), y = (int16_t)rd16(g_mem, GAME_DATE + 2);
             int left = upd - today;
             if (left < 0) left += year_days(y);
@@ -633,10 +631,10 @@ void season_playoffs_rules(uint32_t obj)
  * while a lower division is not complete, so the chain stays one season behind (the doc's test). A play-off of 12
  * days cannot normally take 60 days. */
 
-static int16_t held_day[ENTRY_COUNT];
-static int held[ENTRY_COUNT];
-static int logged[ENTRY_COUNT];         /* the day of the last log line of an entry, +1 */
-static int held_net[ENTRY_COUNT];       /* 1 while an entry waits through the net (entry_unfinished) */
+static int16_t held_day[SEASON_LEAGUE_ACTIVE_CAPACITY];
+static int held[SEASON_LEAGUE_ACTIVE_CAPACITY];
+static int logged[SEASON_LEAGUE_ACTIVE_CAPACITY];         /* the day of the last log line of an entry, +1 */
+static int held_net[SEASON_LEAGUE_ACTIVE_CAPACITY];       /* 1 while an entry waits through the net (entry_unfinished) */
 
 /* The marked leagues of an entry with a built stage and a year before the game year. 0: none; 1: all their
  * stages are complete; 2: one is not (*file gets its file). */
@@ -684,8 +682,8 @@ int season_playoffs_hold(void)
 {
     if (!season_game_changes()) return 0;
     int today = (int16_t)rd16(g_mem, GAME_DATE), year = (int16_t)rd16(g_mem, GAME_DATE + 2), any = 0;
-    for (int e = 0; e < ENTRY_COUNT && !rt_unwinding; e++) {
-        uint32_t at = ENTRIES + (uint32_t)e * ENTRY_SIZE;
+    for (int e = 0; e < (int)rt_league_entry_count() && !rt_unwinding; e++) {
+        uint32_t at = season_league_entry_address(e);
         int upd = (int16_t)rd16(g_mem, at + ENTRY_UPDATE_DAY);
         held[e] = 0;
         if (upd < 0 || upd >= LATE_DAY || today < upd || today - upd > WAIT_DAYS) continue;
@@ -727,9 +725,9 @@ int season_playoffs_hold(void)
 void season_playoffs_release(int any)
 {
     if (!any) return;
-    for (int e = 0; e < ENTRY_COUNT; e++)
+    for (int e = 0; e < (int)rt_league_entry_count(); e++)
         if (held[e]) {
-            wr16(g_mem, ENTRIES + (uint32_t)e * ENTRY_SIZE + ENTRY_UPDATE_DAY, (uint16_t)held_day[e]);
+            wr16(g_mem, season_league_entry_address(e) + ENTRY_UPDATE_DAY, (uint16_t)held_day[e]);
             held[e] = 0;
         }
 }
