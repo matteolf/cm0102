@@ -1,6 +1,7 @@
 #include "season_domestic.h"
 #include "win.h"
 #include "season_league_entries.h"
+#include "season_change.h"
 
 enum {
     CLUB_TABLE = 0xae23b4u,
@@ -174,4 +175,91 @@ RT_WRAP(0066b130, domestic_round_table)
     wr16(g_mem, stage, 0);
     if (league) wr32(g_mem, league, 1);
     rt_ret_stdcall(table, 16);
+}
+
+enum {
+    ENTRY_NATION = 0,
+    ENTRY_CREATOR = 8,
+    ENTRY_UPDATE_DAY = 0x15u,
+    ENTRY_TWO_YEARS = 0x17u,
+    ENTRY_YEAR_STEP = 0x1du,
+    ENTRY_START = 0x2au,
+    ENTRY_END = 0x39u,
+    F_DATE_CTOR = 0x549f70u
+};
+
+static SeasonDomesticEntry definitions[SEASON_LEAGUE_ACTIVE_CAPACITY - SEASON_LEAGUE_ENTRY_COUNT];
+
+static void domestic_create_entry(void)
+{
+    uint32_t entry = rt_arg(0);
+    uint32_t first = season_league_entry_address(SEASON_LEAGUE_ENTRY_COUNT);
+    uint32_t end = season_league_entry_address(rt_league_entry_count());
+    if (entry < first || entry >= end || (entry - first) % SEASON_LEAGUE_ENTRY_SIZE) {
+        rt_ret_cdecl(0);
+        return;
+    }
+    unsigned slot = (entry - first) / SEASON_LEAGUE_ENTRY_SIZE;
+    const SeasonDomesticEntry *d = &definitions[slot];
+    uint32_t year = rd16(g_mem, entry + ENTRY_START + 11);
+    uint32_t object = season_domestic_make(d->record, d->nation, year,
+                                          d->meetings, d->weekday, d->calendar);
+    if (rt_unwinding) return;
+    int added = object && season_change_add_comp(SEASON_LEAGUE_ENTRY_COUNT + (int)slot, object);
+    if (!rt_unwinding) rt_ret_cdecl(added);
+}
+
+static int entry_date(uint32_t field, unsigned year, const SeasonLeagueDay *date)
+{
+    unsigned calendar_year = year + (unsigned)date->year_off;
+    const uint32_t args[] = {(uint32_t)date->day, (uint32_t)date->month, calendar_year, UINT32_MAX};
+    Cpu saved = cpu;
+    cpu.ecx = field;
+    rt_callback(F_DATE_CTOR, 4, args);
+    if (rt_unwinding) return 0;
+    cpu = saved;
+    wr16(g_mem, field + 8, (uint16_t)date->day);
+    g_mem[field + 10] = (uint8_t)date->month;
+    wr16(g_mem, field + 11, (uint16_t)calendar_year);
+    wr16(g_mem, field + 13, UINT16_MAX);
+    return 1;
+}
+
+int season_domestic_register(const SeasonDomesticEntry *d)
+{
+    if (!d || !d->nation || !d->record || !d->calendar || d->year < 1800 ||
+        d->year >= 2999 || d->meetings < 1 || d->meetings > 2 ||
+        d->weekday < -1 || d->weekday > 6 || d->update_day > 365 || d->start.year_off)
+        return 0;
+    int start = date_key(&d->start, d->year), end = date_key(&d->end, d->year);
+    if (!start || end <= start) return 0;
+
+    unsigned index = rt_league_entry_count();
+    if (index >= SEASON_LEAGUE_ACTIVE_CAPACITY) return 0;
+    for (unsigned i = 0; i < index; i++)
+        if (rd32(g_mem, season_league_entry_address(i) + ENTRY_NATION) == d->nation)
+            return 0;
+    uint32_t clubs[SEASON_DOMESTIC_MAX_CLUBS];
+    if (!season_domestic_clubs(d->record, d->nation, clubs)) return 0;
+
+    uint32_t creator = rt_host_fn("domestic_create_entry", domestic_create_entry);
+    if (!creator) return 0;
+    uint32_t entry = season_league_entry_address(index);
+    memset(g_mem + entry, 0, SEASON_LEAGUE_ENTRY_SIZE);
+    if (!entry_date(entry + ENTRY_START, d->year, &d->start) ||
+        !entry_date(entry + ENTRY_END, d->year, &d->end))
+        return 0;
+
+    definitions[index - SEASON_LEAGUE_ENTRY_COUNT] = *d;
+    wr16(g_mem, entry + ENTRY_UPDATE_DAY, (uint16_t)d->update_day);
+    wr32(g_mem, entry + ENTRY_TWO_YEARS, (uint32_t)!!d->end.year_off);
+    wr16(g_mem, entry + ENTRY_YEAR_STEP, 1);
+    wr32(g_mem, entry + ENTRY_CREATOR, creator);
+    wr32(g_mem, entry + ENTRY_NATION, d->nation);
+    return 1;
+}
+
+void season_domestic_clear_entries(void)
+{
+    memset(definitions, 0, sizeof definitions);
 }

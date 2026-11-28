@@ -24,6 +24,20 @@ uint32_t season_domestic_make(uint32_t record, uint32_t nation, unsigned year,
                               unsigned meetings, int weekday, SeasonDomesticDates calendar);
 void season_domestic_reset(void);
 
+/* Install the nation in the next free selector row. Dates are the native
+ * calendar fields (zero-based month, -1 weekday for an exact date). */
+typedef struct {
+    uint32_t nation, record;
+    unsigned year, meetings;
+    int weekday;
+    SeasonLeagueDay start, end;
+    unsigned update_day;
+    SeasonDomesticDates calendar;
+} SeasonDomesticEntry;
+
+int season_domestic_register(const SeasonDomesticEntry *definition);
+void season_domestic_clear_entries(void);
+
 unsigned rt_domestic_club_count(uint32_t league, unsigned original);
 unsigned rt_domestic_meetings(uint32_t league);
 

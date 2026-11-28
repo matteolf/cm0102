@@ -37,7 +37,7 @@ for address, register, offset in (
 for address, register in ((0x66A2AD, "esi"), (0x66A2DB, "ebx")):
     INSNS[address] = (f"mov {register}, 0x23", f"{register} = rt_league_entry_count();")
 
-INSNS[0x6671EA] = ("mov ecx, 0x276", "ecx = rt_league_table_dwords();")
+INSNS[0x6671EA] = ("mov ecx, 0x276", "{ extern void season_domestic_clear_entries(void); season_domestic_clear_entries(); ecx = rt_league_table_dwords(); }")
 
 # qsort takes the active count. The start-season screen instead constructs
 # and destroys all reserved temporary rows, including on the SEH unwind path.
