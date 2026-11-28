@@ -4,6 +4,8 @@
 Estrai tutto e avvia Setup.exe. Puoi installare da zero o aggiornare Gold.
 [Note di versione](../docs/release/gold-2.6.md)
 
+[Correzione del banner per Gold 2.6 Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-banner-installer.zip). Estrai lo ZIP e avvia Setup.exe.
+
 ## Versioni precedenti
 
 [Gold Edition 2.5 — pacchetto completo](https://github.com/matteolf/cm0102/archive/refs/tags/v2.5.0-installer.zip).
