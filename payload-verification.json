@@ -1,0 +1,14 @@
+{
+  "installer": {
+    "file": "Gold-Edition-2.6.0-x64-Setup.exe",
+    "bytes": 385101617,
+    "sha256": "d91e6987862a2f86527c6312def8d8181ba8bfe35792fb0c7376248a154321d1"
+  },
+  "owned_game_files_verified": 1095,
+  "game_sha256": "7ed30301c26a0879cad31c9205befa62ddf5c191872856171d16bfa9fa9372ad",
+  "preparer_sha256": "83e19bd5abf52504ec798ef71832ab6991d1efdb93badadfe29c3bafa16ab0da",
+  "arch": "AMD64",
+  "gold_intro_sha256": "edf7268d8f0cc2e971dd2fc70640fa9a956f7912e2029cae86cd677e3d891c3e",
+  "catalogue_generation": "6c9ae659c44eafc8",
+  "compatibility_reference": "75e3a8e21a484d16"
+}
