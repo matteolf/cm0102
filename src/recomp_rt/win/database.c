@@ -159,10 +159,19 @@ RT_WRAP(00803f30, heading)
     uint32_t at = rt_arg(2);
     int start_screen = rd32(g_mem, cpu.esp) == SETUP_HEADING_RETURN;
     if (start_screen && !setup_legacy()) {
-        wr32(g_mem, cpu.esp + 4, rd16(g_mem, HEADING_RED));
-        wr32(g_mem, cpu.esp + 8, rd16(g_mem, TEXT_LIGHT));
+        if (!title) {
+            title = win_static_alloc(sizeof TITLE_GOLD);
+            win_put_str(title, TITLE_GOLD, sizeof TITLE_GOLD);
+        }
+        /* Use the same text widget and font as Gold Edition Options.
+         * Keep the original heading rectangle and its red background. */
+        uint32_t widget = call_this(BOX_TEXT, cpu.ecx, 11,
+            (uint32_t[]){100, 10, 790, 70, 0x30, rd16(g_mem, HEADING_RED),
+                         0xc, 4, 0xffff, title, 1});
+        if (!rt_unwinding) rt_ret_stdcall(widget, 3);
+        return;
     }
-    if (!setup_legacy() && (start_screen || (at && !strcmp(win_str(at), TITLE_ORIGINAL)))) {
+    if (at && !setup_legacy() && !strcmp(win_str(at), TITLE_ORIGINAL)) {
         if (!title) {
             title = win_static_alloc(sizeof TITLE_GOLD);
             win_put_str(title, TITLE_GOLD, sizeof TITLE_GOLD);

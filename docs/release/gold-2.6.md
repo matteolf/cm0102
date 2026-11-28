@@ -2,6 +2,8 @@
 
 [Scarica il pacchetto completo offline](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-offline.zip). Estrai tutto e avvia Setup.exe dalla cartella estratta. I file del gioco sono inclusi nello ZIP e il setup verifica lo SHA-256 prima di installare.
 
+[Aggiornamento intestazione iniziale](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-banner-installer.zip). Dopo avere installato la 2.6, estrai lo ZIP e avvia Setup.exe. Il titolo usa lo stesso carattere delle intestazioni delle opzioni.
+
 Puoi installare da zero oppure selezionare la cartella Gold già in uso.
 Il setup unisce il registro dei club, conserva un backup della precedente
 tabella delle carriere e dà priorità alle correzioni personali del catalogo.
