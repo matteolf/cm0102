@@ -7,15 +7,15 @@
   "relegation_places": 1,
   "participants": [
     {"name": "Ba"},
-    {"name": "Labasa", "gold_name": "Labassa"},
-    {"name": "Lautoka"},
-    {"name": "Nadi"},
-    {"name": "Nadroga"},
-    {"name": "Navua"},
-    {"name": "Rewa"},
-    {"name": "Suva"},
-    {"name": "Tailevu Naitasiri"},
-    {"name": "Tavua"}
+    {"name": "Labasa", "gold_name": "Labassa", "aliases": ["Labasa FC"]},
+    {"name": "Lautoka", "aliases": ["Lautoka FC"]},
+    {"name": "Nadi", "aliases": ["Nadi FA"]},
+    {"name": "Nadroga", "aliases": ["Nadroga FC"]},
+    {"name": "Navua", "aliases": ["Navua FC"]},
+    {"name": "Rewa", "aliases": ["Rewa FA"]},
+    {"name": "Suva", "aliases": ["Suva FA"]},
+    {"name": "Tailevu Naitasiri", "aliases": ["Tailevu Naitasiri FC"]},
+    {"name": "Tavua", "aliases": ["Tavua FC"]}
   ],
   "matchday_anchors": [
     "2023-02-25", "2023-03-04", "2023-03-11", "2023-04-02", "2023-04-15",

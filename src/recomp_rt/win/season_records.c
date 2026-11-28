@@ -12,6 +12,7 @@
 #include "start_date.h"
 #include "season_names.h"
 #include "season_records.h"
+#include "season_oceania.h"
 #include "season_rules.h"
 #include "seasons_db.h"
 #include "../host.h"
@@ -980,6 +981,7 @@ static int find_source(const char *name, char *folder, size_t room)
 
 
 #include "unaffiliated_clubs.inc"
+#include "oceania_records.inc"
 void o_0060ba80(void);
 /* Native key-club test, cdecl (old_id,new_id), returns 1 for retained keys.
  * Read 0x60ba80..0x60bb2b and the trim's key test. Preserve native key rewrites;
@@ -1008,12 +1010,16 @@ void season_records_before_load(const char *dir, int start_year)
         k=season_records_merge(dir,start_year,find_source,log,sizeof log);
         if(k<0){fprintf(stderr,"recomp: club records: %s; previous merge not used\n",log);k=0;}
     }
-    if(extra_clubs_available()){
+    if(extra_clubs_available() || season_code_on()){
         if(!merged_ok){
             char folder[1300];if(dir&&*dir)snprintf(folder,sizeof folder,"%s",dir);else snprintf(folder,sizeof folder,"%s/Data",win_game_dir);
             if(!db_read(&merged,folder,log,sizeof log))rt_fatal("historical clubs: %s",log);
         }
         k+=extra_clubs_add(&merged);
+        if (season_code_on()) {
+            int added = oceania_records_add(&merged, (unsigned)start_year);
+            if (added >= 0) k += added;
+        }
         for(int i=0;i<MAX_FILES;i++){free(out_data[i]);out_data[i]=NULL;out_size[i]=0;}
         free(out_index);out_index=NULL;
         if(!rebuild(&merged,log,sizeof log))rt_fatal("historical clubs rebuild: %s",log);

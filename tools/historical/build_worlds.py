@@ -39,7 +39,7 @@ class DB:
   for name,entries in groups.items():
    data=bytearray()
    for a,t in sorted(entries):
-    fmt=1 if t==6 else self.entries[t][1]
+    fmt=1 if t==6 and self.tables[t] and len(self.tables[t][0])==157 else self.entries[t][1]
     struct.pack_into('<iii',self.index,a+55,len(self.tables[t]),len(data),fmt)
     data.extend(b''.join(self.tables[t]))
    files[name]=bytes(data)

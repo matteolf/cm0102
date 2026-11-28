@@ -41,21 +41,26 @@ static int depth;                   /* add_injury calls in progress */
 uint32_t rt_injury_staff_population(void)
 {
     uint32_t n=rd32(g_mem,0xae2364u),base=rd32(g_mem,STAFF_TABLE),omitted=0,future=0,players=0,clubless=0;
-    if(!season_game_changes()||!base||n>2000000u)return n;
+    if(!base||n>2000000u)return n;
+    if(!season_game_changes()){
+        for(uint32_t i=0;i<n;i++)
+            if(rd32(g_mem,base+i*STAFF_SIZE+0x61))return n;
+        return 0;
+    }
     for(uint32_t i=0;i<n;i++){
         uint32_t s=base+i*STAFF_SIZE;
         if(rt_historical_slot_unused(s)){omitted++;continue;}
         if(!player_is_visible(s)){future++;continue;}
-        if(g_mem[s+0x5f]==2&&rd32(g_mem,s+0x61)){players++;if(!rd32(g_mem,s+0x39))clubless++;}
+        if(rd32(g_mem,s+0x61)){players++;if(!rd32(g_mem,s+0x39))clubless++;}
     }
     uint32_t active=n-omitted-future;
     static uint32_t last_n,last_active;
     if(last_n!=n||last_active!=active){
         fprintf(stderr,"recomp: injury daily population: staff=%u reserved=%u future_players=%u eligible=%u trials=%u (previous=%u) visible_players=%u free_agents=%u\n",
-                n,omitted,future,active,active/150u<10?10:active/150u,n/150u<10?10:n/150u,players,clubless);
+                n,omitted,future,active,players?(active/150u<10?10:active/150u):0,n/150u<10?10:n/150u,players,clubless);
         last_n=n;last_active=active;
     }
-    return active;
+    return players ? active : 0;
 }
 
 void o_0062cf70(void);

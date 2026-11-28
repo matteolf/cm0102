@@ -13,11 +13,19 @@ from callsites import SITES
 from crashguards import GUARDS
 from widescreen import INSNS, PATCHES, TRUE_WIDTH
 
-# Injury::daily_update: only the population for its trial budget changes.
+# Injury::daily_update: an empty player pool has no valid draw.
 INSNS[0x62b873] = ('imul dword ptr [0xae2364]',
-    'q0 = (uint64_t)((int64_t)(int32_t)eax * (int64_t)(int32_t)rt_injury_staff_population()); '
+    't0 = rt_injury_staff_population(); if (t0 == 0) goto L_62bca7; '
+    'q0 = (uint64_t)((int64_t)(int32_t)eax * (int64_t)(int32_t)t0); '
     'eax = (uint32_t)q0; edx = (uint32_t)(q0 >> 32); '
     'SETF(K_RES | SZ4, 0, 0, eax, ((int64_t)q0 != (int64_t)(int32_t)q0) ? 3u : 0u);')
+
+# The archive omits empty tables. If an indexed competition-history or
+# player table has zero records, continue when its member is absent.
+for address in (0x52bde8, 0x52bea8, 0x52c4a8):
+    INSNS[address] = ('je 0x52880d',
+        'if (cc_e(F)) { if (R32(esp + 0x7ecu) && R32(esi + 0x37u) == 0) goto L_52c649; '
+        'goto L_52880d; }')
 
 # The original AI's final random loan-attempt gate; all subsequent checks stay native.
 INSNS[0x84ab50] = ('jle 0x84ab99',

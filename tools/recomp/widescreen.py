@@ -289,6 +289,15 @@ assert not set(SCOUT_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(SCOUT_INSNS)
 
 
+# Select Leagues Next: with an explicit date, take the existing direct
+# creation branch after native validation and league preference storage.
+INSNS[0x81E6DB] = (
+    "cmp eax, 1",
+    "{ extern int rt_start_date_is_manual(void); "
+    "t0 = rt_start_date_is_manual() ? 1u : eax; "
+    "t1 = 1u; SETF(K_SUB | SZ4, t0, t1, t0 - t1, 0); }",
+)
+
 # create_game: after the original picker AND four-week subtraction/copy, before
 # staff initialization and original run-up. Keep the following staff-count load.
 INSNS[0x82849A] = (

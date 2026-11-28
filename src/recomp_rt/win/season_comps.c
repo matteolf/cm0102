@@ -1,4 +1,5 @@
 #include "season_domestic.h"
+#include "season_oceania.h"
 #include "historical_intake.h"
 #include "starting_players.h"
 /* New competitions (0.6.0; season_comps.h, design docs/research/2026-10-18-new-comps.md). */
@@ -261,6 +262,8 @@ const char *season_comps_file(uint32_t obj)
     uint32_t rec = rd32(g_mem, obj + 4);
     if (rec < 0x10000u || rec >= 0xfff00000u) return NULL;
     const char *n = season_change_data_name(rec);
+    const char *oceanian_file = season_oceania_file(n);
+    if (oceanian_file) return oceanian_file;
     for (int i = 0; n && i < season_comp_def_count; i++) {
         const SeasonCompDef *d = def_at(i);
         if (d && d->record && !strcmp(d->record, n)) return d->file;

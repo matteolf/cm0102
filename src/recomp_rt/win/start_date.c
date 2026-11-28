@@ -66,6 +66,12 @@ void start_date_text(int season,char *text,size_t room)
     if(start_date_read(season,&d))snprintf(text,room,"Start: %02d/%02d/%04d",d.day,d.month,d.year);
     else snprintf(text,room,"Start: automatic (league)");
 }
+int rt_start_date_is_manual(void)
+{
+    StartDate date;
+    return season_code_on() && !season_game_on() && start_date_read(season_start_year(), &date);
+}
+
 void o_00830520(void);
 RT_WRAP(00830520, selected_new_game_date)
 {

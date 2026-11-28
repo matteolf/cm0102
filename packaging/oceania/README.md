@@ -1,39 +1,37 @@
-# Oceania — dati per la selezione delle leghe
+# Campionati oceaniani per Gold Edition 2.6
 
-La prima ricognizione confronta gli undici membri OFC con il database Gold
-2.6. Sono tutti presenti come nazioni. Kiribati e Tuvalu sono associati
-OFC e restano separati dai membri effettivi. L’installer integra il registro
-`clubs.tsv` con quello dei club Gold. I file JSON documentano i partecipanti
-e i formati delle competizioni.
+L'aggiornamento aggiunge 18 prime divisioni, disponibili dalla schermata
+**Seleziona campionati** con qualsiasi data iniziale supportata, dal 1900
+al 2026. L'Australia continua a usare la propria lega nativa. Il database
+della data scelta viene integrato in memoria prima del caricamento dei
+campionati. La preparazione usa i club già presenti quando possibile e crea
+i record mancanti.
 
-- La fase nazionale maschile 2026 della Nuova Zelanda ha undici partecipanti.
-  Cinque corrispondono a club della base Gold. Il registro di lavoro
-  contiene i quattro club indipendenti mancanti. Le due riserve devono
-  essere collegate ai club principali prima di creare i record di gioco.
-- Le regole pubblicate per il 2027 prevedono dodici squadre, andata e
-  ritorno e una fase finale. Le quote regionali, le riserve ammesse e
-  il posto del playoff sono in formato leggibile dallo sviluppo.
-- L'edizione 2026 della OFC Men’s Champions League e la fase di qualificazione
-  documentano una rappresentante per tutte le undici federazioni. L'audit
-  confronta questi club con Gold a parità di nazione e mostra le corrispondenze
-  e i club aggiunti al registro.
-- La OFC Pro League è una competizione sovranazionale. Le leghe
-  nazionali e i collegamenti verso le coppe richiedono regole proprie.
+Le leghe sono divisioni singole. Il formato generico usa andata e ritorno
+con turni settimanali. Cook, Fiji, Salomone e Tuvalu usano le date di
+riferimento delle edizioni documentate. Per gli altri anni il calendario
+è una ricostruzione di gioco. Le fasi regionali, gli spareggi, le
+retrocessioni e i collegamenti alle coppe OFC richiedono regole dedicate.
 
-Controllo del database di partenza:
+| Federazione o territorio | Base dei partecipanti |
+| --- | --- |
+| Samoa Americane | [FFAS 2023](https://www.rsssf.org/tablesa/amsamoa2023.html) |
+| Isole Cook | [Round Cup 2023](https://www.rsssf.org/tablesc/cook2023.html) |
+| Fiji | [Premier League 2023](https://www.rsssf.org/tablesf/fiji2023.html) |
+| Kiribati | [KIFF Pro League, 2026](https://www.kiri.football/competitions/kiff-pro-league), club delle due sezioni |
+| Nuova Caledonia | [Super Ligue 2023](https://www.rsssf.org/tablesn/newcal2023.html) |
+| Nuova Zelanda | [National League Championship 2023](https://www.nzfootball.co.nz/newsarticle/132809) |
+| Papua Nuova Guinea | [Premier Soccer League 2023](https://www.rsssf.org/tablesp/png2023.html) |
+| Samoa | [Upolu Premier League 2023](https://www.rsssf.org/tabless/samoa2024.html) |
+| Isole Salomone | [Telekom S-League 2023](https://www.rsssf.org/tabless/solom2023a.html) |
+| Tahiti | [Ligue 1 2023/24](https://www.rsssf.org/tablest/tahiti2024.html) |
+| Tonga | [Major League 2023](https://www.rsssf.org/tablest/tonga2023.html) |
+| Tuvalu | [A-Division 2021](https://www.rsssf.org/tablest/tuvalu2021.html) e [2023](https://www.rsssf.org/tablest/tuvalu2023.html) |
+| Vanuatu | [Port Vila Premier League 2023](https://www.rsssf.org/tablesv/vanuatu2023.html) |
+| Stati Federati di Micronesia | [Club documentati a Pohnpei](https://rsssf.org/tablesm/micropalm.html) in lega nazionale generica |
+| Palau | [Vincitori documentati della Palau Soccer League](https://rsssf.org/tablesp/palauchamp.html) |
+| Isole Marshall, Nauru e Niue | Leghe generiche con club di gioco denominati da località |
 
-```sh
-python tools/historical/audit_oceania.py /percorso/Gold/game/Data
-```
-
-Il selettore nativo usa 35 voci: 27 nazioni e otto voci per le altre
-competizioni. Il motore ricompilato ha spazio per tredici voci aggiuntive.
-Per attivare la Nuova Zelanda occorre collegare la nuova voce alla creazione
-e al salvataggio dei campionati. La prova di rilascio deve selezionare
-insieme Nuova Zelanda e una lega esistente, avanzare fino alla stagione
-successiva e ricaricare la carriera.
-
-[Associazioni OFC](https://www.oceaniafootball.com/member-associations/) ·
-[Formato neozelandese 2026](https://www.nzfootball.co.nz/newsarticle/170010?newsfeedId=1275538) ·
-[Formato neozelandese 2027](https://www.nzfootball.co.nz/newsarticle/168426?newsfeedId=569425) ·
-[OFC Pro League](https://www.oceaniafootball.com/ofc-pro-league/)
+L'elenco di gioco comprende gli [undici membri OFC](https://www.oceaniafootball.com/member-associations/),
+Kiribati e Tuvalu e le altre cinque federazioni o territori della tabella.
+L'Australia si trova nel continente assegnato dal gioco per la data scelta.

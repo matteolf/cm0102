@@ -12,9 +12,9 @@ enum {
     SEASON_LEAGUE_ENTRY_COUNT = 35,
     /* Match the nation import scan (staff_reserve.c), plus the eight native
      * world and continental rows. The native order and fixture indexes
-     * still need widening before more than 48 can run at once. */
+     * still have a tested active limit below the reserved storage. */
     SEASON_LEAGUE_ENTRY_CAPACITY = 1024 + 8,
-    SEASON_LEAGUE_ACTIVE_CAPACITY = 48
+    SEASON_LEAGUE_ACTIVE_CAPACITY = 53
 };
 
 _Static_assert(SEASON_LEAGUE_ENTRY_BASE + SEASON_LEAGUE_ENTRY_CAPACITY *

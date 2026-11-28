@@ -78,6 +78,28 @@ static void set_count(uint32_t count)
     wr32(g_mem, NATION_HISTORY_PTR, base + (count - nations) * HISTORY_SIZE);     /* as 0x527fa2..0x527fb2 */
 }
 
+void o_00539ae0(void);
+
+/* The native filter keeps the matching rows in a shared club/nation block.
+ * Update the size of the nation tail before it resizes and splits that block. */
+RT_WRAP(00539ae0, prune_competition_history)
+{
+    uint32_t base = rd32(g_mem, HISTORY_PTR);
+    uint32_t count = rd32(g_mem, HISTORY_COUNT);
+    uint32_t nations = rd32(g_mem, NATION_HISTORY_COUNT);
+    if (base && nations <= count) {
+        uint32_t kept = 0;
+        for (uint32_t i = count - nations; i < count; i++) {
+            uint32_t comp = rd32(g_mem, base + i * HISTORY_SIZE + 4);
+            if (!comp) continue;
+            uint32_t nation = rd32(g_mem, comp + 0x5du);
+            if (!nation || g_mem[nation + 0x11cu]) kept++;
+        }
+        wr32(g_mem, NATION_HISTORY_COUNT, kept);
+    }
+    o_00539ae0();
+}
+
 void season_history_undo(void)
 {
     if (!filled) return;

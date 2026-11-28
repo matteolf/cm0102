@@ -4,12 +4,12 @@
   "season": 2023,
   "meetings": 3,
   "participants": [
-    {"name": "Avatiu FC", "gold_name": "Avatiu"},
+    {"name": "Avatiu FC", "gold_name": "Avatiu", "aliases": ["Avatiu Rarotonga"]},
     {"name": "Matavera-Ngatangiia FC", "gold_name": "Matavera"},
     {"name": "Nikao Sokattak FC", "gold_name": "Nikao"},
     {"name": "Puaikura FC", "gold_name": "Arorangi"},
     {"name": "Titikaveka FC", "gold_name": "Titikaveka"},
-    {"name": "Tupapa Maraerenga FC", "gold_name": "Tupapa FC"}
+    {"name": "Tupapa Maraerenga FC", "gold_name": "Tupapa FC", "aliases": ["Tupapa Maraerenga"]}
   ],
   "matchday_anchors": [
     "2023-08-11", "2023-08-18", "2023-08-22", "2023-09-02", "2023-09-08",

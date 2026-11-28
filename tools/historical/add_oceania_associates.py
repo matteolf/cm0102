@@ -42,9 +42,8 @@ def remap_national_club_ids(db, remap):
     }
     for table, fields in offsets.items():
         for row in db.tables.get(table, ()):
-            if table == 6 and len(row) != 157:
-                raise ValueError("This database uses an unsupported staff layout")
-            for field in fields:
+            club_fields = fields[:2] if table == 6 and len(row) == 110 else fields
+            for field in club_fields:
                 old = i32(row, field)
                 if old in remap:
                     put(row, field, remap[old])
@@ -149,10 +148,11 @@ def assign_catalog_division(db, filename, short_name):
     participants = []
     for item in catalog["participants"]:
         canonical = item["name"]
-        alias = item.get("gold_name", canonical)
-        if canonical != alias and canonical in clubs and alias in clubs:
-            raise ValueError(f"Two Gold records for {canonical}")
-        row = clubs.get(canonical, clubs.get(alias))
+        aliases = {canonical, item.get("gold_name", canonical), *item.get("aliases", ())}
+        matches = [clubs[name] for name in aliases if name in clubs]
+        if len(matches) > 1:
+            raise ValueError(f"Multiple database records for {canonical}")
+        row = matches[0] if matches else None
         if row is None:
             domestic, sides = db.tables[0], db.tables[1]
             new_id = len(domestic)
@@ -205,6 +205,7 @@ def main():
                         help="assign the documented Tuvalu A-Division roster for this edition")
     parser.add_argument("--cook-2023", action="store_true", help="assign the documented 2023 Cook Islands Round Cup")
     parser.add_argument("--fiji-2023", action="store_true", help="assign the documented 2023 Fiji Premier League")
+    parser.add_argument("--solomon-2023", action="store_true", help="assign the documented 2023 Telekom S-League")
     args = parser.parse_args()
     if args.destination.exists():
         parser.error("destination must be a new directory")
@@ -216,6 +217,8 @@ def main():
         assign_catalog_division(db, "cook-islands-2023.json", "Round Cup")
     if args.fiji_2023:
         assign_catalog_division(db, "fiji-2023.json", "Premier League")
+    if args.solomon_2023:
+        assign_catalog_division(db, "solomon-islands-2023.json", "Telekom S-League")
     files = db.output()
     args.destination.mkdir(parents=True)
     for name, data in files.items():

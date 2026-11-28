@@ -174,7 +174,7 @@ RT_WRAP(0066b130, domestic_round_table)
     wr16(g_mem, count, table ? (uint16_t)days : 0);
     wr16(g_mem, stage, 0);
     if (league) wr32(g_mem, league, 1);
-    rt_ret_stdcall(table, 16);
+    rt_ret_stdcall(table, 4);
 }
 
 enum {

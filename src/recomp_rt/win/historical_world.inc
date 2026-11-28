@@ -63,12 +63,16 @@ static int historical_world_overlay(const char *dir,int year)
  }
  for(int j=0;j<count(&merged,T_NON_PLAYER);j++)for(int o=35;o<67;o+=4){uint8_t *r=row(&merged,T_NON_PLAYER,j);int id=gets32(r+o);if(id>=0&&((unsigned)id>=n||inactive[id]==1))put32(r+o,UINT32_MAX);}
  touch(&merged,T_NON_PLAYER);free(inactive);free(ends);
+ if (season_code_on()) {
+  int added = oceania_records_add(&merged, (unsigned)year);
+  if (added >= 0) loaded_records += added;
+ }
  if(!rebuild(&merged,log,sizeof log))rt_fatal("historical world rebuild: %s",log);
  merged_ok=1;
  for(int i=0;;i++){
   const char *name;const uint8_t *data;size_t size;if(!season_records_merged(i,&name,&data,&size))break;if(!data)continue;
   char path[1300];snprintf(path,sizeof path,"%s/%s",dir,name);win_memory_file(path,data,size);
  }
- fprintf(stderr,"recomp: historical world %d: %u source people, %u outside age/career window (%u documented retirements); Gold competitions unchanged\n",year,n,hidden,retired);
+ fprintf(stderr,"recomp: historical world %d: %u source people, %u outside age/career window (%u documented retirements)\n",year,n,hidden,retired);
  return 1;
 }

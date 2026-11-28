@@ -49,14 +49,15 @@ int main(void)
         g_mem[nation(i) + 0x11c] = 2;
     }
     f_00669140();
-    assert(g_mem[0xb64738] == 48);
-    assert(g_mem[season_league_entry_address(47) + 20] == 47);
+    const unsigned last_index = SEASON_LEAGUE_ACTIVE_CAPACITY - 1;
+    assert(g_mem[0xb64738] == SEASON_LEAGUE_ACTIVE_CAPACITY);
+    assert(g_mem[season_league_entry_address(last_index) + 20] == last_index);
 
     f_00669180();
-    assert(created == 48);
-    assert(last_created == season_league_entry_address(47));
+    assert(created == SEASON_LEAGUE_ACTIVE_CAPACITY);
+    assert(last_created == season_league_entry_address(last_index));
 
-    uint32_t last = season_league_entry_address(47);
+    uint32_t last = season_league_entry_address(last_index);
     wr32(g_mem, last + 0xc, 1);
     wr32(g_mem, last + 0x10, 0x27000u);
     wr32(g_mem, 0x27000u, 0x28000u);
@@ -65,15 +66,15 @@ int main(void)
     f_006692f0();
     assert(saved == 1);
 
-    wr32(g_mem, cpu.esp + 4, nation(47));
+    wr32(g_mem, cpu.esp + 4, nation(last_index));
     f_00669340();
-    assert((cpu.eax & 255) == 47);
+    assert((cpu.eax & 255) == last_index);
 
     wr32(g_mem, last + 8, 0);
     f_00669140();
-    assert(g_mem[0xb64738] == 47);
+    assert(g_mem[0xb64738] == last_index);
     free(g_mem);
-    puts("Native league test passed: creation callbacks, save callback, lookup, and fixture types through slot 48");
+    puts("Native league test passed: creation callbacks, save callback, lookup, and fixture types through the expanded limit");
 }
 void f_00944cff(void) { abort(); }
 void f_0090d130(void) { abort(); }
