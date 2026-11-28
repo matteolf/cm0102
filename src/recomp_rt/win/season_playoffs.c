@@ -631,10 +631,10 @@ void season_playoffs_rules(uint32_t obj)
  * while a lower division is not complete, so the chain stays one season behind (the doc's test). A play-off of 12
  * days cannot normally take 60 days. */
 
-static int16_t held_day[SEASON_LEAGUE_ENTRY_CAPACITY];
-static int held[SEASON_LEAGUE_ENTRY_CAPACITY];
-static int logged[SEASON_LEAGUE_ENTRY_CAPACITY];         /* the day of the last log line of an entry, +1 */
-static int held_net[SEASON_LEAGUE_ENTRY_CAPACITY];       /* 1 while an entry waits through the net (entry_unfinished) */
+static int16_t held_day[SEASON_LEAGUE_ACTIVE_CAPACITY];
+static int held[SEASON_LEAGUE_ACTIVE_CAPACITY];
+static int logged[SEASON_LEAGUE_ACTIVE_CAPACITY];         /* the day of the last log line of an entry, +1 */
+static int held_net[SEASON_LEAGUE_ACTIVE_CAPACITY];       /* 1 while an entry waits through the net (entry_unfinished) */
 
 /* The marked leagues of an entry with a built stage and a year before the game year. 0: none; 1: all their
  * stages are complete; 2: one is not (*file gets its file). */

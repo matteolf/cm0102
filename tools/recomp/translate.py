@@ -78,8 +78,7 @@ def h(v):
 
 
 def league_address(value, immediate=False):
-    # Reserve room for the current 35 entries and 13 future entries. Keep
-    # native loop counts unchanged until every added row has a league builder.
+    # Native table references use the runtime reservation for league entries.
     # The byte just after the original table is used by the fixture scheduler.
     if 0xb63d60 <= value < 0xb64738 or (immediate and value == 0xb64738):
         return 0x60000080 + value - 0xb63d60

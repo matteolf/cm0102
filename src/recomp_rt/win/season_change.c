@@ -818,7 +818,7 @@ static uint64_t competition_clock[32];
 static uint32_t timed_competition[32];
 static int in_pass;                     /* 1 while a pass with hooks runs */
 static int pass_season;                 /* S of that pass */
-static int due[SEASON_LEAGUE_ENTRY_CAPACITY];            /* the entries on their update day in that pass */
+static int due[SEASON_LEAGUE_ACTIVE_CAPACITY];            /* the entries on their update day in that pass */
 static uint32_t started[MAX_COMPS];     /* the competitions whose start_new_season ran in that pass */
 static int started_count;
 static int stack[32], depth;            /* the entry of each start_new_season that runs, inner last */

@@ -1,4 +1,6 @@
 """Checked 3.9.68 limits for the expanded domestic league table."""
+import re
+
 INSNS = {}
 
 
@@ -35,7 +37,7 @@ for address, register, offset in (
 for address, register in ((0x66A2AD, "esi"), (0x66A2DB, "ebx")):
     INSNS[address] = (f"mov {register}, 0x23", f"{register} = rt_league_entry_count();")
 
-INSNS[0x6671EA] = ("mov ecx, 0x276", "ecx = (rt_league_entry_capacity() * 0x48u) / 4u;")
+INSNS[0x6671EA] = ("mov ecx, 0x276", "ecx = rt_league_table_dwords();")
 
 # qsort takes the active count. The start-season screen instead constructs
 # and destroys all reserved temporary rows, including on the SEH unwind path.
@@ -52,3 +54,10 @@ INSNS[0x81EAE3] = ("mov ecx, dword ptr [esp + 0x1d08]", f"ecx = R32(esp + 0x1d08
 INSNS[0x81EAF1] = ("add esp, 0x1d14", f"t0 = esp; t1 = 0x1d14u + {extra}; "
                   "t2 = t0 + t1; SETF(K_ADD | SZ4, t0, t1, t2, 0); esp = t2;")
 INSNS[0x96130C] = ("lea eax, [ebp - 0x1d08]", f"eax = ebp - 0x1d08u - {extra};")
+
+
+# Only translated shards that use these helpers need their declarations.
+for address, (original, code) in INSNS.items():
+    functions = dict.fromkeys(re.findall(r"\b(rt_league_\w+)\(\)", code))
+    declarations = " ".join(f"extern uint32_t {name}(void);" for name in functions)
+    INSNS[address] = (original, f"{{ {declarations} {code} }}")

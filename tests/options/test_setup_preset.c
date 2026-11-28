@@ -47,6 +47,17 @@ int main(void)
   * country IDs. Select Leagues Next must save and continue without a modal. */
  unsetenv("RECOMP_SCRIPT");game_on=0;wr32(g_mem,0xae2d04u,1);cpu.esp=0x1000;wr32(g_mem,0x1004,UINT32_MAX);wr16(g_mem,0xdd6bdeu,0xfffd);
  int old_starts=starts;f_0081dc30();assert(prompts==0&&starts==old_starts+1);
+ /* Additional rows round-trip on v3. The old layout rejects their preset. */
+ uint32_t extra=season_league_entry_address(SEASON_LEAGUE_ENTRY_COUNT),nation=0x26000;
+ wr32(g_mem,extra,nation);wr32(g_mem,extra+8,0x500000);wr32(g_mem,nation,42);
+ strcpy((char *)g_mem+nation+4,"New Zealand");
+ g_mem[nation+0x11c]=2;wr32(g_mem,0xae2d08,nation);
+ f_0081dc30();assert(!strncmp(saved,"3:",2));
+ g_mem[nation+0x11c]=0;enter();
+ assert(g_mem[nation+0x11c]==2 && rd32(g_mem,0xae2d08)==nation);
+ wr32(g_mem,extra+8,0);enter();
+ assert(rd32(g_mem,0xae2d08)==nation && g_mem[0x9b5981]);
+ strcpy(saved,good);enter();assert(rd32(g_mem,0xae2d08)==0x20000);
  free(g_mem);puts("PASS saved league setup: exact layout, season/database guards, counters, user edits, corrupt data and live-game isolation");
 }
 

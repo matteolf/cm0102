@@ -4,7 +4,7 @@
 uint32_t rt_league_entry_count(void)
 {
     uint32_t count = SEASON_LEAGUE_ENTRY_COUNT;
-    while (count < SEASON_LEAGUE_ENTRY_CAPACITY) {
+    while (count < SEASON_LEAGUE_ACTIVE_CAPACITY) {
         uint32_t entry = season_league_entry_address(count);
         if (!rd32(g_mem, entry) || !rd32(g_mem, entry + 8))
             break;
@@ -15,7 +15,12 @@ uint32_t rt_league_entry_count(void)
 
 uint32_t rt_league_entry_capacity(void)
 {
-    return SEASON_LEAGUE_ENTRY_CAPACITY;
+    return SEASON_LEAGUE_ACTIVE_CAPACITY;
+}
+
+uint32_t rt_league_table_dwords(void)
+{
+    return SEASON_LEAGUE_ENTRY_CAPACITY * SEASON_LEAGUE_ENTRY_SIZE / sizeof(uint32_t);
 }
 
 uint32_t rt_league_entries_end(void)
@@ -25,5 +30,5 @@ uint32_t rt_league_entries_end(void)
 
 uint32_t rt_league_start_season_frame_extra(void)
 {
-    return (SEASON_LEAGUE_ENTRY_CAPACITY - SEASON_LEAGUE_ENTRY_COUNT) * 0xd4u;
+    return (SEASON_LEAGUE_ACTIVE_CAPACITY - SEASON_LEAGUE_ENTRY_COUNT) * 0xd4u;
 }
