@@ -17,4 +17,14 @@ size_t season_domestic_clubs(uint32_t competition, uint32_t nation,
 uint32_t season_domestic_schedule(unsigned year, unsigned clubs, unsigned meetings,
                                   const SeasonLeagueDay *dates, size_t date_count, int weekday);
 
+/* The registration lives for the loaded database. Supply the same calendar
+ * provider on a fresh creation and when reconstructing the object on load. */
+typedef size_t (*SeasonDomesticDates)(unsigned year, SeasonLeagueDay *dates, size_t capacity);
+uint32_t season_domestic_make(uint32_t record, uint32_t nation, unsigned year,
+                              unsigned meetings, int weekday, SeasonDomesticDates calendar);
+void season_domestic_reset(void);
+
+unsigned rt_domestic_club_count(uint32_t league);
+unsigned rt_domestic_meetings(uint32_t league);
+
 #endif
