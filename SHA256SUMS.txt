@@ -1,5 +1,4 @@
-dbc48d5b57437b87335c2d65adee9ce313cb8de506408006ac540031ad6ba31b  Setup.exe
-dbc48d5b57437b87335c2d65adee9ce313cb8de506408006ac540031ad6ba31b  downloads/Gold-Edition-2.6.0-x64-Setup.exe
+cd92f4e6983288bd205e4ceb2a7e953f0c6bdebb1fdffb1a795a4204a1672f2c  Setup.exe
 1aa02bd62afaf957a6d8400762abe24502e78b2df60a3f2ab4f1246b8f3c81f8  installer-data/Gold-Edition-2.6.0.001
 742c1af6943d74403a3deaaab023da56ec30b3e7158a24aa87b435608c45b7e4  installer-data/Gold-Edition-2.6.0.002
 c26dfee7cc21d61fd9474884424d6f9f52fbde371ccd846b279554fc336ad25e  installer-data/Gold-Edition-2.6.0.003

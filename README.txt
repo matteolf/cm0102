@@ -1,9 +1,8 @@
-CM 01/02 Gold Edition 2.6 - setup completo Windows x64
+CM 01/02 Gold Edition 2.6 — installazione completa offline per Windows x64
 
-Estrai tutto lo ZIP e avvia Setup.exe dalla cartella estratta.
-In quella cartella Setup.exe usa i file locali installer-data.
-L'EXE disponibile separatamente scarica gli stessi file e controlla lo SHA-256.
+Estrai tutto lo ZIP, incluse le sottocartelle. Avvia Setup.exe.
+Il setup ricompone e verifica il programma di installazione dai file locali
+in installer-data. Durante l'installazione non usa Internet.
 
-Puoi scegliere la cartella Gold esistente o installare in una nuova cartella.
-Chiudi gioco e preparatore prima di aggiornare. I dati di carriera si vedono
-creando una nuova partita.
+Puoi scegliere la cartella della versione precedente o installare
+in una nuova cartella. Chiudi il gioco e il preparatore prima di procedere.
