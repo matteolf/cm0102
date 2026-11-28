@@ -1,0 +1,2520 @@
+[
+  {
+    "name": "Roberto Caleffi",
+    "club": "Modena",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Tommaso Vischi",
+    "club": "Monza",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Sounkalo Berthé",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Lorenzo Damonte",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Samuele De Sario",
+    "club": "Sampdoria",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Alessandro Foroni",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Raphael Libero Mazzotta",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Ismaele Abdoulaye Fortes Okoumassoun",
+    "club": "Lecce",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Alberto Samà",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Emanuele Pio Troiano",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Lorenzo Bernamonte",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Noham Blandina",
+    "club": "Club Brugge",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Filippo Castagnoli",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Mattia Guaglianone",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Francesco Olivieri",
+    "club": "Empoli",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Abdou Samath Seye",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Gabriele Borsa",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Federico Croci",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Maximilian Donner",
+    "club": "Borussia Mönchengladbach",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Lorenzo Matera",
+    "club": "Sassuolo",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Pietro Salvai",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Roberto Scaglione",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-01-16",
+    "source": "https://www.figc.it/it/nazionali/news/il-21-e-il-23-gennaio-doppio-test-amichevole-contro-la-slovenia-le-scelte-del-tecnico-enrico-battisti-qajfd2ee"
+  },
+  {
+    "name": "Matias Bettinelli",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Tommaso Vischi",
+    "club": "Monza",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Sounkalo Berthé",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Lorenzo Damonte",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Samuele De Sario",
+    "club": "Sampdoria",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Alessandro Foroni",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Alessandro Ghiotto",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Raphael Libero Mazzotta",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Alberto Samà",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Emanuele Pio Troiano",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Lorenzo Bernamonte",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Filippo Castagnoli",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Badr El Hafid",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Mattia Guaglianone",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Francesco Olivieri",
+    "club": "Empoli",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Paolo Schiffini",
+    "club": "Cagliari",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Federico Croci",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Maximilian Donner",
+    "club": "Borussia Mönchengladbach",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Ilyas Fatih",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Giuseppe Pipitò",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Pietro Salvai",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Roberto Scaglione",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-06",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-polonia-l11-e-il-13-febbraio-a-roma-i-convocati-del-tecnico-enrico-battisti-j6jk3p8u"
+  },
+  {
+    "name": "Matias Bettinelli",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Tommaso Vischi",
+    "club": "Monza",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Sounkalo Berthé",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Lorenzo Damonte",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Samuele De Sario",
+    "club": "Sampdoria",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Alessandro Foroni",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Obama Frassineti",
+    "club": "Bologna",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Giovanni Guglielmone",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Alberto Samà",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Emanuele Pio Troiano",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Lorenzo Bernamonte",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Noham Blandina",
+    "club": "Club Brugge",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Badr El Hafid",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Mattia Guaglianone",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Francesco Olivieri",
+    "club": "Empoli",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Abdou Samath Seye",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Federico Croci",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Maximilian Donner",
+    "club": "Borussia Mönchengladbach",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Ilyas Fatih",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Giuseppe Pipitò",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Pietro Salvai",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Roberto Scaglione",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-02-27",
+    "source": "https://www.figc.it/it/nazionali/news/il-4-e-il-6-marzo-doppio-test-amichevole-contro-la-spagna-a-las-rozas-le-scelte-del-tecnico-enrico-battisti-yvbafzx4"
+  },
+  {
+    "name": "Emmanuel Arias",
+    "club": "Nashville SC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Connor Dale",
+    "club": "Inter Miami CF",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Jason Nemo",
+    "club": "Chicago Fire FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "GK",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Jeremiah Alexander-Munoz",
+    "club": "Charlotte FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Jackson Bowman",
+    "club": "Houston Dynamo FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Oluwaseyitan Fakiyesi",
+    "club": "Atlanta United FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Christian Guillen Lopez",
+    "club": "FC Dallas",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Orion Jolliff",
+    "club": "San Jose Earthquakes",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Justus Jones",
+    "club": "FC Dallas",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Owen Jorgensen",
+    "club": "St. Louis City SC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Finn McCraney",
+    "club": "Chicago Fire FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "DC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Vinny Garcia",
+    "club": "LA Galaxy",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Christopher Morales",
+    "club": "Chicago Fire FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Eddie Niles",
+    "club": "St. Louis City SC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Dylan Reyes",
+    "club": "Houston Dynamo FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Ali Sakr",
+    "club": "FC Cincinnati",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Noe Santillan",
+    "club": "Atlanta United FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Niccolo Vafiades",
+    "club": "New York City FC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "MC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Jamil Danjaji",
+    "club": "Columbus Crew",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Alexander Hernandez",
+    "club": "Colorado Rapids",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Liam Stribling",
+    "club": "Nashville SC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Blake Wilson",
+    "club": "St. Louis City SC",
+    "nation": "United States",
+    "birthYear": 2010,
+    "roles": "SC",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Matteo Bondone",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Francesco Ghezzi",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Giulio Cacucciolo",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Niccolò Chieffallo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Christian D'Aiello",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Mirko Danza",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Alessandro Gennaro Esposito",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Alessandro Guidotti",
+    "club": "Cesena",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Domenico Lanatà",
+    "club": "Stoccarda",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Fabrizio Pasotti",
+    "club": "Cremonese",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Maxim Broux",
+    "club": "Genk",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Mattia Gallo",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Alessandro Grigioni",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Christian Vigil Hidalgo",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Samuel Prendi",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Davide Tilli",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Gian Maria Boga",
+    "club": "Cesena",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Francesco Buondonno",
+    "club": "Napoli",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Riccardo Martellini",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Luca Muzzi Moraes",
+    "club": "Benfica",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Leonardo Rossini",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Lorenzo Vitali",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-01-15",
+    "source": "https://www.figc.it/it/nazionali/news/il-20-e-il-22-gennaio-doppio-test-match-contro-la-slovenia-i-convocati-di-enrico-battisti-ql8dzxy2"
+  },
+  {
+    "name": "Matteo Bondone",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Lorenzo Minicucci",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Lorenzo Allara",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Giulio Cacucciolo",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Niccolò Chieffallo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Mirko Danza",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Saverio Angelo Mesecorto",
+    "club": "Sassuolo",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Rubens Nebatumbu",
+    "club": "Leicester",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Bruno Savarese",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Adrien Tato",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Sean Luis Ebagua",
+    "club": "Venezia",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Mattia Mirabella",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Abdel Salam Musah",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Alessio Nobile",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Davide Tilli",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Christian Vigil Hidalgo",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Mark Chidozie Cordopatri",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Enzo Diofebo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Christian Laruccia",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Leonard Maria Lima Ramalho",
+    "club": "Bologna",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Diego Succi",
+    "club": "Cesena",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Lorenzo Vitali",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-17",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-delle-nazioni-dal-25-aprile-al-1-maggio-i-convocati-del-tecnico-enrico-battisti-xsoxav7d"
+  },
+  {
+    "name": "Matteo Bondone",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Samuele Spanò",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Lorenzo Allara",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Andrea Bernasconi",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Giulio Cacucciolo",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Mattia Casella",
+    "club": "Cremonese",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Niccolò Chieffallo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Mirko Danza",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Christian D'Aiello",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Elia Pistone",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Samuele Chiesa",
+    "club": "Cremonese",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Daniele Geraci",
+    "club": "Stoccarda",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Abdel Salam Musah",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Alessio Nobile",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Gabriel Tedesco",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Davide Tilli",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Francesco Buondonno",
+    "club": "Napoli",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Mark Chidozie Cordopatri",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Enzo Diofebo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Mattia Pica",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Leonard Maria Lima Ramalho",
+    "club": "Bologna",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Leonardo Rossini",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-02-05",
+    "source": "https://www.figc.it/it/nazionali/news/doppia-amichevole-contro-la-cechia-il-10-e-il-12-febbraio-le-scelte-di-enrico-battisti-ll2jyaml"
+  },
+  {
+    "name": "Matteo Bondone",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Lorenzo Minicucci",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Lorenzo Allara",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Immanuel Altieri",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Matthew Appiah Boateng",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Niccolò Chieffallo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Mirko Danza",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Davide De Vivo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Leopoldo Febbraro",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Fabrizio Pasotti",
+    "club": "Cremonese",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Mattia Castiglione",
+    "club": "Palermo",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Sean Luis Ebagua",
+    "club": "Venezia",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Abdel Salam Musah",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Davide Tilli",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Marco Vaccarella",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Matteo Vives",
+    "club": "Napoli",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Mark Chidozie Cordopatri",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Francesco Fattoruso",
+    "club": "Napoli",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Leonard Maria Lima Ramalho",
+    "club": "Bologna",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Mattia Pica",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Lorenzo Sassetti",
+    "club": "Dundee United",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Lorenzo Vitali",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-05-14",
+    "source": "https://www.figc.it/it/nazionali/news/il-19-e-21-maggio-doppio-test-contro-la-serbia-a-novarello-le-scelte-di-enrico-battisti-ouxtejyw"
+  },
+  {
+    "name": "Matteo Bondone",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Lorenzo Minicucci",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Christian Salonna",
+    "club": "Bari",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "GK",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Lorenzo Allara",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Immanuel Altieri",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Alessandro Boveri",
+    "club": "Lazio",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Giulio Cacucciolo",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Niccolò Chieffallo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Mirko Danza",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Diego Fazari",
+    "club": "Monza",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Leopoldo Febbraro",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Saverio Angelo Mesecorto",
+    "club": "Sassuolo",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Mattia Mirabella",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Fabrizio Pasotti",
+    "club": "Cremonese",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Bruno Savarese",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Adrien Tato",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "DC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Mattia Castiglione",
+    "club": "Palermo",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Marco Damioli",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Christian Vigil Hidalgo",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Gianmarco Menicagli",
+    "club": "Empoli",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Abdel Salam Musah",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Alessio Nobile",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Gabriel Tedesco",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Davide Tilli",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "MC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Edoardo Catania",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Lorenzo Cipressa",
+    "club": "Lecce",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Mark Chidozie Cordopatri",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Enzo Diofebo",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Christian Laruccia",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Leonard Maria Lima Ramalho",
+    "club": "Bologna",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Leonardo Rossini",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Diego Succi",
+    "club": "Cesena",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Lorenzo Vitali",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2011,
+    "roles": "SC",
+    "published": "2026-04-02",
+    "source": "https://www.figc.it/it/nazionali/news/stage-dall8-al-9-aprile-al-cpo-di-tirrenia-i-convocati-del-tecnico-enrico-battisti-imaxujxs"
+  },
+  {
+    "name": "Christian Basso",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "GK",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Leonardo Brigante",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "GK",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Gianluca D'Alfonso",
+    "club": "Monza",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "GK",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Gian Piero Maria Galliera",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "GK",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Mattia Manca",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "GK",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Vittorio Zazzera",
+    "club": "Como",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "GK",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Lorenzo Amendolagine",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Ricardo Baratti",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Giovanni Biagioli",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Thomas Boeri",
+    "club": "Pisa",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Nicolò Bovo",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Alessio Carpi",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Paolo Chirico",
+    "club": "Napoli",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Leonardo Cordero",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Alfredo Criscito",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Christian Carmelo Donato",
+    "club": "Como",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Filippo Ferrara",
+    "club": "Napoli",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Riccardo Fiori",
+    "club": "Cagliari",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Luis Hinteregger",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Alessandro Lupica",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Daniel Mazzei",
+    "club": "Lazio",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Nicholas Morigi",
+    "club": "Bologna",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "David Moscatelli",
+    "club": "Sassuolo",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Alessio Piu",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Samuele Rufo",
+    "club": "Lazio",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Marco Silvestrelli",
+    "club": "Modena",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Matteo Sorzato",
+    "club": "Vicenza",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Francesco Mathis Ventura",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Eric Vian",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Lorenzo Zauri",
+    "club": "Lazio",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "DC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Fabrizio Bacciu",
+    "club": "Cagliari",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Samuele Di Vita",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Christian Imbembo",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Malick Koite",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Giuseppe Loreto",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Maicol Lugaro",
+    "club": "Inter",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Alessandro Mancini",
+    "club": "Lazio",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Riccardo Melotto",
+    "club": "Como",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Sebastiano Modenese",
+    "club": "Hellas Verona",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Thomas Musella",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Matar Diaw Ndiaye",
+    "club": "Venezia",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Vittorio Pistonina",
+    "club": "Torino",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Diego Porcu",
+    "club": "Cagliari",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Luigi Pugliese",
+    "club": "Catanzaro",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Edoardo Rubin",
+    "club": "Modena",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Mario Tambaro",
+    "club": "Napoli",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Badereddine Taouizi",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Simone Turrini",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "MC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Bryan Gianni Aramini",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Marco Bellarosa",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Nicolò Bini",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Gabriele Bove",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Omar Canu",
+    "club": "Fiorentina",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Marco Aurelio Conti",
+    "club": "Como",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Alessandro Criscito",
+    "club": "Genoa",
+    "nation": "Italy",
+    "birthYear": 2013,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Mattia Fazzalari",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Manuel Ferraro",
+    "club": "Parma",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Andrea Kostyuk",
+    "club": "Milan",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Angelo Cristiano Martello",
+    "club": "Juventus",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Manuel Pasini",
+    "club": "Atalanta",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Dubem Okechukwu",
+    "club": "Manchester City",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Riccardo Piras",
+    "club": "Lazio",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Rayan Reguig",
+    "club": "Roma",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Giuseppe Sanna",
+    "club": "Cagliari",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Nicolas Zanella",
+    "club": "Vicenza",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Giuseppe Zanini",
+    "club": "Sassuolo",
+    "nation": "Italy",
+    "birthYear": 2012,
+    "roles": "SC",
+    "published": "2026-11-24",
+    "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf"
+  },
+  {
+    "name": "Joseph Junior Andreou Gabriel",
+    "common": "JJ Gabriel",
+    "birthYear": 2010,
+    "birth": "2010-10-06",
+    "roles": "AML/SC",
+    "club": "Manchester United",
+    "nation": "England",
+    "published": "2025-07-01",
+    "source": "https://www.transfermarkt.com/jj-gabriel/profil/spieler/1376382"
+  },
+  {
+    "name": "Da'vian Jaleel Kimbrough",
+    "common": "Da'vian Kimbrough",
+    "birthYear": 2010,
+    "birth": "2010-02-18",
+    "roles": "SC",
+    "club": "Sacramento Republic FC",
+    "nation": "United States",
+    "published": "2025-03-28",
+    "source": "https://www.ussoccer.com/stories/2025/03/us-u-15-boys-national-team-players-roster-april-training-camp"
+  },
+  {
+    "name": "Da'vian Jaleel Kimbrough",
+    "common": "Da'vian Kimbrough",
+    "birthYear": 2010,
+    "birth": "2010-02-18",
+    "roles": "SC",
+    "club": "North Texas SC",
+    "nation": "United States",
+    "published": "2026-06-05",
+    "source": "https://www.fcdallas.com/northtexassc/news/north-texas-sc-signs-mexico-youth-international-forward-da-vian-kimbrough-on-loan-from-sacramento-republic-fc"
+  },
+  {
+    "name": "Apolo Marinch",
+    "birthYear": 2010,
+    "birth": "2010-04-28",
+    "roles": "SC",
+    "club": "Columbus Crew",
+    "nation": "United States",
+    "published": "2025-03-28",
+    "source": "https://www.mlssoccer.com/players/apolo-marinch/"
+  }
+]

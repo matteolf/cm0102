@@ -7,7 +7,7 @@ def norm(s):
  s=s.encode('cp1252','replace').decode('cp1252').casefold().replace('ß','ss')
  return ''.join(c for c in unicodedata.normalize('NFKD',s) if c.isascii() and c.isalnum())
 rows={};evidence=[]
-for rel in ('packaging/early-football/biographies.json','packaging/early-football-1000/players.json','packaging/historical-careers/biographies.json','packaging/career-ends/additions.json'):
+for rel in ('packaging/early-football/biographies.json','packaging/early-football-1000/players.json','packaging/historical-careers/biographies.json','packaging/early-football-1900-1910/players.json','packaging/career-ends/additions.json'):
  for p in json.loads((ROOT/rel).read_text()):
   career=p.get('career',[])
   if not career or any(not isinstance(c.get('end'),int) or re.search(r'(?:[–—-]\s*$|present)',c.get('source_years',''),re.I) for c in career):continue

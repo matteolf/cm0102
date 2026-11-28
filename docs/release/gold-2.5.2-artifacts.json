@@ -1,0 +1,20 @@
+{
+  "version": "2.5.2",
+  "requires": "Gold 2.5 complete or 2.5.1",
+  "source_commit": "3202990",
+  "installer": {
+    "file": "Gold-Update-2.5.2-Recorded-Career-End-x64-Setup.exe",
+    "bytes": 8356879,
+    "sha256": "dd3593c2a88969b84ce945a9d00303883e1eced95678547591b90b65d3e9713f"
+  },
+  "runtime_sha256": "c06114cf5760380fdcb907ab3c561fa279f4610916b77a272e7cfa7a41b4e9c8",
+  "additional_closed_career_records": 328,
+  "maximum_player_admission_age": null,
+  "validation": [
+    "career end boundary native harness",
+    "historical creation native harness",
+    "Windows x64 cross-build",
+    "NSIS compilation"
+  ],
+  "interactive_windows_test": false
+}

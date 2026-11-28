@@ -147,6 +147,8 @@ static void fill_item(uint32_t item, const char *text, uint32_t id)
 
 #define TITLE_ORIGINAL "Championship Manager 2001/02"
 #define TITLE_GOLD "Championship Manager: Gold Edition"
+/* Return address of the native Setup Game heading call at 0x0081bb30. */
+#define SETUP_HEADING_RETURN 0x0081bb35u
 
 void o_00803f30(void);
 
@@ -155,7 +157,12 @@ RT_WRAP(00803f30, heading)
 {
     static uint32_t title;
     uint32_t at = rt_arg(2);
-    if (at && !strcmp(win_str(at), TITLE_ORIGINAL) && !setup_legacy()) {
+    int start_screen = rd32(g_mem, cpu.esp) == SETUP_HEADING_RETURN;
+    if (start_screen && !setup_legacy()) {
+        wr32(g_mem, cpu.esp + 4, rd16(g_mem, HEADING_RED));
+        wr32(g_mem, cpu.esp + 8, rd16(g_mem, TEXT_LIGHT));
+    }
+    if (!setup_legacy() && (start_screen || (at && !strcmp(win_str(at), TITLE_ORIGINAL)))) {
         if (!title) {
             title = win_static_alloc(sizeof TITLE_GOLD);
             win_put_str(title, TITLE_GOLD, sizeof TITLE_GOLD);
@@ -489,8 +496,10 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.5"),0});
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.6"),0});
     const char *lines[]={
+        "Agg. 2.6 Integrati installer completo, catalogo storico, club e banner iniziale Gold.",
+        "Agg. 2.5.2 Integrate date iniziali delle carriere r4 e fine carriera documentata.",
         "Agg. 2.5 Aggiornati installer completo e velocita commento condivisa tra Gold e match.",
         "Agg. 2.24 Aggiornati offerte ai club, prestiti e limiti delle tabelle giocatori.",
         "Agg. 2.23 Aggiornati profili storici e popolazione per gli eventi infortuni.",

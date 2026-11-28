@@ -1,5 +1,14 @@
 [Gold Edition 2.5 — installazione completa Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.5.0-installer.zip). Estrai tutto e avvia Setup.exe; non richiede aggiornamenti precedenti.
 
+## Gold Edition 2.6 — installazione completa Windows x64
+
+Un solo setup per l'installazione da zero e l'aggiornamento della 2.5.2.
+Include carriere r4, lotti storici, club mancanti e i nuovi giovani.
+
+- [Scarica Setup.exe](https://github.com/matteolf/cm0102/raw/refs/tags/v2.6.0-installer/downloads/Gold-Edition-2.6.0-x64-Setup.exe)
+- [Archivio offline completo](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-installer.zip)
+- [Note di versione](../docs/release/gold-2.6.md)
+
 [Gold 2.22 — Giocatori, carriere e abilità (richiede 2.21)](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.22/downloads/Gold-Update-2.22-Players-Careers-x64-Setup.exe).
 
 # Aggiornamento Gold 2.21
@@ -185,3 +194,16 @@ Chiudere Gold e il preparatore prima di installare e avviare una nuova partita p
 - [Lotto 5 indipendente](https://github.com/matteolf/cm0102/raw/refs/tags/v2.5.2-storici-lotto-500-5/downloads/Gold-Database-Storici-Lotto-500-5-x64-Setup.exe)
 - [Lotto 6 indipendente](https://github.com/matteolf/cm0102/raw/refs/tags/v2.5.2-storici-lotto-1461-6/downloads/Gold-Database-Storici-Lotto-1461-6-x64-Setup.exe)
 - [Lotto 6 indipendente con revisione club](https://github.com/matteolf/cm0102/raw/refs/tags/v2.5.2-storici-lotto-1461-6-r2/downloads/Gold-Database-Storici-Lotto-1461-6-r2-x64-Setup.exe)
+## Gold 2.5.2 — recorded career end
+
+`Gold-Update-2.5.2-Recorded-Career-End-x64-Setup.exe` updates complete Gold 2.5 or 2.5.1.
+Admission uses recorded career ends, including 328 additional early-football careers.
+There is no maximum admission age. This supersedes the age rule in 2.5.1.
+Details: `docs/release/gold-2.5.2.md`.
+
+## Gold 2.5.2 — initial career dates, data revision 4
+
+`Gold-Career-Data-2.5.2-r4-x64-Setup.exe` corrects sourced initial club affiliations.
+Requires Gold 2.5.2; changes only historical career data, with a backup.
+No automatic future real-world transfers or historical European cup changes are included.
+See `docs/release/gold-2.5.2-career-data-r4.md`.

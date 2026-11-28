@@ -19,7 +19,12 @@
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel admin
-SilentInstall silent
+!ifdef REMOTE_PARTS_URL
+ ShowInstDetails show
+ Page instfiles
+!else
+ SilentInstall silent
+!endif
 Name "CM 01/02 Gold Edition ${DISPLAY_VERSION}"
 OutFile "${OUT_FILE}"
 VIProductVersion "${VERSION}.0"
@@ -41,10 +46,28 @@ Function .onInit
 FunctionEnd
 Section
  InitPluginsDir
+ StrCpy $2 "$EXEDIR\installer-data"
+!ifdef REMOTE_PARTS_URL
+ ${IfNot} ${FileExists} "$2\${PART_PREFIX}.001"
+  SetOutPath "$PLUGINSDIR"
+  File "download-installer-parts.ps1"
+  StrCpy $2 "$PLUGINSDIR\installer-data"
+  CreateDirectory "$2"
+  DetailPrint "Scaricamento dei file per l'installazione completa di Gold Edition ${DISPLAY_VERSION}."
+  ClearErrors
+  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\download-installer-parts.ps1" -BaseUrl "${REMOTE_PARTS_URL}" -Directory "$2" -Prefix "${PART_PREFIX}" -Count ${GOLD_PART_COUNT}' $0
+  ${If} ${Errors}
+  ${OrIf} $0 != 0
+   MessageBox MB_OK|MB_ICONSTOP "Scaricamento non riuscito. Puoi riprovare o usare il pacchetto offline."
+   SetErrorLevel 5
+   Quit
+  ${EndIf}
+ ${EndIf}
+!endif
  StrCpy $0 1
  ${DoWhile} $0 <= ${GOLD_PART_COUNT}
   IntFmt $1 "%03d" $0
-  ${IfNot} ${FileExists} "$EXEDIR\installer-data\${PART_PREFIX}.$1"
+  ${IfNot} ${FileExists} "$2\${PART_PREFIX}.$1"
    MessageBox MB_OK|MB_ICONSTOP "Estrai TUTTO lo ZIP prima di avviare Setup.exe. Manca installer-data\${PART_PREFIX}.$1."
    SetErrorLevel 2
    Quit
@@ -52,7 +75,7 @@ Section
   IntOp $0 $0 + 1
  ${Loop}
  ; Relative fixed filenames avoid interpolating user folder names into cmd.
- SetOutPath "$EXEDIR\installer-data"
+ SetOutPath "$2"
  ExecWait '"$SYSDIR\cmd.exe" /D /C copy /B /Y ${GOLD_COPY_SOURCE} "$PLUGINSDIR\${PART_PREFIX}-Setup.exe" >nul' $0
  ${If} $0 != 0
   MessageBox MB_OK|MB_ICONSTOP "Impossibile ricomporre il setup. Verifica lo spazio libero nella cartella temporanea."

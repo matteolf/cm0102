@@ -11120,6 +11120,3286 @@
     "input": "packaging/historical-careers/biographies.json"
   },
   {
+    "name": "Achille Armando Brioschi",
+    "birth_date": "1892-09-08",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151536057"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Aquiles da Gama Silva Malcher",
+    "birth_date": "1892-01-08",
+    "nation": "Brazil",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153487198"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ademaro Filippo Eugenio Agostino Carlo Biano",
+    "birth_date": "1885-05-03",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152180575"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Adolph Bachmann",
+    "birth_date": "1890-05-24",
+    "nation": "Switzerland",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151518850"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Agostino Recalcati",
+    "birth_date": "1879-09-10",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151728955"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Aidan McQueen",
+    "birth_date": "1882-05-16",
+    "nation": "England",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151616124"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alberto Barberis",
+    "birth_date": "1887-07-31",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151468563"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alberto Bruciamonti",
+    "birth_date": "1891-11-07",
+    "nation": "Italy",
+    "playing_end_year": 1923,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151483497"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alberto Crivelli",
+    "birth_date": "1883-02-11",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151428234"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alberto Pirelli",
+    "birth_date": "1882-04-28",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152775265"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alberto Sussone",
+    "birth_date": "1891-03-05",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152762046"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Aldo Cevenini",
+    "birth_date": "1889-11-08",
+    "nation": "Italy",
+    "playing_end_year": 1923,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151777847"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Aldo Colombo",
+    "birth_date": "1886-01-14",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151569208"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alessandro Ajmone Marsan",
+    "birth_date": "1884-10-31",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151496790"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alessandro Bascheni",
+    "birth_date": "1890-04-16",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151509685"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alessandro Bovati",
+    "birth_date": "1887-10-31",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152227739"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alessandro Brunoldi",
+    "birth_date": "1888-04-02",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151501053"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alessandro De Magistris",
+    "birth_date": "1890-03-24",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151509688"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Cesare Alessandro Rampini",
+    "birth_date": "1896-06-06",
+    "nation": "Italy",
+    "playing_end_year": 1926,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151428428"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alessandro Scarioni",
+    "birth_date": "1889-03-08",
+    "nation": "Italy",
+    "playing_end_year": 1923,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=150773641"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alessandro Trerè",
+    "birth_date": "1884-02-04",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525311"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Aleyandro Franco Emanuele Cevasco",
+    "birth_date": "1887-12-12",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525796"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alfred Bosshard",
+    "birth_date": "1884-07-02",
+    "nation": "Switzerland",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526045"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alfred Paul Cartier",
+    "birth_date": "1882-08-11",
+    "nation": "Switzerland",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525634"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alfredo Armano",
+    "birth_date": "1885-10-04",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151411546"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alfredo Oreste Angelo Ferraris",
+    "birth_date": "1890-08-13",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526087"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alfredo Zoller",
+    "birth_date": "1888-01-01",
+    "nation": "Switzerland",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151660988"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Amilcare Pizzi",
+    "birth_date": "1891-01-23",
+    "nation": "Italy",
+    "playing_end_year": 1923,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151386014"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Andrea Geisser Celesia di Vegliasco e di San Vito",
+    "birth_date": "1891-12-07",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151582445"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Andrea Meschia",
+    "birth_date": "1885-11-11",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526069"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Andrea Nicola",
+    "birth_date": "1881-11-30",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151623886"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Angelo Balbiani",
+    "birth_date": "1890-04-04",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151535538"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Angelo Besozzi",
+    "birth_date": "1891-03-06",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151443912"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Angelo Giulio De Magistris",
+    "birth_date": "1886-08-16",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151535050"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Angelo Tonini",
+    "birth_date": "1888-11-26",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151469109"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Antonio Bernabéu Yeste",
+    "birth_date": "1890-04-19",
+    "nation": "Spain",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151499150"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Antonio Dubini",
+    "birth_date": "1877-05-19",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151535108"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Antonio Payer",
+    "birth_date": "1892-03-06",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151628470"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Antonio Sala",
+    "birth_date": "1883-03-27",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151642365"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Aristodemo Emilio Santamaria",
+    "birth_date": "1892-02-09",
+    "nation": "Italy",
+    "playing_end_year": 1926,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151397474"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Arnaldo Woelkel",
+    "birth_date": "1892-07-06",
+    "nation": "Switzerland",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=130099400"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Arrigo Gradi",
+    "birth_date": "1887-11-02",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151484649"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Arthur Rodgers",
+    "birth_date": "1885-02-18",
+    "nation": "England",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151534704"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Arturo Boiocchi",
+    "birth_date": "1888-10-07",
+    "nation": "Italy",
+    "playing_end_year": 1926,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152820566"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Attilio Giuseppe Chiarella",
+    "birth_date": "1887-09-22",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151567819"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Attilio Colombo",
+    "birth_date": "1887-04-17",
+    "nation": "Italy",
+    "playing_end_year": 1917,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=146610123"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Attilio Angelo Firpi",
+    "birth_date": "1880-12-10",
+    "nation": "Uruguay",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151579378"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Attilio Formenti",
+    "birth_date": "1881-11-15",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151579932"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Attilio Fresia",
+    "birth_date": "1891-03-05",
+    "nation": "Italy",
+    "playing_end_year": 1920,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152500629"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Attilio Salvadè",
+    "birth_date": "1882-05-29",
+    "nation": "Switzerland",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525642"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Attilio Trerè",
+    "birth_date": "1887-10-09",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151741198"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Augusto Arioni",
+    "birth_date": "1891-08-28",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151520217"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Augusto Galletti",
+    "birth_date": "1886-09-08",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151429189"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Beniamino Andrea Mario Nicola",
+    "birth_date": "1879-12-04",
+    "nation": "Italy",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151535203"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Benigno Dalmazzo",
+    "birth_date": "1895-01-05",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153274439"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Bernard Schuler",
+    "birth_date": "1887-05-13",
+    "nation": "Switzerland",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151499757"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Bruto Tessari",
+    "birth_date": "1887-06-10",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151469784"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Camillo Parisini",
+    "birth_date": "1885-11-23",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151536696"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Capra",
+    "birth_date": "1889-09-21",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153098784"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Cocchi",
+    "birth_date": "1889-08-07",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=143274131"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Corna",
+    "birth_date": "1891-08-20",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151412064"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Ferrarese",
+    "birth_date": "1882-08-23",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151578899"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Galletti",
+    "birth_date": "1888-11-19",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151535692"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Alfred Hopf",
+    "birth_date": "1887-01-28",
+    "nation": "Switzerland",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=141488849"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Magno Magni",
+    "birth_date": "1883-11-21",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153051021"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Maranghi",
+    "birth_date": "1888-01-15",
+    "nation": "Italy",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152634512"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Ferdinando Nasi",
+    "birth_date": "1887-09-19",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151965885"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Payer",
+    "birth_date": "1890-10-25",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151485286"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Streit",
+    "birth_date": "1888-07-19",
+    "nation": "Switzerland",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151649801"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Vigevani",
+    "birth_date": "1892-03-11",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151520761"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Vittorio Domenico Varetti",
+    "birth_date": "1884-04-22",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151407764"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Casimiro Nay",
+    "birth_date": "1885-02-05",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151527007"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Catullo Gadda",
+    "birth_date": "1881-03-23",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151581565"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Cesare De Marchi",
+    "birth_date": "1890-09-19",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151485421"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Cesare Lovati",
+    "birth_date": "1891-12-25",
+    "nation": "Italy",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152596366"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Charles Jules De Fernex",
+    "birth_date": "1881-12-15",
+    "nation": "Italy",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151572277"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Daniele Angeloni",
+    "birth_date": "1875-08-29",
+    "nation": "Italy",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151501038"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Domenico Capello",
+    "birth_date": "1888-08-11",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151486088"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Domenico Maria Durante",
+    "birth_date": "1879-12-17",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151792704"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Domenico Galli",
+    "birth_date": "1885-06-17",
+    "nation": "Italy",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151581748"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Domenico Macaggi",
+    "birth_date": "1891-10-23",
+    "nation": "Italy",
+    "playing_end_year": 1920,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151408774"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Edi Ott",
+    "birth_date": "1889-05-22",
+    "nation": "Switzerland",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153140128"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Edoardo Johann Peter Bosio",
+    "birth_date": "1864-11-09",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153278041"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Edoardo Giacomo Giuseppe Carlo Pasteur",
+    "birth_date": "1877-05-29",
+    "nation": "Italy",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151968936"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Edward Dickson Dobbie",
+    "birth_date": "1880-02-07",
+    "nation": "England",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151486310"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Emilio Colombo",
+    "birth_date": "1884-10-16",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151399173"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Emilio Fosina",
+    "birth_date": "1887-09-30",
+    "nation": "Switzerland",
+    "playing_end_year": 1917,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151580010"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Paolo Luigi Mario Emilio Storace",
+    "birth_date": "1887-11-14",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152339665"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Heinrich Bachmann",
+    "birth_date": "1888-10-30",
+    "nation": "Switzerland",
+    "playing_end_year": 1924,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=139790577"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Enrico Benini",
+    "birth_date": "1891-07-01",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151522277"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Enrico Eugenio Camillo Pasteur",
+    "birth_date": "1882-08-27",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151740630"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Enrico Rossi",
+    "birth_date": "1881-07-16",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525807"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Enrico du Chêne de Vère",
+    "birth_date": "1888-02-08",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=143274146"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ermanno Aebi",
+    "birth_date": "1892-11-22",
+    "nation": "Italy",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153494966"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ernest Peterly",
+    "birth_date": "1892-01-01",
+    "nation": "Switzerland",
+    "playing_end_year": 1920,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152378548"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ernesto Borel",
+    "birth_date": "1889-07-26",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151665154"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ernesto Crespi",
+    "birth_date": "1891-11-22",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151533990"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ernesto de Galleani",
+    "birth_date": "1879-02-12",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151447183"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ernesto Carlo Verdun",
+    "birth_date": "1880-02-05",
+    "nation": "Italy",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151533425"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ernst Daniel Gossweiler",
+    "birth_date": "1888-12-18",
+    "nation": "Switzerland",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151591960"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ettore Mario Camillo Corbelli",
+    "birth_date": "1885-12-06",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152204999"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ettore Giuseppe Emilio Ghiglione",
+    "birth_date": "1885-12-20",
+    "nation": "Italy",
+    "playing_end_year": 1916,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152386315"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Eugène Jules De Fernex",
+    "birth_date": "1883-04-11",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525702"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Eusebio Sarasso",
+    "birth_date": "1892-07-28",
+    "nation": "Italy",
+    "playing_end_year": 1926,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153315176"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Fausto Ghigliotti",
+    "birth_date": "1876-02-12",
+    "nation": "Italy",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151495540"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Federico Ferrari-Orsi",
+    "birth_date": "1886-12-18",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153202863"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Felice Umberto Bartolomeo Crocco",
+    "birth_date": "1890-02-03",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151470914"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Felice Milano",
+    "birth_date": "1891-05-23",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152715541"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ferdinando Chiapirone",
+    "birth_date": "1883-03-09",
+    "nation": "Italy",
+    "playing_end_year": 1900,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152431489"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Donato Fernando Nizza",
+    "birth_date": "1884-04-09",
+    "nation": "Italy",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151468501"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Francesco Domenico Daprà",
+    "birth_date": "1881-09-01",
+    "nation": "Italy",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151531108"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Franco Varisco, all'anagrafe Francesco Varisco",
+    "birth_date": "1887-04-10",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151426090"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "François Menno Knoote",
+    "birth_date": "1879-02-15",
+    "nation": "Holland",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152762949"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Johann Friedrich Bollinger",
+    "birth_date": "1885-08-02",
+    "nation": "Switzerland",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151495743"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "George Beaton",
+    "birth_date": "1881-08-15",
+    "nation": "England",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151533251"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "George Edward Samuel Blake",
+    "birth_date": "1862-01-18",
+    "nation": "England",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153268665"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "George Dormer Fawcus",
+    "birth_date": "1858-07-20",
+    "nation": "England",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151501051"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gerolamo Radice Fossati",
+    "birth_date": "1883-11-11",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151468442"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giacomo Luigi Gaetano Marassi",
+    "birth_date": "1886-09-11",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153318715"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giacomo Rolla",
+    "birth_date": "1888-01-26",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151496184"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gian Giacomo Roseo",
+    "birth_date": "1889-01-26",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151641101"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giacomo Zuffi",
+    "birth_date": "1886-12-14",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151523221"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gian Guido Piazza",
+    "birth_date": "1887-09-21",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151464047"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gian Maria Cadoni",
+    "birth_date": "1888-12-31",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151564416"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giannino Camperio",
+    "birth_date": "1875-11-15",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151413068"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gino Michelangelo Nicolò Enrico Gibelli",
+    "birth_date": "1882-08-28",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151530937"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gioacchino Armano",
+    "birth_date": "1883-12-15",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151401517"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Paolo Girolamo Balbi di Robecco",
+    "birth_date": "1885-11-19",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152256388"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giovanni Bocciardo",
+    "birth_date": "1877-12-19",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151501055"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giovanni Capra",
+    "birth_date": "1887-06-18",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151493362"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giovanni Caterino Luigi Foffani",
+    "birth_date": "1880-10-21",
+    "nation": "Italy",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152577465"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giovanni Enrico Goccione",
+    "birth_date": "1882-09-06",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151501037"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giovanni Innocenti",
+    "birth_date": "1888-02-13",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151487495"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giovanni Mazzonis di Pralafera",
+    "birth_date": "1888-06-29",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152754939"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giovanni Carlo Domenico Sassi",
+    "birth_date": "1889-08-22",
+    "nation": "Italy",
+    "playing_end_year": 1920,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151644244"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giulio Cederna",
+    "birth_date": "1876-09-05",
+    "nation": "Italy",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152588893"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giulio Crocco",
+    "birth_date": "1891-08-03",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152140230"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giulio Giuseppe Luigi Ermolli",
+    "birth_date": "1881-05-06",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151487526"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giulio Fasolo",
+    "birth_date": "1885-10-07",
+    "nation": "Italy",
+    "playing_end_year": 1919,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151503254"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giuseppe Polidoro Caimi",
+    "birth_date": "1890-12-19",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151448536"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giuseppe Francesco Camperio",
+    "birth_date": "1877-04-29",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152460083"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giuseppe Michele Mario Castruccio",
+    "birth_date": "1887-09-11",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152967799"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giuseppe Edmondo Hess",
+    "birth_date": "1885-04-04",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151431077"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giuseppe Morando",
+    "birth_date": "1894-05-21",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152599185"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giuseppe Rizzi",
+    "birth_date": "1886-01-20",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151427147"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giuseppe Servetto",
+    "birth_date": "1886-02-14",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151495787"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Giuseppe Tarella",
+    "birth_date": "1883-05-07",
+    "nation": "Italy",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525937"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Tom Gordon Savage",
+    "birth_date": "1867-02-18",
+    "nation": "England",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152695941"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Italo Guerriero Colombo",
+    "birth_date": "1884-04-02",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526892"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Guglielmo Moschino",
+    "birth_date": "1890-11-30",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151620302"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Guido Ara",
+    "birth_date": "1888-06-28",
+    "nation": "Italy",
+    "playing_end_year": 1925,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151382888"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Guido Antonio Beltrami",
+    "birth_date": "1865-09-16",
+    "nation": "Italy",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151533618"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Damiano Giovanni Guido Bolognini",
+    "birth_date": "1879-04-20",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526066"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Guido Debernardi",
+    "birth_date": "1894-01-06",
+    "nation": "Italy",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151487653"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Guido Della Valle",
+    "birth_date": "1894-05-31",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151503451"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Bernardino Guido Gregoletto",
+    "birth_date": "1879-06-02",
+    "nation": "Italy",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151523545"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Guido Valerio",
+    "birth_date": "1876-02-16",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151532212"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gustavo Carrer",
+    "birth_date": "1885-05-21",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151423870"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gustavo Hauser",
+    "birth_date": "1891-12-24",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151595170"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hans Heinrich Suter",
+    "birth_date": "1878-10-03",
+    "nation": "Switzerland",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151468551"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hans Rudolf Kämpfer",
+    "birth_date": "1885-03-18",
+    "nation": "Switzerland",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151387911"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hans Mayer Heuberger",
+    "birth_date": "1882-03-01",
+    "nation": "Germany",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151596219"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hans Schmidt",
+    "birth_date": "1893-12-23",
+    "nation": "Germany",
+    "playing_end_year": 1928,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153103205"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hans Walter Imhoff",
+    "birth_date": "1886-02-25",
+    "nation": "Switzerland",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=147726928"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Harry Goodley",
+    "birth_date": "1878-03-30",
+    "nation": "England",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151408098"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Mario Ettore Ferdinando Bayon",
+    "birth_date": "1882-09-23",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151503665"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hector Schnitzer",
+    "birth_date": "1889-04-01",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152180456"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Heinrich Heim",
+    "birth_date": "1893-06-05",
+    "nation": "Switzerland",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151595513"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Herbert Kilpin",
+    "birth_date": "1870-01-24",
+    "nation": "England",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152854607"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hermann Friedrich Hurni",
+    "birth_date": "1889-07-14",
+    "nation": "Switzerland",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151487945"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hernst Xavier Marktl",
+    "birth_date": "1887-06-23",
+    "nation": "Germany",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=133845047"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlo Howard L. Passadoro",
+    "birth_date": "1871-06-18",
+    "nation": "Wales",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151495745"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hugo Eugen Rietmann",
+    "birth_date": "1886-08-26",
+    "nation": "Switzerland",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152088224"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "John Bowman Diment",
+    "birth_date": "1885-06-01",
+    "nation": "Scotland",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153371744"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "James MacGregor Squair",
+    "birth_date": "1884-09-28",
+    "nation": "England",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525778"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Johann Ferdinand Mädler",
+    "birth_date": "1879-11-08",
+    "nation": "Germany",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151530992"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Julio Bavastro",
+    "birth_date": "1894-04-07",
+    "nation": "Uruguay",
+    "playing_end_year": 1916,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152762029"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Karl Aegli",
+    "birth_date": "1887-02-09",
+    "nation": "Switzerland",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151538399"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carl Adolf Arbenz",
+    "birth_date": "1883-10-16",
+    "nation": "Switzerland",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152224083"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Konrad Walter Herrmann",
+    "birth_date": "1886-11-25",
+    "nation": "Switzerland",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151505285"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Lorenzo Gaslini",
+    "birth_date": "1890-03-02",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526990"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Lorenzo Gaspare Torretta",
+    "birth_date": "1879-01-27",
+    "nation": "Italy",
+    "playing_end_year": 1901,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525907"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Louis Rauch",
+    "birth_date": "1880-05-20",
+    "nation": "Switzerland",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153068174"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Louis Van Hege",
+    "birth_date": "1889-05-08",
+    "nation": "Belgium",
+    "playing_end_year": 1924,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152419234"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Louis Wagner",
+    "birth_date": "1882-02-05",
+    "nation": "France",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153421169"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luigi Barbieri",
+    "birth_date": "1887-02-03",
+    "nation": "Italy",
+    "playing_end_year": 1916,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=148106535"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luigi Bianchi",
+    "birth_date": "1885-08-31",
+    "nation": "Italy",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151556891"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luigi Boffi",
+    "birth_date": "1888-08-01",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151557704"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luigi Salvatore Bosisio",
+    "birth_date": "1869-02-12",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152999128"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luigi Ferraris",
+    "birth_date": "1887-11-18",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153364851"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luigi Gibezzi",
+    "birth_date": "1883-02-06",
+    "nation": "Italy",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151501118"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luigi Marchetti",
+    "birth_date": "1888-06-06",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151496772"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luigi Giuseppe Pollak",
+    "birth_date": "1887-05-03",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151386339"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Marcello Bertinetti",
+    "birth_date": "1885-04-26",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151395834"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Marcellino Luigi Giuseppe Colongo",
+    "birth_date": "1878-06-26",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151545870"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Marco Sala",
+    "birth_date": "1886-08-19",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151468532"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Marco Saviane",
+    "birth_date": "1890-01-26",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151534596"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Mario Corinaldesi",
+    "birth_date": "1891-09-04",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151534870"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Mario De Simoni",
+    "birth_date": "1887-11-03",
+    "nation": "Italy",
+    "playing_end_year": 1925,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152820564"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Mario Moretti",
+    "birth_date": "1889-05-07",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=126006409"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Mario Nicola",
+    "birth_date": "1882-11-23",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151532054"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Mario Valobra",
+    "birth_date": "1891-04-19",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151654449"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Max Laich",
+    "birth_date": "1884-12-12",
+    "nation": "Switzerland",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151607521"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Maurice Tobias",
+    "birth_date": "1885-05-09",
+    "nation": "Belgium",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151532156"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Max Winter",
+    "birth_date": "1888-01-01",
+    "nation": "Switzerland",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151659142"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Maxime Surdez",
+    "birth_date": "1891-05-20",
+    "nation": "Switzerland",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153407865"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Natalio Ruiz Rivas",
+    "birth_date": "1894-09-04",
+    "nation": "Spain",
+    "playing_end_year": 1919,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153345804"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Oreste Giuseppe Edoardo Mazzia",
+    "birth_date": "1883-03-19",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152495927"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Oreste Viganò",
+    "birth_date": "1891-07-31",
+    "nation": "Italy",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151532836"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Paul Oskar Engler Kessler",
+    "birth_date": "1889-01-29",
+    "nation": "Switzerland",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153442823"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Oscar Frey",
+    "birth_date": "1883-01-24",
+    "nation": "Switzerland",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152046272"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Oscar Joseph Giger",
+    "birth_date": "1880-06-01",
+    "nation": "Switzerland",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151533507"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Oscar Luis Schöller",
+    "birth_date": "1882-04-18",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525383"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Paolo Piacco",
+    "birth_date": "1887-05-18",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151632996"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Paolo Nicolò Luigi Ravano",
+    "birth_date": "1888-07-29",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152206913"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Paolo Rossi",
+    "birth_date": "1879-04-20",
+    "nation": "Italy",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151426709"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pasquale Lissone",
+    "birth_date": "1891-09-20",
+    "nation": "Italy",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151491029"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Paul Arnold Walty",
+    "birth_date": "1881-01-05",
+    "nation": "Switzerland",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525861"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Penvhyn Llewellyn Neville",
+    "birth_date": "1872-01-22",
+    "nation": "Wales",
+    "playing_end_year": 1901,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151622617"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pier Luigi Caldelli",
+    "birth_date": "1891-08-01",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152569754"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pietro Ferraro",
+    "birth_date": "1892-02-17",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151491182"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pietro Lana",
+    "birth_date": "1889-10-10",
+    "nation": "Italy",
+    "playing_end_year": 1917,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152944988"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pietro Pozzi",
+    "birth_date": "1886-03-12",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151635619"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pietro Sacchi",
+    "birth_date": "1892-03-06",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526782"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pietro Zucchinetti",
+    "birth_date": "1887-06-04",
+    "nation": "Italy",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525850"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Renato Ghiselli",
+    "birth_date": "1890-03-04",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151508379"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Riccardo Ajmone Marsan",
+    "birth_date": "1889-03-04",
+    "nation": "Italy",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151525872"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Riccardo Eberhardt",
+    "birth_date": "1891-01-20",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151576021"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Riccardo Angelo Franco Pippo",
+    "birth_date": "1886-05-09",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151532051"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Rinaldo Amey",
+    "birth_date": "1881-05-20",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151540920"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Rinaldo Varalda",
+    "birth_date": "1895-07-05",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151654674"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Roberto Fronte",
+    "birth_date": "1893-03-09",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151532801"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Roberto Giuseppe Luigi Gera",
+    "birth_date": "1894-06-17",
+    "nation": "Italy",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151435986"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Roger Piérard",
+    "birth_date": "1887-08-28",
+    "nation": "Belgium",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153402832"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alessandro Collino",
+    "birth_date": "1892-02-26",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151508741"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Silvino Maffiotti",
+    "birth_date": "1889-08-21",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151516687"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Silvio Frigerio",
+    "birth_date": "1890-06-19",
+    "nation": "Italy",
+    "playing_end_year": 1924,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=140632428"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Silvio Umberto Maria Luigi Pellerani",
+    "birth_date": "1887-04-03",
+    "nation": "Italy",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526043"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Silvio Piero Bertollo",
+    "birth_date": "1878-11-19",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151526558"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Silvio Ruberti",
+    "birth_date": "1892-01-05",
+    "nation": "Italy",
+    "playing_end_year": 1920,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151533481"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Thomas Coggins",
+    "birth_date": "1879-04-07",
+    "nation": "England",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151491976"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Uberto Francesco Giuseppe Cagnassi",
+    "birth_date": "1879-09-26",
+    "nation": "Italy",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151564459"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Umberto Meazza",
+    "birth_date": "1880-07-11",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152066027"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Umberto Pennano",
+    "birth_date": "1886-12-05",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153098395"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Umberto Scotti",
+    "birth_date": "1885-01-27",
+    "nation": "Italy",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151537466"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Vieri Arnaldo Goetzlof",
+    "birth_date": "1883-05-03",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153164705"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Vincenzo Fresia",
+    "birth_date": "1888-10-02",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=152465521"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Vittorio Pedroni",
+    "birth_date": "1886-03-14",
+    "nation": "Italy",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151426607"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Vittorio Zorzoli Volpi",
+    "birth_date": "1895-08-08",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151532446"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Wallys Ghiglione",
+    "birth_date": "1875-05-30",
+    "nation": "Italy",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151968943"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Walter Joseph Streule",
+    "birth_date": "1882-08-11",
+    "nation": "Switzerland",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=151405009"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Werner Huber",
+    "birth_date": "1894-02-14",
+    "nation": "Switzerland",
+    "playing_end_year": 1924,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=153048320"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Werner Kummer",
+    "birth_date": "1886-06-20",
+    "nation": "Switzerland",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://it.wikipedia.org/w/index.php?oldid=126030615"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alberto Suppici",
+    "birth_date": "1898-11-20",
+    "nation": "Uruguay",
+    "playing_end_year": 1923,
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381529374"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Antonio Campolo",
+    "birth_date": "1897-02-07",
+    "nation": "Uruguay",
+    "playing_end_year": 1931,
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381693230"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Cayetano Saporiti",
+    "birth_date": "1887-01-14",
+    "nation": "Uruguay",
+    "playing_end_year": 1920,
+    "sources": [
+      "https://www.auf.org.uy/cayetano-saporiti/"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alfredo Foglino",
+    "birth_date": "1893-02-01",
+    "nation": "Uruguay",
+    "playing_end_year": 1925,
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1381537656"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "José Brachi",
+    "birth_date": "1888-01-20",
+    "nation": "Uruguay",
+    "playing_end_year": 1918,
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382857997"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Juan Delgado",
+    "birth_date": "1891-02-26",
+    "nation": "Uruguay",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382859393"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "José Benincasa",
+    "birth_date": "1891-06-16",
+    "nation": "Uruguay",
+    "playing_end_year": 1916,
+    "sources": [
+      "https://atilio.uy/jugador:208"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Edmundo Novoa",
+    "birth_date": "1887-06-14",
+    "nation": "Uruguay",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1383192299"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pedro Mazullo",
+    "birth_date": "1892-02-15",
+    "nation": "Uruguay",
+    "playing_end_year": 1923,
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382491279"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pablo Dacal",
+    "birth_date": "1886-06-30",
+    "nation": "Uruguay",
+    "playing_end_year": 1920,
+    "sources": [
+      "https://atilio.uy/jugador:524"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Rodolfo Marán",
+    "birth_date": "1897-05-24",
+    "nation": "Uruguay",
+    "playing_end_year": 1926,
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?oldid=1382463244"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pedro Olivieri",
+    "birth_date": "1892-03-20",
+    "nation": "Uruguay",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://atilio.uy/jugador:1324"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Abdón Porte",
+    "birth_date": "1892-11-17",
+    "nation": "Uruguay",
+    "playing_end_year": 1918,
+    "sources": [
+      "https://atilio.uy/jugador:1503"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "John Harley",
+    "birth_date": "1886-03-05",
+    "nation": "Uruguay",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://www.auf.org.uy/john-harley/"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Germán Arímalo",
+    "birth_date": "1883-07-19",
+    "nation": "Uruguay",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://atilio.uy/jugador:115"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Emilio Mongay",
+    "birth_date": "1883-04-19",
+    "nation": "Spain",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://atilio.uy/jugador:1198"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Julio Montecoral",
+    "birth_date": "1886-07-18",
+    "nation": "Uruguay",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://atilio.uy/jugador:1205"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ángel Muñoz",
+    "birth_date": "1885-01-19",
+    "nation": "Uruguay",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://atilio.uy/jugador:1257"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Miguel Nebel",
+    "birth_date": "1881-09-17",
+    "nation": "Uruguay",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://atilio.uy/jugador:1271"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Mario Ortiz Garzón",
+    "birth_date": "1878-11-27",
+    "nation": "Uruguay",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://atilio.uy/jugador:1335"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Arturo Otero",
+    "birth_date": "1884-04-02",
+    "nation": "Uruguay",
+    "playing_end_year": 1901,
+    "sources": [
+      "https://atilio.uy/jugador:1343"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Jorge Pacheco",
+    "birth_date": "1890-10-27",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:1351"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Nicolás Papariello",
+    "birth_date": "1895-01-12",
+    "nation": "Uruguay",
+    "playing_end_year": 1922,
+    "sources": [
+      "https://atilio.uy/jugador:1362"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alejo Pascual",
+    "birth_date": "1889-04-16",
+    "nation": "Uruguay",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://atilio.uy/jugador:1373"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Orlando Pedragosa Sierra",
+    "birth_date": "1885-10-31",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:1387"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gaudencio Pigni",
+    "birth_date": "1886-04-06",
+    "nation": "Uruguay",
+    "playing_end_year": 1904,
+    "sources": [
+      "https://atilio.uy/jugador:1465"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Jorge Ballesteros",
+    "birth_date": "1880-08-16",
+    "nation": "Uruguay",
+    "playing_end_year": 1902,
+    "sources": [
+      "https://atilio.uy/jugador:148"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Domingo Prat",
+    "birth_date": "1882-09-27",
+    "nation": "Uruguay",
+    "playing_end_year": 1901,
+    "sources": [
+      "https://atilio.uy/jugador:1507"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Sebastián Puppo",
+    "birth_date": "1879-07-23",
+    "nation": "Uruguay",
+    "playing_end_year": 1900,
+    "sources": [
+      "https://atilio.uy/jugador:1518"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Gonzalo Rincón",
+    "birth_date": "1885-05-14",
+    "nation": "Uruguay",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://atilio.uy/jugador:1567"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Nicanor Rodríguez",
+    "birth_date": "1892-07-30",
+    "nation": "Uruguay",
+    "playing_end_year": 1918,
+    "sources": [
+      "https://atilio.uy/jugador:1622"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Melitón Romero",
+    "birth_date": "1879-07-31",
+    "nation": "Uruguay",
+    "playing_end_year": 1900,
+    "sources": [
+      "https://atilio.uy/jugador:1647"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Aníbal Rovegno",
+    "birth_date": "1883-06-20",
+    "nation": "Uruguay",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://atilio.uy/jugador:1662"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Arturo Rovegno",
+    "birth_date": "1885-07-14",
+    "nation": "Uruguay",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://atilio.uy/jugador:1663"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Arturo Barlocco",
+    "birth_date": "1891-08-12",
+    "nation": "Italy",
+    "playing_end_year": 1913,
+    "sources": [
+      "https://atilio.uy/jugador:168"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Emilio Saú",
+    "birth_date": "1890-01-31",
+    "nation": "Uruguay",
+    "playing_end_year": 1912,
+    "sources": [
+      "https://atilio.uy/jugador:1711"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlos Scarone",
+    "birth_date": "1890-12-11",
+    "nation": "Uruguay",
+    "playing_end_year": 1926,
+    "sources": [
+      "https://atilio.uy/jugador:1719"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Buenaventura Silva Ferrer",
+    "birth_date": "1885-07-27",
+    "nation": "Uruguay",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://atilio.uy/jugador:1743"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Horacio Torres",
+    "birth_date": "1886-01-08",
+    "nation": "Uruguay",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://atilio.uy/jugador:1847"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "José Pedro Urrestarazú",
+    "birth_date": "1889-05-02",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:1866"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Juan Carlos Vallarino",
+    "birth_date": "1884-07-20",
+    "nation": "Uruguay",
+    "playing_end_year": 1900,
+    "sources": [
+      "https://atilio.uy/jugador:1877"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ricardo Vallarino",
+    "birth_date": "1893-04-03",
+    "nation": "Uruguay",
+    "playing_end_year": 1917,
+    "sources": [
+      "https://atilio.uy/jugador:1879"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luis Zerbino",
+    "birth_date": "1889-11-29",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:1978"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "José Pedro Zuazú",
+    "birth_date": "1885-05-02",
+    "nation": "Uruguay",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://atilio.uy/jugador:1985"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Julián Bértola",
+    "birth_date": "1895-02-25",
+    "nation": "Uruguay",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://atilio.uy/jugador:227"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Atilio Bianchi",
+    "birth_date": "1880-01-02",
+    "nation": "Uruguay",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://atilio.uy/jugador:233"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Apeles Bordabehere",
+    "birth_date": "1884-12-25",
+    "nation": "Uruguay",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://atilio.uy/jugador:255"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Rafael Bordabehere",
+    "birth_date": "1886-04-22",
+    "nation": "Uruguay",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://atilio.uy/jugador:256"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ernesto Boutón Reyes",
+    "birth_date": "1882-11-28",
+    "nation": "Uruguay",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://atilio.uy/jugador:264"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Antonio Brienza",
+    "birth_date": "1893-02-22",
+    "nation": "Uruguay",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://atilio.uy/jugador:270"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Julio Cambre",
+    "birth_date": "1897-06-18",
+    "nation": "Uruguay",
+    "playing_end_year": 1919,
+    "sources": [
+      "https://atilio.uy/jugador:338"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Ernesto Caprario",
+    "birth_date": "1882-11-22",
+    "nation": "Uruguay",
+    "playing_end_year": 1900,
+    "sources": [
+      "https://atilio.uy/jugador:357"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Luis Carbone",
+    "birth_date": "1883-03-25",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:367"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Pedro Carbone",
+    "birth_date": "1886-06-07",
+    "nation": "Uruguay",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://atilio.uy/jugador:368"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlos Carve Urioste",
+    "birth_date": "1882-06-28",
+    "nation": "Uruguay",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://atilio.uy/jugador:395"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Oscar Caserza",
+    "birth_date": "1886-12-22",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:402"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Francisco Castellino",
+    "birth_date": "1893-02-20",
+    "nation": "Uruguay",
+    "playing_end_year": 1918,
+    "sources": [
+      "https://atilio.uy/jugador:406"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Amílcar Céspedes",
+    "birth_date": "1882-05-15",
+    "nation": "Uruguay",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://atilio.uy/jugador:432"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlos Céspedes",
+    "birth_date": "1884-12-31",
+    "nation": "Uruguay",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://atilio.uy/jugador:434"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlos Cibils Juárez",
+    "birth_date": "1886-11-04",
+    "nation": "Uruguay",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://atilio.uy/jugador:451"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alejandro Cordero",
+    "birth_date": "1883-09-21",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:471"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Federico Crocker",
+    "birth_date": "1889-07-08",
+    "nation": "Uruguay",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://atilio.uy/jugador:490"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Carlos María Cuadra",
+    "birth_date": "1886-05-12",
+    "nation": "Uruguay",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://atilio.uy/jugador:498"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Antonio Daglio",
+    "birth_date": "1883-09-11",
+    "nation": "Uruguay",
+    "playing_end_year": 1907,
+    "sources": [
+      "https://atilio.uy/jugador:526"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Santiago Demarchi",
+    "birth_date": "1887-02-16",
+    "nation": "Uruguay",
+    "playing_end_year": 1918,
+    "sources": [
+      "https://atilio.uy/jugador:577"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Rafael Di Paulo",
+    "birth_date": "1894-06-15",
+    "nation": "Uruguay",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://atilio.uy/jugador:588"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "José María Durán",
+    "birth_date": "1890-04-09",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:628"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Sagunto Espinosa",
+    "birth_date": "1885-01-14",
+    "nation": "Uruguay",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://atilio.uy/jugador:650"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Aníbal Zapicán Falco",
+    "birth_date": "1888-09-25",
+    "nation": "Uruguay",
+    "playing_end_year": 1911,
+    "sources": [
+      "https://atilio.uy/jugador:659"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Alcides Fuentes",
+    "birth_date": "1896-08-01",
+    "nation": "Uruguay",
+    "playing_end_year": 1919,
+    "sources": [
+      "https://atilio.uy/jugador:758"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Hipólito Gallinal",
+    "birth_date": "1888-02-20",
+    "nation": "Uruguay",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://atilio.uy/jugador:769"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Julián González Suero",
+    "birth_date": "1887-04-15",
+    "nation": "Uruguay",
+    "playing_end_year": 1910,
+    "sources": [
+      "https://atilio.uy/jugador:850"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Lucio Gorla",
+    "birth_date": "1892-12-13",
+    "nation": "Uruguay",
+    "playing_end_year": 1917,
+    "sources": [
+      "https://atilio.uy/jugador:881"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Juan Carlos Jaume",
+    "birth_date": "1885-04-02",
+    "nation": "Uruguay",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://atilio.uy/jugador:952"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
+    "name": "Enrique Lanzaro",
+    "birth_date": "1894-10-27",
+    "nation": "Uruguay",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://atilio.uy/jugador:989"
+    ],
+    "input": "packaging/early-football-1900-1910/players.json"
+  },
+  {
     "name": "Pierino Prati",
     "birth_date": "1946-12-13",
     "nation": "Italy",

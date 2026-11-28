@@ -1,0 +1,39 @@
+{
+  "installer": {
+    "file": "Gold-Edition-2.6.0-x64-Setup.exe",
+    "bytes": 385101617,
+    "sha256": "d91e6987862a2f86527c6312def8d8181ba8bfe35792fb0c7376248a154321d1"
+  },
+  "owned_game_files_verified": 1095,
+  "game_sha256": "7ed30301c26a0879cad31c9205befa62ddf5c191872856171d16bfa9fa9372ad",
+  "preparer_sha256": "83e19bd5abf52504ec798ef71832ab6991d1efdb93badadfe29c3bafa16ab0da",
+  "arch": "AMD64",
+  "gold_intro_sha256": "edf7268d8f0cc2e971dd2fc70640fa9a956f7912e2029cae86cd677e3d891c3e",
+  "catalogue_generation": "6c9ae659c44eafc8",
+  "compatibility_reference": "75e3a8e21a484d16",
+  "launcher_sha256": "dbc48d5b57437b87335c2d65adee9ce313cb8de506408006ac540031ad6ba31b",
+  "version": "2.6",
+  "historical_profiles": 7722,
+  "academy_profiles": 141,
+  "total_supplement_profiles": 7863,
+  "identified_academy_profiles_already_in_stock": 42,
+  "fresh_offline_import_profiles": 588799,
+  "confirmed_legacy_club_assignments": 74,
+  "release_bases": [
+    "701ef65587d8e9cfa7795a2b85f713abdc0a915e",
+    "0b2928f9ee4e65e5b7f58b3684acdadf968a5084"
+  ],
+  "offline_transport": {
+    "tag": "v2.6.0-installer",
+    "parts": 19,
+    "launcher": "Setup.exe"
+  },
+  "native_tests": [
+    "banner classic and localized",
+    "recorded career end",
+    "career data r4",
+    "fresh import and repeat",
+    "upgrade from original lot 6"
+  ],
+  "interactive_windows_test": false
+}

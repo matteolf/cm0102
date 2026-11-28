@@ -1,6 +1,6 @@
 {
-  "generation": "b805fb633f57908a",
-  "total_factory_players": 7722,
+  "generation": "6c9ae659c44eafc8",
+  "total_factory_players": 7863,
   "inputs": [
     {
       "bundle": "historical-rosters-lot500",
@@ -31,13 +31,20 @@
       "bundle": "historical-rosters-lot6",
       "generation": "ff1baada2b84d3aa",
       "players": 1461
+    },
+    {
+      "bundle": "youth-academy",
+      "generation": "b13bba97dd013b0c",
+      "players": 141
     }
   ],
-  "players_sha256": "b805fb633f57908a0d7d458fe12e60ae5eedc64eae3da60419f389d93d3d2e93",
-  "catalog_sha256": "07fe27790abcd2c92e5c5242369153272db366d56bd70219e8eb81300d781dbe",
+  "players_sha256": "6c9ae659c44eafc87161b2240ce0fa06a4a8192f7177b394a0bb6d1714087da3",
+  "catalog_sha256": "bae6517cd7f2941a4d692c2f57ed7f483b0bd974ab86c51cac93cbaae78be092",
   "previous_generation": "75e3a8e21a484d16",
   "club_revision": {
     "profiles_assigned": 74,
     "new_clubs": 34
-  }
+  },
+  "historical_profiles": 7722,
+  "youth_profiles": 141
 }

@@ -23,6 +23,20 @@ def calendar_season(country,year):
     if country=='Australia':return year<=1989
     return country in CALENDAR|{'Chile','Colombia','Ecuador','Paraguay','Peru','Venezuela','Bolivia','New Zealand'}
 
+def career_club_options(clubs,label):
+    # Club abbreviations consisting only of stripped tokens (AFC/AC/FC) have
+    # no identity. An absent alias must never query that empty-key bucket.
+    key=clubkey(label)
+    keys={k for k in (key,CLUB_ALIASES.get(key,''),CLUBS.get(norm(label),'')) if k}
+    return set().union(*(clubs.get(k,set()) for k in keys))
+
+def biography_interval(c,country):
+    start=c['start'];end=c.get('end',start)
+    when=int(dt.date.fromisoformat(c['start_date']).strftime('%Y%m%d')) if c.get('start_date') else history_boundary(country,start)
+    until=int(dt.date.fromisoformat(c['end_date']).strftime('%Y%m%d')) if c.get('end_date') else history_boundary(country,end) if isinstance(end,int) and end>start else when+10000
+    if until<=when:raise ValueError('Career interval ends before its start')
+    return when,until
+
 def history_boundary(country,year):
     return year*10000+(101 if calendar_season(country,year) else 701)
 
@@ -52,10 +66,10 @@ def build(sources,baseline,reference,biographies,output):
         ni=i32(r,83)
         if 0<=ni<len(db.tables[4]):
             for label in (txt(r[4:55]),txt(r[56:82])):
-                if label:clubs[clubkey(label)].add((txt(r[4:55]),txt(db.tables[4][ni][4:55])))
+                if label and clubkey(label):clubs[clubkey(label)].add((txt(r[4:55]),txt(db.tables[4][ni][4:55])))
     def country(label):return countrymap.get(norm(label),countrymap.get(norm(NATIONS.get(label,label)),label))
     def club(label,nation):
-        key=clubkey(label);opts=set().union(*(clubs.get(k,set()) for k in (key,CLUB_ALIASES.get(key,''),CLUBS.get(norm(label),''))))
+        opts=career_club_options(clubs,label)
         local={c for c in opts if c[1]==nation}
         return next(iter(local)) if len(local)==1 else next(iter(opts)) if len(opts)==1 else (label,nation)
     births=collections.defaultdict(set)
@@ -126,11 +140,9 @@ def build(sources,baseline,reference,biographies,output):
             for c in career:
                 start=c.get('start');label=c.get('club')
                 if not isinstance(start,int) or not label:continue
-                ck=clubkey(label);options=set().union(*(clubs.get(k,set()) for k in (ck,CLUB_ALIASES.get(ck,''))))
+                options=career_club_options(clubs,label)
                 if len(options)!=1:continue # A person's nationality is not proof of a club's country.
-                target=next(iter(options));cn=target[1];when=start*10000+(101 if calendar_season(cn,start) else 701)
-                end=c.get('end',start)
-                until=end*10000+(101 if calendar_season(cn,end) else 701) if isinstance(end,int) and end>start else when+10000
+                target=next(iter(options));when,until=biography_interval(c,target[1])
                 intervals.append((when,until,target))
             for identity in identities:
                 for when,until,target in intervals:
@@ -156,7 +168,7 @@ def build(sources,baseline,reference,biographies,output):
                     values=[cp(name),str(born.year),str((born-dt.date(born.year,1,1)).days),cp(nation),str(when),str(end),cp(cname),cp(cn)]
                     if any('\t' in s or '\n' in s for s in values):continue
                     f.write('\t'.join(values)+'\n');rows+=1
-    report={'schema':1,'date_rules':3,'people':len(observations),'interval_rows':rows,'ambiguous_seasons_held':ambiguous,'sources':audit,'biography_inputs':[{'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in biographies],'baseline_sha256':hashlib.sha256(baseline.read_bytes()).hexdigest(),'date_precision':'Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.','save_policy':'New careers only; existing saves keep game transfers.','sha256':hashlib.sha256((output/'careers.tsv').read_bytes()).hexdigest()}
+    report={'schema':1,'date_rules':4,'people':len(observations),'interval_rows':rows,'ambiguous_seasons_held':ambiguous,'sources':audit,'biography_inputs':[{'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in biographies],'baseline_sha256':hashlib.sha256(baseline.read_bytes()).hexdigest(),'date_precision':'Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.','save_policy':'New careers only; existing saves keep game transfers.','sha256':hashlib.sha256((output/'careers.tsv').read_bytes()).hexdigest()}
     (output/'manifest.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='sources'},indent=2))
 
 if __name__=='__main__':

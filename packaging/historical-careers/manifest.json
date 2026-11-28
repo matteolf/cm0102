@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "date_rules": 3,
+  "date_rules": 4,
   "people": 391034,
-  "interval_rows": 1189769,
+  "interval_rows": 1190631,
   "ambiguous_seasons_held": 226625,
   "sources": [
     {
@@ -218,7 +218,7 @@
   ],
   "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
   "save_policy": "New careers only; existing saves keep game transfers.",
-  "sha256": "39b2fa82f5c6efe7ffbe2fd120c74818f1e2fef7d5445c330a30aa44e17322d9",
+  "sha256": "bbb00c58bed0d838cfaf6d218a4fded5c3e8b372e1d8ee4300950497f4eb93df",
   "biography_inputs": [
     {
       "file": "packaging/early-football/biographies.json",
@@ -233,5 +233,8 @@
       "sha256": "ca518a5b2e9bb1b2069be1f7003c4856f24e8fef7726dc4025dbab12c0141857"
     }
   ],
-  "baseline_sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769"
+  "baseline_sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769",
+  "biography_identities_repaired": 248,
+  "ambiguous_identities_preserved": 53,
+  "future_transfer_policy": "Initial-date affiliations only; no scheduled real-world transfers in saved careers."
 }

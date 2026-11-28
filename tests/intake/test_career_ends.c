@@ -6,10 +6,17 @@ int main(void){
  assert(!gold_career_end("Other","Prati","",1946,346,"Italy"));
  assert(!gold_career_end("Pierino","Prati","",1947,346,"Italy"));
  assert(!gold_career_end("Pierino","Prati","",1946,346,"France"));
+ assert(gold_career_end("Adolph","Bachmann","",1890,143,"Switzerland")==1912);
  uint8_t r[432]={0};strcpy((char*)r+32,"Pierino");strcpy((char*)r+84,"Prati");strcpy((char*)r+300,"Italy");
  r[188]=1946&255;r[189]=1946>>8;r[190]=346&255;r[191]=346>>8;
  /* A stale later ZIP observation cannot extend a completed playing career. */
  r[430]=1998&255;r[431]=1998>>8;
  assert(!gold_legend_retired_before(r,1981)&&gold_legend_retired_before(r,1982)&&gold_legend_retired_before(r,1989));
+ memset(r,0,sizeof r);strcpy((char*)r+32,"Recorded");strcpy((char*)r+84,"Career");strcpy((char*)r+300,"Italy");
+ r[188]=1875&255;r[189]=1875>>8;r[430]=1912&255;r[431]=1912>>8;
+ assert(!gold_legend_retired_before(r,1912));assert(gold_legend_retired_before(r,1913));
+ /* Last documented playing year also bounds new admission, not saved retirement. */
+ r[431]|=0x80;assert(!gold_legend_retired_before(r,1912)&&gold_legend_retired_before(r,1913));
+ r[430]=0;r[431]=0;assert(!gold_legend_retired_before(r,2000));
  puts("PASS closed biography careers, exact DOB/nation identity, Prati retirement and stale source admission");
 }

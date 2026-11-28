@@ -1,6 +1,6 @@
 # Catalogo storico Gold
 
-Il catalogo cumulativo contiene 7.722 profili. La base comprende i pacchetti
+Il catalogo cumulativo contiene 7.863 profili, di cui 7.722 storici e 141 giovani. La base comprende i pacchetti
 storici precedenti, le rose del 1902 con Joseph William Agar e il primo
 lotto da 500. I lotti 2, 3 e 4 aggiungono 500 profili ciascuno. Il lotto 5
 aggiunge 500 profili. Il lotto 6 aggiunge 1.461 profili,
@@ -24,6 +24,7 @@ python tools/historical/merge_historical_bundles.py \
   --lot packaging/historical-rosters-lot500-4/EarlyFootballImports \
   --lot packaging/historical-rosters-lot5/EarlyFootballImports \
   --lot packaging/historical-rosters-lot6/EarlyFootballImports \
+  --lot packaging/youth-academy/EarlyFootballImports \
   --output packaging/historical-catalog
 ```
 

@@ -22,7 +22,8 @@ def inventory(game, output, manifest):
     if not files or not (game / 'cm0102.exe').is_file():
         raise ValueError('Give a complete staged game folder')
     commands = ['; Generated installer-owned files; unlisted saves/ZIPs remain.']
-    commands += [f'  Delete "$INSTDIR\\game\\{nsis_path(p.relative_to(game))}"' for p in files]
+    commands += [f'  Delete "$INSTDIR\\game\\{nsis_path(p.relative_to(game))}"' for p in files
+                 if p.relative_to(game).as_posix() != 'HistoricalClubs/clubs.tsv']
     commands += [f'  Delete "$INSTDIR\\game\\{name}"' for name in
                  ('add from downloaded database.lnk', 'Pulisci ZIP.lnk', 'Invia alla repo.lnk')]
     folders = sorted((p for p in game.rglob('*') if p.is_dir()), key=lambda p: len(p.parts), reverse=True)

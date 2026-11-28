@@ -33,7 +33,10 @@
   !define NICKS_TACTICS "../nicks-tactics"
 !endif
 Unicode true
-SetCompressor /SOLID lzma
+!ifndef GOLD_SETUP_COMPRESSOR
+ !define GOLD_SETUP_COMPRESSOR lzma
+!endif
+SetCompressor /SOLID ${GOLD_SETUP_COMPRESSOR}
 ManifestDPIAware true
 
 !include "MUI2.nsh"
@@ -129,8 +132,22 @@ Section "Install"
   SetOutPath "$INSTDIR"
 
   SetOutPath "$INSTDIR\game"
-  File /r "${GAME_DIR}/*"
+  File /r /x HistoricalClubs /x HistoricalCareers "${GAME_DIR}/*"
   !insertmacro InstallGoldBranding
+!if /FileExists "${GAME_DIR}/HistoricalCareers/careers.tsv"
+  SetOutPath "$INSTDIR\game\HistoricalCareers"
+  ${If} ${FileExists} "$OUTDIR\careers.tsv"
+  ${AndIfNot} ${FileExists} "$OUTDIR\careers.tsv.before-2.6"
+    ClearErrors
+    CopyFiles /SILENT "$OUTDIR\careers.tsv" "$OUTDIR\careers.tsv.before-2.6"
+    ${If} ${Errors}
+      MessageBox MB_OK|MB_ICONSTOP "Chiudi il gioco e riprova. Il backup delle carriere non è riuscito."
+      Abort
+    ${EndIf}
+  ${EndIf}
+  File "${GAME_DIR}/HistoricalCareers/*"
+  WriteRegStr HKLM "${UNINSTALL_KEY}" "HistoricalCareerDateRules" "4"
+!endif
 !ifdef PREPARER
   Delete "$INSTDIR\Gold-Prepara-Giocatori.exe"
   Delete "$INSTDIR\Prepara giocatori.lnk"
@@ -148,7 +165,11 @@ Section "Install"
 !ifdef PREPARER
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
+!if /FileExists "${GAME_DIR}/HistoricalClubs/clubs.tsv"
+  File "/oname=gold-historical-clubs.tsv" "${GAME_DIR}/HistoricalClubs/clubs.tsv"
+!else
   File "/oname=gold-historical-clubs.tsv" "../historical-rosters-lot6/HistoricalClubs/clubs.tsv"
+!endif
   CreateDirectory "$INSTDIR\game\HistoricalClubs"
   ClearErrors
   ExecWait '"$INSTDIR\game\add from downloaded database.exe" --merge-historical-clubs "$PLUGINSDIR\gold-historical-clubs.tsv" "$INSTDIR\game\HistoricalClubs\clubs.tsv"' $0
