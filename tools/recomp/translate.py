@@ -77,6 +77,17 @@ def h(v):
     return "0x%xu" % (v & 0xFFFFFFFF)
 
 
+def league_address(value, immediate=False):
+    # Reserve room for the current 35 entries and 13 future entries. Keep
+    # native loop counts unchanged until every added row has a league builder.
+    # The byte just after the original table is used by the fixture scheduler.
+    if 0xb63d60 <= value < 0xb64738 or (immediate and value == 0xb64738):
+        return 0x60000080 + value - 0xb63d60
+    if 0xb63d38 <= value < 0xb63d38 + 35:
+        return 0x60000000 + value - 0xb63d38
+    return value
+
+
 class FunctionWriter:
     def __init__(self, func, image, names, own_name=None):
         """names(addr) gives the C name of the function at a call target. own_name is the name of the
@@ -130,7 +141,7 @@ class FunctionWriter:
             idx = self.reg_read(insn.reg_name(m.index))
             parts.append(idx if m.scale == 1 else f"{idx} * {m.scale}u")
         if m.disp or not parts:
-            parts.append(h(m.disp))
+            parts.append(h(league_address(m.disp)))
         expr = " + ".join(parts)
         if segment and m.segment == X.X86_REG_FS:
             self.features.add("fs segment (SEH chain)")
@@ -150,7 +161,8 @@ class FunctionWriter:
         if op.type == X.X86_OP_REG:
             return self.reg_read(insn.reg_name(op.reg))
         if op.type == X.X86_OP_IMM:
-            return h(op.imm & (0xFFFFFFFF if size == 4 else (1 << (8 * size)) - 1))
+            value = op.imm & ((1 << (8 * size)) - 1)
+            return h(league_address(value, immediate=True))
         if op.type == X.X86_OP_MEM:
             return self.mem_read(size)
         raise Unhandled("operand")
@@ -366,7 +378,7 @@ class FunctionWriter:
         op = ops[0]
         size = op.size or 4
         if op.type == X.X86_OP_IMM:
-            v = h(op.imm)
+            v = self.rd(insn, op, size)
         else:
             self.setup_mem(insn)
             v = self.rd(insn, op)
@@ -457,8 +469,6 @@ class FunctionWriter:
         size = ops[0].size
         a = self.rd(insn, ops[0])
         b = self.rd(insn, ops[1], size)
-        if ops[1].type == X.X86_OP_IMM:
-            b = h(ops[1].imm & int(MASK[size][:-1], 16))
         self.e(f"t0 = {a}; t1 = {b};")
         return size
 

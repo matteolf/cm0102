@@ -1,5 +1,6 @@
 #include "win.h"
 #include "options.h"
+#include "season_league_entries.h"
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
@@ -25,9 +26,9 @@ static void enter(void){f_00827d50();f_0081d010();}
 int main(void)
 {
  setenv("RECOMP_SCRIPT","test",1);
- g_mem=calloc(1,0x1000000);assert(g_mem);cpu.esp=0x1000;wr32(g_mem,0x1004,(uint32_t)-1);wr16(g_mem,0xdd6bde,0xfffd);
+ g_mem=calloc(1,SEASON_LEAGUE_STORAGE_END);assert(g_mem);cpu.esp=0x1000;wr32(g_mem,0x1004,(uint32_t)-1);wr16(g_mem,0xdd6bde,0xfffd);
  wr32(g_mem,0xae23a8,0x20000);
- for(unsigned i=0;i<3;i++){uint32_t p=0x20000+i*290;wr32(g_mem,p,i);snprintf((char *)g_mem+p+4,51,"Nation %u",i);wr32(g_mem,0xb63d60+i*0x48,p);}
+ for(unsigned i=0;i<3;i++){uint32_t p=0x20000+i*290;wr32(g_mem,p,i);snprintf((char *)g_mem+p+4,51,"Nation %u",i);wr32(g_mem,season_league_entry_address(i),p);}
  g_mem[0x2011c]=2;g_mem[0x20000+290+0x11c]=5;g_mem[0x9b5981]=0;g_mem[0x9cc270]=1;
  f_0081dc30();assert(saves==1 && saved[0]);char good[1100];strcpy(good,saved);
  enter();assert(g_mem[0x2011c]==2 && g_mem[0x20000+290+0x11c]==5 && !g_mem[0x9b5981]);

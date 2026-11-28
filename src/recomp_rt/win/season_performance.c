@@ -1,5 +1,6 @@
 /* Exact season hot paths; see docs/research/2026-11-15-june-performance.md. */
 #include "win.h"
+#include "season_league_entries.h"
 #include "startup_log.h"
 #include <stdlib.h>
 
@@ -16,8 +17,9 @@ static uint64_t begin(const char *phase)
 {
     if(!active)return 0;
     uint32_t entry=rt_arg(0);
-    int index=entry>=0xb63d60u && entry<0xb63d60u+35u*72u &&
-        (entry-0xb63d60u)%72u==0 ? (int)((entry-0xb63d60u)/72u) : -1;
+    uint32_t offset = entry - SEASON_LEAGUE_ENTRY_BASE;
+    int index = offset < SEASON_LEAGUE_ENTRY_COUNT * SEASON_LEAGUE_ENTRY_SIZE &&
+        offset % SEASON_LEAGUE_ENTRY_SIZE == 0 ? (int)(offset / SEASON_LEAGUE_ENTRY_SIZE) : -1;
     fprintf(stderr,"recomp: season step BEGIN %s: entry=%d date=%u/%u\n",phase,index,
         rd16(g_mem,0xae2c90u),rd16(g_mem,0xae2c92u));fflush(stderr);return startup_clock();
 }

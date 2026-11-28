@@ -2,6 +2,7 @@
  * libraries and the few process calls. Files are in files.c, exceptions in seh.c.
  * The values follow docs/research/2026-10-14-import-inventory.md section 1.1: the runtime is Windows
  * NT 5.1, so the CRT heap uses only HeapAlloc, HeapFree, HeapReAlloc and HeapSize. */
+#include "season_league_entries.h"
 #include "win.h"
 #include "host.h"
 
@@ -73,7 +74,7 @@ RT_IMPORT(GlobalFree)
 /* Memory that the runtime owns and never frees (command line, environment, COM objects, surfaces). */
 #define STATIC_BASE 0x60000000u
 #define STATIC_SIZE WIN_STATIC_SIZE
-static uint32_t static_top = STATIC_BASE;
+static uint32_t static_top = SEASON_LEAGUE_STORAGE_END;
 
 uint32_t win_static_alloc(uint32_t size)
 {
