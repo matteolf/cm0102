@@ -178,6 +178,14 @@ Section "Install"
     MessageBox MB_OK|MB_ICONSTOP "Historical club registry could not be updated."
     Abort
   ${EndIf}
+  File "/oname=gold-oceania-clubs.tsv" "../oceania/clubs.tsv"
+  ClearErrors
+  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --merge-historical-clubs "$PLUGINSDIR\gold-oceania-clubs.tsv" "$INSTDIR\game\HistoricalClubs\clubs.tsv"' $0
+  ${If} ${Errors}
+  ${OrIf} $0 != 0
+    MessageBox MB_OK|MB_ICONSTOP "Oceania club registry could not be updated."
+    Abort
+  ${EndIf}
   ExecWait '"$INSTDIR\game\add from downloaded database.exe" --sync-bundled' $0
   ${If} $0 == 0
     !insertmacro CleanHistoricalPlayerAdditions

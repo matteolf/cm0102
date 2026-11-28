@@ -4,7 +4,7 @@
   "qualifying": [
     {"nation": "American Samoa", "name": "Pago Youth FC"},
     {"nation": "Cook Islands", "name": "Tupapa Maraerenga FC"},
-    {"nation": "Samoa", "name": "Vaivase-Tai FC"},
+    {"nation": "Samoa", "name": "Vaivase-Tai FC", "gold_name": "Vaivase-tai"},
     {"nation": "Tonga", "name": "Nukuhetulu FC"}
   ],
   "groups": {
