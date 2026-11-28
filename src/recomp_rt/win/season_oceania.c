@@ -63,6 +63,43 @@ static size_t solomon_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
     return sizeof days / sizeof *days;
 }
 
+static size_t samoa_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
+{
+    (void)year;
+    const SeasonLeagueDay days[] = {
+        {25,3,0},{2,4,0},{10,4,0},{16,4,0},{30,4,0},{6,5,0},{20,5,0},{27,5,0},
+        {4,6,0},{18,6,0},{25,6,0},{22,7,0},{29,7,0},{5,8,0},{12,8,0},{10,9,0},
+        {16,9,0},{21,9,0},{23,9,0},{28,9,0},{30,9,0},{4,10,0}
+    };
+    if (capacity < sizeof days / sizeof *days) return 0;
+    memcpy(out, days, sizeof days);
+    return sizeof days / sizeof *days;
+}
+
+static size_t papua_new_guinea_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
+{
+    (void)year;
+    const SeasonLeagueDay days[] = {
+        {1,6,0},{8,6,0},{15,6,0},{22,6,0},{29,6,0},{5,7,0},{12,7,0},{2,8,0},
+        {9,8,0},{16,8,0},{23,8,0},{30,8,0},{21,9,0},{28,9,0}
+    };
+    if (capacity < sizeof days / sizeof *days) return 0;
+    memcpy(out, days, sizeof days);
+    return sizeof days / sizeof *days;
+}
+
+static size_t american_samoa_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
+{
+    (void)year;
+    const SeasonLeagueDay days[] = {
+        {5,7,0},{12,7,0},{26,7,0},{2,8,0},{4,8,0},{9,8,0},{16,8,0},{23,8,0},
+        {30,8,0},{7,9,0},{9,9,0}
+    };
+    if (capacity < sizeof days / sizeof *days) return 0;
+    memcpy(out, days, sizeof days);
+    return sizeof days / sizeof *days;
+}
+
 static void register_division(unsigned start, const char *name, const char *country,
                               unsigned expected, unsigned meetings, SeasonDomesticDates calendar)
 {
@@ -94,6 +131,9 @@ void rt_register_oceania_leagues(void)
         register_division(2023, "Cook Islands Round Cup", "Cook Islands", 6, 3, cook_2023);
         register_division(2023, "Fiji Premier League", "Fiji", 10, 2, fiji_2023);
         register_division(2023, "Telekom S-League", "Solomon Islands", 12, 2, solomon_2023);
+        register_division(2023, "Upolu Premier League", "Samoa", 12, 2, samoa_2023);
+        register_division(2023, "Papua New Guinea Premier Soccer League", "Papua New Guinea", 8, 2, papua_new_guinea_2023);
+        register_division(2023, "FFAS National League", "American Samoa", 11, 1, american_samoa_2023);
         register_division(2023, "Tuvalu A-Division", "Tuvalu", 6, 1, tuvalu_2023);
     }
 }
