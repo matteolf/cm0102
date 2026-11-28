@@ -50,6 +50,19 @@ def remap_national_club_ids(db, remap):
                     put(row, field, remap[old])
 
 
+def new_club(template, club_id, nation_id, name):
+    club = bytearray(template)
+    put(club, 0, club_id)
+    put_name(club, 4, 51, name)
+    put_name(club, 56, 26, name)
+    put(club, 83, nation_id)
+    for field in (87, 91, 96, 105, 110, *range(155, 475, 4), 475, *range(480, 560, 4)):
+        put(club, field, -1)
+    club[95] = 255
+    club[479] = club[580] = 0
+    return club
+
+
 def append_associates(db):
     nations = db.tables[4]
     sides = db.tables[1]
@@ -109,16 +122,7 @@ def append_associates(db):
             additions[block].append(side)
 
         for club_name in sourced_clubs[name]:
-            club = bytearray(club_template)
-            put(club, 0, len(domestic))
-            put_name(club, 4, 51, club_name)
-            put_name(club, 56, 26, club_name)
-            put(club, 83, nation_id)
-            for field in (87, 91, 96, 105, 110, *range(155, 475, 4), 475, *range(480, 560, 4)):
-                put(club, field, -1)
-            club[95] = 255
-            club[479] = club[580] = 0
-            domestic.append(club)
+            domestic.append(new_club(club_template, len(domestic), nation_id, club_name))
 
     sides[:] = sides[:count] + additions[0] + sides[count:] + additions[1]
 
@@ -138,23 +142,32 @@ def assign_tuvalu_division(db, year):
     assign_division(db, nation, name, "A-Division", by_name, season["participants"])
 
 
-def assign_cook_division(db):
-    catalog = json.loads((CATALOG / "cook-islands-2023.json").read_text())
+def assign_catalog_division(db, filename, short_name):
+    catalog = json.loads((CATALOG / filename).read_text())
     nation = next(i for i, row in enumerate(db.tables[4]) if txt(row[4:55]) == catalog["nation"])
     clubs = {txt(row[4:55]): row for row in db.tables[0] if i32(row, 83) == nation}
     participants = []
     for item in catalog["participants"]:
         canonical = item["name"]
-        if canonical in clubs and item["gold_name"] in clubs:
+        alias = item.get("gold_name", canonical)
+        if canonical != alias and canonical in clubs and alias in clubs:
             raise ValueError(f"Two Gold records for {canonical}")
-        row = clubs.get(canonical, clubs.get(item["gold_name"]))
+        row = clubs.get(canonical, clubs.get(alias))
         if row is None:
-            raise ValueError(f"Cook Islands season missing {canonical}")
+            domestic, sides = db.tables[0], db.tables[1]
+            new_id = len(domestic)
+            remap = {i32(r): i32(r) + 1 for r in sides}
+            remap_national_club_ids(db, remap)
+            for side in sides:
+                put(side, 0, remap[i32(side)])
+            row = new_club(next(iter(clubs.values())), new_id, nation, canonical)
+            domestic.append(row)
+            clubs[canonical] = row
         put_name(row, 4, 51, canonical)
         put_name(row, 56, 26, canonical)
         participants.append(canonical)
     clubs = {txt(row[4:55]): row for row in clubs.values()}
-    assign_division(db, nation, catalog["competition"], "Round Cup", clubs, participants)
+    assign_division(db, nation, catalog["competition"], short_name, clubs, participants)
 
 
 def assign_division(db, nation, name, short_name, by_name, participants):
@@ -191,6 +204,7 @@ def main():
     parser.add_argument("--tuvalu-season", type=int, choices=(2021, 2023),
                         help="assign the documented Tuvalu A-Division roster for this edition")
     parser.add_argument("--cook-2023", action="store_true", help="assign the documented 2023 Cook Islands Round Cup")
+    parser.add_argument("--fiji-2023", action="store_true", help="assign the documented 2023 Fiji Premier League")
     args = parser.parse_args()
     if args.destination.exists():
         parser.error("destination must be a new directory")
@@ -199,7 +213,9 @@ def main():
     if args.tuvalu_season:
         assign_tuvalu_division(db, args.tuvalu_season)
     if args.cook_2023:
-        assign_cook_division(db)
+        assign_catalog_division(db, "cook-islands-2023.json", "Round Cup")
+    if args.fiji_2023:
+        assign_catalog_division(db, "fiji-2023.json", "Premier League")
     files = db.output()
     args.destination.mkdir(parents=True)
     for name, data in files.items():

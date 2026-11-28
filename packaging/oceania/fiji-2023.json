@@ -1,0 +1,28 @@
+{
+  "nation": "Fiji",
+  "competition": "Fiji Premier League",
+  "season": 2023,
+  "club_count": 10,
+  "meetings": 2,
+  "relegation_places": 1,
+  "participants": [
+    {"name": "Ba"},
+    {"name": "Labasa", "gold_name": "Labassa"},
+    {"name": "Lautoka"},
+    {"name": "Nadi"},
+    {"name": "Nadroga"},
+    {"name": "Navua"},
+    {"name": "Rewa"},
+    {"name": "Suva"},
+    {"name": "Tailevu Naitasiri"},
+    {"name": "Tavua"}
+  ],
+  "matchday_anchors": [
+    "2023-02-25", "2023-03-04", "2023-03-11", "2023-04-02", "2023-04-15",
+    "2023-04-22", "2023-04-29", "2023-05-06", "2023-05-14", "2023-06-30",
+    "2023-07-09", "2023-07-15", "2023-07-22", "2023-07-28", "2023-08-06",
+    "2023-08-26", "2023-09-09", "2023-09-14"
+  ],
+  "calendar_note": "Uses the earliest date per round in chronological order. Round 1 followed round 9. Rescheduled matches and relegation are not simulated by this single-division configuration.",
+  "sources": ["https://www.rsssf.org/tablesf/fiji2023.html"]
+}

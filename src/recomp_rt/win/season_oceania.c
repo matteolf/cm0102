@@ -37,6 +37,19 @@ static size_t cook_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
     return sizeof days / sizeof *days;
 }
 
+static size_t fiji_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
+{
+    (void)year;
+    const SeasonLeagueDay days[] = {
+        {25,1,0},{4,2,0},{11,2,0},{2,3,0},{15,3,0},{22,3,0},{29,3,0},{6,4,0},
+        {14,4,0},{30,5,0},{9,6,0},{15,6,0},{22,6,0},{28,6,0},{6,7,0},{26,7,0},
+        {9,8,0},{14,8,0}
+    };
+    if (capacity < sizeof days / sizeof *days) return 0;
+    memcpy(out, days, sizeof days);
+    return sizeof days / sizeof *days;
+}
+
 static void register_division(unsigned start, const char *name, const char *country,
                               unsigned expected, unsigned meetings, SeasonDomesticDates calendar)
 {
@@ -66,6 +79,7 @@ void rt_register_oceania_leagues(void)
         register_division(2021, "Tuvalu A-Division", "Tuvalu", 8, 1, tuvalu_2021);
     if (start == 2023) {
         register_division(2023, "Cook Islands Round Cup", "Cook Islands", 6, 3, cook_2023);
+        register_division(2023, "Fiji Premier League", "Fiji", 10, 2, fiji_2023);
         register_division(2023, "Tuvalu A-Division", "Tuvalu", 6, 1, tuvalu_2023);
     }
 }
