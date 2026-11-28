@@ -1,0 +1,40 @@
+{
+  "nation": "Tuvalu",
+  "association_status": "OFC associate",
+  "competition": "Tuvalu A-Division",
+  "seasons": {
+    "2019": {
+      "club_count": 9,
+      "participants": ["Lakena United", "Manu Laeva", "Nauti A1", "Nauti A2", "Niutao", "Tamanuku", "Tofaga A1", "Tofaga A2", "Vaoloa"],
+      "source": "https://www.rsssf.org/tablest/tuvalu2019.html"
+    },
+    "2021": {
+      "club_count": 8,
+      "participants": ["Ha'apai", "Lakena United", "Manu Laeva", "Nauti", "Niutao", "Tamanuku", "Tofaga", "Vaoloa"],
+      "format": "single_round_robin",
+      "matchdays": ["2021-03-06", "2021-03-13", "2021-03-20", "2021-03-27", "2021-04-03", "2021-04-10", "2021-04-17"],
+      "source": "https://www.rsssf.org/tablest/tuvalu2021.html"
+    },
+    "2022": {
+      "documented_participants": ["Nauti", "Tamanuku", "Tofaga", "Vaoloa"],
+      "source": "https://www.rsssf.org/tablest/tuvalu2022.html",
+      "source_notes": "Source calls Vaoloa by its island name, Nui. The league results are incomplete. The separate NBT Cup has its own rules."
+    },
+    "2023": {
+      "club_count": 6,
+      "participants": ["Ha'apai", "Manu Laeva", "Nauti", "Tamanuku", "Tofaga", "Vaoloa"],
+      "format": "single_round_robin",
+      "points": {"win": 3, "draw": 1, "loss": 0},
+      "matchdays": ["2023-03-17", "2023-03-25", "2023-04-01", "2023-04-08", "2023-04-15"],
+      "source": "https://www.rsssf.org/tablest/tuvalu2023.html"
+    },
+    "2024": {
+      "documented_participants": ["Nauti", "Niutao", "Tamanuku", "Tofaga"],
+      "documented_matchdays": ["2024-03-09", "2024-03-16", "2024-03-23"],
+      "source": "https://www.rsssf.org/tablest/tuvalu2024.html",
+      "source_notes": "The same source lists a separate league played in Riversdale, New Zealand."
+    }
+  },
+  "champions_source": "https://www.rsssf.org/tablest/tuvaluchamp.html",
+  "runtime_ready": false
+}

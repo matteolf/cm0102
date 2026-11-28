@@ -1,0 +1,62 @@
+{
+  "nation": "Kiribati",
+  "association_status": "OFC associate",
+  "seasons": {
+    "2023": {
+      "competition": "Te Runga",
+      "format": "groups_then_knockout",
+      "documented_group_sizes": [
+        6,
+        6,
+        6,
+        5
+      ],
+      "group_meetings": 1,
+      "source": "https://www.rsssf.org/tablesk/kiri2023.html",
+      "club_count": 23,
+      "qualifiers_per_group": 4,
+      "third_place_match": true,
+      "start": "2023-11-04",
+      "final": "2023-11-25"
+    },
+    "2025": {
+      "competition": "Te Runga",
+      "format": "groups_then_knockout",
+      "source": "https://www.rsssf.org/tablesk/kiri2025.html",
+      "group_match_minutes": 70,
+      "group_meetings": 1
+    },
+    "2026": {
+      "competition": "KIFF Pro League",
+      "club_count": 14,
+      "format": "first_round_then_split",
+      "championship": {
+        "club_count": 8,
+        "participants": [
+          "Rainbow FC",
+          "Tekinati FC",
+          "Tentanini FC",
+          "Goodlife FC",
+          "Liema FC",
+          "Eita FC",
+          "Teaoraereke FC",
+          "Waterfront FC"
+        ]
+      },
+      "promotion": {
+        "club_count": 6,
+        "participants": [
+          "Bairiki FC",
+          "Dijoren FC",
+          "Outbreak FC",
+          "Profound FC",
+          "Temwaiku FC",
+          "Vodafone FC"
+        ]
+      },
+      "source": "https://www.kiri.football/competitions/kiff-pro-league"
+    }
+  },
+  "champions_source": "https://rsssf.org/tablesk/kirichamp.html",
+  "runtime_ready": false
+}
