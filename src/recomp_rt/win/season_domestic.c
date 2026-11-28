@@ -51,7 +51,7 @@ uint32_t season_domestic_schedule(unsigned year, unsigned clubs, unsigned meetin
                                   const SeasonLeagueDay *dates, size_t date_count, int weekday)
 {
     if (!dates || year < 1800 || year >= 3000 || clubs < 2 ||
-        clubs > SEASON_DOMESTIC_MAX_CLUBS || meetings < 1 || meetings > 2 ||
+        clubs > SEASON_DOMESTIC_MAX_CLUBS || meetings < 1 || meetings > 3 ||
         weekday < -1 || weekday > 6)
         return 0;
     unsigned rounds = (clubs + (clubs & 1u) - 1u) * meetings;
@@ -115,7 +115,7 @@ uint32_t season_domestic_make(uint32_t record, uint32_t nation, unsigned year,
                               unsigned meetings, int weekday, SeasonDomesticDates calendar)
 {
     if (!calendar || year < 1800 || year >= 3000 || meetings < 1 ||
-        meetings > 2 || weekday < -1 || weekday > 6)
+        meetings > 3 || weekday < -1 || weekday > 6)
         return 0;
 
     uint32_t clubs[SEASON_DOMESTIC_MAX_CLUBS];
@@ -228,7 +228,7 @@ static int entry_date(uint32_t field, unsigned year, const SeasonLeagueDay *date
 int season_domestic_register(const SeasonDomesticEntry *d)
 {
     if (!d || !d->nation || !d->record || !d->calendar || d->year < 1800 ||
-        d->year >= 2999 || d->meetings < 1 || d->meetings > 2 ||
+        d->year >= 2999 || d->meetings < 1 || d->meetings > 3 ||
         d->weekday < -1 || d->weekday > 6 || d->update_day > 365 || d->start.year_off)
         return 0;
     int start = date_key(&d->start, d->year), end = date_key(&d->end, d->year);
