@@ -1,0 +1,54 @@
+{
+  "nation": "Papua New Guinea",
+  "competition": "Papua New Guinea Premier Soccer League",
+  "short_name": "Premier Soccer League",
+  "season": 2023,
+  "club_count": 8,
+  "meetings": 2,
+  "participants": [
+    {
+      "name": "Hekari United FC"
+    },
+    {
+      "name": "Port Moresby Strikers"
+    },
+    {
+      "name": "Lae City Dwellers FC"
+    },
+    {
+      "name": "Lae City FC"
+    },
+    {
+      "name": "Gulf Komara FC"
+    },
+    {
+      "name": "FC Morobe Wawens"
+    },
+    {
+      "name": "United Highlands FC"
+    },
+    {
+      "name": "Madang FC"
+    }
+  ],
+  "matchday_anchors": [
+    "2023-07-01",
+    "2023-07-08",
+    "2023-07-15",
+    "2023-07-22",
+    "2023-07-29",
+    "2023-08-05",
+    "2023-08-12",
+    "2023-09-02",
+    "2023-09-09",
+    "2023-09-16",
+    "2023-09-23",
+    "2023-09-30",
+    "2023-10-21",
+    "2023-10-28"
+  ],
+  "calendar_note": "The top four qualify for playoffs. The current build registers the regular stage.",
+  "sources": [
+    "https://www.rsssf.org/tablesp/png2023.html"
+  ]
+}

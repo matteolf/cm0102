@@ -1,0 +1,80 @@
+{
+  "nation": "Samoa",
+  "competition": "Upolu Premier League",
+  "short_name": "Upolu Premier",
+  "season": 2023,
+  "club_count": 12,
+  "meetings": 2,
+  "participants": [
+    {
+      "name": "Vaipuna SC"
+    },
+    {
+      "name": "Lupe ole Soaga"
+    },
+    {
+      "name": "Vaivase-tai FC",
+      "gold_name": "Vaivase-tai"
+    },
+    {
+      "name": "Vaitele-uta SC"
+    },
+    {
+      "name": "Lepea FC",
+      "gold_name": "Lepea"
+    },
+    {
+      "name": "Kiwi FC",
+      "gold_name": "Kiwi"
+    },
+    {
+      "name": "USP FC"
+    },
+    {
+      "name": "Sogi SC",
+      "gold_name": "Sogi"
+    },
+    {
+      "name": "Moata'a FC",
+      "gold_name": "Moataa"
+    },
+    {
+      "name": "Lotopa SC"
+    },
+    {
+      "name": "Togafuafua SC",
+      "gold_name": "Togafuafua"
+    },
+    {
+      "name": "Alamagoto FC"
+    }
+  ],
+  "matchday_anchors": [
+    "2023-04-25",
+    "2023-05-02",
+    "2023-05-10",
+    "2023-05-16",
+    "2023-05-30",
+    "2023-06-06",
+    "2023-06-20",
+    "2023-06-27",
+    "2023-07-04",
+    "2023-07-18",
+    "2023-07-25",
+    "2023-08-22",
+    "2023-08-29",
+    "2023-09-05",
+    "2023-09-12",
+    "2023-10-10",
+    "2023-10-16",
+    "2023-10-21",
+    "2023-10-23",
+    "2023-10-28",
+    "2023-10-30",
+    "2023-11-04"
+  ],
+  "calendar_note": "Two relegation places and withdrawals are documented. The current build registers the league phase.",
+  "sources": [
+    "https://www.rsssf.org/tabless/samoa2024.html"
+  ]
+}

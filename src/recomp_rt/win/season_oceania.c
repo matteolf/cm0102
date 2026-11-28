@@ -64,6 +64,43 @@ static size_t solomon_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
     return sizeof days / sizeof *days;
 }
 
+static size_t samoa_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
+{
+    (void)year;
+    const SeasonLeagueDay days[] = {
+        {25,3,0},{2,4,0},{10,4,0},{16,4,0},{30,4,0},{6,5,0},{20,5,0},{27,5,0},
+        {4,6,0},{18,6,0},{25,6,0},{22,7,0},{29,7,0},{5,8,0},{12,8,0},{10,9,0},
+        {16,9,0},{21,9,0},{23,9,0},{28,9,0},{30,9,0},{4,10,0}
+    };
+    if (capacity < sizeof days / sizeof *days) return 0;
+    memcpy(out, days, sizeof days);
+    return sizeof days / sizeof *days;
+}
+
+static size_t papua_new_guinea_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
+{
+    (void)year;
+    const SeasonLeagueDay days[] = {
+        {1,6,0},{8,6,0},{15,6,0},{22,6,0},{29,6,0},{5,7,0},{12,7,0},{2,8,0},
+        {9,8,0},{16,8,0},{23,8,0},{30,8,0},{21,9,0},{28,9,0}
+    };
+    if (capacity < sizeof days / sizeof *days) return 0;
+    memcpy(out, days, sizeof days);
+    return sizeof days / sizeof *days;
+}
+
+static size_t american_samoa_2023(unsigned year, SeasonLeagueDay *out, size_t capacity)
+{
+    (void)year;
+    const SeasonLeagueDay days[] = {
+        {5,7,0},{12,7,0},{26,7,0},{2,8,0},{4,8,0},{9,8,0},{16,8,0},{23,8,0},
+        {30,8,0},{7,9,0},{9,9,0}
+    };
+    if (capacity < sizeof days / sizeof *days) return 0;
+    memcpy(out, days, sizeof days);
+    return sizeof days / sizeof *days;
+}
+
 static const SeasonOceaniaLeague leagues[] = {
     {"American Samoa", "ASM", "American Samoa National League", "FFAS National League", "american_samoa_national", 0, 2, NULL,
      {"Royal Puma", "Ilaoa & To'omata|Ilaoa & Toomata", "Pago Youth",
@@ -190,15 +227,26 @@ void rt_register_oceania_leagues(void)
 
         SeasonLeagueDay days[SEASON_DOMESTIC_MAX_DAYS];
         uint32_t clubs[SEASON_DOMESTIC_MAX_CLUBS];
-        size_t count = league->calendar ? league->calendar(start, days, SEASON_DOMESTIC_MAX_DAYS) :
+        SeasonDomesticDates calendar = league->calendar;
+        unsigned meetings = league->meetings;
+        if (start == 2023) {
+            unsigned teams = (unsigned)season_domestic_clubs(record, nation, clubs);
+            if (!strcmp(league->code, "WSM") && teams == 12) calendar = samoa_2023;
+            if (!strcmp(league->code, "PNG") && teams == 8) calendar = papua_new_guinea_2023;
+            if (!strcmp(league->code, "ASM") && teams == 11) {
+                calendar = american_samoa_2023;
+                meetings = 1;
+            }
+        }
+        size_t count = calendar ? calendar(start, days, SEASON_DOMESTIC_MAX_DAYS) :
             season_domestic_italian_calendar(start, (unsigned)season_domestic_clubs(record, nation, clubs),
                                             days, SEASON_DOMESTIC_MAX_DAYS);
         if (!count) continue;
         SeasonDomesticEntry entry = {
             .nation = nation, .record = record, .year = start,
-            .region = SEASON_UPDATE_OCEANIA, .meetings = league->meetings, .weekday = -1, .start = days[0],
-            .end = days[count - 1], .calendar = league->calendar,
-            .update_day = league->calendar ? 13 : SEASON_DOMESTIC_SUMMER_ROLLOVER
+            .region = SEASON_UPDATE_OCEANIA, .meetings = meetings, .weekday = -1, .start = days[0],
+            .end = days[count - 1], .calendar = calendar,
+            .update_day = calendar ? 13 : SEASON_DOMESTIC_SUMMER_ROLLOVER
         };
         season_domestic_register(&entry);
     }
