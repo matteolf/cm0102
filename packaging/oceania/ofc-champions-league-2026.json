@@ -1,0 +1,30 @@
+{
+  "edition": 2026,
+  "competition": "OFC Men's Champions League",
+  "qualifying": [
+    {"nation": "American Samoa", "name": "Pago Youth FC"},
+    {"nation": "Cook Islands", "name": "Tupapa Maraerenga FC"},
+    {"nation": "Samoa", "name": "Vaivase-Tai FC"},
+    {"nation": "Tonga", "name": "Nukuhetulu FC"}
+  ],
+  "groups": {
+    "A": [
+      {"nation": "New Zealand", "name": "Auckland City FC"},
+      {"nation": "Solomon Islands", "name": "Central Coast FC"},
+      {"nation": "Tahiti", "name": "AS Vénus", "gold_name": "AS Venus"},
+      {"nation": "New Caledonia", "name": "AS Tiga Sport"}
+    ],
+    "B": [
+      {"nation": "Fiji", "name": "Rewa FC", "gold_name": "Rewa"},
+      {"nation": "Papua New Guinea", "name": "Lae City FC"},
+      {"nation": "Vanuatu", "name": "Galaxy FC"},
+      {"nation": "Cook Islands", "name": "Tupapa Maraerenga FC"}
+    ]
+  },
+  "qualifying_winner": "Tupapa Maraerenga FC",
+  "sources": [
+    "https://www.oceaniafootball.com/ofc-mens-champions-league-2026-qualifying-draw-announced/",
+    "https://www.oceaniafootball.com/draw-confirmed-for-ofc-mens-champions-league-2026/"
+  ],
+  "runtime_ready": false
+}

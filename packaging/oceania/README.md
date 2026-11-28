@@ -12,6 +12,10 @@ preparano la futura integrazione. Il motore 2.6 non li carica.
 - Le regole pubblicate per il 2027 prevedono dodici squadre, andata e
   ritorno e una fase finale. Le quote regionali, le riserve ammesse e
   il posto del playoff sono in formato leggibile dallo sviluppo.
+- L'edizione 2026 della OFC Men’s Champions League e la fase di qualificazione
+  documentano una rappresentante per tutte le undici federazioni. L'audit
+  confronta questi club con Gold a parità di nazione e mostra le corrispondenze
+  da verificare prima della registrazione.
 - La OFC Pro League è una competizione sovranazionale. Le leghe
   nazionali e i collegamenti verso le coppe richiedono regole proprie.
 
