@@ -78,3 +78,8 @@ INSNS[0x66BBAB] = ("push 0x24e", "{ extern unsigned rt_domestic_club_count(uint3
                   "esp -= 4; W32(esp, 0x3bu * rt_domestic_club_count(esi, 10u)); }")
 INSNS[0x66BCF1] = ("mov word ptr [esi + 0x3c], cx", "{ extern unsigned rt_domestic_meetings(uint32_t); "
                   "W16(esi + 0x3cu, rt_domestic_meetings(esi)); }")
+
+# Register eligible additional competitions only after the original table exists.
+INSNS[0x669138] = ("ret", "{ extern void rt_register_oceania_leagues(void); "
+                  "SYNC(); rt_register_oceania_leagues(); LOAD(); RT_AFTER_CALL(); "
+                  "esp += 4; SYNC(); return; }")
