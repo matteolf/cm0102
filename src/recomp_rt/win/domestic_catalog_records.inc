@@ -39,10 +39,8 @@ static void catalog_add_roster(Db *db, const SeasonDomesticLeague *league, int n
         clubs[at] = i;
         reputations[at] = reputation;
     }
-    for (int i = 0; i < size; i++) {
-        put32(extra_row(db, T_CLUB, clubs[i]) + 87, (unsigned)division);
-        touch(db, T_CLUB);
-    }
+    for (int i = 0; i < size; i++)
+        domestic_assign_club(db, clubs[i], division);
 
     for (size_t i = 0; i < sizeof league->clubs / sizeof *league->clubs && league->clubs[i]; i++) {
         if (!curated && size >= MIN_CLUBS) break;
