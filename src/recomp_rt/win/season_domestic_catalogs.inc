@@ -1,3 +1,8 @@
+/* Append this league after the existing catalogs to retain their indices. */
+static const SeasonDomesticLeague south_africa_league[] = {
+    {"South Africa", "RSA", "RSA", "South African Premiership", {0}},
+};
+
 static const SeasonDomesticLeague europe_leagues[] = {
     {"Albania", "ALB", "ALB", "Kategoria Superiore", {0}},
     {"Andorra", "AND", "AND", "Andorran Primera Divisio", {0}},

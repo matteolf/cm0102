@@ -1,9 +1,10 @@
 # Campionati africani per Gold Edition 2.6
 
-L'aggiornamento aggiunge 55 prime divisioni. Copre le 54 federazioni
-membro della CAF, contando anche il Sudafrica con le sue divisioni native,
-e include Réunion e Zanzibar. Si possono selezionare con tutte le date
-di partenza del gioco, dal 1900 al 2026.
+L'aggiornamento mondiale rende disponibili 56 prime divisioni africane.
+Copre le 54 federazioni membro della CAF e include Réunion e Zanzibar.
+L'aggiornamento africano originale ne conteneva 55. Il Sudafrica è stato
+aggiunto con l'aggiornamento mondiale e usa la Premiership come riferimento.
+Le divisioni sono selezionabili con tutte le date di partenza supportate.
 
 Le nuove divisioni usano un girone di andata e ritorno con turni
 settimanali da marzo. Il gioco riusa fino a 12 club del database
@@ -18,6 +19,7 @@ solo il programma. Il setup crea una copia del programma installato
 prima della sostituzione.
 
 - [Federazioni membro della CAF](https://www.cafonline.com/inside-caf/member-associations/)
+- [Sudafrica, Premier Soccer League](https://www.psl.co.za/news/article/5615294-psl-confirms-the-202627-season-calend)
 - [Archivio dei campionati africani RSSSF](https://www.rsssf.org/results-afr.html)
 - [Repubblica Centrafricana](https://www.rsssf.org/tablesc/cafr2025.html) e [Ciad](https://www.rsssf.org/tablest/tsja2025.html)
 - [Comore](https://www.rsssf.org/tablesc/como2025.html) e [Gibuti](https://fdf.dj/?page_id=605)

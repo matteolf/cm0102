@@ -14,7 +14,7 @@ enum {
     /* Match the nation import scan (staff_reserve.c), plus the eight native
      * world and continental rows. */
     SEASON_LEAGUE_ENTRY_CAPACITY = 1024 + 8,
-    SEASON_LEAGUE_ACTIVE_CAPACITY = 234
+    SEASON_LEAGUE_ACTIVE_CAPACITY = 235
 };
 
 _Static_assert(SEASON_LEAGUE_ACTIVE_CAPACITY < UINT8_MAX, "0xff is reserved in the native fixture index");

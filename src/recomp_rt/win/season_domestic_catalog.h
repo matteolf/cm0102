@@ -26,7 +26,7 @@ typedef struct {
 
 unsigned season_installed_updates(void);
 SeasonDomesticCatalog season_domestic_catalog(unsigned index);
-enum { SEASON_DOMESTIC_CATALOG_COUNT = 5 };
+enum { SEASON_DOMESTIC_CATALOG_COUNT = 6 };
 
 const SeasonDomesticLeague *season_africa_leagues(size_t *count);
 void season_register_domestic_leagues(const SeasonDomesticLeague *catalog, size_t count);

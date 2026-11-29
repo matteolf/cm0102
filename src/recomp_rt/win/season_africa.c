@@ -3,8 +3,8 @@
 #include "season_domestic_catalog.h"
 #include "season_comps.h"
 
-/* The 53 CAF countries without a native playable entry, and two associates.
- * South Africa already has native competition creators. */
+/* The original Africa update. South Africa is appended separately to preserve
+ * the league indices used by earlier regional updates. */
 static const SeasonDomesticLeague leagues[] = {
     {"Algeria", "ALG", "ALG", "Algerian Ligue 1", {0}},
     {"Angola", "ANG", "AGO", "Girabola", {0}},

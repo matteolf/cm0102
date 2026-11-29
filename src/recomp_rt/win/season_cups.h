@@ -12,6 +12,8 @@
 
 #include <stdint.h>
 
+uint32_t season_super_cup_history_seed(uint32_t record, uint32_t cup, int slot);
+
 typedef struct {
     const char *file;        /* the source file of the cup class: eng_fa_cup */
     int season;              /* the first season of the format (start year), 2002 or later */

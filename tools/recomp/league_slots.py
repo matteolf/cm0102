@@ -116,12 +116,27 @@ for address, dest, source in (
     (0x5AB0F4, "ecx", "bl"), (0x5AB1D2, "esi", "dl"), (0x5AB2E8, "ecx", "al"),
     (0x5ABCE8, "ecx", "al"), (0x5AC251, "edx", "al"), (0x5AC528, "ecx", "al"),
     (0x5AC858, "ecx", "al"), (0x6B6933, "eax", "al"),
+    (0x904801, "eax", "al"), (0x904AEF, "eax", "al"),
 ):
     value = f"e{source[0]}x & 0xffu"
     register = f"e{dest}" if len(dest) == 2 else dest
     if len(dest) == 2:
         value = f"({register} & 0xffff0000u) | ({value})"
     INSNS[address] = (f"movsx {dest}, {source}", f"{register} = {value};")
+
+# The native UEFA Cup reserves domestic cup places. Regional leagues have no
+# cup record, so use the original next-unqualified-club paths for these slots.
+for address, fallback in ((0x904804, 0x904AB7), (0x904AF2, 0x904B28)):
+    INSNS[address] = ("add esp, 4",
+                      "t0 = esp; t2 = t0 + 4u; SETF(K_ADD | SZ4, t0, 4u, t2, 0); esp = t2; "
+                      f"if (eax >= 35u) goto L_{fallback:x};")
+
+# These callers use key_nation_index_of_nation to look up competition
+# records. Keep the original -1 value for the no-league case.
+for address in (0x412BB6, 0x5797C7, 0x5A981B, 0x5C6CDC, 0x5DFEF0, 0x63C0F7,
+                0x66E5CE, 0x7935DF, 0x7943B5, 0x79DC6B, 0x79F437, 0x7CD73B,
+                0x7F5F1B, 0x904941, 0x906F1B, 0x90EFE2):
+    INSNS[address] = ("movsx eax, al", "eax &= 0xffu; if (eax == 0xffu) eax = UINT32_MAX;")
 
 for address, dest, source in (
     (0x66A2E0, "eax", "edi + ebp"), (0x66A2F2, "eax", "edi"),

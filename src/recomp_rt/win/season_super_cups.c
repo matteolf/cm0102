@@ -140,6 +140,32 @@ static void put_list(uint32_t cup, const uint32_t *clubs, int n)
 #define CLUB_LAST_PLACE 0x5fu           /* s8, the place in it (compare_clubs_by_seeding_pot 0x640590) */
 #define LEAGUE_MAX 48
 
+/* Seed the native super cup when its picker reaches a missing past winner. */
+uint32_t season_super_cup_history_seed(uint32_t record, uint32_t cup, int slot)
+{
+    if (!readable(record) || !readable(cup)) return 0;
+    uint32_t nation = rd32(g_mem, record + 0x5du);
+    uint32_t list = rd32(g_mem, cup + CUP_TEAM_LIST);
+    if (!readable(nation) || !readable(list)) return 0;
+    uint32_t clubs = rd32(g_mem, CLUBS), best = 0;
+    int32_t count = (int32_t)rd32(g_mem, CLUB_COUNT) - 2 * (int32_t)rd32(g_mem, CLUB_COUNT_LESS);
+    int reputation = 0;
+    for (int32_t i = 0; readable(clubs) && i < count; i++) {
+        uint32_t club = clubs + (uint32_t)i * CLUB_SIZE;
+        if (rd32(g_mem, club + 0x53u) != nation) continue;
+        int taken = 0;
+        for (int p = 0; p < slot && !taken; p++)
+            taken = club == rd32(g_mem, list + 6u * (uint32_t)p);
+        if (taken) continue;
+        int candidate = (int16_t)rd16(g_mem, club + 0x80u);
+        if (!best || candidate > reputation) {
+            best = club;
+            reputation = candidate;
+        }
+    }
+    return best;
+}
+
 /* The league's clubs of the last season by place, for the places that the cup finalists leave (O342): the first
  * three of the history rows (comp_util_get_latest_placed_club), then the clubs whose last division (+0x5b) is the
  * league by their last place (+0x5f), as season_new_cups.c division_clubs orders them. Returns the count. */

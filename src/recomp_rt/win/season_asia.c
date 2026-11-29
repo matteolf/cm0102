@@ -72,9 +72,9 @@ unsigned season_installed_updates(void)
     if (has_update_backup(program, "south-america")) updates |= SEASON_UPDATE_SOUTH_AMERICA;
     if (has_update_backup(program, "north-america")) updates |= SEASON_UPDATE_NORTH_AMERICA;
     if (has_update_backup(program, "cup-formats")) updates |= SEASON_UPDATE_CUP_FORMATS;
-    if (!updates) return all_leagues | SEASON_UPDATE_CUP_FORMATS; /* source or portable build */
     if (has_update_backup(program, "world-leagues"))
         return all_leagues | (updates & SEASON_UPDATE_CUP_FORMATS);
+    if (!updates) return all_leagues | SEASON_UPDATE_CUP_FORMATS; /* source or portable build */
     if (has_update_backup(program, "africa")) return updates | legacy;
     if (has_update_backup(program, "oceania")) updates |= SEASON_UPDATE_OCEANIA;
     return updates;
@@ -101,6 +101,9 @@ SeasonDomesticCatalog season_domestic_catalog(unsigned index)
     case 4:
         return (SeasonDomesticCatalog){SEASON_UPDATE_NORTH_AMERICA, "North America", "Mexico",
             north_america_leagues, sizeof north_america_leagues / sizeof *north_america_leagues};
+    case 5:
+        return (SeasonDomesticCatalog){SEASON_UPDATE_AFRICA, "South Africa", "Senegal",
+            south_africa_league, sizeof south_africa_league / sizeof *south_africa_league};
     default:
         return (SeasonDomesticCatalog){0};
     }

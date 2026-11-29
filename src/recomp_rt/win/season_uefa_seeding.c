@@ -56,6 +56,8 @@
 #include "season_league_entries.h"
 #include "win.h"
 #include "season.h"
+#include "season_comps.h"
+#include "season_cups.h"
 #include "season_uefa.h"
 #include "season_nation.h"
 
@@ -64,6 +66,8 @@
 
 #define KEY_CL 0x9cf6e8u
 #define KEY_UC 0x9cf6f0u
+#define CONTINENT_ASIA 0x9cfa0cu
+#define CONTINENT_SOUTH_AMERICA 0x9cfa1cu
 #define COMP_RECORDS 0xae23d0u          /* comp records, 0x6b bytes each */
 #define LEAGUE_ENGLAND (season_league_entry_address(14))
 #define LEAGUE_FRANCE (season_league_entry_address(16))
@@ -415,14 +419,68 @@ void o_00904e30(void);
 void o_004afd80(void);
 static uint32_t early_native_seeding;
 
+/* Return addresses of native domestic super cup history lookups. */
+static int domestic_super_cup_slot(uint32_t caller)
+{
+    if (caller == 0x66620du || caller == 0x666432u || caller == 0x78a365u) return 0;
+    if (caller == 0x6662e1u) return 1;
+    static const struct { uint32_t first, second, alternate; } pickers[] = {
+        {0x42139du, 0x421404u, 0x421475u}, /* Belgium */
+        {0x56d82du, 0x56d894u, 0x56d905u}, /* England */
+        {0x5bf81du, 0x5bf884u, 0x5bf8f5u}, /* France */
+        {0x5ec4e5u, 0x5ec556u, 0x5ec5ecu}, /* Greece */
+        {0x5f8cbdu, 0x5f8d24u, 0x5f8d95u}, /* Netherlands */
+        {0x65fb0du, 0x65fb74u, 0x65fbe5u}, /* Italy */
+        {0x66627cu, 0x666350u, 0x6663c2u}, /* Japan */
+        {0x66dcc5u, 0x66dd36u, 0x66ddccu}, /* South Korea */
+        {0x78a28du, 0x78a2f4u, 0},        /* Northern Ireland */
+        {0x7ccdc5u, 0x7cce36u, 0x7cceccu}, /* Poland */
+        {0x7d330du, 0x7d3374u, 0x7d33e5u}, /* Portugal */
+        {0x858b4du, 0x858bb4u, 0x858c25u}, /* Spain */
+    };
+    for (size_t i = 0; i < sizeof pickers / sizeof *pickers; i++) {
+        if (caller == pickers[i].first) return 0;
+        if (caller == pickers[i].second || (caller && caller == pickers[i].alternate))
+            return 1;
+    }
+    return -1;
+}
+
 /* Gold's native access list reserves a holder slot even before continental
  * winner history exists (0x9042e3..0x9043ba). Supply an eligible seed only
  * during that native assignment; never write a fictitious history row. */
 RT_WRAP(004afd80, early_uefa_holder_seed)
 {
     uint32_t rec=rt_arg(0),place=rt_arg(1),self=early_native_seeding;
+    uint32_t caller = rd32(g_mem, cpu.esp);
     o_004afd80();
-    if(rt_unwinding||cpu.eax||!self||place)return;
+    if (rt_unwinding) return;
+    /* The Asian Super Cup needs two distinct clubs even without past winners. */
+    if (season_code_on() && (caller == 0x410afdu || caller == 0x410b61u)) {
+        uint32_t first = 0;
+        if (caller == 0x410b61u) {
+            uint32_t list = rd32(g_mem, cpu.esi + 0xa7u);
+            first = rd32(g_mem, list);
+        }
+        if (!cpu.eax || cpu.eax == first)
+            cpu.eax = season_comps_top_club(CONTINENT_ASIA, &first, first != 0);
+        return;
+    }
+    /* The Libertadores also reserves a holder slot when its history is empty. */
+    if (caller == 0x4c645du && season_code_on() &&
+        (!cpu.eax || has_place(cpu.eax))) {
+        uint32_t club = season_comps_top_club(CONTINENT_SOUTH_AMERICA, NULL, 0);
+        if (club && !has_place(club)) cpu.eax = club;
+        return;
+    }
+    if (!cpu.eax && season_code_on()) {
+        int slot = domestic_super_cup_slot(caller);
+        if (slot >= 0) cpu.eax = season_super_cup_history_seed(rec, cpu.esi, slot);
+        /* The German League Cup adds the domestic cup winner after five league clubs. */
+        if (caller == 0x5dc8ddu)
+            cpu.eax = season_super_cup_history_seed(rec, cpu.ebp, 5);
+    }
+    if(cpu.eax||!self||place)return;
     uint32_t records=rd32(g_mem,COMP_RECORDS);
     if(rec!=records+0x6bu*rd32(g_mem,KEY_CL)&&rec!=records+0x6bu*rd32(g_mem,KEY_UC))return;
     int entries=(int8_t)g_mem[self+0x438];

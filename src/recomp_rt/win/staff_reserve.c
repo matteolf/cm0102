@@ -6,16 +6,15 @@
  * more than 23,000, and the game stops at the error box "Database.cpp 1844" (0x527e4c). The research is in
  * docs/research/2026-10-17-select-all-databases.md.
  *
- * The official data sets keep 23,000, so the base game allocates and plays as before. A custom data set
- * (database = folder:<name>) keeps 23,000 too, unless the estimate of its Select All need from its files is more
- * than 23,000: then it gets RESERVE_CUSTOM rows. The same estimate runs on the folder that an official choice
- * reads (the game's own Data, or Data-3.9.60 and Data-3.9.65), because players also copy a database into the
- * game's own Data folder (decision O207: the Update Team's November 2007 database then needs 24,218 and stopped
- * at the box). There only a valid estimate above 23,000 gives RESERVE_CUSTOM: the 3.9.68 files estimate 22,986,
- * 3.9.60 and 3.9.65 about 20,700, so the official data keep 23,000 and the base game is unchanged. The test switch RECOMP_STAFF_RESERVE=<rows> sets any
- * size from 23,000 up. RECOMP_SCREEN_LOG=1 prints how many rows a new game used. */
+ * Estimate Select All from the database files and enabled leagues. The original reserve is 23,000.
+ * Larger selections reserve at least 46,000 rows. An unreadable custom database estimate keeps
+ * that larger minimum. RECOMP_STAFF_RESERVE=<rows> overrides the estimate for diagnostics.
+ * RECOMP_SCREEN_LOG=1 prints how many rows a new game used. */
 #include "options.h"
+#include "season.h"
 #include "season_records.h"
+#include "season_domestic_catalog.h"
+#include "season_oceania.h"
 #include "historical_capacity.h"
 #include "win.h"
 #include "../host.h"
@@ -27,7 +26,7 @@
 #include <strings.h>
 
 #define RESERVE_BASE 23000u
-#define RESERVE_CUSTOM 46000u    /* twice the original: the season databases need up to 27,156 */
+#define RESERVE_CUSTOM 46000u    /* minimum for expanded selections with custom databases */
 #define RESERVE_MAX 400000u
 
 #define STAFF_COUNT 0xae2364u   /* g_staff_count */
@@ -38,8 +37,8 @@
 #define ROW_STATE 0x5fu         /* 6 in a blank reserve row (0x52a1c2 loop), 1 in a generated row */
 
 /* The Select All need, estimated from the files of a custom data set (docs/research/2026-10-17-select-all-databases.md,
- * "The estimate"). It counts the four loops of 0x527240 on the file records, with every one of the 27 nations of
- * the league table selected (0xb63d60, names from the key id matcher 0x60d8da..0x60ee33):
+ * "The estimate"). It counts the four loops of 0x527240 on the file records, with native and enabled regional
+ * leagues selected. Native names come from the key id matcher 0x60d8da..0x60ee33:
  * - a club of England with reputation (+0x80) 500 or less: none (0x527334..0x527340, and the same test at
  *   0x527600, 0x527901, 0x527bf9),
  * - loops 1 to 3, a club of a selected nation (+0x53): clamp((rep + 500) * k / 10000, 1, k) less the filled slots,
@@ -91,6 +90,24 @@ static int per_club(int rep, int k)            /* loop 1 from 0x527429, loops 2 
     return n < 2 ? 1 : n > k - 1 ? k : n;
 }
 
+static int regional_nation(const char *code, unsigned updates)
+{
+    if (updates & SEASON_UPDATE_OCEANIA) {
+        size_t count;
+        const SeasonOceaniaLeague *leagues = season_oceania_leagues(&count);
+        for (size_t i = 0; i < count; i++)
+            if (!strncmp(code, leagues[i].code, 4)) return 1;
+    }
+    for (unsigned i = 0; i < SEASON_DOMESTIC_CATALOG_COUNT; i++) {
+        SeasonDomesticCatalog catalog = season_domestic_catalog(i);
+        if (!(updates & catalog.update)) continue;
+        for (size_t j = 0; j < catalog.count; j++)
+            if (!strncmp(code, catalog.leagues[j].code, 4) ||
+                !strncmp(code, catalog.leagues[j].legacy_code, 4)) return 1;
+    }
+    return 0;
+}
+
 /* The estimate, or -1 when a file is missing, a file size is not a whole number of records, or fewer than the 27
  * league nations match: the caller then gives the large reserve. */
 static long staff_reserve_estimate(const char *dir)
@@ -100,19 +117,22 @@ static long staff_reserve_estimate(const char *dir)
             *nk_ = read_data_file(dir, "nat_club.dat", &nk);
     long need = -1, loop4 = 0;
     if (na && cl && nk_ && nn % NATION_REC == 0 && nc % CLUB_REC == 0 && nk % CLUB_REC == 0) {
-        int32_t sel[64], eng = -2;
-        int nsel = 0;
+        int32_t sel[MAX_NATIONS], eng = -2;
+        int nsel = 0, native = 0;
+        unsigned updates = season_code_on() ? season_installed_updates() : 0;
         for (size_t i = 0; i + NATION_REC <= nn && i / NATION_REC < MAX_NATIONS; i += NATION_REC) {
             char name[NAME_LEN + 1];
             memcpy(name, na + i + 4, NAME_LEN);
             name[NAME_LEN] = 0;
+            int is_native = 0;
             for (size_t j = 0; j < sizeof league_nations / sizeof *league_nations; j++)
-                if (!strcasecmp(name, league_nations[j]) && nsel < 64) {
-                    sel[nsel++] = get32(na + i);
-                    if (!strcasecmp(name, "England")) eng = get32(na + i);
-                }
+                is_native |= !strcasecmp(name, league_nations[j]);
+            if (is_native) native++;
+            if (is_native || regional_nation((const char *)na + i + 83, updates))
+                sel[nsel++] = get32(na + i);
+            if (!strcasecmp(name, "England")) eng = get32(na + i);
         }
-        if (nsel < LEAGUE_NATIONS) goto out;
+        if (native < LEAGUE_NATIONS) goto out;
         static const int offs[3] = {0x19f, 0x1b3, 0x1cf}, ks[3] = {5, 7, 3};
         need = 0;
         for (size_t i = 0; i + CLUB_REC <= nc; i += CLUB_REC) {
@@ -141,12 +161,18 @@ out:
     return need;
 }
 
+static uint32_t reserve_for_estimate(long need)
+{
+    if (need < (long)RESERVE_CUSTOM) return RESERVE_CUSTOM;
+    return need > (long)RESERVE_MAX ? RESERVE_MAX : (uint32_t)need;
+}
+
 uint32_t rt_staff_reserve_size(void)
 {
     uint32_t r = RESERVE_BASE;
     if (options_enum(OPT_DATABASE) == DATABASE_CUSTOM && win_data_set_dir()[0]) {
         long need = staff_reserve_estimate(win_data_set_dir());
-        if (need < 0 || need > (long)RESERVE_BASE) r = RESERVE_CUSTOM;
+        if (need < 0 || need > (long)RESERVE_BASE) r = reserve_for_estimate(need);
         if (getenv("RECOMP_SCREEN_LOG"))
             fprintf(stderr, "recomp: staff reserve estimate %ld for Select All, reserve %u\n", need, r);
     } else if (options_enum(OPT_DATABASE) != DATABASE_CUSTOM) {
@@ -155,7 +181,7 @@ uint32_t rt_staff_reserve_size(void)
         if (win_data_set_dir()[0]) snprintf(dir, sizeof dir, "%s", win_data_set_dir());
         else snprintf(dir, sizeof dir, "%s/Data", win_game_dir);
         long need = staff_reserve_estimate(dir);
-        if (need > (long)RESERVE_BASE) r = RESERVE_CUSTOM;
+        if (need > (long)RESERVE_BASE) r = reserve_for_estimate(need);
         if (getenv("RECOMP_SCREEN_LOG"))
             fprintf(stderr, "recomp: staff reserve estimate %ld for Select All (the game's data), reserve %u\n",
                     need, r);
