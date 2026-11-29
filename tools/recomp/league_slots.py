@@ -63,15 +63,25 @@ for address, (original, code) in INSNS.items():
     declarations = " ".join(f"extern uint32_t {name}(void);" for name in functions)
     INSNS[address] = (original, f"{{ {declarations} {code} }}")
 
-# Group the native sort order only on Select Leagues, then add a label row
-# immediately before the first nation of each continent.
+# Group the native sort order only on Select Leagues. Count all selected
+# nations in the first loop, then draw only the expanded groups in the second.
+INSNS[0x81CFBF] = ("push 0x81d010",
+                  "{ extern void rt_setup_reset_league_groups(void); "
+                  "rt_setup_reset_league_groups(); esp -= 4; W32(esp, 0x81d010u); }")
 INSNS[0x81D719] = ("mov dword ptr [esp + 0x14], edx",
                   "{ extern void rt_setup_group_leagues(uint32_t); "
                   "rt_setup_group_leagues(edx); W32(esp + 0x14u, edx); }")
 INSNS[0x81D76D] = ("cmp dword ptr [0xdd7118], ebx",
-                  "{ extern uint32_t rt_setup_continent_heading(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); "
-                  "SYNC(); t3 = rt_setup_continent_heading(edx, ecx, ebp, esi, edi); LOAD(); RT_AFTER_CALL(); "
-                  "edi = t3; t0 = R32(0xdd7118u); t1 = ebx; t2 = t0 - t1; SETF(K_SUB | SZ4,t0,t1,t2,0); }")
+                  "{ extern uint32_t rt_setup_continent_row(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); "
+                  "SYNC(); t3 = rt_setup_continent_row(edx, ecx, ebp, esi, edi); LOAD(); RT_AFTER_CALL(); "
+                  "edi = t3 & 0x7fffffffu; if (t3 & 0x80000000u) goto L_81db7e; "
+                  "t0 = R32(0xdd7118u); t1 = ebx; t2 = t0 - t1; SETF(K_SUB | SZ4,t0,t1,t2,0); }")
+
+# Continent buttons use the same native redraw result as a nation selection.
+INSNS[0x81DCCA] = ("cmp ax, 0xa",
+                  "{ extern int rt_setup_toggle_continent(uint32_t); "
+                  "if (rt_setup_toggle_continent(eax)) goto L_81e48d; "
+                  "t0 = eax & 0xffffu; t1 = 10; t2 = (t0 - t1) & 0xffffu; SETF(K_SUB | SZ2,t0,t1,t2,0); }")
 
 # The same constructor is used on a new game and when reading the league's
 # temporary save file. The original Korean object keeps its original sizes.
