@@ -49,7 +49,6 @@
  * tie ends; it takes the slot of its tie. */
 #include "win.h"
 #include "season.h"
-#include "season_domestic_catalog.h"
 #include "season_uefa.h"
 #include "season_cups.h"
 #include "season_names.h"
@@ -530,13 +529,10 @@ uint32_t season_uefa_cl_qual_table(uint32_t cl, int *rounds_out, uint32_t *name_
     if (!readable(orig) || orig_rounds < 2) return 0;
     uint32_t t = game_malloc(ROUND_SIZE * (uint32_t)L.rounds);
     uint32_t year = (uint32_t)(int16_t)rd16(g_mem, cl + 0x40);
-    int single_leg_qualifiers = year == 2020 && (season_installed_updates() & SEASON_UPDATE_CUP_FORMATS);
     for (int i = 0; t && i < L.rounds && !rt_unwinding; i++) {
         uint32_t rec = t + ROUND_SIZE * (uint32_t)i;
         memcpy(g_mem + rec, g_mem + orig + ROUND_SIZE, ROUND_SIZE);
         const Level *lv = &CL_LEVELS[L.level[i]];
-        /* UEFA played Q1–Q3 over one leg in 2020/21. The play-offs kept both legs. */
-        int legs = single_leg_qualifiers && lv->round_code != 220 ? 1 : lv->legs;
         wr16(g_mem, rec + 7, (uint16_t)lv->round_code);
         wr16(g_mem, rec + 9, (uint16_t)i);
         /* +0xd: the draw bit 0x200, and for a round of single matches (the preliminary round's semi-finals and
@@ -545,15 +541,15 @@ uint32_t season_uefa_cl_qual_table(uint32_t cl, int *rounds_out, uint32_t *name_
          * date, its winner reached its first qualifying round tie a week late, and that round, with every Europa and
          * Conference League round that takes its losers, ended a week late (box Cup.cpp 1278, row A18). The rounds
          * of two legs keep the rule of their second leg (+0xf) from the original's round. */
-        wr16(g_mem, rec + 0xd, (uint16_t)(legs == 1 ? 0x200 | 0x2 | 0x1 : 0x200));
-        if (legs == 1) g_mem[rec + 0x20] = 0;               /* no replay */
+        wr16(g_mem, rec + 0xd, (uint16_t)(lv->legs == 1 ? 0x200 | 0x2 | 0x1 : 0x200));
+        if (lv->legs == 1) g_mem[rec + 0x20] = 0;               /* no replay */
         g_mem[rec + 0xb] = 4;
         wr16(g_mem, rec + 0x18, (uint16_t)L.clubs_in[i]);
         wr16(g_mem, rec + 0x1a, (uint16_t)(L.clubs_in[i] / 2));
         wr16(g_mem, rec + 0x1c, (uint16_t)L.fresh[i]);
         wr16(g_mem, rec + 0x1e, (uint16_t)L.first[i]);
-        g_mem[rec + 0x21] = (uint8_t)legs;
-        g_mem[rec + 0x22] = legs == 1 ? 0 : (uint8_t)lv->gap;
+        g_mem[rec + 0x21] = (uint8_t)lv->legs;
+        g_mem[rec + 0x22] = (uint8_t)lv->gap;
         int d[4] = {lv->draw[0], lv->draw[1], lv->match[0], lv->match[1]};
         run_dates('c', r, lv->round_code, (int)year, d);
         set_dates(t, i, d[0], d[1], d[2], d[3], lv->weekday, year);

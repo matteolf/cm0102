@@ -40,17 +40,23 @@ static void carry(int from, int to, int day, int month, int year_off, int *nd, i
 
 const SeasonUefaKoDate *season_uefa_ko_date(char comp, int season, int round)
 {
+    int reference = season_cup_reference_year(season);
     const SeasonUefaKoDate *last = NULL;
     for (int i = 0; i < season_uefa_ko_dates_count; i++) {
         const SeasonUefaKoDate *d = &season_uefa_ko_dates_table[i];
         if (d->comp != comp || d->round != round) continue;
-        if (d->season == season) return d;
+        if (d->season == reference) {
+            if (reference == season) return d;
+            last = d;
+            break;
+        }
         if (!last || d->season > last->season) last = d;
     }
     /* A season after the table (it ends with 2027/28, the last one UEFA has dates for): the last row's dates moved
      * to the season's weekdays, as tools/seasons/make_uefa_dates.py carries 2026/27 into 2027/28 (Q547 update).
      * An earlier season with no row (a format before the table) keeps the format's dates. */
-    if (!last || season <= last->season) return NULL;
+    if (!last || (reference != season ? last->season != reference : season <= last->season))
+        return NULL;
     static SeasonUefaKoDate out;
     out = *last;
     out.season = season;

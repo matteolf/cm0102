@@ -39,6 +39,11 @@ int main(void)
     CHECK(leg('u', 2009, SEASON_UEFA_KO_FINAL, &d, &m, &y) && d == 12 && m == 5 && y == 2010);
     /* 2019/20: the calendar before the break (Champions League final 30 May 2020). */
     CHECK(leg('c', 2019, SEASON_UEFA_KO_FINAL, &d, &m, &y) && d == 30 && m == 5 && y == 2020);
+    for (int season = 2020; season <= 2021; season++) {
+        CHECK(leg('c', season, SEASON_UEFA_KO_FINAL, &d, &m, &y) && m == 5 && y == season + 1);
+        CHECK(!season_uefa_ko_date('k', season, SEASON_UEFA_KO_PO));
+    }
+    CHECK(season_uefa_ko_date('k', 2022, SEASON_UEFA_KO_PO));
     /* A season before the table (the Conference League before 2021/22): none, the format's dates stay. */
     CHECK(!season_uefa_ko_date('k', 2015, SEASON_UEFA_KO_PO));
     CHECK(!season_uefa_ko_date('u', 2002, SEASON_UEFA_KO_R16));

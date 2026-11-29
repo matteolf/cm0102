@@ -20,7 +20,7 @@ const SeasonUefa *season_uefa_row(int season)
     int start = season_start_year();
     int changing = season_changing_rules();
     if (start == SEASON_FIRST_YEAR && !changing) return NULL;    /* the base game */
-    return season_uefa_table_row(changing ? season : start);
+    return season_uefa_table_row(season_cup_reference_year(changing ? season : start));
 }
 
 static int round_clubs(const SeasonUefaRound *rs, int n, const char *name)
