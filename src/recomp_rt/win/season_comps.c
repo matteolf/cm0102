@@ -189,6 +189,7 @@ static int is_held(const SeasonRule *r)
 
 int season_comps_held(const char *comp, int s)
 {
+    if (comp && !strcmp(comp, conference_league.comp)) s = season_cup_reference_year(s);
     const SeasonRule *r = comp ? row_of(comp, s) : NULL;
     return r ? is_held(r) : -1;
 }

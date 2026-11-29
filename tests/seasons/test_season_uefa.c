@@ -201,6 +201,12 @@ int main(void)
     CHECK(season_uefa_row(2007) == season_uefa_table_row(2007));
     start_year = 2010, changing = 0;
     CHECK(season_uefa_row(2010) == season_uefa_table_row(2010) && season_uefa_row(2012) == season_uefa_table_row(2010));
+    changing = 1;
+    CHECK(season_uefa_row(2020) == season_uefa_table_row(2019));
+    CHECK(season_uefa_row(2021) == season_uefa_table_row(2019));
+    CHECK(season_uefa_row(2022) == season_uefa_table_row(2022));
+    start_year = 2021, changing = 0;
+    CHECK(season_uefa_row(2022) == season_uefa_table_row(2019));
     code_on = 0;
     CHECK(season_uefa_row(2010) == NULL);
 

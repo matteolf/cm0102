@@ -157,7 +157,7 @@ int season_uefa_cl_group_days(int season, int phase, int set, SeasonLeagueDay ou
         wd[i] = phase == 2 ? CL_P2_WD[set][i] : CL_P1_WD[set][i];
     }
     for (size_t r = 0; r < sizeof CL_REAL / sizeof CL_REAL[0]; r++)
-        if (CL_REAL[r].season == season && CL_REAL[r].phase == phase) {
+        if (CL_REAL[r].season == season_cup_reference_year(season) && CL_REAL[r].phase == phase) {
             for (int i = 0; i < 6; i++) {
                 int y = season + CL_REAL[r].tue[i].year_off, m = CL_REAL[r].tue[i].month + 1,
                     d = CL_REAL[r].tue[i].day;
@@ -187,6 +187,6 @@ const SeasonLeagueDay *season_uefa_group_days(int season, int days)
 {
     if (days != 6) return season == 2007 ? UC_2007 : GROUP_DATES_5;
     for (size_t r = 0; r < sizeof EL_REAL / sizeof EL_REAL[0]; r++)
-        if (EL_REAL[r].season == season) return EL_REAL[r].thu;
+        if (EL_REAL[r].season == season_cup_reference_year(season)) return EL_REAL[r].thu;
     return GROUP_DATES_6;
 }

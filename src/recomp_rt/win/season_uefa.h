@@ -13,6 +13,12 @@
 #ifndef RECOMP_SEASON_UEFA_H
 #define RECOMP_SEASON_UEFA_H
 
+/* Use the last ordinary season until data from 2022 is in force. */
+static inline int season_cup_reference_year(int year)
+{
+    return year == 2020 || year == 2021 ? 2019 : year;
+}
+
 #include <stdint.h>
 
 #define SEASON_UEFA_ROUNDS 12

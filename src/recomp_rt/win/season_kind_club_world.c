@@ -2,7 +2,7 @@
  * of the original outside UEFA play an edition only in the seasons that the rules table holds them
  * (docs/research/rules-0.6.0/club-world.tsv). Examples: the Intercontinental Cup to 2004/05 only, the FIFA Club
  * World Championship every year from 2005/06 and not after 2024/25, the Copa Mercosur and the Merconorte Cup
- * in 2001/02 only, the Inter-American Cup never, the Oceania Champions Cup from 2004/05 except 2020/21.
+ * in 2001/02 only, the Inter-American Cup never, the Oceania Champions Cup from 2004/05.
  *
  * Evidence: docs/research/2026-10-18-club-world-idle.md. The method is the state that the original itself uses
  * between two editions of the Club World Championship: the object stays (other code reads it with no null
@@ -38,6 +38,7 @@
 #include "season_club_editions.h"
 #include "season_comps.h"
 #include "season_rules.h"
+#include "season_uefa.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -85,7 +86,14 @@ static int season_game(void)
 /* The row of a class in season s. After the last row of the table the rule stays (Q248): the last row. The Club
  * World Cup, whose last rows do not hold it, plays every 4 years after the table with its last held row (Q3,
  * season_club_editions.h): the seasons 2028/29, 2032/33 and on with the 32 clubs of 2024/25. */
-static const SeasonRule *row_of(const char *file, int s) { return season_club_world_row(file, s); }
+static const SeasonRule *row_of(const char *file, int s)
+{
+    int reference = season_cup_reference_year(s);
+    /* Oceania's 2019 tournament is listed under 2018/19. The 2019/20 row
+     * describes the cancelled knockout stage of the 2020 tournament. */
+    if (reference == 2019 && !strcmp(file, "oceania_club_champ")) reference = 2018;
+    return season_club_world_row(file, reference);
+}
 
 /* -1: no row (the kind changes nothing), 1: the table holds the competition in season s, 0: not held. */
 static int held(const char *file, int s)
@@ -263,8 +271,7 @@ const SeasonRuleKind season_kind_club_world = {"club_world", NULL, NULL, NULL, N
 /* ---- Part b: the knockout of the FIFA Club World Championship (Form K) ----
  *
  * Evidence: docs/research/2026-10-18-club-world-formats.md. The original plays 3 groups of 4 and a knockout of 4
- * (12 clubs). The table gives a knockout of 6 clubs (2005/06, 2006/07, 2020/21) or 7 clubs (2007/08 to 2023/24,
- * not 2020/21): a play-off of the host champion against the OFC winner, quarter-finals, the UEFA and CONMEBOL
+ * (12 clubs). The table gives a knockout of 6 clubs (2005/06, 2006/07) or 7 clubs (2007/08 to 2023/24): a play-off of the host champion against the OFC winner, quarter-finals, the UEFA and CONMEBOL
  * winners in the semi-finals, the final and the third place match. In a season game the start date branch of
  * WorldClubChamp::update_for_date 0x92a6b0 makes, in place of the groups, one Cup_Stage (0x522e00) in stage
  * slot 0 with stage index 0: League::add_result gives a result to the stage slot of the fixture's stage index
@@ -316,19 +323,13 @@ static uint32_t call_cdecl(uint32_t fn, int nargs, const uint32_t *args)
     return r;
 }
 
-/* The club count of the knockout in the edition of year `year`: 6 or 7, or 0 for the original form. With
- * changing rules off the form of the start season stays (Q232). */
-static int knockout_clubs(int year, int *host_in_place_of_ofc)
+/* Six or seven entrants, according to the edition's reference rules. */
+static int knockout_clubs(int year)
 {
-    *host_in_place_of_ofc = 0;
     if (!season_game()) return 0;
-    int s = season_changing_rules() ? year : season_start_year();     /* the form of the start season, Q232 */
-    const SeasonRule *r = s > 0 ? row_of("world_club_champ", s) : NULL;
-    if (!r || (r->clubs != 6 && r->clubs != 7)) return 0;
-    /* 2020/21: the OFC winner withdrew, so the host champion plays in the quarter-finals (club-world.tsv,
-     * row club-world-363). */
-    if (r->clubs == 6 && r->season == 2020) *host_in_place_of_ofc = 1;
-    return r->clubs;
+    int s = season_changing_rules() ? year : season_start_year();
+    const SeasonRule *r = row_of("world_club_champ", s);
+    return r && (r->clubs == 6 || r->clubs == 7) ? r->clubs : 0;
 }
 
 /* ---- Part 26c: the real dates of the knockout (Q401) ----
@@ -442,7 +443,7 @@ static int parent_table(uint32_t obj)
 }
 
 /* Builds the knockout on the start date. Returns 1 when the object now holds Form K. */
-static int build_knockout(uint32_t obj, int clubs, int host_for_ofc)
+static int build_knockout(uint32_t obj, int clubs)
 {
     call_this(0x92a8b0u, obj, 0, NULL);                         /* pick_entrants: 12 clubs into +0xee */
     if (rt_unwinding) return 0;
@@ -452,7 +453,6 @@ static int build_knockout(uint32_t obj, int clubs, int host_for_ofc)
     int order7[7] = {PICK_HOST, PICK_OFC, PICK_AFC, PICK_CAF, PICK_CONCACAF, PICK_UEFA, PICK_CONMEBOL};
     int order6[6] = {PICK_AFC, PICK_CAF, PICK_CONCACAF, PICK_OFC, PICK_UEFA, PICK_CONMEBOL};
     int *order = clubs == 7 ? order7 : order6;
-    if (clubs == 6 && host_for_ofc) order6[3] = PICK_HOST;
     /* The AFC place. pick_entrant 0x92ae60 takes for Asia the record at entry +0x1e of the Asian entry, else the
      * Asian Super Cup (0x92aebf..0x92aec7), which waits from 2003/04 (part a), so each edition would get its last
      * winner. So the AFC club is picked again with the record override (argument 5, 0x92aef7..0x92af0e) of the
@@ -497,7 +497,7 @@ static int build_knockout(uint32_t obj, int clubs, int host_for_ofc)
     const SeasonRule *rules = row_of("world_club_champ", rules_year);
     int direct_penalties = (season_installed_updates() & SEASON_UPDATE_CUP_FORMATS) && rules &&
         ((rules->format_text && strstr(rules->format_text, "penalties without extra time")) ||
-         rules->season == 2020 || rules->season == 2022 || rules->season == 2023);
+         rules->season == 2022 || rules->season == 2023);
     KnockoutDates kd;
     int dated = edition_dates(edition, &kd);
     static uint32_t out;                                        /* rounds, code, is_league */
@@ -880,9 +880,8 @@ void season_club_world_loaded(uint32_t obj)
 RT_WRAP(0092a6b0, world_club_champ_update)
 {
     uint32_t obj = cpu.ecx, today = rt_arg(0);
-    int host_for_ofc;
     int year = (int16_t)rd16(g_mem, obj + YEAR_AT);
-    int clubs = knockout_clubs(year, &host_for_ofc), groups = groups_form(year);
+    int clubs = knockout_clubs(year), groups = groups_form(year);
     if (groups && rd32(g_mem, obj) == CWC_VTABLE && !rd32(g_mem, obj + CWC_DRAWN) && rt_arg(1) == 0) {
         set_start_date(obj, year);                              /* part 26c, Form G */
         int day = (int16_t)rd16(g_mem, obj + CWC_START_DAY);
@@ -909,7 +908,7 @@ RT_WRAP(0092a6b0, world_club_champ_update)
         int start_year = year + (int16_t)rd16(g_mem, obj + CWC_START_OFFSET);
         if ((int16_t)rd16(g_mem, today) == day && (int16_t)rd16(g_mem, today + 2) == start_year) {
             Cpu saved = cpu;
-            int ok = build_knockout(obj, clubs, host_for_ofc);
+            int ok = build_knockout(obj, clubs);
             if (rt_unwinding) return;
             cpu = saved;
             if (!ok && rd32(g_mem, obj + CWC_STAGE_COUNT) == 1) original_form(obj);
