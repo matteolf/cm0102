@@ -6,7 +6,7 @@ Estrai tutto e avvia Setup.exe. Puoi installare da zero o aggiornare Gold.
 
 [Correzione del banner per Gold 2.6 Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-banner-installer.zip). Estrai lo ZIP e avvia Setup.exe.
 
-[Tutti i campionati regionali per Gold 2.6 Windows x64](https://github.com/matteolf/cm0102/raw/refs/heads/main/downloads/Gold-Update-2.6-World-Leagues-x64-Setup.exe).
+[Tutti i campionati regionali per Gold 2.6 Windows x64](https://raw.githubusercontent.com/matteolf/cm0102/main/downloads/Gold-Update-2.6-World-Leagues-x64-Setup.exe).
 Il setup abilita 200 prime divisioni dei sei continenti nel selettore
 delle nuove carriere, con qualsiasi data di partenza supportata (1900–2998).
 Con i campionati nativi si possono selezionare 227 nazioni e territori,
