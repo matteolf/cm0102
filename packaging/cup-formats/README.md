@@ -13,10 +13,17 @@ preliminare dal 2018/19 al 2023/24, l'abolizione dei gol in trasferta dal
 
 Questo aggiornamento applica i quarti e le semifinali in gara unica nel
 2019/20 e i turni di qualificazione in gara unica fino al terzo turno nel
-2020/21. Le date restano quelle compatibili con il calendario di Gold.
-Restano da riprodurre il calendario e le sedi di Lisbona nell'agosto 2020
-e i formati precedenti al 2001/02, inclusa la Coppa dei Campioni.
+2020/21. I quarti e le semifinali del 2019/20 usano i due stadi di Lisbona
+se presenti nel database, con finale allo stadio del Benfica. Il calendario
+resta quello di Gold perché l'edizione 2020/21 inizia nello stesso periodo
+in cui si concluse la 2019/20. Restano da riprodurre le date di agosto 2020
+e i formati precedenti al 2001/02. La cronologia UEFA da riprodurre comprende
+la Coppa dei Campioni a eliminazione diretta dal 1955/56, i due gironi del
+1991/92 e 1992/93 con finale fra le vincitrici, le semifinali in gara unica
+del 1993/94, i quattro gironi dal 1994/95, i sei gironi dal 1997/98 e
+le due fasi a gironi dal 1999/00.
 
+- [Cronologia UEFA delle prime edizioni](https://www.uefa.com/news-media/news/0268-121578ca9f2b-3ebc8c09202b-1000--setting-the-standard-for-club-football/)
 - [Evoluzione della competizione](https://www.uefa.com/uefachampionsleague/competition-format/)
 - [Calendario e formati del 2020](https://www.uefa.com/news-media/news/025c-0f8e787ef28c-879e44a21e77-1000--updated-uefa-competitions-calendar/)
 
@@ -30,8 +37,12 @@ ottavi, senza finale per il terzo posto. La Coppa Intercontinentale FIFA
 annuale è una competizione distinta e parte nel 2024.
 
 Questo aggiornamento manda direttamente ai rigori la finale per il terzo
-posto nelle edizioni in cui la tabella storica lo prevede. La finale per il
-quinto posto e il torneo inaugurale del 2000 restano da implementare.
+posto nelle edizioni in cui è previsto, comprese quelle del 2020, 2022 e
+2023. Restano da implementare la finale per il quinto posto e il torneo
+inaugurale del 2000. Quest'ultimo ebbe due gironi da quattro, con finale
+tra le vincitrici e gara per il terzo posto tra le seconde.
 
 - [Archivio FIFA](https://www.archives.fifa.com/fifa_club_world_cup)
 - [Mondiale per club a 32 e Coppa Intercontinentale FIFA](https://inside.fifa.com/organisation/fifa-council/media-releases/fifa-council-confirms-key-details-for-fifa-club-world-cup-2025-tm)
+- [Mondiale 2000, formato e calendario](https://www.rsssf.org/tablesf/fifa-wcc00.html)
+- [Regolamento FIFA 2023, articolo 13](https://www.wkvoorclubs.nl/wk-voor-clubs-reglement-2023.pdf)
