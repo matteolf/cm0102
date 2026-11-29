@@ -424,8 +424,8 @@ static void test_years(void)
     if (season_date_jump() || season_last_start_year() != SEASON_NEW_GAME_LAST)
         fault("years.jump_default", "the latest start year is %d with the switch %d", season_last_start_year(),
               season_date_jump());
-    if (SEASON_JUMP_LAST < END_YEAR - 1 || SEASON_YEAR_MAX < END_YEAR)
-        fault("years.limits", "date jump to %d, years to %d", SEASON_JUMP_LAST, SEASON_YEAR_MAX);
+    if (SEASON_NEW_GAME_LAST < END_YEAR - 1 || SEASON_YEAR_MAX < END_YEAR)
+        fault("years.limits", "date jump to %d, years to %d", SEASON_NEW_GAME_LAST, SEASON_YEAR_MAX);
 }
 
 /* ---- Known faults ---- */

@@ -4,6 +4,7 @@
 #include "options.h"
 #include "start_date.h"
 #include "season_screen.h"
+#include "seasons_db.h"
 #define SCREENS 0xb74450u
 #define TOP_NODE (SCREENS+0x7d4u+0x0eu)
 #define WIDGETS (0xb77c94u+0xba95eu)
@@ -37,10 +38,10 @@ static void build(void)
     invoke(0x803f80u,SCREENS,2,(uint32_t[]){text("Data iniziale della nuova partita"),0});
     snprintf(line,sizeof line,"Data da applicare: %02d/%02d/%04d",draft.day,draft.month,draft.year);
     label(155,line,3);
-    label(195,draft.year<1965?"Prima del 1965: persone documentate e intake disponibili, non rose complete.":draft.year<2001?"Rose e staff storici, con i formati dei campionati Gold.":"Database disponibili dell epoca e date reali di nascita.",2);
+    label(195,draft.year<1965?"Prima del 1965: persone documentate e intake disponibili, non rose complete.":draft.year<2001?"Rose e staff storici, con i formati dei campionati Gold.":draft.year<=SEASONS_LAST_REAL_START?"Database disponibili dell epoca e date reali di nascita.":"Database precedente con eta e stagioni proiettate.",2);
     label(225,"Scegli giorno, mese e anno. La data vale solo per nuove partite.",1);
     if(error[0])label(255,error,1);
-    else{snprintf(line,sizeof line,"Periodo disponibile: 01/01/%d - 31/12/%d.",START_DATE_YEAR_FIRST,START_DATE_YEAR_LAST);label(255,line,1);}
+    else{snprintf(line,sizeof line,"Periodo disponibile: 01/01/%d - 31/12/%d.",START_DATE_YEAR_FIRST,season_last_start_year());label(255,line,1);}
     uint32_t items=scratch+600;
     static const char *const names[]={"Giorno -","Giorno +","Mese -","Mese +","Anno -", "Anno +","Usa data scelta","Data automatica","Annulla","Anno -10","Anno +10"};
     memset(g_mem+items,0,11*0xd4);
@@ -59,7 +60,7 @@ static void input(void)
     if(id==FIRST_ID+9||id==FIRST_ID+10){
         draft.year+=id==FIRST_ID+9?-10:10;
         if(draft.year<START_DATE_YEAR_FIRST)draft.year=START_DATE_YEAR_FIRST;
-        if(draft.year>START_DATE_YEAR_LAST)draft.year=START_DATE_YEAR_LAST;
+        if(draft.year>season_last_start_year())draft.year=season_last_start_year();
         int n=start_date_days(draft.year,draft.month);if(draft.day>n)draft.day=n;
         error[0]=0;rt_ret_cdecl(REBUILD);return;
     }
@@ -69,7 +70,7 @@ static void input(void)
         else if(field==1){int n=12;draft.month=(draft.month-1+step+n)%n+1;}
         else if(field==2){
             int year=draft.year+step;
-            if(year>=START_DATE_YEAR_FIRST&&year<=START_DATE_YEAR_LAST)draft.year=year;
+            if(year>=START_DATE_YEAR_FIRST&&year<=season_last_start_year())draft.year=year;
         }
         int n=start_date_days(draft.year,draft.month);if(draft.day>n)draft.day=n;
         error[0]=0;rt_ret_cdecl(REBUILD);return;
@@ -87,7 +88,7 @@ static void input(void)
 }
 void start_date_screen_open(int season)
 {
-    if(season_game_on()||season<START_DATE_YEAR_FIRST||season>START_DATE_YEAR_LAST)return;
+    if(season_game_on()||season<START_DATE_YEAR_FIRST||season>season_last_start_year())return;
     if(!scratch)scratch=win_static_alloc(600+11*0xd4);
     selected_season=season;error[0]=0;confirm_mode=confirmed=0;
     if(!start_date_read(season,&draft)){

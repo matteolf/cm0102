@@ -1,5 +1,7 @@
 /* Season databases in the download (seasons_db.h). */
 #include "seasons_db.h"
+#include "start_date.h"
+#include "season.h"
 #include "seasons_zip.h"
 #include "../host.h"
 
@@ -664,8 +666,13 @@ SeasonsPrepareStatus seasons_db_prepare(int start_year, SeasonsPrepare *r)
 
 SeasonsPrepareStatus seasons_db_prepare_year_in(const char *game_dir,const char *save_dir,int year,SeasonsPrepare *r)
 {
-    if(year<1900||year>2026){memset(r,0,sizeof *r);r->status=SEASONS_PREPARE_NO_DATABASE;snprintf(r->error,sizeof r->error,"Anno disponibile: 1900-2026.");return r->status;}
-    for(int candidate=year;candidate>=1900;candidate--){
+    if(year<START_DATE_YEAR_FIRST||year>SEASON_NEW_GAME_LAST){
+        memset(r,0,sizeof *r);
+        r->status=SEASONS_PREPARE_NO_DATABASE;
+        snprintf(r->error,sizeof r->error,"Anni disponibili: %d–%d.",START_DATE_YEAR_FIRST,SEASON_NEW_GAME_LAST);
+        return r->status;
+    }
+    for(int candidate=year;candidate>=START_DATE_YEAR_FIRST;candidate--){
         if(candidate==2001){memset(r,0,sizeof *r);return r->status=SEASONS_PREPARE_OFFICIAL;}
         if(!seasons_db_for_season(candidate))continue;
         SeasonsPrepareStatus status=seasons_db_prepare_in(game_dir,save_dir,candidate,r);

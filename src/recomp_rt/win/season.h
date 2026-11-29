@@ -23,16 +23,14 @@
 #define SEASON_FIRST_YEAR 2001       /* the start year of the original, the base game */
 /* The year limits (0.6.2 slice 1, season_years.c). Each is its own value: the rules tables end at SEASON_RULE_LAST
  * (season_rules.h), and after a table's last row its rule stays, with no end year. */
-#define SEASON_NEW_GAME_LAST 2099    /* the latest start year of a new game (season_set_new_game, RECOMP_START_SEASON) */
-#define SEASON_JUMP_LAST 2300        /* the latest start year of a date jump (the date jump switch) */
+#define SEASON_NEW_GAME_LAST 2998    /* the latest start year of a new game (season_set_new_game, RECOMP_START_SEASON) */
 #define SEASON_YEAR_MAX 32767        /* the largest year of the game date (s16 at 0xae2c92): the only upper limit of a
                                         season in the season hooks, a season part and its news (no year limit) */
 
-/* The date jump switch RECOMP_DATE_JUMP=1 (test only, Q30): a new game starts up to SEASON_JUMP_LAST. Read once at
- * the start (season_init). Off, every new game starts by SEASON_NEW_GAME_LAST, as before. */
+/* The legacy date-jump diagnostics switch RECOMP_DATE_JUMP=1. */
 int season_date_jump(void);
 
-/* The latest start year of a new game: SEASON_JUMP_LAST with the date jump switch, else SEASON_NEW_GAME_LAST. */
+/* The last safe start before the dormant-competition year, 2999. */
 int season_last_start_year(void);
 
 /* 1 for a season that a season part, its news and the season hooks take: SEASON_FIRST_YEAR to SEASON_YEAR_MAX. */

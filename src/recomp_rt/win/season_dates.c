@@ -470,10 +470,15 @@ static int plan_for_folder(const char *dir, int N, Plan *p)
     if (dir[0]) snprintf(folder, sizeof folder, "%s", dir);
     else snprintf(folder, sizeof folder, "%s/Data", win_game_dir);
     const SeasonKnownDb *k = seasons_db_identify(folder);
+    int real_dates = N <= SEASONS_LAST_REAL_START && start_date_absolute_year();
     if (k && (k->role == SEASONS_ROLE_OFFICIAL_BASE || k->role == SEASONS_ROLE_OFFICIAL_VERSION)) {
         p->name = k->name;
         p->D = SEASON_FIRST_YEAR;
         p->contract_old = p->contract_real = N - SEASON_FIRST_YEAR;
+        if (N > SEASONS_LAST_REAL_START) {
+            p->birth = p->joined = p->officials = p->careers = p->kept = p->contract_real;
+            p->history = p->nation_history = p->contract_real;
+        }
         return 1;
     }
     const SeasonDateShifts *row = k ? season_dates_for(k->name) : NULL;
@@ -492,11 +497,11 @@ static int plan_for_folder(const char *dir, int N, Plan *p)
         p->name = k->name;
         p->D = k->season;
         p->row = row;
-        p->birth = row->birth + (start_date_absolute_year()?0:e);
-        p->joined = row->joined + (start_date_absolute_year()?0:e);
+        p->birth = row->birth + (real_dates ? 0 : e);
+        p->joined = row->joined + (real_dates ? 0 : e);
         p->officials = row->officials + e;
-        p->careers = row->staff_history + (start_date_absolute_year()?0:e);
-        p->kept = start_date_absolute_year()?0:e;
+        p->careers = row->staff_history + (real_dates ? 0 : e);
+        p->kept = real_dates ? 0 : e;
         p->history = row->comp_history + e;
         p->nation_history = row->nation_history + e;
         p->last_rows = row->last_rows ? row->last_rows + e : 0;
@@ -514,7 +519,7 @@ static int plan_for_folder(const char *dir, int N, Plan *p)
     p->name = "Custom database";
     p->D = D;
     p->birth = p->joined = p->careers = d + e;
-    p->kept = start_date_absolute_year()?0:e;
+    p->kept = real_dates ? 0 : e;
     p->officials = (D >= 2020) + e;
     p->history = p->nation_history = (D >= 2010 ? d : 0) + e;
     p->contract_old = d + e;

@@ -95,17 +95,15 @@ void season_init(void)
 {
     if (!season_code_on()) return;
     tier_a();                            /* the Tier A switch: read once, at the start (tier_a.c) */
-    if (season_date_jump()) fprintf(stderr, "recomp: date jump switch on: a new game starts up to %d\n", SEASON_JUMP_LAST);
+    if (season_date_jump()) fprintf(stderr, "recomp: date jump diagnostics enabled\n");
     const char *v = getenv("RECOMP_START_SEASON");     /* test only, until the Choose Season screen */
     if (!v || !*v) return;
     int y = atoi(v);
     if (y < SEASON_EARLIEST_YEAR || y > season_last_start_year()) {
-        fprintf(stderr, "recomp: RECOMP_START_SEASON=%s is not a year from %d to %d, so 2001 is used%s\n", v,
-                SEASON_FIRST_YEAR, season_last_start_year(),
-                season_date_jump() ? "" : " (a later year needs the date jump switch RECOMP_DATE_JUMP=1)");
+        fprintf(stderr, "recomp: RECOMP_START_SEASON=%s is not a year from %d to %d, so 2001 is used\n",
+                v, SEASON_EARLIEST_YEAR, season_last_start_year());
         return;
     }
-    if (y > SEASON_NEW_GAME_LAST) fprintf(stderr, "recomp: date jump: a new game in %d\n", y);
     new_year = y;
     rt_season_year = (uint32_t)y;
     fprintf(stderr, "recomp: a new game starts in %d/%02d\n", y, (y + 1) % 100);

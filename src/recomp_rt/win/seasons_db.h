@@ -25,6 +25,7 @@
 
 #include "dbfolders.h"
 
+#define SEASONS_LAST_REAL_START 2026 /* last start using real birth dates where available */
 #define SEASONS_FIRST 2001          /* the first season, 2001/02 */
 #define SEASONS_COUNT 25            /* 2001/02 to 2025/26 */
 #define SEASONS_EXTRA_MAX 8         /* the most known extra versions listed for one season */
