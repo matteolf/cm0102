@@ -27,6 +27,12 @@ for address in (0x52bde8, 0x52bea8, 0x52c4a8):
         'if (cc_e(F)) { if (R32(esp + 0x7ecu) && R32(esi + 0x37u) == 0) goto L_52c649; '
         'goto L_52880d; }')
 
+# Cup::create_tie_fixtures still has the tie offset in EDI here.
+INSNS[0x51ce6c] = ('movsx dx, byte ptr [eax + 5]',
+    '{ extern void rt_uefa_lisbon_venue(uint32_t, uint32_t, uint32_t); '
+    'rt_uefa_lisbon_venue(esi, eax, edi / 53u); '
+    'edx = (edx & 0xffff0000u) | (uint16_t)(int16_t)(int8_t)R8(eax + 5u); }')
+
 # The original AI's final random loan-attempt gate; all subsequent checks stay native.
 INSNS[0x84ab50] = ('jle 0x84ab99',
     'if (cc_le(F) && !rt_market_loan_chance(esi, ebx, eax, edi)) goto L_84ab99;')

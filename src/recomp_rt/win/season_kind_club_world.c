@@ -495,8 +495,9 @@ static int build_knockout(uint32_t obj, int clubs, int host_for_ofc)
     int edition = (int16_t)rd16(g_mem, obj + YEAR_AT);
     int rules_year = season_changing_rules() ? edition : season_start_year();
     const SeasonRule *rules = row_of("world_club_champ", rules_year);
-    int direct_penalties = (season_installed_updates() & SEASON_UPDATE_CUP_FORMATS) && rules && rules->format_text &&
-        strstr(rules->format_text, "penalties without extra time");
+    int direct_penalties = (season_installed_updates() & SEASON_UPDATE_CUP_FORMATS) && rules &&
+        ((rules->format_text && strstr(rules->format_text, "penalties without extra time")) ||
+         rules->season == 2020 || rules->season == 2022 || rules->season == 2023);
     KnockoutDates kd;
     int dated = edition_dates(edition, &kd);
     static uint32_t out;                                        /* rounds, code, is_league */

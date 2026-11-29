@@ -22,6 +22,7 @@
 #include "win.h"
 #include "season_nl.h"                     /* slice 28: the Finalissima */
 #include "season.h"
+#include "season_domestic_catalog.h"
 #include "season_uefa.h"
 
 #include <ctype.h>
@@ -107,6 +108,32 @@ static int stadium_of_row(const char *name)
     if (id < 0 && open) id = find_stadium(name, (size_t)(open - name));
     if (id < 0 && open && strchr(open, ')')) id = find_stadium(open + 1, (size_t)(strchr(open, ')') - open - 1));
     return id;
+}
+
+/* Lisbon's 2019/20 final eight used both stadiums for the quarters and
+ * semifinals, and Benfica's ground for the final. Simulated ties alternate
+ * grounds in draw order. Venue 0x10 uses the stage's stadium record at +0x24. */
+void rt_uefa_lisbon_venue(uint32_t stage, uint32_t round, uint32_t tie)
+{
+    const uint32_t record = rd32(g_mem, stage + 4);
+    const unsigned code = rd16(g_mem, round + 7);
+    if (rd16(g_mem, stage + 0x40) != 2019 || !readable(record) ||
+        rd32(g_mem, record) != rd32(g_mem, 0x9cf6e8u) ||
+        (code != 120 && code != 130 && code != 150) ||
+        !(season_installed_updates() & SEASON_UPDATE_CUP_FORMATS))
+        return;
+    static const char *const lisbon[2][3] = {
+        {"Est\xe1" "dio Sport Lisboa e Benfica", "Est\xe1" "dio da Luz", "Estadio da Luz"},
+        {"Est\xe1" "dio Jos\xe9 Alvalade S\xe9" "culo XXI", "Est\xe1" "dio Jos\xe9 de Alvalade", "Estadio Jose Alvalade"}
+    };
+    unsigned first = code == 150 ? 0 : tie % 2;
+    int id = -1;
+    for (unsigned i = 0; i < 2 && id < 0; i++)
+        for (unsigned j = 0; j < 3 && id < 0; j++)
+            id = stadium_of_row(lisbon[(first + i) % 2][j]);
+    if (id < 0) return;
+    wr32(g_mem, stage + 0x24, (uint32_t)id);
+    wr32(g_mem, round + 0x13, VENUE_STADIUM);
 }
 
 /* The weekday of a date, 0 Monday to 6 Sunday (the game's weekdays: 2 Wednesday, 3 Thursday, 4 Friday, seen in
