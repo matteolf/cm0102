@@ -1,11 +1,11 @@
 #include "win.h"
 #include "season.h"
-#include "season_africa.h"
+#include "season_domestic_catalog.h"
 #include "season_comps.h"
 
 /* The 53 CAF countries without a native playable entry, and two associates.
  * South Africa already has native competition creators. */
-static const SeasonAfricaLeague leagues[] = {
+static const SeasonDomesticLeague leagues[] = {
     {"Algeria", "ALG", "ALG", "Algerian Ligue 1", {0}},
     {"Angola", "ANG", "AGO", "Girabola", {0}},
     {"Benin", "BEN", "BEN", "Benin Ligue Pro", {0}},
@@ -63,17 +63,17 @@ static const SeasonAfricaLeague leagues[] = {
     {"Zanzibar", "ZAN", "ZAN", "Zanzibar Premier League", {"KMKM SC", "JKU SC", "Jamhuri SC", "Kipanga FC", "KVZ FC", "Mlandege FC", "Mafunzo FC", "Zimamoto FC"}},
 };
 
-const SeasonAfricaLeague *season_africa_leagues(size_t *count)
+const SeasonDomesticLeague *season_africa_leagues(size_t *count)
 {
     *count = sizeof leagues / sizeof *leagues;
     return leagues;
 }
 
-void rt_register_africa_leagues(void)
+void season_register_domestic_leagues(const SeasonDomesticLeague *catalog, size_t count)
 {
     unsigned year = (unsigned)season_start_year();
-    for (size_t i = 0; i < sizeof leagues / sizeof *leagues; i++) {
-        uint32_t record = season_comps_record(leagues[i].name);
+    for (size_t i = 0; i < count; i++) {
+        uint32_t record = season_comps_record(catalog[i].name);
         if (!record) continue;
         uint32_t nation = rd32(g_mem, record + 0x5du);
         if (!nation) continue;

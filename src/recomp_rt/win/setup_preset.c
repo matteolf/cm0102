@@ -54,7 +54,7 @@ static void restore_setup(void)
  size_t bytes=strlen(flags);
  unsigned saved_count=(unsigned)(bytes/2);
  if(bytes%2 || saved_count>count ||
-    (saved_count!=count && saved_count!=35 && saved_count!=53) ||
+    (saved_count!=count && saved_count!=35 && saved_count!=53 && saved_count!=108) ||
     version!=(saved_count==SEASON_LEAGUE_ENTRY_COUNT?2:3) || (unsigned)preferred>=saved_count ||
     !layout(key,nations,count))return;
  /* Earlier builds have the same ordered prefix of nations. */

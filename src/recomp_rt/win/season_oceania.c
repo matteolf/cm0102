@@ -2,7 +2,7 @@
 #include "season.h"
 #include "season_comps.h"
 #include "season_oceania.h"
-#include "season_africa.h"
+#include "season_domestic_catalog.h"
 
 #define COMP_NATION 0x5du
 
@@ -210,5 +210,9 @@ void rt_register_oceania_leagues(void)
         };
         season_domestic_register(&entry);
     }
-    rt_register_africa_leagues();
+    size_t count;
+    const SeasonDomesticLeague *catalog = season_africa_leagues(&count);
+    season_register_domestic_leagues(catalog, count);
+    catalog = season_asia_leagues(&count);
+    season_register_domestic_leagues(catalog, count);
 }
