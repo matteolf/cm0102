@@ -84,6 +84,7 @@ TARGETS = [
     ("den-swe", r"Danish Superliga", "Danish Premier Division"),
     ("den-swe", r"Danish 1st Division", "Danish First Division"),
     ("den-swe", r"Danish 2nd Division( group [123])?", "Danish Second Division"),
+    ("eng", r"Premier League", "English Premier Division"),
     ("eng", r"Conference Premier|National League", "English Conference"),
     ("eng", r"League One", "English Second Division"),
     ("fra", r"Ligue 1", "French First Division"),
@@ -91,6 +92,7 @@ TARGETS = [
     ("fra", r"Championnat National", "French National"),
     ("fra", r"CFA|National 2", "French CFA"),
     ("fra", r"CFA 2|National 3", "French Lower Division"),
+    ("ger", r"Bundesliga", "German First Division"),
     ("ger", r"Regionalliga Nord", "German Regional Division North"),
     ("ger", r"Regionalliga Süd", "German Regional Division South"),
     ("ger", r"3\. Liga", "German Regional Division North"),   # slice 20: the 3. Liga in the GerRegional object
@@ -142,6 +144,7 @@ TARGETS = [
     ("rus-tur", r"Turkish Premier Division \(real: .*\)", "Turkish Premier Division"),
     ("rus-tur", r"Turkish 2\. Division Category A \(real: .*\)", "Turkish 2. Division Category A"),
     ("rus-tur", r"Turkish 2\. Division Category B \(real: .*\)", None, SKIP_GROUPS),
+    ("spa", r"La Liga", "Spanish First Division"),
     ("spa", r"Segunda División B Group I", "Spanish Second Division B1"),
     ("spa", r"Segunda División B Group II", "Spanish Second Division B2"),
     ("spa", r"Segunda División B Group III", "Spanish Second Division B3"),
@@ -211,7 +214,7 @@ def build():
                 rule_rows[(part, season_of(r["season"]))].append(
                     {"name": r["name"], "comp": r["comp"], "comp_file": make_rules.comp_file(r["comp_file"])})
     out, report, missing = [], [], []
-    placed = {}                                    # (season, club id) -> (part, label)
+    placed = set()                                 # (season, club id, database name)
     for part, season, label, rows in read_lists():
         target, why = target_of(part, season, label, rows, rule_rows)
         have = [r for r in rows if r["db_club_id"].strip()]
@@ -228,11 +231,12 @@ def build():
                 # nation of the division (season_clubs.c), else the place is a missing club.
                 out.append((season, target, -1, plain(r["club"]), plain(r["club"])))
                 continue
-            key = (season, int(r["db_club_id"]))
+            # Historic databases can reuse a record ID for a different club.
+            key = (season, int(r["db_club_id"]), r["db_club"].strip())
             if key in placed:
                 twice.append(r["db_club"])
                 continue
-            placed[key] = (part, label)
+            placed.add(key)
             out.append((season, target, int(r["db_club_id"]), r["db_club"].strip(), plain(r["club"])))
         note = f"{len(twice)} clubs already in another list: {', '.join(twice)}" if twice else ""
         report.append((season, part, label, len(rows), len(have), target, note))

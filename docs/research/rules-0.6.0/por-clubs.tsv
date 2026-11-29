@@ -1610,3 +1610,129 @@ season	division	club	db_club_id	db_club	db_division	source
 2025/26	Liga 3 Série B	Mafra	6951	CD Mafra	Portuguese Second Division B Central	https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_3_(Portugal)
 2025/26	Liga 3 Série B	Covilhã	5194	SC Covilhã	Portuguese Second Division B Central	https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_3_(Portugal)
 2025/26	Liga 3 Série B	União de Santarém	958	UD Santarém	Portuguese Second Division B South	https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_3_(Portugal)
+2018/19	Primeira Liga	Belenenses SAD			Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	Boavista	1690	Boavista Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	CD Aves	1092	Clube Desportivo das Aves	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	CD Feirense	3967	Clube Desportivo Feirense	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	CD Nacional	7710	Clube Desportivo Nacional	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	CD Santa Clara	10123	Clube Desportivo Santa Clara	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	CD Tondela	11653	Clube Desportivo de Tondela	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	CS Marítimo	7111	Clube Sport Marítimo	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	FC Porto	8983	Futebol Clube do Porto	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	GD Chaves	2438	Grupo Desportivo de Chaves	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	Moreirense FC	7549	Moreirense Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	Portimonense SC	8981	Portimonense Sporting Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	Rio Ave FC	9566	Rio Ave Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	SL Benfica	1497	Sport Lisboa e Benfica	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	Sporting Braga	1815	Sporting Clube de Braga	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	Sporting CP	10915	Sporting Clube de Portugal	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	Vitória Guimarães	12544	Vitória Sport Club	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2018/19	Primeira Liga	Vitória Setúbal	12546	Vitória Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/pt.1.json
+2019/20	Primeira Liga	Belenenses SAD			Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Boavista	1690	Boavista Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	CD Aves	1092	Clube Desportivo das Aves	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	CD Santa Clara	10123	Clube Desportivo Santa Clara	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	CD Tondela	11653	Clube Desportivo de Tondela	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	CS Marítimo	7111	Clube Sport Marítimo	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	FC Famalicão	3923	Futebol Clube de Famalicão	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	FC Porto	8983	Futebol Clube do Porto	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Gil Vicente	4390	Gil Vicente Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Moreirense FC	7549	Moreirense Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Paços de Ferreira	8441	Futebol Clube Paços de Ferreira	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Portimonense SC	8981	Portimonense Sporting Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Rio Ave FC	9566	Rio Ave Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	SL Benfica	1497	Sport Lisboa e Benfica	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Sporting Braga	1815	Sporting Clube de Braga	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Sporting CP	10915	Sporting Clube de Portugal	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Vitória Guimarães	12544	Vitória Sport Club	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2019/20	Primeira Liga	Vitória Setúbal	12546	Vitória Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/pt.1.json
+2022/23	Primeira Liga	Boavista	1690	Boavista Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	CD Santa Clara	10123	Clube Desportivo Santa Clara	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	CS Marítimo	7111	Clube Sport Marítimo	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	Casa Pia AC	2262	Casa Pia Atlético Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	FC Arouca	864	Futebol Clube de Arouca	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	FC Famalicão	3923	Futebol Clube de Famalicão	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	FC Porto	8983	Futebol Clube do Porto	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	FC Vizela	12566	Futebol Clube Vizela	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	GD Chaves	2438	Grupo Desportivo de Chaves	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	GD Estoril	3675	Grupo Desportivo Estoril-Praia	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	Gil Vicente	4390	Gil Vicente Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	Paços de Ferreira	8441	Futebol Clube Paços de Ferreira	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	Portimonense SC	8981	Portimonense Sporting Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	Rio Ave FC	9566	Rio Ave Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	SL Benfica	1497	Sport Lisboa e Benfica	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	Sporting Braga	1815	Sporting Clube de Braga	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	Sporting CP	10915	Sporting Clube de Portugal	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2022/23	Primeira Liga	Vitória Guimarães	12544	Vitória Sport Club	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/pt.1.json
+2023/24	Primeira Liga	Boavista FC	1690	Boavista Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	CF Estrela da Amadora	3369	C.F. Estrela da Amadora	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Casa Pia AC	2262	Casa Pia Atlético Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	FC Arouca	864	Futebol Clube de Arouca	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	FC Famalicão	3923	Futebol Clube de Famalicão	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	FC Porto	8983	Futebol Clube do Porto	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	FC Vizela	12566	Futebol Clube Vizela	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	GD Chaves	2438	Grupo Desportivo de Chaves	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	GD Estoril Praia	3675	Grupo Desportivo Estoril-Praia	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Gil Vicente FC	4390	Gil Vicente Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Moreirense FC	7549	Moreirense Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Portimonense SC	8981	Portimonense Sporting Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Rio Ave FC	9566	Rio Ave Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	SC Farense	3935	Sporting Clube Farense	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Sport Lisboa e Benfica	1497	Sport Lisboa e Benfica	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Sporting Clube de Braga	1815	Sporting Clube de Braga	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Sporting Clube de Portugal	10915	Sporting Clube de Portugal	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2023/24	Primeira Liga	Vitória Guimarães	12544	Vitória Sport Club	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/pt.1.json
+2024/25	Primeira Liga	AVS			Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Boavista FC	1690	Boavista Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	CD Nacional	7710	Clube Desportivo Nacional	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	CD Santa Clara	10123	Clube Desportivo Santa Clara	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	CF Estrela da Amadora	3369	C.F. Estrela da Amadora	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Casa Pia AC	2262	Casa Pia Atlético Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	FC Arouca	864	Futebol Clube de Arouca	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	FC Famalicão	3923	Futebol Clube de Famalicão	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	FC Porto	8983	Futebol Clube do Porto	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	GD Estoril Praia	3675	Grupo Desportivo Estoril-Praia	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Gil Vicente FC	4390	Gil Vicente Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Moreirense FC	7549	Moreirense Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Rio Ave FC	9566	Rio Ave Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	SC Farense	3935	Sporting Clube Farense	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Sport Lisboa e Benfica	1497	Sport Lisboa e Benfica	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Sporting Clube de Braga	1815	Sporting Clube de Braga	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Sporting Clube de Portugal	10915	Sporting Clube de Portugal	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2024/25	Primeira Liga	Vitória Guimarães	12544	Vitória Sport Club	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/pt.1.json
+2025/26	Primeira Liga	AVS			Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	CD Nacional	7710	Clube Desportivo Nacional	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	CD Santa Clara	10123	Clube Desportivo Santa Clara	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	CD Tondela	11653	Clube Desportivo de Tondela	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	CF Estrela da Amadora	3369	C.F. Estrela da Amadora	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	Casa Pia AC	2262	Casa Pia Atlético Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	FC Alverca	639	Futebol Clube de Alverca	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	FC Arouca	864	Futebol Clube de Arouca	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	FC Famalicão	3923	Futebol Clube de Famalicão	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	FC Porto	8983	Futebol Clube do Porto	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	GD Estoril Praia	3675	Grupo Desportivo Estoril-Praia	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	Gil Vicente FC	4390	Gil Vicente Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	Moreirense FC	7549	Moreirense Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	Rio Ave FC	9566	Rio Ave Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	Sport Lisboa e Benfica	1497	Sport Lisboa e Benfica	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	Sporting Clube de Braga	1815	Sporting Clube de Braga	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	Sporting Clube de Portugal	10915	Sporting Clube de Portugal	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2025/26	Primeira Liga	Vitória Guimarães	12544	Vitória Sport Club	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/pt.1.json
+2026/27	Primeira Liga	Académico de Viseu FC			Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	CD Nacional	7710	Clube Desportivo Nacional	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	CD Santa Clara	10123	Clube Desportivo Santa Clara	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	CF Estrela da Amadora	3369	C.F. Estrela da Amadora	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	CS Marítimo	7111	Clube Sport Marítimo	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	Casa Pia AC	2262	Casa Pia Atlético Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	FC Alverca	639	Futebol Clube de Alverca	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	FC Arouca	864	Futebol Clube de Arouca	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	FC Famalicão	3923	Futebol Clube de Famalicão	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	FC Porto	8983	Futebol Clube do Porto	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	GD Estoril Praia	3675	Grupo Desportivo Estoril-Praia	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	Gil Vicente FC	4390	Gil Vicente Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	Moreirense FC	7549	Moreirense Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	Rio Ave FC	9566	Rio Ave Futebol Clube	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	Sport Lisboa e Benfica	1497	Sport Lisboa e Benfica	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	Sporting Clube de Braga	1815	Sporting Clube de Braga	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	Sporting Clube de Portugal	10915	Sporting Clube de Portugal	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json
+2026/27	Primeira Liga	Vitória Guimarães	12544	Vitória Sport Club	Portuguese Premier League	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json

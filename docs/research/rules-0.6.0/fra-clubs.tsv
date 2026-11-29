@@ -6025,3 +6025,39 @@ season	division	club	db_club_id	db_club	db_division	source
 2025/26	National 3	ASPTT Dijon	11005	ASPTT Dijon	French Lower Division	https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_de_cinquième_division_2025-2026
 2025/26	National 3	AC Seyssinet	11247	AC Seyssinet Pariset	French Lower Division	https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_de_cinquième_division_2025-2026
 2025/26	National 3	Carnoux FC	10467	Carnoux FC	French Lower Division	https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_de_cinquième_division_2025-2026
+2001/02	Ligue 1	Auxerre	1074	AJ Auxerre	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Bastia	1390	Sporting Club Bastia	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Bordeaux	1754	Girondins de Bordeaux	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Guingamp	4670	En Avant Guingamp	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Lens	6488	Racing Club Lens	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Lille	6573	Lille Olympique SC	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Lorient	6740	FC Lorient	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Lyon	6871	Olympique Lyonnais	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Marseille	7136	Olympique Marseille	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Metz	7328	FC Metz	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Monaco	7489	AS Monaco	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Montpellier	7532	Montpellier Hérault SC	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Nantes	7747	FC Nantes Atlantique	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Paris SG	8593	Paris-Saint-Germain	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Rennes	9484	Stade Rennais	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Sedan	10296	CS Sedan-Ardennes	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Sochaux	10716	FC Sochaux-Montbéliard	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2001/02	Ligue 1	Troyes	11825	Es.Troyes Aube Champagne	French First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/ligue-1/season-0102.csv
+2026/27	Ligue 1	AJ Auxerre	1074	AJ Auxerre	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	AS Monaco FC	7489	AS Monaco	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Angers SCO	736	SCO Angers	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	ES Troyes AC	1448	ESTAC Troyes	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	FC Lorient	6740	FC Lorient	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Le Havre AC	6414	Le Havre Athletic Club	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Le Mans FC	6415	Le Mans Union Club 72	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Lille OSC	6573	Lille Olympique SC	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	OGC Nice	7933	OGC Nice	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Olympique Lyonnais	6871	Olympique Lyonnais	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Olympique de Marseille	7136	Olympique Marseille	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Paris FC	8592	Paris FC	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Paris Saint-Germain FC	8593	Paris-Saint-Germain	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	RC Strasbourg Alsace	11140	Racing Club Strasbourg	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Racing Club de Lens	6488	Racing Club Lens	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Stade Brestois 29	1876	Stade Brestois 29	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Stade Rennais FC 1901	9484	Stade Rennais	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json
+2026/27	Ligue 1	Toulouse FC	11732	Toulouse FC	French First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json

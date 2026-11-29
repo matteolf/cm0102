@@ -545,3 +545,443 @@ season	division	club	db_club_id	db_club	db_division	source
 2025/26	Primera Federación Group 2 (South East)	Marbella FC	7075	Marbella FC	Spanish Lower Division	https://en.wikipedia.org/wiki/2025%E2%80%9326_Primera_Federaci%C3%B3n
 2025/26	Primera Federación Group 2 (South East)	Atlético Sanluqueño CF	957	Atlético Sanluqueño CF	Spanish Second Division B3	https://en.wikipedia.org/wiki/2025%E2%80%9326_Primera_Federaci%C3%B3n
 2025/26	Primera Federación Group 2 (South East)	Sevilla Atlético	5518	Sevilla C.F. B	Spanish Second Division B3	https://en.wikipedia.org/wiki/2025%E2%80%9326_Primera_Federaci%C3%B3n
+2001/02	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Las Palmas	6387	U.D. Las Palmas	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Tenerife	11453	C.D. Tenerife	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2001/02	La Liga	Zaragoza	13087	Real Zaragoza	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0102.csv
+2002/03	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Recreativo	9438	Recreativo de Huelva	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2002/03	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0203.csv
+2003/04	La Liga	Albacete	527	Albacete Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Murcia	7653	Real Murcia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2003/04	La Liga	Zaragoza	13087	Real Zaragoza	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0304.csv
+2005/06	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Cadiz	2115	Cádiz C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2005/06	La Liga	Zaragoza	13087	Real Zaragoza	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0506.csv
+2007/08	La Liga	Almeria	598	U.D. Almería	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Murcia	7653	Real Murcia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Recreativo	9438	Recreativo de Huelva	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2007/08	La Liga	Zaragoza	13087	Real Zaragoza	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0708.csv
+2008/09	La Liga	Almeria	598	U.D. Almería	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Numancia	8072	C.D. Numancia	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Recreativo	9438	Recreativo de Huelva	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Sp Gijon	10926	Real Sporting de Gijón	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2008/09	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0809.csv
+2009/10	La Liga	Almeria	598	U.D. Almería	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Sp Gijon	10926	Real Sporting de Gijón	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Tenerife	11453	C.D. Tenerife	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Xerez	12944	Xerez C.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2009/10	La Liga	Zaragoza	13087	Real Zaragoza	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-0910.csv
+2010/11	La Liga	Almeria	598	U.D. Almería	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Hercules	4989	Hércules C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Sp Gijon	10926	Real Sporting de Gijón	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2010/11	La Liga	Zaragoza	13087	Real Zaragoza	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1011.csv
+2011/12	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Granada	4536	Granada C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Sp Gijon	10926	Real Sporting de Gijón	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2011/12	La Liga	Zaragoza	13087	Real Zaragoza	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1112.csv
+2012/13	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Granada	4536	Granada C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2012/13	La Liga	Zaragoza	13087	Real Zaragoza	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1213.csv
+2013/14	La Liga	Almeria	598	U.D. Almería	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Elche	3519	Elche C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Granada	4536	Granada C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2013/14	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1314.csv
+2014/15	La Liga	Almeria	598	U.D. Almería	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Cordoba	2386	Córdoba C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Eibar	3479	S.D. Éibar	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Elche	3519	Elche C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Granada	4536	Granada C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2014/15	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1415.csv
+2015/16	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Eibar	3479	S.D. Éibar	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Granada	4536	Granada C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Las Palmas	6387	U.D. Las Palmas	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Sp Gijon	10926	Real Sporting de Gijón	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2015/16	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1516.csv
+2016/17	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Eibar	3479	S.D. Éibar	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Granada	4536	Granada C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Las Palmas	6387	U.D. Las Palmas	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Leganes	6441	C.D. Leganés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Sp Gijon	10926	Real Sporting de Gijón	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2016/17	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1617.csv
+2017/18	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Eibar	3479	S.D. Éibar	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Girona	4409	F.C. Girona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	La Coruna	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Las Palmas	6387	U.D. Las Palmas	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Leganes	6441	C.D. Leganés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Malaga	6983	Málaga C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2017/18	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1718.csv
+2018/19	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Eibar	3479	S.D. Éibar	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Girona	4409	F.C. Girona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Huesca	5186	S.D. Huesca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Leganes	6441	C.D. Leganés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2018/19	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1819.csv
+2019/20	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Eibar	3479	S.D. Éibar	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Granada	4536	Granada C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Leganes	6441	C.D. Leganés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2019/20	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-1920.csv
+2022/23	La Liga	Almeria	598	U.D. Almería	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Cadiz	2115	Cádiz C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Elche	3519	Elche C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Girona	4409	F.C. Girona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2022/23	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2223.csv
+2023/24	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Almeria	598	U.D. Almería	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Cadiz	2115	Cádiz C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Girona	4409	F.C. Girona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Granada	4536	Granada C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Las Palmas	6387	U.D. Las Palmas	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2023/24	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2324.csv
+2024/25	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Girona	4409	F.C. Girona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Las Palmas	6387	U.D. Las Palmas	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Leganes	6441	C.D. Leganés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Valladolid	12224	Real Valladolid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2024/25	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2425.csv
+2025/26	La Liga	Alaves	523	C.D. Alavés	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Ath Bilbao	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Ath Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Betis	1550	Real Betis Balompié	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Celta	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Elche	3519	Elche C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Espanol	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Getafe	4365	Getafe C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Girona	4409	F.C. Girona	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Levante	6522	Levante U.D.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Mallorca	7001	R.C.D. Mallorca	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Oviedo	8428	Real Oviedo C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Real Madrid	9413	Real Madrid C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Sevilla	10381	Sevilla C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Sociedad	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Valencia	12209	Valencia C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Vallecano	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2025/26	La Liga	Villarreal	12501	Villarreal C.F.	Spanish First Division	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/la-liga/season-2526.csv
+2026/27	La Liga	Athletic Club	970	Athletic Club de Bilbao	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	CA Osasuna	8363	Club Atlético Osasuna	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Club Atlético de Madrid	1014	Atlético de Madrid	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Deportivo Alavés	523	C.D. Alavés	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Elche CF	3519	Elche C.F.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	FC Barcelona	1340	F.C. Barcelona	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Getafe CF	4365	Getafe C.F.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Levante UD	6522	Levante U.D.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Málaga CF	6983	Málaga C.F.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	RC Celta de Vigo	2328	Real Club Celta de Vigo	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	RC Deportivo La Coruña	3005	Deportivo de La Coruña	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	RCD Espanyol de Barcelona	3652	R.C.D. Espanyol	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Rayo Vallecano de Madrid	9397	Rayo Vallecano de Madrid	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Real Betis Balompié	1550	Real Betis Balompié	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Real Madrid CF	9413	Real Madrid C.F.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Real Racing Club de Santander	9274	Racing Club de Santander	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Real Sociedad de Fútbol	9426	Real Sociedad C.F.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Sevilla FC	10381	Sevilla C.F.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Valencia CF	12209	Valencia C.F.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json
+2026/27	La Liga	Villarreal CF	12501	Villarreal C.F.	Spanish First Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json

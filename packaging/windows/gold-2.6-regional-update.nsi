@@ -57,6 +57,7 @@ FunctionEnd
 
 Section "Aggiornamento ${REGION_NAME}"
  Call CheckInstallation
+!ifdef EXE
  SetOutPath "$INSTDIR"
  ${IfNot} ${FileExists} "$INSTDIR\${PROGRAM}.before-${REGION_ID}"
   ClearErrors
@@ -67,4 +68,18 @@ Section "Aggiornamento ${REGION_NAME}"
   ${EndIf}
  ${EndIf}
  File "/oname=${PROGRAM}" "${EXE}"
+!endif
+!ifdef CLUBS
+ SetOutPath "$INSTDIR\game\Seasons"
+ ${If} ${FileExists} "$INSTDIR\game\Seasons\clubs.tsv"
+ ${AndIfNot} ${FileExists} "$INSTDIR\game\Seasons\clubs.tsv.before-${REGION_ID}"
+  ClearErrors
+  CopyFiles /SILENT "$INSTDIR\game\Seasons\clubs.tsv" "$INSTDIR\game\Seasons\clubs.tsv.before-${REGION_ID}"
+  ${If} ${Errors}
+   MessageBox MB_OK|MB_ICONSTOP "Il backup degli elenchi delle squadre non è riuscito."
+   Abort
+  ${EndIf}
+ ${EndIf}
+ File "/oname=clubs.tsv" "${CLUBS}"
+!endif
 SectionEnd
