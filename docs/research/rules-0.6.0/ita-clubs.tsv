@@ -2214,3 +2214,77 @@ season	division	club	db_club_id	db_club	db_division	source
 2025/26	Serie C girone C	Foggia	4096	Calcio Foggia 1920	Italian Serie C2/C	https://it.wikipedia.org/wiki/Serie_C_2025-2026#Girone_C
 2025/26	Serie C girone C	Siracusa	1086	Siracusa Calcio	Italian Serie C2/C	https://it.wikipedia.org/wiki/Serie_C_2025-2026#Girone_C
 2025/26	Serie C girone C	Trapani	5714	FC Trapani 1905	Italian Serie C2/C	https://it.wikipedia.org/wiki/Serie_C_2025-2026#Girone_C
+2001/02	Serie A	Atalanta	962	Atalanta	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Bologna	1728	Bologna 1909	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Brescia	1875	Brescia	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Chievo	2493	Chievo Verona	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Fiorentina	4036	Fiorentina	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Inter	5377	Internazionale	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Juventus	5691	Juventus	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Lazio	6411	Lazio	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Lecce	6426	Lecce	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Milan	7369	AC Milan	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Parma	8601	Parma	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Perugia	8737	Perugia	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Piacenza	8783	Piacenza	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Roma	9644	AS Roma	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Torino	11675	Torino	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Udinese	11994	Udinese	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Venezia	12352	Venezia	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2001/02	Serie A	Verona	12377	Hellas Verona	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0102.csv
+2002/03	Serie A	Atalanta	962	Atalanta	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Bologna	1728	Bologna 1909	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Brescia	1875	Brescia	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Chievo	2493	Chievo Verona	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Como	2680	Como	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Empoli	3561	Empoli	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Inter	5377	Internazionale	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Juventus	5691	Juventus	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Lazio	6411	Lazio	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Milan	7369	AC Milan	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Modena	7454	Modena	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Parma	8601	Parma	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Perugia	8737	Perugia	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Piacenza	8783	Piacenza	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Reggina	9463	Reggina	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Roma	9644	AS Roma	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Torino	11675	Torino	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2002/03	Serie A	Udinese	11994	Udinese	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0203.csv
+2003/04	Serie A	Ancona	709	Ancona	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Bologna	1728	Bologna 1909	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Brescia	1875	Brescia	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Chievo	2493	Chievo Verona	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Empoli	3561	Empoli	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Inter	5377	Internazionale	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Juventus	5691	Juventus	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Lazio	6411	Lazio	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Lecce	6426	Lecce	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Milan	7369	AC Milan	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Modena	7454	Modena	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Parma	8601	Parma	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Perugia	8737	Perugia	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Reggina	9463	Reggina	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Roma	9644	AS Roma	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Sampdoria	10025	Sampdoria	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Siena	10503	Siena	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2003/04	Serie A	Udinese	11994	Udinese	Italian Serie A	https://github.com/datasets/football-datasets/blob/436a51f15258e7d0c6042c231227202b70a5a0ae/datasets/serie-a/season-0304.csv
+2026/27	Serie A	AC Milan	7369	AC Milan	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	AC Monza	7538	Monza	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	ACF Fiorentina	4036	Fiorentina	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	AS Roma	9644	AS Roma	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Atalanta BC	962	Atalanta	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Bologna FC 1909	1728	Bologna 1909	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Cagliari Calcio	2123	Cagliari	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Como 1907	2680	Como	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	FC Internazionale Milano	5377	Internazionale	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Frosinone Calcio	4208	Frosinone	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Genoa CFC	4347	Genoa	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Juventus FC	5691	Juventus	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Parma Calcio 1913	8601	Parma	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	SS Lazio	6411	Lazio	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	SSC Napoli	7752	Napoli	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Torino FC	11675	Torino	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	US Lecce	6426	Lecce	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	US Sassuolo Calcio	10215	Sassuolo	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Udinese Calcio	11994	Udinese	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json
+2026/27	Serie A	Venezia FC	12352	Venezia	Italian Serie A	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json

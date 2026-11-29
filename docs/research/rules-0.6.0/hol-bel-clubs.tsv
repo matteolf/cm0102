@@ -1494,3 +1494,129 @@ season	division	club	db_club_id	db_club	db_division	source
 2025/26	Belgian Division 1 ACFF	Union Namur	5782	Union Namur	Belgian Third Division A	https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Division_1
 2025/26	Belgian Division 1 ACFF	Crossing Schaerbeek	3481	Crossing Schaerbeek	Belgian Third Division A	https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Division_1
 2025/26	Belgian Division 1 ACFF	SL16 FC	10438	Standard de Liège 16 FC	Belgian Third Division A	https://en.wikipedia.org/wiki/2025%E2%80%9326_Belgian_Division_1
+2018/19	Eredivisie	ADO Den Haag	74	ADO Den Haag	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	AFC Ajax	331	Ajax	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	AZ Alkmaar	173	AZ	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	De Graafschap	13206	de Graafschap	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	FC Emmen	3559	Emmen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	FC Groningen	4614	FC Groningen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	FC Utrecht	12142	FC Utrecht	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	Feyenoord	4012	Feyenoord	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	Fortuna Sittard	4138	Fortuna Sittard	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	Heracles Almelo	4987	Heracles Almelo	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	NAC Breda	7676	NAC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	PEC Zwolle	13202	FC Zwolle	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	PSV Eindhoven	8487	PSV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	SBV Excelsior	3730	Excelsior	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	VVV-Venlo	12172	VVV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	Vitesse	12550	Vitesse	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	Willem II	12839	Willem II	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2018/19	Eredivisie	sc Heerenveen	4944	SC Heerenveen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2018-19/nl.1.json
+2019/20	Eredivisie	ADO Den Haag	74	ADO Den Haag	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	AFC Ajax	331	Ajax	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	AZ Alkmaar	173	AZ	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	FC Emmen	3559	Emmen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	FC Groningen	4614	FC Groningen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	FC Twente	11899	FC Twente	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	FC Utrecht	12142	FC Utrecht	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	Feyenoord	4012	Feyenoord	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	Fortuna Sittard	4138	Fortuna Sittard	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	Heracles Almelo	4987	Heracles Almelo	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	PEC Zwolle	13202	FC Zwolle	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	PSV Eindhoven	8487	PSV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	RKC Waalwijk	9235	RKC Waalwijk	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	Sparta Rotterdam	10840	Sparta	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	VVV-Venlo	12172	VVV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	Vitesse	12550	Vitesse	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	Willem II	12839	Willem II	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2019/20	Eredivisie	sc Heerenveen	4944	SC Heerenveen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2019-20/nl.1.json
+2022/23	Eredivisie	AFC Ajax	331	Ajax	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	AZ Alkmaar	173	AZ	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	FC Emmen	3559	Emmen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	FC Groningen	4614	FC Groningen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	FC Twente	11899	FC Twente	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	FC Utrecht	12142	FC Utrecht	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	FC Volendam	12581	FC Volendam	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	Feyenoord	4012	Feyenoord	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	Fortuna Sittard	4138	Fortuna Sittard	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	Go Ahead Eagles	4456	Go Ahead Eagles	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	NEC Nijmegen	7684	NEC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	PSV Eindhoven	8487	PSV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	RKC Waalwijk	9235	RKC Waalwijk	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	SBV Excelsior	3730	Excelsior	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	SC Cambuur	2164	Cambuur Leeuwarden	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	Sparta Rotterdam	10840	Sparta	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	Vitesse	12550	Vitesse	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2022/23	Eredivisie	sc Heerenveen	4944	SC Heerenveen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/nl.1.json
+2023/24	Eredivisie	AFC Ajax	331	Ajax	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	AZ	173	AZ	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	Almere City FC	8283	Almere City FC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	FC Twente '65	11899	FC Twente	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	FC Utrecht	12142	FC Utrecht	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	FC Volendam	12581	FC Volendam	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	Feyenoord Rotterdam	4012	Feyenoord	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	Fortuna Sittard	4138	Fortuna Sittard	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	Go Ahead Eagles	4456	Go Ahead Eagles	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	Heracles Almelo	4987	Heracles Almelo	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	NEC	7684	NEC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	PEC Zwolle	13202	FC Zwolle	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	PSV	8487	PSV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	RKC Waalwijk	9235	RKC Waalwijk	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	SBV Excelsior	3730	Excelsior	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	SBV Vitesse	12550	Vitesse	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	SC Heerenveen	4944	SC Heerenveen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2023/24	Eredivisie	Sparta Rotterdam	10840	Sparta	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/nl.1.json
+2024/25	Eredivisie	AFC Ajax	331	Ajax	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	AZ	173	AZ	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	Almere City FC	8283	Almere City FC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	FC Groningen	4614	FC Groningen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	FC Twente '65	11899	FC Twente	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	FC Utrecht	12142	FC Utrecht	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	Feyenoord Rotterdam	4012	Feyenoord	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	Fortuna Sittard	4138	Fortuna Sittard	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	Go Ahead Eagles	4456	Go Ahead Eagles	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	Heracles Almelo	4987	Heracles Almelo	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	NAC Breda	7676	NAC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	NEC	7684	NEC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	PEC Zwolle	13202	FC Zwolle	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	PSV	8487	PSV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	RKC Waalwijk	9235	RKC Waalwijk	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	SC Heerenveen	4944	SC Heerenveen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	Sparta Rotterdam	10840	Sparta	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2024/25	Eredivisie	Willem II Tilburg	12839	Willem II	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/nl.1.json
+2025/26	Eredivisie	AFC Ajax	331	Ajax	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	AZ	173	AZ	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	FC Groningen	4614	FC Groningen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	FC Twente '65	11899	FC Twente	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	FC Utrecht	12142	FC Utrecht	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	FC Volendam	12581	FC Volendam	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	Feyenoord Rotterdam	4012	Feyenoord	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	Fortuna Sittard	4138	Fortuna Sittard	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	Go Ahead Eagles	4456	Go Ahead Eagles	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	Heracles Almelo	4987	Heracles Almelo	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	NAC Breda	7676	NAC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	NEC	7684	NEC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	PEC Zwolle	13202	FC Zwolle	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	PSV	8487	PSV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	SBV Excelsior	3730	Excelsior	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	SC Heerenveen	4944	SC Heerenveen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	Sparta Rotterdam	10840	Sparta	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2025/26	Eredivisie	Telstar 1963	11439	Stormvogels Telstar Combinatie	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/nl.1.json
+2026/27	Eredivisie	ADO Den Haag	74	ADO Den Haag	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	AFC Ajax	331	Ajax	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	AZ	173	AZ	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	FC Groningen	4614	FC Groningen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	FC Twente '65	11899	FC Twente	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	FC Utrecht	12142	FC Utrecht	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	Feyenoord Rotterdam	4012	Feyenoord	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	Fortuna Sittard	4138	Fortuna Sittard	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	Go Ahead Eagles	4456	Go Ahead Eagles	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	NEC	7684	NEC	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	PEC Zwolle	13202	FC Zwolle	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	PSV	8487	PSV	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	SBV Excelsior	3730	Excelsior	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	SC Cambuur-Leeuwarden	2164	Cambuur Leeuwarden	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	SC Heerenveen	4944	SC Heerenveen	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	Sparta Rotterdam	10840	Sparta	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	Telstar 1963	11439	Stormvogels Telstar Combinatie	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
+2026/27	Eredivisie	Willem II Tilburg	12839	Willem II	Dutch Premier Division	https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json
