@@ -6,6 +6,9 @@ Estrai tutto e avvia Setup.exe. Puoi installare da zero o aggiornare Gold.
 
 [Correzione del banner per Gold 2.6 Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-banner-installer.zip). Estrai lo ZIP e avvia Setup.exe.
 
+[Tutti i campionati regionali per Gold 2.6 Windows x64](https://github.com/matteolf/cm0102/raw/refs/heads/main/downloads/Gold-Update-2.6-World-Leagues-x64-Setup.exe).
+Il setup abilita le leghe dei sei cataloghi regionali nel selettore delle nuove carriere.
+
 [Campionati storici per la prima stagione, Gold 2.6 Windows x64](https://github.com/matteolf/cm0102/raw/refs/heads/main/downloads/Gold-Update-2.6-First-Season-Clubs-x64-Setup.exe).
 Aggiornamento autonomo degli elenchi dei partecipanti. [Stagioni e fonti](../docs/research/first-season/README.md)
 
