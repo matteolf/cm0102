@@ -11,11 +11,11 @@ Name "CM 01/02 Gold Edition 2.6 - Aggiornamento Africa"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
-VIProductVersion "2.6.0.110"
-VIFileVersion "2.6.0.110"
+VIProductVersion "2.6.0.111"
+VIFileVersion "2.6.0.111"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
 VIAddVersionKey "FileDescription" "Gold 2.6 - Aggiornamento Africa"
-VIAddVersionKey "FileVersion" "2.6.0.110"
+VIAddVersionKey "FileVersion" "2.6.0.111"
 VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 !ifdef ICON
  Icon "${ICON}"
@@ -50,7 +50,6 @@ Function CheckInstallation
  ${EndIf}
  ${IfNot} ${FileExists} "$INSTDIR\${PROGRAM}"
  ${OrIfNot} ${FileExists} "$INSTDIR\game\Data\index.dat"
- ${OrIfNot} ${FileExists} "$INSTDIR\game\add from downloaded database.exe"
   MessageBox MB_OK|MB_ICONSTOP "Seleziona la cartella di Gold Edition 2.6."
   Abort
  ${EndIf}
@@ -67,17 +66,5 @@ Section "Aggiornamento Africa"
    Abort
   ${EndIf}
  ${EndIf}
- InitPluginsDir
- SetOutPath "$PLUGINSDIR"
- File "/oname=gold-oceania-clubs.tsv" "../oceania/clubs.tsv"
- CreateDirectory "$INSTDIR\game\HistoricalClubs"
- ClearErrors
- ExecWait '"$INSTDIR\game\add from downloaded database.exe" --merge-historical-clubs "$PLUGINSDIR\gold-oceania-clubs.tsv" "$INSTDIR\game\HistoricalClubs\clubs.tsv"' $0
- ${If} ${Errors}
- ${OrIf} $0 != 0
-  MessageBox MB_OK|MB_ICONSTOP "Il registro dei club non è stato aggiornato."
-  Abort
- ${EndIf}
- SetOutPath "$INSTDIR"
  File "/oname=${PROGRAM}" "${EXE}"
 SectionEnd

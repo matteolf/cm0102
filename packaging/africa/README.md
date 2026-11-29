@@ -13,6 +13,10 @@ personalizzato che omette più club può ricevere squadre generiche
 per arrivare al minimo di quattro. Le date, il numero di partecipanti
 e le regole sono adattamenti giocabili. Le nuove leghe coprono la stagione regolare delle prime divisioni.
 
+Il pacchetto Windows richiede Gold Edition 2.6 e sostituisce
+solo il programma. Il setup crea una copia del programma installato
+prima della sostituzione.
+
 - [Federazioni membro della CAF](https://www.cafonline.com/inside-caf/member-associations/)
 - [Archivio dei campionati africani RSSSF](https://www.rsssf.org/results-afr.html)
 - [Repubblica Centrafricana](https://www.rsssf.org/tablesc/cafr2025.html) e [Ciad](https://www.rsssf.org/tablest/tsja2025.html)
