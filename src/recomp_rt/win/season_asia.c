@@ -1,4 +1,5 @@
 #include "season_domestic_catalog.h"
+#include "../host.h"
 
 /* Australia, Japan and South Korea use the native competition creators. */
 static const SeasonDomesticLeague leagues[] = {
@@ -52,4 +53,25 @@ const SeasonDomesticLeague *season_asia_leagues(size_t *count)
 {
     *count = sizeof leagues / sizeof *leagues;
     return leagues;
+}
+
+static int has_update_backup(const char *program, const char *update)
+{
+    char backup[1840];
+    HostStat info;
+    int length = snprintf(backup, sizeof backup, "%s.before-%s", program, update);
+    return length >= 0 && (size_t)length < sizeof backup &&
+        !host_stat(backup, &info) && !info.is_dir;
+}
+
+unsigned season_previous_domestic_updates(void)
+{
+    const unsigned both = SEASON_UPDATE_AFRICA | SEASON_UPDATE_OCEANIA;
+    char program[1800];
+    /* Source builds keep the previous catalogs. The Asia installer always
+     * backs up its target, and the earlier Africa installer included Oceania. */
+    if (!host_program_path(program, sizeof program) || !has_update_backup(program, "asia"))
+        return both;
+    if (has_update_backup(program, "africa")) return both;
+    return has_update_backup(program, "oceania") ? SEASON_UPDATE_OCEANIA : 0;
 }
