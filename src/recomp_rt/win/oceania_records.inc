@@ -87,6 +87,15 @@ static int domestic_club_matches(const uint8_t *club, const char *names)
     return 0;
 }
 
+static void domestic_assign_club(Db *db, int club_id, int division)
+{
+    put32(extra_row(db, T_CLUB, club_id) + 87, (unsigned)division);
+    touch(db, T_CLUB);
+    /* Keep historical records through the native trim as league members. */
+    if (extra_club_keep && (unsigned)club_id < extra_club_keep_size && extra_club_keep[club_id])
+        extra_club_keep[club_id] = 1;
+}
+
 static int domestic_file_club(Db *db, const char *names, int nation, int division)
 {
     int total = next_id(db, T_CLUB), template = -1;
@@ -95,9 +104,7 @@ static int domestic_file_club(Db *db, const char *names, int nation, int divisio
         if (gets32(club + 83) != nation) continue;
         if (template < 0) template = i;
         if (!domestic_club_matches(club, names)) continue;
-        put32(club + 87, (unsigned)division);
-        touch(db, T_CLUB);
-        if ((unsigned)i < extra_club_keep_size && extra_club_keep[i]) extra_club_keep[i] = 1;
+        domestic_assign_club(db, i, division);
         return i;
     }
 
