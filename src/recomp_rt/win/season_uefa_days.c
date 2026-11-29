@@ -2,6 +2,7 @@
  * Data and pure functions (season_uefa_days.h); ctest season_uefa_days checks every running season from 2002/03 to
  * 2030/31 against the FIFA days (tests/seasons/test_season_uefa_days.c). */
 #include "season_uefa_days.h"
+#include "season_uefa.h"
 
 #include <stddef.h>
 
