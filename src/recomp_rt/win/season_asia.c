@@ -88,21 +88,21 @@ SeasonDomesticCatalog season_domestic_catalog(unsigned index)
     case 0: {
         size_t count;
         const SeasonDomesticLeague *list = season_africa_leagues(&count);
-        return (SeasonDomesticCatalog){SEASON_UPDATE_AFRICA, "Africa", "Senegal", list, count};
+        return (SeasonDomesticCatalog){SEASON_UPDATE_AFRICA, "Africa", "Senegal", "SEN", list, count};
     }
     case 1:
-        return (SeasonDomesticCatalog){SEASON_UPDATE_ASIA, "Asia", "Japan", leagues, sizeof leagues / sizeof *leagues};
+        return (SeasonDomesticCatalog){SEASON_UPDATE_ASIA, "Asia", "Japan", "JPN", leagues, sizeof leagues / sizeof *leagues};
     case 2:
-        return (SeasonDomesticCatalog){SEASON_UPDATE_EUROPE, "Europe", "England",
+        return (SeasonDomesticCatalog){SEASON_UPDATE_EUROPE, "Europe", "England", "ENG",
             europe_leagues, sizeof europe_leagues / sizeof *europe_leagues};
     case 3:
-        return (SeasonDomesticCatalog){SEASON_UPDATE_SOUTH_AMERICA, "South America", "Argentina",
+        return (SeasonDomesticCatalog){SEASON_UPDATE_SOUTH_AMERICA, "South America", "Argentina", "ARG",
             south_america_leagues, sizeof south_america_leagues / sizeof *south_america_leagues};
     case 4:
-        return (SeasonDomesticCatalog){SEASON_UPDATE_NORTH_AMERICA, "North America", "Mexico",
+        return (SeasonDomesticCatalog){SEASON_UPDATE_NORTH_AMERICA, "North America", "Mexico", "MEX",
             north_america_leagues, sizeof north_america_leagues / sizeof *north_america_leagues};
     case 5:
-        return (SeasonDomesticCatalog){SEASON_UPDATE_AFRICA, "South Africa", "Senegal",
+        return (SeasonDomesticCatalog){SEASON_UPDATE_AFRICA, "South Africa", "Senegal", "SEN",
             south_africa_league, sizeof south_africa_league / sizeof *south_africa_league};
     default:
         return (SeasonDomesticCatalog){0};

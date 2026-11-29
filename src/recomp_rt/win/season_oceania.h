@@ -13,5 +13,6 @@ typedef struct {
 const SeasonOceaniaLeague *season_oceania_leagues(size_t *count);
 int season_oceania_uses_edition(const SeasonOceaniaLeague *league, unsigned year);
 const char *season_oceania_file(const char *name);
+const char *season_oceania_alternate_code(const char *code);
 
 #endif

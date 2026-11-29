@@ -29,12 +29,27 @@ static void domestic_name_pool(Db *db, int nation, int template)
     }
 }
 
+static int domestic_nation_by_code(Db *db, const char *code, int continent)
+{
+    int match = -1;
+    for (int i = 0; i < next_id(db, T_NATION); i++) {
+        const uint8_t *record = extra_row(db, T_NATION, i);
+        if (continent >= 0 && gets32(record + 113) != continent) continue;
+        if (strncasecmp((const char *)record + 83, code, 4)) continue;
+        if (match >= 0) return -1;
+        match = i;
+    }
+    return match;
+}
+
 static int domestic_nation(Db *db, const char *name, const char *code, int template)
 {
     for (int i = 0; i < next_id(db, T_NATION); i++) {
         uint8_t *row = extra_row(db, T_NATION, i);
-        if (!strcmp((char *)row + 4, name)) return i;
+        if (!strcasecmp((char *)row + 4, name)) return i;
     }
+    int match = domestic_nation_by_code(db, code, -1);
+    if (match >= 0) return match;
     uint8_t copy[0x122];
     memcpy(copy, extra_row(db, T_NATION, template), sizeof copy);
     int id = next_id(db, T_NATION);
@@ -174,6 +189,8 @@ static int oceania_records_add(Db *db, unsigned year)
     if (!(season_installed_updates() & SEASON_UPDATE_OCEANIA)) return 0;
     int old_clubs = next_id(db, T_CLUB), old_nations = next_id(db, T_NATION);
     int template = find_by_name(db, T_NATION, 4, 51, "American Samoa");
+    if (template < 0) template = domestic_nation_by_code(db, "ASA", -1);
+    if (template < 0) template = domestic_nation_by_code(db, "ASM", -1);
     if (template < 0 || next_id(db, T_NAT_CLUB) != 2 * old_nations ||
         db->e[T_NATION_COMP].table < 0) {
         fprintf(stderr, "recomp: Oceania: unsupported source database layout\n");
@@ -193,7 +210,9 @@ static int oceania_records_add(Db *db, unsigned year)
         const SeasonOceaniaLeague *league = &catalog[i];
         if (!season_oceania_uses_edition(league, year)) continue;
 
-        int nation = domestic_nation(db, league->nation, league->code, template);
+        int nation = find_by_name(db, T_NATION, 4, 51, league->nation);
+        if (nation < 0) nation = domestic_nation_by_code(db, season_oceania_alternate_code(league->code), -1);
+        if (nation < 0) nation = domestic_nation(db, league->nation, league->code, template);
         int division = domestic_competition(db, league->name, league->short_name, nation);
         for (int j = 0; j < next_id(db, T_CLUB); j++) {
             uint8_t *club = extra_row(db, T_CLUB, j);

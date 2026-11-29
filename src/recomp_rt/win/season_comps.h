@@ -142,6 +142,8 @@ int season_comps_is_def_record(uint32_t rec);
 /* The address of a competition record by its long name in the data (the name before any season_change_rename),
  * or 0. */
 uint32_t season_comps_record(const char *name);
+uint32_t season_comps_regional_record(const char *name, const char *nation,
+                                     const char *code, const char *alternate);
 
 /* The copy of a class's vtable in runtime memory for def d, so a new competition can take an original class and
  * change some slots. One copy per def for the whole run: each call fills it again from vtable and gives the same

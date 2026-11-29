@@ -28,7 +28,7 @@ void season_domestic_reset(void);
  * calendar fields (zero-based month, -1 weekday for an exact date). */
 typedef struct {
     uint32_t nation, record;
-    unsigned year, meetings;
+    unsigned year, meetings, region;
     int weekday;
     SeasonLeagueDay start, end;
     unsigned update_day;
@@ -39,6 +39,7 @@ typedef struct {
 size_t season_domestic_weekly(unsigned year, unsigned clubs, SeasonLeagueDay *days, size_t room);
 int season_domestic_register(const SeasonDomesticEntry *definition);
 void season_domestic_clear_entries(void);
+unsigned season_domestic_setup_region(unsigned index);
 
 unsigned rt_domestic_club_count(uint32_t league, unsigned original);
 unsigned rt_domestic_meetings(uint32_t league);

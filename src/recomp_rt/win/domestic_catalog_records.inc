@@ -2,15 +2,17 @@
  * spellings and FIFA codes. Only absent associations need a new nation row. */
 static int catalog_nation(Db *db, const SeasonDomesticLeague *league, int template)
 {
-    for (int i = 0; i < next_id(db, T_NATION); i++) {
-        const uint8_t *row = extra_row(db, T_NATION, i);
-        const char *code = (const char *)row + 83;
-        if (gets32(row + 113) == gets32(extra_row(db, T_NATION, template) + 113) &&
-            (!strncmp(code, league->code, 4) || !strncmp(code, league->legacy_code, 4)))
-            return i;
+    int nation = find_by_name(db, T_NATION, 4, 51, league->nation);
+    if (nation >= 0) return nation;
+    nation = domestic_nation_by_code(db, league->code, -1);
+    if (nation >= 0) return nation;
+    if (strcmp(league->code, league->legacy_code)) {
+        int continent = gets32(extra_row(db, T_NATION, template) + 113);
+        nation = domestic_nation_by_code(db, league->legacy_code, continent);
+        if (nation >= 0) return nation;
     }
     int first_new = next_id(db, T_NATION);
-    int nation = domestic_nation(db, league->nation, league->code, template);
+    nation = domestic_nation(db, league->nation, league->code, template);
     if (nation == first_new)
         put16(extra_row(db, T_NATION, nation) + 142, 500);
     return nation;
@@ -62,10 +64,12 @@ static void catalog_add_roster(Db *db, const SeasonDomesticLeague *league, int n
 }
 
 static int catalog_records_add(Db *db, const char *region, const char *template_name,
+                               const char *template_code,
                                const SeasonDomesticLeague *catalog, size_t count)
 {
     int original_clubs = next_id(db, T_CLUB), original_nations = next_id(db, T_NATION);
     int template = find_by_name(db, T_NATION, 4, 51, template_name);
+    if (template < 0) template = domestic_nation_by_code(db, template_code, -1);
     if (template < 0 || next_id(db, T_NAT_CLUB) != 2 * original_nations ||
         db->e[T_NATION_COMP].table < 0)
         return 0;
@@ -95,7 +99,8 @@ static int continental_records_add(Db *db)
     for (unsigned i = 0; i < SEASON_DOMESTIC_CATALOG_COUNT; i++) {
         SeasonDomesticCatalog catalog = season_domestic_catalog(i);
         if (updates & catalog.update)
-            added += catalog_records_add(db, catalog.region, catalog.template_nation, catalog.leagues, catalog.count);
+            added += catalog_records_add(db, catalog.region, catalog.template_nation, catalog.template_code,
+                                         catalog.leagues, catalog.count);
     }
     return added;
 }

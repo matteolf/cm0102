@@ -13,6 +13,8 @@ Con i campionati nativi si possono selezionare 227 nazioni e territori,
 comprese tutte le [211 federazioni FIFA](https://legal.fifa.com/en/associations).
 Include la correzione del caricamento per i database che usano nomi diversi
 per la stessa federazione, come «China» e «China PR».
+Il selettore raggruppa i campionati per continente geografico. Le leghe
+regionali riconoscono anche i codici alternativi presenti nei database.
 Richiede Gold Edition 2.6 e sostituisce solo il programma, di cui crea una copia
 di sicurezza. I [cataloghi regionali](../packaging/regional-leagues/README.md),
 [africano](../packaging/africa/README.md), [asiatico](../packaging/asia/README.md)

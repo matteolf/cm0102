@@ -19,7 +19,7 @@ enum {
 };
 typedef struct {
     unsigned update;
-    const char *region, *template_nation;
+    const char *region, *template_nation, *template_code;
     const SeasonDomesticLeague *leagues;
     size_t count;
 } SeasonDomesticCatalog;
@@ -29,6 +29,6 @@ SeasonDomesticCatalog season_domestic_catalog(unsigned index);
 enum { SEASON_DOMESTIC_CATALOG_COUNT = 6 };
 
 const SeasonDomesticLeague *season_africa_leagues(size_t *count);
-void season_register_domestic_leagues(const SeasonDomesticLeague *catalog, size_t count);
+void season_register_domestic_leagues(const SeasonDomesticCatalog *catalog);
 
 #endif

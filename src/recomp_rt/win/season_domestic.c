@@ -281,3 +281,11 @@ void season_domestic_clear_entries(void)
 {
     memset(definitions, 0, sizeof definitions);
 }
+
+/* The selector groups regional leagues by catalog, independently of the
+ * continent field in the chosen database. */
+unsigned season_domestic_setup_region(unsigned index)
+{
+    if (index < SEASON_LEAGUE_ENTRY_COUNT || index >= SEASON_LEAGUE_ACTIVE_CAPACITY) return 0;
+    return definitions[index - SEASON_LEAGUE_ENTRY_COUNT].region;
+}

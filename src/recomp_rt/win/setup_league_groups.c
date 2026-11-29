@@ -1,5 +1,8 @@
 #include "win.h"
 #include "season_league_entries.h"
+#include "season_domestic_catalog.h"
+#include "season_intl.h"
+#include <string.h>
 #include <stdio.h>
 
 enum {
@@ -36,7 +39,7 @@ static uint32_t league_nation(uint8_t index)
     return rd32(g_mem, season_league_entry_address(index));
 }
 
-static uint32_t nation_continent(uint32_t nation)
+static uint32_t database_continent(uint32_t nation)
 {
     if (!nation) return 0;
     uint32_t base = rd32(g_mem, CONTINENT_TABLE);
@@ -47,11 +50,58 @@ static uint32_t nation_continent(uint32_t nation)
         offset / CONTINENT_SIZE < rd32(g_mem, CONTINENT_COUNT) ? pointer : 0;
 }
 
+static int league_confederation(uint8_t index, uint32_t nation)
+{
+    unsigned region = season_domestic_setup_region(index);
+    const char *code = win_str(nation + 83u);
+    /* Group by geography on this screen, including where a federation
+     * plays in a different continent's football competitions. */
+    if (!strncmp(code, "AUS", 4) || !strncmp(code, "GUM", 4) ||
+        !strncmp(code, "NMI", 4) ||
+        (region == SEASON_UPDATE_ASIA && !strncmp(code, "GUA", 4)))
+        return SEASON_CONF_OCEANIA;
+    if (!strncmp(code, "GUF", 4) || !strncmp(code, "GUY", 4) || !strncmp(code, "SUR", 4))
+        return SEASON_CONF_SOUTH_AMERICA;
+    if (!strncmp(code, "ARM", 4) || !strncmp(code, "AZE", 4) || !strncmp(code, "CYP", 4) ||
+        !strncmp(code, "GEO", 4) || !strncmp(code, "ISR", 4) || !strncmp(code, "KAZ", 4))
+        return SEASON_CONF_ASIA;
+
+    switch (region) {
+    case SEASON_UPDATE_AFRICA: return SEASON_CONF_AFRICA;
+    case SEASON_UPDATE_ASIA: return SEASON_CONF_ASIA;
+    case SEASON_UPDATE_EUROPE: return SEASON_CONF_EUROPE;
+    case SEASON_UPDATE_NORTH_AMERICA: return SEASON_CONF_NORTH_AMERICA;
+    case SEASON_UPDATE_OCEANIA: return SEASON_CONF_OCEANIA;
+    case SEASON_UPDATE_SOUTH_AMERICA: return SEASON_CONF_SOUTH_AMERICA;
+    }
+    if (index < 8 || index >= SEASON_LEAGUE_ENTRY_COUNT) return -1;
+    if (!strncmp(code, "JPN", 4) || !strncmp(code, "KOR", 4)) return SEASON_CONF_ASIA;
+    if (!strncmp(code, "USA", 4)) return SEASON_CONF_NORTH_AMERICA;
+    if (!strncmp(code, "ARG", 4) || !strncmp(code, "BRA", 4)) return SEASON_CONF_SOUTH_AMERICA;
+    return SEASON_CONF_EUROPE;
+}
+
+static uint32_t league_continent(uint8_t index, uint32_t nation)
+{
+    if (!nation) return 0;
+    int conf = league_confederation(index, nation);
+    if (conf >= 0) {
+        uint32_t id = rd32(g_mem, 0x9cfa08u + 4u * (uint32_t)conf);
+        uint32_t base = rd32(g_mem, CONTINENT_TABLE);
+        uint32_t count = rd32(g_mem, CONTINENT_COUNT);
+        for (uint32_t i = 0; base && i < count; i++) {
+            uint32_t continent = base + i * CONTINENT_SIZE;
+            if (rd32(g_mem, continent) == id) return continent;
+        }
+    }
+    return database_continent(nation);
+}
+
 static uint32_t continent_order(uint8_t index)
 {
     uint32_t nation = league_nation(index);
     if (!nation) return 0;
-    uint32_t continent = nation_continent(nation);
+    uint32_t continent = league_continent(index, nation);
     return continent ? continent : UINT32_MAX;
 }
 
@@ -76,12 +126,13 @@ void rt_setup_group_leagues(uint32_t order)
 uint32_t rt_setup_continent_row(uint32_t order, uint32_t position,
                                uint32_t nation, uint32_t area, uint32_t row)
 {
-    uint32_t continent = nation_continent(nation);
+    uint32_t continent = league_continent(g_mem[order + position], nation);
     if (!continent || (int16_t)area < 0) return row;
     uint32_t index = (continent - rd32(g_mem, CONTINENT_TABLE)) / CONTINENT_SIZE;
     if (index >= CONTINENT_ACTION_COUNT) return row;
     int open = (expanded_continents & (UINT32_C(1) << index)) != 0;
-    if (!position || continent != nation_continent(league_nation(g_mem[order + position - 1]))) {
+    uint8_t previous = position ? g_mem[order + position - 1] : 0;
+    if (!position || continent != league_continent(previous, league_nation(previous))) {
         if (!heading_text) heading_text = rt_alloc_zero(64);
         snprintf(win_str(heading_text), 64, "%c %.51s", open ? '-' : '+', win_str(continent + 4));
         uint32_t args[] = {area, 0, row, 1, 0, 1, 3, rd16(g_mem, TITLE_COLOUR),

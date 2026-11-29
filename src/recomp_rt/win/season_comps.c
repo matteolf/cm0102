@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 #define COMP_RECORDS 0xae23d0u          /* the club comp records, then the nation comp records */
 #define COMP_RECORD_COUNT 0xae2378u     /* s32: the club comp records ([0xadadfc] has one slot each, 0x8386fb) */
@@ -245,7 +246,7 @@ uint32_t season_comps_object(const SeasonCompDef *d)
     return i < 0 ? 0 : objects[i];
 }
 
-uint32_t season_comps_record(const char *name)
+static uint32_t comp_record(const char *name, const char *nation, const char *code, const char *alternate)
 {
     uint32_t base = rd32(g_mem, COMP_RECORDS);
     int32_t count = (int32_t)rd32(g_mem, COMP_RECORD_COUNT);
@@ -253,9 +254,25 @@ uint32_t season_comps_record(const char *name)
     for (int32_t i = 0; i < count; i++) {
         uint32_t rec = base + (uint32_t)i * RECORD_SIZE;
         const char *n = season_change_data_name(rec);
-        if (n && !strcmp(n, name)) return rec;
+        if (!n || strcmp(n, name)) continue;
+        if (!nation) return rec;
+        uint32_t owner = rd32(g_mem, rec + 93u);
+        if (owner && (!strcasecmp(win_str(owner + 4u), nation) ||
+                      !strncmp(win_str(owner + 83u), code, 4) ||
+                      !strncmp(win_str(owner + 83u), alternate, 4))) return rec;
     }
     return 0;
+}
+
+uint32_t season_comps_record(const char *name)
+{
+    return comp_record(name, NULL, NULL, NULL);
+}
+
+uint32_t season_comps_regional_record(const char *name, const char *nation,
+                                     const char *code, const char *alternate)
+{
+    return comp_record(name, nation, code, alternate);
 }
 
 const char *season_comps_file(uint32_t obj)

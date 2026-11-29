@@ -69,11 +69,13 @@ const SeasonDomesticLeague *season_africa_leagues(size_t *count)
     return leagues;
 }
 
-void season_register_domestic_leagues(const SeasonDomesticLeague *catalog, size_t count)
+void season_register_domestic_leagues(const SeasonDomesticCatalog *catalog)
 {
     unsigned year = (unsigned)season_start_year();
-    for (size_t i = 0; i < count; i++) {
-        uint32_t record = season_comps_record(catalog[i].name);
+    for (size_t i = 0; i < catalog->count; i++) {
+        const SeasonDomesticLeague *league = &catalog->leagues[i];
+        uint32_t record = season_comps_regional_record(league->name, league->nation,
+                                                      league->code, league->legacy_code);
         if (!record) continue;
         uint32_t nation = rd32(g_mem, record + 0x5du);
         if (!nation) continue;
@@ -85,6 +87,7 @@ void season_register_domestic_leagues(const SeasonDomesticLeague *catalog, size_
         if (!rounds) continue;
         SeasonDomesticEntry entry = {
             .nation = nation, .record = record, .year = year, .meetings = 2, .weekday = -1,
+            .region = catalog->update,
             .start = days[0], .end = days[rounds - 1], .update_day = 13
         };
         season_domestic_register(&entry);

@@ -189,6 +189,15 @@ const char *season_oceania_file(const char *name)
     return NULL;
 }
 
+const char *season_oceania_alternate_code(const char *code)
+{
+    if (!strcmp(code, "ASM")) return "ASA";
+    if (!strcmp(code, "NCD")) return "NCL";
+    if (!strcmp(code, "WSM")) return "SAM";
+    if (!strcmp(code, "TON")) return "TGA";
+    return code;
+}
+
 void rt_register_oceania_leagues(void)
 {
     unsigned updates = season_installed_updates();
@@ -197,17 +206,18 @@ void rt_register_oceania_leagues(void)
     for (size_t i = 0; i < oceania_count; i++) {
         const SeasonOceaniaLeague *league = &leagues[i];
         if (!season_oceania_uses_edition(league, start)) continue;
-        uint32_t record = season_comps_record(league->name);
+        uint32_t record = season_comps_regional_record(league->name, league->nation, league->code,
+                                                      season_oceania_alternate_code(league->code));
         if (!record) continue;
         uint32_t nation = rd32(g_mem, record + COMP_NATION);
-        if (!nation || strcmp(win_str(nation + 4), league->nation)) continue;
+        if (!nation) continue;
 
         SeasonLeagueDay days[SEASON_DOMESTIC_MAX_DAYS];
         size_t count = league->calendar(start, days, SEASON_DOMESTIC_MAX_DAYS);
         if (!count) continue;
         SeasonDomesticEntry entry = {
             .nation = nation, .record = record, .year = start,
-            .meetings = league->meetings, .weekday = -1, .start = days[0],
+            .region = SEASON_UPDATE_OCEANIA, .meetings = league->meetings, .weekday = -1, .start = days[0],
             .end = days[count - 1], .update_day = 13, .calendar = league->calendar
         };
         season_domestic_register(&entry);
@@ -215,6 +225,6 @@ void rt_register_oceania_leagues(void)
     for (unsigned i = 0; i < SEASON_DOMESTIC_CATALOG_COUNT; i++) {
         SeasonDomesticCatalog catalog = season_domestic_catalog(i);
         if (updates & catalog.update)
-            season_register_domestic_leagues(catalog.leagues, catalog.count);
+            season_register_domestic_leagues(&catalog);
     }
 }
