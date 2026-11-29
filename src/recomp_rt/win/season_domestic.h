@@ -35,6 +35,8 @@ typedef struct {
     SeasonDomesticDates calendar;
 } SeasonDomesticEntry;
 
+/* Weekly double round robin when a catalogue has generic dates. */
+size_t season_domestic_weekly(unsigned year, unsigned clubs, SeasonLeagueDay *days, size_t room);
 int season_domestic_register(const SeasonDomesticEntry *definition);
 void season_domestic_clear_entries(void);
 

@@ -2,7 +2,7 @@
  * installed database and the contents of existing saves stay untouched. */
 enum { T_NATION_COMP = 16 };
 
-static void oceania_name(uint8_t *field, size_t width, const char *name)
+static void domestic_file_name(uint8_t *field, size_t width, const char *name)
 {
     memset(field, 0, width);
     memcpy(field, name, strnlen(name, width - 1));
@@ -10,7 +10,7 @@ static void oceania_name(uint8_t *field, size_t width, const char *name)
 
 /* The native player generator retries until it finds names for the new
  * club's nation. Give synthetic players a regional fallback name pool. */
-static void oceania_name_pool(Db *db, int nation, int template)
+static void domestic_name_pool(Db *db, int nation, int template)
 {
     const int tables[] = {T_FIRST, T_SECOND};
     for (size_t t = 0; t < sizeof tables / sizeof *tables; t++) {
@@ -29,11 +29,11 @@ static void oceania_name_pool(Db *db, int nation, int template)
     }
 }
 
-static int oceania_nation(Db *db, const SeasonOceaniaLeague *league, int template)
+static int domestic_nation(Db *db, const char *name, const char *code, int template)
 {
     for (int i = 0; i < next_id(db, T_NATION); i++) {
         uint8_t *row = extra_row(db, T_NATION, i);
-        if (!strcmp((char *)row + 4, league->nation)) return i;
+        if (!strcmp((char *)row + 4, name)) return i;
     }
     uint8_t copy[0x122];
     memcpy(copy, extra_row(db, T_NATION, template), sizeof copy);
@@ -41,31 +41,31 @@ static int oceania_nation(Db *db, const SeasonOceaniaLeague *league, int templat
     uint8_t *r = add_row(db, T_NATION);
     memcpy(r, copy, sizeof copy);
     put32(r, (unsigned)id);
-    oceania_name(r + 4, 51, league->nation);
-    oceania_name(r + 56, 26, league->nation);
-    oceania_name(r + 83, 4, league->code);
-    oceania_name(r + 87, 26, league->nation);
+    domestic_file_name(r + 4, 51, name);
+    domestic_file_name(r + 56, 26, name);
+    domestic_file_name(r + 83, 4, code);
+    domestic_file_name(r + 87, 26, name);
     const int refs[] = {122, 128, 272, 276, 280};
     for (size_t i = 0; i < sizeof refs / sizeof *refs; i++) put32(r + refs[i], UINT32_MAX);
     r[284] = 0;
-    oceania_name_pool(db, id, template);
+    domestic_name_pool(db, id, template);
     return id;
 }
 
-static int oceania_competition(Db *db, const SeasonOceaniaLeague *league, int nation)
+static int domestic_competition(Db *db, const char *name, const char *short_name, int nation)
 {
     const int tables[] = {T_CLUB_COMP, T_NATION_COMP};
     for (size_t t = 0; t < sizeof tables / sizeof *tables; t++)
         for (int i = 0; i < next_id(db, tables[t]); i++) {
             uint8_t *c = extra_row(db, tables[t], i);
-            if (gets32(c + 93) == nation && !strcmp((char *)c + 4, league->name)) return gets32(c);
+            if (gets32(c + 93) == nation && !strcmp((char *)c + 4, name)) return gets32(c);
         }
 
     int id = next_id(db, T_CLUB_COMP) + next_id(db, T_NATION_COMP);
     uint8_t *c = add_row(db, T_NATION_COMP);
     put32(c, (unsigned)id);
-    oceania_name(c + 4, 52, league->name);
-    oceania_name(c + 56, 27, league->short_name);
+    domestic_file_name(c + 4, 52, name);
+    domestic_file_name(c + 56, 27, short_name);
     put32(c + 89, get32(extra_row(db, T_NATION, nation) + 113));
     put32(c + 93, (unsigned)nation);
     put32(c + 97, (uint32_t)-2);
@@ -74,7 +74,7 @@ static int oceania_competition(Db *db, const SeasonOceaniaLeague *league, int na
     return id;
 }
 
-static int oceania_club_matches(const uint8_t *club, const char *names)
+static int domestic_club_matches(const uint8_t *club, const char *names)
 {
     const char *actual = (const char *)club + 4;
     size_t size = strnlen(actual, 51);
@@ -87,14 +87,14 @@ static int oceania_club_matches(const uint8_t *club, const char *names)
     return 0;
 }
 
-static int oceania_club(Db *db, const char *names, int nation, int division)
+static int domestic_file_club(Db *db, const char *names, int nation, int division)
 {
     int total = next_id(db, T_CLUB), template = -1;
     for (int i = 0; i < total; i++) {
         uint8_t *club = extra_row(db, T_CLUB, i);
         if (gets32(club + 83) != nation) continue;
         if (template < 0) template = i;
-        if (!oceania_club_matches(club, names)) continue;
+        if (!domestic_club_matches(club, names)) continue;
         put32(club + 87, (unsigned)division);
         touch(db, T_CLUB);
         if ((unsigned)i < extra_club_keep_size && extra_club_keep[i]) extra_club_keep[i] = 1;
@@ -108,8 +108,8 @@ static int oceania_club(Db *db, const char *names, int nation, int division)
     char name[51];
     snprintf(name, sizeof name, "%.*s", (int)strcspn(names, "|"), names);
     put32(club, (unsigned)total);
-    oceania_name(club + 4, 51, name);
-    oceania_name(club + 56, 26, name);
+    domestic_file_name(club + 4, 51, name);
+    domestic_file_name(club + 56, 26, name);
     put32(club + 83, (unsigned)nation);
     put32(club + 87, (unsigned)division);
     put32(club + 91, (unsigned)division);
@@ -127,7 +127,7 @@ static int oceania_club(Db *db, const char *names, int nation, int division)
     return total;
 }
 
-static void oceania_sides(Db *db, int old_clubs, int old_nations, int template)
+static void domestic_national_sides(Db *db, int old_clubs, int old_nations, int template)
 {
     int clubs = next_id(db, T_CLUB), nations = next_id(db, T_NATION);
     int added = nations - old_nations;
@@ -152,8 +152,8 @@ static void oceania_sides(Db *db, int old_clubs, int old_nations, int template)
             const char *name = (const char *)extra_row(db, T_NATION, i) + 4;
             put32(r, (unsigned)(clubs + slot));
             put32(r + 83, (unsigned)i);
-            oceania_name(r + 4, 51, name);
-            oceania_name(r + 56, 26, name);
+            domestic_file_name(r + 4, 51, name);
+            domestic_file_name(r + 56, 26, name);
             put32(r + 105, UINT32_MAX);
             put32(r + 110, UINT32_MAX);
             for (int offset = 155; offset < 475; offset += 4) put32(r + offset, UINT32_MAX);
@@ -185,8 +185,8 @@ static int oceania_records_add(Db *db, unsigned year)
         const SeasonOceaniaLeague *league = &catalog[i];
         if (!season_oceania_uses_edition(league, year)) continue;
 
-        int nation = oceania_nation(db, league, template);
-        int division = oceania_competition(db, league, nation);
+        int nation = domestic_nation(db, league->nation, league->code, template);
+        int division = domestic_competition(db, league->name, league->short_name, nation);
         for (int j = 0; j < next_id(db, T_CLUB); j++) {
             uint8_t *club = extra_row(db, T_CLUB, j);
             if (gets32(club + 87) == division) {
@@ -195,10 +195,10 @@ static int oceania_records_add(Db *db, unsigned year)
             }
         }
         for (size_t j = 0; j < SEASON_DOMESTIC_MAX_CLUBS && league->clubs[j]; j++)
-            oceania_club(db, league->clubs[j], nation, division);
+            domestic_file_club(db, league->clubs[j], nation, division);
         leagues++;
     }
-    oceania_sides(db, old_clubs, old_nations, template);
+    domestic_national_sides(db, old_clubs, old_nations, template);
     fprintf(stderr, "recomp: Oceania: %zu leagues for %u, %d added nations, %d added clubs\n",
             leagues, year, next_id(db, T_NATION) - old_nations, next_id(db, T_CLUB) - old_clubs);
     return next_id(db, T_CLUB) - old_clubs;

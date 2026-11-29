@@ -66,6 +66,7 @@ static int historical_world_overlay(const char *dir,int year)
  if (season_code_on()) {
   int added = oceania_records_add(&merged, (unsigned)year);
   if (added >= 0) loaded_records += added;
+  loaded_records += africa_records_add(&merged);
  }
  if(!rebuild(&merged,log,sizeof log))rt_fatal("historical world rebuild: %s",log);
  merged_ok=1;

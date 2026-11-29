@@ -14,8 +14,10 @@ enum {
      * world and continental rows. The native order and fixture indexes
      * still have a tested active limit below the reserved storage. */
     SEASON_LEAGUE_ENTRY_CAPACITY = 1024 + 8,
-    SEASON_LEAGUE_ACTIVE_CAPACITY = 53
+    SEASON_LEAGUE_ACTIVE_CAPACITY = 108
 };
+
+_Static_assert(SEASON_LEAGUE_ACTIVE_CAPACITY <= 128, "native sort and signed fixture indexes");
 
 _Static_assert(SEASON_LEAGUE_ENTRY_BASE + SEASON_LEAGUE_ENTRY_CAPACITY *
                SEASON_LEAGUE_ENTRY_SIZE <= SEASON_LEAGUE_STORAGE_END,

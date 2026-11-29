@@ -1,5 +1,6 @@
 #include "season_domestic.h"
 #include "season_oceania.h"
+#include "season_africa.h"
 #include "historical_intake.h"
 #include "starting_players.h"
 /* New competitions (0.6.0; season_comps.h, design docs/research/2026-10-18-new-comps.md). */
@@ -264,6 +265,10 @@ const char *season_comps_file(uint32_t obj)
     const char *n = season_change_data_name(rec);
     const char *oceanian_file = season_oceania_file(n);
     if (oceanian_file) return oceanian_file;
+    size_t african_count;
+    const SeasonAfricaLeague *african = season_africa_leagues(&african_count);
+    for (size_t i = 0; n && i < african_count; i++)
+        if (!strcmp(n, african[i].name)) return african[i].code;
     for (int i = 0; n && i < season_comp_def_count; i++) {
         const SeasonCompDef *d = def_at(i);
         if (d && d->record && !strcmp(d->record, n)) return d->file;

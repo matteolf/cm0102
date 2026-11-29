@@ -47,6 +47,23 @@ static int date_key(const SeasonLeagueDay *date, unsigned year)
     return (date->year_off * 12 + date->month) * 32 + date->day;
 }
 
+size_t season_domestic_weekly(unsigned year, unsigned clubs, SeasonLeagueDay *days, size_t room)
+{
+    const unsigned month_days[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (clubs < 2 || clubs > SEASON_DOMESTIC_MAX_CLUBS) return 0;
+    unsigned rounds = 2 * (clubs + (clubs & 1u) - 1);
+    if (room < rounds) return 0;
+    unsigned day = 1, month = 2;
+    for (unsigned i = 0; i < rounds; i++) {
+        if (month >= 12) return 0;
+        days[i] = (SeasonLeagueDay){(int)day, (int)month, 0};
+        day += 7;
+        if (day > month_days[month]) day -= month_days[month++];
+    }
+    (void)year;
+    return rounds;
+}
+
 uint32_t season_domestic_schedule(unsigned year, unsigned clubs, unsigned meetings,
                                   const SeasonLeagueDay *dates, size_t date_count, int weekday)
 {
@@ -114,7 +131,7 @@ unsigned rt_domestic_meetings(uint32_t league)
 uint32_t season_domestic_make(uint32_t record, uint32_t nation, unsigned year,
                               unsigned meetings, int weekday, SeasonDomesticDates calendar)
 {
-    if (!calendar || year < 1800 || year >= 3000 || meetings < 1 ||
+    if ((!calendar && meetings != 2) || year < 1800 || year >= 3000 || meetings < 1 ||
         meetings > 3 || weekday < -1 || weekday > 6)
         return 0;
 
@@ -167,7 +184,8 @@ RT_WRAP(0066b130, domestic_round_table)
     uint32_t count = rt_arg(1), stage = rt_arg(2), league = rt_arg(3);
     unsigned year = rd16(g_mem, cpu.ecx + LEAGUE_YEAR);
     SeasonLeagueDay dates[SEASON_DOMESTIC_MAX_DAYS];
-    size_t days = rules->calendar(year, dates, SEASON_DOMESTIC_MAX_DAYS);
+    size_t days = rules->calendar ? rules->calendar(year, dates, SEASON_DOMESTIC_MAX_DAYS) :
+                                  season_domestic_weekly(year, rules->clubs, dates, SEASON_DOMESTIC_MAX_DAYS);
     uint32_t table = season_domestic_schedule(year, rules->clubs, rules->meetings,
                                              dates, days, rules->weekday);
     if (rt_unwinding) return;
@@ -227,7 +245,7 @@ static int entry_date(uint32_t field, unsigned year, const SeasonLeagueDay *date
 
 int season_domestic_register(const SeasonDomesticEntry *d)
 {
-    if (!d || !d->nation || !d->record || !d->calendar || d->year < 1800 ||
+    if (!d || !d->nation || !d->record || (!d->calendar && d->meetings != 2) || d->year < 1800 ||
         d->year >= 2999 || d->meetings < 1 || d->meetings > 3 ||
         d->weekday < -1 || d->weekday > 6 || d->update_day > 365 || d->start.year_off)
         return 0;

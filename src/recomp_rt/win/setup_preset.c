@@ -47,14 +47,21 @@ static void restore_setup(void)
  unsigned count=rt_league_entry_count();
  char key[65],saved[65];int version,year,real,mask,preferred,flag_offset=0;
  uint32_t nations[SEASON_LEAGUE_ACTIVE_CAPACITY];unsigned char values[SEASON_LEAGUE_ACTIVE_CAPACITY];unsigned selected=0,total=0;uint32_t first=0;
- if(!layout(key,nations,count))return;
  const char *serialized=options_string(OPT_LAST_SETUP);
  if(sscanf(serialized,"%d:%d:%d:%d:%d:%64[0-9a-f]:%n",&version,&year,&real,&mask,&preferred,saved,&flag_offset)!=6 || !flag_offset ||
-    version!=(count==SEASON_LEAGUE_ENTRY_COUNT?2:3) || preferred<0 || (unsigned)preferred>=count || year!=season_start_year() || (real!=0&&real!=1) || (mask!=0&&mask!=1) || strcmp(saved,key))return;
+    preferred<0 || year!=season_start_year() || (real!=0&&real!=1) || (mask!=0&&mask!=1))return;
  const char *flags=serialized+flag_offset;
- if(strlen(flags)!=2*count)return;
+ size_t bytes=strlen(flags);
+ unsigned saved_count=(unsigned)(bytes/2);
+ if(bytes%2 || saved_count>count ||
+    (saved_count!=count && saved_count!=35 && saved_count!=53) ||
+    version!=(saved_count==SEASON_LEAGUE_ENTRY_COUNT?2:3) || (unsigned)preferred>=saved_count ||
+    !layout(key,nations,count))return;
+ /* Earlier builds have the same ordered prefix of nations. */
+ if(saved_count<count && !layout(key,nations,saved_count))return;
+ if(strcmp(saved,key))return;
  for(unsigned i=0;i<count;i++){
-  int a=hex(flags[i*2]),b=hex(flags[i*2+1]);if(a<0||b<0)return;
+  int a=i<saved_count?hex(flags[i*2]):0,b=i<saved_count?hex(flags[i*2+1]):0;if(a<0||b<0)return;
   unsigned f=(unsigned)(a*16+b);if(f>7 || (f&3u)==3u || f==4u || (!nations[i]&&f))return;values[i]=(unsigned char)f;
   if(f){total++;if(f&4u)total++;}
   if(f&2u){selected++;if(!first)first=nations[i];}
