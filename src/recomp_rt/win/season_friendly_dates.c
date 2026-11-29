@@ -65,7 +65,7 @@
 #define F_DAY_LIST 0x005ae6a0u           /* fix_man_get_fixture_list_for_date, thiscall (Date *, slice, type): the
                                          * store's own list of the day (0x5abfd7..0x5abfda), not a copy */
 #define FIXTURES 0xae2a58u
-#define TYPE_COUNT 0xb64738u              /* s8: the fixture types of a day (key nation entries) */
+#define TYPE_COUNT 0xb64738u              /* u8: the fixture types of a day (key nation entries) */
 #define GAME_DATE 0xae2c90u             /* s16 day of the year, s16 year */
 #define FIFA_DOYS_MAX 128               /* FIFA days of one year, at most */
 #define SNAP_DAYS 366                   /* the search for a FIFA day, either way: the whole year (the gap from
@@ -221,13 +221,13 @@ static int national_side(uint32_t club)
  * comp_active_key_nation_of_fixture 0x48dd70 reads it) and two club sides; the friendlies (priority 1) aside. A
  * qualifier (fixture priority +0x3a: 10) does not move such a tie (Champions League 8, Europa League 7) when
  * add_fixture 0x5aa680 stores it, and the tie then loses its internationals (Liverpool fielded 7 at Bordeaux on
- * 6 September 2008, match_eng.cpp 652). The day lists of all types (count: the s8 at 0xb64738, key nation entries). */
+ * 6 September 2008, match_eng.cpp 652). The day lists of all types (count: the u8 at 0xb64738, key nation entries). */
 static char busy_why[160];              /* what side_busy found last (for the stay line) */
 
 static int side_busy(uint32_t a, uint32_t b, int y, int doy)
 {
     uint32_t na = rd32(g_mem, a + 0x53), nb = rd32(g_mem, b + 0x53);
-    int busy = 0, types = (int8_t)g_mem[TYPE_COUNT];
+    int busy = 0, types = g_mem[TYPE_COUNT];
     if (types < 2 || types > 40) types = 2;
     for (int slice = 0; slice < 3 && !busy && !rt_unwinding; slice++)
         for (int type = 0; type < types && !busy && !rt_unwinding; type++) {
@@ -357,7 +357,7 @@ static char duty_first[160];            /* the first such tie (for the stay line
 static int duty_ties(uint32_t n, uint32_t m, int y, int d)
 {
     duty_first[0] = 0;
-    int count = 0, types = (int8_t)g_mem[TYPE_COUNT];
+    int count = 0, types = g_mem[TYPE_COUNT];
     if (types < 2 || types > 40) types = 2;
     for (int dd = d - 1; dd <= d + 1 && !rt_unwinding; dd++)
         for (int slice = 0; slice < 3 && !rt_unwinding; slice++)

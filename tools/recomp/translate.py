@@ -91,7 +91,7 @@ def league_address(value, immediate=False):
     if 0xb63d60 <= value < 0xb64738 or (immediate and value == 0xb64738):
         return 0x60000080 + value - 0xb63d60
     if 0xb63d38 <= value < 0xb63d38 + 35:
-        return 0x60000000 + value - 0xb63d38
+        return 0x60013000 + value - 0xb63d38
     return value
 
 

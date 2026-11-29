@@ -19,6 +19,7 @@ def comparison(address, register, original, offset=None):
 for address, register in {
     0x669357:"al", 0x6693AF:"al", 0x66944C:"al", 0x669498:"cl", 0x6695A8:"al",
     0x66A0CC:"al", 0x81D747:"ecx", 0x81DB7F:"ecx", 0x81EA4B:"ebp",
+    0x48DE31:"cl", 0x48DE86:"cl", 0x48DF10:"cl", 0x48DF7A:"cl", 0x5AF60A:"cl",
     0x5D5DFB:"ebx", 0x8224E9:"edi", 0x822575:"esi",
 }.items():
     comparison(address, register, "0x23")
@@ -83,3 +84,72 @@ INSNS[0x66BCF1] = ("mov word ptr [esi + 0x3c], cx", "{ extern unsigned rt_domest
 INSNS[0x669138] = ("ret", "{ extern void rt_register_oceania_leagues(void); "
                   "SYNC(); rt_register_oceania_leagues(); LOAD(); RT_AFTER_CALL(); "
                   "esp += 4; SYNC(); return; }")
+
+# The sort order, league indexes and fixture buckets are unsigned bytes.
+# Keep 0xff as the explicit no-index value where the original accepts it.
+for address, dest, source in (
+    (0x669346, "ecx", "al"), (0x66939A, "ecx", "al"),
+    (0x669436, "ecx", "al"), (0x669487, "eax", "cl"),
+    (0x669584, "ecx", "al"), (0x66A127, "eax", "bl"), (0x66A12A, "ecx", "dl"),
+    (0x44795E, "eax", "al"), (0x45531D, "eax", "al"), (0x45F485, "eax", "al"),
+    (0x49D112, "eax", "al"), (0x519959, "eax", "al"), (0x519C64, "eax", "al"),
+    (0x59CEC6, "eax", "al"), (0x66967B, "eax", "al"), (0x6697F9, "eax", "al"),
+    (0x66997A, "eax", "al"), (0x68489B, "eax", "al"), (0x77DF38, "eax", "al"),
+    (0x7C1407, "eax", "al"), (0x7D44C2, "eax", "al"), (0x7D7CD0, "eax", "al"),
+    (0x75F679, "ecx", "al"), (0x842A0A, "eax", "al"), (0x861E64, "eax", "al"), (0x8D3023, "ecx", "al"),
+    (0x48DE10, "eax", "cl"), (0x48DE4B, "eax", "cl"),
+    (0x48DE65, "eax", "cl"), (0x48DE91, "eax", "cl"),
+    (0x48DEEF, "eax", "cl"), (0x48DF29, "eax", "cl"),
+    (0x48DF59, "eax", "cl"), (0x48DF83, "eax", "cl"),
+    (0x5AF5E9, "eax", "cl"), (0x5AF613, "eax", "cl"),
+    (0x5A9EA8, "eax", "cl"), (0x5A9FD4, "dx", "cl"), (0x5AA5BC, "dx", "al"),
+    (0x5AB0F4, "ecx", "bl"), (0x5AB1D2, "esi", "dl"), (0x5AB2E8, "ecx", "al"),
+    (0x5ABCE8, "ecx", "al"), (0x5AC251, "edx", "al"), (0x5AC528, "ecx", "al"),
+    (0x5AC858, "ecx", "al"), (0x6B6933, "eax", "al"),
+):
+    value = f"e{source[0]}x & 0xffu"
+    register = f"e{dest}" if len(dest) == 2 else dest
+    if len(dest) == 2:
+        value = f"({register} & 0xffff0000u) | ({value})"
+    INSNS[address] = (f"movsx {dest}, {source}", f"{register} = {value};")
+
+for address, dest, source in (
+    (0x66A2E0, "eax", "edi + ebp"), (0x66A2F2, "eax", "edi"),
+    (0x6AF533, "eax", "edx + eax"), (0x6B0DF4, "eax", "ecx + edx"),
+    (0x76522B, "eax", "eax + esi"), (0x809586, "eax", "edi"),
+    (0x814986, "eax", "eax"), (0x815B87, "eax", "edx"),
+    (0x81D725, "eax", "ecx + edx"), (0x81D757, "eax", "ecx + edx"),
+    (0x81E994, "eax", "eax + ebp"), (0x822470, "eax", "edi + ecx"),
+    (0x82250C, "eax", "esi + edi"), (0x8F5645, "eax", "ebx + edx"),
+    (0x5ABFBF, "edx", "esp + 0x228"),
+    (0x40E7BE, "di", "0xb64738"), (0x5A9EB9, "ecx", "0xb64738"),
+    (0x5A9ECC, "edx", "0xb64738"), (0x5AA234, "dx", "0xb64738"),
+    (0x5AA43D, "si", "0xb64738"), (0x6B3FD2, "ecx", "0xb64738"),
+):
+    value = f"R8({source})"
+    register = f"e{dest}" if len(dest) == 2 else dest
+    if len(dest) == 2:
+        value = f"({register} & 0xffff0000u) | {value}"
+    INSNS[address] = (f"movsx {dest}, byte ptr [{source}]", f"{register} = {value};")
+
+for address, target in (
+    (0x669359, 0x669346), (0x6693B1, 0x66939A), (0x66944E, 0x669432),
+    (0x66949B, 0x669487), (0x6695AA, 0x669584), (0x66A0CE, 0x66A0C7),
+    (0x48DE34, 0x48DE10), (0x48DE89, 0x48DE65), (0x48DF13, 0x48DEEF),
+    (0x48DF7D, 0x48DF59), (0x5AF60D, 0x5AF5E9), (0x5AB173, 0x5AB0F0),
+    (0x5FE8BA, 0x5FE80C), (0x7E6B3E, 0x7E6AB2),
+):
+    INSNS[address] = (f"jl {target:#x}", f"if (cc_b(F)) goto L_{target:x};")
+
+for address, target in (
+    (0x5A9F09, 0x5A9FE5), (0x5AA186, 0x5AA24E), (0x5AA39A, 0x5AA45E),
+    (0x5AA4E5, 0x5AA5CD), (0x5AB0D1, 0x5AB179), (0x5FE806, 0x5FE8C0),
+    (0x6B3CB0, 0x6B3FE8), (0x7E6AAA, 0x7E6B46), (0x6B6931, 0x6B694D),
+    (0x5AD098, 0x5AD0A1), (0x5AD9B4, 0x5AD9BD),
+):
+    INSNS[address] = (f"jle {target:#x}", f"if (cc_e(F)) goto L_{target:x};")
+
+INSNS[0x5AC180] = ("jle 0x5ac268", "if (cc_b(F) || cc_e(F)) goto L_5ac268;")
+
+# The club lookup returns 0xff on failure.
+INSNS[0x59B4E5] = ("jge 0x59b558", "if ((eax & 0xffu) != 0xffu) goto L_59b558;")

@@ -2,7 +2,7 @@
 #include "season.h"
 #include "season_comps.h"
 #include "season_oceania.h"
-#include "season_africa.h"
+#include "season_domestic_catalog.h"
 
 #define COMP_NATION 0x5du
 
@@ -191,8 +191,10 @@ const char *season_oceania_file(const char *name)
 
 void rt_register_oceania_leagues(void)
 {
+    unsigned updates = season_previous_domestic_updates();
     unsigned start = (unsigned)season_start_year();
-    for (size_t i = 0; i < sizeof leagues / sizeof *leagues; i++) {
+    size_t oceania_count = updates & SEASON_UPDATE_OCEANIA ? sizeof leagues / sizeof *leagues : 0;
+    for (size_t i = 0; i < oceania_count; i++) {
         const SeasonOceaniaLeague *league = &leagues[i];
         if (!season_oceania_uses_edition(league, start)) continue;
         uint32_t record = season_comps_record(league->name);
@@ -210,5 +212,11 @@ void rt_register_oceania_leagues(void)
         };
         season_domestic_register(&entry);
     }
-    rt_register_africa_leagues();
+    size_t count;
+    if (updates & SEASON_UPDATE_AFRICA) {
+        const SeasonDomesticLeague *african = season_africa_leagues(&count);
+        season_register_domestic_leagues(african, count);
+    }
+    const SeasonDomesticLeague *catalog = season_asia_leagues(&count);
+    season_register_domestic_leagues(catalog, count);
 }

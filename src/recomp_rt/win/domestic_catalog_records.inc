@@ -1,6 +1,6 @@
 /* Retain each country's established nation record, including original Gold
  * spellings and FIFA codes. Only absent associations need a new nation row. */
-static int africa_nation(Db *db, const SeasonAfricaLeague *league, int template)
+static int catalog_nation(Db *db, const SeasonDomesticLeague *league, int template)
 {
     for (int i = 0; i < next_id(db, T_NATION); i++) {
         const uint8_t *row = extra_row(db, T_NATION, i);
@@ -16,7 +16,7 @@ static int africa_nation(Db *db, const SeasonAfricaLeague *league, int template)
     return nation;
 }
 
-static void africa_add_roster(Db *db, const SeasonAfricaLeague *league, int nation, int division)
+static void catalog_add_roster(Db *db, const SeasonDomesticLeague *league, int nation, int division)
 {
     enum { MIN_CLUBS = 4, MAX_CLUBS = 12 };
     int clubs[MAX_CLUBS], reputations[MAX_CLUBS], size = 0;
@@ -63,10 +63,11 @@ static void africa_add_roster(Db *db, const SeasonAfricaLeague *league, int nati
     }
 }
 
-static int africa_records_add(Db *db)
+static int catalog_records_add(Db *db, const char *region, const char *template_name,
+                               const SeasonDomesticLeague *catalog, size_t count)
 {
     int original_clubs = next_id(db, T_CLUB), original_nations = next_id(db, T_NATION);
-    int template = find_by_name(db, T_NATION, 4, 51, "Senegal");
+    int template = find_by_name(db, T_NATION, 4, 51, template_name);
     if (template < 0 || next_id(db, T_NAT_CLUB) != 2 * original_nations ||
         db->e[T_NATION_COMP].table < 0)
         return 0;
@@ -76,16 +77,27 @@ static int africa_records_add(Db *db)
             return 0;
     }
 
-    size_t count;
-    const SeasonAfricaLeague *catalog = season_africa_leagues(&count);
     for (size_t i = 0; i < count; i++) {
-        const SeasonAfricaLeague *league = &catalog[i];
-        int nation = africa_nation(db, league, template);
+        const SeasonDomesticLeague *league = &catalog[i];
+        int nation = catalog_nation(db, league, template);
         int division = domestic_competition(db, league->name, league->name, nation);
-        africa_add_roster(db, league, nation, division);
+        catalog_add_roster(db, league, nation, division);
     }
     domestic_national_sides(db, original_clubs, original_nations, template);
-    fprintf(stderr, "recomp: Africa: %zu leagues, %d added nations, %d added clubs\n",
-            count, next_id(db, T_NATION) - original_nations, next_id(db, T_CLUB) - original_clubs);
+    fprintf(stderr, "recomp: %s: %zu leagues, %d added nations, %d added clubs\n",
+            region, count, next_id(db, T_NATION) - original_nations, next_id(db, T_CLUB) - original_clubs);
     return next_id(db, T_CLUB) - original_clubs;
+}
+
+
+static int continental_records_add(Db *db)
+{
+    size_t count;
+    int added = 0;
+    if (season_previous_domestic_updates() & SEASON_UPDATE_AFRICA) {
+        const SeasonDomesticLeague *african = season_africa_leagues(&count);
+        added = catalog_records_add(db, "Africa", "Senegal", african, count);
+    }
+    const SeasonDomesticLeague *catalog = season_asia_leagues(&count);
+    return added + catalog_records_add(db, "Asia", "Japan", catalog, count);
 }

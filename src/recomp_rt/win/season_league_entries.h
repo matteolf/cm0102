@@ -7,20 +7,20 @@
  * creators. Domestic entries start at eight and are also used by the setup UI. */
 enum {
     SEASON_LEAGUE_ENTRY_BASE = 0x60000080u,
-    SEASON_LEAGUE_STORAGE_END = 0x60013000u,
+    SEASON_LEAGUE_ORDER_BASE = 0x60013000u,
+    SEASON_LEAGUE_STORAGE_END = SEASON_LEAGUE_ORDER_BASE + 256,
     SEASON_LEAGUE_ENTRY_SIZE = 0x48u,
     SEASON_LEAGUE_ENTRY_COUNT = 35,
     /* Match the nation import scan (staff_reserve.c), plus the eight native
-     * world and continental rows. The native order and fixture indexes
-     * still have a tested active limit below the reserved storage. */
+     * world and continental rows. */
     SEASON_LEAGUE_ENTRY_CAPACITY = 1024 + 8,
-    SEASON_LEAGUE_ACTIVE_CAPACITY = 108
+    SEASON_LEAGUE_ACTIVE_CAPACITY = 152
 };
 
-_Static_assert(SEASON_LEAGUE_ACTIVE_CAPACITY <= 128, "native sort and signed fixture indexes");
+_Static_assert(SEASON_LEAGUE_ACTIVE_CAPACITY < UINT8_MAX, "0xff is reserved in the native fixture index");
 
 _Static_assert(SEASON_LEAGUE_ENTRY_BASE + SEASON_LEAGUE_ENTRY_CAPACITY *
-               SEASON_LEAGUE_ENTRY_SIZE <= SEASON_LEAGUE_STORAGE_END,
+               SEASON_LEAGUE_ENTRY_SIZE <= SEASON_LEAGUE_ORDER_BASE,
                "league entries must fit in reserved runtime memory");
 
 uint32_t rt_league_entry_count(void);

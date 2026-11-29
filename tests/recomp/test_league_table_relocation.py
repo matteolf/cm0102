@@ -25,8 +25,8 @@ class LeagueTableRelocationTests(unittest.TestCase):
         self.assertIn("ecx = 0x276u", self.translate("b976020000", 0x6671EA))
 
     def test_sorter_storage_moves_but_sort_mode_stays(self):
-        self.assertIn("ecx = 0x60000000u", self.translate("b9383db600", 0x66A0C2))
-        self.assertIn("t0 = 0x60000000u", self.translate("68383db600", 0x66A0DD))
+        self.assertIn("ecx = 0x60013000u", self.translate("b9383db600", 0x66A0C2))
+        self.assertIn("t0 = 0x60013000u", self.translate("68383db600", 0x66A0DD))
         self.assertIn("0xb63d5cu", self.translate("a35c3db600", 0x66A0E2))
         self.assertIn("t0 = 0x23u", self.translate("6a23", 0x66A0DB))
 

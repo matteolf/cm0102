@@ -13,7 +13,7 @@
 #include "season_names.h"
 #include "season_records.h"
 #include "season_oceania.h"
-#include "season_africa.h"
+#include "season_domestic_catalog.h"
 #include "season_rules.h"
 #include "seasons_db.h"
 #include "../host.h"
@@ -983,7 +983,7 @@ static int find_source(const char *name, char *folder, size_t room)
 
 #include "unaffiliated_clubs.inc"
 #include "oceania_records.inc"
-#include "africa_records.inc"
+#include "domestic_catalog_records.inc"
 void o_0060ba80(void);
 /* Native key-club test, cdecl (old_id,new_id), returns 1 for retained keys.
  * Read 0x60ba80..0x60bb2b and the trim's key test. Preserve native key rewrites;
@@ -1021,7 +1021,7 @@ void season_records_before_load(const char *dir, int start_year)
         if (season_code_on()) {
             int added = oceania_records_add(&merged, (unsigned)start_year);
             if (added >= 0) k += added;
-            k += africa_records_add(&merged);
+            k += continental_records_add(&merged);
         }
         for(int i=0;i<MAX_FILES;i++){free(out_data[i]);out_data[i]=NULL;out_size[i]=0;}
         free(out_index);out_index=NULL;
