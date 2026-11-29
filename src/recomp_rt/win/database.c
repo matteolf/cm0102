@@ -571,7 +571,7 @@ RT_WRAP(0081bd70, setup_input)
     int id = clicked >= 0 && clicked < MAX_WIDGETS ? (int16_t)rd16(g_mem, WIDGETS + WIDGET_SIZE * (uint32_t)clicked + 8)
                                                    : 0;
     if(id==1&&!season_game_on()&&(!getenv("RECOMP_SCRIPT")||getenv("RECOMP_INTERACTIVE_START"))){
-        int year=season_start_year();if(year<START_DATE_YEAR_FIRST||year>START_DATE_YEAR_LAST)year=2001;
+        int year=season_start_year();if(year<START_DATE_YEAR_FIRST||year>season_last_start_year())year=2001;
         start_date_screen_confirm(year);rt_ret_cdecl((uint32_t)-4);return;
     }
     if (id == OPTIONS_ID) {

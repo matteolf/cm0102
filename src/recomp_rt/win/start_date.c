@@ -17,7 +17,7 @@ int start_date_days(int year,int month)
 }
 int start_date_valid(int season,const StartDate *d)
 {
-    return season>=SEASON_EARLIEST_YEAR&&season<=SEASON_JUMP_LAST&&d &&
+    return season>=START_DATE_YEAR_FIRST&&season<=SEASON_NEW_GAME_LAST&&d &&
         d->year==season &&
         d->day>=1&&d->day<=start_date_days(d->year,d->month);
 }
@@ -28,7 +28,7 @@ static int saved_year(const char *s)
     else if(strlen(s)!=10||s[4]!='-'||s[7]!='-')return 0;
     for(unsigned i=0;i<4;i++)if(s[i]<'0'||s[i]>'9')return 0;
     int y=(s[0]-'0')*1000+(s[1]-'0')*100+(s[2]-'0')*10+s[3]-'0';
-    return y>=START_DATE_YEAR_FIRST&&y<=START_DATE_YEAR_LAST?y:0;
+    return y>=START_DATE_YEAR_FIRST&&y<=SEASON_NEW_GAME_LAST?y:0;
 }
 int start_date_preferred_year(int fallback)
 {
@@ -50,13 +50,13 @@ int start_date_read(int season,StartDate *d)
 }
 int start_date_save(int season,const StartDate *d)
 {
-    if(!start_date_valid(season,d)||season<START_DATE_YEAR_FIRST||season>START_DATE_YEAR_LAST)return 0;
+    if(!start_date_valid(season,d)||season<START_DATE_YEAR_FIRST||season>SEASON_NEW_GAME_LAST)return 0;
     char value[20];snprintf(value,sizeof value,"%04d-%02d-%02d",d->year,d->month,d->day);
     return options_set(OPT_START_DATE,value);
 }
 int start_date_save_auto(int year)
 {
-    if(year<START_DATE_YEAR_FIRST||year>START_DATE_YEAR_LAST)return 0;
+    if(year<START_DATE_YEAR_FIRST||year>SEASON_NEW_GAME_LAST)return 0;
     char value[20];snprintf(value,sizeof value,"auto:%04d",year);
     return options_set(OPT_START_DATE,value);
 }
