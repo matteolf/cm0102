@@ -58,11 +58,11 @@ static int has_update_backup(const char *program, const char *update)
         !host_stat(backup, &info) && !info.is_dir;
 }
 
-unsigned season_domestic_updates(void)
+unsigned season_installed_updates(void)
 {
     const unsigned legacy = SEASON_UPDATE_AFRICA | SEASON_UPDATE_OCEANIA;
     const unsigned standalone = SEASON_UPDATE_ASIA | SEASON_UPDATE_EUROPE |
-        SEASON_UPDATE_SOUTH_AMERICA | SEASON_UPDATE_NORTH_AMERICA;
+        SEASON_UPDATE_SOUTH_AMERICA | SEASON_UPDATE_NORTH_AMERICA | SEASON_UPDATE_CUP_FORMATS;
     char program[1800];
     if (!host_program_path(program, sizeof program)) return legacy | standalone;
     unsigned updates = 0;
@@ -70,7 +70,8 @@ unsigned season_domestic_updates(void)
     if (has_update_backup(program, "europe")) updates |= SEASON_UPDATE_EUROPE;
     if (has_update_backup(program, "south-america")) updates |= SEASON_UPDATE_SOUTH_AMERICA;
     if (has_update_backup(program, "north-america")) updates |= SEASON_UPDATE_NORTH_AMERICA;
-    if (!updates) return legacy | standalone;        /* source or portable build */
+    if (has_update_backup(program, "cup-formats")) updates |= SEASON_UPDATE_CUP_FORMATS;
+    if (!updates) return legacy | standalone;                 /* source or portable build */
     if (has_update_backup(program, "africa")) return updates | legacy;
     if (has_update_backup(program, "oceania")) updates |= SEASON_UPDATE_OCEANIA;
     return updates;

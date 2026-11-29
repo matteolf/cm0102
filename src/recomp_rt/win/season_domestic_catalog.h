@@ -14,7 +14,8 @@ enum {
     SEASON_UPDATE_ASIA = 4u,
     SEASON_UPDATE_EUROPE = 8u,
     SEASON_UPDATE_SOUTH_AMERICA = 16u,
-    SEASON_UPDATE_NORTH_AMERICA = 32u
+    SEASON_UPDATE_NORTH_AMERICA = 32u,
+    SEASON_UPDATE_CUP_FORMATS = 64u
 };
 typedef struct {
     unsigned update;
@@ -23,7 +24,7 @@ typedef struct {
     size_t count;
 } SeasonDomesticCatalog;
 
-unsigned season_domestic_updates(void);
+unsigned season_installed_updates(void);
 SeasonDomesticCatalog season_domestic_catalog(unsigned index);
 enum { SEASON_DOMESTIC_CATALOG_COUNT = 5 };
 
