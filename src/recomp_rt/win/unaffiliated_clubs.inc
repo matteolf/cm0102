@@ -36,12 +36,39 @@ static int extra_clubs_available(void)
 {
  char path[1300];snprintf(path,sizeof path,"%s/HistoricalClubs/clubs.tsv",win_game_dir);FILE *f=host_fopen(path,"rb");if(!f)return 0;fclose(f);return 1;
 }
+
+static int extra_club_nation(Db *db, const char *name)
+{
+ for(int i=0;i<next_id(db,T_NATION);i++){
+  char country[52];
+  field(extra_row(db,T_NATION,i)+4,51,country);
+  if(!strcasecmp(country,name))return i;
+ }
+ /* Historical databases can use another name for the same federation. */
+ for(unsigned i=0;i<SEASON_DOMESTIC_CATALOG_COUNT;i++){
+  SeasonDomesticCatalog catalog=season_domestic_catalog(i);
+  for(size_t j=0;j<catalog.count;j++){
+   const SeasonDomesticLeague *league=&catalog.leagues[j];
+   if(strcasecmp(name,league->nation))continue;
+   int match=-1;
+   for(int n=0;n<next_id(db,T_NATION);n++){
+    const char *code=(const char *)extra_row(db,T_NATION,n)+83;
+    if(strncasecmp(code,league->code,4)&&strncasecmp(code,league->legacy_code,4))continue;
+    if(match>=0)return -1;
+    match=n;
+   }
+   return match;
+  }
+ }
+ return -1;
+}
+
 static int extra_clubs_add(Db *db)
 {
  char path[1300],line[512];snprintf(path,sizeof path,"%s/HistoricalClubs/clubs.tsv",win_game_dir);
  FILE *f=host_fopen(path,"rb");if(!f)return 0;
  if(!fgets(line,sizeof line,f)||strcmp(line,"GOLDEXTRACLUBS1\n")){fclose(f);rt_fatal("invalid extra club registry");}
- unsigned original=(unsigned)next_id(db,T_CLUB),limit=original+2048,added=0,repaired=0,seen=0;
+ unsigned original=(unsigned)next_id(db,T_CLUB),limit=original+2048,added=0,repaired=0,seen=0,skipped=0;
  free(extra_club_keep);extra_club_keep=calloc(limit,1);extra_club_keep_size=limit;if(!extra_club_keep)rt_fatal("extra clubs: out of memory");
  while(fgets(line,sizeof line,f)){
   if(++seen>2048||!strchr(line,'\n'))rt_fatal("extra club registry exceeds limits");
@@ -50,7 +77,12 @@ static int extra_clubs_add(Db *db)
   char *rep=strchr(nation,'\t');if(!rep)rt_fatal("invalid extra club reputation");*rep++=0;
   char *end;long reputation=strtol(rep,&end,10);
   if(*end||reputation<0||reputation>10000||!*name||strlen(name)>50||!*shortname||strlen(shortname)>25||!*nation||strlen(nation)>50)rt_fatal("invalid extra club fields");
-  int ni=find_by_name(db,T_NATION,4,51,nation);if(ni<0)rt_fatal("extra club nation missing: %s",nation);
+  int ni=extra_club_nation(db,nation);
+  if(ni<0){
+   if(skipped<8)fprintf(stderr,"recomp: historical club %s skipped: nation %s missing or ambiguous\n",name,nation);
+   skipped++;
+   continue;
+  }
   int id=-1,orphan=-1,template=-1,fresh=0;
   for(unsigned i=0;i<original+added;i++){
    uint8_t *c=extra_row(db,T_CLUB,(int)i);int cn=gets32(c+83);
@@ -79,7 +111,7 @@ static int extra_clubs_add(Db *db)
  }
  if(ferror(f)){fclose(f);rt_fatal("cannot read extra club registry");}fclose(f);
  if(added)extra_shift_national(db,(int)original,next_id(db,T_NAT_CLUB),(int)added);
- fprintf(stderr,"recomp: historical clubs: %u new without divisions/cups, %u reactivated, %u registry entries; national references shifted before native ID pass\n",added,repaired,seen);
+ fprintf(stderr,"recomp: historical clubs: %u new without divisions/cups, %u reactivated, %u skipped, %u registry entries; national references shifted before native ID pass\n",added,repaired,skipped,seen);
  return (int)added;
 }
 

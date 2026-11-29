@@ -11,6 +11,8 @@ Il setup abilita 200 prime divisioni dei sei continenti nel selettore
 delle nuove carriere, con qualsiasi data di partenza supportata (1900–2998).
 Con i campionati nativi si possono selezionare 227 nazioni e territori,
 comprese tutte le [211 federazioni FIFA](https://legal.fifa.com/en/associations).
+Include la correzione del caricamento per i database che usano nomi diversi
+per la stessa federazione, come «China» e «China PR».
 Richiede Gold Edition 2.6 e sostituisce solo il programma, di cui crea una copia
 di sicurezza. I [cataloghi regionali](../packaging/regional-leagues/README.md),
 [africano](../packaging/africa/README.md), [asiatico](../packaging/asia/README.md)
