@@ -10,12 +10,24 @@ typedef struct {
 
 enum {
     SEASON_UPDATE_AFRICA = 1u,
-    SEASON_UPDATE_OCEANIA = 2u
+    SEASON_UPDATE_OCEANIA = 2u,
+    SEASON_UPDATE_ASIA = 4u,
+    SEASON_UPDATE_EUROPE = 8u,
+    SEASON_UPDATE_SOUTH_AMERICA = 16u,
+    SEASON_UPDATE_NORTH_AMERICA = 32u
 };
-unsigned season_previous_domestic_updates(void);
+typedef struct {
+    unsigned update;
+    const char *region, *template_nation;
+    const SeasonDomesticLeague *leagues;
+    size_t count;
+} SeasonDomesticCatalog;
+
+unsigned season_domestic_updates(void);
+SeasonDomesticCatalog season_domestic_catalog(unsigned index);
+enum { SEASON_DOMESTIC_CATALOG_COUNT = 5 };
 
 const SeasonDomesticLeague *season_africa_leagues(size_t *count);
-const SeasonDomesticLeague *season_asia_leagues(size_t *count);
 void season_register_domestic_leagues(const SeasonDomesticLeague *catalog, size_t count);
 
 #endif

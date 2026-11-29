@@ -92,12 +92,12 @@ static int catalog_records_add(Db *db, const char *region, const char *template_
 
 static int continental_records_add(Db *db)
 {
-    size_t count;
+    unsigned updates = season_domestic_updates();
     int added = 0;
-    if (season_previous_domestic_updates() & SEASON_UPDATE_AFRICA) {
-        const SeasonDomesticLeague *african = season_africa_leagues(&count);
-        added = catalog_records_add(db, "Africa", "Senegal", african, count);
+    for (unsigned i = 0; i < SEASON_DOMESTIC_CATALOG_COUNT; i++) {
+        SeasonDomesticCatalog catalog = season_domestic_catalog(i);
+        if (updates & catalog.update)
+            added += catalog_records_add(db, catalog.region, catalog.template_nation, catalog.leagues, catalog.count);
     }
-    const SeasonDomesticLeague *catalog = season_asia_leagues(&count);
-    return added + catalog_records_add(db, "Asia", "Japan", catalog, count);
+    return added;
 }

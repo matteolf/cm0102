@@ -191,7 +191,7 @@ const char *season_oceania_file(const char *name)
 
 void rt_register_oceania_leagues(void)
 {
-    unsigned updates = season_previous_domestic_updates();
+    unsigned updates = season_domestic_updates();
     unsigned start = (unsigned)season_start_year();
     size_t oceania_count = updates & SEASON_UPDATE_OCEANIA ? sizeof leagues / sizeof *leagues : 0;
     for (size_t i = 0; i < oceania_count; i++) {
@@ -212,11 +212,9 @@ void rt_register_oceania_leagues(void)
         };
         season_domestic_register(&entry);
     }
-    size_t count;
-    if (updates & SEASON_UPDATE_AFRICA) {
-        const SeasonDomesticLeague *african = season_africa_leagues(&count);
-        season_register_domestic_leagues(african, count);
+    for (unsigned i = 0; i < SEASON_DOMESTIC_CATALOG_COUNT; i++) {
+        SeasonDomesticCatalog catalog = season_domestic_catalog(i);
+        if (updates & catalog.update)
+            season_register_domestic_leagues(catalog.leagues, catalog.count);
     }
-    const SeasonDomesticLeague *catalog = season_asia_leagues(&count);
-    season_register_domestic_leagues(catalog, count);
 }
