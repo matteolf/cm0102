@@ -265,14 +265,11 @@ const char *season_comps_file(uint32_t obj)
     const char *n = season_change_data_name(rec);
     const char *oceanian_file = season_oceania_file(n);
     if (oceanian_file) return oceanian_file;
-    size_t african_count;
-    const SeasonDomesticLeague *african = season_africa_leagues(&african_count);
-    for (size_t i = 0; n && i < african_count; i++)
-        if (!strcmp(n, african[i].name)) return african[i].code;
-    size_t asian_count;
-    const SeasonDomesticLeague *asian = season_asia_leagues(&asian_count);
-    for (size_t i = 0; n && i < asian_count; i++)
-        if (!strcmp(n, asian[i].name)) return asian[i].code;
+    for (unsigned i = 0; n && i < SEASON_DOMESTIC_CATALOG_COUNT; i++) {
+        SeasonDomesticCatalog catalog = season_domestic_catalog(i);
+        for (size_t j = 0; j < catalog.count; j++)
+            if (!strcmp(n, catalog.leagues[j].name)) return catalog.leagues[j].code;
+    }
     for (int i = 0; n && i < season_comp_def_count; i++) {
         const SeasonCompDef *d = def_at(i);
         if (d && d->record && !strcmp(d->record, n)) return d->file;

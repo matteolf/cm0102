@@ -164,7 +164,7 @@ static void domestic_national_sides(Db *db, int old_clubs, int old_nations, int 
 
 static int oceania_records_add(Db *db, unsigned year)
 {
-    if (!(season_previous_domestic_updates() & SEASON_UPDATE_OCEANIA)) return 0;
+    if (!(season_domestic_updates() & SEASON_UPDATE_OCEANIA)) return 0;
     int old_clubs = next_id(db, T_CLUB), old_nations = next_id(db, T_NATION);
     int template = find_by_name(db, T_NATION, 4, 51, "American Samoa");
     if (template < 0 || next_id(db, T_NAT_CLUB) != 2 * old_nations ||

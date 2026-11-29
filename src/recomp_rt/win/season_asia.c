@@ -49,12 +49,6 @@ static const SeasonDomesticLeague leagues[] = {
     {"Yemen", "YEM", "YEM", "Yemen First Division", {0}},
 };
 
-const SeasonDomesticLeague *season_asia_leagues(size_t *count)
-{
-    *count = sizeof leagues / sizeof *leagues;
-    return leagues;
-}
-
 static int has_update_backup(const char *program, const char *update)
 {
     char backup[1840];
@@ -64,14 +58,46 @@ static int has_update_backup(const char *program, const char *update)
         !host_stat(backup, &info) && !info.is_dir;
 }
 
-unsigned season_previous_domestic_updates(void)
+unsigned season_domestic_updates(void)
 {
-    const unsigned both = SEASON_UPDATE_AFRICA | SEASON_UPDATE_OCEANIA;
+    const unsigned legacy = SEASON_UPDATE_AFRICA | SEASON_UPDATE_OCEANIA;
+    const unsigned standalone = SEASON_UPDATE_ASIA | SEASON_UPDATE_EUROPE |
+        SEASON_UPDATE_SOUTH_AMERICA | SEASON_UPDATE_NORTH_AMERICA;
     char program[1800];
-    /* Source builds keep the previous catalogs. The Asia installer always
-     * backs up its target, and the earlier Africa installer included Oceania. */
-    if (!host_program_path(program, sizeof program) || !has_update_backup(program, "asia"))
-        return both;
-    if (has_update_backup(program, "africa")) return both;
-    return has_update_backup(program, "oceania") ? SEASON_UPDATE_OCEANIA : 0;
+    if (!host_program_path(program, sizeof program)) return legacy | standalone;
+    unsigned updates = 0;
+    if (has_update_backup(program, "asia")) updates |= SEASON_UPDATE_ASIA;
+    if (has_update_backup(program, "europe")) updates |= SEASON_UPDATE_EUROPE;
+    if (has_update_backup(program, "south-america")) updates |= SEASON_UPDATE_SOUTH_AMERICA;
+    if (has_update_backup(program, "north-america")) updates |= SEASON_UPDATE_NORTH_AMERICA;
+    if (!updates) return legacy | standalone;        /* source or portable build */
+    if (has_update_backup(program, "africa")) return updates | legacy;
+    if (has_update_backup(program, "oceania")) updates |= SEASON_UPDATE_OCEANIA;
+    return updates;
+}
+
+#include "season_domestic_catalogs.inc"
+
+SeasonDomesticCatalog season_domestic_catalog(unsigned index)
+{
+    switch (index) {
+    case 0: {
+        size_t count;
+        const SeasonDomesticLeague *list = season_africa_leagues(&count);
+        return (SeasonDomesticCatalog){SEASON_UPDATE_AFRICA, "Africa", "Senegal", list, count};
+    }
+    case 1:
+        return (SeasonDomesticCatalog){SEASON_UPDATE_ASIA, "Asia", "Japan", leagues, sizeof leagues / sizeof *leagues};
+    case 2:
+        return (SeasonDomesticCatalog){SEASON_UPDATE_EUROPE, "Europe", "England",
+            europe_leagues, sizeof europe_leagues / sizeof *europe_leagues};
+    case 3:
+        return (SeasonDomesticCatalog){SEASON_UPDATE_SOUTH_AMERICA, "South America", "Argentina",
+            south_america_leagues, sizeof south_america_leagues / sizeof *south_america_leagues};
+    case 4:
+        return (SeasonDomesticCatalog){SEASON_UPDATE_NORTH_AMERICA, "North America", "Mexico",
+            north_america_leagues, sizeof north_america_leagues / sizeof *north_america_leagues};
+    default:
+        return (SeasonDomesticCatalog){0};
+    }
 }
