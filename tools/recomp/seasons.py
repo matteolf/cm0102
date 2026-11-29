@@ -40,6 +40,8 @@ PATCHES = {
     0x79E8A0: (2001, Y),        # OldInternationalAwards::daily_update
     0x5C3065: (2001, Y),        # Friendly::plan_preseason_tournaments_and_tours
     0x931AE9: (2001, Y),        # YEAR_RATINGS::collect_best_players: half a year of ratings
+    # Historical saves may have a fixture block before the original 1980 floor.
+    0x5AC3DA: (1980, "(rt_season_year < 1980u ? rt_season_year : 1980u)"),
     # The first calendar years of the game.
     0x59B56B: (2002, Y1),       # finance_get_days_to_season_start: split-season leagues end in Y + 1
     0x6EB28D: (2002, Y1),       # MATCH_PLAYER::setup: Japan (calendar year) has no full season before Y + 1
