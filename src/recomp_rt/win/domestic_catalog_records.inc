@@ -92,7 +92,7 @@ static int catalog_records_add(Db *db, const char *region, const char *template_
 
 static int continental_records_add(Db *db)
 {
-    unsigned updates = season_domestic_updates();
+    unsigned updates = season_installed_updates();
     int added = 0;
     for (unsigned i = 0; i < SEASON_DOMESTIC_CATALOG_COUNT; i++) {
         SeasonDomesticCatalog catalog = season_domestic_catalog(i);

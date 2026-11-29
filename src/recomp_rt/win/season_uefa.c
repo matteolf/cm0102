@@ -25,6 +25,7 @@
  * +0x30 and never sets +0x2c). The rule kind "uefa" (season_change.h) writes the news of a change of format. */
 #include "win.h"
 #include "season.h"
+#include "season_domestic_catalog.h"
 #include "season_change.h"
 #include "season_rules.h"
 #include "season_uefa.h"
@@ -232,6 +233,17 @@ static uint32_t ko_table(uint32_t cl, uint32_t *name_id)
     /* O259: the real dates of the season (season_uefa_dates.c); a round with no row keeps the dates above. */
     static const int kinds[4] = {SEASON_UEFA_KO_R16, SEASON_UEFA_KO_QF, SEASON_UEFA_KO_SF, SEASON_UEFA_KO_FINAL};
     int dated = rt_unwinding ? 0 : season_uefa_ko_dates(t, 'c', (int)year, kinds, 4);
+    /* UEFA's 2019/20 final eight used one match from the quarter-finals.
+     * Keep the engine's spring calendar, which ends European cups in May. */
+    if (!rt_unwinding && year == 2019 && (season_installed_updates() & SEASON_UPDATE_CUP_FORMATS)) {
+        for (unsigned i = 1; i <= 2; i++) {
+            uint32_t round = t + i * ROUND_SIZE;
+            wr16(g_mem, round + 0xd, (uint16_t)(rd16(g_mem, round + 0xd) | 3u));
+            g_mem[round + 0x20] = 0;
+            g_mem[round + 0x21] = 1;
+            g_mem[round + 0x22] = 0;
+        }
+    }
     if (!rt_unwinding && season_uefa_ko_dates_log('c', (int)year))
         fprintf(stderr, "recomp: uefa: Champions League %u/%02u: knockout dates of %d of 4 rounds from the dates "
                         "table\n", year, (year + 1) % 100, dated);

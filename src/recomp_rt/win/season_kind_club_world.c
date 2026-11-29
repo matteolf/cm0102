@@ -33,6 +33,7 @@
  * (rt_club_world_annual, 0x9291b0). */
 #include "win.h"
 #include "season.h"
+#include "season_domestic_catalog.h"
 #include "season_change.h"
 #include "season_club_editions.h"
 #include "season_comps.h"
@@ -492,6 +493,10 @@ static int build_knockout(uint32_t obj, int clubs, int host_for_ofc)
      * before, the final and the third place match on the last day. A round's draw is 2 days before its first
      * round, else the day after the round before (as the original's final, 0x92975f). */
     int edition = (int16_t)rd16(g_mem, obj + YEAR_AT);
+    int rules_year = season_changing_rules() ? edition : season_start_year();
+    const SeasonRule *rules = row_of("world_club_champ", rules_year);
+    int direct_penalties = (season_installed_updates() & SEASON_UPDATE_CUP_FORMATS) && rules && rules->format_text &&
+        strstr(rules->format_text, "penalties without extra time");
     KnockoutDates kd;
     int dated = edition_dates(edition, &kd);
     static uint32_t out;                                        /* rounds, code, is_league */
@@ -533,7 +538,7 @@ static int build_knockout(uint32_t obj, int clubs, int host_for_ofc)
         wr16(g_mem, r + 0x09, (uint32_t)i);
         /* Match flags: 0x2 extra time, 0x1 penalties; no 0x80 golden goal (is_golden_goal_active 0x6d4269 reads it,
          * cup-round-record doc section 2). */
-        g_mem[r + 0x0d] = 0x03;
+        wr16(g_mem, r + 0x0d, rounds[i].id == 0x8c && direct_penalties ? 0x01u : 0x03u);
         wr16(g_mem, r + 0x18, (uint32_t)rounds[i].teams);
         wr16(g_mem, r + 0x1a, (uint32_t)rounds[i].ties);
         wr16(g_mem, r + 0x1c, (uint32_t)rounds[i].fresh);
