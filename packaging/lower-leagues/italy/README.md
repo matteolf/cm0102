@@ -68,6 +68,9 @@ python3 tools/historical/prepare_italian_lower_leagues.py \
 Per Pistoia usare, in ordine, i cataloghi Serie D, Eccellenza, Promozione,
 Prima e Seconda Categoria, Terza Pistoia, Prato e Lucca e giovanili Pistoia. Il calcolo
 del calendario nel gioco usa il formato generico di andata e ritorno.
+Per avviare una carriera con questi gironi, inserire la cartella preparata
+in `Databases` nella cartella utente di Gold, selezionarla come database
+personalizzato e abilitare l'Italia.
 
 Le cartelle di destinazione devono essere nuove. Ogni passaggio scrive
 `lower-leagues-report.json`. Il motore usa i record di girone del
