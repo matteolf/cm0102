@@ -26,26 +26,16 @@ static int ita_second_team_records(Db *db, int year)
             }
         }
         if (parent < 0 || duplicates) continue;
-        if (year < team->debut) {
-            /* Some recent databases already contain the second side. Keep it
-             * out of the senior divisions before its first official edition. */
-            if (side >= 0) {
-                uint8_t *club = extra_row(db, T_CLUB, side);
-                put32(club + 87, UINT32_MAX);
-                put32(club + 91, UINT32_MAX);
-                touch(db, T_CLUB);
-            }
-            continue;
-        }
-        size_t edition = (size_t)(year - team->debut);
+        int dormant = year < team->debut;
+        size_t edition = dormant ? 0 : (size_t)(year - team->debut);
         size_t editions = strlen(team->groups);
         char group = team->groups[edition < editions ? edition : editions - 1];
         int comp = find_by_name(db, T_CLUB_COMP, 4, 51, divisions[group - 'A']);
         if (comp < 0) continue;
 
         const char *division_name = divisions[group - 'A'];
-        int division = gets32(row(db, T_CLUB_COMP, comp));
-        if (group == 'D') {
+        int division = dormant ? -1 : gets32(row(db, T_CLUB_COMP, comp));
+        if (!dormant && group == 'D') {
             const char *group_name = "Italian Serie D Group B";
             int record = find_by_name(db, T_CLUB_COMP, 4, 51, group_name);
             if (record >= 0) {
@@ -59,7 +49,8 @@ static int ita_second_team_records(Db *db, int year)
                 }
             }
         }
-        const char *name = j == 0 && year < 2022 ? team->alternate : team->name;
+        const char *name = dormant ? team->reserve :
+            (j == 0 && year < 2022 ? team->alternate : team->name);
         uint8_t *club;
         if (side >= 0) {
             club = extra_row(db, T_CLUB, side);
@@ -76,6 +67,7 @@ static int ita_second_team_records(Db *db, int year)
             put16(club + 128, 2000);
             club[479] = club[580] = 0;
         }
+        if (dormant) put16(club + 128, 1);
         memset(club + 4, 0, 51);
         memcpy(club + 4, name, strlen(name));
         memset(club + 56, 0, 26);
@@ -86,7 +78,16 @@ static int ita_second_team_records(Db *db, int year)
         put32(club + 96, UINT32_MAX);
         touch(db, T_CLUB);
         uint32_t id = (uint32_t)gets32(club);
-        if (id < extra_club_keep_size) extra_club_keep[id] = 1;
+        if (id >= extra_club_keep_size) {
+            unsigned size = id + 1;
+            uint8_t *keep = realloc(extra_club_keep, size);
+            if (!keep) rt_fatal("Italian second teams: no memory for club retention");
+            memset(keep + extra_club_keep_size, 0, size - extra_club_keep_size);
+            extra_club_keep = keep;
+            extra_club_keep_size = size;
+        }
+        extra_club_keep[id] = 1;
+        if (dormant) continue;
         fprintf(stderr, "recomp: Italian second team %s (%s) assigned to %s for %d\n",
                 name, team->parent, division_name, year);
     }

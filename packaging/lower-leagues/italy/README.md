@@ -66,3 +66,14 @@ La transizione storica già presente in Gold conserva Serie C1 e C2 fino al
 2013/14 e passa alla divisione unica in tre gironi dal 2014/15. Il nome
 Lega Pro è usato fino al 2016/17. Le nuove seconde squadre entrano dopo questa
 transizione. [Riforma FIGC](https://www.figc.it/it/federazione/news/approvata-la-riforma-dei-campionati-di-lega-pro-60-squadre-dal-2014-15-gsyu5dl5) · [Regole della Serie C in Gold](../../../docs/research/2026-10-20-ita-serie-c.md)
+
+Con le regole variabili attive, le nuove carriere conservano il record della
+riserva prima del debutto. Al cambio di stagione quella scheda entra nel
+girone di Serie C dell'esordio. Le stagioni successive seguono i risultati
+della carriera. La Juventus Under 23 assume il nome Next Gen al cambio verso
+il 2022/23. Un salvataggio creato prima dell'aggiornamento può usare i record
+che contiene già. Per aggiungere seconde squadre assenti da quel salvataggio
+serve iniziare una nuova carriera.
+
+L'aggiornamento Windows x64 si installa sulla Gold Edition 3.0 e salva una
+copia dell'eseguibile precedente nella cartella del gioco.

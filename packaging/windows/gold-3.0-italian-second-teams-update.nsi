@@ -1,0 +1,5 @@
+!define GOLD_BASE_VERSION "3.0"
+!define GOLD_UPDATE_VERSION "3.0.0.1"
+!define REGION_NAME "Seconde squadre italiane"
+!define REGION_ID "italian-second-teams"
+!include "gold-2.6-regional-update.nsi"
