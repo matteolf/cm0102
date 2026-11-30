@@ -10,7 +10,9 @@
 #include "season.h"
 #include "season_dates.h"
 #include "start_date.h"
+#include "season_change.h"
 #include "season_names.h"
+#include "season_comps.h"
 #include "season_records.h"
 #include "season_oceania.h"
 #include "season_domestic_catalog.h"
@@ -1194,8 +1196,26 @@ void o_005267c0(void);
  * language change never reads past the .lng block. */
 static void trim_rows(void);
 
+static void retain_prepared_italian_clubs(void)
+{
+    if (!season_comps_on() || !season_change_is_creating()) return;
+    uint32_t clubs = rd32(g_mem, 0xae23b4u);
+    uint32_t count = rd32(g_mem, 0xae235cu);
+    uint32_t nations = rd32(g_mem, 0xae2350u);
+    if (!clubs || nations > count / 2 || count > (UINT32_MAX - clubs) / CLUB_SIZE) return;
+    for (uint32_t i = 0; i < count - 2 * nations; i++) {
+        uint32_t club = clubs + i * CLUB_SIZE;
+        uint32_t nation = rd32(g_mem, club + 83);
+        uint32_t division = rd32(g_mem, club + 87);
+        if (nation && (g_mem[nation + 0x11cu] & 2u) && division &&
+            season_comps_is_italian_group(division))
+            retain_italian_club(i);
+    }
+}
+
 RT_WRAP(005267c0, trim_club_table)
 {
+    retain_prepared_italian_clubs();
     extra_club_trimming=1;
     o_005267c0();
     extra_club_trimming=0;

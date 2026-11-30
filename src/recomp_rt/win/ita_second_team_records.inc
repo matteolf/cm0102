@@ -1,5 +1,18 @@
 #include "ita_second_teams.h"
 
+static void retain_italian_club(uint32_t id)
+{
+    if (id >= extra_club_keep_size) {
+        unsigned size = id + 1;
+        uint8_t *keep = realloc(extra_club_keep, size);
+        if (!keep) rt_fatal("Italian competitions: no memory for club retention");
+        memset(keep + extra_club_keep_size, 0, size - extra_club_keep_size);
+        extra_club_keep = keep;
+        extra_club_keep_size = size;
+    }
+    extra_club_keep[id] = 1;
+}
+
 static int ita_second_team_records(Db *db, int year)
 {
     static const char *const divisions[] = {
@@ -77,16 +90,7 @@ static int ita_second_team_records(Db *db, int year)
         club[95] = 255;
         put32(club + 96, UINT32_MAX);
         touch(db, T_CLUB);
-        uint32_t id = (uint32_t)gets32(club);
-        if (id >= extra_club_keep_size) {
-            unsigned size = id + 1;
-            uint8_t *keep = realloc(extra_club_keep, size);
-            if (!keep) rt_fatal("Italian second teams: no memory for club retention");
-            memset(keep + extra_club_keep_size, 0, size - extra_club_keep_size);
-            extra_club_keep = keep;
-            extra_club_keep_size = size;
-        }
-        extra_club_keep[id] = 1;
+        retain_italian_club((uint32_t)gets32(club));
         if (dormant) continue;
         fprintf(stderr, "recomp: Italian second team %s (%s) assigned to %s for %d\n",
                 name, team->parent, division_name, year);

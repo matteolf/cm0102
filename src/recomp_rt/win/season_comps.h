@@ -187,6 +187,7 @@ void season_comps_reset(void);
 /* The load step of build_comp_object_table 0x8386f0 (each def's object made again from its save file). The one wrap
  * of 0x8386f0 is in season_names.c and calls this before the original. */
 void season_comps_before_comp_table(void);
+int season_comps_is_italian_group(uint32_t record);
 
 /* Native two-club cups before continental winner history; continental keys,
  * not record IDs. Leaves the competition's format and schedule unchanged. */
