@@ -6,7 +6,8 @@
 
 #include "season_uefa_league.h"
 
-enum { SEASON_DOMESTIC_MAX_CLUBS = 24, SEASON_DOMESTIC_MAX_DAYS = 48 };
+enum { SEASON_DOMESTIC_MAX_CLUBS = 24, SEASON_DOMESTIC_MAX_DAYS = 48,
+       SEASON_DOMESTIC_SUMMER_ROLLOVER = 170 };
 
 /* Resolve clubs already assigned to the competition by the database.
  * Returns zero if the division cannot fill a supported fixture table. */
@@ -35,8 +36,8 @@ typedef struct {
     SeasonDomesticDates calendar;
 } SeasonDomesticEntry;
 
-/* Weekly double round robin when a catalogue has generic dates. */
-size_t season_domestic_weekly(unsigned year, unsigned clubs, SeasonLeagueDay *days, size_t room);
+/* August–May double round robin for leagues without source matchdays. */
+size_t season_domestic_italian_calendar(unsigned year, unsigned clubs, SeasonLeagueDay *days, size_t room);
 int season_domestic_register(const SeasonDomesticEntry *definition);
 void season_domestic_clear_entries(void);
 unsigned season_domestic_setup_region(unsigned index);

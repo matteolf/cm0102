@@ -83,12 +83,12 @@ void season_register_domestic_leagues(const SeasonDomesticCatalog *catalog)
         uint32_t clubs[SEASON_DOMESTIC_MAX_CLUBS];
         unsigned count = (unsigned)season_domestic_clubs(record, nation, clubs);
         SeasonLeagueDay days[SEASON_DOMESTIC_MAX_DAYS];
-        size_t rounds = season_domestic_weekly(year, count, days, SEASON_DOMESTIC_MAX_DAYS);
+        size_t rounds = season_domestic_italian_calendar(year, count, days, SEASON_DOMESTIC_MAX_DAYS);
         if (!rounds) continue;
         SeasonDomesticEntry entry = {
             .nation = nation, .record = record, .year = year, .meetings = 2, .weekday = -1,
             .region = catalog->update,
-            .start = days[0], .end = days[rounds - 1], .update_day = 13
+            .start = days[0], .end = days[rounds - 1], .update_day = SEASON_DOMESTIC_SUMMER_ROLLOVER
         };
         season_domestic_register(&entry);
     }

@@ -2,6 +2,7 @@
 #include "win.h"
 #include "season_league_entries.h"
 #include "season_change.h"
+#include "start_date.h"
 
 enum {
     CLUB_TABLE = 0xae23b4u,
@@ -47,20 +48,44 @@ static int date_key(const SeasonLeagueDay *date, unsigned year)
     return (date->year_off * 12 + date->month) * 32 + date->day;
 }
 
-size_t season_domestic_weekly(unsigned year, unsigned clubs, SeasonLeagueDay *days, size_t room)
+static unsigned days_before_year(unsigned year)
 {
-    const unsigned month_days[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    if (clubs < 2 || clubs > SEASON_DOMESTIC_MAX_CLUBS) return 0;
+    unsigned prior = year - 1;
+    return 365 * prior + prior / 4 - prior / 100 + prior / 400;
+}
+
+size_t season_domestic_italian_calendar(unsigned year, unsigned clubs, SeasonLeagueDay *days, size_t room)
+{
+    if (year < 1800 || year >= 3000 || clubs < 2 || clubs > SEASON_DOMESTIC_MAX_CLUBS) return 0;
     unsigned rounds = 2 * (clubs + (clubs & 1u) - 1);
-    if (room < rounds) return 0;
-    unsigned day = 1, month = 2;
+    if (!days || room < rounds) return 0;
+
+    unsigned august = days_before_year(year);
+    for (int month = 1; month < 8; month++) august += start_date_days(year, month);
+    unsigned opening = august + 14;
+    opening += (13 - opening % 7) % 7;     /* Sunday on or after 15 August. */
+    unsigned closing = days_before_year(year + 1);
+    for (int month = 1; month <= 5; month++) closing += start_date_days(year + 1, month);
+    closing--;
+    closing -= (closing % 7 + 1) % 7;      /* Last Sunday in May. */
+
+    unsigned weeks = (closing - opening) / 7;
+    unsigned per_week = rounds <= weeks + 1 ? 1 : 2;
+    int month = 8, calendar_year = (int)year;
+    unsigned month_start = august, length = (unsigned)start_date_days(calendar_year, month);
     for (unsigned i = 0; i < rounds; i++) {
-        if (month >= 12) return 0;
-        days[i] = (SeasonLeagueDay){(int)day, (int)month, 0};
-        day += 7;
-        if (day > month_days[month]) day -= month_days[month++];
+        unsigned slot = i * weeks * per_week / (rounds - 1);
+        unsigned date = opening + 7 * (slot / per_week) + 3 * (slot % per_week);
+        while (date >= month_start + length) {
+            month_start += length;
+            if (++month == 13) {
+                month = 1;
+                calendar_year++;
+            }
+            length = (unsigned)start_date_days(calendar_year, month);
+        }
+        days[i] = (SeasonLeagueDay){(int)(date - month_start + 1), month - 1, calendar_year - (int)year};
     }
-    (void)year;
     return rounds;
 }
 
@@ -185,7 +210,7 @@ RT_WRAP(0066b130, domestic_round_table)
     unsigned year = rd16(g_mem, cpu.ecx + LEAGUE_YEAR);
     SeasonLeagueDay dates[SEASON_DOMESTIC_MAX_DAYS];
     size_t days = rules->calendar ? rules->calendar(year, dates, SEASON_DOMESTIC_MAX_DAYS) :
-                                  season_domestic_weekly(year, rules->clubs, dates, SEASON_DOMESTIC_MAX_DAYS);
+                                  season_domestic_italian_calendar(year, rules->clubs, dates, SEASON_DOMESTIC_MAX_DAYS);
     uint32_t table = season_domestic_schedule(year, rules->clubs, rules->meetings,
                                              dates, days, rules->weekday);
     if (rt_unwinding) return;

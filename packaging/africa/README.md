@@ -6,8 +6,8 @@ L'aggiornamento africano originale ne conteneva 55. Il Sudafrica è stato
 aggiunto con l'aggiornamento mondiale e usa la Premiership come riferimento.
 Le divisioni sono selezionabili con tutte le date di partenza supportate.
 
-Le nuove divisioni usano un girone di andata e ritorno con turni
-settimanali da marzo. Il gioco riusa fino a 12 club del database
+Le nuove divisioni usano un girone di andata e ritorno da agosto a maggio.
+Il gioco riusa fino a 12 club del database
 selezionato, privilegiando la reputazione. Per alcune federazioni
 con pochi club usa anche partecipanti documentati. Un database
 personalizzato che omette più club può ricevere squadre generiche

@@ -8,7 +8,7 @@ campionati. La preparazione usa i club già presenti quando possibile e crea
 i record mancanti.
 
 Le leghe sono divisioni singole. Il formato generico usa andata e ritorno
-con turni settimanali. Cook, Fiji, Salomone e Tuvalu usano le date di
+da agosto a maggio. Cook, Fiji, Salomone e Tuvalu usano le date di
 riferimento delle edizioni documentate. Per gli altri anni il calendario
 è una ricostruzione di gioco. Le fasi regionali, gli spareggi, le
 retrocessioni e i collegamenti alle coppe OFC richiedono regole dedicate.

@@ -15,6 +15,9 @@ Include la correzione del caricamento per i database che usano nomi diversi
 per la stessa federazione, come «China» e «China PR».
 Il selettore raggruppa i campionati per continente geografico. Le leghe
 regionali riconoscono anche i codici alternativi presenti nei database.
+Dove mancano date documentate, il calendario usa un girone di andata e
+ritorno da agosto a maggio, ispirato alla
+[Serie A](https://img.legaseriea.it/vimages/66471b05/2024-2027%20OFFERTA%20AL%20MERCATO_per%20pubblicazione.pdf).
 Richiede Gold Edition 2.6 e sostituisce solo il programma, di cui crea una copia
 di sicurezza. I [cataloghi regionali](../packaging/regional-leagues/README.md),
 [africano](../packaging/africa/README.md), [asiatico](../packaging/asia/README.md)

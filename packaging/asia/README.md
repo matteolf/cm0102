@@ -5,8 +5,8 @@ Corea del Sud usano le divisioni già presenti in Gold, per un totale di 47
 federazioni AFC. Il setup attiva soltanto l'Asia su Gold 2.6 e conserva
 gli aggiornamenti Oceania e Africa già installati con i rispettivi setup.
 
-Le nuove divisioni usano un girone di andata e ritorno con turni settimanali
-da marzo. La composizione si basa sui club del database selezionato, fino a 12
+Le nuove divisioni usano un girone di andata e ritorno da agosto a maggio.
+La composizione si basa sui club del database selezionato, fino a 12
 per campionato, o su una selezione di club reali per alcune federazioni. I
 database con pochi club possono ricevere squadre generiche per raggiungere
 il minimo di quattro. Calendari e organici sono adattati alla simulazione.
