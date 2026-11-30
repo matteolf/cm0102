@@ -71,6 +71,53 @@ extern const SeasonCompDef season_bra_state_ma, season_bra_state_am, season_bra_
  * makes C2/A only with the extra division flag; without it the module makes the object. */
 extern const SeasonCompDef season_ita_group_c;
 
+/* Prepared Italian databases carry a separate competition record for each group. */
+static uint32_t italian_lower_make(const SeasonCompDef *d, uint32_t rec, int year, int loading)
+{
+    (void)d;
+    uint32_t nation = rd32(g_mem, rec + 0x5du);
+    uint32_t club[SEASON_DOMESTIC_MAX_CLUBS];
+    size_t count = season_domestic_clubs(rec, nation, club);
+    uint32_t obj = season_domestic_make(rec, nation, (unsigned)year, 2, -1, NULL);
+    if (obj && !loading) {
+        for (size_t i = 0; i < count; i++) g_mem[club[i] + 0x244u] = 1;
+    }
+    return obj;
+}
+
+static int italian_lower_held(const SeasonCompDef *d, int year)
+{
+    (void)year;
+    uint32_t record = season_comps_record(d->record);
+    if (!record) return 0;
+    uint32_t clubs[SEASON_DOMESTIC_MAX_CLUBS];
+    return season_domestic_clubs(record, rd32(g_mem, record + 0x5du), clubs) != 0;
+}
+
+#define ITALIAN_GROUP(title, letter, key) {.comp = title " " letter, .file = key, \
+    .record = "Italian " title " Group " letter, .entry = 21, \
+    .make = italian_lower_make, .held = italian_lower_held}
+static const SeasonCompDef italian_lower[] = {
+    ITALIAN_GROUP("Serie D", "A", "ita_serie_d_a"),
+    ITALIAN_GROUP("Serie D", "B", "ita_serie_d_b"),
+    ITALIAN_GROUP("Serie D", "C", "ita_serie_d_c"),
+    ITALIAN_GROUP("Serie D", "D", "ita_serie_d_d"),
+    ITALIAN_GROUP("Serie D", "E", "ita_serie_d_e"),
+    ITALIAN_GROUP("Serie D", "F", "ita_serie_d_f"),
+    ITALIAN_GROUP("Serie D", "G", "ita_serie_d_g"),
+    ITALIAN_GROUP("Serie D", "H", "ita_serie_d_h"),
+    ITALIAN_GROUP("Serie D", "I", "ita_serie_d_i"),
+    ITALIAN_GROUP("Eccellenza Toscana", "A", "ita_ecc_toscana_a"),
+    ITALIAN_GROUP("Eccellenza Toscana", "B", "ita_ecc_toscana_b"),
+    ITALIAN_GROUP("Promozione Toscana", "A", "ita_prom_toscana_a"),
+    ITALIAN_GROUP("Promozione Toscana", "B", "ita_prom_toscana_b"),
+    ITALIAN_GROUP("Promozione Toscana", "C", "ita_prom_toscana_c"),
+    ITALIAN_GROUP("Terza Categoria Firenze", "A", "ita_terza_firenze_a"),
+    ITALIAN_GROUP("Terza Categoria Firenze", "B", "ita_terza_firenze_b"),
+    ITALIAN_GROUP("Terza Categoria Firenze", "C", "ita_terza_firenze_c"),
+};
+#undef ITALIAN_GROUP
+
 const SeasonCompDef *const season_comp_defs[] = {
     &test_new_cup,                      /* test only, see above */
     /* slice 26c */
@@ -93,6 +140,11 @@ const SeasonCompDef *const season_comp_defs[] = {
     &season_def_conf_cup,
     &season_def_all_ireland,
     &season_ita_group_c,                /* slice 20b */
+    &italian_lower[0], &italian_lower[1], &italian_lower[2], &italian_lower[3],
+    &italian_lower[4], &italian_lower[5], &italian_lower[6], &italian_lower[7],
+    &italian_lower[8], &italian_lower[9], &italian_lower[10], &italian_lower[11],
+    &italian_lower[12], &italian_lower[13], &italian_lower[14], &italian_lower[15],
+    &italian_lower[16],
 };
 const int season_comp_def_count = (int)(sizeof season_comp_defs / sizeof season_comp_defs[0]);
 

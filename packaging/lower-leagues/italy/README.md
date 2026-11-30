@@ -41,11 +41,14 @@ python3 tools/historical/prepare_italian_lower_leagues.py \
 ```
 
 Le cartelle di destinazione devono essere nuove. Ogni passaggio scrive
-`lower-leagues-report.json`. I dati di prova preparano i record di girone
-per il lavoro nel motore. La giocabilità richiede il collegamento alla
-selezione dell'Italia, la creazione delle competizioni con i relativi
-calendari, il salvataggio e il passaggio di stagione con scambi di club
-fra diversi gironi e categorie.
+`lower-leagues-report.json`. Il motore usa i record di girone del
+database preparato quando l'Italia è selezionata. Crea le competizioni
+nella stessa carriera, usa un calendario generico di andata e ritorno e
+ricostruisce i gironi al caricamento della partita. I cataloghi coprono
+17 gironi fra Serie D, Eccellenza e Promozione Toscana e Terza Categoria
+di Firenze. La dimensione effettiva di ogni girone dipende dalle identità
+risolte nell'importazione. Gli scambi di club fra le nuove categorie e la
+Serie C richiedono ancora un collegamento al cambio di stagione.
 
 ## Seconde squadre italiane
 
