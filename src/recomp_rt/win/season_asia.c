@@ -49,6 +49,7 @@ static const SeasonDomesticLeague leagues[] = {
     {"Yemen", "YEM", "YEM", "Yemen First Division", {0}},
 };
 
+#ifndef GOLD_BUNDLED_COMPETITIONS
 static int has_update_backup(const char *program, const char *update)
 {
     char backup[1840];
@@ -58,12 +59,17 @@ static int has_update_backup(const char *program, const char *update)
         !host_stat(backup, &info) && !info.is_dir;
 }
 
+#endif
+
 unsigned season_installed_updates(void)
 {
     const unsigned legacy = SEASON_UPDATE_AFRICA | SEASON_UPDATE_OCEANIA;
     const unsigned regional = SEASON_UPDATE_ASIA | SEASON_UPDATE_EUROPE |
         SEASON_UPDATE_SOUTH_AMERICA | SEASON_UPDATE_NORTH_AMERICA;
     const unsigned all_leagues = legacy | regional;
+#ifdef GOLD_BUNDLED_COMPETITIONS
+    return all_leagues | SEASON_UPDATE_CUP_FORMATS;
+#else
     char program[1800];
     if (!host_program_path(program, sizeof program)) return all_leagues | SEASON_UPDATE_CUP_FORMATS;
     unsigned updates = 0;
@@ -78,6 +84,7 @@ unsigned season_installed_updates(void)
     if (has_update_backup(program, "africa")) return updates | legacy;
     if (has_update_backup(program, "oceania")) updates |= SEASON_UPDATE_OCEANIA;
     return updates;
+#endif
 }
 
 #include "season_domestic_catalogs.inc"

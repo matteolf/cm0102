@@ -1,5 +1,11 @@
 # Download Gold Edition
 
+[Gold Edition 3.0 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-offline.zip).
+Estrai tutto lo ZIP e avvia Setup.exe. Il pacchetto include il gioco e gli aggiornamenti successivi alla 2.6.
+[Note di versione](../docs/release/gold-3.0.md)
+
+## Gold Edition 2.6
+
 [Gold Edition 2.6 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-offline.zip).
 Estrai tutto e avvia Setup.exe. Puoi installare da zero o aggiornare Gold.
 [Note di versione](../docs/release/gold-2.6.md)

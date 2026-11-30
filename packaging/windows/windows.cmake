@@ -53,3 +53,8 @@ add_custom_target(windows_installer
     DEPENDS cm0102_recomp gold_prepare_players "${CMAKE_CURRENT_LIST_DIR}/installer.nsi" "${CM0102_ICO}"
     COMMENT "Making ${CM0102_SETUP}"
     VERBATIM)
+
+# Embedded by complete-launcher.nsi to verify the assembled offline setup.
+add_executable(gold_verify_setup EXCLUDE_FROM_ALL "${CMAKE_CURRENT_LIST_DIR}/verify-setup.c")
+target_link_options(gold_verify_setup PRIVATE -municode -static -s)
+target_link_libraries(gold_verify_setup PRIVATE bcrypt)

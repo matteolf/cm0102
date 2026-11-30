@@ -37,6 +37,10 @@ VIAddVersionKey "FileDescription" "Gold Edition ${DISPLAY_VERSION} - installazio
  Icon "${ICON}"
 !endif
 !include "LogicLib.nsh"
+!include "FileFunc.nsh"
+!ifndef VERIFY_HELPER
+ !error "Give VERIFY_HELPER: the Windows SHA-256 verifier built from verify-setup.c"
+!endif
 !include "x64.nsh"
 Function .onInit
  ${IfNot} ${RunningX64}
@@ -76,19 +80,33 @@ Section
  ${Loop}
  ; Relative fixed filenames avoid interpolating user folder names into cmd.
  SetOutPath "$2"
+ ClearErrors
  ExecWait '"$SYSDIR\cmd.exe" /D /C copy /B /Y ${GOLD_COPY_SOURCE} "$PLUGINSDIR\${PART_PREFIX}-Setup.exe" >nul' $0
- ${If} $0 != 0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
   MessageBox MB_OK|MB_ICONSTOP "Impossibile ricomporre il setup. Verifica lo spazio libero nella cartella temporanea."
   SetErrorLevel 3
   Quit
  ${EndIf}
- System::Call 'kernel32::SetEnvironmentVariableW(w "GOLD_COMPLETE_SETUP", w "$PLUGINSDIR\${PART_PREFIX}-Setup.exe") i.r0'
- ExecWait `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "if ((Get-FileHash -LiteralPath $$env:GOLD_COMPLETE_SETUP -Algorithm SHA256).Hash -ne '${GOLD_SETUP_SHA}') { exit 1 }"` $0
- ${If} $0 != 0
+ SetOutPath "$PLUGINSDIR"
+ File "/oname=verify-setup.exe" "${VERIFY_HELPER}"
+ ClearErrors
+ ExecWait '"$PLUGINSDIR\verify-setup.exe" "$PLUGINSDIR\${PART_PREFIX}-Setup.exe" "${GOLD_SETUP_SHA}"' $0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
   MessageBox MB_OK|MB_ICONSTOP "Dati del setup incompleti o danneggiati. Scarica ed estrai nuovamente tutto lo ZIP."
   SetErrorLevel 4
   Quit
  ${EndIf}
- ExecWait '"$PLUGINSDIR\${PART_PREFIX}-Setup.exe"' $0
- SetErrorLevel $0
+ ${GetParameters} $1
+ ${If} $INSTDIR != ""
+  StrCpy $1 "$1 /D=$INSTDIR"
+ ${EndIf}
+ ClearErrors
+ ExecWait '"$PLUGINSDIR\${PART_PREFIX}-Setup.exe" $1' $0
+ ${If} ${Errors}
+  SetErrorLevel 6
+ ${Else}
+  SetErrorLevel $0
+ ${EndIf}
 SectionEnd

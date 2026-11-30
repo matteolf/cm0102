@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 2.6.0 LANGUAGES C)
+project(cm0102-mac VERSION 3.0.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
-set(CM0102_DISPLAY_VERSION "2.6")
+set(CM0102_DISPLAY_VERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}")
 
 find_package(SDL2 REQUIRED)
 
@@ -946,6 +946,10 @@ if(EXISTS "${CM0102_EXE}")
         ${SDL2_INCLUDE_DIRS})
     target_compile_definitions(cm0102_recomp PRIVATE GOLD_DIAGNOSTIC_LOG=1 CM0102_DEFAULT_EXE="${CM0102_EXE}"
         CM0102_VERSION="${CM0102_DISPLAY_VERSION}")
+    if(PROJECT_VERSION_MAJOR GREATER_EQUAL 3)
+        set_property(SOURCE src/recomp_rt/win/season_asia.c APPEND
+            PROPERTY COMPILE_DEFINITIONS GOLD_BUNDLED_COMPETITIONS=1)
+    endif()
     # The generated C: exact integer wrap, no strict aliasing, no warnings (it is not read by people).
     set_source_files_properties(${RECOMP_GEN} PROPERTIES GENERATED TRUE COMPILE_OPTIONS "-O1;-w")
     target_compile_options(cm0102_recomp PRIVATE -fno-strict-aliasing -fwrapv -O1)
