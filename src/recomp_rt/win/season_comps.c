@@ -504,7 +504,7 @@ static void table_name(const SeasonCompDef *d, int s, char *out, size_t room)
     out[room > 51 ? 50 : room - 1] = 0;
 }
 
-static uint32_t make(const SeasonCompDef *d, int i, int s, int loading, int before_table)
+static uint32_t make(const SeasonCompDef *d, int i, int s, int loading)
 {
     uint32_t rec = season_comps_record(d->record);
     if (!rec || !d->make) {
@@ -519,7 +519,7 @@ static uint32_t make(const SeasonCompDef *d, int i, int s, int loading, int befo
         return 0;
     }
     objects[i] = obj;
-    if (!before_table) set_table_slot(rec, obj);
+    if (!loading) set_table_slot(rec, obj);
     fprintf(stderr, "recomp: new competition %s made for %d (entry %d, record %d)%s\n", d->file, s, d->entry,
             (int)rd32(g_mem, rec), loading ? " from the save" : "");
     return obj;
@@ -537,7 +537,7 @@ static void comps_entry(const SeasonChange *c)
             !(d->early && season_changing_rules() && season_comps_def_held(d, c->season + 1) == 1))
             continue;   /* slice 28: `early`, only with changing rules on (Q398: with them off a cup that the start
                          * season does not hold stays off); slice 21c: the def's own `held` */
-        uint32_t obj = make(d, i, c->season, 0, 0);
+        uint32_t obj = make(d, i, c->season, 0);
         if (!obj) continue;
         char name[64];
         table_name(d, c->season, name, sizeof name);
@@ -564,7 +564,17 @@ static void comps_after(const SeasonChange *c)
     }
 }
 
-const SeasonRuleKind season_kind_comps = {"comps", NULL, NULL, NULL, comps_entry, NULL, comps_after};
+static void comps_new_game(int year)
+{
+    if (!season_comps_on()) return;
+    for (int i = 0; i < season_comp_def_count && i < MAX_DEFS && !rt_unwinding; i++) {
+        const SeasonCompDef *d = def_at(i);
+        if (!d || d->make != italian_lower_make || objects[i] || !entry_in_game(d->entry)) continue;
+        if (season_comps_def_held(d, year) == 1) make(d, i, year, 0);
+    }
+}
+
+const SeasonRuleKind season_kind_comps = {"comps", comps_new_game, NULL, NULL, comps_entry, NULL, comps_after};
 
 void season_bra_states_reset(void);    /* slice 20e: season_bra_states.h */
 void season_comps_reset(void) { reset(); season_domestic_reset(); season_bra_states_reset(); }
@@ -590,15 +600,7 @@ static void save_file(uint32_t rec, char *out, size_t room)
  * folder, as the game's own *.tmp files of a run are. */
 void season_comps_before_comp_table(void)
 {
-    if (!season_comps_on()) return;
-    if (season_change_is_creating()) {
-        int year = season_start_year();
-        for (int i = 0; i < season_comp_def_count && i < MAX_DEFS && !rt_unwinding; i++) {
-            const SeasonCompDef *d = def_at(i);
-            if (!d || d->make != italian_lower_make || objects[i] || !entry_in_game(d->entry)) continue;
-            if (season_comps_def_held(d, year) == 1) make(d, i, year, 0, 1);
-        }
-    } else {
+    if (season_comps_on() && !season_change_is_creating()) {
         reset();
         int year = (int16_t)rd16(g_mem, GAME_YEAR);
         for (int i = 0; i < season_comp_def_count && i < MAX_DEFS; i++) {
@@ -611,7 +613,7 @@ void season_comps_before_comp_table(void)
             /* Only the file of the user folder, where the load extracts the save's *.tmp files: a stale file of
              * the game folder (win_existing_file gives that form too) is not this game's. */
             if (win_existing_file(file, host, sizeof host) && !strncmp(host, win_user_dir, strlen(win_user_dir)))
-                make(d, i, year, 1, 1);
+                make(d, i, year, 1);
             if (rt_unwinding) return;
         }
     }
