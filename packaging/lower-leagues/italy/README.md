@@ -14,6 +14,16 @@ catalogo identifica l'edizione della fonte.
   livello. L'iscrizione senior richiede riscontro nel relativo campionato.
   [LND Toscana, comunicato ufficiale n. 11](https://toscana.lnd.it/wp-content/uploads/2026/09/CU-FI-11-DEL-11-09-2026.pdf)
 
+- **Eccellenza Toscana** comprende 32 iscrizioni in due gironi. Il
+  comunicato regionale riporta gli incontri della decima giornata per
+  tutti i club dei due gruppi. Lo stesso comunicato documenta le 48
+  iscrizioni nei tre gironi della **Promozione Toscana**. [LND Toscana, comunicato ufficiale n. 30](https://toscana.lnd.it/wp-content/uploads/2026/11/CU-CRT-30-DEL-12-11-2026.pdf)
+
+La piramide di riferimento parte da Serie A, Serie B e Serie C e prosegue
+con Serie D, Eccellenza, Promozione, Prima, Seconda e Terza Categoria. I
+gironi regionali e provinciali vanno censiti per edizione e delegazione,
+poiché iscrizioni, organici e regole di passaggio possono variare.
+
 ## Preparazione del database di prova
 
 `tools/historical/prepare_italian_lower_leagues.py` parte da una copia del
@@ -36,3 +46,23 @@ per il lavoro nel motore. La giocabilità richiede il collegamento alla
 selezione dell'Italia, la creazione delle competizioni con i relativi
 calendari, il salvataggio e il passaggio di stagione con scambi di club
 fra diversi gironi e categorie.
+
+## Seconde squadre italiane
+
+Il caricamento di una nuova carriera assegna le seconde squadre ai gironi
+senior della stagione iniziale. Usa il record riserve o della seconda squadra
+se esiste e crea una scheda collegata se manca. Le edizioni successive al
+2026/27 usano l'ultima composizione documentata come base per la partenza.
+La scelta del database di prova della Serie D consente di conservare il
+record del girone B. Gold usa la Serie D aggregata quando quel record manca.
+
+- Juventus Under 23 debutta nel 2018/19 e assume il nome Juventus Next Gen
+  nel 2022/23. [Juventus](https://www.juventus.com/it/news/articoli/da-under-23-a-next-gen-la-nuova-identita-della-juventus)
+- Atalanta U23 debutta nel 2023/24, Milan Futuro nel 2024/25 e Inter U23 nel
+  2025/26. Milan Futuro gioca in Serie C B al debutto e in Serie D B nelle
+  due annate documentate successive. [Lega Pro 2023](https://www.lega-pro.com/com/2324-1DIV.pdf) · [FIGC](https://www.figc.it/media/243672/ncf-27-giugno-2024.pdf) · [Lega Pro 2025](https://www.lega-pro.com/com/2526-43L.pdf) · [AC Milan](https://www.acmilan.com/it/news/articoli/extra/2025-08-08/milan-futuro-il-calendario-della-serie-d-2025-26)
+
+La transizione storica già presente in Gold conserva Serie C1 e C2 fino al
+2013/14 e passa alla divisione unica in tre gironi dal 2014/15. Il nome
+Lega Pro è usato fino al 2016/17. Le nuove seconde squadre entrano dopo questa
+transizione. [Riforma FIGC](https://www.figc.it/it/federazione/news/approvata-la-riforma-dei-campionati-di-lega-pro-60-squadre-dal-2014-15-gsyu5dl5) · [Regole della Serie C in Gold](../../../docs/research/2026-10-20-ita-serie-c.md)

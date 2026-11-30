@@ -40,9 +40,7 @@ def prepare(db, catalog):
     for group, participants in groups.items():
         for name in participants:
             matches = by_name[norm(name)] | by_name[norm(aliases.get(name, name))]
-            if name in affiliates:
-                state, row = "affiliation_pending", None
-            elif name in disputed or len(matches) > 1:
+            if name in disputed or len(matches) > 1:
                 state, row = "identity_review", None
             elif matches:
                 row = next(iter(matches.values()))
@@ -75,6 +73,9 @@ def prepare(db, catalog):
                 put_name(row, 4, 51, name)
                 domestic.append(row)
             if row is not None:
+                if name in affiliates:
+                    put_name(row, 4, 51, name)
+                    put_name(row, 56, 26, name)
                 members[name] = row
             report.append({
                 "group": group, "federation_name": name, "state": state,

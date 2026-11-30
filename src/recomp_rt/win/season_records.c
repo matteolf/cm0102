@@ -983,6 +983,7 @@ static int find_source(const char *name, char *folder, size_t room)
 
 #include "unaffiliated_clubs.inc"
 #include "oceania_records.inc"
+#include "ita_second_team_records.inc"
 #include "domestic_catalog_records.inc"
 void o_0060ba80(void);
 /* Native key-club test, cdecl (old_id,new_id), returns 1 for retained keys.
@@ -1019,6 +1020,7 @@ void season_records_before_load(const char *dir, int start_year)
         }
         k+=extra_clubs_add(&merged);
         if (season_code_on()) {
+            k += ita_second_team_records(&merged, start_year);
             int added = oceania_records_add(&merged, (unsigned)start_year);
             if (added >= 0) k += added;
             k += continental_records_add(&merged);

@@ -19,6 +19,7 @@
 #include "season_rules.h"
 #include "season_names.h"
 #include "season_divisions_ita.h"
+#include "ita_second_teams.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1110,6 +1111,59 @@ static int extra_division_flag(void)
     int32_t italy = (int32_t)rd32(g_mem, KEY_ITALY);
     uint32_t table = rd32(g_mem, NATIONS);
     return italy >= 0 && readable(table) && (g_mem[table + NATION_SIZE * (uint32_t)italy + NATION_FLAGS] & FLAG_EXTRA);
+}
+
+/* Reuse the native paired-side lookup so squad and fixture code can resolve
+ * the parent or second team, including after a save is reopened. */
+void o_00540a50(void);
+RT_WRAP(00540a50, italian_linked_b_team)
+{
+    uint32_t club = rt_arg(0), flag = rt_arg(1), require_league = rt_arg(2);
+    uint32_t table = rd32(g_mem, CLUBS);
+    int32_t italy = (int32_t)rd32(g_mem, KEY_ITALY);
+    uint32_t nations = rd32(g_mem, NATIONS);
+    uint32_t count = rd32(g_mem, CLUB_COUNT), national = rd32(g_mem, NATION_COUNT);
+    if (italy < 0 || (uint32_t)italy >= national || national > count / 2 ||
+        !readable(nations) || !readable(table) || !readable(club) ||
+        (require_league && !g_mem[club + 0x244u])) {
+        o_00540a50();
+        return;
+    }
+    uint32_t nation = nations + NATION_SIZE * (uint32_t)italy;
+    if (rd32(g_mem, club + 0x53u) != nation) {
+        o_00540a50();
+        return;
+    }
+    const char *name = win_str(club + 4), *short_name = win_str(club + 56);
+    for (size_t j = 0; j < sizeof ita_second_teams / sizeof *ita_second_teams; j++) {
+        const ItaSecondTeam *team = &ita_second_teams[j];
+        int senior = !strcmp(name, team->parent) || !strcmp(short_name, team->parent_short);
+        if (!senior && strcmp(name, team->name) && strcmp(name, team->alternate)) continue;
+        uint32_t match = 0;
+        for (uint32_t i = 0; i < count - 2 * national; i++) {
+            uint32_t candidate = table + i * CLUB_SIZE;
+            if (candidate == club || rd32(g_mem, candidate + 0x53u) != nation) continue;
+            const char *other = win_str(candidate + 4);
+            int found = senior ? !strcmp(other, team->name) || !strcmp(other, team->alternate)
+                               : !strcmp(other, team->parent) ||
+                                 !strcmp(win_str(candidate + 56), team->parent_short);
+            if (!found) continue;
+            uint32_t second = senior ? candidate : club;
+            if (!rd32(g_mem, second + 0x57u) || (require_league && !g_mem[second + 0x244u])) continue;
+            if (match) {
+                match = 0;
+                break;
+            }
+            match = candidate;
+        }
+        if (match) {
+            if (flag) wr32(g_mem, flag, (uint32_t)senior);
+            rt_ret_cdecl(match);
+            return;
+        }
+        break;
+    }
+    o_00540a50();
 }
 
 /* In a season change pass (Serie A still holds the season before) the module makes group C before ItaSerA's
