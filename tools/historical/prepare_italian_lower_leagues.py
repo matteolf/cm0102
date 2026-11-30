@@ -15,8 +15,14 @@ CATALOG = Path(__file__).resolve().parents[2] / "packaging/lower-leagues/italy/s
 
 def prepare(db, catalog):
     groups = catalog["groups"]
+    youth = "squad_aliases" in catalog
+    if youth:
+        squad_aliases = catalog["squad_aliases"]
+        clubs = {norm(squad_aliases.get(team, team)): squad_aliases.get(team, team)
+                 for group in groups.values() for team in group["teams"]}
+        groups = {"clubs": sorted(clubs.values())}
     names = [name for group in groups.values() for name in group]
-    if not groups or any(len(group) != catalog["clubs_per_group"] for group in groups.values()):
+    if not groups or (not youth and any(len(group) != catalog["clubs_per_group"] for group in groups.values())):
         raise ValueError("The group sizes must match the federation edition")
     if len({norm(name) for name in names}) != len(names):
         raise ValueError("Duplicate participant in the federation list")
@@ -29,10 +35,11 @@ def prepare(db, catalog):
         for label in (txt(row[4:55]), txt(row[56:82])):
             by_name[norm(label)][i32(row)] = row
 
-    aliases = catalog["aliases"]
-    affiliates = catalog["affiliates"]
-    disputed = catalog["review"]
-    if not (aliases.keys() | affiliates.keys() | disputed.keys()) <= set(names):
+    aliases = catalog.get("aliases", {})
+    affiliates = catalog.get("affiliates", {})
+    disputed = catalog.get("review", {})
+    reserves = catalog.get("reserve_teams", {})
+    if not (aliases.keys() | affiliates.keys() | disputed.keys() | reserves.keys()) <= set(names):
         raise ValueError("Club annotations must refer to a participant")
     template = next(row for row in clubs if i32(row, 87) < 0)
     plans = []
@@ -83,19 +90,25 @@ def prepare(db, catalog):
                 "database_name": txt(row[4:55]) if row is not None else None,
                 "note": affiliates.get(name, disputed.get(name)),
             })
-        division = f"{catalog['database_name']} Group {group}"
-        short = f"{catalog['short_name']}/{group}"
-        assign_division(db, nation, division, short, members, members)
+        if not youth:
+            division = f"{catalog['database_name']} Group {group}"
+            short = f"{catalog['short_name']}/{group}"
+            assign_division(db, nation, division, short, members, members)
 
     if len(domestic) != first + added:
         raise ValueError("Unexpected number of added clubs")
-    return {"season": catalog["season"], "source": catalog["source"],
-            "competition": catalog["competition"], "clubs": report}
+    result = {"season": catalog["season"], "source": catalog["source"],
+              "competition": catalog["competition"], "clubs": report}
+    if youth:
+        result["groups"] = catalog["groups"]
+    if reserves:
+        result["reserve_teams"] = reserves
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--catalog", type=Path, default=CATALOG)
+    parser.add_argument("--catalog", type=Path, action="append")
     parser.add_argument("base", type=Path)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
@@ -103,7 +116,21 @@ def main():
     if destination.exists():
         parser.error("destination must be a new directory")
     db = DB(read(args.base))
-    report = prepare(db, json.loads(args.catalog.read_text(encoding="utf-8")))
+    reports = [prepare(db, json.loads(path.read_text(encoding="utf-8")))
+               for path in (args.catalog or [CATALOG])]
+    senior_entries = {}
+    for entry in reports:
+        if "groups" in entry:  # Youth reports inventory clubs without assigning a senior division.
+            continue
+        for club in entry["clubs"]:
+            club_id = club["club_id"]
+            if club_id is None:
+                continue
+            division = entry["competition"], club["group"]
+            previous = senior_entries.setdefault(club_id, division)
+            if previous != division:
+                raise ValueError(f"{club['database_name']} is assigned to {previous} and {division}")
+    report = reports[0] if len(reports) == 1 else {"catalogs": reports}
     destination.parent.mkdir(parents=True, exist_ok=True)
     staged = Path(tempfile.mkdtemp(prefix=f".{destination.name}-", dir=destination.parent))
     try:

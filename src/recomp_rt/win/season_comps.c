@@ -115,6 +115,13 @@ static const SeasonCompDef italian_lower[] = {
     ITALIAN_GROUP("Terza Categoria Firenze", "A", "ita_terza_firenze_a"),
     ITALIAN_GROUP("Terza Categoria Firenze", "B", "ita_terza_firenze_b"),
     ITALIAN_GROUP("Terza Categoria Firenze", "C", "ita_terza_firenze_c"),
+    ITALIAN_GROUP("Terza Categoria Pistoia", "A", "ita_terza_pistoia_a"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "A", "ita_prima_toscana_a"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "B", "ita_prima_toscana_b"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "B", "ita_seconda_toscana_b"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "C", "ita_seconda_toscana_c"),
+    ITALIAN_GROUP("Terza Categoria Prato", "A", "ita_terza_prato_a"),
+    ITALIAN_GROUP("Terza Categoria Lucca", "A", "ita_terza_lucca_a"),
 };
 #undef ITALIAN_GROUP
 
@@ -144,7 +151,8 @@ const SeasonCompDef *const season_comp_defs[] = {
     &italian_lower[4], &italian_lower[5], &italian_lower[6], &italian_lower[7],
     &italian_lower[8], &italian_lower[9], &italian_lower[10], &italian_lower[11],
     &italian_lower[12], &italian_lower[13], &italian_lower[14], &italian_lower[15],
-    &italian_lower[16],
+    &italian_lower[16], &italian_lower[17], &italian_lower[18], &italian_lower[19],
+    &italian_lower[20], &italian_lower[21], &italian_lower[22], &italian_lower[23],
 };
 const int season_comp_def_count = (int)(sizeof season_comp_defs / sizeof season_comp_defs[0]);
 

@@ -17,7 +17,7 @@
       "CALASANZIO A.S.D.",
       "POLISPORTIVA CARRAIA",
       "PIAGGIONE VILLANOVACALCIO",
-      "PRATO NORD A.S.D.",
+      "PRATO NORD B",
       "SERRAVALLE S.A. 2023 ASD",
       "SESTOESE CALCIO A CINQUE",
       "MALMANTILE",
@@ -65,5 +65,8 @@
   },
   "aliases": {},
   "affiliates": {},
-  "review": {}
+  "review": {},
+  "reserve_teams": {
+    "PRATO NORD B": "PRATO NORD A.S.D."
+  }
 }

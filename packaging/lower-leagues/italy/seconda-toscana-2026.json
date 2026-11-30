@@ -1,0 +1,51 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Seconda Categoria Toscana",
+  "database_name": "Italian Seconda Categoria Toscana",
+  "short_name": "Seconda Toscana",
+  "tier": 8,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/09/2C-2026-2027.pdf",
+  "groups": {
+    "B": [
+      "ATLETICO CASTIGLIONE",
+      "ATLETICO MARGINONE 1990",
+      "ATLETICO PENAROL",
+      "BORGO A BUGGIANO CALCIO",
+      "BORGO A MOZZANO",
+      "CASCIO",
+      "DIAVOLI NERI GORFIGLIANO",
+      "FOLGOR MARLIA 1905",
+      "GALLICANO A.S.D.",
+      "GHIVIZZANO",
+      "MOLAZZANA",
+      "MORIANESE",
+      "PESCIA 1912 US ASD",
+      "PIEVE FOSCIANA",
+      "STAFFOLI A.S.D.",
+      "VORNO 1972"
+    ],
+    "C": [
+      "CHIESANUOVA 1975 A.S.D.",
+      "CINTOLESE CALCIO",
+      "COIANO S.LUCIA PRATO S.C.",
+      "LAS VEGAS",
+      "MALISETI SEANO",
+      "MONTAGNA PISTOIESE",
+      "MONTALBANO CECINA",
+      "MONTEMURLO JOLLY CALCIO",
+      "OLIMPIA",
+      "OLMI",
+      "PCA HITACHICALCIO PISTOIA",
+      "PISTOIA NORD SSD A RL",
+      "SAN FELICE",
+      "VALBISENZIO CALCIOACADEMY",
+      "VALENZATICO CALCIO",
+      "VIRTUS MONTALE"
+    ]
+  },
+  "aliases": {},
+  "affiliates": {},
+  "review": {}
+}

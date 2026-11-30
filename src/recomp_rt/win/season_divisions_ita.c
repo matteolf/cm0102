@@ -1169,6 +1169,33 @@ static int extra_division_flag(void)
 
 /* Reuse the native paired-side lookup so squad and fixture code can resolve
  * the parent or second team, including after a save is reopened. */
+static uint32_t italian_paired_club(uint32_t club, uint32_t table, uint32_t count,
+                                   uint32_t nation, uint32_t require_league,
+                                   const char *parent, const char *parent_short,
+                                   const char *side, const char *alternate,
+                                   int *senior)
+{
+    const char *name = win_str(club + 4);
+    *senior = !strcasecmp(name, parent) || !strcasecmp(win_str(club + 56), parent_short);
+    if (!*senior && strcasecmp(name, side) && strcasecmp(name, alternate)) return 0;
+
+    uint32_t match = 0;
+    for (uint32_t i = 0; i < count; i++) {
+        uint32_t candidate = table + i * CLUB_SIZE;
+        if (candidate == club || rd32(g_mem, candidate + 0x53u) != nation) continue;
+        const char *other = win_str(candidate + 4);
+        int found = *senior ? !strcasecmp(other, side) || !strcasecmp(other, alternate)
+                            : !strcasecmp(other, parent) ||
+                              !strcasecmp(win_str(candidate + 56), parent_short);
+        if (!found) continue;
+        uint32_t second = *senior ? candidate : club;
+        if (!rd32(g_mem, second + 0x57u) || (require_league && !g_mem[second + 0x244u])) continue;
+        if (match) return 0;
+        match = candidate;
+    }
+    return match;
+}
+
 void o_00540a50(void);
 RT_WRAP(00540a50, italian_linked_b_team)
 {
@@ -1188,34 +1215,33 @@ RT_WRAP(00540a50, italian_linked_b_team)
         o_00540a50();
         return;
     }
-    const char *name = win_str(club + 4), *short_name = win_str(club + 56);
-    for (size_t j = 0; j < sizeof ita_second_teams / sizeof *ita_second_teams; j++) {
+    static const struct {
+        const char *parent, *parent_short, *side;
+    } amateur_pairs[] = {
+        {"ART.IND.LARCIANESE", "Larcianese", "LARCIANESE U21"},
+        {"MONTAGNA PISTOIESE", "MONTAGNA PISTOIESE", "MONTAGNA PISTOIESE B"},
+        {"MONTALBANO CECINA", "MONTALBANO CECINA", "MONTALBANO CECINA B"},
+        {"PRATO NORD A.S.D.", "PRATO NORD", "PRATO NORD B"},
+        {"CHIESANUOVA 1975 A.S.D.", "CHIESANUOVA 1975", "CHIESANUOVA 1975 B"},
+        {"JOLO CALCIO", "JOLO CALCIO", "JOLO CALCIO B"},
+        {"OLMI", "OLMI", "OLMI B"},
+    };
+    int senior = 0;
+    uint32_t match = 0, domestic = count - 2 * national;
+    for (size_t j = 0; !match && j < sizeof ita_second_teams / sizeof *ita_second_teams; j++) {
         const ItaSecondTeam *team = &ita_second_teams[j];
-        int senior = !strcmp(name, team->parent) || !strcmp(short_name, team->parent_short);
-        if (!senior && strcmp(name, team->name) && strcmp(name, team->alternate)) continue;
-        uint32_t match = 0;
-        for (uint32_t i = 0; i < count - 2 * national; i++) {
-            uint32_t candidate = table + i * CLUB_SIZE;
-            if (candidate == club || rd32(g_mem, candidate + 0x53u) != nation) continue;
-            const char *other = win_str(candidate + 4);
-            int found = senior ? !strcmp(other, team->name) || !strcmp(other, team->alternate)
-                               : !strcmp(other, team->parent) ||
-                                 !strcmp(win_str(candidate + 56), team->parent_short);
-            if (!found) continue;
-            uint32_t second = senior ? candidate : club;
-            if (!rd32(g_mem, second + 0x57u) || (require_league && !g_mem[second + 0x244u])) continue;
-            if (match) {
-                match = 0;
-                break;
-            }
-            match = candidate;
-        }
-        if (match) {
-            if (flag) wr32(g_mem, flag, (uint32_t)senior);
-            rt_ret_cdecl(match);
-            return;
-        }
-        break;
+        match = italian_paired_club(club, table, domestic, nation, require_league,
+                                   team->parent, team->parent_short, team->name, team->alternate, &senior);
+    }
+    for (size_t j = 0; !match && j < sizeof amateur_pairs / sizeof *amateur_pairs; j++) {
+        match = italian_paired_club(club, table, domestic, nation, require_league,
+                                   amateur_pairs[j].parent, amateur_pairs[j].parent_short,
+                                   amateur_pairs[j].side, amateur_pairs[j].side, &senior);
+    }
+    if (match) {
+        if (flag) wr32(g_mem, flag, (uint32_t)senior);
+        rt_ret_cdecl(match);
+        return;
     }
     o_00540a50();
 }

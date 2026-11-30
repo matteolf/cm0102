@@ -19,6 +19,30 @@ catalogo identifica l'edizione della fonte.
   tutti i club dei due gruppi. Lo stesso comunicato documenta le 48
   iscrizioni nei tre gironi della **Promozione Toscana**. [LND Toscana, comunicato ufficiale n. 30](https://toscana.lnd.it/wp-content/uploads/2026/11/CU-CRT-30-DEL-12-11-2026.pdf)
 
+## Provincia di Pistoia, 2026/27
+
+- **Terza Categoria Pistoia** ha 16 squadre nel girone A. Larcianese U21,
+  Montagna Pistoiese B e Montalbano Cecina B hanno schede proprie collegate
+  alle rispettive prime squadre. Il calendario federale indica il nome
+  della società per entrambe le formazioni. [LND Pistoia, calendario](https://toscana.lnd.it/wp-content/uploads/2026/09/terza-categoria-pistoia-2026-27.pdf)
+- Sono inclusi gli organici completi di **Prima Categoria Toscana A e B**
+  e **Seconda Categoria Toscana B e C**, con le avversarie delle squadre
+  pistoiesi. Le formazioni pistoiesi di Eccellenza, Promozione e Serie D
+  sono nei cataloghi già presenti. [Prima Categoria](https://toscana.lnd.it/wp-content/uploads/2026/09/1C-2026-2027-1.pdf) · [Seconda Categoria](https://toscana.lnd.it/wp-content/uploads/2026/09/2C-2026-2027.pdf)
+- La **Terza Categoria Prato A** comprende Sporting Casini, San Piero
+  Calcio, Montale Pol. 90 Antares e la seconda squadra degli Olmi.
+  Anche Chiesanuova 1975 e Jolo Calcio partecipano con le seconde squadre.
+  [LND Prato, comunicato ufficiale n. 25](https://toscana.lnd.it/wp-content/uploads/2026/11/CU-PO-25-DEL-18-11-2026.pdf)
+- La **Terza Categoria Lucca A** comprende la Liga Cutiglianese di
+  Ponte Sestaione. [LND Lucca, comunicato ufficiale n. 21](https://toscana.lnd.it/wp-content/uploads/2026/11/CU-LU-21-DEL-11-11-2026.pdf)
+- Il catalogo giovanile registra le iscrizioni pubblicate dalla delegazione
+  dai **Primi Calci alla Juniores U19**. Le sigle di squadra B, C o D
+  rimandano alla scheda della società. L'importazione crea le società
+  mancanti e conserva le divisioni senior esistenti. [LND Pistoia, calendari](https://toscana.lnd.it/delegazioni/pistoia/#calendari)
+- La **Coppa provinciale, Trofeo Pezzimenti** ha un catalogo con il
+  tabellone iniziale e le date ufficiali. L'integrazione nel motore della
+  coppa e dei campionati giovanili resta da fare. [LND Pistoia, tabellone](https://toscana.lnd.it/wp-content/uploads/2026/07/GRIGLIA-COPPA-2026-2027-1.pdf)
+
 La piramide di riferimento parte da Serie A, Serie B e Serie C e prosegue
 con Serie D, Eccellenza, Promozione, Prima, Seconda e Terza Categoria. I
 gironi regionali e provinciali vanno censiti per edizione e delegazione,
@@ -40,13 +64,19 @@ python3 tools/historical/prepare_italian_lower_leagues.py \
   work/serie-d work/dilettanti-italia
 ```
 
+`--catalog` si può ripetere per preparare più gironi in un passaggio.
+Per Pistoia usare, in ordine, i cataloghi Serie D, Eccellenza, Promozione,
+Prima e Seconda Categoria, Terza Pistoia, Prato e Lucca e giovanili Pistoia. Il calcolo
+del calendario nel gioco usa il formato generico di andata e ritorno.
+
 Le cartelle di destinazione devono essere nuove. Ogni passaggio scrive
 `lower-leagues-report.json`. Il motore usa i record di girone del
 database preparato quando l'Italia è selezionata. Crea le competizioni
 nella stessa carriera, usa un calendario generico di andata e ritorno e
-ricostruisce i gironi al caricamento della partita. I cataloghi coprono
-17 gironi fra Serie D, Eccellenza e Promozione Toscana e Terza Categoria
-di Firenze. La dimensione effettiva di ogni girone dipende dalle identità
+ricostruisce i gironi al caricamento della partita. I cataloghi senior
+coprono 24 gironi fra Serie D, Eccellenza, Promozione, Prima e Seconda
+Categoria Toscana e Terza Categoria di Firenze, Pistoia, Prato e Lucca. La dimensione
+effettiva di ogni girone dipende dalle identità
 risolte nell'importazione. Gli scambi di club fra le nuove categorie e la
 Serie C richiedono ancora un collegamento al cambio di stagione.
 
