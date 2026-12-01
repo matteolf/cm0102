@@ -5,7 +5,7 @@ ManifestDPIAware true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
-Name "CM 01/02 Gold Edition 3.0 - Riserve e catalogo Under"
+Name "CM 01/02 Gold Edition 3.0 - Catalogo e nazioni"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
@@ -55,5 +55,6 @@ Section "Programma e correzione permanente del catalogo"
  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --repair-clubs' $0
  ${If} $0 != 0
   MessageBox MB_OK|MB_ICONEXCLAMATION "Programma aggiornato, ma la correzione del catalogo non e riuscita. Il catalogo precedente e conservato. Chiudi il gioco e usa Correggi club del catalogo nella cartella game."
+  SetErrorLevel 7
  ${EndIf}
 SectionEnd

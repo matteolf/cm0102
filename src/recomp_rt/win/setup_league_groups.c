@@ -56,14 +56,14 @@ static int league_confederation(uint8_t index, uint32_t nation)
     const char *code = win_str(nation + 83u);
     /* Group by geography on this screen, including where a federation
      * plays in a different continent's football competitions. */
-    if (!strncmp(code, "AUS", 4) || !strncmp(code, "GUM", 4) ||
-        !strncmp(code, "NMI", 4) ||
-        (region == SEASON_UPDATE_ASIA && !strncmp(code, "GUA", 4)))
+    if (!strncmp(code, "AUS", 3) || !strncmp(code, "GUM", 3) ||
+        !strncmp(code, "NMI", 3) ||
+        (region == SEASON_UPDATE_ASIA && !strncmp(code, "GUA", 3)))
         return SEASON_CONF_OCEANIA;
-    if (!strncmp(code, "GUF", 4) || !strncmp(code, "GUY", 4) || !strncmp(code, "SUR", 4))
+    if (!strncmp(code, "GUF", 3) || !strncmp(code, "GUY", 3) || !strncmp(code, "SUR", 3))
         return SEASON_CONF_SOUTH_AMERICA;
-    if (!strncmp(code, "ARM", 4) || !strncmp(code, "AZE", 4) || !strncmp(code, "CYP", 4) ||
-        !strncmp(code, "GEO", 4) || !strncmp(code, "ISR", 4) || !strncmp(code, "KAZ", 4))
+    if (!strncmp(code, "ARM", 3) || !strncmp(code, "AZE", 3) || !strncmp(code, "CYP", 3) ||
+        !strncmp(code, "GEO", 3) || !strncmp(code, "ISR", 3) || !strncmp(code, "KAZ", 3))
         return SEASON_CONF_ASIA;
 
     switch (region) {
@@ -75,10 +75,10 @@ static int league_confederation(uint8_t index, uint32_t nation)
     case SEASON_UPDATE_SOUTH_AMERICA: return SEASON_CONF_SOUTH_AMERICA;
     }
     if (index < 8 || index >= SEASON_LEAGUE_ENTRY_COUNT) return -1;
-    if (!strncmp(code, "JPN", 4) || !strncmp(code, "KOR", 4)) return SEASON_CONF_ASIA;
-    if (!strncmp(code, "USA", 4)) return SEASON_CONF_NORTH_AMERICA;
-    if (!strncmp(code, "ARG", 4) || !strncmp(code, "BRA", 4)) return SEASON_CONF_SOUTH_AMERICA;
-    return SEASON_CONF_EUROPE;
+    if (!strncmp(code, "JPN", 3) || !strncmp(code, "KOR", 3)) return SEASON_CONF_ASIA;
+    if (!strncmp(code, "USA", 3)) return SEASON_CONF_NORTH_AMERICA;
+    if (!strncmp(code, "ARG", 3) || !strncmp(code, "BRA", 3)) return SEASON_CONF_SOUTH_AMERICA;
+    return -1; /* Unknown/localised codes retain the database continent. */
 }
 
 static uint32_t league_continent(uint8_t index, uint32_t nation)
