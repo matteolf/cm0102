@@ -4,6 +4,7 @@
 #include "clean_zips.h"
 #include "historical_names.h"
 #include "season_records.h"
+#include "subteam_preparation.h"
 #include "win.h"
 #include "../host.h"
 #include <stdlib.h>
@@ -20,10 +21,11 @@
 #endif
 Cpu cpu;Fpu fpu;uint8_t *g_mem;int rt_unwinding;
 char win_game_dir[1024];
-int season_records_merged(int i,const char **name,const uint8_t **data,size_t *size)
-{(void)i;(void)name;(void)data;(void)size;return 0;}
+int season_records_merged(int i,const char **n,const uint8_t **d,size_t *s)
+{(void)i;(void)n;(void)d;(void)s;return 0;}
 void win_memory_file(const char *p,const uint8_t *d,size_t n)
 {(void)p;(void)d;(void)n;fputs("Unexpected live overlay in offline preparer\n",stderr);abort();}
+#define GOLD_REPAIR_DATABASES 1
 #include "repair_career_clubs.inc"
 static int prepare_names(const char *base)
 {
@@ -84,7 +86,8 @@ static int run(int argc,char **argv)
  int interactive=argc==1||(clean_only&&argc==2)||from_game;
  if(!host_program_path(root,sizeof root))return 1;
  char *slash=strrchr(root,'/');if(!slash)slash=strrchr(root,'\\');if(slash)*slash=0;else strcpy(root,".");
- if(argc==2&&!strcmp(argv[1],"--repair-clubs")){int ok=player_import_repair_clubs(report,sizeof report);puts(report);if(ok)ok=repair_career_clubs(root);return ok?0:1;}
+ if(argc==3&&!strcmp(argv[1],"--repair-db")){int ok=season_records_prepare_subteams(argv[2],report,sizeof report);puts(report);return ok?0:1;}
+ if(argc==2&&!strcmp(argv[1],"--repair-clubs")){int ok=player_import_repair_clubs(report,sizeof report);puts(report);if(ok)ok=repair_career_clubs(root);if(ok)ok=repair_installed_databases(root);return ok?0:1;}
  if(argc==4&&!strcmp(argv[1],"--merge-historical-clubs"))return player_import_merge_historical_clubs(argv[2],argv[3])?0:1;
  if(argc==4&&!strcmp(argv[1],"--sync-independent-historical")){
   int ok=player_import_install_bundle(argv[2],report,sizeof report);

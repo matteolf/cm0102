@@ -1,3 +1,4 @@
+#include "club_aliases.h"
 /* File-stage additions only: the native load/id pass builds every runtime
  * reference and save table. No live save's club block is moved or rewritten. */
 static uint8_t *extra_club_keep;
@@ -77,6 +78,7 @@ static int extra_clubs_add(Db *db)
   char *rep=strchr(nation,'\t');if(!rep)rt_fatal("invalid extra club reputation");*rep++=0;
   char *end;long reputation=strtol(rep,&end,10);
   if(*end||reputation<0||reputation>10000||!*name||strlen(name)>50||!*shortname||strlen(shortname)>25||!*nation||strlen(nation)>50)rt_fatal("invalid extra club fields");
+  char parent[52];if(gold_club_alias_base(name,parent)){skipped++;continue;} /* Subsidiary teams share the parent record. */
   int ni=extra_club_nation(db,nation);
   if(ni<0){
    if(skipped<8)fprintf(stderr,"recomp: historical club %s skipped: nation %s missing or ambiguous\n",name,nation);

@@ -45,6 +45,7 @@ static void historical_careers_load(int live)
   if(ni>=nn||!string_at(c+4)||!string_at(nb+ni*290+4))continue;
   snprintf(career_labels[i],52,"%.51s",win_str(c+4));snprintf(career_labels[i]+52,52,"%.51s",win_str(nb+ni*290+4));
   pair_key(key,win_str(c+4),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career club");
+  char parent_key[52];gold_club_parent_key(win_str(c+4),parent_key);char parent_index[80];snprintf(parent_index,sizeof parent_index,"parent:%s",parent_key);pair_key(key,parent_index,win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career parent club");
   if(string_at(c+56)&&*win_str(c+56)){pair_key(key,win_str(c+56),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career club alias");}
  }
  StartDate date={season_start_year(),1,1};start_date_read(season_start_year(),&date);
@@ -57,6 +58,10 @@ static void historical_careers_load(int live)
   if(n!=8)continue;
   unsigned from=(unsigned)strtoul(v[4],NULL,10),to=(unsigned)strtoul(v[5],NULL,10);
   pair_key(key,v[6],v[7]);uint32_t club=map_get(&destinations,key);
+  char parent[52];if(gold_club_alias_base(v[6],parent)){
+   char normalized[52],parent_index[80];gold_club_parent_key(parent,normalized);snprintf(parent_index,sizeof parent_index,"parent:%s",normalized);
+   pair_key(key,parent_index,v[7]);uint32_t owner=map_get(&destinations,key);if(owner&&owner!=UINT32_MAX)club=owner;
+  }
   if(!club)club=UINT32_MAX;
   alias_key(key,v[0],(unsigned)strtoul(v[1],NULL,10),(unsigned)strtoul(v[2],NULL,10),v[3]);
   career_add(key,from,to,club);

@@ -12,6 +12,7 @@
 #include "start_date.h"
 #include "season_names.h"
 #include "season_records.h"
+#include "subteam_preparation.h"
 #include "season_oceania.h"
 #include "season_domestic_catalog.h"
 #include "season_rules.h"
@@ -49,6 +50,7 @@ enum { T_CLUB = 0, T_NAT_CLUB = 1, T_COLOUR = 2, T_NATION = 4, T_STADIUM = 5, T_
 static const int rec_size[T_IDS] = {0x245, 0x245, 0x3a, 0xc6, 0x122, 0x4e, 0x6e, 0x2b, 0, 0x44, 0x46, 0x65, 0x6b,
                                     0x3c, 0x3c, 0x3c, 0x6b, 0x11, 0x3a, 0x1a, 0x1a, 0x38, 0x34};
 
+#ifndef GOLD_OFFLINE_SUBTEAMS
 /* --- The table of Seasons/club_records.tsv --- */
 
 typedef struct {
@@ -177,6 +179,7 @@ int season_records_init(const char *game_dir)
     return n;
 }
 
+#endif
 /* --- A database in host memory --- */
 
 typedef struct {
@@ -195,6 +198,7 @@ typedef struct {
 typedef struct {
     char dir[1100];
     uint8_t *index;
+    char index_name[64];
     size_t index_size;
     DbFile files[MAX_FILES];
     int nfiles;
@@ -251,6 +255,7 @@ static int db_read(Db *db, const char *dir, char *log, size_t room)
     for (int t = 0; t < T_IDS; t++) db->e[t].table = -1;
     char found[256];
     db->index = read_all(dir, "index.dat", &db->index_size, found, sizeof found);
+    snprintf(db->index_name,sizeof db->index_name,"%.63s",found);
     if (!db->index || db->index_size < 8) { snprintf(log, room, "no index.dat"); return 0; }
     for (size_t at = 8; at + 0x43 <= db->index_size; at += 0x43) {
         char fname[52];
@@ -328,6 +333,12 @@ static void field(const uint8_t *p, int n, char *out)
     out[k] = 0;
 }
 
+#ifdef GOLD_OFFLINE_SUBTEAMS
+static uint8_t *out_data[MAX_FILES],*out_index;
+static size_t out_size[MAX_FILES],out_index_size;
+#include "db_rebuild.inc"
+#include "subteam_preparation.inc"
+#else
 /* --- Lookups --- */
 
 static int find_by_name(Db *db, int t, int off, int len, const char *name)
@@ -676,51 +687,7 @@ static int median(int *v, int n)
 
 /* Writes each changed file again: its tables in the order of their offsets, each with its added rows, then any
  * bytes that followed the last table. */
-static int rebuild(Db *db, char *log, size_t room)
-{
-    out_index = malloc(db->index_size);
-    if (!out_index) return 0;
-    memcpy(out_index, db->index, db->index_size);
-    out_index_size = db->index_size;
-    for (int f = 0; f < db->nfiles; f++) {
-        if (!db->files[f].changed) continue;
-        int order[T_IDS], n = 0;
-        for (int t = 0; t < T_IDS; t++)
-            if (db->e[t].table >= 0 && db->e[t].file == f) order[n++] = t;
-        for (int i = 1; i < n; i++)
-            for (int j = i; j > 0 && db->e[order[j]].off < db->e[order[j - 1]].off; j--) {
-                int x = order[j]; order[j] = order[j - 1]; order[j - 1] = x;
-            }
-        /* The tables must cover the file from 0 to its end, one after the other. */
-        size_t at = 0, total = 0;
-        for (int i = 0; i < n; i++) {
-            DbEntry *e = &db->e[order[i]];
-            if ((size_t)e->off != at) { snprintf(log, room, "%s has bytes outside its tables", db->files[f].name); return 0; }
-            at += (size_t)e->count * (size_t)rsize(db, order[i]);
-            total += ((size_t)e->count + db->add_n[order[i]]) * (size_t)rsize(db, order[i]);
-        }
-        size_t tail = db->files[f].size - at;    /* bytes after the last table stay after it (September 2010 ODB:
-                                                    164 bytes after the preferences of staff.dat) */
-        total += tail;
-        uint8_t *out = malloc(total ? total : 1);
-        if (!out) return 0;
-        size_t put = 0;
-        for (int i = 0; i < n; i++) {
-            int t = order[i];
-            DbEntry *e = &db->e[t];
-            size_t rs = (size_t)rsize(db, t), old = (size_t)e->count * rs;
-            memcpy(out + put, db->files[f].data + e->off, old);
-            memcpy(out + put + old, db->add[t], db->add_n[t] * rs);
-            put32(out_index + e->pos + 0x37, (uint32_t)(e->count + (int)db->add_n[t]));
-            put32(out_index + e->pos + 0x3b, (uint32_t)put);
-            put += old + db->add_n[t] * rs;
-        }
-        memcpy(out + put, db->files[f].data + at, tail);
-        out_data[f] = out;
-        out_size[f] = total;
-    }
-    return 1;
-}
+#include "db_rebuild.inc"
 
 typedef struct { char name[64]; Db db; SeasonShiftPlan plan; int ok; } Source;
 
@@ -907,8 +874,9 @@ int season_records_merge(const char *dir, int season, SeasonRecordsFind find_sou
                 fprintf(stderr, "recomp: club records: the squad database %s is not here: %s gets no squad from it\n",
                         rr->source, rr->name);
         }
-        if (s >= 0 && src[s].ok && rr->source_club < count(&src[s].db, T_CLUB))
-            add_squad(t, t->add[T_CLUB] + (size_t)(k - 1) * CLUB_SIZE, club_id, &src[s].db, rr->source_club,
+        int source_club=s>=0&&src[s].ok?gold_subteams_source_club(src[s].db.dir,rr->source_club):-1;
+        if (source_club>=0 && source_club < count(&src[s].db, T_CLUB))
+            add_squad(t, t->add[T_CLUB] + (size_t)(k - 1) * CLUB_SIZE, club_id, &src[s].db, source_club,
                       &src[s].plan, &pt, people, npeople, people2, names, season, &result);
     }
     for (int i = 0; i < nsrc; i++) db_free(&src[i].db);
@@ -942,6 +910,8 @@ int season_records_merged(int i, const char **name, const uint8_t **data, size_t
     *size = out_size[i];
     return 1;
 }
+
+
 
 /* --- The game --- */
 
@@ -982,6 +952,7 @@ static int find_source(const char *name, char *folder, size_t room)
 
 
 #include "unaffiliated_clubs.inc"
+#include "subteam_preparation.inc"
 #include "oceania_records.inc"
 #include "domestic_catalog_records.inc"
 void o_0060ba80(void);
@@ -998,6 +969,10 @@ RT_WRAP(0060ba80, retain_unaffiliated_clubs)
 
 void season_records_before_load(const char *dir, int start_year)
 {
+    char preparation[512],source[1300];
+    if(dir&&*dir)snprintf(source,sizeof source,"%s",dir);else snprintf(source,sizeof source,"%s/Data",win_game_dir);
+    if(!season_records_prepare_subteams(source,preparation,sizeof preparation))rt_fatal("%s",preparation);
+
     loaded_records = 0;
     loaded_season = 0;
     memset(&result,0,sizeof result);
@@ -1403,3 +1378,5 @@ void season_records_team_pick_log(uint32_t club, uint32_t opponent, uint32_t fix
     fprintf(stderr, ", record %d %s, home %s, round %d\n", rec >= 0x10000u ? (int)rd32(g_mem, rec) : -1, cname, hname,
             (int16_t)rd16(g_mem, fixture + 0x30));
 }
+
+#endif /* GOLD_OFFLINE_SUBTEAMS */

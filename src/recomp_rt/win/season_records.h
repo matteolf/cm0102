@@ -19,6 +19,7 @@ int season_records_load(const char *path);
  * after frees them. dir is the data set folder (win_data_set_dir, "" for the game's own Data). */
 void season_records_before_load(const char *dir, int start_year);
 void season_records_after_load(void);
+void season_records_assign_subteams(void);
 
 /* The club id (its row before the club trim) of the new record that the club moves list of `season` names
  * `real` (the real column of Seasons/clubs.tsv), or -1. */

@@ -258,8 +258,8 @@ static uint32_t comp_record(const char *name, const char *nation, const char *co
         if (!nation) return rec;
         uint32_t owner = rd32(g_mem, rec + 93u);
         if (owner && (!strcasecmp(win_str(owner + 4u), nation) ||
-                      !strncmp(win_str(owner + 83u), code, 4) ||
-                      !strncmp(win_str(owner + 83u), alternate, 4))) return rec;
+                      !strncmp(win_str(owner + 83u), code, 3) ||
+                      !strncmp(win_str(owner + 83u), alternate, 3))) return rec;
     }
     return 0;
 }

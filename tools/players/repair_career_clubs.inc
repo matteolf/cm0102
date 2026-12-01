@@ -37,3 +37,25 @@ static int repair_career_clubs(const char *root)
  fclose(source);if(ok)ok=host_replace(temp,path)==0;if(!ok)host_unlink(temp);
  fprintf(stderr,"Carriere: %u club secondari %s.\n",changed,ok?"corretti permanentemente":"non salvati (originale conservato)");return ok;
 }
+
+#ifdef GOLD_REPAIR_DATABASES
+static int repair_database_tree(const char *root,unsigned depth)
+{
+ if(depth>3)return 1;char path[1800],report[512];HostStat st;
+ snprintf(path,sizeof path,"%s/index.dat",root);
+ if(!host_stat(path,&st)&&!st.is_dir){int ok=season_records_prepare_subteams(root,report,sizeof report);fprintf(stderr,"%s: %s\n",root,report);return ok;}
+ HostDir *d=host_opendir(root);if(!d)return 1;int ok=1;const char *entry;
+ while((entry=host_readdir(d)))if(entry[0]!='.'){
+  snprintf(path,sizeof path,"%s/%s",root,entry);if(!host_stat(path,&st)&&st.is_dir&&!repair_database_tree(path,depth+1))ok=0;
+ }host_closedir(d);return ok;
+}
+static int repair_installed_databases(const char *root)
+{
+ char path[1800],user[1500];int ok=1;
+ const char *sets[]={"Data","Data-3.9.60","Data-3.9.65","Databases"};
+ for(unsigned i=0;i<4;i++){snprintf(path,sizeof path,"%s/%s",root,sets[i]);if(!repair_database_tree(path,0))ok=0;}
+ if(host_user_dir(user,sizeof user)){snprintf(path,sizeof path,"%s/Databases",user);if(!repair_database_tree(path,0))ok=0;}
+ return ok;
+}
+
+#endif

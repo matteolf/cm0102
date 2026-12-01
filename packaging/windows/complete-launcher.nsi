@@ -23,7 +23,19 @@ RequestExecutionLevel admin
  ShowInstDetails show
  Page instfiles
 !else
- SilentInstall silent
+ !ifdef POST_UPDATE
+  ShowInstDetails show
+  !include "MUI2.nsh"
+  !define PROGRAM "CM 01-02 Gold Edition.exe"
+  InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
+  !include "gold-finish.nsh"
+  !insertmacro MUI_PAGE_DIRECTORY
+  !insertmacro MUI_PAGE_INSTFILES
+  !insertmacro MUI_PAGE_FINISH
+  !insertmacro MUI_LANGUAGE "Italian"
+ !else
+  SilentInstall silent
+ !endif
 !endif
 Name "CM 01/02 Gold Edition ${DISPLAY_VERSION}"
 OutFile "${OUT_FILE}"
@@ -32,6 +44,7 @@ VIFileVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
 VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "FileVersion" "${VERSION}"
+VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 VIAddVersionKey "FileDescription" "Gold Edition ${DISPLAY_VERSION} - installazione completa"
 !ifdef ICON
  Icon "${ICON}"
@@ -43,6 +56,13 @@ VIAddVersionKey "FileDescription" "Gold Edition ${DISPLAY_VERSION} - installazio
 !endif
 !include "x64.nsh"
 Function .onInit
+!ifdef POST_UPDATE
+ SetRegView 64
+ ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102GoldEdition" "InstallLocation"
+ ${If} $0 != ""
+  StrCpy $INSTDIR $0
+ ${EndIf}
+!endif
  ${IfNot} ${RunningX64}
   MessageBox MB_OK|MB_ICONSTOP "Gold Edition ${DISPLAY_VERSION} richiede Windows a 64 bit."
   Abort
@@ -103,10 +123,41 @@ Section
   StrCpy $1 "$1 /D=$INSTDIR"
  ${EndIf}
  ClearErrors
+!ifdef POST_UPDATE
+ ; A fresh install runs both stages before offering to launch the game.
+ ; Silent inner setup prevents its Finish page from starting the old binary.
+ DetailPrint "Installazione completa dei file di base..."
+ ExecWait '"$PLUGINSDIR\${PART_PREFIX}-Setup.exe" /S /D=$INSTDIR' $0
+!else
  ExecWait '"$PLUGINSDIR\${PART_PREFIX}-Setup.exe" $1' $0
+!endif
  ${If} ${Errors}
   SetErrorLevel 6
  ${Else}
   SetErrorLevel $0
  ${EndIf}
+!ifdef POST_UPDATE
+ ${If} $0 != 0
+  MessageBox MB_OK|MB_ICONSTOP "Installazione base non completata: correzioni non applicate."
+  Abort
+ ${EndIf}
+ SetOutPath "$PLUGINSDIR"
+ File "/oname=Gold-Corrections.exe" "${POST_UPDATE}"
+ ClearErrors
+ ExecWait '"$PLUGINSDIR\verify-setup.exe" "$PLUGINSDIR\Gold-Corrections.exe" "${POST_UPDATE_SHA}"' $0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
+  MessageBox MB_OK|MB_ICONSTOP "Aggiornamento incluso danneggiato. Estrarre nuovamente lo ZIP completo."
+  Abort
+ ${EndIf}
+ DetailPrint "Applicazione delle correzioni a programma, catalogo e cronologie..."
+ ClearErrors
+ ExecWait '"$PLUGINSDIR\Gold-Corrections.exe" /S /D=$INSTDIR' $0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
+  MessageBox MB_OK|MB_ICONSTOP "Correzioni non completate. Ripetere il setup con il gioco chiuso."
+  Abort
+ ${EndIf}
+ SetErrorLevel 0
+!endif
 SectionEnd

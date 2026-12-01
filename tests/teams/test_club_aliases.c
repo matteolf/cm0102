@@ -3,9 +3,9 @@
 #include <stdio.h>
 int main(void)
 {
- const char *names[]={"Milan (R)","Milan (R2)","Milan (R3)","Milan (R12)","Milan U19","Milan U20","Milan U21","Milan U22","Milan U23","Milan Sub-23","Milan Under-16","Milan (U18)","Milan Reserves","Milan Primavera Two"};
+ const char *names[]={"Milan (R)","Milan (R2)","Milan (R3)","Milan (R12)","Milan U19","Milan U20","Milan U21","Milan U22","Milan U23","Milan Sub-23","Milan Under-16","Milan (U18)","Milan Reserves","Milan Primavera Two","Milan (R) Two","Milan (R) Three","Milan (R2) Two","Milan(R2)","Milan (R)Two","Milan (R) 17","Milan (R) III"};
  char base[52];for(unsigned i=0;i<sizeof names/sizeof *names;i++){assert(gold_club_alias_base(names[i],base));assert(!strcmp(base,"Milan"));}
- const char *real[]={"Milan","Real Madrid B","Porto B","Bayern II","U19","Paris 13 Atletico","Club R3","Milan U99"};
+ const char *real[]={"Milan","Real Madrid B","Porto B","Bayern II","U19","Paris 13 Atletico","Club R3","Milan U99","Milan Two"};
  for(unsigned i=0;i<sizeof real/sizeof *real;i++)assert(!gold_club_alias_base(real[i],base));
  char key[52],other[52];gold_club_parent_key("FC Porto",key);gold_club_parent_key("Futebol Clube do Porto",other);assert(!strcmp(key,other));
  gold_club_parent_key("SC Braga",key);gold_club_parent_key("Sporting Clube de Braga",other);assert(!strcmp(key,other));
