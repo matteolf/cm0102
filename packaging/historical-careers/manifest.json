@@ -236,5 +236,10 @@
   "baseline_sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769",
   "biography_identities_repaired": 248,
   "ambiguous_identities_preserved": 53,
-  "future_transfer_policy": "Initial-date affiliations only; no scheduled real-world transfers in saved careers."
+  "future_transfer_policy": "Initial-date affiliations only; no scheduled real-world transfers in saved careers.",
+  "club_catalog_repair": {
+    "date": "2026-12-01",
+    "rows": 4975,
+    "sha256": "bdb1698866b2745c1db9dae4a4db95a740e4c8a261c797ace3ab5bdf02aaec64"
+  }
 }

@@ -8,6 +8,9 @@ copia dell'eseguibile precedente e corregge il catalogo una sola volta.
 - Il comando Riserve legge ora il solo byte restituito dalla funzione nativa;
   i byte superiori del registro potevano far fallire la verifica e lasciare
   l'assegnazione Under precedente. Stessa correzione nell'elenco delle squadre.
+- Anche 4.975 intervalli delle cronologie di carriera sono ricondotti al club padre,
+  conservando date e identità. Il setup corregge il file locale con backup, senza
+  sostituire le altre righe o le aggiunte personalizzate.
 - Il catalogo distribuito è già corretto. Il setup applica la stessa transazione
   al catalogo locale, conservando identità, attributi e fonti originali. La
   correzione non viene ripetuta caricando una partita. Il collegamento

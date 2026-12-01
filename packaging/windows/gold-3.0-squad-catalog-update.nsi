@@ -50,6 +50,7 @@ Section "Programma e correzione permanente del catalogo"
  SetOutPath "$INSTDIR\game"
  File "/oname=add from downloaded database.exe" "${PREPARER}"
  CreateShortCut "$INSTDIR\game\Correggi club del catalogo.lnk" "$INSTDIR\game\add from downloaded database.exe" "--repair-clubs"
+ File "/oname=catalog-club-aliases.tsv" "../catalog-club-aliases.tsv"
  DetailPrint "Correzione permanente dei club secondari nel catalogo giocatori..."
  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --repair-clubs' $0
  ${If} $0 != 0
