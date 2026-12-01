@@ -7,7 +7,7 @@
   "club_registry_entries": 725,
   "players_sha256": "7594ec22d21015f69cc6c33d41d8a468ddd3b21815b0cba256739d5377b0b76b",
   "catalog_sha256": "87fa9ac679f95378614d5dbc763129cf89d4a4d2c186fe7b8093b355286db91c",
-  "careers_sha256": "e5d46876f95a33f3f0ee0e70a5a69ed1e4efcb38f39e81efffd70e8b1c9fdb56",
+  "careers_sha256": "9933012a8a27de4d41778ebbf6faae0d3c5d6e1c4700ad8f0351e4c2d097bc00",
   "unresolved_initial_clubs": [
     "Herbert Kilpin",
     "Renato Ghiselli",
@@ -30,5 +30,10 @@
   "sha256": "a981475c014de3776f48fafce569d25be9323e1581e547e71d68ce133103d3dd",
   "biography_identities_repaired": 413,
   "ambiguous_identities_preserved": 66,
-  "future_transfer_policy": "Initial-date affiliations only; no scheduled real-world transfers in saved careers."
+  "future_transfer_policy": "Initial-date affiliations only; no scheduled real-world transfers in saved careers.",
+  "club_catalog_repair": {
+    "date": "2026-12-01",
+    "rows": 4975,
+    "sha256": "9933012a8a27de4d41778ebbf6faae0d3c5d6e1c4700ad8f0351e4c2d097bc00"
+  }
 }

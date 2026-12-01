@@ -19,7 +19,7 @@ void youth_tactics_remove(uint32_t c,uint32_t p){assert(c==3&&p==7);clears++;}
 uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a){
  if(fn==0x4cf5a0||fn==0x4cf6d0){assert(n==1&&a[0]==PERSON&&cpu.ecx==MANAGER);return signed_now&&succeeds?(fn==0x4cf5a0?MAIN:LOAN):renewal?OLD:0;}
  if(fn==0x600c90){assert(n==3&&a[0]==CLUB);return owner;}
- if(fn==0x4cc130){assert(n==2&&a[0]==PERSON&&a[1]==CLUB);return native_team;}
+ if(fn==0x4cc130){assert(n==2&&a[0]==PERSON&&a[1]==CLUB);return 0x12340000u|(unsigned)native_team;}
  if(fn==0x4cbd20){assert(n==3&&a[0]==PERSON&&a[1]==CLUB);native_team=native_team==1?2:1;return 1;}
  if(fn==0x896fe0||fn==0x896c60)return 1;
  fprintf(stderr,"Unexpected callback %x\n",fn);abort();

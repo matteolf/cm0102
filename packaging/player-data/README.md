@@ -1,3 +1,5 @@
+Catalogo corretto il 1 dicembre 2026: 10.586 giocatori di 386 squadre secondarie ricondotti al club padre. Identità e attributi invariati; audit in `docs/research/2026-12-01-catalog-repair-summary.json`.
+
 # Dati giocatori già elaborati, inclusi nel setup
 
 Il pacchetto corretto della preview 10 è già versionato in

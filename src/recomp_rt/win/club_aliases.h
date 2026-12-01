@@ -1,0 +1,65 @@
+/* Artificial overflow/youth club labels. A suffix alone is never a parent:
+ * callers must resolve exactly one senior club in the same nation. */
+#ifndef GOLD_CLUB_ALIASES_H
+#define GOLD_CLUB_ALIASES_H
+#include <ctype.h>
+#include <string.h>
+#include <strings.h>
+static inline int gold_club_alias_base(const char *name,char out[52])
+{
+ size_t n=strlen(name);if(n>51)return 0;
+ while(n&&isspace((unsigned char)name[n-1]))n--;
+ static const char *const labels[]={" Reserves"," Reserve"," Riserve"," Reserva"," Primavera Two"," Primavera"};
+ for(unsigned i=0;i<sizeof labels/sizeof *labels;i++){
+  size_t len=strlen(labels[i]);if(n>len&&!strncasecmp(name+n-len,labels[i],len)){memcpy(out,name,n-len);out[n-len]=0;return 1;}
+ }
+ size_t end=n;if(n&&name[n-1]==')')n--;
+ size_t digits=n;while(digits&&isdigit((unsigned char)name[digits-1]))digits--;
+ size_t start=digits;
+ if(digits&&tolower((unsigned char)name[digits-1])=='r' && end&&name[end-1]==')'){
+  start=digits-1;if(!start||name[start-1]!='(')return 0;start--;
+ }else{
+  if(n==digits)return 0;
+  unsigned age=0;for(size_t i=digits;i<n;i++)age=age*10+(unsigned)(name[i]-'0');
+  if(age<12||age>23)return 0;
+  while(start&&(name[start-1]==' '||name[start-1]=='-'))start--;
+  if(start>=5&&!strncasecmp(name+start-5,"under",5))start-=5;
+  else if(start>=3&&!strncasecmp(name+start-3,"sub",3))start-=3;
+  else if(start&&tolower((unsigned char)name[start-1])=='u')start--;
+  else return 0;
+  if(start&&name[start-1]=='(')start--;
+ }
+ if(!start||!isspace((unsigned char)name[start-1]))return 0;
+ while(start&&isspace((unsigned char)name[start-1]))start--;
+ if(!start)return 0;
+ memcpy(out,name,start);out[start]=0;return 1;
+}
+static inline void gold_club_parent_key(const char *s,char out[52])
+{
+ char word[52];unsigned used=0,n=0;
+ for(unsigned i=0;;i++){
+  unsigned ch=(unsigned char)s[i];if(ch=='.')continue;
+  if(isalnum(ch)||ch>=128){
+   ch=(unsigned)tolower(ch);
+   switch(ch){case 0xc0:case 0xc1:case 0xc2:case 0xc3:case 0xc4:case 0xc5:case 0xe0:case 0xe1:case 0xe2:case 0xe3:case 0xe4:case 0xe5:ch='a';break;
+   case 0xc8:case 0xc9:case 0xca:case 0xcb:case 0xe8:case 0xe9:case 0xea:case 0xeb:ch='e';break;
+   case 0xcc:case 0xcd:case 0xce:case 0xcf:case 0xec:case 0xed:case 0xee:case 0xef:ch='i';break;
+   case 0xd2:case 0xd3:case 0xd4:case 0xd5:case 0xd6:case 0xf2:case 0xf3:case 0xf4:case 0xf5:case 0xf6:ch='o';break;
+   case 0xd9:case 0xda:case 0xdb:case 0xdc:case 0xf9:case 0xfa:case 0xfb:case 0xfc:ch='u';break;
+   case 0xc7:case 0xe7:ch='c';break;case 0xd1:case 0xf1:ch='n';break;}
+   if(n<51)word[n++]=(char)ch;
+  }else{
+   word[n]=0;
+   static const char *const ignore[]={"fc","afc","ac","cd","cf","sc","ud","sl","cs","fk","sk","sv","hnk","nk","ca","cr","se","fr","clube","club","futebol","football","de","do","da","das","dos","and","e","regatas","esporte","esportiva","sociedade","sport","associacao","oaf","scu","sg","ec","rcd"};
+   int skip=0;for(unsigned j=0;j<sizeof ignore/sizeof *ignore;j++)if(!strcmp(word,ignore[j]))skip=1;
+   if(!skip)for(unsigned j=0;j<n&&used<51;j++)out[used++]=word[j];n=0;
+   if(!ch)break;
+  }
+ }
+ out[used]=0;
+ /* Established language variants of the same club, never a fuzzy prefix. */
+ static const char *const aliases[][2]={{"bayernmunich","bayernmunchen"},{"spartaprag","spartaprague"},{"olympiacospireaus","olympiacospiraeus"},{"athleticbilbao","athletic"},{"espanyolbarcelona","espanyol"},{"botafogoriojaneiro","botafogo"},{"palmeirassaopaulo","palmeiras"},{"atleticoriverplate","riverplate"},{"coritibafootball","coritiba"},{"hkhongkong","hk"},{"sportingportugal","sportingcp"},{"sportingbraga","braga"},{"uniaotorreense","torreense"},{"1fsvmainz05","fsvmainz05"},{"inter","internazionale"},{"intermilan","internazionale"},{"levadiatallin","levadiatallinn"},{"tallinnalevadia","levadiatallinn"},{"floratallin","floratallinn"},{"tallinnaflora","floratallinn"},{"cova piedade","covapiedade"},{"cova dapiedade","covapiedade"},{"desportivocovapiedade","covapiedade"},{"atleticoosasuna","osasuna"},{"athleticoparanaense","atleticoparanaense"},{"desportivoaves","aves"},{"alavesdeportivo","alaves"},{"deportivoalaves","alaves"},{"rbbragantino","redbullbragantino"},{"realceltavigo","celtavigo"},{"spartapraha","spartaprague"}};
+ for(unsigned i=0;i<sizeof aliases/sizeof *aliases;i++)if(!strcmp(out,aliases[i][0])){strcpy(out,aliases[i][1]);break;}
+}
+
+#endif

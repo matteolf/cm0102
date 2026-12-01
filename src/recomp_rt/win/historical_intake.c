@@ -626,6 +626,10 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);
  if(rt_unwinding)return 0;
  if(rd32(g_mem,s+0x61)!=pdata||g_mem[s+0x5f]!=2)goto rollback;
+ /* Regen resolves unknowns in relative form, but may choose its own CA.
+  * Decode missing source skills against the requested source CA, never that
+  * temporary regen ability (otherwise a strong imported player gets weak skills). */
+ wr16(g_mem,pdata+5,ca);wr16(g_mem,pdata+7,pa);
  uint8_t resolved[70];memcpy(resolved,g_mem+pdata,70);
  for(unsigned off=0x1e;off<=0x44;off++)if(historical_attribute_relative(off)){
   /* Explicit database values win in historical_attributes_prepare. Resolve

@@ -36,7 +36,7 @@ static uint32_t area(int y,unsigned columns,const uint8_t *weights)
 static uint32_t cell(uint32_t ar,unsigned col,const char *s,uint32_t id,uint32_t data,unsigned font)
 {if(id){uint32_t a[]={ar,col,0,1,0,1,font,rd16(g_mem,0xae3184u),text(s),id==0x7d77u?0:id,data};return call(0x8040a0u,STACK,11,a);}uint32_t a[]={ar,col,0,1,0,1,font,rd16(g_mem,0xae3184u),text(s)};return call(0x804100u,STACK,9,a);}
 static unsigned legacy(uint32_t club,uint32_t staff)
-{uint32_t a[]={staff,club};return call(0x4cc130u,rd32(g_mem,0xae1050u),2,a)==2?CLUB_RESERVES:CLUB_FIRST;}
+{uint32_t a[]={staff,club};return (call(0x4cc130u,rd32(g_mem,0xae1050u),2,a)&0xffu)==2?CLUB_RESERVES:CLUB_FIRST;}
 static unsigned member(uint32_t club,uint32_t staff)
 {return club_team_current(rd32(g_mem,club),rd32(g_mem,staff),legacy(club,staff),(int16_t)rd16(g_mem,staff+0x18));}
 static void move_popup(uint32_t button,unsigned row,int age)
