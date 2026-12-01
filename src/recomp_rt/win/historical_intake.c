@@ -3,6 +3,7 @@
  * No live table is rebased. The loader reserves canonical names and blank rows. */
 #include "historical_intake.h"
 #include "historical_attributes.h"
+#include "club_aliases.h"
 #include "historical_person_fixes.h"
 #include "historical_name_variants.h"
 #include "intake_arrival_news.h"

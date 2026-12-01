@@ -15,6 +15,7 @@ static int read_historical_clubs(FILE *file,HistoricalClubEntry *entries,size_t 
   if(!strchr(line,'\n')||
      sscanf(line,"%50[^\t]\t%25[^\t]\t%50[^\t]\t%u %c",name,short_name,nation,&reputation,&trailing)!=4||
      reputation>10000)return 0;
+  char parent[52];if(gold_club_alias_base(name,parent))continue;
   size_t index=0;
   while(index<*count&&(strcasecmp(entries[index].name,name)||strcasecmp(entries[index].nation,nation)))index++;
   if(index<*count)continue;

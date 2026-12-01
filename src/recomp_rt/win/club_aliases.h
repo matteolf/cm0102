@@ -9,15 +9,26 @@ static inline int gold_club_alias_base(const char *name,char out[52])
 {
  size_t n=strlen(name);if(n>51)return 0;
  while(n&&isspace((unsigned char)name[n-1]))n--;
+ /* Number words qualify an existing subsidiary suffix; never strip a real
+  * club ending in Two/Three without R, Reserve or an Under category. */
+ static const char *const numbers[]={"One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","II","III","IV","V"};
+ for(unsigned i=0;i<sizeof numbers/sizeof *numbers;i++){
+  size_t len=strlen(numbers[i]);if(n>len&&!strncasecmp(name+n-len,numbers[i],len)){
+   char prefix[52];memcpy(prefix,name,n-len);prefix[n-len]=0;
+   if(gold_club_alias_base(prefix,out))return 1;
+  }
+ }
+ size_t numeric=n;while(numeric&&isdigit((unsigned char)name[numeric-1]))numeric--;
+ if(numeric&&numeric<n){char prefix[52];memcpy(prefix,name,numeric);prefix[numeric]=0;if(gold_club_alias_base(prefix,out))return 1;}
  static const char *const labels[]={" Reserves"," Reserve"," Riserve"," Reserva"," Primavera Two"," Primavera"};
  for(unsigned i=0;i<sizeof labels/sizeof *labels;i++){
   size_t len=strlen(labels[i]);if(n>len&&!strncasecmp(name+n-len,labels[i],len)){memcpy(out,name,n-len);out[n-len]=0;return 1;}
  }
  size_t end=n;if(n&&name[n-1]==')')n--;
  size_t digits=n;while(digits&&isdigit((unsigned char)name[digits-1]))digits--;
- size_t start=digits;
+ size_t start=digits;int reserve=0;
  if(digits&&tolower((unsigned char)name[digits-1])=='r' && end&&name[end-1]==')'){
-  start=digits-1;if(!start||name[start-1]!='(')return 0;start--;
+  reserve=1;start=digits-1;if(!start||name[start-1]!='(')return 0;start--;
  }else{
   if(n==digits)return 0;
   unsigned age=0;for(size_t i=digits;i<n;i++)age=age*10+(unsigned)(name[i]-'0');
@@ -29,7 +40,7 @@ static inline int gold_club_alias_base(const char *name,char out[52])
   else return 0;
   if(start&&name[start-1]=='(')start--;
  }
- if(!start||!isspace((unsigned char)name[start-1]))return 0;
+ if(!start||(!reserve&&!isspace((unsigned char)name[start-1])))return 0;
  while(start&&isspace((unsigned char)name[start-1]))start--;
  if(!start)return 0;
  memcpy(out,name,start);out[start]=0;return 1;
@@ -58,7 +69,7 @@ static inline void gold_club_parent_key(const char *s,char out[52])
  }
  out[used]=0;
  /* Established language variants of the same club, never a fuzzy prefix. */
- static const char *const aliases[][2]={{"bayernmunich","bayernmunchen"},{"spartaprag","spartaprague"},{"olympiacospireaus","olympiacospiraeus"},{"athleticbilbao","athletic"},{"espanyolbarcelona","espanyol"},{"botafogoriojaneiro","botafogo"},{"palmeirassaopaulo","palmeiras"},{"atleticoriverplate","riverplate"},{"coritibafootball","coritiba"},{"hkhongkong","hk"},{"sportingportugal","sportingcp"},{"sportingbraga","braga"},{"uniaotorreense","torreense"},{"1fsvmainz05","fsvmainz05"},{"inter","internazionale"},{"intermilan","internazionale"},{"levadiatallin","levadiatallinn"},{"tallinnalevadia","levadiatallinn"},{"floratallin","floratallinn"},{"tallinnaflora","floratallinn"},{"cova piedade","covapiedade"},{"cova dapiedade","covapiedade"},{"desportivocovapiedade","covapiedade"},{"atleticoosasuna","osasuna"},{"athleticoparanaense","atleticoparanaense"},{"desportivoaves","aves"},{"alavesdeportivo","alaves"},{"deportivoalaves","alaves"},{"rbbragantino","redbullbragantino"},{"realceltavigo","celtavigo"},{"spartapraha","spartaprague"}};
+ static const char *const aliases[][2]={{"bayernmunich","bayernmunchen"},{"spartaprag","spartaprague"},{"olympiacospireaus","olympiacospiraeus"},{"athleticbilbao","athletic"},{"espanyolbarcelona","espanyol"},{"botafogoriojaneiro","botafogo"},{"palmeirassaopaulo","palmeiras"},{"atleticoriverplate","riverplate"},{"coritibafootball","coritiba"},{"hkhongkong","hk"},{"sportingportugal","sportingcp"},{"sportingbraga","braga"},{"uniaotorreense","torreense"},{"1fsvmainz05","fsvmainz05"},{"inter","internazionale"},{"intermilan","internazionale"},{"internazionalemilan","internazionale"},{"levadiatallin","levadiatallinn"},{"tallinnalevadia","levadiatallinn"},{"floratallin","floratallinn"},{"tallinnaflora","floratallinn"},{"cova piedade","covapiedade"},{"cova dapiedade","covapiedade"},{"desportivocovapiedade","covapiedade"},{"atleticoosasuna","osasuna"},{"athleticoparanaense","atleticoparanaense"},{"desportivoaves","aves"},{"alavesdeportivo","alaves"},{"deportivoalaves","alaves"},{"rbbragantino","redbullbragantino"},{"realceltavigo","celtavigo"},{"spartapraha","spartaprague"}};
  for(unsigned i=0;i<sizeof aliases/sizeof *aliases;i++)if(!strcmp(out,aliases[i][0])){strcpy(out,aliases[i][1]);break;}
 }
 

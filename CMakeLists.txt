@@ -307,6 +307,17 @@ if(NOT WIN32)
         target_link_options(setup_league_groups_test PRIVATE "LINKER:--gc-sections")
     endif()
     add_test(NAME setup_league_groups COMMAND setup_league_groups_test)
+    add_executable(subteam_preparation_test tests/teams/test_subteam_preparation.c
+        src/recomp_rt/win/season_records.c src/recomp_rt/win/club_teams.c
+        src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
+    target_include_directories(subteam_preparation_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_compile_options(subteam_preparation_test PRIVATE -ffunction-sections -fdata-sections)
+    if(APPLE)
+        target_link_options(subteam_preparation_test PRIVATE "LINKER:-dead_strip")
+    else()
+        target_link_options(subteam_preparation_test PRIVATE "LINKER:--gc-sections")
+    endif()
+    add_test(NAME subteam_preparation COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tests/teams/subteam_preparation_run.py" $<TARGET_FILE:subteam_preparation_test>)
     add_executable(club_aliases_test tests/teams/test_club_aliases.c)
     target_include_directories(club_aliases_test PRIVATE src/recomp_rt/win)
     add_test(NAME club_aliases COMMAND club_aliases_test)
@@ -971,7 +982,7 @@ if(EXISTS "${CM0102_EXE}")
     # Every call of the original is a host call: give the main thread a deep stack.
     if(WIN32)
         include(packaging/windows/windows.cmake)
-        add_executable(gold_prepare_players tools/players/prepare_players.c tools/players/clean_zips.c
+        add_executable(gold_prepare_players tools/players/prepare_players.c tools/players/clean_zips.c tools/players/prepare_database.c
             src/recomp_rt/win/player_import.c src/recomp_rt/win/seasons_zip.c
             src/recomp_rt/win/seasons_table.c src/recomp_rt/win/season_dates_table.c
             src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c
@@ -979,8 +990,8 @@ if(EXISTS "${CM0102_EXE}")
         target_include_directories(gold_prepare_players PRIVATE src/recomp_rt src/recomp_rt/win)
         # The offline importer scans and verifies multi-GB source histories.
         # Keep it optimized even in single-config builds without BUILD_TYPE.
-        target_compile_options(gold_prepare_players PRIVATE -O2 -fno-strict-aliasing -fwrapv)
-        target_link_options(gold_prepare_players PRIVATE -static -s)
+        target_compile_options(gold_prepare_players PRIVATE -O2 -fno-strict-aliasing -fwrapv -ffunction-sections -fdata-sections)
+        target_link_options(gold_prepare_players PRIVATE -static -s "LINKER:--gc-sections")
         target_link_libraries(gold_prepare_players PRIVATE comdlg32 shell32 ole32 uuid)
         set_target_properties(gold_prepare_players PROPERTIES OUTPUT_NAME "add from downloaded database")
         configure_file(packaging/windows/preparer.rc.in "${CMAKE_BINARY_DIR}/preparer.rc" @ONLY)

@@ -37,6 +37,7 @@
 #include "season_change.h"
 #include "caps_wide.h"
 #include "season_dates.h"
+#include "subteam_preparation.h"
 #include "season_intl.h"
 #include "historical_intake.h"
 #include "starting_players.h"
@@ -594,7 +595,7 @@ RT_WRAP(00828110, create_game)
         historical_intake_progress(1,1000);
         if(rt_unwinding)return;
         STARTUP_PHASE("season rules", season_change_new_game());
-        if (!rt_unwinding) STARTUP_PHASE("historical player intake", historical_intake_new_game());
+        if (!rt_unwinding) {season_records_assign_subteams();STARTUP_PHASE("historical player intake", historical_intake_new_game());}
         if (!rt_unwinding) STARTUP_PHASE("youth leagues", (void)youth_leagues_sync());
     }
 }

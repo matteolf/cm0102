@@ -3,6 +3,7 @@
 #include "start_date.h"
 #include "season.h"
 #include "seasons_zip.h"
+#include "subteam_preparation.h"
 #include "../host.h"
 
 #include <stdio.h>
@@ -231,6 +232,10 @@ static int folder_files(const char *folder, char *club, size_t club_room, char *
 
 const SeasonKnownDb *seasons_db_identify(const char *folder)
 {
+    char old_club[65],old_staff[65];
+    if(gold_subteams_original(folder,old_club,old_staff))for(int i=0;i<seasons_known_count;i++)
+        if(!strcmp(old_club,seasons_known_dbs[i].club_sha256)&&!strcmp(old_staff,seasons_known_dbs[i].staff_sha256))return &seasons_known_dbs[i];
+
     char club[1100], staff[1100], parent[1100];
     HostStat cs, ss;
     if (!folder_files(folder, club, sizeof club, staff, sizeof staff, &cs, &ss) || strlen(folder) >= sizeof cache[0].path)
@@ -303,6 +308,8 @@ int seasons_db_preflight(char *report, size_t room)
 /* 1 when the folder has the file sizes of this database. A fast test that reads no content. */
 static int sizes_match(const char *folder, const SeasonKnownDb *row)
 {
+    char old_club[65],old_staff[65];if(gold_subteams_original(folder,old_club,old_staff))return !strcmp(old_club,row->club_sha256)&&!strcmp(old_staff,row->staff_sha256);
+
     char club[1100], staff[1100];
     HostStat cs, ss;
     return folder_files(folder, club, sizeof club, staff, sizeof staff, &cs, &ss) && cs.size == row->club_size &&

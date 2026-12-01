@@ -1,10 +1,12 @@
 # Download Gold Edition
 
+[Ultimo aggiornamento: rimozione dei club (R), (R) Two e Under separati](Gold-Update-3.0.0-Remove-Reserve-Clubs-x64-Setup.exe). Include la preparazione fisica dei database delle nuove carriere. [Dettagli e limiti](../docs/release/gold-3.0-subteams.md).
+
 [Ultimo aggiornamento: catalogo e nazioni](Gold-Update-3.0.0-World-Catalog-x64-Setup.exe). Incluso automaticamente nel nuovo setup completo. [Dettagli](../docs/release/gold-3.0-world-catalog.md).
 
 [Aggiornamento Gold 3.0: riserve e catalogo Under](Gold-Update-3.0.0-Reserves-Under-x64-Setup.exe). Correzione permanente del catalogo e attributi mancanti basati sulla CA. [Istruzioni e limiti](Gold-3.0-Squad-Catalog.md).
 
-[Gold Edition 3.0 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-world-catalog-offline.zip).
+[Gold Edition 3.0 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-subteams-offline.zip).
 Estrai tutto lo ZIP e avvia Setup.exe. Il pacchetto include il gioco e gli aggiornamenti successivi alla 2.6.
 [Note di versione](../docs/release/gold-3.0.md)
 

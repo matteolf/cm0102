@@ -5,7 +5,7 @@ ManifestDPIAware true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
-Name "CM 01/02 Gold Edition 3.0 - Catalogo e nazioni"
+Name "CM 01/02 Gold Edition 3.0 - Rimozione club secondari"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
@@ -51,7 +51,7 @@ Section "Programma e correzione permanente del catalogo"
  File "/oname=add from downloaded database.exe" "${PREPARER}"
  CreateShortCut "$INSTDIR\game\Correggi club del catalogo.lnk" "$INSTDIR\game\add from downloaded database.exe" "--repair-clubs"
  File "/oname=catalog-club-aliases.tsv" "../catalog-club-aliases.tsv"
- DetailPrint "Correzione permanente dei club secondari nel catalogo giocatori..."
+ DetailPrint "Preparazione permanente di catalogo e database: rimozione club secondari..."
  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --repair-clubs' $0
  ${If} $0 != 0
   MessageBox MB_OK|MB_ICONEXCLAMATION "Programma aggiornato, ma la correzione del catalogo non e riuscita. Il catalogo precedente e conservato. Chiudi il gioco e usa Correggi club del catalogo nella cartella game."
