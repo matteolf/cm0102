@@ -83,6 +83,7 @@ static int run(int argc,char **argv)
  int interactive=argc==1||(clean_only&&argc==2)||from_game;
  if(!host_program_path(root,sizeof root))return 1;
  char *slash=strrchr(root,'/');if(!slash)slash=strrchr(root,'\\');if(slash)*slash=0;else strcpy(root,".");
+ if(argc==2&&!strcmp(argv[1],"--repair-clubs")){int ok=player_import_repair_clubs(report,sizeof report);puts(report);return ok?0:1;}
  if(argc==4&&!strcmp(argv[1],"--merge-historical-clubs"))return player_import_merge_historical_clubs(argv[2],argv[3])?0:1;
  if(argc==4&&!strcmp(argv[1],"--sync-independent-historical")){
   int ok=player_import_install_bundle(argv[2],report,sizeof report);

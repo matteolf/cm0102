@@ -19,6 +19,7 @@ int player_import_folder(char *out,size_t room);
 int player_import_prepare_catalog(char *report,size_t room);
 int player_import_compact(char *report,size_t room);
 int player_import_remove_existing(const char *base_dir,char *report,size_t room);
+int player_import_repair_clubs(char *report,size_t room);
 int player_import_consolidate(char *report,size_t room);
 int player_import_prune_obsolete(char *report,size_t room);
 int player_import_prune_bundle(const char *bundle,char *report,size_t room);

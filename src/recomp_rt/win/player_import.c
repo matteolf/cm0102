@@ -245,10 +245,12 @@ static int write_blocks(FILE *f,const void *data,size_t bytes,WriteProgress *pro
  }
  return 1;
 }
-static int save_catalog(const char *dir,Catalog *c,uint32_t *ready)
+#include "player_import_squads.inc"
+static int save_catalog_internal(const char *dir,Catalog *c,uint32_t *ready,int consolidate)
 {
  save_error[0]=0;*ready=0;
- if(!consolidate_catalog(c)){snprintf(save_error,sizeof save_error,"Memoria insufficiente per consolidare il pacchetto");return 0;}
+ if(normalize_catalog_clubs(c)==UINT32_MAX){snprintf(save_error,sizeof save_error,"Memoria insufficiente per correggere i club");return 0;}
+ if(consolidate&&!consolidate_catalog(c)){snprintf(save_error,sizeof save_error,"Memoria insufficiente per consolidare il pacchetto");return 0;}
  uint32_t available=0;for(uint32_t i=0;i<c->n;i++)if(!(u32(c->p[i].b+444)&REVIEW))available++;
  if(available>MAX_PLAYERS){snprintf(save_error,sizeof save_error,"Il catalogo contiene %u giocatori disponibili, oltre il limite supportato di %u. Nessun giocatore e stato scartato.",available,MAX_PLAYERS);return 0;}
  char token[17],previous[17]={0},path[1800],cat[1800],pack[1800],temp[1800],target[1800];current(dir,previous);
@@ -292,6 +294,8 @@ fail_temp:save_failure(stage,failed_path);host_unlink(temp);goto cleanup;
 fail:save_failure(stage,failed_path);
 cleanup:snprintf(path,sizeof path,"%s",cat);host_unlink(path);host_unlink(pack);return 0;
 }
+static int save_catalog(const char *dir,Catalog *c,uint32_t *ready)
+{return save_catalog_internal(dir,c,ready,1);}
 static void db_free(Database *d){for(int i=0;i<8;i++)free(d->files[i].p);for(int i=0;i<2;i++)free(d->ids[i]);memset(d,0,sizeof *d);}
 static const uint8_t *row(const Database *d,int table,int32_t id)
 {
@@ -450,9 +454,23 @@ static const uint8_t *canonical(const Database *d,int table,int32_t id)
  }
  const uint8_t *p=row(d,table,id);return p&&i32(p)==id?p:NULL;
 }
+#include "club_aliases.h"
 static int club(const Database *d,int32_t id,uint8_t *out,uint8_t *nation)
 {
  const uint8_t *c=canonical(d,0,id);if(!c||!memchr(c+4,0,51))return 0;
+ char parent[52];
+ const uint8_t *country=canonical(d,4,i32(c+83));
+ if(!country||!memchr(country+4,0,51))return 0;
+ int subsidiary=gold_club_alias_base((const char *)c+4,parent);
+ if(subsidiary){char parent_key[52],nation_key[52];gold_club_parent_key(parent,parent_key);gold_club_parent_key((char*)country+4,nation_key);if(!strcmp(parent_key,nation_key))subsidiary=0;}
+ if(subsidiary){
+  const uint8_t *found=NULL;unsigned matches=0;
+  for(int32_t i=0;i<d->t[0].n;i++){
+   const uint8_t *p=canonical(d,0,i);if(!p||i32(p+83)!=i32(c+83))continue;
+   if(!strcasecmp((const char *)p+4,parent)||(memchr(p+56,0,26)&&!strcasecmp((const char *)p+56,parent))){found=p;matches++;}
+  }
+  if(matches==1)c=found;
+ }
  const uint8_t *n=canonical(d,4,i32(c+83));if(!n||!memchr(n+4,0,51))return 0;text(out,c+4,50);text(nation,n+4,50);return out[0]&&nation[0];
 }
 typedef struct {int32_t club;int year,ambiguous;} First;
@@ -813,6 +831,20 @@ static int consolidate_catalog(Catalog *c)
  fprintf(stderr,"recomp: pacchetto consolidato: %u persone; storico %u -> %u errori/correzioni\n",c->n,c->ni,out);
  c->ni=out;free(show);free(counts);return 1;
 }
+int player_import_repair_clubs(char *report,size_t room)
+{
+ char dir[1600],lock[1800];Catalog c={0};if(!folder(dir,sizeof dir)||!mkdirs(dir))return 0;
+ snprintf(lock,sizeof lock,"%s/import.lock",dir);intptr_t held=import_lock(lock);
+ if(held==-1){message(report,room,"Catalogo occupato: chiudere il gioco e ripetere la correzione.");return 0;}
+ int ok=0;uint32_t ready=0;
+ if(!load_catalog(dir,&c)){message(report,room,"Catalogo non valido: dati precedenti conservati.");goto done;}
+ unsigned changed=normalize_catalog_clubs(&c);
+ if(changed==UINT32_MAX){message(report,room,"Memoria insufficiente: catalogo invariato.");goto done;}
+ if(changed&&!save_catalog_internal(dir,&c,&ready,0)){message(report,room,"Correzione non salvata: %s",save_error);goto done;}
+ message(report,room,"Catalogo corretto: %u riferimenti R/U accorpati permanentemente; identita e attributi conservati.",changed);ok=1;
+ done:catalog_free(&c);import_unlock(held);return ok;
+}
+
 int player_import_consolidate(char *report,size_t room)
 {
  char dir[1600],lock[1800];Catalog c={0};if(!folder(dir,sizeof dir)||!mkdirs(dir))return 0;

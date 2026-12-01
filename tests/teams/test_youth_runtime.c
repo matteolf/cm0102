@@ -83,7 +83,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
  if(fn==0x55f990){ui_items++;assert(n==18);return 0;}
  if(fn==0x53dba0){snprintf(win_str(a[1]),a[2],"Player %u",rd32(g_mem,a[0]));return 1;}
  if(fn==0x600c90)return 1;
- if(fn==0x4cc130)return legacy[rd32(g_mem,a[0])];
+ if(fn==0x4cc130)return 0x12340000u|legacy[rd32(g_mem,a[0])];
  if(fn==0x896570){assert(n==2);return 0x500000+(a[0]%3)*YOUTH_TACTIC_SIZE;}
  Cpu saved=cpu;cpu.esp-=4*(uint32_t)(n+1);uint32_t frame=cpu.esp;
  wr32(g_mem,frame,0xdeadbeef);for(int i=0;i<n;i++)wr32(g_mem,frame+4+4*(uint32_t)i,a[i]);
@@ -124,7 +124,7 @@ int main(void)
  g_mem=calloc(1,0x1000000);assert(g_mem);cpu.esp=STACK;
  wr32(g_mem,CLUB,7);wr32(g_mem,AWAY,8);wr32(g_mem,0xae23bc,STAFF);wr32(g_mem,0xae2364,24);wr32(g_mem,0xde1d08,STORE);wr32(g_mem,STORE+0x5f5,2);wr32(g_mem,STORE+0x5fd,3);
  for(unsigned i=0;i<3;i++)memset(g_mem+0x500000+i*YOUTH_TACTIC_SIZE,(int)i,YOUTH_TACTIC_SIZE);
- for(unsigned i=0;i<24;i++){uint32_t p=person(i);wr32(g_mem,p,i);wr16(g_mem,p+0x18,13);wr32(g_mem,p+0x61,0x400000+i*80);wr32(g_mem,p+0x39,i<12?CLUB:AWAY);wr32(g_mem,(i<12?DATA:DATA2)+(i%12)*4,p);legacy[i]=2;assert(club_team_move(i<12?7:8,i,CLUB_U20+(i%12)/3,13));}
+ for(unsigned i=0;i<24;i++){uint32_t p=person(i);wr32(g_mem,p,i);wr16(g_mem,p+0x18,13);wr32(g_mem,p+0x61,0x400000+i*80);wr32(g_mem,p+0x39,i<12?CLUB:AWAY);wr32(g_mem,(i<12?DATA:DATA2)+(i%12)*4,p);legacy[i]=1;assert(club_team_move(i<12?7:8,i,CLUB_U20+(i%12)/3,13));}
  for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
   unsigned id=(t-CLUB_U20)*3;uint32_t a[]={CLUB,0,person(id),t};
   assert(call(0x896a90,4,a)==1);uint32_t q[]={CLUB,0,t};assert(call(0x8968f0,3,q)==person(id));
@@ -163,7 +163,7 @@ int main(void)
  uint32_t ht[]={CLUB,0},at[]={AWAY,0};uint32_t hb=call(0x896660,2,ht),ab=call(0x896660,2,at);assert(hb && ab && hb!=ab);wr8(g_mem,hb+50,19);wr8(g_mem,ab+50,29);youth_context_end();
  assert(youth_tactics_get(7,CLUB_U20,0)->tactic[50]==19 && youth_tactics_get(8,CLUB_U20,0)->tactic[50]==29);
  categories=1;assert(!youth_context_begin(CLUB,0,CLUB_U18));assert(!club_team_move_guest(CLUB,person(0),CLUB_U18));categories=0;assert(!club_team_move_guest(CLUB,person(0),CLUB_U20));categories=4;assert(club_team_move_guest(CLUB,person(0),CLUB_U18));assert(removes>=2 && undo_drops>=2);assert(youth_record_id(youth_tactics_get(7,CLUB_U20,0)->record,2)==UINT32_MAX);
- uint32_t original_move[]={person(0),CLUB,0};assert(call(0x4cbd20,3,original_move)==1);assert(club_team_current(7,0,0,13)==CLUB_RESERVES);assert(club_team_move_guest(CLUB,person(0),CLUB_FIRST));assert(legacy[0]==2 && club_team_current(7,0,1,13)==CLUB_FIRST);
+ uint32_t original_move[]={person(0),CLUB,0};assert(call(0x4cbd20,3,original_move)==1);assert(club_team_current(7,0,0,13)==CLUB_RESERVES);assert(club_team_move_guest(CLUB,person(0),CLUB_FIRST));assert(legacy[0]==1 && club_team_current(7,0,1,13)==CLUB_FIRST);assert(club_team_move_guest(CLUB,person(0),CLUB_RESERVES));assert(legacy[0]==2&&club_team_current(7,0,0,13)==CLUB_RESERVES);assert(club_team_move_guest(CLUB,person(0),CLUB_U18));
  uint32_t n=youth_tactics_tail_size();uint8_t *saved=malloc(n);youth_tactics_tail_write(saved);uint32_t base;assert(youth_tactics_tail_split(saved,n,&base) && !base);youth_runtime_reset();youth_tactics_reset();assert(youth_tactics_tail_read(saved,n,base));assert(youth_tactics_get(8,CLUB_U20,0)->tactic[50]==29);saved[n-20]^=1;assert(!youth_tactics_tail_split(saved,n,&base));free(saved);
  /* A player already stored by an older version must disappear from both the
   * selected lineup and chooser until the actual twelfth birthday. */

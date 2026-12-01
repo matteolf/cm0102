@@ -1,0 +1,387 @@
+source_club,nation,parent_club,players
+1.FC Kaiserslautern U19,Germany,1.FC Kaiserslautern,3
+1.FC Köln U19,Germany,1.FC Köln,11
+1.FC Köln U23,Germany,1.FC Köln,15
+1.FC Nürnberg U19,Germany,1.FC Nürnberg,17
+1.FC Union Berlin U19,Germany,1.FC Union Berlin,6
+1.FSV Mainz 05 U19,Germany,FSV Mainz 05,17
+A.C. Milan Reserves,Italy,A.C. Milan,91
+A.S. Roma Reserves,Italy,A.S. Roma,101
+AC Milan Primavera,Italy,AC Milan,22
+AC Sparta Prag U21,Czech Republic,AC Sparta Prague,1
+AZ Alkmaar U21,Holland,AZ Alkmaar,105
+Académica de Coimbra OAF Sub-23,Portugal,Académica Coimbra,45
+Académico Viseu FC U23,Portugal,Académico Viseu FC,25
+Adana Demirspor U19,Turkey,Adana Demirspor,28
+Adelaide United U21,Australia,Adelaide United,1
+Ajax Amsterdam U21,Holland,Ajax Amsterdam,129
+Alanyaspor U19,Turkey,Alanyaspor,32
+AlbinoLeffe Primavera,Italy,AlbinoLeffe,4
+Albinoleffe Primavera,Italy,AlbinoLeffe,28
+Alessandria Primavera,Italy,Alessandria,17
+Almere City FC U21,Holland,Almere City FC,17
+Altinordu FK U19,Turkey,Altinordu FK,2
+América Futebol Clube (MG) U20,Brazil,América Futebol Clube (MG),5
+Ankaraspor U19,Turkey,Ankaraspor,14
+Antalyaspor U19,Turkey,Antalyaspor,45
+Arsenal FC U21,England,Arsenal,9
+Arsenal FC U23,England,Arsenal,4
+Arsenal Reserves,England,Arsenal,29
+Ascoli Picchio Primavera,Italy,Ascoli Picchio,8
+Ascoli Picchio Reserves,Italy,Ascoli Picchio,6
+Ascoli Primavera,Italy,Ascoli,59
+Aston Villa Reserves,England,Aston Villa,23
+Aston Villa U21,England,Aston Villa,20
+Aston Villa U23,England,Aston Villa,9
+Atalanta Primavera,Italy,Atalanta,93
+Atalanta Primavera Two,Italy,Atalanta,9
+Atalanta Reserves,Italy,Atalanta,88
+Atalanta U23,Italy,Atalanta,28
+Athletic Bilbao U19,Spain,Athletic Club de Bilbao,1
+Atlas Guadalajara U20,Mexico,Atlas Guadalajara,3
+Avellino Primavera,Italy,Avellino,13
+BSC Young Boys U21,Switzerland,BSC Young Boys,181
+Balestier Khalsa Reserves,Singapore,Balestier Khalsa,1
+Bari Primavera,Italy,Bari,68
+Bari Reserves,Italy,Bari,32
+Basaksehir FK U19,Turkey,Basaksehir FK,24
+Basel U21,Switzerland,FC Basel,2
+Bayer 04 Leverkusen U19,Germany,Bayer 04 Leverkusen,6
+Bayer 04 Leverkusen U21,Germany,Bayer 04 Leverkusen,21
+Belenenses SAD U23,Portugal,Belenenses SAD,12
+Benevento Primavera,Italy,Benevento,56
+Benevento Reserves,Italy,Benevento,6
+Benfica Reserva,Portugal,Clube Futebol Benfica,5
+Besiktas JK U19,Turkey,Besiktas JK,43
+Blackburn Rovers Reserves,England,Blackburn Rovers,28
+Blackburn Rovers U21,England,Blackburn Rovers,5
+Blackburn Rovers U23,England,Blackburn Rovers,3
+Bodrum FK U19,Turkey,Bodrum FK,13
+Bologna Primavera,Italy,Bologna,61
+Bologna Reserves,Italy,Bologna,59
+Boluspor U19,Turkey,Boluspor,17
+Borussia Dortmund U19,Germany,Borussia Dortmund,13
+Borussia M'gladbach U19,Germany,Borussia M'gladbach,16
+Botafogo FR U20,Brazil,Botafogo de Futebol e Regatas,6
+Botafogo Rio de Janeiro U20,Brazil,Botafogo de Futebol e Regatas,10
+Braga Reserva,Portugal,Sporting Clube de Braga,5
+Brescia Primavera,Italy,Brescia,49
+Brescia Reserves,Italy,Brescia,58
+Brighton & Hove Albion Reserves,England,Brighton and Hove Albion,9
+Brighton & Hove Albion U21,England,Brighton and Hove Albion,19
+Brighton & Hove Albion U23,England,Brighton and Hove Albion,6
+Brisbane Roar U21,Australia,Brisbane Roar,2
+Bröndby IF U19,Denmark,Bröndby IF,4
+Burnley FC U21,England,Burnley FC,2
+Burnley FC U23,England,Burnley FC,4
+Bursaspor U19,Turkey,Bursaspor,9
+CA Osasuna U19,Spain,Club Atlético Osasuna,5
+CD Aves U23,Portugal,Clube Desportivo das Aves,4
+CD Cova da Piedade U23,Portugal,CD Cova Piedade,5
+CD Feirense Sub-23,Portugal,CD Feirense,29
+CD Santa Clara U23,Portugal,CD Santa Clara,25
+CF Estrela Amadora U23,Portugal,CF Estrela Amadora,55
+CR Flamengo U20,Brazil,Clube de Regatas do Flamengo,4
+CS Marítimo U23,Portugal,Clube Sport Marítimo,41
+Cagliari Primavera,Italy,Cagliari,46
+Cagliari Reserves,Italy,Cagliari,34
+Carpi Primavera,Italy,Carpi,14
+Carpi Reserves,Italy,Carpi,1
+Catanzaro Primavera,Italy,Catanzaro,18
+Caykur Rizespor U19,Turkey,Caykur Rizespor,17
+Celta de Vigo U19,Spain,Real Club Celta de Vigo,1
+Cerezo Osaka Reserves,Japan,Cerezo Osaka,12
+Cerezo Osaka U-23,Japan,Cerezo Osaka,6
+Cesena Primavera,Italy,Cesena,37
+Chelsea FC U21,England,Chelsea,13
+Chelsea FC U23,England,Chelsea,5
+Chelsea Reserves,England,Chelsea,33
+Chievo Verona Reserves,Italy,Chievo Verona,19
+Cittadella Primavera,Italy,Cittadella,56
+Club Athletico Paranaense U20,Brazil,Clube Atlético Paranaense,4
+Club Atlético River Plate U20,Argentina,River Plate,4
+Club de Regatas Vasco da Gama U20,Brazil,Clube de Regatas Vasco da Gama,2
+Clube de Regatas do Flamengo U20,Brazil,Clube de Regatas do Flamengo,3
+Como Primavera,Italy,Como,56
+Coritiba Foot Ball Club U20,Brazil,Coritiba Football Club,11
+Cosenza Primavera,Italy,Cosenza,101
+Cremonese Primavera,Italy,Cremonese,71
+Crotone Primavera,Italy,Crotone,83
+Crotone Reserves,Italy,Crotone,5
+Cruzeiro EC U20,Brazil,Cruzeiro Esporte Clube,6
+Crystal Palace U21,England,Crystal Palace,10
+Crystal Palace U23,England,Crystal Palace,3
+Deportivo Alavés U19,Spain,C.D. Alavés,2
+Deportivo de La Coruña U19,Spain,Deportivo de La Coruña,2
+Derby County U21,England,Derby County,10
+Derby County U23,England,Derby County,15
+Dynamo Dresden U19,Germany,SG Dynamo Dresden,25
+Eintracht Frankfurt U19,Germany,Eintracht Frankfurt,2
+El Ahly Cairo U23,Egypt,El Ahly Cairo,1
+Empoli Primavera,Italy,Empoli,43
+Empoli Primavera Two,Italy,Empoli,9
+Empoli Reserves,Italy,Empoli,80
+Espanyol Barcelona U19,Spain,R.C.D. Espanyol,3
+Esporte Clube Bahia U20,Brazil,Esporte Clube Bahia,7
+Estoril Praia U23,Portugal,Estoril Praia,30
+Everton FC U21,England,Everton,6
+Everton FC U23,England,Everton,6
+Everton Reserves,England,Everton,22
+Eyüpspor U19,Turkey,Eyüpspor,33
+FC Basel 1893 U21,Switzerland,FC Basel 1893,151
+FC Bayern Munich U19,Germany,FC Bayern München,15
+FC Copenhagen U19,Denmark,FC Copenhagen,4
+FC Famalicão U23,Portugal,FC Famalicão,46
+FC Felgueiras Sub-23,Portugal,Futebol Clube Felgueiras,6
+FC Flora Tallinn U19,Estonia,FC Flora Tallinn,37
+FC Flora Tallinn U21,Estonia,FC Flora Tallinn,82
+FC Lugano U21,Switzerland,FC Lugano,20
+FC Luzern U21,Switzerland,FC Luzern,118
+FC Midtjylland U19,Denmark,FC Midtjylland,3
+FC Nomme United U21,Estonia,FC Nomme United,11
+FC Nordsjaelland U19,Denmark,FC Nordsjaelland,2
+FC Penafiel Sub-23,Portugal,FC Penafiel,12
+FC Porto U19,Portugal,Futebol Clube do Porto,18
+FC Schalke 04 U19,Germany,FC Schalke 04,19
+FC Sion U21,Switzerland,FC Sion,75
+FC St. Gallen 1879 U21,Switzerland,FC St. Gallen 1879,94
+FC St. Pauli U19,Germany,FC St. Pauli,15
+FC Tokyo Reserves,Japan,FC Tokyo,13
+FC Tokyo U-23,Japan,FC Tokyo,8
+FC Utrecht U21,Holland,FC Utrecht,80
+FC Vizela U23,Portugal,FC Vizela,41
+FC Volendam U21,Holland,FC Volendam,42
+FC Winterthur U21,Switzerland,FC Winterthur,58
+FC Zürich U21,Switzerland,FC Zürich,103
+FCI Levadia U21,Estonia,FCI Levadia,65
+Fatih Karagümrük U19,Turkey,Fatih Karagümrük,39
+Fenerbahce SK U19,Turkey,Fenerbahçe SK,15
+Fenerbahce U19,Turkey,Fenerbahçe SK,12
+Feralpisalò Primavera,Italy,FeralpiSalò,25
+Feyenoord U21,Holland,Feyenoord,20
+Fiorentina Primavera,Italy,Fiorentina,69
+Fiorentina Primavera Two,Italy,Fiorentina,12
+Fiorentina Reserves,Italy,Fiorentina,79
+Flora Tallin U21,Estonia,FC Flora Tallinn,8
+Fluminense Football Club U20,Brazil,Fluminense Football Club,6
+Foggia Primavera,Italy,Foggia,12
+Fortuna Düsseldorf U19,Germany,Fortuna Düsseldorf,16
+Fresno U-23,United States,Fresno FC,3
+Frosinone Primavera,Italy,Frosinone,76
+Fulham FC U21,England,Fulham FC,3
+Fulham FC U23,England,Fulham FC,13
+Fulham Reserves,England,Fulham,25
+GD Chaves U19,Portugal,GD Chaves,2
+GD Estoril Praia U23,Portugal,GD Estoril Praia,4
+GNK Dinamo Zagreb U19,Croatia,GNK Dinamo Zagreb,10
+Galatasaray SK U19,Turkey,Galatasaray SK,16
+Galatasaray U19,Turkey,Galatasaray SK,18
+Gamba Osaka Reserves,Japan,Gamba Osaka,6
+Gamba Osaka U-23,Japan,Gamba Osaka,12
+Gaziantep FK U19,Turkey,Gaziantep FK,37
+Genoa Primavera,Italy,Genoa,82
+Genoa Primavera Two,Italy,Genoa,11
+Genoa Reserves,Italy,Genoa,88
+Gil Vicente U23,Portugal,Gil Vicente FC,37
+Giresunspor U19,Turkey,Giresunspor,4
+Grasshopper Club Zürich U21,Switzerland,Grasshopper Club Zürich,72
+Göztepe U19,Turkey,Göztepe,34
+HNK Hajduk Split u19,Croatia,HNK Hajduk Split,2
+HNK Rijeka U19,Croatia,HNK Rijeka,2
+Hamburger SV U19,Germany,Hamburger SV,16
+Hannover 96 U19,Germany,Hannover 96,12
+Hatayspor U19,Turkey,Hatayspor,17
+Hellas Verona Primavera,Italy,Hellas Verona,72
+Hellas Verona Reserves,Italy,Hellas Verona,48
+Hertha BSC Berlin U19,Germany,Hertha BSC Berlin,20
+Home United Reserves,Singapore,Home United,3
+Imolese Primavera,Italy,Imolese,7
+Inter Milan Primavera,Italy,Internazionale,81
+Inter Milan Primavera Two,Italy,Internazionale,26
+Inter U23,Italy,Internazionale,13
+Internazionale Reserves,Italy,Internazionale,111
+Ipswich Town U21,England,Ipswich Town,14
+Istanbul Basaksehir FK U19,Turkey,Istanbul Basaksehir FK,28
+Istanbulspor U19,Turkey,Istanbulspor,3
+Jalgpallikool Tammeka U21,Estonia,Jalgpallikool Tammeka,62
+Jeonbuk Hyundai Motors Reserves,South Korea,Jeonbuk Hyundai Motors,5
+Juventus Primavera,Italy,Juventus,58
+Juventus Reserves,Italy,Juventus,106
+Juventus U23,Italy,Juventus,2
+KAS Eupen U23,Belgium,KAS Eupen,29
+KV Mechelen U23,Belgium,KV Mechelen,52
+KVC Westerlo U21,Belgium,KVC Westerlo,8
+Kalev Tallinn U21,Estonia,Kalev Tallinn,35
+Kalju FC U21,Estonia,Kalju FC,15
+Kasimpasa U19,Turkey,Kasimpasa,40
+Kayserispor U19,Turkey,Kayserispor,26
+Konyaspor U19,Turkey,Konyaspor,48
+Lazio Primavera,Italy,Lazio,66
+Lazio Reserves,Italy,Lazio,48
+Lecce Primavera,Italy,Lecce,74
+Lecco Primavera,Italy,Lecco,7
+Leeds United U21,England,Leeds United,12
+Leeds United U23,England,Leeds United,3
+Leicester City Reserves,England,Leicester City,14
+Leicester City U21,England,Leicester City,5
+Leicester City U23,England,Leicester City,15
+Leixões SC Sub-23,Portugal,Leixões SC,35
+Leixões SC U23,Portugal,Leixões SC,50
+Levadia Tallin U21,Estonia,FC Levadia Tallinn,9
+Liverpool FC U21,England,Liverpool,15
+Liverpool FC U23,England,Liverpool,4
+Liverpool Reserves,England,Liverpool,30
+Livorno Primavera,Italy,Livorno,14
+MKE Ankaragücü U19,Turkey,MKE Ankaragücü,29
+Manchester City Reserves,England,Manchester City,27
+Manchester City U21,England,Manchester City,9
+Manchester City U23,England,Manchester City,6
+Manchester United Reserves,England,Manchester United,30
+Manchester United U21,England,Manchester United,23
+Manchester United U23,England,Manchester United,7
+Mantova Primavera,Italy,Mantova,29
+Melbourne Victory U21,Australia,Melbourne Victory,11
+Middlesbrough FC U21,England,Middlesbrough,8
+Middlesbrough FC U23,England,Middlesbrough,12
+Milan Primavera,Italy,AC Milan,60
+Modena Primavera,Italy,Modena,21
+Monopoli Primavera,Italy,Monopoli,46
+Monza Primavera,Italy,Monza,65
+Moreirense FC Sub-23,Portugal,Moreirense FC,4
+NK Osijek U19,Croatia,NK Osijek,10
+Napoli Primavera,Italy,Napoli,74
+Napoli Reserves,Italy,Napoli,81
+Newcastle United Reserves,England,Newcastle United,19
+Newcastle United U21,England,Newcastle United,10
+Newcastle United U23,England,Newcastle United,15
+Nomme Kalju FC U21,Estonia,Nomme Kalju FC,30
+Norwich City (R),England,Norwich City,10
+Norwich City Reserves,England,Norwich City,1
+Norwich City U23,England,Norwich City,11
+Nottingham Forest U21,England,Nottingham Forest,13
+Novara Reserves,Italy,Novara,1
+Olympiacos Piraeus U19,Greece,Olympiacos Piraeus,3
+Olympiacos Pireaus U19,Greece,Olympiacos Piraeus,1
+Oud-Heverlee Leuven U23,Belgium,Oud-Heverlee Leuven,53
+PAOK Thessaloniki U19,Greece,PAOK Thessaloniki,1
+PSV Eindhoven U21,Holland,PSV Eindhoven,117
+Padova Primavera,Italy,Padova,77
+Paide Linnameeskond U21,Estonia,Paide Linnameeskond,33
+Palermo Primavera,Italy,Palermo FC,72
+Palermo Reserves,Italy,Palermo FC,49
+Panathinaikos Athens U19,Greece,Panathinaikos Athens,4
+Panathinaikos U19,Greece,Panathinaikos,6
+Parma Primavera,Italy,Parma,69
+Parma Primavera Two,Italy,Parma,29
+Parma Reserves,Italy,Parma,15
+Perugia Primavera,Italy,Perugia,34
+Pescara Primavera,Italy,Pescara,88
+Pescara Reserves,Italy,Pescara,8
+Pisa Primavera,Italy,Pisa,54
+Pordenone Primavera,Italy,Pordenone,47
+Portimonense SAD U23,Portugal,Portimonense SAD,45
+Portimonense SC U23,Portugal,Portimonense SC,7
+Porto Reserva,Portugal,Futebol Clube do Porto,7
+Pro Vercelli Primavera,Italy,Pro Vercelli,27
+Pro Vercelli Reserves,Italy,Pro Vercelli,23
+RB Bragantino U20,Brazil,Red Bull Bragantino,1
+RFC Seraing U21,Belgium,RFC Seraing,7
+RFC Seraing U23,Belgium,RFC Seraing,8
+RSC Anderlecht Reserve,Belgium,RSC Anderlecht,5
+Reading FC U23,England,Reading FC,12
+Real Valladolid U19,Spain,Real Valladolid,9
+Red Star Belgrade U19,Serbia,Red Star Belgrade,5
+Reggiana Primavera,Italy,Reggiana,87
+Reggina Primavera,Italy,Reggina,15
+Renate Primavera,Italy,Renate,38
+Rio Ave FC U23,Portugal,Rio Ave FC,71
+Royale Union Saint Gilloise U23,Belgium,Royale Union Saint Gilloise,3
+SC Braga U23,Portugal,Sporting Clube de Braga,78
+SC Farense U23,Portugal,SC Farense,39
+SC Freiburg U19,Germany,SC Freiburg,9
+SC Paderborn 07 Reserves,Germany,SC Paderborn 07,4
+SCU Torreense Sub-23,Portugal,SC União Torreense,27
+SE Palmeiras São Paulo U20,Brazil,Sociedade Esportiva Palmeiras,6
+SL Benfica U23,Portugal,Clube Futebol Benfica,68
+SPAL Primavera,Italy,SPAL,38
+SS Juve Stabia Primavera,Italy,SS Juve Stabia,4
+SV Werder Bremen U19,Germany,SV Werder Bremen,17
+Salernitana Primavera,Italy,Salernitana,90
+Sampdoria Primavera,Italy,Sampdoria,88
+Sampdoria Reserves,Italy,Sampdoria,67
+Samsunspor U19,Turkey,Samsunspor,28
+Santos FC U20,Brazil,Santos Futebol Clube,6
+Sassuolo Primavera,Italy,Sassuolo,84
+Sassuolo Primavera Two,Italy,Sassuolo,27
+Sassuolo Reserves,Italy,Sassuolo,5
+Servette FC U21,Switzerland,Servette FC,70
+Shamrock Rovers U19,Republic of Ireland,Shamrock Rovers,11
+Sivasspor U19,Turkey,Sivasspor,25
+Slovan Bratislava U21,Slovakia,Slovan Bratislava,5
+Southampton FC U23,England,Southampton,10
+Southampton Reserves,England,Southampton,24
+Sparta Rotterdam U21,Holland,Sparta Rotterdam,68
+Spezia Primavera,Italy,Spezia,86
+Spezia Reserves,Italy,Spezia,55
+Sport Club Corinthians Paulista U20,Brazil,Sport Club Corinthians Paulista,14
+Sport Lisboa e Benfica U23,Portugal,Sport Lisboa e Benfica,12
+Sporting CP U19,Portugal,Sporting Clube de Portugal,5
+Sporting CP U23,Portugal,Sporting Clube de Portugal,89
+Sporting Clube de Braga U23,Portugal,Sporting Clube de Braga,8
+Sporting Clube de Portugal U23,Portugal,Sporting Clube de Portugal,33
+Stoke City Reserves,England,Stoke City,14
+Stoke City U21,England,Stoke City,10
+Stoke City U23,England,Stoke City,7
+Sunderland AFC U21,England,Sunderland,7
+Sunderland AFC U23,England,Sunderland,10
+Sunderland Reserves,England,Sunderland,23
+Swansea City Reserves,England,Swansea City,8
+Swansea City U23,England,Swansea City,10
+Sydney FC U21,Australia,Sydney FC,3
+Südtirol Primavera,Italy,Südtirol,53
+TSG 1899 Hoffenheim U19,Germany,TSG 1899 Hoffenheim,8
+Tallinna FC Flora U21,Estonia,FC Flora Tallinn,1
+Tallinna FC Levadia U21,Estonia,FC Levadia Tallinn,2
+Ternana Primavera,Italy,Ternana,56
+Ternana Reserves,Italy,Ternana,4
+Torino Primavera,Italy,Torino,91
+Torino Primavera Two,Italy,Torino,3
+Torino Reserves,Italy,Torino,67
+Tottenham Hotspur Reserves,England,Tottenham Hotspur,1
+Tottenham Hotspur U21,England,Tottenham Hotspur,14
+Tottenham Hotspur U23,England,Tottenham Hotspur,8
+Trabzonspor U19,Turkey,Trabzonspor,33
+Trapani Primavera,Italy,Trapani,4
+Trapani Reserves,Italy,Trapani,9
+UD Leiria Under 23,Portugal,UD Leiria,15
+Udinese Primavera,Italy,Udinese,104
+Udinese Reserves,Italy,Udinese,54
+Ulsan HD FC Reserves,South Korea,Ulsan HD FC,12
+Union Brescia Primavera,Italy,Union Brescia,8
+Union Saint-Gilloise U23,Belgium,Union Saint-Gilloise,27
+University College Dublin U20,Republic of Ireland,University College Dublin,1
+Valencia CF U19,Spain,Valencia C.F.,1
+Venezia Primavera,Italy,Venezia,95
+Venezia Reserves,Italy,Venezia,4
+VfB Stuttgart U19,Germany,VfB Stuttgart,13
+VfL Bochum U19,Germany,VfL Bochum,3
+VfL Wolfsburg U19,Germany,VfL Wolfsburg,18
+Vicenza Primavera,Italy,Vicenza,43
+Virtus Entella Primavera,Italy,Virtus Entella,44
+Viterbese Primavera,Italy,Viterbese,6
+Vitesse Arnhem U21,Holland,Vitesse Arnhem,15
+Vitória Guimarães SC U23,Portugal,Vitória Guimarães SC,5
+Vitória de Guimarães SC U23,Portugal,Vitória Guimarães SC,8
+Vitória de Setúbal FC U23,Portugal,Vitória Setúbal FC,10
+Warriors Reserves,Singapore,Warriors,2
+Watford FC U23,England,Watford FC,1
+West Bromwich Albion U21,England,West Bromwich Albion,8
+West Bromwich Albion U23,England,West Bromwich Albion,4
+West Ham United Reserves,England,West Ham United,24
+West Ham United U21,England,West Ham United,11
+West Ham United U23,England,West Ham United,19
+Wolverhampton Wanderers U21,England,Wolverhampton Wanderers,4
+Wolverhampton Wanderers U23,England,Wolverhampton Wanderers,14
+Woodlands Wellington Reserves,Singapore,Woodlands Wellington,1
+Yeni Malatyaspor U19,Turkey,Yeni Malatyaspor,27
+Ümraniyespor U19,Turkey,Ümraniyespor,8

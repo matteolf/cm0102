@@ -48,7 +48,15 @@ void historical_attributes_prepare(uint8_t out[70],const uint8_t database[70],co
     /* Position zeros mean 'does not play there', not an unknown skill. */
     for(unsigned off=0x1b;off<=0x44;off++){
         int value=(int8_t)database[off];
-        if(value<1 || value>20){value=resolved[off];if(value<1 || value>20)value=1;}
+        if(value<1 || value>20){
+            value=resolved[off];
+            if(value<1 || value>20){
+                /* A missing absolute skill is not a literal zero. Relative
+                 * neutral (raw 0) displays at CA/10 in the native getter. */
+                value=historical_attribute_relative(off)?ca/10:1;
+                if(value<1)value=1;if(value>20)value=20;
+            }
+        }
         if(historical_attribute_relative(off)){
             int relative=value*10-ca;
             if(relative>200)relative=200;

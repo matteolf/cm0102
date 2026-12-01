@@ -17,5 +17,9 @@ int main(void){
  assert(historical_best_u16(raw+5)==190&&raw[0x1e]>10);
  assert(historical_ability_at_age(80,200,12)<historical_ability_at_age(80,200,20));
  assert(historical_ability_at_age(195,200,24)==195);
+ memset(raw,0,sizeof raw);memset(resolved,0,sizeof resolved);
+ for(int ca=40;ca<=180;ca+=140){historical_attributes_prepare(out,raw,resolved,ca);
+  assert((ca+2*(int8_t)out[0x1e])/10==ca/10);assert(out[0x13]==0);
+ }
  puts("PASS native sides retained when missing, explicit lateral and multiple roles retained");
 }
