@@ -6,7 +6,7 @@
 
 [Aggiornamento Gold 3.0: riserve e catalogo Under](Gold-Update-3.0.0-Reserves-Under-x64-Setup.exe). Correzione permanente del catalogo e attributi mancanti basati sulla CA. [Istruzioni e limiti](Gold-3.0-Squad-Catalog.md).
 
-[Gold Edition 3.0 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-subteams-offline.zip).
+[Gold Edition 3.0 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-subteams-offline-r2.zip).
 Estrai tutto lo ZIP e avvia Setup.exe. Il pacchetto include il gioco e gli aggiornamenti successivi alla 2.6.
 [Note di versione](../docs/release/gold-3.0.md)
 
