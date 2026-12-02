@@ -11,7 +11,11 @@ def build():
  for p in data['players']:
   r=bytearray(432);r[32:32+len(p['first'].encode('cp1252'))]=p['first'].encode('cp1252');r[84:84+len(p['last'].encode('cp1252'))]=p['last'].encode('cp1252')
   for off,s in [(196,'F.C. Barcelona'),(248,'Spain'),(300,'Spain')]:r[off:off+len(s)]=s.encode()
-  born=dt.date.fromisoformat(p.get('birth_date') or '2013-12-31');day=(born-dt.date(born.year,1,1)).days
+  if p.get('birth_date'):born=dt.date.fromisoformat(p['birth_date'])
+  else:
+   seed=hashlib.sha256(('provisional-birthday-v1|'+p['first']+'|'+p['last']).encode()).digest()
+   born=dt.date(p['birth_year'],1,1)+dt.timedelta(days=int.from_bytes(seed[:4],'little')%365)
+  day=(born-dt.date(born.year,1,1)).days
   struct.pack_into('<HHI',r,188,born.year,day,int(not p.get('birth_date')))
   r[:32]=hashlib.sha256(b'historical-player-v1\0'+(norm(p['first'])+'|'+norm(p['last'])).encode()).digest()
   a=bytearray(70);sc=p.get('scout');ca=round(sc['overall']*200/99) if sc else 50;pa=round(sc['potential']*200/99) if sc else -1

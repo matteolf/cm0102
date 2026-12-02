@@ -1,55 +1,55 @@
 {
-  "bundle": "09909d1412d2bc8a",
+  "bundle": "e2acf5cacf1bf55b",
   "entries": [
     {
-      "name": "Guillem Balcells García",
-      "ca": 105,
-      "pa": 174,
-      "birth_estimated": false,
-      "identity": "7e6e497dfeae79cf39b0a55d2183a7a579639f38dfa41e5c3d121f4eab3f21c1"
-    },
-    {
-      "name": "Aran Aparicio Vázquez",
-      "ca": 105,
-      "pa": 174,
-      "birth_estimated": true,
-      "identity": "814385b8892bb1bf63f24839266813f28e26747927b8574fd2f7011e4335d3ec"
-    },
-    {
-      "name": "Pep Farrés García",
-      "ca": 101,
-      "pa": 166,
-      "birth_estimated": false,
-      "identity": "760ec967ed3d1441126132610b58645f4c7e31633fd7a41e7affe56fd94332ad"
+      "name": "Julen Gallardo Camero",
+      "birth": "2013-01-30",
+      "estimated": false,
+      "ca": 50,
+      "pa": -1
     },
     {
       "name": "Mouhamadou Mounirou Kande",
+      "birth": "2013-11-06",
+      "estimated": true,
       "ca": 109,
-      "pa": 172,
-      "birth_estimated": true,
-      "identity": "1ff5b5f7cd49bf68a7a884573ac3a1173cb7dd69050e3024b374816f8c18a323"
-    },
-    {
-      "name": "Mario Franco de la Fuente",
-      "ca": 105,
-      "pa": 172,
-      "birth_estimated": false,
-      "identity": "7d2447eb08c55fdb6f571cd8d987f5161e952a0e8f4ef18a0de3d524565f5378"
+      "pa": 172
     },
     {
       "name": "Jan Moré Bladé",
+      "birth": "2013-03-20",
+      "estimated": false,
       "ca": 50,
-      "pa": -1,
-      "birth_estimated": false,
-      "identity": "53e21598927b4225b55b2cb633969bfae26a118cbae8a4d61b17a6760a611202"
+      "pa": -1
     },
     {
-      "name": "Julen Gallardo Camero",
-      "ca": 50,
-      "pa": -1,
-      "birth_estimated": false,
-      "identity": "0f7413b6934ccb9387d65b8273b944dc33eab0abd41fc0fb05f50f12f74abacd"
+      "name": "Pep Farrés García",
+      "birth": "2013-04-03",
+      "estimated": false,
+      "ca": 101,
+      "pa": 166
+    },
+    {
+      "name": "Mario Franco de la Fuente",
+      "birth": "2013-04-02",
+      "estimated": false,
+      "ca": 105,
+      "pa": 172
+    },
+    {
+      "name": "Guillem Balcells García",
+      "birth": "2013-02-01",
+      "estimated": false,
+      "ca": 105,
+      "pa": 174
+    },
+    {
+      "name": "Aran Aparicio Vázquez",
+      "birth": "2013-06-21",
+      "estimated": true,
+      "ca": 105,
+      "pa": 174
     }
   ],
-  "second_install_report": "Catalogo installer gia aggiornato; correzioni locali conservate."
+  "installation": "recomp: pacchetto consolidato: 7 persone; storico 0 -> 0 errori/correzioni\nrecomp: player import: calcolo CRC catalogo (7 persone, 0 record fonte)\nrecomp: player import: scrittura catalogo: 0 / 0.0 MiB; work/scouting-validation/catalog-000661acdf0fa2bd.dat\nrecomp: player import: scrittura catalogo: 0.0 / 0.0 MiB (100%)\nrecomp: player import: sincronizzazione catalogo su disco\nrecomp: player import: catalogo scritto e sincronizzato\nrecomp: player import: scrittura pacchetto giocatori\nDatabase aggiornato: 7 giocatori disponibili, 7 identita aggiunte, 0 club corretti, 0 profili rivalutati, 0 duplicati consolidati. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.\nCatalogo installer gia aggiornato; correzioni locali conservate."
 }

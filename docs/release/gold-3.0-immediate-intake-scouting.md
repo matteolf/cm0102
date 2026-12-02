@@ -21,8 +21,9 @@ gioco. Moré e Gallardo non hanno una scheda numerica sufficiente: CA di base 50
 PA variabile -1 e qualità non documentate a zero per inizializzazione nativa.
 Nessun carattere, propensione agli infortuni o data di ritiro inventati.
 
-Le date di Aparicio e Kande hanno solo l'anno confermato: 31 dicembre 2013 è un
-segnaposto conservativo marcato esplicitamente come stimato. Gli altri cinque
+Le date di Aparicio e Kande hanno solo l'anno confermato: il 2013 resta
+confermato e un giorno pseudocasuale riproducibile, autorizzato dall’utente, è
+marcato esplicitamente come stimato. Gli altri cinque
 compleanni provengono dalla rosa pubblicata dall'organizzatore del torneo 2025.
 La nazione è quella indicata dalle schede di scouting, non dedotta dal cognome.
 
