@@ -1,5 +1,7 @@
 # Download Gold Edition
 
+[Aggiornamento società solo giovanili](Gold-Update-3.0.0-Youth-Only-Clubs-x64-Setup.exe): Ponte 2000, categorie U6–Juniores, intake annuale del 16 giugno, PA casuale e contratti annuali. Include le correzioni precedenti. [Funzioni verificate e limiti](../docs/release/2026-12-02-youth-only-update.md).
+
 [Ultimo aggiornamento: intake iniziale prioritario e promesse Barcellona](Gold-Update-3.0.0-Immediate-Intake-Scouting-x64-Setup.exe). Include le precedenti correzioni, sette profili e le fonti delle stime in `packaging/scouting/barcelona-u14-2026.json`.
 
 [Aggiornamento intake: Camarda e collegamenti AC Milan/Milan](Gold-Update-3.0.0-Intake-Clubs-x64-Setup.exe). Include le precedenti correzioni; risolve i nomi equivalenti dei club anche all’avvio nel 2022. [Verifica](../docs/research/2026-12-02-camarda-intake.md).
