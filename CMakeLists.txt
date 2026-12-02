@@ -529,6 +529,11 @@ if(NOT WIN32)
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_executable(camarda_2022_test tests/intake/test_camarda_2022.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
+    target_include_directories(camarda_2022_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME camarda_2022_club_alias COMMAND camarda_2022_test)
     add_executable(import_variants_test tests/import/test_variants.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     add_executable(add_only_bundle_test tests/import/test_add_only_bundle.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(add_only_bundle_test PRIVATE src/recomp_rt src/recomp_rt/win)

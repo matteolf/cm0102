@@ -110,6 +110,5 @@ static uint32_t historical_career_club(const uint8_t *r)
  uint32_t choice=career_at(key,when);
  if(!choice&&r[136]){alias_key(key,(char *)r+136,get16(r+188),get16(r+190),(char *)r+300);choice=career_at(key,when);}
  if(!choice||choice==UINT32_MAX||choice>career_label_count)return choice==UINT32_MAX?UINT32_MAX:0;
- pair_key(key,career_labels[choice-1],career_labels[choice-1]+52);
- uint32_t club=map_get(&clubs,key);return club?club:UINT32_MAX;
+ uint32_t club=club_lookup(career_labels[choice-1],career_labels[choice-1]+52);return club?club:UINT32_MAX;
 }

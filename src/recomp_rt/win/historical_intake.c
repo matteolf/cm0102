@@ -101,6 +101,22 @@ static int map_put(Map *m,const char *key,uint32_t value)
  size_t n=strlen(key)+1;m->rows[i].key=malloc(n);if(!m->rows[i].key)return 0;memcpy(m->rows[i].key,key,n);m->rows[i].value=value;return 1;
 }
 static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_t i=hash(key)&m->mask;while(m->rows[i].key){if(!strcmp(m->rows[i].key,key))return m->rows[i].value;i=(i+1)&m->mask;}return 0;}
+/* Keep exact names first; a canonical alias must be unique within its nation. */
+static void club_key(char out[416],const char *name,const char *nation)
+{
+ char canonical[52],label[80];gold_club_parent_key(name,canonical);
+ snprintf(label,sizeof label,"club:%s",canonical);pair_key(out,label,nation);
+}
+static int club_index(const char *name,const char *nation,uint32_t club)
+{
+ char key[416];pair_key(key,name,nation);if(!map_put(&clubs,key,club))return 0;
+ club_key(key,name,nation);return map_put(&clubs,key,club);
+}
+static uint32_t club_lookup(const char *name,const char *nation)
+{
+ char key[416];pair_key(key,name,nation);uint32_t c=map_get(&clubs,key);if(c)return c;
+ club_key(key,name,nation);return map_get(&clubs,key);
+}
 /* Match spelling/split variants through full/common names, but only with the
  * same complete birthday and nationality. Ambiguous aliases never pick an ID. */
 static void alias_key(char out[416],const char *name,unsigned born,unsigned day,const char *nation)
@@ -349,8 +365,8 @@ static int translated_aliases(uint32_t club,uint32_t nc,uint32_t natclubs,uint32
   if((!mapping&&c!=nc)||old>=c||np<nation||(np-nation)%290||(np-nation)/290>=nations_count)continue;
   const char *name=(char*)data+32+old*79u,*nation_name=(char*)data+na+(np-nation)/290*109u;
   if(!memchr(name,0,51)||!memchr(nation_name,0,51))continue;
-  pair_key(key,name,nation_name);ok=map_put(&clubs,key,at);
-  if(ok&&memchr(name+52,0,26)&&name[52]){pair_key(key,name+52,nation_name);ok=map_put(&clubs,key,at);}
+  ok=club_index(name,nation_name,at);
+  if(ok&&memchr(name+52,0,26)&&name[52]){ok=club_index(name+52,nation_name,at);}
  }
  free(data);return ok;
 }
@@ -369,7 +385,7 @@ static int build_maps(void)
 {
  uint32_t staff=rd32(g_mem,STAFF),ns=rd32(g_mem,STAFF_N),nc=rd32(g_mem,0xae235cu),nn=rd32(g_mem,0xae2350u);
  if(!staff||ns<16||ns>2000000u||nc>100000u||nn>2048u)return 0;
- if(!map_init(&present,(size_t)ns+count)||!map_init(&aliases,3u*((size_t)ns+count))||!map_init(&clubs,nc*2u)||!map_init(&nations,(size_t)nn+16u))return 0;
+ if(!map_init(&present,(size_t)ns+count)||!map_init(&aliases,3u*((size_t)ns+count))||!map_init(&clubs,nc*8u)||!map_init(&nations,(size_t)nn+16u))return 0;
  static const uint32_t bases[]={0xae23f0u,0xae23f4u,0xae23f8u},counts[]={0xae2398u,0xae239cu,0xae23a0u};
  for(int k=0;k<3;k++){
   uint32_t n=rd32(g_mem,counts[k]),base=rd32(g_mem,bases[k]);if(n>1000000u||(!base&&n)||!map_init(names+k,n))return 0;
@@ -390,8 +406,8 @@ static int build_maps(void)
  uint32_t club=rd32(g_mem,0xae23b4u),natclubs=rd32(g_mem,0xae2360u);if(!club||natclubs>nc)return 0;
  for(uint32_t i=0;i<nc-natclubs;i++){
   uint32_t c=club+i*581,n=rd32(g_mem,c+83);if(n<nat||!nn||(n-nat)%290||(n-nat)/290>=nn||!string_at(n+4)||!string_at(c+4))continue;
-  pair_key(key,win_str(c+4),win_str(n+4));if(!map_put(&clubs,key,c))return 0;
-  if(string_at(c+56)&&*win_str(c+56)){pair_key(key,win_str(c+56),win_str(n+4));if(!map_put(&clubs,key,c))return 0;}
+  if(!club_index(win_str(c+4),win_str(n+4),c))return 0;
+  if(string_at(c+56)&&*win_str(c+56)){if(!club_index(win_str(c+56),win_str(n+4),c))return 0;}
  }
  return english_aliases(club,nc,natclubs,nat,nn)&&intake_ledger_reserve(count)&&club_teams_reserve(count);
 }
@@ -399,12 +415,12 @@ static uint32_t initial_club(const uint8_t *r)
 {
  uint32_t dated=historical_career_club(r);if(dated)return dated;
  if(free_agent(r))return 0;
- char key[416];pair_key(key,(char*)r+196,(char*)r+248);uint32_t c=map_get(&clubs,key);if(c)return c;
+ char key[416];uint32_t c=club_lookup((char*)r+196,(char*)r+248);if(c)return c;
  const char *legend_alias=gold_legend_club_alias(r);
  if(legend_alias){pair_key(key,legend_alias,(char*)r+248);c=map_get(&clubs,key);if(c)return c;}
  normalize(key,(char*)r+248);uint32_t nation=map_get(&nations,key);
  if(nation&&nation!=UINT32_MAX&&string_at(nation+4)){
-  pair_key(key,(char*)r+196,win_str(nation+4));c=map_get(&clubs,key);if(c)return c;
+  c=club_lookup((char*)r+196,win_str(nation+4));if(c)return c;
   if(legend_alias){pair_key(key,legend_alias,win_str(nation+4));c=map_get(&clubs,key);if(c)return c;}
   if(gold_messi_record(r)){
    pair_key(key,"F.C. Barcellona",win_str(nation+4));c=map_get(&clubs,key);if(c)return c;
