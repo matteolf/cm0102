@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-02",
+  "implementation_status": "Research and user-confirmed timelines saved remotely after the build environment became unavailable. These facts and the Camarda diagnosis are not yet shipped in a new updater.",
+  "research_policy": "Before adding real clubs, verify nation, town, colours, grounds, founding year and status. Unknown data must not be inherited as factual identity from a template club.",
+  "native_limits": [
+    "The native CM0102 club record has no documented founding-year field. Keep 1963 as sourced metadata rather than writing to an unrelated offset.",
+    "Native club status +0x64: 1 Professional, 2 Semi-Professional, 3 Amateur. Gold youth-only classification must also be shown in the information screen."
+  ],
+  "clubs": [
+    {
+      "name": "Chiesina Uzzanese",
+      "nation": "Italy",
+      "city": "Chiesina Uzzanese",
+      "province": "PT",
+      "founded_year": 1963,
+      "organization": "amateur",
+      "home_colours": [
+        "Maroon"
+      ],
+      "away_colours": [
+        "White"
+      ],
+      "stadium": "Bramalegno",
+      "capacity": null,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/",
+        "https://toscana.lnd.it/wp-content/uploads/2025/10/CUPT-n.12-del-01-10-2025.pdf#page=40"
+      ],
+      "officials": [
+        {
+          "name": "Pier Luigi Carmignani",
+          "role": "president",
+          "start_year": 1995,
+          "end_date": null,
+          "timeline_source": "User confirmation 2026-12-02"
+        },
+        {
+          "name": "Angelo Anzevino",
+          "role": "secretary",
+          "start_year": 2002,
+          "end_date": null,
+          "timeline_source": "User confirmation 2026-12-02; spelling from FIGC"
+        }
+      ]
+    },
+    {
+      "name": "Ponte 2000",
+      "nation": "Italy",
+      "city": "Ponte Buggianese",
+      "province": "PT",
+      "founded_year": null,
+      "organization": "youth_only",
+      "home_colours": [
+        "White",
+        "Red"
+      ],
+      "away_colours": [
+        "Blue"
+      ],
+      "stadium": "Stadio Pertini",
+      "secondary_stadium": "Stadio Banditori",
+      "capacity": null,
+      "sources": [
+        "https://toscana.lnd.it/wp-content/uploads/2025/10/CUPT-n.12-del-01-10-2025.pdf#page=46",
+        "https://comune.ponte-buggianese.pt.it/vivere-il-comune/luoghi/complesso-sportivo-sandro-pertini/"
+      ],
+      "officials": [
+        {
+          "name": "Luca Lenzi",
+          "role": "president",
+          "start_year": 2005,
+          "end_date": "2026-06-30",
+          "timeline_source": "User confirmation 2026-12-02; successor unknown"
+        },
+        {
+          "name": "Davide Orsi",
+          "role": "secretary",
+          "start_year": 2014,
+          "end_season": "2025/26",
+          "retired_from_season": "2026/27",
+          "timeline_source": "User confirmation 2026-12-02"
+        },
+        {
+          "name": "Gianfranco Moschini",
+          "role": "secretary; fixtures/grounds contact",
+          "start_year": 2009,
+          "end_season": "2025/26",
+          "retired_from_season": "2026/27",
+          "timeline_source": "User confirmation 2026-12-02"
+        }
+      ]
+    }
+  ],
+  "camarda": {
+    "identity": "Francesco Camarda; 2008-03-10; Italy",
+    "diagnosed_cause": "The distributed careers.tsv.zip has his AC Milan interval starting 2023-07-01. career_at returns UINT32_MAX for a known identity outside its intervals, which causes initial_club to defer him on 2022-01-01. The earlier synthetic alias test did not include this real timeline.",
+    "confirmed_academy_season": "2015/16",
+    "corrected_encoded_start": "2015-07-01",
+    "date_precision": "Sporting-season boundary convention, not a claimed exact registration day.",
+    "sources": [
+      "https://www.acmilan.com/en/teams/men-primavera/players/francesco-camarda",
+      "https://www.figc.it/it/giovani/news/camarda-il-milan-sulla-pelle-e-la-fiorentina-nel-destino-dal-gol-scudetto-in-under-15-allesordio-da-record-in-x3p2xoxg"
+    ],
+    "remaining": [
+      "Publish the permanent careers archive correction.",
+      "Repair old installed timeline rows without requiring reinstallation of the full career data.",
+      "Run the January 1 2022 regression with the old real career interval present, not merely an AC Milan name-alias fixture.",
+      "Build and publish the updater after the environment is accessible."
+    ]
+  }
+}
