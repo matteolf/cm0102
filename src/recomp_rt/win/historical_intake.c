@@ -766,10 +766,13 @@ void historical_intake_new_game(void)
   rt_fatal("cannot reserve the new-game player database");
  intake_preference_sort_begin(rd32(g_mem,0xb74350u),sn);
  uint8_t *live=preserve_live_players(pn,sn);unsigned active=0,pending=0,existing=0,failed=0,partial=0;
- for(uint32_t i=0;i<count&&!rt_unwinding;i++){
-  if(!(i%512u)){historical_intake_progress(100+(uint32_t)((uint64_t)i*899u/count),1000);if(rt_unwinding)break;}
+ for(unsigned pass=0;pass<2&&!rt_unwinding;pass++)for(uint32_t i=0;i<count&&!rt_unwinding;i++){
+  if(!(i%512u)){historical_intake_progress(100+(uint32_t)(((uint64_t)pass*count+i)*899u/((uint64_t)count*2u)),1000);if(rt_unwinding)break;}
   const uint8_t *r=pack+i*ROW;if(gold_legend_retired_before(r,year))continue;
-  int early_bd;if(year<2001&&born_age(r,year,day,&early_bd)<12){pending++;continue;}
+  int early_bd,starting_age=born_age(r,year,day,&early_bd);
+  /* Active players own the reserved capacity before future birthday rows. */
+  if((starting_age>=12)!=(pass==0))continue;
+  if(year<2001&&starting_age<12){pending++;continue;}
   char key[416];pair_key(key,(char*)r+32,(char*)r+84);
   uint32_t alias=alias_present(r);
   if(alias){
@@ -783,7 +786,6 @@ void historical_intake_new_game(void)
    unsigned by=rd16(g_mem,rd32(g_mem,STAFF)+(named-1)*110u+18);
    if(by<1800||by==1900||get32(r+192)){existing++;continue;} /* unresolved birthday cannot justify a duplicate */
   }
-  if(year<2001){pending++;continue;} /* bounded idle recovery, never bulk insertion during historical creation */
   normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
   if(!nation||nation==UINT32_MAX){failed++;continue;}
   uint32_t club=initial_club(r);

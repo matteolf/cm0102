@@ -1,0 +1,55 @@
+{
+  "bundle": "09909d1412d2bc8a",
+  "entries": [
+    {
+      "name": "Guillem Balcells García",
+      "ca": 105,
+      "pa": 174,
+      "birth_estimated": false,
+      "identity": "7e6e497dfeae79cf39b0a55d2183a7a579639f38dfa41e5c3d121f4eab3f21c1"
+    },
+    {
+      "name": "Aran Aparicio Vázquez",
+      "ca": 105,
+      "pa": 174,
+      "birth_estimated": true,
+      "identity": "814385b8892bb1bf63f24839266813f28e26747927b8574fd2f7011e4335d3ec"
+    },
+    {
+      "name": "Pep Farrés García",
+      "ca": 101,
+      "pa": 166,
+      "birth_estimated": false,
+      "identity": "760ec967ed3d1441126132610b58645f4c7e31633fd7a41e7affe56fd94332ad"
+    },
+    {
+      "name": "Mouhamadou Mounirou Kande",
+      "ca": 109,
+      "pa": 172,
+      "birth_estimated": true,
+      "identity": "1ff5b5f7cd49bf68a7a884573ac3a1173cb7dd69050e3024b374816f8c18a323"
+    },
+    {
+      "name": "Mario Franco de la Fuente",
+      "ca": 105,
+      "pa": 172,
+      "birth_estimated": false,
+      "identity": "7d2447eb08c55fdb6f571cd8d987f5161e952a0e8f4ef18a0de3d524565f5378"
+    },
+    {
+      "name": "Jan Moré Bladé",
+      "ca": 50,
+      "pa": -1,
+      "birth_estimated": false,
+      "identity": "53e21598927b4225b55b2cb633969bfae26a118cbae8a4d61b17a6760a611202"
+    },
+    {
+      "name": "Julen Gallardo Camero",
+      "ca": 50,
+      "pa": -1,
+      "birth_estimated": false,
+      "identity": "0f7413b6934ccb9387d65b8273b944dc33eab0abd41fc0fb05f50f12f74abacd"
+    }
+  ],
+  "second_install_report": "Catalogo installer gia aggiornato; correzioni locali conservate."
+}

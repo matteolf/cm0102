@@ -25,9 +25,11 @@ Function .onInit
   Abort
  ${EndIf}
  SetRegView 64
+ ${If} $INSTDIR == "$PROGRAMFILES64\CM 01-02 Gold Edition"
  ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102GoldEdition" "InstallLocation"
  ${If} $0 != ""
   StrCpy $INSTDIR $0
+ ${EndIf}
  ${EndIf}
 FunctionEnd
 Function CheckInstallation
@@ -51,6 +53,17 @@ Section "Programma e correzione permanente del catalogo"
  File "/oname=add from downloaded database.exe" "${PREPARER}"
  CreateShortCut "$INSTDIR\game\Correggi club del catalogo.lnk" "$INSTDIR\game\add from downloaded database.exe" "--repair-clubs"
  File "/oname=catalog-club-aliases.tsv" "../catalog-club-aliases.tsv"
+ SetOutPath "$INSTDIR\game\ScoutingImports"
+ File "../../packaging/scouting/ScoutingImports/*"
+ SetOutPath "$INSTDIR\game"
+ ClearErrors
+ ExecWait '"$INSTDIR\game\add from downloaded database.exe" --sync-independent-historical "$INSTDIR\game\ScoutingImports" "$INSTDIR\game\Data"' $0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
+  SetErrorLevel 8
+  MessageBox MB_OK|MB_ICONSTOP "Importazione delle promesse non completata."
+  Quit
+ ${EndIf}
  DetailPrint "Preparazione permanente di catalogo e database: rimozione club secondari..."
  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --repair-clubs' $0
  ${If} $0 != 0
