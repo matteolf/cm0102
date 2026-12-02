@@ -3,6 +3,7 @@
 #include "../rt.h"
 #include "club_aliases.h"
 #include "club_teams.h"
+#include "options.h"
 #include <string.h>
 enum { ORG_NATIVE, ORG_PROFESSIONAL, ORG_SEMI_PROFESSIONAL, ORG_AMATEUR, ORG_YOUTH_ONLY };
 /* Classification is separate from original native club flags. Never relabel
@@ -24,6 +25,8 @@ static inline unsigned club_organization(uint32_t club)
 }
 static inline int club_youth_only(uint32_t club){return club_organization(club)==ORG_YOUTH_ONLY;}
 /* The sporting season, not today's birthday, chooses the FIGC birth cohort. */
+static inline int academy_juniores_max_cohort(void){int p=options_enum(OPT_ACADEMY_JUNIORES);return p==1?18:p==2?19:20;}
+static inline unsigned academy_juniores_overage_limit(void){int p=options_enum(OPT_ACADEMY_JUNIORES);return p==1?0u:p==2?3u:4u;}
 static inline int academy_season(int year,int month){return month>=7?year:year-1;}
 static inline unsigned academy_category(int season,int born)
 {
@@ -41,7 +44,7 @@ static inline unsigned academy_category(int season,int born)
  if(cohort<=14)return CLUB_ACADEMY_U15;
  if(cohort<=15)return CLUB_ACADEMY_U16;
  if(cohort<=16)return CLUB_ACADEMY_U17;
- if(cohort<=20)return CLUB_JUNIORES; /* Provincial U19, including permitted overage. */
+ if(cohort<=academy_juniores_max_cohort())return CLUB_JUNIORES; /* Selected U19 profile, including permitted overage. */
  return CLUB_TEAMS;
 }
 static inline int academy_team_enabled(uint32_t club,unsigned team)
@@ -52,7 +55,7 @@ static inline int academy_player_eligible(uint32_t club,unsigned team,uint32_t p
  if(team<CLUB_JUNIORES||team>=CLUB_TEAMS)return 0;
  int y=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u),leap=y%4==0&&(y%100!=0||y%400==0);
  int season=day>=181+leap?y:y-1,born=rd16(g_mem,person+18),age=(int16_t)rd16(g_mem,person+24),cohort=season-born;
- if(team==CLUB_JUNIORES)return age>=15&&cohort<=20;
+ if(team==CLUB_JUNIORES)return age>=15&&cohort<=academy_juniores_max_cohort();
  if(team==CLUB_ACADEMY_U17)return age>=14&&cohort>=13&&cohort<=16;
  if(team==CLUB_ACADEMY_U16)return age>=14&&cohort>=13&&cohort<=15;
  if(team==CLUB_ACADEMY_U15)return age>=12&&cohort>=12&&cohort<=14;

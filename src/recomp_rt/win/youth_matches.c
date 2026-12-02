@@ -115,7 +115,7 @@ static int prepare(Prepared *p,unsigned team)
  int year=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u),season=day>=181+(year%4==0&&(year%100!=0||year%400==0))?year:year-1;
  for(unsigned i=0;i<20;i++){
   if(p->players[i] && !available(club,p->players[i],team))return 0;
-  if(p->players[i] && team==CLUB_JUNIORES && rd16(g_mem,p->players[i]+18)<season-18 && ++overage>4)return 0;
+  if(p->players[i] && team==CLUB_JUNIORES && rd16(g_mem,p->players[i]+18)<season-18 && ++overage>academy_juniores_overage_limit())return 0;
   if(p->players[i] && (team==CLUB_ACADEMY_U14||team==CLUB_ACADEMY_U15) && rd16(g_mem,p->players[i]+18)==season-12 && ++younger>5)return 0;
   if(rt_unwinding || (i<11 && !p->players[i]))return 0;
   for(unsigned j=0;p->players[i] && j<i;j++)if(p->players[j]==p->players[i])return 0;

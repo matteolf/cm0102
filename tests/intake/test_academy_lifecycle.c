@@ -17,6 +17,9 @@ int main(void)
 {
  g_mem=calloc(1,0x2000000);assert(g_mem);setup();strcpy((char*)g_mem+CLUB+4,"Ponte 2000");strcpy((char*)g_mem+CLUB+56,"Ponte 2000");
  for(unsigned i=2;i<7;i++){uint32_t s=STAFF_BASE+i*110;wr32(g_mem,s+4,0x1700000+(i%5)*60);wr32(g_mem,s+8,0x1701000+((i+1)%5)*60);wr32(g_mem,s+0x1a,NATION);g_mem[s+0x5f]=1;}
+ academy_regional=0;assert(academy_category(2026,2006)==CLUB_JUNIORES&&academy_juniores_overage_limit()==4);
+ academy_regional=1;assert(academy_category(2026,2007)==CLUB_TEAMS&&academy_category(2026,2008)==CLUB_JUNIORES&&academy_juniores_overage_limit()==0);
+ academy_regional=2;assert(academy_category(2026,2006)==CLUB_TEAMS&&academy_category(2026,2007)==CLUB_JUNIORES&&academy_juniores_overage_limit()==3);academy_regional=0;
  assert(club_youth_only(CLUB));date(2026,165);academy_new_game();academy_day();assert(!regen_calls);
  date(2026,166);academy_day();assert(regen_calls==8);unsigned pa_seen[201]={0},distinct=0;
  for(uint32_t i=0;i<40;i++){uint32_t s=STAFF_BASE+i*110;if(rd16(g_mem,s+18)!=2021)continue;assert(rd16(g_mem,s+24)==5&&player_is_visible(s));unsigned t;assert(club_team_assigned(0,i,&t)&&t==CLUB_ACADEMY_U6);unsigned pa=rd16(g_mem,rd32(g_mem,s+0x61)+7);assert(pa>=1&&pa<=200);if(!pa_seen[pa]++)distinct++;}

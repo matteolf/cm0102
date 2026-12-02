@@ -265,7 +265,7 @@
   "runtime_implementation": {
     "classification": "Explicit Ponte 2000 youth-only and Chiesina Uzzanese amateur profiles; other native statuses retained.",
     "categories": "Stable separate IDs Juniores U19 through Piccoli Amici U6; no first/reserves navigation for the explicit youth-only profile.",
-    "juniores": "Provincial default, max four overage born season-20 or later on match sheet; regional selector not implemented.",
+    "juniores": "Options: provincial (four overage through season-20), regional (no overage), regional-overage (three through season-19; explicit committee adoption). Setting is global and persisted in settings.txt; eligibility updates immediately, seasonal release at rollover.",
     "career_policy": "Annual July-June contracts, renewals from June 1, season-rollover overage release, June16 eight five-year-olds, PA1-200, same-nation existing first/surname combinations, saved idempotent event.",
     "base_categories": "Squad and training only. Small-sided match engine not implemented.",
     "historical_scope": "2026/27 cohort offsets are the current game policy for this profile, not verified historical FIGC regulations for other seasons."
