@@ -99,5 +99,18 @@
       "bytes": 6171185,
       "sha256": "752f5a0bcafb927530e0ee12ea428fa4a199aae3a80c9498aae894037cd31cec"
     }
-  ]
+  ],
+  "scouting_generation": "e2acf5cacf1bf55b",
+  "complete_setup": {
+    "source_commit": "85c75075dbfb15f8b39265cc71e25f9b913d9bb2",
+    "launcher_sha256": "67aa6f2c29e5c131ede687495d0f149eb3cb94a5271cbed7866e0397c431c28d",
+    "embedded_update_sha256": "ffb27334103596b86750552ddb17612e8f3094aea4722eb9b60fa8d7f7f2624f",
+    "catalog_generation": "0006619948470511",
+    "offline": true,
+    "steps": [
+      "base installer, silent",
+      "permanent subsidiary removal update, silent"
+    ],
+    "automatic_update_before_first_launch": true
+  }
 }
