@@ -1,5 +1,7 @@
 # Download Gold Edition
 
+[Aggiornamento intake: Camarda e collegamenti AC Milan/Milan](Gold-Update-3.0.0-Intake-Clubs-x64-Setup.exe). Include le precedenti correzioni; risolve i nomi equivalenti dei club anche all’avvio nel 2022. [Verifica](../docs/research/2026-12-02-camarda-intake.md).
+
 [Ultimo aggiornamento: rimozione dei club (R), (R) Two e Under separati](Gold-Update-3.0.0-Remove-Reserve-Clubs-x64-Setup.exe). Include la preparazione fisica dei database delle nuove carriere. [Dettagli e limiti](../docs/release/gold-3.0-subteams.md).
 
 [Ultimo aggiornamento: catalogo e nazioni](Gold-Update-3.0.0-World-Catalog-x64-Setup.exe). Incluso automaticamente nel nuovo setup completo. [Dettagli](../docs/release/gold-3.0-world-catalog.md).

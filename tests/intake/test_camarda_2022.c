@@ -12,6 +12,7 @@ int main(void)
  uint8_t key[32]={1};uint32_t id;assert(intake_ledger_find(key,&id));
  uint32_t s=STAFF_BASE+id*110;assert(rd16(g_mem,s+0x18)==14&&rd32(g_mem,s+0x39)==CLUB);
  assert(g_mem[s+0x5f]!=6&&regen_calls==1);
+ unsigned team;assert(club_team_assigned(0,id,&team)&&team==CLUB_U16);
  unlink(path);historical_intake_reset();intake_ledger_reset();club_teams_reset();free(g_mem);
  puts("Camarda 2022: active age 14 at Milan despite AC Milan catalogue label");return 0;
 }
