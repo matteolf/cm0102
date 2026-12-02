@@ -16,3 +16,8 @@ al Milan. Passa anche il controllo precedente di inizializzazione, attributi,
 compleanni e persistenza delle identità. Compilazione Windows eseguita.
 La carriera specifica dell'utente non è disponibile: questa riproduzione
 conferma un difetto concreto, non prova che sia l'unica causa della segnalazione.
+
+Il recupero dopo il caricamento costruisce ora gli stessi alias canonici.
+Il controllo mirato recupera Camarda a 14 anni in una carriera caricata e
+un secondo caricamento non ne crea un duplicato. Il catalogo deve essere
+installato; il recupero avviene sulla schermata principale, fuori dal caricamento.
