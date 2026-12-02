@@ -51,6 +51,7 @@ uint32_t youth_matches_today(void)
 static int available(uint32_t club,uint32_t person,unsigned team)
 {
  uint32_t base=rd32(g_mem,0xae23bcu),n=rd32(g_mem,0xae2364u);
+ if(!academy_player_eligible(club,team,person))return 0;
  if(!base || person<base || (person-base)%110 || (person-base)/110>=n || !rd32(g_mem,person+0x61))return 0;
  uint32_t id=rd32(g_mem,person);if(id!=(person-base)/110 || club_team_matches(rd32(g_mem,club),id,team,(int16_t)rd16(g_mem,person+0x18))!=1)return 0;
  uint32_t d=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;
@@ -110,9 +111,12 @@ static int prepare(Prepared *p,unsigned team)
   else count=0;
   picker_destroy(&pick);if(!count || rt_unwinding)return 0;
  }
- unsigned selected=0;
+ unsigned selected=0,overage=0,younger=0;
+ int year=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u),season=day>=181+(year%4==0&&(year%100!=0||year%400==0))?year:year-1;
  for(unsigned i=0;i<20;i++){
   if(p->players[i] && !available(club,p->players[i],team))return 0;
+  if(p->players[i] && team==CLUB_JUNIORES && rd16(g_mem,p->players[i]+18)<season-18 && ++overage>4)return 0;
+  if(p->players[i] && (team==CLUB_ACADEMY_U14||team==CLUB_ACADEMY_U15) && rd16(g_mem,p->players[i]+18)==season-12 && ++younger>5)return 0;
   if(rt_unwinding || (i<11 && !p->players[i]))return 0;
   for(unsigned j=0;p->players[i] && j<i;j++)if(p->players[j]==p->players[i])return 0;
   selected+=p->players[i]!=0;
@@ -141,7 +145,7 @@ static int busy_on_date(uint32_t group,unsigned team,uint32_t club,uint32_t toda
 int youth_matches_play(const YouthFixture *fixture)
 {
  if(rt_unwinding)return YOUTH_MATCH_FAILED;
- if(!fixture || !options_bool(OPT_YOUTH_LEAGUES) || !youth_category_enabled(fixture->team))return YOUTH_MATCH_WAIT;
+ if(!fixture || !options_bool(OPT_YOUTH_LEAGUES) || fixture->team>=CLUB_ACADEMY_U13)return YOUTH_MATCH_WAIT;
  uint32_t today=youth_matches_today();YouthFixture f;
  if(!fixture || today==UINT32_MAX || !youth_league_fixture(fixture->group,fixture->team,fixture->round,fixture->pair,&f) || f.home!=fixture->home || f.away!=fixture->away || f.date!=fixture->date || f.played || f.date>today)return YOUTH_MATCH_WAIT;
  if(today<youth_date(youth_leagues_season(),7,1) || today>=youth_date(youth_leagues_season()+1,7,1))return YOUTH_MATCH_WAIT;
@@ -149,7 +153,7 @@ int youth_matches_play(const YouthFixture *fixture)
  uint32_t home=club_ptr(f.home),away=club_ptr(f.away);if(!home || !away || home==away || !rd32(g_mem,STORE))return YOUTH_MATCH_FAILED;
  /* Restored schedules may predate the playable-club filter. Never start the
   * engine for those entrants, even when sync reused the same saved season. */
- if(!youth_club_playable(home) || !youth_club_playable(away))return YOUTH_MATCH_WAIT;
+ if(!youth_club_playable(home) || !youth_club_playable(away) || !youth_category_enabled_for(home,f.team) || !youth_category_enabled_for(away,f.team))return YOUTH_MATCH_WAIT;
  dispatching=1;roster_violation=0;
  Prepared sides[2]={{0}};uint32_t engine=0,guest_fixture=0;int context=0,constructed=0,view=0,result=YOUTH_MATCH_FAILED;
  if(!snapshot(sides,home,f.team) || !snapshot(sides+1,away,f.team))goto done;
@@ -254,14 +258,14 @@ void youth_matches_day(void)
  if(rt_unwinding || rd32(g_mem,MATCH_DAY) || active_engine || !youth_leagues_sync())return;
  uint32_t today=youth_matches_today();if(today==UINT32_MAX || today%7!=5)return;
  for(uint32_t g=0;g<youth_leagues_count() && !rt_unwinding;g++){
-  const YouthLeague *l=youth_league(g);uint8_t busy[4][16]={{0}};
+  const YouthLeague *l=youth_league(g);uint8_t busy[CLUB_TEAMS-CLUB_U20][16]={{0}};
   unsigned active=0;
   for(unsigned i=0;i<l->count;i++){uint32_t club=club_ptr(l->clubs[i]);if(club && youth_club_playable(club))active++;}
   if(active<2)continue; /* Old saves can contain entire inactive groups. */
-  for(unsigned t=CLUB_U20;t<CLUB_U20+(unsigned)options_enum(OPT_YOUTH_TEAMS) && t<CLUB_TEAMS && !rt_unwinding;t++)for(unsigned r=0;r<youth_league_rounds(g) && !rt_unwinding;r++)for(unsigned p=0;p<(l->count+1)/2 && !rt_unwinding;p++){
+  for(unsigned t=CLUB_U20;t<CLUB_TEAMS && !rt_unwinding;t++)for(unsigned r=0;r<youth_league_rounds(g) && !rt_unwinding;r++)for(unsigned p=0;p<(l->count+1)/2 && !rt_unwinding;p++){
    YouthFixture f;if(!youth_league_fixture(g,t,r,p,&f) || f.played || f.date>today)continue;
    uint32_t home=club_ptr(f.home),away=club_ptr(f.away);
-   if(!home || !away || !youth_club_playable(home) || !youth_club_playable(away))continue;
+   if(!home || !away || !youth_club_playable(home) || !youth_club_playable(away) || !youth_category_enabled_for(home,t) || !youth_category_enabled_for(away,t) || t>=CLUB_ACADEMY_U13)continue;
    unsigned h=0,a=0;while(h<l->count && l->clubs[h]!=f.home)h++;while(a<l->count && l->clubs[a]!=f.away)a++;
    if(h==l->count || a==l->count || busy[t-CLUB_U20][h] || busy[t-CLUB_U20][a])continue;
    busy[t-CLUB_U20][h]=busy[t-CLUB_U20][a]=1;

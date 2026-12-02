@@ -7,7 +7,7 @@
  * namespace, so a player/coach can have distinct playing and coaching squads. */
 int club_staff_team_move(uint32_t club,uint32_t staff,unsigned team);
 unsigned club_staff_team(uint32_t club,uint32_t staff);
-enum { CLUB_FIRST, CLUB_RESERVES, CLUB_U20, CLUB_U18, CLUB_U16, CLUB_U14, CLUB_TEAMS };
+enum { CLUB_FIRST, CLUB_RESERVES, CLUB_U20, CLUB_U18, CLUB_U16, CLUB_U14, CLUB_JUNIORES, CLUB_ACADEMY_U17, CLUB_ACADEMY_U16, CLUB_ACADEMY_U15, CLUB_ACADEMY_U14, CLUB_ACADEMY_U13, CLUB_ACADEMY_U12, CLUB_ACADEMY_U11, CLUB_ACADEMY_U10, CLUB_ACADEMY_U9, CLUB_ACADEMY_U8, CLUB_ACADEMY_U7, CLUB_ACADEMY_U6, CLUB_TEAMS };
 const char *club_team_name(unsigned team);
 int club_team_age_limit(unsigned team);
 int club_team_eligible(unsigned team,int age);

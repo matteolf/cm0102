@@ -89,7 +89,9 @@ static int extra_clubs_add(Db *db)
   for(unsigned i=0;i<original+added;i++){
    uint8_t *c=extra_row(db,T_CLUB,(int)i);int cn=gets32(c+83);
    if(cn==ni&&template<0)template=(int)i;
-   if(!strcmp((char*)c+4,name)){
+   char existing_key[52],requested_key[52];gold_club_parent_key((char*)c+4,existing_key);gold_club_parent_key(name,requested_key);
+   int academy_alias=(!strcmp(requested_key,"ponte2000")||!strcmp(requested_key,"chiesinauzzanese"))&&!strcmp(existing_key,requested_key);
+   if(!strcmp((char*)c+4,name)||academy_alias){
     if(cn==ni){id=(int)i;break;}
     if(cn<0&&gets32(c+87)<0)orphan=(int)i;
    }

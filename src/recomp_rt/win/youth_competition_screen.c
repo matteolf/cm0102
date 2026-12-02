@@ -22,7 +22,7 @@ static void put(unsigned n,uint32_t v){uint32_t a[]={n,v,0};call(0x7ff270u,S,3,a
 static uint32_t disp(void){return rd32(g_mem,0xb74c4cu+(uint32_t)(int32_t)(int16_t)rd16(g_mem,0xb77c7au)*0x300u);}
 static uint32_t text(const char *s){win_put_str(scratch,s,256);return scratch;}
 static int available(uint32_t club,unsigned team)
-{return club&&team>=CLUB_U20&&team<CLUB_TEAMS&&youth_category_enabled(team)&&youth_club_playable(club);}
+{return club&&team>=CLUB_U20&&team<CLUB_TEAMS&&youth_category_enabled_for(club,team)&&youth_club_playable(club);}
 static void title(char out[256],uint32_t club,unsigned team)
 {
  const char *country="";uint32_t nation=rd32(g_mem,club+0x53);

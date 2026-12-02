@@ -5,13 +5,13 @@ ManifestDPIAware true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
-Name "CM 01/02 Gold Edition 3.0 - Rimozione club secondari"
+Name "CM 01/02 Gold Edition 3.0 - Societa giovanili"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
 VIProductVersion "3.0.0.0"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
-VIAddVersionKey "FileDescription" "Correzione riserve, club secondari e attributi mancanti"
+VIAddVersionKey "FileDescription" "Societa giovanili, contratti annuali e nuovi Piccoli Amici"
 VIAddVersionKey "FileVersion" "3.0.0"
 VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckInstallation
@@ -53,6 +53,18 @@ Section "Programma e correzione permanente del catalogo"
  File "/oname=add from downloaded database.exe" "${PREPARER}"
  CreateShortCut "$INSTDIR\game\Correggi club del catalogo.lnk" "$INSTDIR\game\add from downloaded database.exe" "--repair-clubs"
  File "/oname=catalog-club-aliases.tsv" "../catalog-club-aliases.tsv"
+ SetOutPath "$INSTDIR\game\ClubOrganizations"
+ File "../club-organizations/figc-2026-27.json"
+ File "../club-organizations/extra-clubs.tsv"
+ CreateDirectory "$INSTDIR\game\HistoricalClubs"
+ ClearErrors
+ ExecWait '"$INSTDIR\game\add from downloaded database.exe" --merge-historical-clubs "$INSTDIR\game\ClubOrganizations\extra-clubs.tsv" "$INSTDIR\game\HistoricalClubs\clubs.tsv"' $0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
+  SetErrorLevel 9
+  MessageBox MB_OK|MB_ICONSTOP "Registrazione societa giovanili non completata."
+  Quit
+ ${EndIf}
  SetOutPath "$INSTDIR\game\ScoutingImports"
  File "../../packaging/scouting/ScoutingImports/*"
  SetOutPath "$INSTDIR\game"
@@ -66,7 +78,8 @@ Section "Programma e correzione permanente del catalogo"
  ${EndIf}
  DetailPrint "Preparazione permanente di catalogo e database: rimozione club secondari..."
  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --repair-clubs' $0
- ${If} $0 != 0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
   MessageBox MB_OK|MB_ICONEXCLAMATION "Programma aggiornato, ma la correzione del catalogo non e riuscita. Il catalogo precedente e conservato. Chiudi il gioco e usa Correggi club del catalogo nella cartella game."
   SetErrorLevel 7
  ${EndIf}

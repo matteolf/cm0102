@@ -122,14 +122,14 @@ static uint32_t under_text(unsigned team)
 static void under_items(uint32_t popup,uint32_t club,int first_already_present)
 {
     if(!youth_club_playable(club))return;
-    if(youth_club_screen_team(club)){
+    if(youth_club_screen_team(club)&&!club_youth_only(club)){
         static uint32_t first,reserves;
         if(!first){first=rt_alloc_str("Prima squadra");reserves=rt_alloc_str("Riserve");}
         if(!first_already_present)popup_item(popup,first,PICK_ID,8);
         popup_item(popup,reserves,PICK_ID,9);
     }
     for(unsigned t=CLUB_U20;t<CLUB_TEAMS && !rt_unwinding;t++)
-        if(youth_category_enabled(t))popup_item(popup,under_text(t),PICK_ID,32+t);
+        if(youth_category_enabled_for(club,t))popup_item(popup,under_text(t),PICK_ID,32+t);
 }
 void o_00481ef0(void);
 RT_WRAP(00481ef0, club_under_selector)
@@ -270,7 +270,7 @@ RT_WRAP(004671f0, squad_input)
     if(kind==8||kind==9){club_teams_open_category(club,kind==8?CLUB_FIRST:CLUB_RESERVES);if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);return;}
     if(kind>=32+CLUB_U20 && kind<32+CLUB_TEAMS){
         unsigned group=(unsigned)kind-32;
-        if(youth_category_enabled(group) && youth_club_playable(club)) {
+        if(youth_category_enabled_for(club,group) && youth_club_playable(club)) {
             club_teams_open_category(club,group);if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);
         } else rt_ret_cdecl(REBUILD);
         return;

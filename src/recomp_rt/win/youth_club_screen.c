@@ -41,7 +41,7 @@ static void put(unsigned i,uint32_t value)
 unsigned youth_club_screen_team(uint32_t club)
 {return active&&active->club==club?active->team:0;}
 static int enabled(const Screen *r)
-{return r&&youth_category_enabled(r->team)&&youth_club_playable(r->club);}
+{return r&&youth_category_enabled_for(r->club,r->team)&&youth_club_playable(r->club);}
 static void render(void)
 {
     Screen *r=current();if(!r){rt_ret_cdecl(0);return;}
@@ -134,7 +134,8 @@ void o_007fe4a0(void);
 RT_WRAP(007fe4a0, youth_bound_screen_push){push(1,o_007fe4a0);}
 void youth_club_open(uint32_t club,unsigned team)
 {
-    if(!club||team>=CLUB_TEAMS||!youth_category_enabled(team)||(team>=CLUB_U20&&!youth_club_playable(club)))return;
+    if(club_youth_only(club)&&team<CLUB_JUNIORES)team=CLUB_JUNIORES;
+    if(!club||team>=CLUB_TEAMS||!youth_category_enabled_for(club,team)||(team>=CLUB_U20&&!youth_club_playable(club)))return;
     uint32_t old=opening_club;unsigned old_team=opening_team;
     opening_club=team>=CLUB_U20?club:0;opening_team=team;
     /* open_club_squad_screen's second argument is reserves: 0 first, 1 reserves.
@@ -183,3 +184,5 @@ void o_0045f380(void);
 RT_WRAP(0045f380, youth_original_calendar){if(!calendar(0))o_0045f380();}
 void o_0045ccf0(void);
 RT_WRAP(0045ccf0, youth_original_next_match){if(!calendar(1))o_0045ccf0();}
+
+int youth_club_is_opening(uint32_t club){return opening_club==club;}

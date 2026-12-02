@@ -4,6 +4,7 @@
 #include "historical_intake.h"
 #include "historical_attributes.h"
 #include "club_aliases.h"
+#include "club_organization.h"
 #include "historical_person_fixes.h"
 #include "historical_name_variants.h"
 #include "intake_arrival_news.h"
@@ -235,7 +236,7 @@ int historical_intake_prepare(const char *dir)
 {
  preparing_data=dir!=NULL;
  if(!load_pack()){historical_capacity_prepare(0);return 0;}
- if(!historical_capacity_prepare(count))return 0;
+ if(!historical_capacity_prepare(count+4096u))return 0;
  if(!dir)return 1;
  char folder[1600];if(!*dir){snprintf(folder,sizeof folder,"%s/Data",win_game_dir);dir=folder;}
  HistoricalNameRequest *requests=calloc(count?count:1,sizeof *requests);if(!requests)return 0;
@@ -655,8 +656,8 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
   uint32_t rating[]={pdata,(uint32_t)(int32_t)(int8_t)g_mem[pdata+off]};
   resolved[off]=(uint8_t)call(0x544380u,0,2,rating);if(rt_unwinding)return 0;
  }
- int scale=age>=20?100:25+(age-12)*75/8;
- int scaled_ca=historical_ability_at_age(ca,pa,age);
+ int scale=age<12?10:age>=20?100:25+(age-12)*75/8;
+ int scaled_ca=age<12?ca:historical_ability_at_age(ca,pa,age);
  /* Anchor relative skills to the observed source CA, then set the age-based
   * CA. Anchoring to the target froze a young legend's displayed attributes. */
  historical_attributes_prepare(g_mem+pdata,r+352,resolved,ca);wr32(g_mem,pdata,pn);
@@ -698,10 +699,10 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  memcpy(g_mem+s+0x46,g_mem+contract+0x2d,8);
  g_mem[contract+0x35]=(uint8_t)((g_mem[contract+0x35]&0xc0u)|2u);
  stats_club_record(pdata);if(rt_unwinding)return 0;
- unsigned team=youth_team_for_club(club,age);
+ unsigned team=age<12&&club_youth_only(club)?CLUB_ACADEMY_U6:youth_team_for_club(club,age);
  if(team==CLUB_RESERVES){uint32_t args[]={club};if(!call(0x542740u,0,1,args))team=CLUB_FIRST;if(rt_unwinding)return 0;}
  if(!club_team_move(rd32(g_mem,club),id,team,age)||!intake_ledger_record(r,id))rt_fatal("historical intake: reserved assignment failed");
- if(season_game_on()&&!loading&&!preparing_data&&!season_change_is_creating())intake_arrival_news(s,club,team,age,0);
+ if(age>=12&&season_game_on()&&!loading&&!preparing_data&&!season_change_is_creating())intake_arrival_news(s,club,team,age,0);
  return 1;
 rollback:
  memcpy(g_mem+s,old_staff,110);memcpy(g_mem+state,old_state,79);memcpy(g_mem+pdata,old_player,70);wr32(g_mem,PLAYER_N,pn);staff_cursor=id;return 0;
@@ -898,6 +899,7 @@ void historical_intake_loaded(void)
 }
 
 #include "historical_recovery.inc"
+#include "academy_runtime.inc"
 
 int historical_intake_prebuild(const char *dir,char *report,unsigned room)
 {
