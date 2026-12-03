@@ -33,21 +33,45 @@ def pistoia_rows():
    })
  return local_roster_rows({'club': club, 'players': players}, directory / 'pistoia-careers.tsv')
 
+def toscana_academy_rows():
+ directory = ROOT / 'packaging/toscana'
+ data = json.loads((directory / 'academies.json').read_text())
+ roster = []
+ for team in data['teams']:
+  if not team['team'].startswith('Primavera'):
+   continue
+  for player in team['players']:
+   if not player.get('nation'):
+    continue
+   roster.append(player | {
+    'club': team['club'], 'start_season': 2026, 'end_season_exclusive': 2027,
+    'first_documented_date': team['snapshot_date'],
+   })
+ return local_roster_rows({'players': roster}, directory / 'academy-careers.tsv')
+
 def local_roster_rows(data, out):
  result=[];careers=[]
  for player in data['players']:
   first,last=player['first'],player['last']
-  born=provisional_birth(player)
+  if player.get('birth_date'):
+   born=dt.date.fromisoformat(player['birth_date'])
+  else:
+   born=provisional_birth(player)
+  club=player.get('club',data.get('club'))
+  nation=player.get('nation','Italy')
   day=(born-dt.date(born.year,1,1)).days
   begin=int(player['first_documented_date'].replace('-','')) if 'first_documented_date' in player else player['start_season']*10000+701
   end=player['end_season_exclusive']*10000+701
   r=bytearray(432)
-  for off,value in [(32,first),(84,last),(196,data['club']),(248,'Italy'),(300,'Italy')]:
-   label=value.encode('cp1252')
+  for off,value in [(32,first),(84,last),(196,club),(248,'Italy'),(300,nation)]:
+   try:
+    label=value.encode('cp1252')
+   except UnicodeEncodeError:
+    label=unicodedata.normalize('NFKD',value).encode('ascii','ignore')
    r[off:off+len(label)]=label
   identity=norm(first)+'|'+norm(last)
   r[:32]=hashlib.sha256(b'historical-player-v1\0'+identity.encode()).digest()
-  struct.pack_into('<HHI',r,188,born.year,day,1)
+  struct.pack_into('<HHI',r,188,born.year,day,int(not player.get('birth_date')))
   attrs=bytearray(70)
   struct.pack_into('<hh',attrs,5,30,-1)
   for index in {'GK':(15,), 'DC':(17,25), 'MC':(19,25),'':(), 'ML':(19,24), 'AMC':(20,25), 'SC':(21,25)}[player['role']]:
@@ -55,8 +79,14 @@ def local_roster_rows(data, out):
   r[352:422]=attrs
   struct.pack_into('<H',r,430,0x8000|2026)
   result.append((r,struct.pack('<4I',begin,player['start_season'],begin,0)))
-  careers.append(f'{first} {last}\t{born.year}\t{day}\tItaly\t{begin}\t{end}\t{data["club"]}\tItaly\n')
- header = 'Chiesina roster snapshots' if out.name == 'chiesina-careers.tsv' else 'Pistoia roster snapshots'
+  native_first = r[32:84].split(b'\0',1)[0].decode('cp1252')
+  native_last = r[84:136].split(b'\0',1)[0].decode('cp1252')
+  careers.append(f'{native_first} {native_last}\t{born.year}\t{day}\t{nation}\t{begin}\t{end}\t{club}\tItaly\n')
+ header = {
+  'chiesina-careers.tsv': 'Chiesina roster snapshots',
+  'pistoia-careers.tsv': 'Pistoia roster snapshots',
+  'academy-careers.tsv': 'Toscana academy roster snapshots',
+ }[out.name]
  out.write_text(f'# GOLDCAREERS1: {header}\n'+''.join(careers),encoding='cp1252',newline='\n')
  return result
 
@@ -117,10 +147,11 @@ def build():
  rows.extend(chiesina_rows())
  rows.extend(world_cup_rows())
  rows.extend(pistoia_rows())
+ rows.extend(toscana_academy_rows())
  rows.sort(key=lambda t:t[0][:32])
  if len({bytes(r[:32]) for r,_ in rows})!=len(rows):raise ValueError('Duplicate scouting identity')
  body=b''.join(r for r,_ in rows);pack=b'BOSINPK1'+struct.pack('<4I',1,len(rows),432,zlib.crc32(body))+body
- digest=hashlib.sha256(pack).digest();token=digest.hex()[:16];meta=digest+b'Barcelona U14, Chiesina Uzzanese, FIFA 2026 and Pistoia; sourced estimates'.ljust(1024,b'\0')+b'\0'*8
+ digest=hashlib.sha256(pack).digest();token=digest.hex()[:16];meta=digest+b'Barcelona U14, Chiesina Uzzanese, FIFA 2026 and Tuscany; sourced estimates'.ljust(1024,b'\0')+b'\0'*8
  content=digest+b''.join(r+tail for r,tail in rows)+meta;cat=b'GLDIMP01'+struct.pack('<6I',3,len(rows),1,448,zlib.crc32(content),0)+content
  out=ROOT/'packaging/scouting/ScoutingImports';out.mkdir(exist_ok=True)
  for name,b in [(f'players-{token}.bin',pack),(f'catalog-{token}.dat',cat),('current',(token+'\n').encode())]:(out/name).write_bytes(b)

@@ -33,7 +33,11 @@ static uint32_t career_at(const char *key,unsigned when)
 static void historical_careers_load(int live)
 {
  historical_careers_reset();career_loaded=1;
- static const char *files[]={"careers.tsv","chiesina-careers.tsv","world-cup-2026-careers.tsv","pistoia-careers.tsv"};
+ enum { BASE_CAREERS, TOSCANA_REVIEW };
+ static const char *files[]={
+  [BASE_CAREERS]="careers.tsv",[TOSCANA_REVIEW]="toscana-verified-careers.tsv",
+  "chiesina-careers.tsv","world-cup-2026-careers.tsv","pistoia-careers.tsv","toscana-academy-careers.tsv"
+ };
  FILE *inputs[sizeof files/sizeof *files];
  char path[1600];
  unsigned open=0;
@@ -70,6 +74,7 @@ static void historical_careers_load(int live)
   while(*p){if(*p=='\t'){*p=0;if(n<8)v[n++]=p+1;else{n=0;break;}}if(*p=='\r'||*p=='\n'){*p=0;break;}p++;}
   if(n!=8)continue;
   const char *fields[]={v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7]};
+  if(i==BASE_CAREERS&&inputs[TOSCANA_REVIEW]&&career_toscana_reviewed(fields))continue;
   const char *start=career_camarda_legacy_row(fields)?CAMARDA_ACADEMY_START:v[4];
   unsigned from=(unsigned)strtoul(start,NULL,10),to=(unsigned)strtoul(v[5],NULL,10);
   pair_key(key,v[6],v[7]);uint32_t club=map_get(&destinations,key);

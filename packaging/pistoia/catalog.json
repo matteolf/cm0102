@@ -4,7 +4,7 @@
   "sources": {
     "gold-historical-careers": {
       "path": "packaging/historical-careers/careers.tsv.zip",
-      "sha256": "cb1ca0fb28d04664e87fc46f8cd09f034de1f142ad890778622056d1dc4eb612"
+      "sha256": "d568cdd9815c7f71641e155460a4f806b501785090ce7cf9c2a44e14bf657383"
     },
     "provincial_federation": "https://toscana.lnd.it/delegazioni/pistoia/"
   },

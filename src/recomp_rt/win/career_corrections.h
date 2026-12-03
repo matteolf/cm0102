@@ -14,4 +14,14 @@ static inline int career_camarda_legacy_row(const char *const fields[8])
            !strcmp(fields[7], "Italy");
 }
 #define CAMARDA_ACADEMY_START "20150701"
+/* The regional update ships complete replacement intervals for these
+ * identities. Qualify against the name, birth date and nationality. */
+static inline int career_toscana_reviewed(const char *const fields[8])
+{
+    if (strcmp(fields[3], "Italy")) return 0;
+    return (!strcmp(fields[0], "Andrea Silenzi") &&
+            !strcmp(fields[1], "1966") && !strcmp(fields[2], "40")) ||
+           (!strcmp(fields[0], "Enrico Buonocore") &&
+            !strcmp(fields[1], "1971") && !strcmp(fields[2], "203"));
+}
 #endif

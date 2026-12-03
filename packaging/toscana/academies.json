@@ -1,0 +1,1238 @@
+{
+  "season": "2026/27",
+  "policy": "Rose e osservazioni pubbliche. Il 1° gennaio non è trattato come compleanno verificato. Le rose con nazionalità documentata possono alimentare il gioco, che richiede una nazionalità e una data di nascita.",
+  "teams": [
+    {
+      "club": "Pisa",
+      "team": "Primavera 2",
+      "source": "https://www.calciotel.it/rosa-squadra/pisa/138-10003/2026",
+      "players": [
+        {
+          "first": "Cristian",
+          "last": "Barsacchi",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-07-05",
+          "nation": "Italy"
+        },
+        {
+          "first": "Louis",
+          "last": "Bendinelli",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-10-16",
+          "nation": "Italy"
+        },
+        {
+          "first": "Filippo",
+          "last": "Benedettini",
+          "role": "SC",
+          "birth_year": 2007,
+          "birth_date": "2007-04-23",
+          "nation": "Italy"
+        },
+        {
+          "first": "Andrea",
+          "last": "Bernardini",
+          "role": "DC",
+          "birth_year": 2009,
+          "nation": "Italy"
+        },
+        {
+          "first": "Samuele",
+          "last": "Bertacca",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-08-14",
+          "nation": "Italy"
+        },
+        {
+          "first": "Brando",
+          "last": "Bettazzi",
+          "role": "MC",
+          "birth_year": 2007,
+          "birth_date": "2007-11-15",
+          "nation": "Italy"
+        },
+        {
+          "first": "Andrea",
+          "last": "Bolognini",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-08-07",
+          "nation": "Italy"
+        },
+        {
+          "first": "Cristian",
+          "last": "Cangiano",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-03-25"
+        },
+        {
+          "first": "Francesco",
+          "last": "Carbonella",
+          "role": "GK",
+          "birth_year": 2010
+        },
+        {
+          "first": "Lapo",
+          "last": "Ghizzani",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-03-24",
+          "nation": "Italy"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Guizzo",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-06-18",
+          "nation": "Italy"
+        },
+        {
+          "first": "Alessandro",
+          "last": "Ietro",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-08-13",
+          "nation": "Italy"
+        },
+        {
+          "first": "Umberto",
+          "last": "Landucci",
+          "role": "MC",
+          "birth_year": 2008,
+          "birth_date": "2008-06-11",
+          "nation": "Italy"
+        },
+        {
+          "first": "Samuele",
+          "last": "Lenzoni",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-08-24",
+          "nation": "Italy"
+        },
+        {
+          "first": "Lapo",
+          "last": "Lucarelli",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-04-20",
+          "nation": "Italy"
+        },
+        {
+          "first": "Gianmarco",
+          "last": "Mainardi",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-10-08",
+          "nation": "Italy"
+        },
+        {
+          "first": "Cherif Mamadou",
+          "last": "Haidara",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-11-10"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Masini",
+          "role": "SC",
+          "birth_year": 2009,
+          "nation": "Italy"
+        },
+        {
+          "first": "Edoardo",
+          "last": "Menicucci",
+          "role": "MC",
+          "birth_year": 2008,
+          "nation": "Italy"
+        },
+        {
+          "first": "Niccolò",
+          "last": "Miglianti",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-04-28",
+          "nation": "Italy"
+        },
+        {
+          "first": "Niccolò",
+          "last": "Minisini",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-06-23",
+          "nation": "Italy"
+        },
+        {
+          "first": "Andreas Robert",
+          "last": "Mocanu",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-05-28"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Neri",
+          "role": "DC",
+          "birth_year": 2009
+        },
+        {
+          "first": "Tommaso",
+          "last": "Paoletti",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-05-12"
+        },
+        {
+          "first": "Andrea",
+          "last": "Paolini",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-07-15",
+          "nation": "Italy"
+        },
+        {
+          "first": "Michele",
+          "last": "Ribechini",
+          "role": "SC",
+          "birth_year": 2008,
+          "nation": "Italy"
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Rocca",
+          "role": "MC",
+          "birth_year": 2009,
+          "nation": "Italy"
+        },
+        {
+          "first": "Francesco",
+          "last": "Rossi",
+          "role": "MC",
+          "birth_year": 2009,
+          "nation": "Italy"
+        },
+        {
+          "first": "Mattia",
+          "last": "Saviozzi",
+          "role": "MC",
+          "birth_year": 2009,
+          "nation": "Italy"
+        },
+        {
+          "first": "Thomas",
+          "last": "Sebastiano",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-07-10"
+        },
+        {
+          "first": "Diego",
+          "last": "Serafini",
+          "role": "DC",
+          "birth_year": 2009
+        },
+        {
+          "first": "Nicola",
+          "last": "Tuon",
+          "role": "MC",
+          "birth_year": 2008,
+          "birth_date": "2008-03-11",
+          "nation": "Italy"
+        }
+      ],
+      "coach": "Miguel Veloso",
+      "nationality_source": "https://www.transfermarkt.com/pisa-primavera/kader/verein/14821/saison_id/2026",
+      "official_team_source": "https://pisasportingclub.com/primavera-2-il-calendario-dei-nerazzurri/",
+      "snapshot_date": "2026-12-03"
+    },
+    {
+      "club": "Pisa",
+      "team": "Under 17",
+      "source": "https://www.calciotel.it/rosa-squadra/pisa/138-20001/2026",
+      "players": [
+        {
+          "first": "Davide",
+          "last": "Addotta",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-08"
+        },
+        {
+          "first": "Niccolò",
+          "last": "Aliperti",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-09-23"
+        },
+        {
+          "first": "Andrea",
+          "last": "Baldi",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-08"
+        },
+        {
+          "first": "Diego",
+          "last": "Bartoletti",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-01-27"
+        },
+        {
+          "first": "Giovanni",
+          "last": "Bassetti",
+          "role": "SC",
+          "birth_year": 2010
+        },
+        {
+          "first": "Nicola",
+          "last": "Benedettini",
+          "role": "GK",
+          "birth_year": 2010,
+          "birth_date": "2010-05-12"
+        },
+        {
+          "first": "Andrea",
+          "last": "Bertozzi",
+          "role": "MC",
+          "birth_year": 2010
+        },
+        {
+          "first": "Christian",
+          "last": "Bindi",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-06-01"
+        },
+        {
+          "first": "Cristian",
+          "last": "Cangiano",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-03-25"
+        },
+        {
+          "first": "Francesco",
+          "last": "Carbonella",
+          "role": "GK",
+          "birth_year": 2010
+        },
+        {
+          "first": "Tommaso",
+          "last": "Cosi",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-22"
+        },
+        {
+          "first": "Lapo",
+          "last": "Dellantico",
+          "role": "DC",
+          "birth_year": 2010
+        },
+        {
+          "first": "Alessandro",
+          "last": "Fici",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-01-05"
+        },
+        {
+          "first": "Francesco",
+          "last": "Lucchesini",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-03"
+        },
+        {
+          "first": "Manuel",
+          "last": "Lupi",
+          "role": "DC",
+          "birth_year": 2011,
+          "birth_date": "2011-10-24"
+        },
+        {
+          "first": "Drame Ousmane",
+          "last": "Mandiang",
+          "role": "DC",
+          "birth_year": 2010
+        },
+        {
+          "first": "Niccolò",
+          "last": "Migliorini",
+          "role": "GK",
+          "birth_year": 2010,
+          "birth_date": "2010-09-21"
+        },
+        {
+          "first": "Kevin",
+          "last": "Pergioni",
+          "role": "MC",
+          "birth_year": 2010
+        },
+        {
+          "first": "Pietro",
+          "last": "Petronzi",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-04-02"
+        },
+        {
+          "first": "Amir",
+          "last": "Rigacci",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-08-30"
+        },
+        {
+          "first": "Duccio",
+          "last": "Rinaldini",
+          "role": "MC",
+          "birth_year": 2010
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Simonetti",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-10"
+        },
+        {
+          "first": "Nicolo'",
+          "last": "Simonini",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-07-10"
+        },
+        {
+          "first": "Arturo",
+          "last": "Viviani",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-06-16"
+        },
+        {
+          "first": "Edoardo",
+          "last": "Zazzeri",
+          "role": "SC",
+          "birth_year": 2010
+        }
+      ]
+    },
+    {
+      "club": "Fiorentina",
+      "team": "Under 17",
+      "source": "https://www.calciotel.it/rosa-squadra/fiorentina/763-20003/2026",
+      "players": [
+        {
+          "first": "Randy",
+          "last": "Ajighevi",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-07-18"
+        },
+        {
+          "first": "Francesco",
+          "last": "Amenta",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-10-08"
+        },
+        {
+          "first": "Mattia",
+          "last": "Barbone",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-01-09"
+        },
+        {
+          "first": "Gregorio",
+          "last": "Bargellini",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-04-19"
+        },
+        {
+          "first": "Mattia",
+          "last": "Barzagli",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-13"
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Bernamonte",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-03-28"
+        },
+        {
+          "first": "Filippo",
+          "last": "Castagnoli",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-01-14"
+        },
+        {
+          "first": "Leonardo",
+          "last": "Cecchini",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-08-30"
+        },
+        {
+          "first": "Raffaele",
+          "last": "Clemente",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-05"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Corsini",
+          "role": "DC",
+          "birth_year": 2010
+        },
+        {
+          "first": "Leopoldo",
+          "last": "Febbraro",
+          "role": "DC",
+          "birth_year": 2011,
+          "birth_date": "2011-02-25"
+        },
+        {
+          "first": "Leonardo",
+          "last": "Forte",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-12-17"
+        },
+        {
+          "first": "Angelo",
+          "last": "Gobbo",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-05-02"
+        },
+        {
+          "first": "Samuele",
+          "last": "Haxhiraj",
+          "role": "DC",
+          "birth_year": 2011,
+          "birth_date": "2011-06-10"
+        },
+        {
+          "first": "Cristian",
+          "last": "Hussey",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-03-17"
+        },
+        {
+          "first": "Daniele",
+          "last": "Innocenti",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-03-02"
+        },
+        {
+          "first": "Nikodem",
+          "last": "Licznerski",
+          "role": "GK",
+          "birth_year": 2010,
+          "birth_date": "2010-03-09"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Lovari",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-06-09"
+        },
+        {
+          "first": "Matteo",
+          "last": "Mignemi",
+          "role": "SC",
+          "birth_year": 2011,
+          "birth_date": "2011-07-23"
+        },
+        {
+          "first": "Gianluca",
+          "last": "Organi",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-13"
+        },
+        {
+          "first": "Giulio",
+          "last": "Orlando",
+          "role": "GK",
+          "birth_year": 2010,
+          "birth_date": "2010-03-22"
+        },
+        {
+          "first": "Paolo",
+          "last": "Paris",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-11"
+        },
+        {
+          "first": "Garrido Luigi",
+          "last": "Pera",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-10-04"
+        },
+        {
+          "first": "Giorgio",
+          "last": "Petrini",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-05"
+        },
+        {
+          "first": "Ettore",
+          "last": "Rosi",
+          "role": "GK",
+          "birth_year": 2010,
+          "birth_date": "2010-04-04"
+        },
+        {
+          "first": "Francesco",
+          "last": "Savino",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-16"
+        },
+        {
+          "first": "Andrea",
+          "last": "Seneci",
+          "role": "DC",
+          "birth_year": 2010
+        },
+        {
+          "first": "Gentjan",
+          "last": "Sharka",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-02"
+        },
+        {
+          "first": "Álvaro",
+          "last": "Valero",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-03-06"
+        }
+      ],
+      "coach": "Enrico Cristiani"
+    },
+    {
+      "club": "Fiorentina",
+      "team": "Under 18",
+      "source": "https://www.calciotel.it/rosa-squadra/fiorentina/763-30001/2026",
+      "players": [
+        {
+          "first": "Filippo",
+          "last": "Abrignani",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-06-01"
+        },
+        {
+          "first": "Francesco",
+          "last": "Amenta",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-10-08"
+        },
+        {
+          "first": "Alberto",
+          "last": "Angeloni",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-06-11"
+        },
+        {
+          "first": "Mattia",
+          "last": "Barbone",
+          "role": "DC",
+          "birth_year": 2010,
+          "birth_date": "2010-01-09"
+        },
+        {
+          "first": "Samuel",
+          "last": "Beldenti",
+          "role": "MC",
+          "birth_year": 2008,
+          "birth_date": "2008-05-09"
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Bernamonte",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-03-28"
+        },
+        {
+          "first": "Arno",
+          "last": "Bianchini",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-09-23"
+        },
+        {
+          "first": "Mattia",
+          "last": "Casamenti",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-08-08"
+        },
+        {
+          "first": "Duccio",
+          "last": "Ceccarini",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-02-15"
+        },
+        {
+          "first": "Alessio",
+          "last": "Chiti",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-09-24"
+        },
+        {
+          "first": "Leonardo",
+          "last": "Clarizia",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-01-12"
+        },
+        {
+          "first": "Nicolas",
+          "last": "Del Giudice",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-02-14"
+        },
+        {
+          "first": "Fortune",
+          "last": "Egharevba",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-22"
+        },
+        {
+          "first": "Moussa",
+          "last": "Faye",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-12-31"
+        },
+        {
+          "first": "Francesco",
+          "last": "Forza",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-02-14"
+        },
+        {
+          "first": "Mattia",
+          "last": "Giannoni",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-04-23"
+        },
+        {
+          "first": "Leonardo",
+          "last": "Lucci",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-09-17"
+        },
+        {
+          "first": "Majkol",
+          "last": "Luka",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-03-23"
+        },
+        {
+          "first": "Ikenna",
+          "last": "Nwagwu",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-01-22"
+        },
+        {
+          "first": "Samuele",
+          "last": "Palloni",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-02-19"
+        },
+        {
+          "first": "Daniele",
+          "last": "Persico",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-03-06"
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Pinzani",
+          "role": "GK",
+          "birth_year": 2009
+        },
+        {
+          "first": "Diego",
+          "last": "Scarpelli",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-05-29"
+        },
+        {
+          "first": "Gentjan",
+          "last": "Sharka",
+          "role": "SC",
+          "birth_year": 2010,
+          "birth_date": "2010-02-02"
+        },
+        {
+          "first": "Giulio",
+          "last": "Tafi",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-04-14"
+        },
+        {
+          "first": "Loric",
+          "last": "Timmermans",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-01-29"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Tosti",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-04-17"
+        },
+        {
+          "first": "Tomas",
+          "last": "Zemko",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-09-02"
+        },
+        {
+          "first": "Lapo",
+          "last": "Zipoli",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-09-16"
+        }
+      ],
+      "coach": "Marco Capparella"
+    },
+    {
+      "club": "Fiorentina",
+      "team": "Primavera 1",
+      "source": "https://www.canteraviola.com/fiorentina-primavera-2026-2027-la-rosa-e-i-numeri-di-maglia/",
+      "nationality_source": "https://en.wikipedia.org/wiki/ACF_Fiorentina_Youth_Sector",
+      "coach": "Aurelio Andreazzoli",
+      "players": [
+        {
+          "first": "Lorenzo",
+          "last": "Pinzani",
+          "birth_year": 2009,
+          "role": "GK",
+          "nation": "Italy",
+          "number": 1
+        },
+        {
+          "first": "Arnis",
+          "last": "Ademi",
+          "birth_year": 2007,
+          "role": "DC",
+          "nation": "Switzerland",
+          "number": 3
+        },
+        {
+          "first": "Salvatore",
+          "last": "Cianciulli",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 4
+        },
+        {
+          "first": "Matko",
+          "last": "Bošković",
+          "birth_year": 2008,
+          "role": "DC",
+          "nation": "Croatia",
+          "number": 5
+        },
+        {
+          "first": "Bala",
+          "last": "Keita",
+          "birth_year": 2007,
+          "role": "MC",
+          "nation": "Ivory Coast",
+          "number": 6
+        },
+        {
+          "first": "Angelo",
+          "last": "Lorusso",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 7
+        },
+        {
+          "first": "Samuel",
+          "last": "Beldenti",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 8
+        },
+        {
+          "first": "Fortune",
+          "last": "Egharevba",
+          "birth_year": 2010,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 9
+        },
+        {
+          "first": "Davide",
+          "last": "Atzeni",
+          "birth_year": 2007,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 10
+        },
+        {
+          "first": "Alberto",
+          "last": "Angeloni",
+          "birth_year": 2008,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 11
+        },
+        {
+          "first": "Sulayman",
+          "last": "Jallow",
+          "birth_year": 2007,
+          "role": "SC",
+          "nation": "Gambia",
+          "number": 14
+        },
+        {
+          "first": "Dennis",
+          "last": "Beldenti",
+          "birth_year": 2010,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 16
+        },
+        {
+          "first": "Federico",
+          "last": "Matarán",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Argentina",
+          "number": 17
+        },
+        {
+          "first": "Francesco",
+          "last": "Forza",
+          "birth_year": 2008,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 19
+        },
+        {
+          "first": "Christian",
+          "last": "Melai",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 21
+        },
+        {
+          "first": "Federico",
+          "last": "Melani",
+          "birth_year": 2009,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 23
+        },
+        {
+          "first": "Antonio",
+          "last": "Pirrò",
+          "birth_year": 2008,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 26
+        },
+        {
+          "first": "Brando",
+          "last": "Mazzeo",
+          "birth_year": 2007,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 28
+        },
+        {
+          "first": "Gianmaria",
+          "last": "Fei",
+          "birth_year": 2007,
+          "role": "GK",
+          "nation": "Italy",
+          "number": 30
+        },
+        {
+          "first": "Mario",
+          "last": "Pietropaolo",
+          "birth_year": 2008,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 31
+        },
+        {
+          "first": "Piergiorgio",
+          "last": "Bonanno",
+          "birth_year": 2007,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 33
+        },
+        {
+          "first": "Robert",
+          "last": "Corduneanu",
+          "birth_year": 2009,
+          "role": "DC",
+          "nation": "Romania",
+          "number": 40
+        },
+        {
+          "first": "Niccolò",
+          "last": "Turnone",
+          "birth_year": 2007,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 44
+        },
+        {
+          "first": "Alessandro",
+          "last": "Perrotti",
+          "birth_year": 2008,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 73
+        },
+        {
+          "first": "Gabriele",
+          "last": "Colaciuri",
+          "birth_year": 2008,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 77
+        },
+        {
+          "first": "Angelo",
+          "last": "Martini",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 80
+        },
+        {
+          "first": "Federico",
+          "last": "Croci",
+          "birth_year": 2010,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 97
+        },
+        {
+          "first": "Mattia",
+          "last": "Magalotti",
+          "birth_year": 2008,
+          "role": "GK",
+          "nation": "Italy",
+          "number": 99
+        },
+        {
+          "first": "Giulio",
+          "last": "Tafi",
+          "birth_year": 2009,
+          "role": "GK",
+          "number": 71
+        }
+      ],
+      "snapshot_date": "2026-09-08"
+    },
+    {
+      "club": "Pisa",
+      "team": "Under 16",
+      "source": "https://pisasportingclub.com/la-primavera-e-le-ragazze-under-17-fanno-sorridere-lacademy/",
+      "players": [],
+      "match_observations": [
+        {
+          "date": "2026-09-13",
+          "opponent": "Torino",
+          "source": "https://www.toronews.net/giovanili/torino-come-e-andato-il-weekend-delle-giovanili-il-bilancio/amp/",
+          "listed_names": [
+            "Gjergji A.",
+            "Cuccu",
+            "Giliberti",
+            "Barsacchi",
+            "Tidula",
+            "Quattrini",
+            "Falconetti",
+            "Gjergji C.",
+            "Izzo",
+            "D'Ambrosio",
+            "Lattanzi",
+            "Lupi",
+            "Fusco",
+            "Conforti",
+            "Sacco",
+            "Piccioni",
+            "Annibale",
+            "Fontanarosa",
+            "Marcinnò",
+            "Fabbri"
+          ],
+          "coach_as_listed": "Rubicini"
+        }
+      ]
+    },
+    {
+      "club": "Pisa",
+      "team": "Under 15",
+      "source": "https://pisasportingclub.com/la-primavera-e-le-ragazze-under-17-fanno-sorridere-lacademy/",
+      "players": [],
+      "match_observations": [
+        {
+          "date": "2026-09-13",
+          "opponent": "Torino",
+          "source": "https://www.toronews.net/giovanili/torino-come-e-andato-il-weekend-delle-giovanili-il-bilancio/amp/",
+          "listed_names": [
+            "Capone",
+            "Mazzotta",
+            "Boeri",
+            "Cenacchi",
+            "Fusco",
+            "Sanna",
+            "Petruzzi",
+            "Pergioni",
+            "Cascone",
+            "Rossi",
+            "Bertini",
+            "Terreni",
+            "Bertini G.",
+            "Sinameta",
+            "Merciai",
+            "Brocchini",
+            "Scatena",
+            "Di Simone",
+            "Milani"
+          ],
+          "coach_as_listed": "Pucci"
+        }
+      ]
+    },
+    {
+      "club": "Pisa",
+      "team": "Under 14",
+      "source": "https://pisasportingclub.com/la-primavera-e-le-ragazze-under-17-fanno-sorridere-lacademy/",
+      "players": []
+    },
+    {
+      "club": "Fiorentina",
+      "team": "Under 16",
+      "source": "https://www.canteraviola.com/category/under-16/",
+      "players": [],
+      "coach": "Matia Balestracci",
+      "match_observations": [
+        {
+          "date": "2026-11-07",
+          "opponent": "Lecce",
+          "source": "https://oo.uslecce.it/news/542572449286/under-16-fiorentina-3-lecce-0-us-lecce",
+          "listed_names": [
+            "Minucci",
+            "Pistone",
+            "Lomi",
+            "Diatta",
+            "Latini",
+            "Haxhirai",
+            "Tali",
+            "Mushah",
+            "Mustapha",
+            "Floro Flores",
+            "Sorbini",
+            "Napoli",
+            "Trapani",
+            "Innocenti",
+            "Mignemi",
+            "Di Saroo",
+            "Jammeh",
+            "Lazzeri",
+            "Picardi",
+            "Bai"
+          ]
+        }
+      ]
+    },
+    {
+      "club": "Fiorentina",
+      "team": "Under 15",
+      "source": "https://www.canteraviola.com/category/under-16/",
+      "players": [],
+      "coach": "Fabio Zaza",
+      "match_observations": [
+        {
+          "date": "2026-11-07",
+          "opponent": "Lecce",
+          "source": "https://oo.uslecce.it/news/130255588870/under-15-fiorentina-3-lecce-1-us-lecce",
+          "listed_names": [
+            "Taddei",
+            "Biagioli",
+            "Bovo",
+            "Santoro",
+            "Kaba",
+            "Di Marino",
+            "Imbembo",
+            "Cecioni",
+            "Andrejic",
+            "Remorini",
+            "Bini",
+            "Di Salvo",
+            "Caselli",
+            "Scrofani",
+            "Ruffoni",
+            "Panci",
+            "Luci",
+            "Daddi",
+            "Cimino",
+            "Fanteria"
+          ]
+        }
+      ]
+    }
+  ]
+}

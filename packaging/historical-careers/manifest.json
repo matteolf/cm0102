@@ -2,7 +2,7 @@
   "schema": 1,
   "date_rules": 4,
   "people": 391034,
-  "interval_rows": 1190631,
+  "interval_rows": 1190633,
   "ambiguous_seasons_held": 226625,
   "sources": [
     {
@@ -218,7 +218,7 @@
   ],
   "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
   "save_policy": "New careers only; existing saves keep game transfers.",
-  "sha256": "d16bdcb5ad4dddfb0a3a79049c1da536e7b189665b654d760b1f9abf0bdb9a34",
+  "sha256": "a20506f9011d5a0052e6891901bc3053eca025b39d6e102010d9a233ffea9ff6",
   "biography_inputs": [
     {
       "file": "packaging/early-football/biographies.json",
@@ -247,5 +247,19 @@
     "rows": 1,
     "from": "2015-07-01",
     "date_precision": "Sporting-season boundary"
+  },
+  "toscana_career_review": {
+    "players": [
+      "Andrea Silenzi",
+      "Enrico Buonocore"
+    ],
+    "corrections": "packaging/toscana/verified-careers.tsv",
+    "date_precision": "Season start or first day of a documented transfer month. Multi-club periods without reliable boundaries are held.",
+    "sources": [
+      "https://www.legab.it/news/andrea-silenzi-la-storia-del-primo-italiano-in-premier-league",
+      "https://www.carrierecalciatori.it/it/giocatori/21622-Andrea%20Silenzi",
+      "https://www.carrierecalciatori.it/it/giocatori/4712-Enrico%20Buonocore",
+      "https://it.wikipedia.org/wiki/Enrico_Buonocore"
+    ]
   }
 }
