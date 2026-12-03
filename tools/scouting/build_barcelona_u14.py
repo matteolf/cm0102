@@ -1,20 +1,50 @@
 #!/usr/bin/env python3
-"""Build the reviewed, add-only Barcelona scouting bundle. Values are estimates."""
+"""Build the reviewed, add-only scouting and local roster bundle. Values are estimates."""
 import datetime as dt,hashlib,json,struct,unicodedata,zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',s.casefold()) if c.isalnum() and not unicodedata.combining(c))
 FIELDS='Acceleration Aggression Agility Anticipation Balance Bravery Consistency Corners Crossing Decisions Dirtiness Dribbling Finishing Flair FreeKicks Handling Heading ImportantMatches InjuryProneness Jumping Leadership LeftFoot LongShots Marking Movement NaturalFitness OneOnOnes Pace Passing Penalties Positioning Reflexes RightFoot Stamina Strength Tackling Teamwork Technique ThrowIns Versatility Vision WorkRate'.split()
 ROLES={'DC':(17,25),'MC':(19,25),'AMR':(20,23),'SC':(21,25)}
+def provisional_birth(player):
+ seed=hashlib.sha256(('provisional-birthday-v1|'+player['first']+'|'+player['last']).encode()).digest()
+ return dt.date(player['birth_year'],1,1)+dt.timedelta(days=int.from_bytes(seed[:4],'little')%365)
+
+def chiesina_rows():
+ data=json.loads((ROOT/'packaging/scouting/chiesina-roster.json').read_text())
+ result=[];careers=[]
+ for player in data['players']:
+  first,last=player['first'],player['last']
+  born=provisional_birth(player)
+  day=(born-dt.date(born.year,1,1)).days
+  begin=int(player['first_documented_date'].replace('-','')) if 'first_documented_date' in player else player['start_season']*10000+701
+  end=player['end_season_exclusive']*10000+701
+  r=bytearray(432)
+  for off,value in [(32,first),(84,last),(196,data['club']),(248,'Italy'),(300,'Italy')]:
+   label=value.encode('cp1252')
+   r[off:off+len(label)]=label
+  identity=norm(first)+'|'+norm(last)
+  r[:32]=hashlib.sha256(b'historical-player-v1\0'+identity.encode()).digest()
+  struct.pack_into('<HHI',r,188,born.year,day,1)
+  attrs=bytearray(70)
+  struct.pack_into('<hh',attrs,5,30,-1)
+  for index in {'GK':(15,), 'DC':(17,25), 'MC':(19,25), 'ML':(19,24), 'AMC':(20,25), 'SC':(21,25)}[player['role']]:
+   attrs[index]=20
+  r[352:422]=attrs
+  struct.pack_into('<H',r,430,0x8000|2026)
+  result.append((r,struct.pack('<4I',begin,player['start_season'],begin,0)))
+  careers.append(f'{first} {last}\t{born.year}\t{day}\tItaly\t{begin}\t{end}\t{data["club"]}\tItaly\n')
+ out=ROOT/'packaging/scouting/chiesina-careers.tsv'
+ out.write_text('# GOLDCAREERS1: Chiesina roster snapshots\n'+''.join(careers),encoding='cp1252',newline='\n')
+ return result
+
 def build():
  data=json.loads((ROOT/'packaging/scouting/barcelona-u14-2026.json').read_text());rows=[]
  for p in data['players']:
   r=bytearray(432);r[32:32+len(p['first'].encode('cp1252'))]=p['first'].encode('cp1252');r[84:84+len(p['last'].encode('cp1252'))]=p['last'].encode('cp1252')
   for off,s in [(196,'F.C. Barcelona'),(248,'Spain'),(300,'Spain')]:r[off:off+len(s)]=s.encode()
   if p.get('birth_date'):born=dt.date.fromisoformat(p['birth_date'])
-  else:
-   seed=hashlib.sha256(('provisional-birthday-v1|'+p['first']+'|'+p['last']).encode()).digest()
-   born=dt.date(p['birth_year'],1,1)+dt.timedelta(days=int.from_bytes(seed[:4],'little')%365)
+  else:born=provisional_birth(p)
   day=(born-dt.date(born.year,1,1)).days
   struct.pack_into('<HHI',r,188,born.year,day,int(not p.get('birth_date')))
   r[:32]=hashlib.sha256(b'historical-player-v1\0'+(norm(p['first'])+'|'+norm(p['last'])).encode()).digest()
@@ -32,8 +62,9 @@ def build():
   # No fabricated personality, injury tendency or career end date.
   struct.pack_into('<H',r,430,0x8000|2026)
   rows.append((r,struct.pack('<4I',20261202,2026,20261202,0)))
+ rows.extend(chiesina_rows())
  rows.sort(key=lambda t:t[0][:32]);body=b''.join(r for r,_ in rows);pack=b'BOSINPK1'+struct.pack('<4I',1,len(rows),432,zlib.crc32(body))+body
- digest=hashlib.sha256(pack).digest();token=digest.hex()[:16];meta=digest+b'Barcelona U14 2026; sourced scouting estimates; see packaging/scouting'.ljust(1024,b'\0')+b'\0'*8
+ digest=hashlib.sha256(pack).digest();token=digest.hex()[:16];meta=digest+b'Barcelona U14 and Chiesina Uzzanese; sourced scouting estimates; see packaging/scouting'.ljust(1024,b'\0')+b'\0'*8
  content=digest+b''.join(r+tail for r,tail in rows)+meta;cat=b'GLDIMP01'+struct.pack('<6I',3,len(rows),1,448,zlib.crc32(content),0)+content
  out=ROOT/'packaging/scouting/ScoutingImports';out.mkdir(exist_ok=True)
  for name,b in [(f'players-{token}.bin',pack),(f'catalog-{token}.dat',cat),('current',(token+'\n').encode())]:(out/name).write_bytes(b)

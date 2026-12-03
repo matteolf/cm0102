@@ -1,6 +1,7 @@
 #include "win.h"
 #include "club_teams.h"
 #include "club_teams_ui.h"
+#include "verified_clubs.h"
 #include "youth_club_screen.h"
 #include "youth_runtime.h"
 #include "youth_tactics_ui.h"
@@ -60,6 +61,52 @@ static int row_compare(const void *x,const void *y)
  if(c)return sort_reverse?(c<0?1:-1):(c<0?-1:1);
  return (a->id>b->id)-(a->id<b->id);
 }
+typedef struct {
+ unsigned club, from, until;
+ const char *label;
+} ClubStaffEntry;
+
+static const ClubStaffEntry club_staff[] = {
+#include "../../../packaging/club-organizations/club-staff.inc"
+};
+
+static unsigned club_info_date(void)
+{
+ static const int days[]={31,28,31,30,31,30,31,31,30,31,30,31};
+ int year=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u);
+ int leap=year%4==0&&(year%100!=0||year%400==0);
+ unsigned month=0;
+ while(month<11){
+  int length=days[month]+(month==1&&leap);
+  if(day<length)break;
+  day-=length;
+  month++;
+ }
+ return (unsigned)year*10000+(month+1)*100+(unsigned)day+1;
+}
+
+static void club_identity_info(unsigned organization,int top)
+{
+ int ponte=organization==ORG_YOUTH_ONLY;
+ unsigned identity=ponte?VERIFIED_PONTE:VERIFIED_CHIESINA;
+ const VerifiedClub *data=verified_clubs+identity;
+ char line[128];
+ snprintf(line,sizeof line,"%s - founded 1 July %u",ponte?"Youth-only club":"Amateur club",data->founding_year);
+ cell(area(top+57,1,NULL),0,line,0,0,1);
+ snprintf(line,sizeof line,"%s (PT), Italy",data->city);
+ cell(area(top+84,1,NULL),0,line,0,0,1);
+ snprintf(line,sizeof line,"%s%s%s",data->ground,data->secondary_ground?" / ":"",data->secondary_ground?data->secondary_ground:"");
+ cell(area(top+111,1,NULL),0,line,0,0,1);
+ cell(area(top+138,1,NULL),0,ponte?"Home: white and red / Away: blue":"Home: maroon / Away: white",0,0,1);
+ unsigned when=club_info_date();
+ int y=top+165;
+ for(size_t i=0;i<sizeof club_staff/sizeof *club_staff;i++){
+  const ClubStaffEntry *entry=club_staff+i;
+  if(entry->club!=identity||when<entry->from||when>=entry->until)continue;
+  cell(area(y,1,NULL),0,entry->label,0,0,1);
+  y+=25;
+ }
+}
 void club_teams_ui_build(uint32_t club,int top)
 {
  if(!scratch)scratch=rt_alloc_zero(144);
@@ -81,7 +128,12 @@ void club_teams_ui_build(uint32_t club,int top)
   for(unsigned t=0;t<CLUB_JUNIORES;t++)if(enabled(club,t))cell(ar,t,club_team_name(t),GROUP_ID,t,1);
   cell(ar,6,"All squads",GROUP_ID,CLUB_TEAMS,1);
  }
- ar=area(top+30,4,NULL);cell(ar,0,"Squad",0x7d78,0,1);cell(ar,1,"Tactics",0x7d78,1,1);cell(ar,2,"Calendar",0x7d78,2,1);cell(ar,3,"Table",0x7d78,3,1);
+ unsigned organization=club_organization(club);
+ ar=area(top+30,organization==ORG_NATIVE?4:5,NULL);cell(ar,0,"Squad",0x7d78,0,1);cell(ar,1,"Tactics",0x7d78,1,1);cell(ar,2,"Calendar",0x7d78,2,1);cell(ar,3,"Table",0x7d78,3,1);
+ if(organization!=ORG_NATIVE){
+  cell(ar,4,"Information",0x7d78,8,1);
+  if(slot(15)==8){club_identity_info(organization,top);return;}
+ }
  if(group<CLUB_TEAMS && youth_leagues_ui_build(club,group,slot(15),top))return;
  if(group<CLUB_TEAMS && youth_tactics_ui_build(club,group,slot(15),top,own(club)))return;
  uint32_t data=rt_club_roster_data(club,0),capacity=rt_club_roster_capacity(club),count=0;
@@ -125,7 +177,7 @@ int club_teams_ui_input(uint32_t club,uint32_t widget)
  if(slot(13)!=CLUB_TEAMS && !enabled(club,slot(13)))return 1;
  if(id==SORT_ID){if(v>=1 && v<=4){set_slot(DIRECTION_SLOT,slot(SORT_SLOT)==v?!slot(DIRECTION_SLOT):0);set_slot(SORT_SLOT,v);set_slot(14,0);}return 1;}
  if(id==PAGE_ID){if(v<UINT32_MAX/ROWS)set_slot(14,v);return 1;}
- if(id==0x7d78u){if(v==0 || v==1 || v==2 || v==3 || v==4 || v==6 || v==7){set_slot(15,v);set_slot(14,0);}return 1;}
+ if(id==0x7d78u){if(v==0 || v==1 || v==2 || v==3 || v==4 || v==6 || v==7 || (v==8 && club_organization(club)!=ORG_NATIVE)){set_slot(15,v);set_slot(14,0);}return 1;}
  if(id==0x7d8bu)return youth_leagues_ui_input(club,slot(13),id,v,own(club));
  if(id>=0x7d80u && id<=0x7d8au)return youth_tactics_ui_input(club,slot(13),id,v,own(club));
  if(cache_club!=club || v/32>=ROWS || v%32>=CLUB_TEAMS || !enabled(club,v%32) || !own(club))return 1;

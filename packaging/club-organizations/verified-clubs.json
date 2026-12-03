@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-12-02",
-  "implementation_status": "Research and user-confirmed timelines saved remotely after the build environment became unavailable. These facts and the Camarda diagnosis are not yet shipped in a new updater.",
+  "verified_on": "2026-12-03",
+  "implementation_status": "Verified identities are applied at database load and officials are displayed by date in Club teams / Information. During a career, a new club is activated on 1 July of its founding year and announced to all human managers.",
   "research_policy": "Before adding real clubs, verify nation, town, colours, grounds, founding year and status. Unknown data must not be inherited as factual identity from a template club.",
   "native_limits": [
-    "The native CM0102 club record has no documented founding-year field. Keep 1963 as sourced metadata rather than writing to an unrelated offset.",
+    "The native CM0102 club record has no documented founding-year field. Founding years are sourced metadata displayed in Club teams / Information.",
     "Native club status +0x64: 1 Professional, 2 Semi-Professional, 3 Amateur. Gold youth-only classification must also be shown in the information screen."
   ],
   "clubs": [
@@ -29,11 +29,14 @@
       ],
       "officials": [
         {
-          "name": "Pier Luigi Carmignani",
+          "name": "Pierluigi Carmignani",
           "role": "president",
-          "start_year": 1995,
+          "start_year": 2004,
           "end_date": null,
-          "timeline_source": "User confirmation 2026-12-02"
+          "timeline_source": "User-provided research update 2026-12-02",
+          "sources": [
+            "https://pistoiasport.com/chiesina-uzzanese-una-serata-che-ti-porta-nei-libri-di-storia/"
+          ]
         },
         {
           "name": "Angelo Anzevino",
@@ -41,15 +44,66 @@
           "start_year": 2002,
           "end_date": null,
           "timeline_source": "User confirmation 2026-12-02; spelling from FIGC"
+        },
+        {
+          "name": "Fabrizio Salvadori",
+          "role": "first-team manager",
+          "start_date": "2023-07-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://pistoiasport.com/verso-la-nuova-prima-categoria-cosi-riparte-il-chiesina-uzzanese/",
+            "https://sport.quotidiano.net/locale/calcio/dilettanti-prima-e-seconda-categoria-5886c9d1"
+          ]
+        },
+        {
+          "name": "Giacomo Tardiola",
+          "role": "sporting director and player",
+          "start_date": "2024-07-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://pistoiasport.com/verso-la-nuova-prima-categoria-cosi-riparte-il-chiesina-uzzanese/",
+            "https://www.toscanagol.it/2026/02/13/seconda-a-caccia-di-una-storica-doppietta-coppa-campionato-037100/"
+          ]
+        },
+        {
+          "name": "Filippo Remaschi",
+          "role": "goalkeeping coach",
+          "start_date": "2026-07-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://sport.quotidiano.net/locale/calcio/dilettanti-il-calciomercato-entra-nel-9c4af466"
+          ]
         }
-      ]
+      ],
+      "founding_date": "1963-07-01",
+      "founding_date_precision": "In-game sporting-season start requested by the user; source precision is the year.",
+      "founding_source_note": "The club and municipality date to the same year. 23 January 1963 is the date of municipal autonomy. The day of the club founding and the founding president are not documented in the supplied report.",
+      "sporting_history": [
+        {
+          "season": "2025/26",
+          "event": "Won Coppa Toscana di Seconda Categoria and earned promotion",
+          "date": "2026-04-02",
+          "source": "https://www.chiesinauzzanesecalcio.it/",
+          "result": "Chiesina Uzzanese 4-1 Terricciola",
+          "venue": "Gino Bozzi, Firenze",
+          "match_source": "https://pistoiasport.com/seconda-categoria-finale-coppa-toscana-polisportiva-terricciola-chiesina-uzzanese-2-aprile-2026/"
+        },
+        {
+          "season": "2026/27",
+          "competition": "Prima Categoria Toscana, Girone A",
+          "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-CRT-34-DEL-26-11-2026.pdf#page=85"
+        }
+      ],
+      "first_team_roster_source": "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+      "sourced_player_data": "../scouting/chiesina-roster.json",
+      "staff_date_precision": "Season bounds encode the documented sporting seasons. They are not asserted contract dates."
     },
     {
       "name": "Ponte 2000",
       "nation": "Italy",
       "city": "Ponte Buggianese",
       "province": "PT",
-      "founded_year": null,
+      "founded_year": 2000,
       "organization": "youth_only",
       "home_colours": [
         "White",
@@ -67,11 +121,33 @@
       ],
       "officials": [
         {
+          "name": "Pluto Irmeni",
+          "role": "president",
+          "start_year": 2000,
+          "end_year": 2005,
+          "end_year_exclusive": true,
+          "timeline_source": "User confirmation 2026-12-02; transition to Luca Lenzi known to year precision"
+        },
+        {
+          "name": "Caterina De Vito",
+          "role": "secretary",
+          "start_year": 2000,
+          "end_date": null,
+          "timeline_source": "User confirmation 2026-12-02",
+          "documented_roles": [
+            {
+              "date": "2026-08-01",
+              "role": "general secretary",
+              "source": "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+            }
+          ]
+        },
+        {
           "name": "Luca Lenzi",
           "role": "president",
           "start_year": 2005,
           "end_date": "2026-06-30",
-          "timeline_source": "User confirmation 2026-12-02; successor unknown"
+          "timeline_source": "User confirmation 2026-12-02; the sporting successor was reported on 1 August 2026."
         },
         {
           "name": "Davide Orsi",
@@ -88,8 +164,142 @@
           "end_season": "2025/26",
           "retired_from_season": "2026/27",
           "timeline_source": "User confirmation 2026-12-02"
+        },
+        {
+          "name": "Gianluca Stefanelli",
+          "role": "president",
+          "start_date": "2026-07-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+          ],
+          "start_date_precision": "User-confirmed 2026/27 sporting succession; encoded at the start of the season. Public announcement: 2026-08-01."
+        },
+        {
+          "name": "Virginia Bettaccini",
+          "role": "vice president",
+          "start_date": "2026-08-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+          ]
+        },
+        {
+          "name": "Antonella Cellai",
+          "role": "board member",
+          "start_date": "2026-08-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+          ]
+        },
+        {
+          "name": "Umberto Bettarini",
+          "role": "football school lead",
+          "start_date": "2026-08-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+          ]
+        },
+        {
+          "name": "Marco Meucci",
+          "role": "youth instructor",
+          "start_date": "2026-08-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+          ]
+        },
+        {
+          "name": "Michael Caretti",
+          "role": "youth instructor",
+          "start_date": "2026-08-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+          ]
+        },
+        {
+          "name": "Fabio Cappelli",
+          "role": "youth instructor",
+          "start_date": "2026-08-01",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+          ]
+        },
+        {
+          "name": "Virginia Bettaccini",
+          "role": "fixtures and grounds contact",
+          "start_date": "2026-11-04",
+          "end_date_exclusive": "2027-07-01",
+          "sources": [
+            "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-PT-18-DEL-04-11-2026.pdf#page=16"
+          ]
+        },
+        {
+          "name": "Roberto Benedetti",
+          "role": "fixtures and grounds contact",
+          "start_date": "2024-10-02",
+          "end_date_exclusive": "2025-07-01",
+          "sources": [
+            "https://toscana.lnd.it/wp-content/uploads/2024/10/CUPT-n.13-del-02-10-2024.pdf#page=51"
+          ]
         }
-      ]
+      ],
+      "founding_source": "User confirmation 2026-12-02",
+      "founding_date": "2000-07-01",
+      "founding_date_precision": "In-game sporting-season start requested by the user; source precision is the year.",
+      "affiliation": {
+        "federation": "FIGC",
+        "registration_number": "912053",
+        "coni_registration_date": "2006-10-06",
+        "source": "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=56387"
+      },
+      "registry_observations": [
+        {
+          "date": "2026-10-02",
+          "legal_representative": "Luca Lenzi",
+          "source": "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=56387",
+          "note": "This register observation is separate from the sporting presidency announced on 1 August 2026."
+        }
+      ],
+      "club_facilities": [
+        {
+          "name": "Stadio Fratelli Banditori",
+          "built_year": 1955,
+          "source": "https://comune.ponte-buggianese.pt.it/vivere-il-comune/luoghi/lo-stadio-fratelli-banditori/"
+        }
+      ],
+      "staff_date_precision": "The 2026-08-01 and 2026-11-04 bounds are public observation dates. The summer end bound is the end of the documented season.",
+      "documented_teams": [
+        {
+          "season": "2025/26",
+          "category": "Esordienti secondo anno",
+          "source": "https://toscana.lnd.it/wp-content/uploads/2026/02/CUPT-n.29-del-04-02-2026.pdf#page=25"
+        },
+        {
+          "season": "2026/27",
+          "category": "Primi Calci",
+          "opponents": [
+            "Borgo a Buggiano",
+            "AM Aglianese C"
+          ],
+          "sources": [
+            "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-SI-27-DEL-25-11-2026.pdf#page=26",
+            "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-PT-18-DEL-04-11-2026.pdf#page=29"
+          ]
+        }
+      ],
+      "sporting_succession": {
+        "season": "2026/27",
+        "from": "Luca Lenzi",
+        "to": "Gianluca Stefanelli",
+        "same_club": true,
+        "announced_on": "2026-08-01",
+        "source": "https://sport.quotidiano.net/locale/calcio/giovanile-il-ponte-2000-guarda-bb8b69bc"
+      }
     }
   ],
   "camarda": {
@@ -102,11 +312,6 @@
       "https://www.acmilan.com/en/teams/men-primavera/players/francesco-camarda",
       "https://www.figc.it/it/giovani/news/camarda-il-milan-sulla-pelle-e-la-fiorentina-nel-destino-dal-gol-scudetto-in-under-15-allesordio-da-record-in-x3p2xoxg"
     ],
-    "remaining": [
-      "Publish the permanent careers archive correction.",
-      "Repair old installed timeline rows without requiring reinstallation of the full career data.",
-      "Run the January 1 2022 regression with the old real career interval present, not merely an AC Milan name-alias fixture.",
-      "Build and publish the updater after the environment is accessible."
-    ]
+    "distribution": "The repository archive includes the corrected interval. The updater repairs the legacy row in installed career files in place."
   }
 }

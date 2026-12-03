@@ -199,6 +199,8 @@ static int free_agent(const uint8_t *r){return (r[430]=='F'&&r[431]=='A')||(!r[1
 #include "start_date.h"
 #include "historical_careers.inc"
 
+void historical_intake_clubs_changed(void){historical_careers_reset();}
+
 static int load_pack(void)
 {
  if(attempted)return pack!=NULL;

@@ -8,7 +8,7 @@ static int historical_world_overlay(const char *dir,int year)
  char magic[16]={0};int valid=fread(magic,1,10,f)==10&&!memcmp(magic,"GOLDHIST1\n",10);fclose(f);
  if(!valid)rt_fatal("invalid historical world marker");
  char log[300];if(!db_read(&merged,dir,log,sizeof log))rt_fatal("historical world: %s",log);
- loaded_file_clubs=count(&merged,T_CLUB);loaded_records=extra_clubs_add(&merged);loaded_season=year;loaded_staff_rows=(uint32_t)count(&merged,T_STAFF);
+ loaded_file_clubs=count(&merged,T_CLUB);loaded_records=extra_clubs_add(&merged);clubs_reserve_future(&merged,year);loaded_season=year;loaded_staff_rows=(uint32_t)count(&merged,T_STAFF);
  if(merged.staff_size!=STAFF_FILE_SIZE)rt_fatal("historical world requires canonical staff format");
  unsigned n=(unsigned)count(&merged,T_STAFF);uint8_t *inactive=calloc(n?n:1,1);if(!inactive)rt_fatal("historical world: out of memory");
  size_t end_size=0;char found[256];uint8_t *ends=read_all(dir,"gold-careers.bin",&end_size,found,sizeof found);

@@ -5,13 +5,13 @@ ManifestDPIAware true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
-Name "CM 01/02 Gold Edition 3.0 - Societa giovanili"
+Name "CM 01/02 Gold Edition 3.0 - Camarda e fondazioni"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
 VIProductVersion "3.0.0.0"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
-VIAddVersionKey "FileDescription" "Societa giovanili, contratti annuali e nuovi Piccoli Amici"
+VIAddVersionKey "FileDescription" "Fondazioni, rose e organigrammi societari"
 VIAddVersionKey "FileVersion" "3.0.0"
 VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckInstallation
@@ -55,6 +55,7 @@ Section "Programma e correzione permanente del catalogo"
  File "/oname=catalog-club-aliases.tsv" "../catalog-club-aliases.tsv"
  SetOutPath "$INSTDIR\game\ClubOrganizations"
  File "../club-organizations/figc-2026-27.json"
+ File "../club-organizations/verified-clubs.json"
  File "../club-organizations/extra-clubs.tsv"
  CreateDirectory "$INSTDIR\game\HistoricalClubs"
  ClearErrors
@@ -65,6 +66,8 @@ Section "Programma e correzione permanente del catalogo"
   MessageBox MB_OK|MB_ICONSTOP "Registrazione societa giovanili non completata."
   Quit
  ${EndIf}
+ SetOutPath "$INSTDIR\game\HistoricalCareers"
+ File "../scouting/chiesina-careers.tsv"
  SetOutPath "$INSTDIR\game\ScoutingImports"
  File "../../packaging/scouting/ScoutingImports/*"
  SetOutPath "$INSTDIR\game"
@@ -76,7 +79,8 @@ Section "Programma e correzione permanente del catalogo"
   MessageBox MB_OK|MB_ICONSTOP "Importazione delle promesse non completata."
   Quit
  ${EndIf}
- DetailPrint "Preparazione permanente di catalogo e database: rimozione club secondari..."
+ DetailPrint "Aggiornamento delle cronologie, del catalogo e dei database..."
+ ClearErrors
  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --repair-clubs' $0
  ${If} ${Errors}
  ${OrIf} $0 != 0

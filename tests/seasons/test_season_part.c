@@ -30,6 +30,7 @@ void o_008423f0(void){}
 void o_00843e10(void){}
 void historical_intake_reset(void){}
 void historical_intake_day(void){}
+void historical_intake_clubs_changed(void){}
 void academy_day(void){}
 uint32_t rt_league_entry_count(void){return 35;}
 int youth_leagues_sync(void){return 0;}

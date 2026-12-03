@@ -13,7 +13,7 @@ static inline unsigned club_organization(uint32_t club)
  uint32_t base=rd32(g_mem,0xae23b4u),n=rd32(g_mem,0xae235cu);
  if(!base||club<base||(club-base)%581u||(club-base)/581u>=n)return ORG_NATIVE;
  uint32_t nb=rd32(g_mem,0xae23a8u),nn=rd32(g_mem,0xae2350u),nation=rd32(g_mem,club+0x53);
- if(!nb||!nn)return ORG_NATIVE;
+ if(!nb||!nn||!nation)return ORG_NATIVE;
  if(nation<nn)nation=nb+nation*290u;
  if(nation<nb||(nation-nb)%290u||(nation-nb)/290u>=nn)return ORG_NATIVE;
  const char *country=(char*)g_mem+nation+4;
