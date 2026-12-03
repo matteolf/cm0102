@@ -779,6 +779,14 @@ static void activate_founded_clubs(int announce,int exact)
         ClubFounding found=ground_country?club_founding(name,ground_country):(ClubFounding){0};
         if(!found.date)found=club_founding(name,NULL);
         if(!found.date)continue;
+        unsigned closed=club_dissolution_boundary(found.end);
+        if(closed){
+            int end_year=(int)(closed/10000u);
+            if(year>end_year||(year==end_year&&day>=club_founding_day(closed))){
+                g_mem[club+CLUB_LAST_POSITION]=CLUB_DISSOLVED;
+                continue;
+            }
+        }
         int founded_year=(int)(found.date/10000u),founded_day=club_founding_day(found.date);
         if(year<founded_year||(year==founded_year&&day<founded_day))continue;
         int today=year==founded_year&&day==founded_day;

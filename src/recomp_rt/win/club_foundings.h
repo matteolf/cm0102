@@ -8,11 +8,11 @@
 /* In an unaffiliated row the last-division position is unused (normally
  * 255). Reserve 254 for a future founding so extinct clubs stay extinct.
  * The native serializer retains this byte and handles the null nation. */
-enum { CLUB_FOUNDING_PENDING = 254, CLUB_LAST_POSITION = 0x5f };
+enum { CLUB_FOUNDING_PENDING = 254, CLUB_DISSOLVED = 253, CLUB_LAST_POSITION = 0x5f };
 
 typedef struct {
     const char *name, *nation_code;
-    unsigned date;
+    unsigned date, end;
 } ClubFounding;
 
 static const ClubFounding sourced_club_foundings[] = {
@@ -31,7 +31,7 @@ static inline ClubFounding club_founding(const char *name,const char *nation_cod
     gold_club_parent_key(name,key);
     const VerifiedClub *verified=verified_club_by_key(key);
     if(verified&&(!nation_code||!strncmp(nation_code,"ITA",3)))
-        return (ClubFounding){verified->name,"ITA",verified->founding_year*10000u+701u};
+        return (ClubFounding){verified->name,"ITA",verified->founding_year*10000u+701u,0};
     if(lo==SOURCED_CLUB_FOUNDINGS||strcmp(sourced_club_foundings[lo].name,name))return (ClubFounding){0};
     if(!nation_code){
         if(lo+1<SOURCED_CLUB_FOUNDINGS&&!strcmp(sourced_club_foundings[lo+1].name,name))return (ClubFounding){0};
@@ -42,6 +42,14 @@ static inline ClubFounding club_founding(const char *name,const char *nation_cod
         lo++;
     }
     return (ClubFounding){0};
+}
+
+/* A year-only closure preserves the recorded year and becomes effective
+ * after that calendar year, avoiding an invented last day of activity. */
+static inline unsigned club_dissolution_boundary(unsigned end)
+{
+    if(!end)return 0;
+    return end<10000u?(end+1u)*10000u+101u:end;
 }
 
 static inline int club_founding_day(unsigned date)

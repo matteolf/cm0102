@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 import csv
 import datetime as dt
+import json
 from pathlib import Path
 import re
 import struct
@@ -55,7 +56,7 @@ def normalized(name, strip_club_words=False):
     return "".join(tokens)
 
 
-def archive_clubs(path):
+def archive_clubs(path, include_short=False):
     files = read(path)
     index = files["index.dat"]
     tables = {}
@@ -69,7 +70,8 @@ def archive_clubs(path):
         nation = i32(club, 83)
         if 0 <= nation < len(tables[4]):
             country = tables[4][nation]
-            yield txt(club[4:55]), txt(country[83:87]), txt(country[4:55])
+            identity = (txt(club[4:55]), txt(country[83:87]), txt(country[4:55]))
+            yield (*identity, txt(club[56:82])) if include_short else identity
 
 
 def date(row, nation, alternate):
@@ -101,12 +103,27 @@ def date(row, nation, alternate):
     return None
 
 
+def dissolution(row, founding):
+    value = row.get("dissolved", "")
+    if re.fullmatch(r"[0-9]{4}", value):
+        year = int(value)
+        return year if founding.year <= year <= 2026 else 0
+    if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        try:
+            end = dt.date.fromisoformat(value)
+        except ValueError:
+            return 0
+        if founding <= end <= dt.date(2026, 12, 31):
+            return int(end.strftime("%Y%m%d"))
+    return 0
+
+
 def quote(text):
     return '"' + "".join(chr(b) if 32 <= b < 127 and chr(b) not in '"\\' else f"\\{b:03o}"
                          for b in text.encode("cp1252")) + '"'
 
 
-def build(source, labels, archives, output):
+def build(source, labels, archives, output, additions=None):
     with source.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     by_id = {row["wikidata"]: row for row in rows}
@@ -155,7 +172,7 @@ def build(source, labels, archives, output):
         official = OFFICIAL_DATES.get((code, key))
         if official:
             when, reference = official
-            result.append((name, code, when, reference, True))
+            result.append((name, code, when, 0, reference, True))
             continue
         known = KNOWN_IDS.get((code, key))
         matches = [by_id[known]] if known else exact[key] or list(extra[key].values()) or (aliases[alias] if len(alias) >= 5 else [])
@@ -169,18 +186,29 @@ def build(source, labels, archives, output):
         if not information:
             continue
         when, reference, exact = information
-        result.append((name, code, int(when.strftime("%Y%m%d")), reference, exact))
+        result.append((name, code, int(when.strftime("%Y%m%d")), dissolution(match, when), reference, exact))
 
+    if additions:
+        extra = json.loads(additions.read_text())["new_clubs"]
+        pairs = {(row[0], row[1]) for row in result}
+        for entry in extra:
+            name, code = entry["name"],entry["nation_code"]
+            if (name,code) in pairs:
+                raise ValueError(f"duplicate club data: {name} ({code})")
+            founded = int(entry["founding"].replace("-", ""))
+            result.append((name,code,founded,entry["dissolved"] or 0,entry["wikidata"],
+                           entry["founding_precision"] == "day"))
+            pairs.add((name,code))
     result.sort(key=lambda row: (row[0].encode("cp1252"), row[1]))
     with output.open("w", encoding="ascii", newline="\n") as out:
         out.write(f"/* Wikidata CC0 snapshot: {SOURCE}\n"
                   f" * Alternate labels and dates: {LABEL_SOURCE if labels else 'none'}\n"
                   f" * {len(result)} Gold club name/country pairs with a unique source match.\n"
-                  " * Source date precision: exact or sporting-season convention. */\n")
-        for name, code, when, entity, exact in result:
+                  " * End dates: YYYY (year only), YYYYMMDD (day), or 0 (unrecorded). */\n")
+        for name, code, when, end, entity, exact in result:
             precision = "exact" if exact else "season start"
-            out.write(f"{{{quote(name)}, {quote(code)}, {when}u}}, /* {entity}, {precision} */\n")
-    print(f"{len(result)} matched names out of {len(clubs)} distinct names in {len(archives)} archives")
+            out.write(f"{{{quote(name)}, {quote(code)}, {when}u, {end}u}}, /* {entity}, {precision} */\n")
+    print(f"{len(result)} matched names, {sum(bool(row[3]) for row in result)} with dissolution dates")
 
 
 if __name__ == "__main__":
@@ -189,5 +217,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("archives", type=Path, nargs="+")
     parser.add_argument("--labels", type=Path)
+    parser.add_argument("--additions", type=Path)
     args = parser.parse_args()
-    build(args.source, args.labels, args.archives, args.output)
+    build(args.source, args.labels, args.archives, args.output, args.additions)

@@ -1,7 +1,7 @@
 #include "win.h"
 #include "club_teams.h"
 #include "club_teams_ui.h"
-#include "verified_clubs.h"
+#include "club_foundings.h"
 #include "youth_club_screen.h"
 #include "youth_runtime.h"
 #include "youth_tactics_ui.h"
@@ -107,6 +107,27 @@ static void club_identity_info(unsigned organization,int top)
   y+=25;
  }
 }
+static ClubFounding club_lifecycle(uint32_t club)
+{
+ uint32_t nation=rd32(g_mem,club+0x53),base=rd32(g_mem,0xae23a8u),count=rd32(g_mem,0xae2350u);
+ const char *code=NULL;
+ if(base&&nation>=base&&(nation-base)%290u==0&&(nation-base)/290u<count)
+  code=win_str(nation+83);
+ return club_founding(win_str(club+4),code);
+}
+static void club_lifecycle_info(ClubFounding found,int top)
+{
+ char line[128];
+ if(found.date){
+  snprintf(line,sizeof line,"Fondazione: %02u/%02u/%04u",found.date%100u,found.date/100u%100u,found.date/10000u);
+  cell(area(top+57,1,NULL),0,line,0,0,1);
+ }
+ if(found.end){
+  if(found.end<10000u)snprintf(line,sizeof line,"Cessazione documentata: %u (anno)",found.end);
+  else snprintf(line,sizeof line,"Cessazione documentata: %02u/%02u/%04u",found.end%100u,found.end/100u%100u,found.end/10000u);
+  cell(area(top+84,1,NULL),0,line,0,0,1);
+ }
+}
 void club_teams_ui_build(uint32_t club,int top)
 {
  if(!scratch)scratch=rt_alloc_zero(144);
@@ -129,10 +150,16 @@ void club_teams_ui_build(uint32_t club,int top)
   cell(ar,6,"All squads",GROUP_ID,CLUB_TEAMS,1);
  }
  unsigned organization=club_organization(club);
- ar=area(top+30,organization==ORG_NATIVE?4:5,NULL);cell(ar,0,"Squad",0x7d78,0,1);cell(ar,1,"Tactics",0x7d78,1,1);cell(ar,2,"Calendar",0x7d78,2,1);cell(ar,3,"Table",0x7d78,3,1);
- if(organization!=ORG_NATIVE){
+ ClubFounding found=club_lifecycle(club);
+ int information=organization!=ORG_NATIVE||found.date||found.end;
+ ar=area(top+30,information?5:4,NULL);cell(ar,0,"Squad",0x7d78,0,1);cell(ar,1,"Tactics",0x7d78,1,1);cell(ar,2,"Calendar",0x7d78,2,1);cell(ar,3,"Table",0x7d78,3,1);
+ if(information){
   cell(ar,4,"Information",0x7d78,8,1);
-  if(slot(15)==8){club_identity_info(organization,top);return;}
+  if(slot(15)==8){
+   if(organization!=ORG_NATIVE)club_identity_info(organization,top);
+   else club_lifecycle_info(found,top);
+   return;
+  }
  }
  if(group<CLUB_TEAMS && youth_leagues_ui_build(club,group,slot(15),top))return;
  if(group<CLUB_TEAMS && youth_tactics_ui_build(club,group,slot(15),top,own(club)))return;
@@ -177,7 +204,7 @@ int club_teams_ui_input(uint32_t club,uint32_t widget)
  if(slot(13)!=CLUB_TEAMS && !enabled(club,slot(13)))return 1;
  if(id==SORT_ID){if(v>=1 && v<=4){set_slot(DIRECTION_SLOT,slot(SORT_SLOT)==v?!slot(DIRECTION_SLOT):0);set_slot(SORT_SLOT,v);set_slot(14,0);}return 1;}
  if(id==PAGE_ID){if(v<UINT32_MAX/ROWS)set_slot(14,v);return 1;}
- if(id==0x7d78u){if(v==0 || v==1 || v==2 || v==3 || v==4 || v==6 || v==7 || (v==8 && club_organization(club)!=ORG_NATIVE)){set_slot(15,v);set_slot(14,0);}return 1;}
+ if(id==0x7d78u){if(v==0 || v==1 || v==2 || v==3 || v==4 || v==6 || v==7 || v==8){set_slot(15,v);set_slot(14,0);}return 1;}
  if(id==0x7d8bu)return youth_leagues_ui_input(club,slot(13),id,v,own(club));
  if(id>=0x7d80u && id<=0x7d8au)return youth_tactics_ui_input(club,slot(13),id,v,own(club));
  if(cache_club!=club || v/32>=ROWS || v%32>=CLUB_TEAMS || !enabled(club,v%32) || !own(club))return 1;

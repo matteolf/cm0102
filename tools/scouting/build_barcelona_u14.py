@@ -38,6 +38,36 @@ def chiesina_rows():
  out.write_text('# GOLDCAREERS1: Chiesina roster snapshots\n'+''.join(careers),encoding='cp1252',newline='\n')
  return result
 
+def world_cup_rows():
+ data=json.loads((ROOT/'packaging/scouting/world-cup-2026.json').read_text())
+ begin,end=data['snapshot_window']
+ rows=[];careers=[]
+ for player in data['records']:
+  if player.get('gold_intake')!='add only':continue
+  born=dt.date.fromisoformat(player['birth'])
+  day=(born-dt.date(born.year,1,1)).days
+  first,last=player['first'],player['last']
+  r=bytearray(432)
+  for off,value in [(32,first),(84,last),(196,player['gold_club']),
+                    (248,player['club_nation']),(300,player['nation'])]:
+   label=value.encode('cp1252')
+   if not label or len(label)>50:raise ValueError(f'Invalid player field: {value}')
+   r[off:off+len(label)]=label
+  identity=norm(first)+'|'+norm(last)
+  r[:32]=hashlib.sha256(b'historical-player-v1\0'+identity.encode()).digest()
+  struct.pack_into('<HH',r,188,born.year,day)
+  attrs=bytearray(70)
+  struct.pack_into('<hh',attrs,5,100,-1)
+  for index in {'GK':(15,), 'DF':(17,25), 'MF':(19,25), 'FW':(21,25)}[player['position']]:
+   attrs[index]=20
+  r[352:422]=attrs
+  struct.pack_into('<H',r,430,0x8000|2026)
+  rows.append((r,struct.pack('<4I',begin,2026,begin,0)))
+  careers.append(f'{first} {last}\t{born.year}\t{day}\t{player["nation"]}\t{begin}\t{end}\t{player["gold_club"]}\t{player["club_nation"]}\n')
+ out=ROOT/'packaging/scouting/world-cup-2026-careers.tsv'
+ out.write_text('# GOLDCAREERS1: FIFA World Cup 2026 squad snapshot\n'+''.join(careers),encoding='cp1252',newline='\n')
+ return rows
+
 def build():
  data=json.loads((ROOT/'packaging/scouting/barcelona-u14-2026.json').read_text());rows=[]
  for p in data['players']:
@@ -63,8 +93,11 @@ def build():
   struct.pack_into('<H',r,430,0x8000|2026)
   rows.append((r,struct.pack('<4I',20261202,2026,20261202,0)))
  rows.extend(chiesina_rows())
- rows.sort(key=lambda t:t[0][:32]);body=b''.join(r for r,_ in rows);pack=b'BOSINPK1'+struct.pack('<4I',1,len(rows),432,zlib.crc32(body))+body
- digest=hashlib.sha256(pack).digest();token=digest.hex()[:16];meta=digest+b'Barcelona U14 and Chiesina Uzzanese; sourced scouting estimates; see packaging/scouting'.ljust(1024,b'\0')+b'\0'*8
+ rows.extend(world_cup_rows())
+ rows.sort(key=lambda t:t[0][:32])
+ if len({bytes(r[:32]) for r,_ in rows})!=len(rows):raise ValueError('Duplicate scouting identity')
+ body=b''.join(r for r,_ in rows);pack=b'BOSINPK1'+struct.pack('<4I',1,len(rows),432,zlib.crc32(body))+body
+ digest=hashlib.sha256(pack).digest();token=digest.hex()[:16];meta=digest+b'Barcelona U14, Chiesina Uzzanese and FIFA 2026 squads; sourced estimates; see packaging/scouting'.ljust(1024,b'\0')+b'\0'*8
  content=digest+b''.join(r+tail for r,tail in rows)+meta;cat=b'GLDIMP01'+struct.pack('<6I',3,len(rows),1,448,zlib.crc32(content),0)+content
  out=ROOT/'packaging/scouting/ScoutingImports';out.mkdir(exist_ok=True)
  for name,b in [(f'players-{token}.bin',pack),(f'catalog-{token}.dat',cat),('current',(token+'\n').encode())]:(out/name).write_bytes(b)

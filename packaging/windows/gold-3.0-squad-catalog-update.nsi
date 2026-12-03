@@ -5,13 +5,13 @@ ManifestDPIAware true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !define PROGRAM "CM 01-02 Gold Edition.exe"
-Name "CM 01/02 Gold Edition 3.0 - Camarda e fondazioni"
+Name "CM 01/02 Gold Edition 3.0 - Database storico"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
 VIProductVersion "3.0.0.0"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
-VIAddVersionKey "FileDescription" "Fondazioni, rose e organigrammi societari"
+VIAddVersionKey "FileDescription" "Fondazioni, cessazioni societarie e rose Mondiali 2026"
 VIAddVersionKey "FileVersion" "3.0.0"
 VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckInstallation
@@ -57,6 +57,7 @@ Section "Programma e correzione permanente del catalogo"
  File "../club-organizations/figc-2026-27.json"
  File "../club-organizations/verified-clubs.json"
  File "../club-organizations/extra-clubs.tsv"
+ File "../club-organizations/researched-clubs.tsv"
  CreateDirectory "$INSTDIR\game\HistoricalClubs"
  ClearErrors
  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --merge-historical-clubs "$INSTDIR\game\ClubOrganizations\extra-clubs.tsv" "$INSTDIR\game\HistoricalClubs\clubs.tsv"' $0
@@ -66,8 +67,19 @@ Section "Programma e correzione permanente del catalogo"
   MessageBox MB_OK|MB_ICONSTOP "Registrazione societa giovanili non completata."
   Quit
  ${EndIf}
+ ClearErrors
+ ExecWait '"$INSTDIR\game\add from downloaded database.exe" --merge-historical-clubs "$INSTDIR\game\ClubOrganizations\researched-clubs.tsv" "$INSTDIR\game\HistoricalClubs\clubs.tsv"' $0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
+  SetErrorLevel 9
+  MessageBox MB_OK|MB_ICONSTOP "Aggiornamento delle societa storiche non completato."
+  Quit
+ ${EndIf}
+ SetOutPath "$INSTDIR\game\ClubOrganizations"
+ File "../scouting/world-cup-2026.json"
  SetOutPath "$INSTDIR\game\HistoricalCareers"
  File "../scouting/chiesina-careers.tsv"
+ File "../scouting/world-cup-2026-careers.tsv"
  SetOutPath "$INSTDIR\game\ScoutingImports"
  File "../../packaging/scouting/ScoutingImports/*"
  SetOutPath "$INSTDIR\game"
@@ -76,7 +88,7 @@ Section "Programma e correzione permanente del catalogo"
  ${If} ${Errors}
  ${OrIf} $0 != 0
   SetErrorLevel 8
-  MessageBox MB_OK|MB_ICONSTOP "Importazione delle promesse non completata."
+  MessageBox MB_OK|MB_ICONSTOP "Importazione delle rose non completata."
   Quit
  ${EndIf}
  DetailPrint "Aggiornamento delle cronologie, del catalogo e dei database..."

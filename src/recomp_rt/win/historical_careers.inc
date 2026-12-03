@@ -33,7 +33,7 @@ static uint32_t career_at(const char *key,unsigned when)
 static void historical_careers_load(int live)
 {
  historical_careers_reset();career_loaded=1;
- static const char *files[]={"careers.tsv","chiesina-careers.tsv"};
+ static const char *files[]={"careers.tsv","chiesina-careers.tsv","world-cup-2026-careers.tsv"};
  FILE *inputs[sizeof files/sizeof *files];
  char path[1600];
  unsigned open=0;

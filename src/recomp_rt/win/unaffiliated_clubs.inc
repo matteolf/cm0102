@@ -118,6 +118,29 @@ static void verified_club_identity(Db *db, int id, int nation, const char *key)
  touch(db,T_CLUB);
 }
 
+typedef struct {
+ const char *name,*nation,*city,*stadium;
+} ResearchedClubGround;
+static const ResearchedClubGround researched_grounds[]={
+#include "../../../packaging/club-organizations/researched-club-grounds.inc"
+};
+
+static void researched_club_ground(Db *db,int id,int nation,const char *name)
+{
+ const char *code=(char*)extra_row(db,T_NATION,nation)+83;
+ for(size_t i=0;i<sizeof researched_grounds/sizeof *researched_grounds;i++){
+  const ResearchedClubGround *data=researched_grounds+i;
+  if(strcmp(data->name,name)||strncmp(code,data->nation,3))continue;
+  int city=verified_club_city(db,nation,data->city);
+  int ground=verified_club_ground(db,city,data->stadium);
+  uint8_t *club=extra_row(db,T_CLUB,id);
+  put32(club+0x69,(uint32_t)ground);
+  put32(club+0x6e,UINT32_MAX);
+  touch(db,T_CLUB);
+  return;
+ }
+}
+
 static int extra_clubs_add(Db *db)
 {
  char path[1300],line[512];snprintf(path,sizeof path,"%s/HistoricalClubs/clubs.tsv",win_game_dir);
@@ -145,8 +168,11 @@ static int extra_clubs_add(Db *db)
   for(unsigned i=0;i<original+added;i++){
    uint8_t *c=extra_row(db,T_CLUB,(int)i);int cn=gets32(c+83);
    if(cn==ni&&template<0)template=(int)i;
-   char existing_key[52];gold_club_parent_key((char*)c+4,existing_key);
-   int academy_alias=verified&&!strcmp(existing_key,requested_key);
+   int academy_alias=0;
+   if(verified){
+    char existing_key[52];gold_club_parent_key((char*)c+4,existing_key);
+    academy_alias=!strcmp(existing_key,requested_key);
+   }
    if(!strcmp((char*)c+4,name)||academy_alias){
     if(cn==ni){id=(int)i;break;}
     if(cn<0&&gets32(c+87)<0)orphan=(int)i;
@@ -168,6 +194,7 @@ static int extra_clubs_add(Db *db)
    for(int o=480;o<560;o+=4)put32(c+o,UINT32_MAX);c[580]=0;
   }
   if(verified)verified_club_identity(db,id,ni,requested_key);
+  else if(fresh)researched_club_ground(db,id,ni,name);
   extra_club_keep[id]=fresh?2:1;
  }
  if(ferror(f)){fclose(f);rt_fatal("cannot read extra club registry");}fclose(f);
@@ -194,7 +221,9 @@ static void clubs_reserve_future(Db *db, int year)
   char name[52];field(club+4,51,name);
   const char *code=(char*)extra_row(db,T_NATION,nation)+83;
   ClubFounding found=club_founding(name,code);
-  if(!found.date||found.date<start_date)continue;
+  unsigned closed=club_dissolution_boundary(found.end);
+  int dissolved=closed&&closed<=start_date&&gets32(club+0x57)<0&&gets32(club+0x60)<0;
+  if((!found.date||found.date<start_date)&&!dissolved)continue;
   ClubFounding unqualified=club_founding(name,NULL);
   if(!unqualified.date||strncmp(unqualified.nation_code,found.nation_code,3)){
    /* A name shared by countries can be restored via its home city's nation. */
@@ -214,7 +243,7 @@ static void clubs_reserve_future(Db *db, int year)
   put32(club+0x57,UINT32_MAX);
   put32(club+0x5b,UINT32_MAX);
   put32(club+0x60,UINT32_MAX);
-  club[CLUB_LAST_POSITION]=CLUB_FOUNDING_PENDING;
+  club[CLUB_LAST_POSITION]=dissolved?CLUB_DISSOLVED:CLUB_FOUNDING_PENDING;
   club[0x244]=0;
   for(int offset=0x9b;offset<=0xd3;offset+=4)put32(club+offset,UINT32_MAX);
   for(int offset=0xd7;offset<0x1db;offset+=4)put32(club+offset,UINT32_MAX);
@@ -231,7 +260,7 @@ static void clubs_reserve_future(Db *db, int year)
    staff[61]=14;
    touch(db,T_STAFF);
   }
-  fprintf(stderr,"recomp: %d clubs reserved until their founding date\n",reserved);
+  fprintf(stderr,"recomp: %d clubs held outside the active database by founding or dissolution dates\n",reserved);
  }
  free(future);
 }
