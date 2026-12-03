@@ -41,7 +41,7 @@ def toscana_academy_rows():
   if not team['team'].startswith('Primavera'):
    continue
   for player in team['players']:
-   if not player.get('nation'):
+   if not player.get('nation') or player.get('transferred_to'):
     continue
    roster.append(player | {
     'club': team['club'], 'start_season': 2026, 'end_season_exclusive': 2027,
