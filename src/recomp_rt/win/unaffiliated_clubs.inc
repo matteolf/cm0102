@@ -123,6 +123,7 @@ typedef struct {
 } ResearchedClubGround;
 static const ResearchedClubGround researched_grounds[]={
 #include "../../../packaging/club-organizations/researched-club-grounds.inc"
+#include "../../../packaging/pistoia/club-grounds.inc"
 };
 
 static void researched_club_ground(Db *db,int id,int nation,const char *name)

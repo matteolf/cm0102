@@ -1,6 +1,6 @@
 /* Wikidata CC0 snapshot: https://github.com/Tristan-Hotham/football-origins/blob/a71e7d25666a4dffddc1726eb0f5741d480d046d/data/clubs.csv
  * Alternate labels and dates: https://github.com/florentfougeres/OpenFootballBase-Data/blob/17b61d2618c463016fd24f270e0206a2e9befd35/data/source/clubs_football.csv
- * 5662 Gold club name/country pairs with a unique source match.
+ * 5663 Gold club name/country pairs with a unique source match.
  * End dates: YYYY (year only), YYYYMMDD (day), or 0 (unrecorded). */
 {"1. FC Frankfurt", "GER", 20120701u, 0u}, /* Q286577, season start */
 {"1. FC Heidenheim 1846", "GER", 20070701u, 0u}, /* Q162251, season start */
@@ -2768,6 +2768,7 @@
 {"Inter Sibiu", "ROM", 19820701u, 0u}, /* Q533005, season start */
 {"Inter Toronto FC", "CAN", 20180101u, 0u}, /* Q53590124, season start */
 {"Intercap Esporte Clube", "BRA", 19720101u, 0u}, /* Q9199234, season start */
+{"Intercomunale Monsummano", "ITA", 19210701u, 0u}, /* https://www.monsummanocalcio.it/, season start */
 {"Internapoli", "ITA", 19640701u, 0u}, /* Q16848188, season start */
 {"Internazionale", "ITA", 19080309u, 0u}, /* Q631, exact */
 {"Interporto Futebol Clube", "BRA", 19900101u, 0u}, /* Q6056430, season start */

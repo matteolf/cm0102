@@ -199,6 +199,10 @@ def build(source, labels, archives, output, additions=None):
             result.append((name,code,founded,entry["dissolved"] or 0,entry["wikidata"],
                            entry["founding_precision"] == "day"))
             pairs.add((name,code))
+    # The provincial updater installs this club through the extra-club registry.
+    result = [row for row in result if row[:2] != ("Intercomunale Monsummano", "ITA")]
+    result.append(("Intercomunale Monsummano", "ITA", 19210701, 0,
+                   "https://www.monsummanocalcio.it/", False))
     result.sort(key=lambda row: (row[0].encode("cp1252"), row[1]))
     with output.open("w", encoding="ascii", newline="\n") as out:
         out.write(f"/* Wikidata CC0 snapshot: {SOURCE}\n"

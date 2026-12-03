@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the reviewed, add-only scouting and local roster bundle. Values are estimates."""
+import csv
 import datetime as dt,hashlib,json,struct,unicodedata,zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -12,6 +13,27 @@ def provisional_birth(player):
 
 def chiesina_rows():
  data=json.loads((ROOT/'packaging/scouting/chiesina-roster.json').read_text())
+ return local_roster_rows(data, ROOT/'packaging/scouting/chiesina-careers.tsv')
+
+def pistoia_rows():
+ directory = ROOT / 'packaging/pistoia'
+ club = 'Intercomunale Monsummano'
+ roles = {'goalkeeper': 'GK', 'defender': 'DC', 'midfielder': 'MC', 'forward': 'SC', 'player': ''}
+ players = []
+ with (directory / 'roster-observations.tsv').open(encoding='utf-8', newline='') as stream:
+  for row in csv.DictReader(stream, delimiter='\t'):
+   if row['club'] != club or '/stagione-2026-2027/' not in row['source'] or row['role'] not in roles or not row['birth_year']:
+    continue
+   given_names = 2 if row['person'] in {'Gian Paolo Fiore', 'Tommaso Paolo Torracchi', 'Alessio Costantino Rinaldi'} else 1
+   parts = row['person'].split()
+   first, last = ' '.join(parts[:given_names]), ' '.join(parts[given_names:])
+   players.append({
+    'first': first, 'last': last, 'birth_year': int(row['birth_year']),
+    'role': roles[row['role']], 'start_season': 2026, 'end_season_exclusive': 2027,
+   })
+ return local_roster_rows({'club': club, 'players': players}, directory / 'pistoia-careers.tsv')
+
+def local_roster_rows(data, out):
  result=[];careers=[]
  for player in data['players']:
   first,last=player['first'],player['last']
@@ -28,14 +50,14 @@ def chiesina_rows():
   struct.pack_into('<HHI',r,188,born.year,day,1)
   attrs=bytearray(70)
   struct.pack_into('<hh',attrs,5,30,-1)
-  for index in {'GK':(15,), 'DC':(17,25), 'MC':(19,25), 'ML':(19,24), 'AMC':(20,25), 'SC':(21,25)}[player['role']]:
+  for index in {'GK':(15,), 'DC':(17,25), 'MC':(19,25),'':(), 'ML':(19,24), 'AMC':(20,25), 'SC':(21,25)}[player['role']]:
    attrs[index]=20
   r[352:422]=attrs
   struct.pack_into('<H',r,430,0x8000|2026)
   result.append((r,struct.pack('<4I',begin,player['start_season'],begin,0)))
   careers.append(f'{first} {last}\t{born.year}\t{day}\tItaly\t{begin}\t{end}\t{data["club"]}\tItaly\n')
- out=ROOT/'packaging/scouting/chiesina-careers.tsv'
- out.write_text('# GOLDCAREERS1: Chiesina roster snapshots\n'+''.join(careers),encoding='cp1252',newline='\n')
+ header = 'Chiesina roster snapshots' if out.name == 'chiesina-careers.tsv' else 'Pistoia roster snapshots'
+ out.write_text(f'# GOLDCAREERS1: {header}\n'+''.join(careers),encoding='cp1252',newline='\n')
  return result
 
 def world_cup_rows():
@@ -94,10 +116,11 @@ def build():
   rows.append((r,struct.pack('<4I',20261202,2026,20261202,0)))
  rows.extend(chiesina_rows())
  rows.extend(world_cup_rows())
+ rows.extend(pistoia_rows())
  rows.sort(key=lambda t:t[0][:32])
  if len({bytes(r[:32]) for r,_ in rows})!=len(rows):raise ValueError('Duplicate scouting identity')
  body=b''.join(r for r,_ in rows);pack=b'BOSINPK1'+struct.pack('<4I',1,len(rows),432,zlib.crc32(body))+body
- digest=hashlib.sha256(pack).digest();token=digest.hex()[:16];meta=digest+b'Barcelona U14, Chiesina Uzzanese and FIFA 2026 squads; sourced estimates; see packaging/scouting'.ljust(1024,b'\0')+b'\0'*8
+ digest=hashlib.sha256(pack).digest();token=digest.hex()[:16];meta=digest+b'Barcelona U14, Chiesina Uzzanese, FIFA 2026 and Pistoia; sourced estimates'.ljust(1024,b'\0')+b'\0'*8
  content=digest+b''.join(r+tail for r,tail in rows)+meta;cat=b'GLDIMP01'+struct.pack('<6I',3,len(rows),1,448,zlib.crc32(content),0)+content
  out=ROOT/'packaging/scouting/ScoutingImports';out.mkdir(exist_ok=True)
  for name,b in [(f'players-{token}.bin',pack),(f'catalog-{token}.dat',cat),('current',(token+'\n').encode())]:(out/name).write_bytes(b)

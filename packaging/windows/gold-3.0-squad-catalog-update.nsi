@@ -11,7 +11,7 @@ InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
 VIProductVersion "3.0.0.0"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
-VIAddVersionKey "FileDescription" "Fondazioni, cessazioni societarie e rose Mondiali 2026"
+VIAddVersionKey "FileDescription" "Database storico e catalogo provinciale di Pistoia"
 VIAddVersionKey "FileVersion" "3.0.0"
 VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckInstallation
@@ -77,9 +77,20 @@ Section "Programma e correzione permanente del catalogo"
  ${EndIf}
  SetOutPath "$INSTDIR\game\ClubOrganizations"
  File "../scouting/world-cup-2026.json"
+ File "/oname=pistoia-catalog.json" "../pistoia/catalog.json"
+ File "/oname=pistoia-clubs.tsv" "../pistoia/clubs.tsv"
+ ClearErrors
+ ExecWait '"$INSTDIR\game\add from downloaded database.exe" --merge-historical-clubs "$INSTDIR\game\ClubOrganizations\pistoia-clubs.tsv" "$INSTDIR\game\HistoricalClubs\clubs.tsv"' $0
+ ${If} ${Errors}
+ ${OrIf} $0 != 0
+  SetErrorLevel 9
+  MessageBox MB_OK|MB_ICONSTOP "Aggiornamento delle societa di Pistoia non completato."
+  Quit
+ ${EndIf}
  SetOutPath "$INSTDIR\game\HistoricalCareers"
  File "../scouting/chiesina-careers.tsv"
  File "../scouting/world-cup-2026-careers.tsv"
+ File "../pistoia/pistoia-careers.tsv"
  SetOutPath "$INSTDIR\game\ScoutingImports"
  File "../../packaging/scouting/ScoutingImports/*"
  SetOutPath "$INSTDIR\game"
