@@ -1,7 +1,338 @@
 {
   "season": "2026/27",
-  "policy": "Rose nominate, osservazioni da tabellini e gruppi di attività di base documentati dalle fonti. Le schede senza rosa indicano la copertura della ricerca. Il 1° gennaio non è trattato come compleanno verificato. Il gioco importa i profili Primavera con nazionalità e anno di nascita documentati e affiliazione corrente.",
+  "policy": "Il catalogo riporta rose, convocazioni, tabellini e attività di base con le rispettive fonti. I compleanni indicati dalle fonti come 1° gennaio convenzionale sono trattati come anno di nascita. Il gioco importa i profili Primavera e Under con ruolo, anno di nascita, idoneità nazionale e affiliazione documentati. Per le convocazioni internazionali la nazione di gioco indica l’idoneità sportiva.",
   "teams": [
+    {
+      "club": "Empoli",
+      "team": "Primavera 1",
+      "players": [
+        {
+          "first": "Gianmarco",
+          "last": "Angiolini",
+          "role": "SC",
+          "birth_year": 2007,
+          "birth_date": "2007-02-14"
+        },
+        {
+          "first": "Diego",
+          "last": "Antonini",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-01-11",
+          "nation": "Italy",
+          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
+        },
+        {
+          "first": "Samsondeen",
+          "last": "Babalola",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-09-16",
+          "nation": "Germany",
+          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
+        },
+        {
+          "first": "Dawid",
+          "last": "Bembnista",
+          "role": "DC",
+          "birth_year": 2007,
+          "birth_date": "2007-01-12",
+          "nation": "Poland",
+          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
+        },
+        {
+          "first": "Roberto",
+          "last": "Berizzi",
+          "role": "DC",
+          "birth_year": 2007,
+          "birth_date": "2007-04-13",
+          "nation": "Italy",
+          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
+        },
+        {
+          "first": "Matteo",
+          "last": "Bernice",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-02-02",
+          "nation": "Italy",
+          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
+        },
+        {
+          "first": "Edoardo",
+          "last": "Biondini",
+          "role": "MC",
+          "birth_year": 2009
+        },
+        {
+          "first": "Oliver",
+          "last": "Blini",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-01-10"
+        },
+        {
+          "first": "Fabio",
+          "last": "Bruno",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-10-05"
+        },
+        {
+          "first": "Danilo",
+          "last": "Busiello",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-06-22"
+        },
+        {
+          "first": "Thomas",
+          "last": "Campaniello",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-02-29",
+          "transferred_to": "Fiorentina"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Conflitto",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-02-05",
+          "nation": "Italy",
+          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
+        },
+        {
+          "first": "Antonio",
+          "last": "Coppola",
+          "role": "SC",
+          "birth_year": 2006,
+          "birth_date": "2006-03-25"
+        },
+        {
+          "first": "Cristian",
+          "last": "Covelli",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-02-27",
+          "nation": "Italy",
+          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
+        },
+        {
+          "first": "Emanuele",
+          "last": "De Vita",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-07-02"
+        },
+        {
+          "first": "Birahim",
+          "last": "Diousse",
+          "role": "MC",
+          "birth_year": 2008,
+          "birth_date": "2008-02-02",
+          "transferred_to": "Sudtirol",
+          "nation": "Senegal"
+        },
+        {
+          "first": "Matteo",
+          "last": "Egan",
+          "role": "MC",
+          "birth_year": 2007,
+          "birth_date": "2007-11-19"
+        },
+        {
+          "first": "Aboubacar",
+          "last": "Fade",
+          "role": "MC",
+          "birth_year": 2007,
+          "birth_date": "2007-08-18"
+        },
+        {
+          "first": "David",
+          "last": "Ferrer",
+          "role": "SC",
+          "birth_year": 2007,
+          "birth_date": "2007-09-10"
+        },
+        {
+          "first": "Davide",
+          "last": "Ginestretti",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-09-08"
+        },
+        {
+          "first": "Mattia",
+          "last": "Huqi",
+          "role": "MC",
+          "birth_year": 2007,
+          "birth_date": "2007-06-21",
+          "nation": "Albania"
+        },
+        {
+          "first": "Alessandro",
+          "last": "Isidori",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-04-21"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Lupoli",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-05-27"
+        },
+        {
+          "first": "Niccolò",
+          "last": "Magherini",
+          "role": "MC",
+          "birth_year": 2008,
+          "birth_date": "2008-01-03"
+        },
+        {
+          "first": "Nicola",
+          "last": "Mazzi",
+          "role": "MC",
+          "birth_year": 2007,
+          "birth_date": "2007-11-01",
+          "nation": "Italy"
+        },
+        {
+          "first": "Florijan",
+          "last": "Meznar",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-08-14"
+        },
+        {
+          "first": "Michele",
+          "last": "Mureddu",
+          "role": "MC",
+          "birth_year": 2007,
+          "birth_date": "2007-11-12"
+        },
+        {
+          "first": "Vincenzo",
+          "last": "Murolo",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-02-11"
+        },
+        {
+          "first": "Alan",
+          "last": "Orlandi",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-06-03"
+        },
+        {
+          "first": "Andrea",
+          "last": "Orlandi",
+          "role": "SC",
+          "birth_year": 2007,
+          "birth_date": "2007-01-24"
+        },
+        {
+          "first": "Kevin",
+          "last": "Pasalic",
+          "role": "DC",
+          "birth_year": 2007,
+          "birth_date": "2007-01-23"
+        },
+        {
+          "first": "Nicolò",
+          "last": "Pauliuc",
+          "role": "DC",
+          "birth_year": 2006,
+          "birth_date": "2006-10-07",
+          "nation": "Italy"
+        },
+        {
+          "first": "Ernesto",
+          "last": "Perin",
+          "role": "MC",
+          "birth_year": 2007,
+          "birth_date": "2007-03-13",
+          "nation": "Italy"
+        },
+        {
+          "first": "Bernardo",
+          "last": "Piccini",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-03-05",
+          "transferred_to": "Perugia"
+        },
+        {
+          "first": "Diego",
+          "last": "Pisani",
+          "role": "MC",
+          "birth_year": 2007,
+          "birth_date": "2007-08-01"
+        },
+        {
+          "first": "Duccio",
+          "last": "Poggiolini",
+          "role": "GK",
+          "birth_year": 2006,
+          "birth_date": "2006-05-20",
+          "transferred_to": "Grassina"
+        },
+        {
+          "first": "Giulio",
+          "last": "Pucci",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-02-23"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Rugani",
+          "role": "DC",
+          "birth_year": 2007,
+          "birth_date": "2007-02-02",
+          "nation": "Italy"
+        },
+        {
+          "first": "Marco",
+          "last": "Silvestri",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-02-01"
+        },
+        {
+          "first": "Samuele",
+          "last": "Tavanti",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-07-12",
+          "transferred_to": "Pistoiese",
+          "nation": "Italy"
+        },
+        {
+          "first": "Wensly",
+          "last": "Valme",
+          "role": "DC",
+          "birth_year": 2007,
+          "birth_date": "2007-04-17"
+        },
+        {
+          "first": "Riccardo",
+          "last": "Vettore",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-07-13",
+          "nation": "Italy",
+          "nationality_source": "https://www.calciotel.it/calciatore/vettore-riccardo/148021"
+        }
+      ],
+      "coach": "Andrea Filippeschi",
+      "source": "https://www.calciotel.it/rosa-squadra/empoli/38-10001/2026",
+      "snapshot_date": "2026-12-03",
+      "nationality_source": "https://www.transfermarkt.co/fc-empoli-u19/kader/verein/8492"
+    },
     {
       "club": "Empoli",
       "team": "Under 17",
@@ -227,7 +558,124 @@
     {
       "club": "Empoli",
       "team": "Under 16",
-      "players": [],
+      "players": [
+        {
+          "first": "Niccolò",
+          "last": "Allochis",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Gabriele",
+          "last": "Cattin",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Joshua",
+          "last": "Chico",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Omar",
+          "last": "Cristiano",
+          "birth_year": 2011,
+          "role": "SC",
+          "nation": "Italy",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-21-al-23-novembre-gli-88-convocati-del-tecnico-enrico-battisti-ewcgfneg",
+          "game_from": "2026-09-12"
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Dalla Bona",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Diego",
+          "last": "Di Natale",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Cheikh Ahmed",
+          "last": "Diousse",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "David Yoran",
+          "last": "Ekani Effa",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Riccardo",
+          "last": "Falconi",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Francesco",
+          "last": "Fanucchi",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Koffie Eliot",
+          "last": "Kri Bi",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Samuele",
+          "last": "Lombardo",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Enrico",
+          "last": "Merlin",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Kevin",
+          "last": "Muharremi",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Jeffrey",
+          "last": "Princeton",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Enea",
+          "last": "Puccioni",
+          "birth_year": 2011,
+          "role": "GK",
+          "nation": "Italy",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-21-al-23-novembre-gli-88-convocati-del-tecnico-enrico-battisti-ewcgfneg",
+          "game_from": "2026-09-12"
+        },
+        {
+          "first": "Matteo",
+          "last": "Testi",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        },
+        {
+          "first": "Noel",
+          "last": "Zega",
+          "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
+          "identity_source": "https://www.empolifc.it/under-15"
+        }
+      ],
       "source": "https://oo.uslecce.it/news/185016421894/under-16-lecce-2-empoli-2-us-lecce",
       "coach": "Luigi Consonni",
       "match_observations": [
@@ -263,7 +711,17 @@
     {
       "club": "Empoli",
       "team": "Under 15",
-      "players": [],
+      "players": [
+        {
+          "first": "Andrea",
+          "last": "Sagripanti",
+          "birth_year": 2012,
+          "role": "GK",
+          "nation": "Italy",
+          "source": "https://www.figc.it/it/nazionali/news/stage-di-preparazione-dal-7-all8-ottobre-a-novarello-i-convocati-di-enrico-battisti-bs0kge8q",
+          "game_from": "2026-10-07"
+        }
+      ],
       "source": "https://www.uscatanzarocalcionews.it/under-15-catanzaro-empoli-2-2-gara-ricca-di-gol-al-federale/",
       "coach": "Luca Paoletti",
       "match_observations": [
@@ -299,7 +757,71 @@
     {
       "club": "Empoli",
       "team": "Under 14",
-      "players": [],
+      "players": [
+        {
+          "first": "Dario",
+          "last": "Ambrosini",
+          "birth_year": 2013,
+          "role": "MC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Marco",
+          "last": "Bernardo",
+          "birth_year": 2013,
+          "role": "MC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Giuseppe",
+          "last": "Cassano",
+          "birth_year": 2013,
+          "role": "DC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Di Nuzzo",
+          "birth_year": 2013,
+          "role": "SC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Pietro",
+          "last": "Farolfi",
+          "birth_year": 2013,
+          "role": "DC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Gabriele",
+          "last": "Greco",
+          "birth_year": 2013,
+          "role": "GK",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Enrico",
+          "last": "Martini",
+          "birth_year": 2013,
+          "role": "MC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Bruno",
+          "last": "Rossi",
+          "birth_year": 2013,
+          "role": "DC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Fahd",
+          "last": "Zouhri",
+          "birth_year": 2013,
+          "role": "MC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        }
+      ],
       "coaches": [
         "Alessandro Leonardi"
       ],
@@ -390,335 +912,245 @@
       "source": "https://www.empolifc.it/gli-allenatori-dell-attivita-di-base-per-la-stagione-2026-27"
     },
     {
-      "club": "Empoli",
+      "club": "Fiorentina",
       "team": "Primavera 1",
+      "source": "https://www.canteraviola.com/fiorentina-primavera-2026-2027-la-rosa-e-i-numeri-di-maglia/",
+      "nationality_source": "https://en.wikipedia.org/wiki/ACF_Fiorentina_Youth_Sector",
+      "coach": "Aurelio Andreazzoli",
       "players": [
         {
-          "first": "Gianmarco",
-          "last": "Angiolini",
-          "role": "SC",
+          "first": "Arnis",
+          "last": "Ademi",
           "birth_year": 2007,
-          "birth_date": "2007-02-14"
+          "role": "DC",
+          "nation": "Switzerland",
+          "number": 3
         },
         {
-          "first": "Diego",
-          "last": "Antonini",
-          "role": "DC",
+          "first": "Alberto",
+          "last": "Angeloni",
           "birth_year": 2008,
-          "birth_date": "2008-01-11",
+          "role": "SC",
           "nation": "Italy",
-          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
-        },
-        {
-          "first": "Samsondeen",
-          "last": "Babalola",
-          "role": "DC",
-          "birth_year": 2008,
-          "birth_date": "2008-09-16",
-          "nation": "Germany",
-          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
-        },
-        {
-          "first": "Dawid",
-          "last": "Bembnista",
-          "role": "DC",
-          "birth_year": 2007,
-          "birth_date": "2007-01-12",
-          "nation": "Poland",
-          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
-        },
-        {
-          "first": "Roberto",
-          "last": "Berizzi",
-          "role": "DC",
-          "birth_year": 2007,
-          "birth_date": "2007-04-13",
-          "nation": "Italy",
-          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
-        },
-        {
-          "first": "Matteo",
-          "last": "Bernice",
-          "role": "GK",
-          "birth_year": 2009,
-          "birth_date": "2009-02-02",
-          "nation": "Italy",
-          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
-        },
-        {
-          "first": "Edoardo",
-          "last": "Biondini",
-          "role": "MC",
-          "birth_year": 2009
-        },
-        {
-          "first": "Oliver",
-          "last": "Blini",
-          "role": "SC",
-          "birth_year": 2008,
-          "birth_date": "2008-01-10"
-        },
-        {
-          "first": "Fabio",
-          "last": "Bruno",
-          "role": "MC",
-          "birth_year": 2009,
-          "birth_date": "2009-10-05"
-        },
-        {
-          "first": "Danilo",
-          "last": "Busiello",
-          "role": "SC",
-          "birth_year": 2008,
-          "birth_date": "2008-06-22"
-        },
-        {
-          "first": "Thomas",
-          "last": "Campaniello",
-          "role": "SC",
-          "birth_year": 2008,
-          "birth_date": "2008-02-29",
-          "transferred_to": "Fiorentina"
-        },
-        {
-          "first": "Tommaso",
-          "last": "Conflitto",
-          "role": "DC",
-          "birth_year": 2009,
-          "birth_date": "2009-02-05",
-          "nation": "Italy",
-          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
-        },
-        {
-          "first": "Antonio",
-          "last": "Coppola",
-          "role": "SC",
-          "birth_year": 2006,
-          "birth_date": "2006-03-25"
-        },
-        {
-          "first": "Cristian",
-          "last": "Covelli",
-          "role": "DC",
-          "birth_year": 2009,
-          "birth_date": "2009-02-27",
-          "nation": "Italy",
-          "nationality_source": "https://www.livefutbol.com/teams/te61484/empoli-fc/"
-        },
-        {
-          "first": "Emanuele",
-          "last": "De Vita",
-          "role": "DC",
-          "birth_year": 2009,
-          "birth_date": "2009-07-02"
-        },
-        {
-          "first": "Birahim",
-          "last": "Diousse",
-          "role": "MC",
-          "birth_year": 2008,
-          "birth_date": "2008-02-02",
-          "transferred_to": "Sudtirol",
-          "nation": "Senegal"
-        },
-        {
-          "first": "Matteo",
-          "last": "Egan",
-          "role": "MC",
-          "birth_year": 2007,
-          "birth_date": "2007-11-19"
-        },
-        {
-          "first": "Aboubacar",
-          "last": "Fade",
-          "role": "MC",
-          "birth_year": 2007,
-          "birth_date": "2007-08-18"
-        },
-        {
-          "first": "David",
-          "last": "Ferrer",
-          "role": "SC",
-          "birth_year": 2007,
-          "birth_date": "2007-09-10"
+          "number": 11
         },
         {
           "first": "Davide",
-          "last": "Ginestretti",
+          "last": "Atzeni",
+          "birth_year": 2007,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 10
+        },
+        {
+          "first": "Dennis",
+          "last": "Beldenti",
+          "birth_year": 2010,
           "role": "DC",
+          "nation": "Italy",
+          "number": 16
+        },
+        {
+          "first": "Samuel",
+          "last": "Beldenti",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 8
+        },
+        {
+          "first": "Piergiorgio",
+          "last": "Bonanno",
+          "birth_year": 2007,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 33
+        },
+        {
+          "first": "Matko",
+          "last": "Bošković",
+          "birth_year": 2008,
+          "role": "DC",
+          "nation": "Croatia",
+          "number": 5
+        },
+        {
+          "first": "Salvatore",
+          "last": "Cianciulli",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 4
+        },
+        {
+          "first": "Gabriele",
+          "last": "Colaciuri",
+          "birth_year": 2008,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 77
+        },
+        {
+          "first": "Robert",
+          "last": "Corduneanu",
           "birth_year": 2009,
-          "birth_date": "2009-09-08"
+          "role": "DC",
+          "nation": "Romania",
+          "number": 40
+        },
+        {
+          "first": "Federico",
+          "last": "Croci",
+          "birth_year": 2010,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 97
+        },
+        {
+          "first": "Fortune",
+          "last": "Egharevba",
+          "birth_year": 2010,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 9
+        },
+        {
+          "first": "Gianmaria",
+          "last": "Fei",
+          "birth_year": 2007,
+          "role": "GK",
+          "nation": "Italy",
+          "number": 30
+        },
+        {
+          "first": "Francesco",
+          "last": "Forza",
+          "birth_year": 2008,
+          "role": "SC",
+          "nation": "Italy",
+          "number": 19
+        },
+        {
+          "first": "Sulayman",
+          "last": "Jallow",
+          "birth_year": 2007,
+          "role": "SC",
+          "nation": "Gambia",
+          "number": 14
+        },
+        {
+          "first": "Bala",
+          "last": "Keita",
+          "birth_year": 2007,
+          "role": "MC",
+          "nation": "Ivory Coast",
+          "number": 6
+        },
+        {
+          "first": "Angelo",
+          "last": "Lorusso",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 7
         },
         {
           "first": "Mattia",
-          "last": "Huqi",
+          "last": "Magalotti",
+          "birth_year": 2008,
+          "role": "GK",
+          "nation": "Italy",
+          "number": 99
+        },
+        {
+          "first": "Angelo",
+          "last": "Martini",
+          "birth_year": 2008,
           "role": "MC",
+          "nation": "Italy",
+          "number": 80
+        },
+        {
+          "first": "Federico",
+          "last": "Matarán",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Argentina",
+          "number": 17
+        },
+        {
+          "first": "Brando",
+          "last": "Mazzeo",
           "birth_year": 2007,
-          "birth_date": "2007-06-21",
-          "nation": "Albania"
+          "role": "SC",
+          "nation": "Italy",
+          "number": 28
+        },
+        {
+          "first": "Christian",
+          "last": "Melai",
+          "birth_year": 2008,
+          "role": "MC",
+          "nation": "Italy",
+          "number": 21
+        },
+        {
+          "first": "Federico",
+          "last": "Melani",
+          "birth_year": 2009,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 23
         },
         {
           "first": "Alessandro",
-          "last": "Isidori",
-          "role": "SC",
-          "birth_year": 2009,
-          "birth_date": "2009-04-21"
-        },
-        {
-          "first": "Tommaso",
-          "last": "Lupoli",
-          "role": "MC",
-          "birth_year": 2009,
-          "birth_date": "2009-05-27"
-        },
-        {
-          "first": "Niccolò",
-          "last": "Magherini",
-          "role": "MC",
+          "last": "Perrotti",
           "birth_year": 2008,
-          "birth_date": "2008-01-03"
+          "role": "DC",
+          "nation": "Italy",
+          "number": 73
         },
         {
-          "first": "Nicola",
-          "last": "Mazzi",
-          "role": "MC",
-          "birth_year": 2007,
-          "birth_date": "2007-11-01",
-          "nation": "Italy"
-        },
-        {
-          "first": "Florijan",
-          "last": "Meznar",
-          "role": "SC",
+          "first": "Mario",
+          "last": "Pietropaolo",
           "birth_year": 2008,
-          "birth_date": "2008-08-14"
-        },
-        {
-          "first": "Michele",
-          "last": "Mureddu",
-          "role": "MC",
-          "birth_year": 2007,
-          "birth_date": "2007-11-12"
-        },
-        {
-          "first": "Vincenzo",
-          "last": "Murolo",
           "role": "SC",
+          "nation": "Italy",
+          "number": 31
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Pinzani",
           "birth_year": 2009,
-          "birth_date": "2009-02-11"
-        },
-        {
-          "first": "Andrea",
-          "last": "Orlandi",
-          "role": "SC",
-          "birth_year": 2007,
-          "birth_date": "2007-01-24"
-        },
-        {
-          "first": "Alan",
-          "last": "Orlandi",
-          "role": "SC",
-          "birth_year": 2009,
-          "birth_date": "2009-06-03"
-        },
-        {
-          "first": "Kevin",
-          "last": "Pasalic",
-          "role": "DC",
-          "birth_year": 2007,
-          "birth_date": "2007-01-23"
-        },
-        {
-          "first": "Nicolò",
-          "last": "Pauliuc",
-          "role": "DC",
-          "birth_year": 2006,
-          "birth_date": "2006-10-07",
-          "nation": "Italy"
-        },
-        {
-          "first": "Ernesto",
-          "last": "Perin",
-          "role": "MC",
-          "birth_year": 2007,
-          "birth_date": "2007-03-13",
-          "nation": "Italy"
-        },
-        {
-          "first": "Bernardo",
-          "last": "Piccini",
           "role": "GK",
-          "birth_year": 2009,
-          "birth_date": "2009-03-05",
-          "transferred_to": "Perugia"
+          "nation": "Italy",
+          "number": 1
         },
         {
-          "first": "Diego",
-          "last": "Pisani",
-          "role": "MC",
-          "birth_year": 2007,
-          "birth_date": "2007-08-01"
-        },
-        {
-          "first": "Duccio",
-          "last": "Poggiolini",
-          "role": "GK",
-          "birth_year": 2006,
-          "birth_date": "2006-05-20",
-          "transferred_to": "Grassina"
+          "first": "Antonio",
+          "last": "Pirrò",
+          "birth_year": 2008,
+          "role": "DC",
+          "nation": "Italy",
+          "number": 26
         },
         {
           "first": "Giulio",
-          "last": "Pucci",
-          "role": "SC",
+          "last": "Tafi",
           "birth_year": 2009,
-          "birth_date": "2009-02-23"
-        },
-        {
-          "first": "Tommaso",
-          "last": "Rugani",
-          "role": "DC",
-          "birth_year": 2007,
-          "birth_date": "2007-02-02",
-          "nation": "Italy"
-        },
-        {
-          "first": "Marco",
-          "last": "Silvestri",
-          "role": "DC",
-          "birth_year": 2009,
-          "birth_date": "2009-02-01"
-        },
-        {
-          "first": "Samuele",
-          "last": "Tavanti",
-          "role": "DC",
-          "birth_year": 2008,
-          "birth_date": "2008-07-12",
-          "transferred_to": "Pistoiese",
-          "nation": "Italy"
-        },
-        {
-          "first": "Wensly",
-          "last": "Valme",
-          "role": "DC",
-          "birth_year": 2007,
-          "birth_date": "2007-04-17"
-        },
-        {
-          "first": "Riccardo",
-          "last": "Vettore",
           "role": "GK",
-          "birth_year": 2009,
-          "birth_date": "2009-07-13",
+          "number": 71
+        },
+        {
+          "first": "Niccolò",
+          "last": "Turnone",
+          "birth_year": 2007,
+          "role": "DC",
           "nation": "Italy",
-          "nationality_source": "https://www.calciotel.it/calciatore/vettore-riccardo/148021"
+          "number": 44
         }
       ],
-      "coach": "Andrea Filippeschi",
-      "source": "https://www.calciotel.it/rosa-squadra/empoli/38-10001/2026",
-      "snapshot_date": "2026-12-03",
-      "nationality_source": "https://www.transfermarkt.co/fc-empoli-u19/kader/verein/8492"
+      "snapshot_date": "2026-09-08"
     },
     {
       "club": "Fiorentina",
@@ -1143,7 +1575,48 @@
       "club": "Fiorentina",
       "team": "Under 16",
       "source": "https://www.canteraviola.com/category/under-16/",
-      "players": [],
+      "players": [
+        {
+          "first": "Armando",
+          "last": "Floro Flores",
+          "birth_year": 2011,
+          "role": "SC",
+          "nation": "Italy",
+          "source": "https://oo.uslecce.it/news/542572449286/under-16-fiorentina-3-lecce-0-us-lecce",
+          "identity_source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-21-al-23-novembre-gli-88-convocati-del-tecnico-enrico-battisti-ewcgfneg",
+          "game_from": "2026-11-07"
+        },
+        {
+          "first": "Luca",
+          "last": "Lazzeri",
+          "birth_year": 2011,
+          "role": "MC",
+          "nation": "Italy",
+          "source": "https://oo.uslecce.it/news/542572449286/under-16-fiorentina-3-lecce-0-us-lecce",
+          "identity_source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-21-al-23-novembre-gli-88-convocati-del-tecnico-enrico-battisti-ewcgfneg",
+          "game_from": "2026-11-07"
+        },
+        {
+          "first": "Matteo Potito",
+          "last": "Mignemi",
+          "birth_year": 2011,
+          "role": "SC",
+          "nation": "Italy",
+          "source": "https://oo.uslecce.it/news/542572449286/under-16-fiorentina-3-lecce-0-us-lecce",
+          "identity_source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-21-al-23-novembre-gli-88-convocati-del-tecnico-enrico-battisti-ewcgfneg",
+          "game_from": "2026-11-07"
+        },
+        {
+          "first": "Elia",
+          "last": "Pistone",
+          "birth_year": 2011,
+          "role": "DC",
+          "nation": "Italy",
+          "source": "https://oo.uslecce.it/news/542572449286/under-16-fiorentina-3-lecce-0-us-lecce",
+          "identity_source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-21-al-23-novembre-gli-88-convocati-del-tecnico-enrico-battisti-ewcgfneg",
+          "game_from": "2026-11-07"
+        }
+      ],
       "coach": "Matia Balestracci",
       "match_observations": [
         {
@@ -1179,7 +1652,62 @@
       "club": "Fiorentina",
       "team": "Under 15",
       "source": "https://www.canteraviola.com/category/under-16/",
-      "players": [],
+      "players": [
+        {
+          "first": "Matteo",
+          "last": "Andrejić",
+          "birth_year": 2012,
+          "role": "SC",
+          "nation": "Italy",
+          "source": "https://www.figc.it/it/nazionali/news/stage-di-preparazione-dal-7-all8-ottobre-a-novarello-i-convocati-di-enrico-battisti-bs0kge8q",
+          "game_from": "2026-10-07"
+        },
+        {
+          "first": "Giovanni",
+          "last": "Biagioli",
+          "birth_year": 2012,
+          "role": "DC",
+          "nation": "Italy",
+          "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf",
+          "game_from": "2026-11-27"
+        },
+        {
+          "first": "Nicolò",
+          "last": "Bovo",
+          "birth_year": 2012,
+          "role": "DC",
+          "nation": "Italy",
+          "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf",
+          "game_from": "2026-10-07"
+        },
+        {
+          "first": "Omar",
+          "last": "Canu",
+          "birth_year": 2012,
+          "role": "SC",
+          "nation": "Italy",
+          "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf",
+          "game_from": "2026-11-27"
+        },
+        {
+          "first": "Christian",
+          "last": "Imbembo",
+          "birth_year": 2012,
+          "role": "MC",
+          "nation": "Italy",
+          "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf",
+          "game_from": "2026-11-27"
+        },
+        {
+          "first": "Alessio",
+          "last": "Piu",
+          "birth_year": 2012,
+          "role": "DC",
+          "nation": "Italy",
+          "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf",
+          "game_from": "2026-10-07"
+        }
+      ],
       "coach": "Fabio Zaza",
       "match_observations": [
         {
@@ -1214,7 +1742,71 @@
     {
       "club": "Fiorentina",
       "team": "Under 14",
-      "players": [],
+      "players": [
+        {
+          "first": "Neri",
+          "last": "Carmassi",
+          "birth_year": 2013,
+          "role": "GK",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Samuel",
+          "last": "Dieli",
+          "birth_year": 2013,
+          "role": "SC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Diego",
+          "last": "Di Nuzzo",
+          "birth_year": 2013,
+          "role": "SC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Duccio",
+          "last": "Franchi",
+          "birth_year": 2013,
+          "role": "DC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Samuele",
+          "last": "Fucile",
+          "birth_year": 2013,
+          "role": "DC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Brando",
+          "last": "Giorgetti",
+          "birth_year": 2013,
+          "role": "MC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Francesco",
+          "last": "Mancini",
+          "birth_year": 2013,
+          "role": "SC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Leonardo",
+          "last": "Prencipe",
+          "birth_year": 2013,
+          "role": "DC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Leonardo",
+          "last": "Venturi",
+          "birth_year": 2013,
+          "role": "MC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        }
+      ],
       "source": "https://www.firenzeviola.it/giovanili/fiorentina-programma-settore-giovanile-impegni-weekend-489964",
       "match_observations": [
         {
@@ -1321,245 +1913,253 @@
       "source": "https://www.firenzeviola.it/giovanili/fiorentina-programma-settore-giovanile-impegni-weekend-489964"
     },
     {
-      "club": "Fiorentina",
-      "team": "Primavera 1",
-      "source": "https://www.canteraviola.com/fiorentina-primavera-2026-2027-la-rosa-e-i-numeri-di-maglia/",
-      "nationality_source": "https://en.wikipedia.org/wiki/ACF_Fiorentina_Youth_Sector",
-      "coach": "Aurelio Andreazzoli",
+      "club": "Pisa",
+      "team": "Primavera 2",
+      "source": "https://www.calciotel.it/rosa-squadra/pisa/138-10003/2026",
       "players": [
         {
-          "first": "Lorenzo",
-          "last": "Pinzani",
+          "first": "Cristian",
+          "last": "Barsacchi",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-07-05",
+          "nation": "Italy"
+        },
+        {
+          "first": "Louis",
+          "last": "Bendinelli",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-10-16",
+          "nation": "Italy"
+        },
+        {
+          "first": "Filippo",
+          "last": "Benedettini",
+          "role": "SC",
+          "birth_year": 2007,
+          "birth_date": "2007-04-23",
+          "nation": "Italy"
+        },
+        {
+          "first": "Andrea",
+          "last": "Bernardini",
+          "role": "DC",
           "birth_year": 2009,
-          "role": "GK",
-          "nation": "Italy",
-          "number": 1
+          "nation": "Italy"
         },
         {
-          "first": "Arnis",
-          "last": "Ademi",
-          "birth_year": 2007,
+          "first": "Samuele",
+          "last": "Bertacca",
           "role": "DC",
-          "nation": "Switzerland",
-          "number": 3
-        },
-        {
-          "first": "Salvatore",
-          "last": "Cianciulli",
-          "birth_year": 2008,
-          "role": "MC",
-          "nation": "Italy",
-          "number": 4
-        },
-        {
-          "first": "Matko",
-          "last": "Bošković",
-          "birth_year": 2008,
-          "role": "DC",
-          "nation": "Croatia",
-          "number": 5
-        },
-        {
-          "first": "Bala",
-          "last": "Keita",
-          "birth_year": 2007,
-          "role": "MC",
-          "nation": "Ivory Coast",
-          "number": 6
-        },
-        {
-          "first": "Angelo",
-          "last": "Lorusso",
-          "birth_year": 2008,
-          "role": "MC",
-          "nation": "Italy",
-          "number": 7
-        },
-        {
-          "first": "Samuel",
-          "last": "Beldenti",
-          "birth_year": 2008,
-          "role": "MC",
-          "nation": "Italy",
-          "number": 8
-        },
-        {
-          "first": "Fortune",
-          "last": "Egharevba",
-          "birth_year": 2010,
-          "role": "SC",
-          "nation": "Italy",
-          "number": 9
-        },
-        {
-          "first": "Davide",
-          "last": "Atzeni",
-          "birth_year": 2007,
-          "role": "MC",
-          "nation": "Italy",
-          "number": 10
-        },
-        {
-          "first": "Alberto",
-          "last": "Angeloni",
-          "birth_year": 2008,
-          "role": "SC",
-          "nation": "Italy",
-          "number": 11
-        },
-        {
-          "first": "Sulayman",
-          "last": "Jallow",
-          "birth_year": 2007,
-          "role": "SC",
-          "nation": "Gambia",
-          "number": 14
-        },
-        {
-          "first": "Dennis",
-          "last": "Beldenti",
-          "birth_year": 2010,
-          "role": "DC",
-          "nation": "Italy",
-          "number": 16
-        },
-        {
-          "first": "Federico",
-          "last": "Matarán",
-          "birth_year": 2008,
-          "role": "MC",
-          "nation": "Argentina",
-          "number": 17
-        },
-        {
-          "first": "Francesco",
-          "last": "Forza",
-          "birth_year": 2008,
-          "role": "SC",
-          "nation": "Italy",
-          "number": 19
-        },
-        {
-          "first": "Christian",
-          "last": "Melai",
-          "birth_year": 2008,
-          "role": "MC",
-          "nation": "Italy",
-          "number": 21
-        },
-        {
-          "first": "Federico",
-          "last": "Melani",
           "birth_year": 2009,
-          "role": "DC",
-          "nation": "Italy",
-          "number": 23
-        },
-        {
-          "first": "Antonio",
-          "last": "Pirrò",
-          "birth_year": 2008,
-          "role": "DC",
-          "nation": "Italy",
-          "number": 26
+          "birth_date": "2009-08-14",
+          "nation": "Italy"
         },
         {
           "first": "Brando",
-          "last": "Mazzeo",
-          "birth_year": 2007,
-          "role": "SC",
-          "nation": "Italy",
-          "number": 28
-        },
-        {
-          "first": "Gianmaria",
-          "last": "Fei",
-          "birth_year": 2007,
-          "role": "GK",
-          "nation": "Italy",
-          "number": 30
-        },
-        {
-          "first": "Mario",
-          "last": "Pietropaolo",
-          "birth_year": 2008,
-          "role": "SC",
-          "nation": "Italy",
-          "number": 31
-        },
-        {
-          "first": "Piergiorgio",
-          "last": "Bonanno",
-          "birth_year": 2007,
+          "last": "Bettazzi",
           "role": "MC",
-          "nation": "Italy",
-          "number": 33
-        },
-        {
-          "first": "Robert",
-          "last": "Corduneanu",
-          "birth_year": 2009,
-          "role": "DC",
-          "nation": "Romania",
-          "number": 40
-        },
-        {
-          "first": "Niccolò",
-          "last": "Turnone",
           "birth_year": 2007,
+          "birth_date": "2007-11-15",
+          "nation": "Italy"
+        },
+        {
+          "first": "Andrea",
+          "last": "Bolognini",
           "role": "DC",
-          "nation": "Italy",
-          "number": 44
+          "birth_year": 2008,
+          "birth_date": "2008-08-07",
+          "nation": "Italy"
+        },
+        {
+          "first": "Cristian",
+          "last": "Cangiano",
+          "role": "MC",
+          "birth_year": 2010,
+          "birth_date": "2010-03-25"
+        },
+        {
+          "first": "Francesco",
+          "last": "Carbonella",
+          "role": "GK",
+          "birth_year": 2010
+        },
+        {
+          "first": "Lapo",
+          "last": "Ghizzani",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-03-24",
+          "nation": "Italy"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Guizzo",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-06-18",
+          "nation": "Italy"
+        },
+        {
+          "first": "Cherif Mamadou",
+          "last": "Haidara",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-11-10"
         },
         {
           "first": "Alessandro",
-          "last": "Perrotti",
-          "birth_year": 2008,
-          "role": "DC",
-          "nation": "Italy",
-          "number": 73
-        },
-        {
-          "first": "Gabriele",
-          "last": "Colaciuri",
-          "birth_year": 2008,
-          "role": "DC",
-          "nation": "Italy",
-          "number": 77
-        },
-        {
-          "first": "Angelo",
-          "last": "Martini",
-          "birth_year": 2008,
+          "last": "Ietro",
           "role": "MC",
-          "nation": "Italy",
-          "number": 80
+          "birth_year": 2009,
+          "birth_date": "2009-08-13",
+          "nation": "Italy"
         },
         {
-          "first": "Federico",
-          "last": "Croci",
-          "birth_year": 2010,
+          "first": "Umberto",
+          "last": "Landucci",
+          "role": "MC",
+          "birth_year": 2008,
+          "birth_date": "2008-06-11",
+          "nation": "Italy"
+        },
+        {
+          "first": "Samuele",
+          "last": "Lenzoni",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-08-24",
+          "nation": "Italy"
+        },
+        {
+          "first": "Lapo",
+          "last": "Lucarelli",
+          "role": "MC",
+          "birth_year": 2009,
+          "birth_date": "2009-04-20",
+          "nation": "Italy"
+        },
+        {
+          "first": "Gianmarco",
+          "last": "Mainardi",
           "role": "SC",
-          "nation": "Italy",
-          "number": 97
+          "birth_year": 2008,
+          "birth_date": "2008-10-08",
+          "nation": "Italy"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Masini",
+          "role": "SC",
+          "birth_year": 2009,
+          "nation": "Italy"
+        },
+        {
+          "first": "Edoardo",
+          "last": "Menicucci",
+          "role": "MC",
+          "birth_year": 2008,
+          "nation": "Italy"
+        },
+        {
+          "first": "Niccolò",
+          "last": "Miglianti",
+          "role": "DC",
+          "birth_year": 2008,
+          "birth_date": "2008-04-28",
+          "nation": "Italy"
+        },
+        {
+          "first": "Niccolò",
+          "last": "Minisini",
+          "role": "DC",
+          "birth_year": 2009,
+          "birth_date": "2009-06-23",
+          "nation": "Italy"
+        },
+        {
+          "first": "Andreas Robert",
+          "last": "Mocanu",
+          "role": "SC",
+          "birth_year": 2008,
+          "birth_date": "2008-05-28"
+        },
+        {
+          "first": "Tommaso",
+          "last": "Neri",
+          "role": "DC",
+          "birth_year": 2009
+        },
+        {
+          "first": "Tommaso",
+          "last": "Paoletti",
+          "role": "SC",
+          "birth_year": 2009,
+          "birth_date": "2009-05-12"
+        },
+        {
+          "first": "Andrea",
+          "last": "Paolini",
+          "role": "GK",
+          "birth_year": 2009,
+          "birth_date": "2009-07-15",
+          "nation": "Italy"
+        },
+        {
+          "first": "Michele",
+          "last": "Ribechini",
+          "role": "SC",
+          "birth_year": 2008,
+          "nation": "Italy"
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Rocca",
+          "role": "MC",
+          "birth_year": 2009,
+          "nation": "Italy"
+        },
+        {
+          "first": "Francesco",
+          "last": "Rossi",
+          "role": "MC",
+          "birth_year": 2009,
+          "nation": "Italy"
         },
         {
           "first": "Mattia",
-          "last": "Magalotti",
-          "birth_year": 2008,
-          "role": "GK",
-          "nation": "Italy",
-          "number": 99
+          "last": "Saviozzi",
+          "role": "MC",
+          "birth_year": 2009,
+          "nation": "Italy"
         },
         {
-          "first": "Giulio",
-          "last": "Tafi",
-          "birth_year": 2009,
+          "first": "Thomas",
+          "last": "Sebastiano",
           "role": "GK",
-          "number": 71
+          "birth_year": 2009,
+          "birth_date": "2009-07-10"
+        },
+        {
+          "first": "Diego",
+          "last": "Serafini",
+          "role": "DC",
+          "birth_year": 2009
+        },
+        {
+          "first": "Nicola",
+          "last": "Tuon",
+          "role": "MC",
+          "birth_year": 2008,
+          "birth_date": "2008-03-11",
+          "nation": "Italy"
         }
       ],
-      "snapshot_date": "2026-09-08"
+      "coach": "Miguel Veloso",
+      "nationality_source": "https://www.transfermarkt.com/pisa-primavera/kader/verein/14821/saison_id/2026",
+      "official_team_source": "https://pisasportingclub.com/primavera-2-il-calendario-dei-nerazzurri/",
+      "snapshot_date": "2026-12-03"
     },
     {
       "club": "Pisa",
@@ -1739,7 +2339,18 @@
       "club": "Pisa",
       "team": "Under 16",
       "source": "https://pisasportingclub.com/la-primavera-e-le-ragazze-under-17-fanno-sorridere-lacademy/",
-      "players": [],
+      "players": [
+        {
+          "first": "Mattia",
+          "last": "D’Ambrosio",
+          "birth_year": 2011,
+          "role": "SC",
+          "nation": "Italy",
+          "source": "https://www.cesenafc.com/en/matches/6a75d09847277448bc20b57d/match-center",
+          "identity_source": "https://www.figc.it/it/nazionali/news/terza-tappa-per-gli-azzurrini-le-scelte-di-enrico-battisti-per-la-selezione-del-centro-nord-k95njvo1",
+          "game_from": "2026-09-27"
+        }
+      ],
       "match_observations": [
         {
           "date": "2026-09-13",
@@ -1768,6 +2379,33 @@
             "Fabbri"
           ],
           "coach_as_listed": "Rubicini"
+        },
+        {
+          "date": "2026-09-27",
+          "opponent": "Cesena",
+          "source": "https://www.cesenafc.com/en/matches/6a75d09847277448bc20b57d/match-center",
+          "listed_names": [
+            "Porta",
+            "Cuccu",
+            "Lupi",
+            "Barsacchi",
+            "Tidula",
+            "Quattrini",
+            "Falconetti",
+            "Gjergji C.",
+            "Fusco",
+            "D’Ambrosio",
+            "Lattanzi",
+            "Giliberti",
+            "Scotti",
+            "Fabbri",
+            "Izzo",
+            "Piccioni",
+            "Gjergji A.",
+            "Conforti",
+            "Lenzi",
+            "Sacco"
+          ]
         }
       ]
     },
@@ -1775,7 +2413,17 @@
       "club": "Pisa",
       "team": "Under 15",
       "source": "https://pisasportingclub.com/la-primavera-e-le-ragazze-under-17-fanno-sorridere-lacademy/",
-      "players": [],
+      "players": [
+        {
+          "first": "Thomas",
+          "last": "Boeri",
+          "birth_year": 2012,
+          "role": "DC",
+          "nation": "Italy",
+          "source": "https://www.figc.it/it/nazionali/news/torneo-di-natale-dal-27-al-29-novembre-a-novarello-i-convocati-di-enrico-battisti-au4oargf",
+          "game_from": "2026-11-27"
+        }
+      ],
       "match_observations": [
         {
           "date": "2026-09-13",
@@ -1803,6 +2451,32 @@
             "Milani"
           ],
           "coach_as_listed": "Pucci"
+        },
+        {
+          "date": "2026-09-27",
+          "opponent": "Cesena",
+          "source": "https://www.ilrestodelcarlino.it/cesena/cronaca/lunder-16-piega-il-pisa-e9e4cd20",
+          "listed_names": [
+            "Capone",
+            "Mazzotta",
+            "Boeri",
+            "Cenacchi",
+            "Fusco",
+            "Sanna Dinucci",
+            "Petruzzi Ghelardi",
+            "Pergjoni",
+            "Bertini",
+            "Cascone",
+            "Ghini",
+            "Scatena",
+            "Sinameta",
+            "Dridi",
+            "Kelmendi",
+            "Brocchini",
+            "Milani",
+            "Habili",
+            "Rossi"
+          ]
         }
       ]
     },
@@ -1812,9 +2486,51 @@
       "source": "https://pisasportingclub.com/la-primavera-e-le-ragazze-under-17-fanno-sorridere-lacademy/",
       "players": [
         {
+          "first": "Andrea",
+          "last": "Cosimi",
+          "birth_year": 2013,
+          "role": "SC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
           "first": "Ivan",
           "last": "Cuciniello",
           "source": "https://www.sofascore.com/it/football/team/pisa-u14/1298599"
+        },
+        {
+          "first": "Francesco",
+          "last": "Dinelli",
+          "birth_year": 2013,
+          "role": "MC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Leonardo",
+          "last": "Giannoni",
+          "birth_year": 2013,
+          "role": "SC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Lapo",
+          "last": "Melani",
+          "birth_year": 2013,
+          "role": "MC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Alberto",
+          "last": "Sferruzza",
+          "birth_year": 2013,
+          "role": "GK",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
+        },
+        {
+          "first": "Lorenzo",
+          "last": "Sposito",
+          "birth_year": 2013,
+          "role": "DC",
+          "source": "https://www.figc.it/it/nazionali/news/lattivita-under-14-fa-tappa-a-coverciano-il-4-novembre-quinto-appuntamento-stagionale-sjvi6ea9"
         }
       ]
     },
@@ -1865,255 +2581,13 @@
       "players": [],
       "coverage": "Nessuna rosa pubblica rintracciata.",
       "source": "https://pisasportingclub.com/academy/"
-    },
-    {
-      "club": "Pisa",
-      "team": "Primavera 2",
-      "source": "https://www.calciotel.it/rosa-squadra/pisa/138-10003/2026",
-      "players": [
-        {
-          "first": "Cristian",
-          "last": "Barsacchi",
-          "role": "SC",
-          "birth_year": 2008,
-          "birth_date": "2008-07-05",
-          "nation": "Italy"
-        },
-        {
-          "first": "Louis",
-          "last": "Bendinelli",
-          "role": "DC",
-          "birth_year": 2008,
-          "birth_date": "2008-10-16",
-          "nation": "Italy"
-        },
-        {
-          "first": "Filippo",
-          "last": "Benedettini",
-          "role": "SC",
-          "birth_year": 2007,
-          "birth_date": "2007-04-23",
-          "nation": "Italy"
-        },
-        {
-          "first": "Andrea",
-          "last": "Bernardini",
-          "role": "DC",
-          "birth_year": 2009,
-          "nation": "Italy"
-        },
-        {
-          "first": "Samuele",
-          "last": "Bertacca",
-          "role": "DC",
-          "birth_year": 2009,
-          "birth_date": "2009-08-14",
-          "nation": "Italy"
-        },
-        {
-          "first": "Brando",
-          "last": "Bettazzi",
-          "role": "MC",
-          "birth_year": 2007,
-          "birth_date": "2007-11-15",
-          "nation": "Italy"
-        },
-        {
-          "first": "Andrea",
-          "last": "Bolognini",
-          "role": "DC",
-          "birth_year": 2008,
-          "birth_date": "2008-08-07",
-          "nation": "Italy"
-        },
-        {
-          "first": "Cristian",
-          "last": "Cangiano",
-          "role": "MC",
-          "birth_year": 2010,
-          "birth_date": "2010-03-25"
-        },
-        {
-          "first": "Francesco",
-          "last": "Carbonella",
-          "role": "GK",
-          "birth_year": 2010
-        },
-        {
-          "first": "Lapo",
-          "last": "Ghizzani",
-          "role": "SC",
-          "birth_year": 2009,
-          "birth_date": "2009-03-24",
-          "nation": "Italy"
-        },
-        {
-          "first": "Tommaso",
-          "last": "Guizzo",
-          "role": "GK",
-          "birth_year": 2009,
-          "birth_date": "2009-06-18",
-          "nation": "Italy"
-        },
-        {
-          "first": "Alessandro",
-          "last": "Ietro",
-          "role": "MC",
-          "birth_year": 2009,
-          "birth_date": "2009-08-13",
-          "nation": "Italy"
-        },
-        {
-          "first": "Umberto",
-          "last": "Landucci",
-          "role": "MC",
-          "birth_year": 2008,
-          "birth_date": "2008-06-11",
-          "nation": "Italy"
-        },
-        {
-          "first": "Samuele",
-          "last": "Lenzoni",
-          "role": "DC",
-          "birth_year": 2008,
-          "birth_date": "2008-08-24",
-          "nation": "Italy"
-        },
-        {
-          "first": "Lapo",
-          "last": "Lucarelli",
-          "role": "MC",
-          "birth_year": 2009,
-          "birth_date": "2009-04-20",
-          "nation": "Italy"
-        },
-        {
-          "first": "Gianmarco",
-          "last": "Mainardi",
-          "role": "SC",
-          "birth_year": 2008,
-          "birth_date": "2008-10-08",
-          "nation": "Italy"
-        },
-        {
-          "first": "Cherif Mamadou",
-          "last": "Haidara",
-          "role": "SC",
-          "birth_year": 2009,
-          "birth_date": "2009-11-10"
-        },
-        {
-          "first": "Tommaso",
-          "last": "Masini",
-          "role": "SC",
-          "birth_year": 2009,
-          "nation": "Italy"
-        },
-        {
-          "first": "Edoardo",
-          "last": "Menicucci",
-          "role": "MC",
-          "birth_year": 2008,
-          "nation": "Italy"
-        },
-        {
-          "first": "Niccolò",
-          "last": "Miglianti",
-          "role": "DC",
-          "birth_year": 2008,
-          "birth_date": "2008-04-28",
-          "nation": "Italy"
-        },
-        {
-          "first": "Niccolò",
-          "last": "Minisini",
-          "role": "DC",
-          "birth_year": 2009,
-          "birth_date": "2009-06-23",
-          "nation": "Italy"
-        },
-        {
-          "first": "Andreas Robert",
-          "last": "Mocanu",
-          "role": "SC",
-          "birth_year": 2008,
-          "birth_date": "2008-05-28"
-        },
-        {
-          "first": "Tommaso",
-          "last": "Neri",
-          "role": "DC",
-          "birth_year": 2009
-        },
-        {
-          "first": "Tommaso",
-          "last": "Paoletti",
-          "role": "SC",
-          "birth_year": 2009,
-          "birth_date": "2009-05-12"
-        },
-        {
-          "first": "Andrea",
-          "last": "Paolini",
-          "role": "GK",
-          "birth_year": 2009,
-          "birth_date": "2009-07-15",
-          "nation": "Italy"
-        },
-        {
-          "first": "Michele",
-          "last": "Ribechini",
-          "role": "SC",
-          "birth_year": 2008,
-          "nation": "Italy"
-        },
-        {
-          "first": "Lorenzo",
-          "last": "Rocca",
-          "role": "MC",
-          "birth_year": 2009,
-          "nation": "Italy"
-        },
-        {
-          "first": "Francesco",
-          "last": "Rossi",
-          "role": "MC",
-          "birth_year": 2009,
-          "nation": "Italy"
-        },
-        {
-          "first": "Mattia",
-          "last": "Saviozzi",
-          "role": "MC",
-          "birth_year": 2009,
-          "nation": "Italy"
-        },
-        {
-          "first": "Thomas",
-          "last": "Sebastiano",
-          "role": "GK",
-          "birth_year": 2009,
-          "birth_date": "2009-07-10"
-        },
-        {
-          "first": "Diego",
-          "last": "Serafini",
-          "role": "DC",
-          "birth_year": 2009
-        },
-        {
-          "first": "Nicola",
-          "last": "Tuon",
-          "role": "MC",
-          "birth_year": 2008,
-          "birth_date": "2008-03-11",
-          "nation": "Italy"
-        }
-      ],
-      "coach": "Miguel Veloso",
-      "nationality_source": "https://www.transfermarkt.com/pisa-primavera/kader/verein/14821/saison_id/2026",
-      "official_team_source": "https://pisasportingclub.com/primavera-2-il-calendario-dei-nerazzurri/",
-      "snapshot_date": "2026-12-03"
     }
-  ]
+  ],
+  "age_group_coverage": {
+    "U20/U19": "Le Primavere dei tre club sono presenti come Primavera 1 o 2. Nessuna rosa U19 maschile separata identificata.",
+    "U18": "Rosa Fiorentina. Nessuna rosa separata verificata per Empoli e Pisa nella stagione 2026/27.",
+    "U17–U14": "Rose pubblicate, convocazioni FIGC e tabellini. I tabellini con soli cognomi costituiscono osservazioni.",
+    "U13–U8": "Attività di base con convocazioni o elenchi dove pubblicati.",
+    "U7/U6": "Il Pisa documenta un gruppo U8/U7. Nessuna rosa U6 verificata per i tre club."
+  }
 }

@@ -38,14 +38,15 @@ def toscana_academy_rows():
  data = json.loads((directory / 'academies.json').read_text())
  roster = []
  for team in data['teams']:
-  if not team['team'].startswith('Primavera'):
-   continue
   for player in team['players']:
-   if not player.get('nation') or player.get('transferred_to'):
+   documented_from = player.get('game_from')
+   if team['team'].startswith('Primavera'):
+    documented_from = team.get('snapshot_date')
+   if not documented_from or not all(player.get(field) for field in ('nation', 'role', 'birth_year')) or player.get('transferred_to'):
     continue
    roster.append(player | {
     'club': team['club'], 'start_season': 2026, 'end_season_exclusive': 2027,
-    'first_documented_date': team['snapshot_date'],
+    'first_documented_date': documented_from,
    })
  return local_roster_rows({'players': roster}, directory / 'academy-careers.tsv')
 
