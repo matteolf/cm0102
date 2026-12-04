@@ -6,4 +6,8 @@ Extract the entire ZIP and run **Setup.exe** with the `installer-data` folder ne
 
 [Release notes](docs/release/gold-3.1.md) · [Installer archive](downloads/ARCHIVIO.md)
 
+## Support Gold Edition
+
+If you enjoy Gold Edition and would like to support development, database research and testing, [buy me a coffee](https://buymeacoffee.com/cashfarm). Donations are optional.
+
 For future builds, see how to [export and upload the player data package](packaging/player-data/README.md).
