@@ -122,6 +122,27 @@ static const SeasonCompDef italian_lower[] = {
     ITALIAN_GROUP("Seconda Categoria Toscana", "C", "ita_seconda_toscana_c"),
     ITALIAN_GROUP("Terza Categoria Prato", "A", "ita_terza_prato_a"),
     ITALIAN_GROUP("Terza Categoria Lucca", "A", "ita_terza_lucca_a"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "C", "ita_prima_toscana_c"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "D", "ita_prima_toscana_d"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "E", "ita_prima_toscana_e"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "F", "ita_prima_toscana_f"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "A", "ita_seconda_toscana_a"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "D", "ita_seconda_toscana_d"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "E", "ita_seconda_toscana_e"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "F", "ita_seconda_toscana_f"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "G", "ita_seconda_toscana_g"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "H", "ita_seconda_toscana_h"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "I", "ita_seconda_toscana_i"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "L", "ita_seconda_toscana_l"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "M", "ita_seconda_toscana_m"),
+    ITALIAN_GROUP("Terza Categoria Siena", "A", "ita_terza_siena_a"),
+    ITALIAN_GROUP("Terza Categoria Grosseto", "A", "ita_terza_grosseto_a"),
+    ITALIAN_GROUP("Terza Categoria Livorno", "A", "ita_terza_livorno_a"),
+    ITALIAN_GROUP("Terza Categoria Massa Carrara", "A", "ita_terza_massa_carrara_a"),
+    ITALIAN_GROUP("Terza Categoria Lucca", "B", "ita_terza_lucca_b"),
+    ITALIAN_GROUP("Terza Categoria Arezzo", "A", "ita_terza_arezzo_a"),
+    ITALIAN_GROUP("Terza Categoria Pisa", "A", "ita_terza_pisa_a"),
+    ITALIAN_GROUP("Terza Categoria Pisa", "B", "ita_terza_pisa_b"),
 };
 #undef ITALIAN_GROUP
 
@@ -162,6 +183,12 @@ const SeasonCompDef *const season_comp_defs[] = {
     &italian_lower[12], &italian_lower[13], &italian_lower[14], &italian_lower[15],
     &italian_lower[16], &italian_lower[17], &italian_lower[18], &italian_lower[19],
     &italian_lower[20], &italian_lower[21], &italian_lower[22], &italian_lower[23],
+    &italian_lower[24], &italian_lower[25], &italian_lower[26], &italian_lower[27],
+    &italian_lower[28], &italian_lower[29], &italian_lower[30], &italian_lower[31],
+    &italian_lower[32], &italian_lower[33], &italian_lower[34], &italian_lower[35],
+    &italian_lower[36],
+    &italian_lower[37], &italian_lower[38], &italian_lower[39], &italian_lower[40],
+    &italian_lower[41], &italian_lower[42], &italian_lower[43], &italian_lower[44],
 };
 const int season_comp_def_count = (int)(sizeof season_comp_defs / sizeof season_comp_defs[0]);
 
@@ -220,7 +247,7 @@ static const SeasonCompDef *def_at(int i)
 
 /* ---- State of the game that runs ---- */
 
-#define MAX_DEFS 64
+#define MAX_DEFS ((int)(sizeof season_comp_defs / sizeof season_comp_defs[0]))
 static uint32_t objects[MAX_DEFS];      /* the object of each def, 0 when not made */
 
 static void reset(void) { memset(objects, 0, sizeof objects); }

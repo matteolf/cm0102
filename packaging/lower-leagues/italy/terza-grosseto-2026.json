@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Grosseto",
+  "database_name": "Italian Terza Categoria Grosseto",
+  "short_name": "Terza Grosseto",
+  "tier": 9,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-GR-25-DEL-18-11-2026.pdf#page=24",
+  "groups": {
+    "A": [
+      "ATLETICO GROSSETO 2015",
+      "AURORA PITIGLIANO",
+      "BATIGNANO CALCIO 1946",
+      "BRACCAGNI",
+      "CASTELL AZZARA",
+      "CIVITELLA",
+      "FOLLONICA SENZUNO",
+      "MONTE ANTICO N.G.",
+      "NUOVA GROSSETO BARBANELLA",
+      "ORBETELLO SCALO",
+      "POLISPORTIVA SCANSANO",
+      "PORTO ERCOLE",
+      "RISPESCIA",
+      "ROSELLE",
+      "SEMPRONIANO",
+      "VIRTUS AMIATA N.A."
+    ]
+  }
+}

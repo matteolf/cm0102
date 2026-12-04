@@ -5,6 +5,13 @@
   "rules_source": "https://toscana.lnd.it/wp-content/uploads/2026/09/regolamento-coppa.pdf",
   "first_round": {
     "dates": ["2026-09-30", "2026-10-21", "2026-11-11"],
+    "two_team_groups": {
+      "legs": 2,
+      "tiebreakers": ["points", "aggregate_goals", "penalty_shootout"],
+      "away_goals": false,
+      "extra_time": false,
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-PT-18-DEL-04-11-2026.pdf#page=21"
+    },
     "groups": {
       "A": ["PISTOIA OVEST", "OLMI B"],
       "B": ["MARLIANA 1969 ASD", "REAL MONTECATINI TERME"],

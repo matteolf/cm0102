@@ -1,0 +1,32 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Arezzo",
+  "database_name": "Italian Terza Categoria Arezzo",
+  "short_name": "Terza Arezzo",
+  "tier": 9,
+  "clubs_per_group": 18,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-AR-23-DEL-25-11-2026.pdf",
+  "groups": {
+    "A": [
+      "ATLETICO VALDAMBRA",
+      "BADIA A ROTI CALCIO",
+      "BADIA AGNANO A.S.D.",
+      "COLONNA INDICATORE",
+      "FAELLESE A.S.D.",
+      "LORESE",
+      "MONSIGLIOLO A.S.D.",
+      "MONTECCHIO",
+      "MONTERCHIESE",
+      "PIAN DI SCO",
+      "PIETRAIA A.S.D.",
+      "S.MARCO LA SELLA",
+      "SAN LEOLINO",
+      "SANGIUSTINESE 2022",
+      "TERONTOLA A.S.D.",
+      "TREGOZZANO",
+      "TUSCAR",
+      "VIRTUS AREZZO"
+    ]
+  }
+}

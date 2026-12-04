@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Massa Carrara",
+  "database_name": "Italian Terza Categoria Massa Carrara",
+  "short_name": "Terza Massa Carrara",
+  "tier": 9,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-MS-22-DEL-18-11-2026.pdf#page=31",
+  "groups": {
+    "A": [
+      "ATLETICO CARRARA DEIMARMI",
+      "ATLETICO RONCHI",
+      "ATTUONI AVENZA",
+      "CINQUALE CALCIO",
+      "DON BOSCO FOSSONE",
+      "FILATTIERA CALCIO",
+      "ICF FOSDINOVO",
+      "MARMESE",
+      "PALLERONESE",
+      "PARTACCIA GS",
+      "PODENZANA 1969",
+      "POLISPORTIVA CARRARESE",
+      "ROYAL DALLAS",
+      "SPARTAK APUANE",
+      "SPORTING MARINA",
+      "TERRINCA CALCIO ASD"
+    ]
+  }
+}

@@ -101,14 +101,39 @@ def prepare(db, catalog):
               "competition": catalog["competition"], "clubs": report}
     if youth:
         result["groups"] = catalog["groups"]
+        club_ids = {norm(entry["federation_name"]): entry["club_id"] for entry in report}
+        result["squad_club_ids"] = {
+            team: club_ids[norm(squad_aliases.get(team, team))]
+            for group in catalog["groups"].values()
+            for team in group["teams"]
+        }
     if reserves:
         result["reserve_teams"] = reserves
     return result
 
 
+def prepare_cup(catalog, senior_clubs):
+    """Resolve cup entrants against the senior catalogues, including reserve sides."""
+    groups = catalog["first_round"]["groups"]
+    entrants = [name for members in groups.values() for name in members]
+    if len({norm(name) for name in entrants}) != len(entrants):
+        raise ValueError(f"{catalog['competition']}: duplicate cup entrant")
+    resolved = {}
+    for name in entrants:
+        candidates = senior_clubs.get((catalog["season"], norm(name)), ())
+        if len(candidates) != 1:
+            raise ValueError(f"{catalog['competition']}: expected one senior club for {name}")
+        resolved[name] = next(iter(candidates))
+    if len(set(resolved.values())) != len(resolved):
+        raise ValueError(f"{catalog['competition']}: multiple entrants map to one club")
+    return {**catalog, "club_ids": resolved}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, action="append")
+    parser.add_argument("--cup", type=Path, action="append", default=[],
+                        help="Resolve a cup catalogue against the imported senior clubs")
     parser.add_argument("base", type=Path)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
@@ -119,6 +144,7 @@ def main():
     reports = [prepare(db, json.loads(path.read_text(encoding="utf-8")))
                for path in (args.catalog or [CATALOG])]
     senior_entries = {}
+    senior_clubs = defaultdict(set)
     for entry in reports:
         if "groups" in entry:  # Youth reports inventory clubs without assigning a senior division.
             continue
@@ -130,7 +156,12 @@ def main():
             previous = senior_entries.setdefault(club_id, division)
             if previous != division:
                 raise ValueError(f"{club['database_name']} is assigned to {previous} and {division}")
-    report = reports[0] if len(reports) == 1 else {"catalogs": reports}
+            senior_clubs[entry["season"], norm(club["federation_name"])].add(club_id)
+    cups = [prepare_cup(json.loads(path.read_text(encoding="utf-8")), senior_clubs)
+            for path in args.cup]
+    report = reports[0] if len(reports) == 1 and not cups else {"catalogs": reports}
+    if cups:
+        report["cups"] = cups
     destination.parent.mkdir(parents=True, exist_ok=True)
     staged = Path(tempfile.mkdtemp(prefix=f".{destination.name}-", dir=destination.parent))
     try:

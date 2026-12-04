@@ -38,7 +38,8 @@ catalogo identifica l'edizione della fonte.
 - Il catalogo giovanile registra le iscrizioni pubblicate dalla delegazione
   dai **Primi Calci alla Juniores U19**. Le sigle di squadra B, C o D
   rimandano alla scheda della società. L'importazione crea le società
-  mancanti e conserva le divisioni senior esistenti. [LND Pistoia, calendari](https://toscana.lnd.it/delegazioni/pistoia/#calendari)
+  mancanti, conserva le divisioni senior esistenti e riporta per ogni
+  formazione giovanile l'ID della società. [LND Pistoia, calendari](https://toscana.lnd.it/delegazioni/pistoia/#calendari)
 - La **Coppa provinciale, Trofeo Pezzimenti** ha un catalogo con il
   tabellone iniziale e le date ufficiali. L'integrazione nel motore della
   coppa e dei campionati giovanili resta da fare. [LND Pistoia, tabellone](https://toscana.lnd.it/wp-content/uploads/2026/07/GRIGLIA-COPPA-2026-2027-1.pdf)
@@ -68,20 +69,60 @@ python3 tools/historical/prepare_italian_lower_leagues.py \
 Per Pistoia usare, in ordine, i cataloghi Serie D, Eccellenza, Promozione,
 Prima e Seconda Categoria, Terza Pistoia, Prato e Lucca e giovanili Pistoia. Il calcolo
 del calendario nel gioco usa il formato generico di andata e ritorno.
+Nello stesso passaggio, `--cup packaging/lower-leagues/italy/coppa-terza-pistoia-2026.json`
+aggiunge al rapporto il tabellone del Trofeo Pezzimenti con gli ID delle 21
+squadre. Il controllo usa i cataloghi senior di Pistoia, Prato e Lucca e
+distingue le seconde squadre dalle rispettive prime squadre.
 Per avviare una carriera con questi gironi, inserire la cartella preparata
 in `Databases` nella cartella utente di Gold, selezionarla come database
 personalizzato e abilitare l'Italia.
+L'aggiornamento Windows x64 per Gold 3.0 installa il database
+`Pistoia 2026-27` nella cartella utente standard
+`%APPDATA%\cm0102\Databases` e conserva una copia dell'eseguibile
+precedente. Per la nuova carriera selezionare la stagione 2026/27.
 
 Le cartelle di destinazione devono essere nuove. Ogni passaggio scrive
 `lower-leagues-report.json`. Il motore usa i record di girone del
 database preparato quando l'Italia è selezionata. Crea le competizioni
 nella stessa carriera, usa un calendario generico di andata e ritorno e
 ricostruisce i gironi al caricamento della partita. I cataloghi senior
-coprono 24 gironi fra Serie D, Eccellenza, Promozione, Prima e Seconda
-Categoria Toscana e Terza Categoria di Firenze, Pistoia, Prato e Lucca. La dimensione
-effettiva di ogni girone dipende dalle identità
-risolte nell'importazione. Gli scambi di club fra le nuove categorie e la
-Serie C richiedono ancora un collegamento al cambio di stagione.
+coprono 45 gironi, inclusi i nove di Serie D, i due di Eccellenza, i tre di
+Promozione, i sei di Prima e gli undici di Seconda Toscana. I 14 gironi di
+Terza coprono tutte le dieci province. In Firenze sono inclusi i gironi
+A, B e C. In Lucca e Pisa sono inclusi A e B.
+La dimensione effettiva di ogni girone dipende dalle identità risolte
+nell'importazione.
+
+L'aggiornamento Toscana per Gold 3.0 installa il database separato
+`Toscana 2026-27`. Selezionarlo con l'Italia attiva per una nuova
+carriera. L'edizione 2026/27 fornisce gli organici di partenza anche
+quando si sceglie una stagione precedente. Per una partenza nel 2001/02
+attivare le regole variabili.
+Per prepararlo da riga di comando, aggiungere ai cataloghi già elencati
+quelli di Terza Categoria di Arezzo, Grosseto, Livorno, Massa Carrara,
+Pisa e Siena. [LND Toscana, comunicato regionale n. 30](https://toscana.lnd.it/wp-content/uploads/2026/11/CU-CRT-30-DEL-12-11-2026.pdf#page=41)
+
+Se tutti e nove i gironi di Serie D hanno concluso
+la stagione e ciascun girone di Serie C ha tre retrocesse, sale la prima
+classificata di ogni girone di D. Le retrocesse scendono nei gironi D A–C,
+D–F e G–I a partire rispettivamente dai gironi C A, B e C. Questa
+ripartizione mantiene il numero di squadre per girone. In mancanza di
+queste condizioni il motore usa il precedente scambio con la Serie D
+aggregata. Gli spareggi per il primo posto in D richiedono regole dedicate.
+
+Ogni girone di Terza è collegato a Seconda, Prima, Promozione,
+Eccellenza e Serie D. I gironi D ed E della Serie D ricevono le
+promosse dei due gironi di Eccellenza Toscana.
+
+Il modello usa gruppi di destinazione fissi. La prima squadra eleggibile
+sale direttamente e le quattro successive si contendono un secondo
+posto. Ogni girone che riceve promosse assegna un posto di retrocessione
+tramite play-out. Gli altri posti sono diretti, in numero sufficiente
+a bilanciare i collegamenti. Le seconde squadre dei gironi provinciali
+collegati sono escluse dalla promozione. Gli scambi attendono la fine
+dei campionati e degli spareggi. Un salvataggio di una versione
+precedente usa gli scambi diretti finché completa l'edizione già in
+corso.
 
 ## Seconde squadre italiane
 

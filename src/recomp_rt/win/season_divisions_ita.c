@@ -619,6 +619,227 @@ static void choose_promoted(uint32_t b, const uint32_t *g, int no_c)
             up[0] + up[1] + up[2], up[0], up[1], up[2], want);
 }
 
+static uint32_t finished_amateur_league(const char *name, int year)
+{
+    uint32_t record = season_comps_record(name);
+    uint32_t table = rd32(g_mem, COMP_OBJECTS);
+    if (!record || !readable(table)) return 0;
+    uint32_t id = rd32(g_mem, record);
+    if (id >= rd32(g_mem, 0xadadf8u)) return 0;
+    uint32_t league = rd32(g_mem, table + 4u * id);
+    if (!readable(league) || rd32(g_mem, league + 4) != record ||
+        (int16_t)rd16(g_mem, league + 0x40) != year) return 0;
+    const uint32_t args[] = {1, 0};
+    return (call_this(0x689ad0u, league, 2, args) & 0xffu) && !rt_unwinding ? league : 0;
+}
+
+typedef struct {
+    uint32_t promoted, relegated, lower, upper;
+} AmateurExchange;
+
+int season_ita_amateur_reserve(uint32_t club)
+{
+    const char *name = win_str(club + 4);
+    return !strcmp(name, "LARCIANESE U21") || !strcmp(name, "MONTAGNA PISTOIESE B") ||
+           !strcmp(name, "MONTALBANO CECINA B") || !strcmp(name, "OLMI B") ||
+           !strcmp(name, "PRATO NORD B") || !strcmp(name, "CHIESANUOVA 1975 B") || !strcmp(name, "JOLO CALCIO B");
+}
+
+static void amateur_exchange(const char *lower_name, const char *upper_name,
+                             int year, int slot, AmateurExchange moves[2])
+{
+    uint32_t lower = finished_amateur_league(lower_name, year);
+    if (!lower) return;
+    uint32_t upper = finished_amateur_league(upper_name, year);
+    if (!upper) return;
+
+    int lower_count = rd16(g_mem, lower + 0x3e), upper_count = rd16(g_mem, upper + 0x3e);
+    if (lower_count < 3 || lower_count > 60 || upper_count < 3 + slot || upper_count > 60) return;
+    uint32_t lower_record = rd32(g_mem, lower + 4), upper_record = rd32(g_mem, upper + 4);
+    int promotion;
+    int lower_feeders = season_ita_amateur_places(lower_record, &promotion);
+    int upper_feeders = season_ita_amateur_places(upper_record, &promotion);
+    int postseason = (int32_t)rd32(g_mem, lower + 0x30) >= 0 && rd32(g_mem, lower + 0x2c) &&
+                     (int32_t)rd32(g_mem, upper + 0x30) >= 0 && rd32(g_mem, upper + 0x2c);
+    int limit = postseason ? lower_count - 2 * lower_feeders - !!lower_feeders : lower_count;
+    uint32_t champion = 0, playoff_winner = 0;
+    int champion_points = 0, eligible = 0;
+    for (int place = 0; place < limit && eligible < 5 && !rt_unwinding; place++) {
+        int status = 0;
+        uint32_t club = row_club(lower, place, &status);
+        if (!readable(club) || rd32(g_mem, club + 0x57) != lower_record) return;
+        if (season_ita_amateur_reserve(club)) continue;
+        if (++eligible == 1) {
+            champion = club;
+            if (!postseason) champion_points = row_points(lower, place);
+        } else if (!postseason) {
+            if (row_points(lower, place) == champion_points) return;
+            break;
+        } else if (status == 0) {
+            playoff_winner = club;
+        }
+    }
+    if (!champion || rt_unwinding) return;
+    int last = upper_count - 1;
+    int first_down = last - (postseason && slot ? 2 * slot - 1 : slot);
+    uint32_t relegated = row_club(upper, first_down, NULL);
+    if (!readable(relegated) || rd32(g_mem, relegated + 0x57) != upper_record) return;
+    moves[0] = (AmateurExchange){champion, relegated, lower_record, upper_record};
+    if (!playoff_winner || rt_unwinding) return;
+
+    uint32_t second = 0;
+    if (slot) {
+        second = row_club(upper, last - 2 * slot, NULL);
+    } else {
+        int playout = upper_count - 2 * upper_feeders - 1;
+        for (int k = playout; k <= playout + 1 && !rt_unwinding; k++) {
+            int status = 0;
+            uint32_t club = row_club(upper, k, &status);
+            if (status == STATUS_DOWN) second = club;
+        }
+    }
+    if (!rt_unwinding && readable(second) && rd32(g_mem, second + 0x57) == upper_record)
+        moves[1] = (AmateurExchange){playoff_winner, second, lower_record, upper_record};
+}
+
+/* Fixed routes in a prepared database, shared by the postseason and exchanges. */
+static const struct {
+    const char *lower, *upper;
+    int slot;
+} amateur_links[] = {
+    {"Italian Terza Categoria Pistoia Group A", "Italian Seconda Categoria Toscana Group C", 0},
+    {"Italian Terza Categoria Prato Group A", "Italian Seconda Categoria Toscana Group C", 1},
+    {"Italian Terza Categoria Lucca Group A", "Italian Seconda Categoria Toscana Group B", 0},
+    {"Italian Terza Categoria Firenze Group A", "Italian Seconda Categoria Toscana Group F", 0},
+    {"Italian Terza Categoria Firenze Group B", "Italian Seconda Categoria Toscana Group D", 0},
+    {"Italian Terza Categoria Firenze Group C", "Italian Seconda Categoria Toscana Group E", 0},
+    {"Italian Terza Categoria Siena Group A", "Italian Seconda Categoria Toscana Group L", 0},
+    {"Italian Terza Categoria Grosseto Group A", "Italian Seconda Categoria Toscana Group M", 0},
+    {"Italian Terza Categoria Livorno Group A", "Italian Seconda Categoria Toscana Group H", 0},
+    {"Italian Terza Categoria Massa Carrara Group A", "Italian Seconda Categoria Toscana Group A", 0},
+    {"Italian Terza Categoria Lucca Group B", "Italian Seconda Categoria Toscana Group B", 1},
+    {"Italian Terza Categoria Arezzo Group A", "Italian Seconda Categoria Toscana Group I", 0},
+    {"Italian Terza Categoria Pisa Group A", "Italian Seconda Categoria Toscana Group G", 0},
+    {"Italian Terza Categoria Pisa Group B", "Italian Seconda Categoria Toscana Group G", 1},
+    {"Italian Seconda Categoria Toscana Group A", "Italian Prima Categoria Toscana Group A", 1},
+    {"Italian Seconda Categoria Toscana Group B", "Italian Prima Categoria Toscana Group A", 0},
+    {"Italian Seconda Categoria Toscana Group C", "Italian Prima Categoria Toscana Group B", 0},
+    {"Italian Seconda Categoria Toscana Group D", "Italian Prima Categoria Toscana Group C", 0},
+    {"Italian Seconda Categoria Toscana Group E", "Italian Prima Categoria Toscana Group C", 1},
+    {"Italian Seconda Categoria Toscana Group F", "Italian Prima Categoria Toscana Group C", 2},
+    {"Italian Seconda Categoria Toscana Group G", "Italian Prima Categoria Toscana Group D", 0},
+    {"Italian Seconda Categoria Toscana Group H", "Italian Prima Categoria Toscana Group D", 1},
+    {"Italian Seconda Categoria Toscana Group I", "Italian Prima Categoria Toscana Group E", 0},
+    {"Italian Seconda Categoria Toscana Group L", "Italian Prima Categoria Toscana Group F", 0},
+    {"Italian Seconda Categoria Toscana Group M", "Italian Prima Categoria Toscana Group F", 1},
+    {"Italian Prima Categoria Toscana Group A", "Italian Promozione Toscana Group A", 1},
+    {"Italian Prima Categoria Toscana Group B", "Italian Promozione Toscana Group A", 0},
+    {"Italian Prima Categoria Toscana Group C", "Italian Promozione Toscana Group A", 2},
+    {"Italian Prima Categoria Toscana Group D", "Italian Promozione Toscana Group B", 0},
+    {"Italian Prima Categoria Toscana Group E", "Italian Promozione Toscana Group C", 0},
+    {"Italian Prima Categoria Toscana Group F", "Italian Promozione Toscana Group C", 1},
+    {"Italian Promozione Toscana Group A", "Italian Eccellenza Toscana Group A", 0},
+    {"Italian Promozione Toscana Group B", "Italian Eccellenza Toscana Group B", 0},
+    {"Italian Promozione Toscana Group C", "Italian Eccellenza Toscana Group B", 1},
+    {"Italian Eccellenza Toscana Group A", "Italian Serie D Group D", 0},
+    {"Italian Eccellenza Toscana Group B", "Italian Serie D Group E", 0},
+};
+
+int season_ita_amateur_places(uint32_t record, int *promotion)
+{
+    const char *name = season_change_data_name(record);
+    int feeders = 0;
+    *promotion = 0;
+    if (!name) return 0;
+    for (size_t i = 0; i < sizeof amateur_links / sizeof *amateur_links; i++) {
+        if (!strcmp(name, amateur_links[i].lower)) *promotion = 1;
+        if (!strcmp(name, amateur_links[i].upper) && feeders <= amateur_links[i].slot)
+            feeders = amateur_links[i].slot + 1;
+    }
+    return feeders;
+}
+
+static void exchange_tuscan_amateurs(uint32_t serie_a)
+{
+    int year = (int16_t)rd16(g_mem, serie_a + 0x40);
+    AmateurExchange moves[2 * (sizeof amateur_links / sizeof *amateur_links)] = {0};
+    size_t count = 0;
+    for (size_t i = 0; i < sizeof amateur_links / sizeof *amateur_links && !rt_unwinding; i++) {
+        AmateurExchange pair[2] = {0};
+        amateur_exchange(amateur_links[i].lower, amateur_links[i].upper, year, amateur_links[i].slot, pair);
+        for (size_t k = 0; k < 2 && pair[k].promoted; k++) {
+            AmateurExchange move = pair[k];
+            int repeated = 0;
+            for (size_t j = 0; j < count; j++)
+                repeated |= move.promoted == moves[j].relegated || move.promoted == moves[j].promoted ||
+                            move.relegated == moves[j].promoted || move.relegated == moves[j].relegated;
+            if (!repeated) moves[count++] = move;
+        }
+    }
+    /* Apply only after reading all final standings, so incoming clubs do not
+     * affect the choices for any other level in the same summer. */
+    for (size_t i = 0; i < count && !rt_unwinding; i++) {
+        AmateurExchange move = moves[i];
+        uint32_t down[] = {move.relegated, move.lower, 1};
+        uint32_t up[] = {move.promoted, move.upper, 1};
+        call_this(F_RELEGATE_TO, serie_a, 3, down);
+        if (!rt_unwinding) call_this(F_PROMOTE_TO, serie_a, 3, up);
+        if (!rt_unwinding)
+            fprintf(stderr, "recomp: amateur exchange for %d: %s to %s\n", year, season_change_data_name(move.lower), season_change_data_name(move.upper));
+    }
+}
+
+/* In a prepared pyramid each Serie D group supplies one champion. Only use
+ * the exchange when all nine divisions can receive a club in return. */
+static int exchange_prepared_serie_d(uint32_t serie_a, const uint32_t groups[GROUPS])
+{
+    enum { PER_GROUP = 3, SERIE_D_GROUPS = GROUPS * PER_GROUP };
+    int year = (int16_t)rd16(g_mem, serie_a + 0x40);
+
+    uint32_t outgoing[SERIE_D_GROUPS], incoming[SERIE_D_GROUPS], destinations[SERIE_D_GROUPS];
+    for (int g = 0; g < GROUPS; g++) {
+        uint32_t league = groups[g];
+        if (!league || (int16_t)rd16(g_mem, league + 0x40) != year) return 0;
+        int clubs = (int16_t)rd16(g_mem, league + 0x3e);
+        if (clubs < PER_GROUP || clubs > 60) return 0;
+        int relegated = 0;
+        for (int k = 0; k < clubs; k++) {
+            int status;
+            uint32_t club = row_club(league, k, &status);
+            if (!readable(club)) return 0;
+            if (status != STATUS_DOWN) continue;
+            if (relegated == PER_GROUP || rd32(g_mem, club + 0x57) != rd32(g_mem, league + 4))
+                return 0;
+            outgoing[g * PER_GROUP + relegated++] = club;
+        }
+        if (relegated != PER_GROUP) return 0;
+    }
+
+    for (int i = 0; i < SERIE_D_GROUPS; i++) {
+        char name[] = "Italian Serie D Group A";
+        name[sizeof name - 2] = (char)('A' + i);
+        uint32_t league = finished_amateur_league(name, year);
+        if (!league) return 0;
+        uint32_t record = rd32(g_mem, league + 4);
+        uint32_t champion = row_club(league, 0, NULL);
+        if (!readable(champion) || rd32(g_mem, champion + 0x57) != record) return 0;
+        incoming[i] = champion;
+        destinations[i] = record;
+    }
+
+    /* Pair the three Serie C bands with A-C, D-F and G-I respectively.
+     * The native Serie C regroup then reapportions its own clubs by latitude. */
+    for (int i = 0; i < SERIE_D_GROUPS && !rt_unwinding; i++) {
+        send_down(serie_a, outgoing[i], destinations[i]);
+        if (rt_unwinding) break;
+        uint32_t promote[] = {incoming[i], rd32(g_mem, groups[i / PER_GROUP] + 4), 1};
+        call_this(F_PROMOTE_TO, serie_a, 3, promote);
+    }
+    if (!rt_unwinding)
+        fprintf(stderr, "recomp: Serie C/D: nine champions promoted and nine clubs relegated for %d\n", year);
+    return 1;
+}
+
 /* The chain of the Serie C era, in place of ItaSerA::process_promotion_relegation_chain 0x642410. */
 static void chain(uint32_t serie_a)
 {
@@ -657,6 +878,7 @@ static void chain(uint32_t serie_a)
         call_this(F_PROMOTE_RELEGATE, serie_a, 6, bg);
     }
     if (rt_unwinding) return;
+    if (exchange_prepared_serie_d(serie_a, g) || rt_unwinding) return;
     /* The relegated rows of each group (status 3) go to the Serie D data division, as exchange_serie_d_clubs does
      * for C2 (0x642317..0x6423e6), and as many clubs of the Serie D come up (0x6422a3..0x64230c), into group C
      * (the regroup then puts each club in its group). Q620, Q622. */
@@ -1013,6 +1235,8 @@ void o_00642630(void);
 RT_WRAP(00642410, ita_chain)
 {
     uint32_t serie_a = cpu.ecx;
+    exchange_tuscan_amateurs(serie_a);
+    if (rt_unwinding) return;
     if (!era_code(serie_a) && !c2c_ended()) {
         o_00642410();
         return;
