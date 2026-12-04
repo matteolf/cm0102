@@ -1,5 +1,7 @@
 # Gold 2.14 — Regole delle partenze nell'anno successivo
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Apri il setup Windows x64 su GitHub](https://github.com/matteolf/cm0102/blob/v2.0.14/downloads/Gold-Update-2.14-Start-Season-x64-Setup.exe).
 
 La repository è **privata**: accedi a GitHub con il tuo account autorizzato,

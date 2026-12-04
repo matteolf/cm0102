@@ -1,5 +1,7 @@
 # Gestione CSV completa del catalogo
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 L'esportazione principale ora produce `database.csv`, una copia completa identificata dalla generazione del catalogo, oltre al report selettivo `correzioni.csv`, alla guida `GUIDA-CSV.txt` e al riepilogo persistente `risultato-CSV.txt`.
 
 La reimportazione completa applica automaticamente le modifiche alle righe, elimina i giocatori le cui righe sono state rimosse e crea i giocatori delle nuove righe. I conteggi distinguono aggiunti, aggiornati, eliminati, esclusioni confermate e dati ancora da correggere. Le cancellazioni restano registrate anche contro future fusioni ZIP. Ripristino e modifiche richiedono una scelta esplicita nel CSV corrente. I file vecchi, chiavi false, duplicati e dati non validi non possono sovrascrivere il catalogo corrente. Il commit rimane atomico.

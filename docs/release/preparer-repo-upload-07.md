@@ -1,5 +1,7 @@
 # Preparatore 07: invio alla repo e correzioni CSV
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il setup `Gold-Update-2026-11-13-07-Repo-Upload-CSV-1.0.0-x64-Setup.exe` aggiorna il preparatore dentro `game`, senza sostituire il gioco 06 o i salvataggi. Chiudere gioco e preparatore prima di installarlo nella Gold Edition esistente.
 
 ## Invia alla repo

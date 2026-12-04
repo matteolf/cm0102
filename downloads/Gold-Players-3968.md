@@ -1,5 +1,7 @@
 # Aggiornamento giocatori 3.9.68 e attributi migliori
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The material below documents an earlier release.
+
 Chiudi il gioco e avvia **Gold-Players-3968-1.0.0-Setup.exe**, scegliendo la
 cartella della Gold Edition installata. Aggiorna il programma e aggiunge
 `game\Seasons\3.9.68.zip`; conserva Data, salvataggi e impostazioni. Include

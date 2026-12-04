@@ -1,5 +1,7 @@
 # Gold 2.16 — database storici e data 1900–2026
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.16/downloads/Gold-Update-2.16-Historical-Databases-x64-Setup.exe).
 
 Richiede **Gold 2.15**. Chiudi il gioco, installa nella stessa cartella e avvia

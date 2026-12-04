@@ -1,5 +1,7 @@
 # Gold 2.21 — titolo 2.10 e avvio storico 1900
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.21/downloads/Gold-Update-2.21-1900-Title-x64-Setup.exe).
 
 Richiede **Gold 2.20**. Chiudi il gioco e installa nella stessa cartella.

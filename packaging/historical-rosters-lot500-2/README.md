@@ -1,17 +1,7 @@
-# Database storici — Secondo lotto da 500
+# Historical databases — Second batch of 500
 
-Questo installer distribuisce solo 500 nuovi profili ricavati dalle rose e
-dalle schede di CarriereCalciatori.it. Il nome del club rappresenta la prima
-presenza reperita, non necessariamente l'esordio effettivo. Ogni scheda
-conserva gli URL e le presenze riportate dalla fonte. CA e PA sono stime
-editoriali.
+Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
-Compatibile con Gold 2.5, 2.5.1 e 2.5.2. L'installer aggiunge le nuove
-identità al catalogo locale e conserva i dati e i pacchetti già installati.
-Chiudi il gioco e il preparatore, esegui l'installer nella cartella di Gold
-e crea una nuova partita con anno iniziale compatibile.
+This batch added 500 profiles drawn from squad lists and player records on CarriereCalciatori.it. The club represents the earliest appearance found in the sources, which may be later than the player's debut. Each profile records the source URLs and reported appearances. CA and PA are editorial estimates.
 
-Il catalogo precedente e i mondi storici sono usati per il controllo delle
-identità. Il CSV elenca le nuove aggiunte. Il JSON conserva le referenze e
-le osservazioni di carriera. Il manifesto elenca le assegnazioni risolte
-e le identità rimaste svincolate.
+The previous catalogue and historical databases were used to check player identities. The CSV lists the additions. The JSON records sources and career observations. The manifest lists confirmed club assignments and players who remain free agents.

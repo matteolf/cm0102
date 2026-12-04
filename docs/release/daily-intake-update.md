@@ -1,5 +1,7 @@
 # Intake giornaliero a gennaio/giugno e contratti biennali
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 ## Comportamento
 
 Dal 1 al 31 gennaio e dal 1 al 30 giugno il catalogo completo viene riesaminato in piccoli gruppi giornalieri. Ogni nuova finestra riparte dall'inizio: non prosegue il cursore del mese precedente. La vecchia chiamata annuale concentrata sul 1 luglio è sostituita da queste finestre.

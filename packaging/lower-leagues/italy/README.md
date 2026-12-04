@@ -76,10 +76,6 @@ distingue le seconde squadre dalle rispettive prime squadre.
 Per avviare una carriera con questi gironi, inserire la cartella preparata
 in `Databases` nella cartella utente di Gold, selezionarla come database
 personalizzato e abilitare l'Italia.
-L'aggiornamento Windows x64 per Gold 3.0 installa il database
-`Pistoia 2026-27` nella cartella utente standard
-`%APPDATA%\cm0102\Databases` e conserva una copia dell'eseguibile
-precedente. Per la nuova carriera selezionare la stagione 2026/27.
 
 Le cartelle di destinazione devono essere nuove. Ogni passaggio scrive
 `lower-leagues-report.json`. Il motore usa i record di girone del
@@ -93,11 +89,10 @@ A, B e C. In Lucca e Pisa sono inclusi A e B.
 La dimensione effettiva di ogni girone dipende dalle identità risolte
 nell'importazione.
 
-L'aggiornamento Toscana per Gold 3.0 installa il database separato
-`Toscana 2026-27`. Selezionarlo con l'Italia attiva per una nuova
-carriera. L'edizione 2026/27 fornisce gli organici di partenza anche
-quando si sceglie una stagione precedente. Per una partenza nel 2001/02
-attivare le regole variabili.
+The [complete Gold Edition 3.1 installer](../../../downloads/README.md)
+includes the **Toscana 2026-27 (Gold 3.1)** database. Select it as the custom
+database and enable Italy when creating a career. The 2026/27 lineups are used
+even if you select an earlier season. Enable Changing Rules for a 2001/02 start.
 Per prepararlo da riga di comando, aggiungere ai cataloghi già elencati
 quelli di Terza Categoria di Arezzo, Grosseto, Livorno, Massa Carrara,
 Pisa e Siena. [LND Toscana, comunicato regionale n. 30](https://toscana.lnd.it/wp-content/uploads/2026/11/CU-CRT-30-DEL-12-11-2026.pdf#page=41)
@@ -151,6 +146,3 @@ della carriera. La Juventus Under 23 assume il nome Next Gen al cambio verso
 il 2022/23. Un salvataggio creato prima dell'aggiornamento può usare i record
 che contiene già. Per aggiungere seconde squadre assenti da quel salvataggio
 serve iniziare una nuova carriera.
-
-L'aggiornamento Windows x64 si installa sulla Gold Edition 3.0 e salva una
-copia dell'eseguibile precedente nella cartella del gioco.

@@ -1,5 +1,7 @@
 # Verifica ZIP October 2026 fornito dall'utente
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 11 novembre 2026. File: `October 2026 Data Update.zip`, SHA-256 `722b40587a44943886a2dc7a739da821f83d4ed8d588539cbfcee5dc16207b34` (18.063.581 byte). Verificato con l'importatore di produzione del commit cd12db82, identico al codice incluso in Gold-ZIP-Compatibility-1.0.0-x64-Setup.exe.
 
 ## Struttura e riconoscimento

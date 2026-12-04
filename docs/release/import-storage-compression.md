@@ -1,5 +1,7 @@
 # Ridurre lo spazio delle importazioni
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 I due `catalog-*.dat` sono la generazione corrente e quella precedente conservata per sicurezza. Contengono anche tutti i record sorgente, motivi di esclusione, provenienze e correzioni: eliminarli per liberare spazio perderebbe informazioni o la copia di recupero.
 
 ## Uso

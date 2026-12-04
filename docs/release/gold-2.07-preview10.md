@@ -1,5 +1,7 @@
 # Gold 2.07 preview 10 — database corretto incluso
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Aggiorna una installazione completa Gold Edition 2.0 su Windows x64.
 Chiudere il gioco, eseguire il setup e scegliere la cartella Gold già utilizzata.
 Avviare «Avvia Gold Edition.lnk». Non occorre reimportare il vecchio CSV.

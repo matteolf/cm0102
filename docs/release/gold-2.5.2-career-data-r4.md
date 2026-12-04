@@ -1,5 +1,7 @@
 # Gold 2.5.2 — career data revision 4
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Fixes an empty-normalized-club-name lookup which silently rejected sourced biography career corrections. Corrected base and cumulative timelines use dated club affiliations: Van Basten is at Ajax in January 1987 and Milan in January 1988/1989. The cumulative package corrects 413 qualified identity timelines; 66 ambiguous identity timelines are preserved rather than guessed. Counts include aliases, not unique players.
 
 Only affiliations at the selected initial date follow recorded history. Future real-world transfers are not scheduled; subsequent transactions belong to the game. Exact transfer dates take priority where supplied. Sources giving only years still use explicitly estimated January/July season boundaries; they do not establish an exact transfer day.

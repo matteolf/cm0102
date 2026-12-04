@@ -1,5 +1,7 @@
 # Aggiornamento 06 — preferenze incrementali durante l'inserimento
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il log dell'utente mostra Inserimento Giocatori a 534/1000 dopo 1.394 secondi, su 312.444 record. Il codice originale `0x7c6a30` aggiunge una preferenza di sei byte e, con il flag richiesto dalla rigenerazione, chiama qsort sull'intera tabella (`0x7c6bda`). Per ciascuna nuova persona il rigeneratore cerca inoltre di eliminare 64 preferenze precedenti (`0x7abddd`), anche quando quella persona non ne ha nessuna. Queste operazioni sono ripetute centinaia di migliaia di volte.
 
 Durante l'intake la tabella viene verificata una sola volta: righe ordinate, chiavi uniche, categorie 1..64 e dimensioni valide. Dopo ogni aggiunta la sola nuova riga viene inserita con ricerca binaria e spostamento del tratto necessario, mantenendo l'ordine. Le 64 ricerche di eliminazione vengono evitate solo dopo aver verificato che non esistano righe per l'identità corrente e solo nel punto originale dedicato a quella pulizia. La generazione originale, i dati mancanti, i contratti e le estrazioni casuali continuano a essere eseguiti.

@@ -115,18 +115,18 @@ typedef struct {
 } Row;
 
 static const Row rows[] = {
-    {2, OPT_COMMENTARY_SPEED, ROW_COMMENTARY, "Velocita commento", "Salvata anche dal menu del match. Vale nelle partite successive."},
-    {4, OPT_PRESTIGE_INTEREST, ROW_SWITCH, "Interesse verso club piu prestigiosi", "Anche giocatori giovani\nContratto da negoziare"},
-#define NICK_OPTION(symbol, key, label, choices) {5, OPT_NICK_##symbol, ROW_NICK, label, "Scelta / Disattiva\nSalvato immediatamente"},
+    {2, OPT_COMMENTARY_SPEED, ROW_COMMENTARY, "Commentary speed", "Also saved in the match menu.\nApplies to later matches."},
+    {4, OPT_PRESTIGE_INTEREST, ROW_SWITCH, "Interest in higher-reputation clubs", "Includes young players\nContract still to negotiate"},
+#define NICK_OPTION(symbol, key, label, choices) {5, OPT_NICK_##symbol, ROW_NICK, label, "Choose / Disable\nSaved immediately"},
 #include "nicks_options.inc"
 #undef NICK_OPTION
     {4, OPT_REMEMBER_SETUP, ROW_SWITCH, "Remember setup", "Restore league choices\non the next new game"},
     {4, OPT_EXPANDED_SCOUTS, ROW_SWITCH, "Additional scouts", "Up to 124 per club"},
     {4, OPT_PRESERVE_STARTING_PLAYERS, ROW_SWITCH, "Keep database players", "New games; real intake only"},
     {4, OPT_YOUTH_TEAMS, ROW_YOUTH, "Under teams", "Playable clubs only"},
-    {4, OPT_ACADEMY_JUNIORES, ROW_JUNIORES, "Juniores societa giovanili", "FIGC 2026/27; solo giovanili\nDeroga: solo se autorizzata"},
+    {4, OPT_ACADEMY_JUNIORES, ROW_JUNIORES, "Junior teams at youth clubs", "FIGC 2026/27: youth clubs only\nExemptions require approval"},
     {4, OPT_YOUTH_LEAGUES, ROW_SWITCH, "Youth leagues", "After game creation"},
-    {1, OPT_FULLSCREEN, ROW_WINDOW, "Visualizzazione", "Modifica immediata\nFinestra riducibile a icona"},
+    {1, OPT_FULLSCREEN, ROW_WINDOW, "Window mode", "Applies immediately\nWindow can be minimised"},
     {1, OPT_DISPLAY, ROW_DISPLAY, "Display mode", "Applies at the next start"},
     {1, OPT_SHARP_PICTURE, ROW_SWITCH, "Sharp picture", ""},
     {1, OPT_REMEMBER_WINDOW, ROW_SWITCH, "Remember window", ""},
@@ -156,18 +156,18 @@ static const Row rows[] = {
     {3, OPT_STARTER_NO_WORK_PERMITS, ROW_SWITCH, "No work permits", "Foreign-player rules\nremain separate"},
     {3, OPT_STARTER_MANAGE_ANY_TEAM, ROW_SWITCH, "Manage any team", "Includes background leagues"},
     {3, OPT_STARTER_FIVE_SUBS, ROW_SWITCH, "9 on bench / 5 changes", "Upcoming fixtures"},
-    {4, OPT_HIDDEN_SEARCH, ROW_SWITCH, "Ricerca attributi nascosti", "Scheda Nascoste e filtri\nConserva le soglie se Off"},
-    {4, OPT_SHOW_ABILITY, ROW_SWITCH, "Mostra CA e potenziale", "Profilo giocatore"},
+    {4, OPT_HIDDEN_SEARCH, ROW_SWITCH, "Search hidden attributes", "Hidden tab and filters\nOff keeps your thresholds"},
+    {4, OPT_SHOW_ABILITY, ROW_SWITCH, "Show CA and potential", "Player profile"},
     {4, OPT_SHOW_REGEN_ORIGIN, ROW_SWITCH, "Mostra Regenerated From", "Scheda Trasferimento"},
-    {4, OPT_ROLE_EDITOR, ROW_SWITCH, "Modifica ruoli giocatore", "Azioni nel profilo\nRimuovi ruolo o lato; ripristina"},
+    {4, OPT_ROLE_EDITOR, ROW_SWITCH, "Edit player positions", "Actions in the player profile\nRemove a position or side, or reset"},
     {4, OPT_DEBUG_MODE, ROW_SWITCH, "Debug mode", "Show/hide log console\nApplies immediately"},
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
 
 static const char *const switch_text[] = {"On", "Off"}, *const switch_word[] = {"on", "off"};
-static const char *const window_text[] = {"Schermo intero", "Finestra"};
+static const char *const window_text[] = {"Full screen", "Windowed"};
 static const char *const display_text[] = {"1280x800", "Classic", "Desktop"};
-static const char *const commentary_text[] = {"Dal match", "Massima", "Molto veloce", "Veloce", "Media", "Lenta", "Molto lenta"};
+static const char *const commentary_text[] = {"From match", "Maximum", "Very fast", "Fast", "Medium", "Slow", "Very slow"};
 static const char *const commentary_word[] = {"native", "10", "20", "55", "90", "125", "150"};
 static const char *const display_word[] = {"widescreen", "classic", "desktop"};
 
@@ -330,16 +330,16 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
         choice(a, 0, "-", VALUE_ID, (uint32_t)index*16u, green);
         current(a, 1, commentary_text[selected]);
         choice(a, 2, "+", VALUE_ID, (uint32_t)index*16u+1u, green);
-        row_note(index==failed_row?"Impostazione non salvata: settings.txt non scrivibile":r->note,y2+2,note_height,light);
+        row_note(index==failed_row?"Not saved: settings.txt cannot be written":r->note,y2+2,note_height,light);
         return;
     }
     if (r->kind == ROW_NICK) {
         int a = area(CONTROL_X1, y1, ROW_X2, y2, 3, NULL, 1, 0);
         current(a, 0, options_string(r->id));
-        choice(a, 1, "Applica +", VALUE_ID, (uint32_t)index * 16u, green);
-        choice(a, 2, "Disattiva", VALUE_ID, (uint32_t)index * 16u + 1u, green);
+        choice(a, 1, "Apply +", VALUE_ID, (uint32_t)index * 16u, green);
+        choice(a, 2, "Disable", VALUE_ID, (uint32_t)index * 16u + 1u, green);
         if (index==failed_row)
-            row_note("Impostazione non salvata: impossibile scrivere settings.txt", y2+2, note_height, light);
+            row_note("Not saved: settings.txt cannot be written", y2+2, note_height, light);
         return;
     }
     if (r->kind == ROW_PATH) {
@@ -361,7 +361,7 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
     static const char *const youth_words[] = {"0","1","2","3","4"};
     int a = area(CONTROL_X1, y1, ROW_X2, y2, count, NULL, 1, 0);
     for (int i = 0; i < count; i++) {
-        const char *value = r->kind == ROW_JUNIORES ? (i==2?"Reg. + deroga":i?"Regionali":"Provinciali") : r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
+        const char *value = r->kind == ROW_JUNIORES ? (i==2?"Reg. + exemption":i?"Regional":"Provincial") : r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
         if (i == cur) current(a, i, value);
         else choice(a, i, value, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
     }
@@ -392,7 +392,7 @@ static void options_build(void)
     area(145, 50, 744, 549, 1, NULL, 0x30, box_colour);
     box_text(160, 60, 729, 105, 0x30, colour16(TEXT_TITLE), 0xc, 4, colour16(BUTTON_TEXT), "Gold Edition Options");
     box_text(160, 115, 420, 135, 1, 0, 1, 1, light, "Gold Edition " CM0102_VERSION);
-    box_text(490, 115, 729, 135, 1, 0, 1, 1, light, tab==5 ? "AI: nuova partita; Off conserva" : "Salvataggio automatico");
+    box_text(490, 115, 729, 135, 1, 0, 1, 1, light, tab==5 ? "AI: new game only" : "Saved automatically");
 
     /* The tabs: the open tab as a framed label, the other as a button. */
     int t = area(160, 142, 729, 168, 5, NULL, 1, 0);
@@ -424,9 +424,9 @@ static void options_build(void)
         int nav = area(160, 473, 729, 499, 3, NULL, 1, 0);
         char page_text[40];
         snprintf(page_text, sizeof page_text, "%d / %d", page+1, pages);
-        if (page) choice(nav, 0, "<< Precedente", PAGE_ID, (uint32_t)(page-1), green);
+        if (page) choice(nav, 0, "<< Previous", PAGE_ID, (uint32_t)(page-1), green);
         current(nav, 1, page_text);
-        if (page+1 < pages) choice(nav, 2, "Successiva >>", PAGE_ID, (uint32_t)(page+1), green);
+        if (page+1 < pages) choice(nav, 2, "Next >>", PAGE_ID, (uint32_t)(page+1), green);
     }
 
     int close = area(160, 509, 729, 539, 1, NULL, 1, 0);
@@ -579,7 +579,7 @@ RT_WRAP(0058f7c0, file_dialog_build)
     if (rt_unwinding || !is_load_dialog()) return;
     Cpu saved = cpu;
     int a = area(190, 517, 390, 547, 1, NULL, 1, 0);
-    win_put_str(BUTTON_TEXT_BUFFER, "Cartelle salvataggi", 0x40);
+    win_put_str(BUTTON_TEXT_BUFFER, "Save folders", 0x40);
     uint32_t b[11] = {(uint32_t)a, 0, 0, 0x30, colour16(BUTTON_COLOUR), 0xc, 3, colour16(BUTTON_TEXT),
                       BUTTON_TEXT_BUFFER, LOAD_OPEN_ID, 0};
     call_this(CELL_BUTTON, SCREENS, 11, b);

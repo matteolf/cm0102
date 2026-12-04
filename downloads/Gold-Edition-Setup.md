@@ -1,13 +1,5 @@
-# Gold Edition 2.0 — setup Windows completo
+# Gold Edition Windows setup
 
-La precedente distribuzione 1.0 e il relativo workflow sono stati ritirati.
-La versione corrente comprende gioco, dati base, immagini, suoni, preparatore
-e pacchetto giocatori già elaborato.
+For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The download page has the installation steps.
 
-[Scarica Gold Edition 2.0 completa](https://github.com/matteolf/cm0102/archive/refs/tags/gold-edition-2.0.0-installer.zip).
-
-Accedi a GitHub, estrai **tutto** lo ZIP e avvia **Setup.exe**, mantenendo
-accanto la cartella `installer-data`. Non serve una precedente installazione.
-
-Contenuto, istruzioni e verifiche sono documentati nella
-[guida della versione 2.0](../docs/release/gold-2.0.md).
+The [Gold Edition 2.0 installer](https://github.com/matteolf/cm0102/archive/refs/tags/gold-edition-2.0.0-installer.zip) and its [release notes](../docs/release/gold-2.0.md) are kept for historical reference.

@@ -1,20 +1,10 @@
-# Catalogo storico Gold
+# Gold historical catalogue
 
-Il catalogo cumulativo contiene 7.863 profili, di cui 7.722 storici e 141 giovani. La base comprende i pacchetti
-storici precedenti, le rose del 1902 con Joseph William Agar e il primo
-lotto da 500. I lotti 2, 3 e 4 aggiungono 500 profili ciascuno. Il lotto 5
-aggiunge 500 profili. Il lotto 6 aggiunge 1.461 profili,
-compresi i 128 verificati rimasti fuori dal lotto 5.
-Le edizioni complete del setup Windows installano questo catalogo.
-La revisione del Lotto 6 assegna 74 giocatori e registra 34 club storici
-fuori dalle competizioni.
+The cumulative catalogue contains 7,863 profiles, of which 7,722 are historical and 141 are youth profiles. Its base includes the earlier historical packs, the 1902 squads with Joseph William Agar, and the first batch of 500. Batches 2–5 add 500 profiles each. Batch 6 adds 1,461 profiles, including 128 verified profiles held over from batch 5. The batch 6 review assigns 74 players to clubs and registers 34 historical clubs outside competitions.
 
-Gli installer dei lotti dal 2 al 6 distribuiscono solo i profili del
-rispettivo lotto. Conservano i profili già importati e mantengono separati i pacchetti
-precedenti. Le fonti per ogni profilo sono in `players.json` nella cartella
-del relativo lotto.
+The [complete Gold Edition 3.1 installer](../../downloads/README.md) includes the cumulative catalogue. Each batch directory retains its source references in `players.json`.
 
-## Rigenerazione dalla radice della repo
+## Regenerate from the repository root
 
 ```sh
 python tools/historical/merge_historical_bundles.py \
@@ -28,6 +18,4 @@ python tools/historical/merge_historical_bundles.py \
   --output packaging/historical-catalog
 ```
 
-Il manifesto riporta le generazioni di origine, il conteggio finale e
-le impronte SHA-256. Il generatore rifiuta le identità duplicate tra i
-pacchetti e verifica che ogni record conservi i byte del lotto di origine.
+The manifest records the source generations, final count and SHA-256 hashes. The generator rejects duplicate identities across packs and verifies that each record matches the bytes in its source batch.

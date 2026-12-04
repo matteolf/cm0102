@@ -1,5 +1,7 @@
 # Aggiornamento squadre Under e ripristino updater 10 novembre
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 La build precedente era stata richiesta sulla base 67e95b02, precedente alle modifiche del pacchetto 2639347b. La patch sorgente di quel pacchetto è stata recuperata e applicata sopra il nuovo importatore CSV, senza rimuoverlo.
 
 Ripristinati: mapping Prima Squadra/Riserve e spostamenti, menu manager senza prefisso del club, nazioni in background con Manage any team, nove riserve/cinque cambi, protezione della tabella allenamento durante l'intake, fallback in prima squadra se il club non ha riserve né Under utilizzabili. I club B/C rimangono destinazioni distinte: non si inventano trasferimenti alla squadra madre. Nessuna carriera spagnola/portoghese dell'utente è stata riprodotta qui.

@@ -1,5 +1,7 @@
 # Aggiornamento del blocco durante Continua
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The material below documents an earlier release.
+
 Questa build include main fino alla PR #37, con Under native, scelta della data,
 Azioni giocatore e console diagnostica, più la correzione della scansione dei
 ritiri degli slot storici vuoti. Nel codice originale questi slot potevano

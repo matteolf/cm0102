@@ -1,5 +1,7 @@
 # Aggiornamento Gold Edition 2.01
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica l'aggiornamento Windows x64](https://github.com/matteolf/cm0102/blob/9ded5cd3faef7c9481f1728d50e3edb91a876f5c/downloads/Gold-Update-2.01-x64-Setup.exe).
 
 Chiudere il gioco, eseguire il setup e selezionare la cartella della Gold Edition 2.0 completa. Avviare poi `Avvia Gold Edition.lnk`. Il setup aggiorna il programma, conserva una copia `.before-2.01` e mantiene dati giocatori, ZIP personali, impostazioni e salvataggi. Non serve reinstallare il pacchetto completo. La versione visibile nel gioco è **2.01**; la versione numerica delle risorse Windows è **2.0.1**.

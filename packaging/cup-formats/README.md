@@ -1,6 +1,7 @@
 # Formati delle coppe per Gold Edition 2.6
 
-Il setup Windows x64 si installa direttamente su Gold Edition 2.6.
+For current installations, use the [complete Gold Edition 3.1 installer](../../downloads/README.md).
+
 Con **Regole variabili** le coppe adottano le regole successive durante
 la carriera. Le stagioni 2020/21 e 2021/22 usano il formato ordinario del
 2019/20. Dal 2022/23 si torna alle regole documentate per ciascuna stagione.

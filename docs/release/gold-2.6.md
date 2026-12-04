@@ -1,5 +1,7 @@
 # Gold Edition 2.6 — installazione completa Windows x64
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il pacchetto completo offline](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-offline.zip). Estrai tutto e avvia Setup.exe dalla cartella estratta. I file del gioco sono inclusi nello ZIP e il setup verifica lo SHA-256 prima di installare.
 
 [Aggiornamento intestazione iniziale](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-banner-installer.zip). Dopo avere installato la 2.6, estrai lo ZIP e avvia Setup.exe. Il titolo usa lo stesso carattere delle intestazioni delle opzioni.

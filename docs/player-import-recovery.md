@@ -2,14 +2,9 @@
 
 La modifica parte da `67e95b025f9d2a8903bb86b173d220b82b355157`.
 
-## Installazione Windows 10/11 x64
+## Windows 10/11 x64
 
-1. Chiudere il gioco. Installare prima la Gold Edition completa se non è presente.
-2. Eseguire **Gold-Import-Recovery-1.0.0-x64-Setup.exe** e selezionare la cartella della Gold Edition. L'installer controlla eseguibile, `game/cm0102.exe` e database.
-3. L'eseguibile precedente viene copiato con suffisso `.before-import-recovery`; l'aggiornamento sostituisce il programma e include il supplemento ufficiale `3.9.68.zip` già previsto dalla base.
-4. Avviare il gioco. Aprire **Importa giocatori** prima di creare una partita.
-
-L'installer non cancella né sposta salvataggi, impostazioni o `PlayerImports`. Per tornare indietro, chiudere il gioco e ripristinare la copia dell'eseguibile precedente. Conservare separatamente una copia dei propri salvataggi prima di qualsiasi aggiornamento.
+Use the [complete Gold Edition 3.1 installer](../downloads/README.md) and follow the download page for installation or updates. Open **Import Players** before creating a new career.
 
 ## ZIP e CSV
 

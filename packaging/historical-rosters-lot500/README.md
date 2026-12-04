@@ -1,24 +1,9 @@
-# Database storici — Lotto 500
+# Historical databases — First batch of 500
 
-Il catalogo cumulativo aggiunge 500 giocatori e conserva i 3.761 profili
-del pacchetto Rose 1902 con Agar. Per 494 nuovi giocatori è stato riconosciuto
-il primo club documentato. Sei restano svincolati perché il club iniziale
-non ha una corrispondenza univoca nel registro usato per l'importazione.
+Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
-CarriereCalciatori.it fornisce le rose di Serie A a partire dal 1929 e
-le schede individuali con date, ruoli e stagioni. DBScalcio conferma
-data di nascita e presenze con l'Alessandria nel 1957/58 di Lanfranco
-Albertelli, Ugo Natteri e Marco Savioni. Ogni scheda conserva gli URL
-consultati e le stagioni con presenze riportate dalla fonte.
-L'anno iniziale è la prima presenza reperita, che può essere successiva
-all'esordio effettivo. CA e PA sono stime editoriali.
+The cumulative catalogue adds 500 players and retains the 3,761 profiles from the 1902 squad package with Joseph William Agar. The first documented club was resolved for 494 new players. Six remain free agents because the import registry has no unambiguous match for their starting clubs.
 
-Il setup aggiorna il catalogo giocatori di Gold 2.5, 2.5.1 e 2.5.2 e lascia
-in sede le tabelle di squadre e carriere già installate. Chiudi gioco
-e preparatore prima dell'installazione. I profili compaiono in una nuova
-partita con anno iniziale compatibile con l'intervallo documentato.
+CarriereCalciatori.it provides Serie A squads from 1929 onwards, along with player records listing dates, positions and seasons. DBScalcio confirms the birth dates and 1957/58 Alessandria appearances of Lanfranco Albertelli, Ugo Natteri and Marco Savioni. Each profile records the source URLs and seasons with reported appearances. The starting year is the earliest documented appearance and may be later than the player's debut. CA and PA are editorial estimates.
 
-Il confronto ha usato il catalogo Gold, il pacchetto Rose 1902 con Agar e
-205.008 osservazioni di staff dei mondi storici. Il manifesto identifica
-le due generazioni. Il CSV elenca i giocatori, mentre players.json
-include le fonti e le osservazioni di carriera.
+The comparison used the Gold catalogue, the 1902 squad package with Agar and 205,008 staff observations from the historical databases. The manifest identifies both generations. The CSV lists the players and `players.json` records sources and career observations.

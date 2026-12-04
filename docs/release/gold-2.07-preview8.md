@@ -1,5 +1,7 @@
 # Gold Edition 2.07 preview 8: recupero dei giocatori mancanti
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.7-preview8/downloads/Gold-Update-2.07-preview8-RecuperoGiocatori-x64-Setup.exe).
 
 Chiudi gioco e preparatore, installa nella cartella Gold Edition esistente e avvia `Avvia Gold Edition.lnk`. Il setup aggiorna sia il gioco sia `game/add from downloaded database.exe`, conservando cataloghi, ZIP, impostazioni e salvataggi. Nelle impostazioni compare **2.07 preview 8**. Il precedente programma resta come `.before-2.07-preview8`.

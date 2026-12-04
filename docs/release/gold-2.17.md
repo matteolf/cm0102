@@ -1,5 +1,7 @@
 # Gold 2.17 — primo lotto di giocatori 1900–1950
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica l'aggiornamento Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.17/downloads/Gold-Update-2.17-Early-Football-x64-Setup.exe).
 
 Richiede **Gold 2.16**. Chiudi il gioco e installa nella stessa cartella.

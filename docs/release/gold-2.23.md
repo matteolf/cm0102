@@ -1,5 +1,7 @@
 # Gold 2.23 — valutazioni storiche e infortuni
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Corregge i 338 giocatori del pacchetto Italia–Uruguay 1900–1910 che avevano ricevuto tutti CA 126 e PA 132. Mantiene gli stessi ID, nomi, date, club, personalità e metadati. Le abilità vengono ricostruite in coerenza con la nuova CA e il ruolo; la PA viene assegnata indipendentemente. Il modello di maturazione per età rimane quello del gioco.
 
 La revisione produce 63 coppie CA/PA, CA 94–178 e PA 112–188. Sono stime editoriali: 322 profili dispongono di conteggi documentati di presenze di club o nazionali, gli altri conservano una stima prudente esplicitamente indicata. I conteggi incompleti non sono trattati come presenze zero, quelli di Atilio includono anche gare non di campionato. Quindici giocatori hanno una valutazione editoriale specifica. Non si introduce variabilità casuale né legata all'hash del nome. Fonti e criteri sono in `rating-evidence.json`, `rating-review.json` e `tools/historical/historical_ratings.py`.

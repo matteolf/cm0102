@@ -1,5 +1,7 @@
 # Gold Edition 2.03
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica aggiornamento Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.3/downloads/Gold-Update-2.03-x64-Setup.exe).
 
 Chiudi il gioco, avvia il setup e seleziona la cartella della Gold Edition 2.0 già installata. Comprende le modifiche 2.01 e 2.02. Conserva salvataggi, impostazioni e database personali; crea una copia del precedente eseguibile `.before-2.03`.

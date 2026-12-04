@@ -1,21 +1,7 @@
-# Database storici — Quinto lotto da 500
+# Historical databases — Fifth batch of 500
 
-Questo installer distribuisce solo 500 nuovi profili ricavati da rose e schede storiche.
-Per i dati anagrafici sono state consultate le schede di
-CarriereCalciatori.it e il registro Reep con identificativi dei provider.
-Per ogni giocatore, il club iniziale corrisponde alla prima presenza reperita.
-Ogni scheda conserva gli URL e le presenze riportate dalle fonti. Le date
-con precisione al solo anno sono rappresentate dal 1º luglio. CA e PA sono
-stime editoriali. L'archivio retro [DB Leggende di Panoz](https://www.panoz.it/fm/fm24/db-leggende)
-è stato consultato per orientare la ricerca. Le fonti anagrafiche utilizzate
-sono riportate in ogni scheda.
+Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
-Compatibile con Gold 2.5, 2.5.1 e 2.5.2. L'installer aggiunge le nuove
-identità al catalogo locale e conserva i dati e i pacchetti già installati.
-Chiudi il gioco e il preparatore, esegui l'installer nella cartella di Gold
-e crea una nuova partita con anno iniziale compatibile.
+This batch added 500 profiles drawn from historical squad lists and player records. Biographical details were checked against CarriereCalciatori.it and the Reep registry, which includes provider identifiers. A player's starting club is the earliest documented appearance. Each profile records source URLs and reported appearances. Dates known only to the year use 1 July. CA and PA are editorial estimates. The [Panoz Legends Database](https://www.panoz.it/fm/fm24/db-leggende) helped guide the research. Each profile identifies its biographical sources.
 
-Il catalogo precedente e i mondi storici sono usati per il controllo delle
-identità. Il CSV elenca le nuove aggiunte. Il JSON conserva le referenze e
-le osservazioni di carriera. Il manifesto elenca le assegnazioni risolte
-e le identità rimaste svincolate.
+The previous catalogue and historical databases were used to check player identities. The CSV lists the additions. The JSON records sources and career observations. The manifest lists confirmed club assignments and players who remain free agents.

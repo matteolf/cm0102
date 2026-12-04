@@ -20,16 +20,9 @@ L'ultima presenza documentata delimita l'ammissione in una nuova partita; non vi
 spacciata per ritiro certo né impone il ritiro nella carriera alternativa in corso.
 Nessun record precedente viene riscritto per applicare le nuove stime.
 
-## Installazione
-Chiudi gioco e preparatore. Esegui Gold-Database-Storici-Lotto-3-x64-Setup.exe
-nella cartella di Gold 2.5 o 2.5.1. È un aggiornamento dati cumulativo:
-include i lotti precedenti e non sostituisce l'eseguibile del gioco.
-Attendi la sincronizzazione. Avvia Gold Edition è selezionato nella pagina finale.
-I salvataggi e le correzioni/eliminazioni locali restano prioritari e conservati.
-Per vedere le aggiunte crea una partita in un anno compatibile con la carriera.
-Dopo sincronizzazione riuscita vengono eliminate solo le vecchie generazioni
-note in game/EarlyFootballImports; nessuna pulizia delle cartelle personali.
-Se la sincronizzazione fallisce, ripeti Prepara database prima della nuova partita.
+## Using the historical data
+
+Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
 ## Verifiche
 Pack/catalogo: CRC, corrispondenza, ID univoci, date, CA/PA signed 1–200,

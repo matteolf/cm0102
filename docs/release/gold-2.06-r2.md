@@ -1,5 +1,7 @@
 # Gold Edition 2.06 aggiornata (r2)
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r2/downloads/Gold-Update-2.06-r2-x64-Setup.exe).
 
 Chiudi il gioco e installa nella cartella Gold Edition esistente. Include tutte le correzioni precedenti e CA/PA sulla prima riga di Nascoste. La versione mostrata nelle opzioni e nel titolo è **2.06 r2**, per distinguere questa build dalla prima 2.06. Il setup conserva dati, impostazioni e salvataggi; mantiene il backup eseguibile `.before-2.06-r2` e rimuove i precedenti backup eseguibile 2.01–2.05.
