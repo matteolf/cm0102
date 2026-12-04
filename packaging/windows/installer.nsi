@@ -1,3 +1,4 @@
+Target amd64-unicode
 !include "gold-club-catalog.nsh"
 !include "gold-branding.nsh"
 !include "player-data.nsh"
