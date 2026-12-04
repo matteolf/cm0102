@@ -15,25 +15,25 @@ typedef struct {
 static PyramidSeed pyramid_seeds[sizeof italian_pyramid_roster / sizeof *italian_pyramid_roster];
 static size_t pyramid_seed_count;
 
-static int pyramid_club_matches(const uint8_t *club, const char *names)
-{
-    char short_name[27];
-    field(club + 56, 26, short_name);
-    for (const char *name = names; name; ) {
-        const char *sep = strchr(name, '|');
-        size_t len = sep ? (size_t)(sep - name) : strlen(name);
-        if (strlen(short_name) == len && !strncasecmp(short_name, name, len)) return 1;
-        name = sep ? sep + 1 : NULL;
-    }
-    return domestic_club_matches(club, names);
-}
-
 static int pyramid_file_club(Db *db, const char *names, int nation)
 {
+    char canonical[52], key[208], alias[208] = "";
+    size_t length = strcspn(names, "|");
+    snprintf(canonical, sizeof canonical, "%.*s", (int)length, names);
+    gold_career_fold(key, canonical);
+    if (names[length]) gold_career_fold(alias, names + length + 1);
+
     int match = -1;
     for (int i = 0; i < next_id(db, T_CLUB); i++) {
         const uint8_t *club = extra_row(db, T_CLUB, i);
-        if (gets32(club + 83) != nation || !pyramid_club_matches(club, names)) continue;
+        if (gets32(club + 83) != nation) continue;
+        char full_name[52], short_name[27], full_key[208], short_key[208];
+        field(club + 4, 51, full_name);
+        field(club + 56, 26, short_name);
+        gold_career_fold(full_key, full_name);
+        gold_career_fold(short_key, short_name);
+        if (strcmp(key, full_key) && strcmp(key, short_key) &&
+            (!*alias || (strcmp(alias, full_key) && strcmp(alias, short_key)))) continue;
         if (match >= 0) return -2;
         match = i;
     }
@@ -60,6 +60,7 @@ static int italian_pyramid_records(Db *db)
             uint8_t *added = extra_row(db, T_CLUB, club);
             put32(added + 105, UINT32_MAX);
             put32(added + 110, UINT32_MAX);
+            for (int offset = 0x73; offset <= 0x7b; offset += 4) put32(added + offset, 0);
             added[100] = 3; /* amateur */
             touch(db, T_CLUB);
         }
