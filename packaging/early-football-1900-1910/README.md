@@ -24,4 +24,4 @@ Controlli essenziali: dimensione, CRC, numero e unicità degli ID, conservazione
 
 ## Correzione valutazioni — Gold 2.23
 
-La revisione successiva sostituisce i valori uniformi 126/132 dei 338 nuovi profili con stime editoriali documentate: 63 coppie CA/PA, CA 94–178 e PA 112–188. Fonti e limiti in `rating-review.json` e `docs/release/gold-2.23.md`. Installare il nuovo aggiornamento sopra il pacchetto 2.22 precedente; le modifiche manuali sono protette dal confronto con la generazione di fabbrica.
+La revisione successiva sostituisce i valori uniformi 126/132 dei 338 nuovi profili con stime editoriali documentate: 63 coppie CA/PA, CA 94–178 e PA 112–188. Fonti e limiti in `rating-review.json` e `docs/release/gold-2.23.md`. Gold Edition 3.1 includes the revised ratings. The catalogue update preserves local corrections.
