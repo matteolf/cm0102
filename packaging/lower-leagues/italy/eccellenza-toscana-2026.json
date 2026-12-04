@@ -1,0 +1,67 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Toscana",
+  "database_name": "Italian Eccellenza Toscana",
+  "short_name": "Ecc. Toscana",
+  "tier": 5,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-CRT-30-DEL-12-11-2026.pdf",
+  "groups": {
+    "A": [
+      "BELVEDERE CALCIO",
+      "FRATRES PERIGNANO 2019",
+      "LAMPO MERIDIEN 1919 ASD",
+      "PIETRASANTA",
+      "MOBILIERI PONSACCO",
+      "FUCECCHIO A.S.D.",
+      "REAL CERRETESE A.S.D.",
+      "CAMAIORE CALCIO SSD ARL",
+      "REAL FORTE QUERCETA SRL",
+      "ZENITH PRATO",
+      "SAN GIULIANO F.C.",
+      "CASTELNUOVO GARFAGNANA US",
+      "SPORTING CECINA 1929",
+      "ART.IND.LARCIANESE",
+      "VIAREGGIO CALCIO M.P.S.C.",
+      "TUTTOCUOIO 1957 S.M. SRL"
+    ],
+    "B": [
+      "SIGNA 1914 A.D.",
+      "ANTELLA 99 A.S.D.",
+      "ASTA 1965 SSD A RL",
+      "BARBERINO TAVARNELLE",
+      "BALDACCIO BRUNI",
+      "AUDAX RUFINA",
+      "CASTIGLIONESE A.S.D.",
+      "SANGIOVANNESE 1927",
+      "LASTRIGIANA",
+      "SANSOVINO SRL",
+      "POGGIBONSI S.R.L.",
+      "FIGLINE 1965",
+      "SESTESE CALCIO SSD.AR.L.",
+      "MONTESPERTOLI",
+      "V. MAZZOLA SIENA",
+      "COLLIGIANA"
+    ]
+  },
+  "aliases": {
+    "POGGIBONSI S.R.L.": "Poggibonsi",
+    "SANSOVINO SRL": "Sansovino",
+    "VIAREGGIO CALCIO M.P.S.C.": "Viareggio",
+    "MOBILIERI PONSACCO": "Ponsacco",
+    "FUCECCHIO A.S.D.": "Fucecchio",
+    "CAMAIORE CALCIO SSD ARL": "Camaiore",
+    "CASTELNUOVO GARFAGNANA US": "Castelnuovo Garfagnana",
+    "SPORTING CECINA 1929": "Cecina",
+    "ART.IND.LARCIANESE": "Larcianese",
+    "TUTTOCUOIO 1957 S.M. SRL": "Tuttocuoio",
+    "SANGIOVANNESE 1927": "Sangiovannese",
+    "FIGLINE 1965": "Figline",
+    "COLLIGIANA": "Colligiana"
+  },
+  "affiliates": {},
+  "review": {
+    "SESTESE CALCIO SSD.AR.L.": "Verificare l’identità di Sesto Fiorentino con le schede omonime."
+  }
+}

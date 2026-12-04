@@ -19,6 +19,7 @@
 #include "season_rules.h"
 #include "season_names.h"
 #include "season_divisions_ita.h"
+#include "ita_second_teams.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -798,6 +799,39 @@ static int regroup_into(uint32_t serie_a, const uint32_t *rec, const int *want, 
     return n;
 }
 
+static void second_team_name(uint32_t club, const char *name)
+{
+    win_put_str(club + 4, name, 51);
+    win_put_str(club + 56, name, 26);
+}
+
+static void second_team_debuts(int year, int want[GROUPS], uint32_t debut[GROUPS])
+{
+    uint32_t table = rd32(g_mem, CLUBS), italy = rd32(g_mem, KEY_ITALY);
+    uint32_t count = rd32(g_mem, CLUB_COUNT);
+    if (!readable(table)) return;
+    for (size_t j = 0; j < sizeof ita_second_teams / sizeof *ita_second_teams; j++) {
+        const ItaSecondTeam *team = &ita_second_teams[j];
+        int group = team->groups[0] - 'A';
+        if (year != team->debut && (j != 0 || year != 2022)) continue;
+        for (uint32_t i = 0; i < count; i++) {
+            uint32_t club = table + CLUB_SIZE * i, nation = rd32(g_mem, club + 0x53);
+            if (!readable(nation) || rd32(g_mem, nation) != italy) continue;
+            const char *name = win_str(club + 4);
+            if (j == 0 && year == 2022 && !strcmp(name, team->alternate)) {
+                second_team_name(club, team->name);
+                break;
+            }
+            if (year == team->debut && group >= 0 && group < GROUPS && want[group] > 1 &&
+                !debut[group] && !rd32(g_mem, club + 0x57) && !strcmp(name, team->reserve)) {
+                debut[group] = club;
+                want[group]--;
+                break;
+            }
+        }
+    }
+}
+
 static void regroup(uint32_t serie_a)
 {
     int s = next_season(serie_a), want[GROUPS], total = 0;
@@ -808,10 +842,31 @@ static void regroup(uint32_t serie_a)
         rec[g] = record_of(GROUP_KEY[g]);
     }
     if (total < 2 * GROUPS) return;
+    int y = (int16_t)rd16(g_mem, serie_a + 0x40) + 1;
+    uint32_t debut[GROUPS] = {0};
+    if (season_changing_rules()) second_team_debuts(y, want, debut);
     RegroupLog l = {0, 0, 0, 0};
     int n = regroup_into(serie_a, rec, want, GROUPS, &l);
     if (rt_unwinding || !n) return;
-    int y = (int16_t)rd16(g_mem, serie_a + 0x40) + 1;      /* the season that starts (the rules of s) */
+    for (int g = 0; g < GROUPS; g++) {
+        if (!debut[g]) continue;
+        const char *reserve = win_str(debut[g] + 4);
+        for (size_t j = 0; j < sizeof ita_second_teams / sizeof *ita_second_teams; j++) {
+            const ItaSecondTeam *team = &ita_second_teams[j];
+            if (strcmp(reserve, team->reserve)) continue;
+            const char *name = j == 0 ? team->alternate : team->name;
+            second_team_name(debut[g], name);
+            wr16(g_mem, debut[g] + 0x80, 2000);
+            uint32_t args[] = {debut[g], rec[g], 1};
+            call_this(F_PROMOTE_TO, serie_a, 3, args);
+            if (rt_unwinding) return;
+            fprintf(stderr, "recomp: Italian second team %s enters Serie C group %c in %d\n",
+                    name, 'A' + g, y);
+            break;
+        }
+        want[g]++;
+        n++;
+    }
     fprintf(stderr, "recomp: serie c %d/%02d: %d clubs in groups of %d, %d and %d (%d from the Serie D, %d with no "
                     "division, %d to the Serie D, %d news)\n", y, (y + 1) % 100, n, want[0], want[1], want[2], l.from_d,
             l.from_none, l.cut, l.news);
@@ -1110,6 +1165,85 @@ static int extra_division_flag(void)
     int32_t italy = (int32_t)rd32(g_mem, KEY_ITALY);
     uint32_t table = rd32(g_mem, NATIONS);
     return italy >= 0 && readable(table) && (g_mem[table + NATION_SIZE * (uint32_t)italy + NATION_FLAGS] & FLAG_EXTRA);
+}
+
+/* Reuse the native paired-side lookup so squad and fixture code can resolve
+ * the parent or second team, including after a save is reopened. */
+static uint32_t italian_paired_club(uint32_t club, uint32_t table, uint32_t count,
+                                   uint32_t nation, uint32_t require_league,
+                                   const char *parent, const char *parent_short,
+                                   const char *side, const char *alternate,
+                                   int *senior)
+{
+    const char *name = win_str(club + 4);
+    *senior = !strcasecmp(name, parent) || !strcasecmp(win_str(club + 56), parent_short);
+    if (!*senior && strcasecmp(name, side) && strcasecmp(name, alternate)) return 0;
+
+    uint32_t match = 0;
+    for (uint32_t i = 0; i < count; i++) {
+        uint32_t candidate = table + i * CLUB_SIZE;
+        if (candidate == club || rd32(g_mem, candidate + 0x53u) != nation) continue;
+        const char *other = win_str(candidate + 4);
+        int found = *senior ? !strcasecmp(other, side) || !strcasecmp(other, alternate)
+                            : !strcasecmp(other, parent) ||
+                              !strcasecmp(win_str(candidate + 56), parent_short);
+        if (!found) continue;
+        uint32_t second = *senior ? candidate : club;
+        if (!rd32(g_mem, second + 0x57u) || (require_league && !g_mem[second + 0x244u])) continue;
+        if (match) return 0;
+        match = candidate;
+    }
+    return match;
+}
+
+void o_00540a50(void);
+RT_WRAP(00540a50, italian_linked_b_team)
+{
+    uint32_t club = rt_arg(0), flag = rt_arg(1), require_league = rt_arg(2);
+    uint32_t table = rd32(g_mem, CLUBS);
+    int32_t italy = (int32_t)rd32(g_mem, KEY_ITALY);
+    uint32_t nations = rd32(g_mem, NATIONS);
+    uint32_t count = rd32(g_mem, CLUB_COUNT), national = rd32(g_mem, NATION_COUNT);
+    if (italy < 0 || (uint32_t)italy >= national || national > count / 2 ||
+        !readable(nations) || !readable(table) || !readable(club) ||
+        (require_league && !g_mem[club + 0x244u])) {
+        o_00540a50();
+        return;
+    }
+    uint32_t nation = nations + NATION_SIZE * (uint32_t)italy;
+    if (rd32(g_mem, club + 0x53u) != nation) {
+        o_00540a50();
+        return;
+    }
+    static const struct {
+        const char *parent, *parent_short, *side;
+    } amateur_pairs[] = {
+        {"ART.IND.LARCIANESE", "Larcianese", "LARCIANESE U21"},
+        {"MONTAGNA PISTOIESE", "MONTAGNA PISTOIESE", "MONTAGNA PISTOIESE B"},
+        {"MONTALBANO CECINA", "MONTALBANO CECINA", "MONTALBANO CECINA B"},
+        {"PRATO NORD A.S.D.", "PRATO NORD", "PRATO NORD B"},
+        {"CHIESANUOVA 1975 A.S.D.", "CHIESANUOVA 1975", "CHIESANUOVA 1975 B"},
+        {"JOLO CALCIO", "JOLO CALCIO", "JOLO CALCIO B"},
+        {"OLMI", "OLMI", "OLMI B"},
+    };
+    int senior = 0;
+    uint32_t match = 0, domestic = count - 2 * national;
+    for (size_t j = 0; !match && j < sizeof ita_second_teams / sizeof *ita_second_teams; j++) {
+        const ItaSecondTeam *team = &ita_second_teams[j];
+        match = italian_paired_club(club, table, domestic, nation, require_league,
+                                   team->parent, team->parent_short, team->name, team->alternate, &senior);
+    }
+    for (size_t j = 0; !match && j < sizeof amateur_pairs / sizeof *amateur_pairs; j++) {
+        match = italian_paired_club(club, table, domestic, nation, require_league,
+                                   amateur_pairs[j].parent, amateur_pairs[j].parent_short,
+                                   amateur_pairs[j].side, amateur_pairs[j].side, &senior);
+    }
+    if (match) {
+        if (flag) wr32(g_mem, flag, (uint32_t)senior);
+        rt_ret_cdecl(match);
+        return;
+    }
+    o_00540a50();
 }
 
 /* In a season change pass (Serie A still holds the season before) the module makes group C before ItaSerA's

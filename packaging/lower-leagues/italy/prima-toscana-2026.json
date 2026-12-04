@@ -1,0 +1,51 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Prima Categoria Toscana",
+  "database_name": "Italian Prima Categoria Toscana",
+  "short_name": "Prima Toscana",
+  "tier": 7,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/09/1C-2026-2027-1.pdf",
+  "groups": {
+    "A": [
+      "ACADEMY PORCARI",
+      "CALCI 2016",
+      "CGC CAPEZZANO PIANORE1959",
+      "CHIESINA UZZANESE A.S.D.",
+      "CITTA DI CAPANNORI U.S.",
+      "CORSAGNA",
+      "CORSANICO",
+      "FIVIZZANESE",
+      "G.URBINO TACCOLA",
+      "MARGINONE 2000",
+      "MONTECARLO",
+      "MULAZZO",
+      "NEW TEAM S.G.",
+      "PIAZZA 55",
+      "ROMAGNANO CALCIO",
+      "TORRELAGHESE 2015"
+    ],
+    "B": [
+      "ATLETICO SPEDALINO",
+      "BELLARIA CAPPUCCINI A.S.D",
+      "C.F. 2001 CASALE FATTORIA",
+      "CAPANNE CALCIO 1989",
+      "CASALGUIDI 1923CALCIO SRL",
+      "CQS TEMPIO CHIAZZANO",
+      "CUOIOPELLI",
+      "FORNACETTE CASAROSA ASD",
+      "GALCIANESE",
+      "PIETA 2004",
+      "POGGIO A CAIANO 1909",
+      "PRATO NORD A.S.D.",
+      "S.MINIATO ROMAIANO ASD",
+      "STELLA ROSSA",
+      "TAVOLA 1924 SSDRL",
+      "VIACCIA CALCIO"
+    ]
+  },
+  "aliases": {},
+  "affiliates": {},
+  "review": {}
+}

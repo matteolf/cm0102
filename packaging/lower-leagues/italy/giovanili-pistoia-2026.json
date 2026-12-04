@@ -1,0 +1,400 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Settore giovanile Pistoia",
+  "source": "https://toscana.lnd.it/delegazioni/pistoia/",
+  "groups": {
+    "U19/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/09/juniores-pistoia-2026-27.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "BORGO A BUGGIANO CALCIO",
+        "C.F. 2001 CASALE FATTORIA",
+        "CASALGUIDI 1923CALCIO SRL",
+        "CHIESINA UZZANESE A.S.D.",
+        "CQS TEMPIO CHIAZZANO",
+        "GRN FOOTBALL CLUB",
+        "MERIDIEN GRIFONI",
+        "MONTECATINI CALCIO",
+        "OLIMPIA PISTOIESE S.S.D A",
+        "PCA HITACHICALCIO PISTOIA",
+        "POGGIO A CAIANO 1909",
+        "SPORTING CASINI A.S.D.",
+        "VIRTUS MONTALE"
+      ]
+    },
+    "U17/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/09/allievi-A-und.-17-pistoia-2026-27.pdf",
+      "teams": [
+        "C.F. 2001 CASALE FATTORIA",
+        "CAPOSTRADA BELVEDERE SB",
+        "CASALGUIDI 1923CALCIO SRL",
+        "GIOVANI VIA NOVA B.P.",
+        "GRN FOOTBALL CLUB",
+        "LA QUERCE 2009 F.C.D.",
+        "MALISETI SEANO",
+        "MERIDIEN GRIFONI",
+        "MONTECATINI CALCIO",
+        "OLIMPIA",
+        "PCA HITACHICALCIO PISTOIA",
+        "RAMINI"
+      ]
+    },
+    "U16/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/09/allievi-B-und.-16-pistoia-2026-27.pdf",
+      "teams": [
+        "BORGO A BUGGIANO CALCIO",
+        "CAPOSTRADA BELVEDERE SB",
+        "CASALGUIDI 1923CALCIO SRL",
+        "GIOVANI VIA NOVA B.P.",
+        "GRN FOOTBALL CLUB",
+        "MERIDIEN GRIFONI",
+        "MONTECATINI CALCIO",
+        "MY TUSCANY AS SSDARL",
+        "OLIMPIA",
+        "PCA HITACHICALCIO PISTOIA",
+        "PESCIA 1912 US ASD",
+        "PISTOIA NORD SSD A RL",
+        "PISTOIESE S.S.D. A R.L."
+      ]
+    },
+    "U15/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/09/giovanissimi-A-und.-15-pistoia-2026-27.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "C.F. 2001 CASALE FATTORIA",
+        "CAPOSTRADA BELVEDERE SB",
+        "GALCIANESE",
+        "GIOVANI VIA NOVA B.P.",
+        "JOLO CALCIO",
+        "MALISETI SEANO",
+        "MERIDIEN GRIFONI",
+        "MONTECATINI CALCIO",
+        "MY TUSCANY AS SSDARL",
+        "PCA HITACHICALCIO PISTOIA",
+        "RAMINI",
+        "SPORTING CASINI A.S.D.",
+        "VIACCIA CALCIO",
+        "VIRTUS MONTALE"
+      ]
+    },
+    "U14/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/09/giovanissimi-B-und.-14-pistoia-2026-27.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "BORGO A BUGGIANO CALCIO",
+        "CAPOSTRADA BELVEDERE SB",
+        "CASALGUIDI 1923CALCIO SRL",
+        "GIOVANI VIA NOVA B.P.",
+        "MERIDIEN GRIFONI",
+        "MERIDIEN GRIFONI sq.B",
+        "MONTECATINI CALCIO",
+        "MY TUSCANY AS SSDARL",
+        "PCA HITACHICALCIO PISTOIA",
+        "PISTOIA NORD SSD A RL",
+        "PISTOIESE S.S.D. A R.L.",
+        "RAMINI"
+      ]
+    },
+    "Esordienti II/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-ESORDIENTI-II-ANNO-GIR-A-e-GIR-B.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "AVANGUARDIA",
+        "BORGO A BUGGIANO CALCSQ.B",
+        "CAPOSTRADA BELVEDERE SB",
+        "CASALGUIDI 1923CALCIO SRL",
+        "CHIESINA UZZANESE A.S.D.",
+        "GIOVANI VIA NOVA B.P.",
+        "GRN FOOTBALL CLUB",
+        "LAMPO CALCIO SQ.B",
+        "MY TUSCANY AS SSDARL",
+        "OLIMPIA",
+        "PISTOIESE S.S.D. A R.SQ.B",
+        "SPORTING CASINI A.S.D.",
+        "VIRTUS MONTALE"
+      ]
+    },
+    "Esordienti II/B": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-ESORDIENTI-II-ANNO-GIR-A-e-GIR-B.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. Asq.B",
+        "BORGO A BUGGIANO CALCIO",
+        "CASALGUIDI 1923CALCIOSQ.B",
+        "CITTA DI MONSUMMANO",
+        "CQS TEMPIO CHIAZZANO",
+        "LAMPO CALCIO",
+        "MERIDIEN GRIFONI",
+        "MONTAGNA PISTOIESE",
+        "MY TUSCANY AS SSDARL sq.D",
+        "OLIMPIA SQ.B",
+        "PCA HITACHICALCIO PISTOIA",
+        "PESCIA 1912 US ASD",
+        "PISTOIA NORD SSD A RL",
+        "PISTOIESE S.S.D. A R.L.",
+        "RAMINI"
+      ]
+    },
+    "Esordienti I/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-ESORDIENTI-I-ANNO-GIR-A-E-GIR-B.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "AM AGLIANESE S.S.D. Asq.B",
+        "CAPOSTRADA BELVEDERE SB",
+        "CITTA DI MONSUMMANO sq.C",
+        "CQS TEMPIO CHIAZZANO sq.B",
+        "GRN FOOTBALL CLUB",
+        "LAMPO CALCIO",
+        "MERIDIEN GRIFONI",
+        "MONTECATINI CALCIO",
+        "OLIMPIA SQ.B",
+        "PCA HITACHICALCIO PISTOIA",
+        "PESCIA 1912 US ASD",
+        "PISTOIESE S.S.D. A R.L.",
+        "SPORTING CASINI A.S.D."
+      ]
+    },
+    "Esordienti I/B": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-ESORDIENTI-I-ANNO-GIR-A-E-GIR-B.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. Asq.C",
+        "BORGO A BUGGIANO CALCIO",
+        "CAPOSTRADA BELVEDERE SQ.B",
+        "CHIESINA UZZANESE A.S.D.",
+        "CITTA DI MONSUMMANO",
+        "CITTA DI MONSUMMANO sq.B",
+        "CQS TEMPIO CHIAZZANO",
+        "GIOVANI VIA NOVA B.P.",
+        "LAMPO CALCIO SQ.B",
+        "OLIMPIA",
+        "PISTOIA NORD SSD A RL",
+        "RAMINI",
+        "VIRTUS MONTALE"
+      ]
+    },
+    "Pulcini II/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PULCINI-II-ANNO-GIR-A-GIR-B-E-GIR.-C.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. Asq.C",
+        "AVANGUARDIA",
+        "BORGO A BUGGIANO CALCIO",
+        "CAPOSTRADA BELVEDERE SQ.B",
+        "CITTA DI MONSUMMANO sq.B",
+        "CQS TEMPIO CHIAZZANO",
+        "MERIDIEN GRIFONI sq.B",
+        "OLIMPIA SQ.B",
+        "PESCIA 1912 US ASD",
+        "PISTOIESE S.S.D. A R.L.",
+        "RAMINI",
+        "SPORTING CASINI A.S.D."
+      ]
+    },
+    "Pulcini II/B": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PULCINI-II-ANNO-GIR-A-GIR-B-E-GIR.-C.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "BORGO A BUGGIANO CALCSQ.B",
+        "CHIESINA UZZANESE A.S.D.",
+        "CITTA DI MONSUMMANO",
+        "GIOVANI VIA NOVA B.P.",
+        "MERIDIEN GRIFONI sq.C",
+        "MONTAGNA PISTOIESE",
+        "PISTOIA NORD SSD A RL",
+        "RAMINI sq.B",
+        "SPORTING CASINI A.S.DSQ.B",
+        "VIRTUS BOTTEGONE",
+        "VIRTUS MONTALE"
+      ]
+    },
+    "Pulcini II/C": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PULCINI-II-ANNO-GIR-A-GIR-B-E-GIR.-C.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. Asq.B",
+        "CAPOSTRADA BELVEDERE SB",
+        "CHIESINA UZZANESE A.Ssq.B",
+        "GRN FOOTBALL CLUB",
+        "LAMPO CALCIO",
+        "MERIDIEN GRIFONI",
+        "MONTALBANO CECINA",
+        "MY TUSCANY AS SSDARL",
+        "OLIMPIA",
+        "PCA HITACHICALCIO PISTOIA",
+        "PISTOIA NORD SSD A RLSQ.B"
+      ]
+    },
+    "Pulcini I/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/calendario-pulcini-1-anno.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "AMARANTO TAU ACADEMY",
+        "BORGO A BUGGIANO CALCSQ.B",
+        "CAPOSTRADA BELVEDERE SB",
+        "CASALGUIDI 1923CALCIOSQ.B",
+        "MONTAGNA PISTOIESE",
+        "MONTECATINI CALCIO",
+        "MY TUSCANY AS SSDARL",
+        "PCA HITACHICALCIO PISTOIA",
+        "VIRTUS MONTALE"
+      ]
+    },
+    "Pulcini I/B": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/calendario-pulcini-1-anno.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. Asq.B",
+        "BORGO A BUGGIANO CALCIO",
+        "CAPOSTRADA BELVEDERE SQ.B",
+        "CHIESINA UZZANESE A.S.D.",
+        "CQS TEMPIO CHIAZZANO",
+        "LAMPO CALCIO",
+        "MERIDIEN GRIFONI",
+        "OLIMPIA SQ.B",
+        "PESCIA 1912 US ASD",
+        "PISTOIA NORD SSD A RLSQ.B"
+      ]
+    },
+    "Pulcini I/C": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/calendario-pulcini-1-anno.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. Asq.C",
+        "CASALGUIDI 1923CALCIO SRL",
+        "GIOVANI VIA NOVA B.P.",
+        "OLIMPIA",
+        "PCA HITACHICALCIO PISSQ.B",
+        "PISTOIA NORD SSD A RL",
+        "PISTOIESE S.S.D. A R.L.",
+        "PONTE 2000",
+        "RAMINI",
+        "VIRTUS BOTTEGONE"
+      ]
+    },
+    "Primi Calci II/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PRIMI-CALCI-II-ANNO-GIR.A-GIR.-B-GIR.-C-e-GIR.-D.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. Asq.B",
+        "AMARANTO TAU ACADEMY SQ.C",
+        "AVANGUARDIA",
+        "BORGO A BUGGIANO CALCIO",
+        "CAPOSTRADA BELVEDERE SQ.B",
+        "PISTOIA NORD SSD A RL",
+        "RAMINI sq.B",
+        "SPORTING CASINI A.S.D.",
+        "VIRTUS MONTALE"
+      ]
+    },
+    "Primi Calci II/B": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PRIMI-CALCI-II-ANNO-GIR.A-GIR.-B-GIR.-C-e-GIR.-D.pdf",
+      "teams": [
+        "AMARANTO TAU ACADEMY SQ.B",
+        "CQS TEMPIO CHIAZZANO",
+        "GRN FOOTBALL CLUB",
+        "LAMPO CALCIO",
+        "MERIDIEN GRIFONI",
+        "MONTECATINI CALCIO sq.B",
+        "PESCIA 1912 US ASD SQ.B",
+        "PISTOIA NORD SSD A RLSQ.B",
+        "RAMINI"
+      ]
+    },
+    "Primi Calci II/C": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PRIMI-CALCI-II-ANNO-GIR.A-GIR.-B-GIR.-C-e-GIR.-D.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "AMARANTO TAU ACADEMY",
+        "BORGO A BUGGIANO CALCSQ.B",
+        "CAPOSTRADA BELVEDERE SB",
+        "MONTALBANO CECINA",
+        "OLMI",
+        "PCA HITACHICALCIO PISTOIA",
+        "PISTOIESE S.S.D. A R.L.",
+        "PONTE 2000 SQ.B"
+      ]
+    },
+    "Primi Calci II/D": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PRIMI-CALCI-II-ANNO-GIR.A-GIR.-B-GIR.-C-e-GIR.-D.pdf",
+      "teams": [
+        "BORGO A BUGGIANO CALCSQ.C",
+        "GIOVANI VIA NOVA B.P.",
+        "MONTECATINI CALCIO",
+        "MY TUSCANY AS SSDARL",
+        "OLIMPIA",
+        "PESCIA 1912 US ASD",
+        "PONTE 2000",
+        "VIRTUS BOTTEGONE"
+      ]
+    },
+    "Primi Calci I/A": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PRIMI-CALCI-I-ANNO-GIR.A-GIR.-B-e-GIR.-C.pdf",
+      "teams": [
+        "AM AGLIANESE S.S.D. AR.L.",
+        "AMARANTO TAU ACADEMY SQ.B",
+        "BORGO A BUGGIANO CALCIO",
+        "CQS TEMPIO CHIAZZANO",
+        "GIOVANI VIA NOVA B.P.",
+        "MONTAGNA PISTOIESE",
+        "OLIMPIA SQ.B",
+        "PCA HITACHICALCIO PISTOIA",
+        "PISTOIESE S.S.D. A R.L.",
+        "PONTE 2000"
+      ]
+    },
+    "Primi Calci I/B": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PRIMI-CALCI-I-ANNO-GIR.A-GIR.-B-e-GIR.-C.pdf",
+      "teams": [
+        "AMARANTO TAU ACADEMY",
+        "BORGO A BUGGIANO CALCSQ.B",
+        "CAPOSTRADA BELVEDERE SB",
+        "CASALGUIDI 1923CALCIO SRL",
+        "LAMPO CALCIO",
+        "MONTALBANO CECINA",
+        "MONTECATINI CALCIO",
+        "PESCIA 1912 US ASD",
+        "PISTOIESE S.S.D. A R.SQ.B",
+        "VIRTUS BOTTEGONE"
+      ]
+    },
+    "Primi Calci I/C": {
+      "source": "https://toscana.lnd.it/wp-content/uploads/2026/07/CALENDARIO-PRIMI-CALCI-I-ANNO-GIR.A-GIR.-B-e-GIR.-C.pdf",
+      "teams": [
+        "CAPOSTRADA BELVEDERE SQ.B",
+        "CHIESINA UZZANESE A.S.D.",
+        "GRN FOOTBALL CLUB",
+        "MERIDIEN GRIFONI",
+        "MY TUSCANY AS SSDARL",
+        "OLIMPIA",
+        "PISTOIA NORD SSD A RL",
+        "RAMINI",
+        "VIRTUS MONTALE"
+      ]
+    }
+  },
+  "squad_aliases": {
+    "MERIDIEN GRIFONI sq.B": "MERIDIEN GRIFONI",
+    "BORGO A BUGGIANO CALCSQ.B": "BORGO A BUGGIANO CALCIO",
+    "LAMPO CALCIO SQ.B": "LAMPO CALCIO",
+    "PISTOIESE S.S.D. A R.SQ.B": "PISTOIESE S.S.D. A R.L.",
+    "AM AGLIANESE S.S.D. Asq.B": "AM AGLIANESE S.S.D. AR.L.",
+    "CASALGUIDI 1923CALCIOSQ.B": "CASALGUIDI 1923CALCIO SRL",
+    "MY TUSCANY AS SSDARL sq.D": "MY TUSCANY AS SSDARL",
+    "OLIMPIA SQ.B": "OLIMPIA",
+    "CITTA DI MONSUMMANO sq.C": "CITTA DI MONSUMMANO",
+    "CQS TEMPIO CHIAZZANO sq.B": "CQS TEMPIO CHIAZZANO",
+    "AM AGLIANESE S.S.D. Asq.C": "AM AGLIANESE S.S.D. AR.L.",
+    "CAPOSTRADA BELVEDERE SQ.B": "CAPOSTRADA BELVEDERE SB",
+    "CITTA DI MONSUMMANO sq.B": "CITTA DI MONSUMMANO",
+    "MERIDIEN GRIFONI sq.C": "MERIDIEN GRIFONI",
+    "RAMINI sq.B": "RAMINI",
+    "SPORTING CASINI A.S.DSQ.B": "SPORTING CASINI A.S.D.",
+    "CHIESINA UZZANESE A.Ssq.B": "CHIESINA UZZANESE A.S.D.",
+    "PISTOIA NORD SSD A RLSQ.B": "PISTOIA NORD SSD A RL",
+    "PCA HITACHICALCIO PISSQ.B": "PCA HITACHICALCIO PISTOIA",
+    "AMARANTO TAU ACADEMY SQ.C": "AMARANTO TAU ACADEMY",
+    "AMARANTO TAU ACADEMY SQ.B": "AMARANTO TAU ACADEMY",
+    "MONTECATINI CALCIO sq.B": "MONTECATINI CALCIO",
+    "PESCIA 1912 US ASD SQ.B": "PESCIA 1912 US ASD",
+    "PONTE 2000 SQ.B": "PONTE 2000",
+    "BORGO A BUGGIANO CALCSQ.C": "BORGO A BUGGIANO CALCIO"
+  },
+  "aliases": {
+    "PISTOIESE S.S.D. A R.L.": "Pistoiese"
+  }
+}

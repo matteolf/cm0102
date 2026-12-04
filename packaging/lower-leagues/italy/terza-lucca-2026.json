@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Lucca",
+  "database_name": "Italian Terza Categoria Lucca",
+  "short_name": "Terza Lucca",
+  "tier": 9,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-LU-21-DEL-11-11-2026.pdf",
+  "groups": {
+    "A": [
+      "ABC DEL CALCIO",
+      "AQUILA S.ANNA",
+      "BARGA",
+      "C.POPOLARE TREBESTO ASD",
+      "CASCIANA POGGIO",
+      "COREGLIA 2018",
+      "FOLGORE SEGROMIGNO PIANO",
+      "FORNACI 1928",
+      "GIESSE BARGA 1985",
+      "LIGACUTIGLIANESE",
+      "LUCCA OVEST F.C.",
+      "PESCAGLIA",
+      "S.ALESSIO",
+      "SAN MARCO TAU",
+      "VILLA BASILICA 2023 ASD",
+      "VILLETTA 2012 ASD"
+    ]
+  }
+}

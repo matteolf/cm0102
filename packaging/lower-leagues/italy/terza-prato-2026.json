@@ -1,0 +1,35 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Prato",
+  "database_name": "Italian Terza Categoria Prato",
+  "short_name": "Terza Prato",
+  "tier": 9,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-PO-25-DEL-18-11-2026.pdf",
+  "groups": {
+    "A": [
+      "BGV SOCCER CLUB",
+      "CHIESANUOVA 1975 B",
+      "F.C.CARMIGNANO",
+      "FIL3 EUREKA 2016 FC",
+      "JOLO CALCIO B",
+      "LA BRIGLIA",
+      "LA LIBERTA 1945 VIACCIA",
+      "MONTALE POL.90 ANTARES",
+      "MONTEPIANO",
+      "OLMI B",
+      "POLISPORTIVA BACCHERETO",
+      "PRATO SPORT A.S.D.",
+      "SAN PIERO CALCIO",
+      "SPORTING CASINI A.S.D.",
+      "TOBBIANA 1949",
+      "VERNIO"
+    ]
+  },
+  "reserve_teams": {
+    "CHIESANUOVA 1975 B": "CHIESANUOVA 1975 A.S.D.",
+    "JOLO CALCIO B": "JOLO CALCIO",
+    "OLMI B": "OLMI"
+  }
+}

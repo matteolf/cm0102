@@ -7,15 +7,22 @@ ManifestDPIAware true
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !define GOLD_UNINSTALL "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102GoldEdition"
 
-Name "CM 01/02 Gold Edition 2.6 - Aggiornamento ${REGION_NAME}"
+!ifndef GOLD_BASE_VERSION
+ !define GOLD_BASE_VERSION "2.6"
+!endif
+!ifndef GOLD_UPDATE_VERSION
+ !define GOLD_UPDATE_VERSION "2.6.0.114"
+!endif
+
+Name "CM 01/02 Gold Edition ${GOLD_BASE_VERSION} - Aggiornamento ${REGION_NAME}"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
-VIProductVersion "2.6.0.114"
-VIFileVersion "2.6.0.114"
+VIProductVersion "${GOLD_UPDATE_VERSION}"
+VIFileVersion "${GOLD_UPDATE_VERSION}"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
-VIAddVersionKey "FileDescription" "Gold 2.6 - Aggiornamento ${REGION_NAME}"
-VIAddVersionKey "FileVersion" "2.6.0.114"
+VIAddVersionKey "FileDescription" "Gold ${GOLD_BASE_VERSION} - Aggiornamento ${REGION_NAME}"
+VIAddVersionKey "FileVersion" "${GOLD_UPDATE_VERSION}"
 VIAddVersionKey "LegalCopyright" "CM0102 Gold Edition"
 !ifdef ICON
  Icon "${ICON}"
@@ -43,14 +50,14 @@ FunctionEnd
 
 Function CheckInstallation
  ReadRegStr $0 HKLM "${GOLD_UNINSTALL}" "DisplayVersion"
- ${If} $0 != "2.6"
- ${AndIf} $0 != "2.6.0"
-  MessageBox MB_OK|MB_ICONSTOP "Installa prima Gold Edition 2.6 completa."
+ ${If} $0 != "${GOLD_BASE_VERSION}"
+ ${AndIf} $0 != "${GOLD_BASE_VERSION}.0"
+  MessageBox MB_OK|MB_ICONSTOP "Installa prima Gold Edition ${GOLD_BASE_VERSION} completa."
   Abort
  ${EndIf}
  ${IfNot} ${FileExists} "$INSTDIR\${PROGRAM}"
  ${OrIfNot} ${FileExists} "$INSTDIR\game\Data\index.dat"
-  MessageBox MB_OK|MB_ICONSTOP "Seleziona la cartella di Gold Edition 2.6."
+  MessageBox MB_OK|MB_ICONSTOP "Seleziona la cartella di Gold Edition ${GOLD_BASE_VERSION}."
   Abort
  ${EndIf}
 FunctionEnd
