@@ -1,6 +1,6 @@
 # Prima stagione di una nuova carriera
 
-Gold legge `game/Seasons/clubs.tsv` quando crea una carriera con le regole stagionali. La tabella collega i club alla prima divisione dell'edizione selezionata. Il gioco verifica l'identità del record e cerca per nome quando il database scelto usa un ID diverso. Un club assente o rinominato in un database può ancora richiedere un record o un alias dedicato.
+Gold legge `game/Seasons/clubs.tsv` quando crea una carriera con le regole stagionali. La tabella collega i club alla prima divisione dell'edizione selezionata. Il gioco verifica l'identità del record e cerca per nome quando il database della carriera usa un ID diverso. Un club assente o rinominato in un database può ancora richiedere un record o un alias dedicato.
 
 | Divisione | Stagioni con elenchi di prima divisione |
 | --- | --- |

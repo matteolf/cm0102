@@ -10,7 +10,7 @@ Source: https://github.com/nckstwrt/CM0102Patcher, commit
 - `harder`: info0 — Harder AI Tactics
 - `strongest`: samsami — Strongest AI Tactics v2
 
-The [complete Gold Edition 3.1 installer](../../downloads/README.md) includes these files in `game/NicksPatcher/AI`. These files do not change the original Data folder.
+The [complete Gold Edition 3.1.1 installer](../../downloads/README.md) includes these files in `game/NicksPatcher/AI`. These files do not change the original Data folder.
 The original 3.9.68 pack from the archive is deliberately omitted: Off uses the
 installation's own tactics. Each supplied pack contains all 40 original AI
 formation filenames (some packs add extra files).

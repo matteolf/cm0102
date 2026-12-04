@@ -2,7 +2,7 @@
 
 The cumulative catalogue contains 7,863 profiles, of which 7,722 are historical and 141 are youth profiles. Its base includes the earlier historical packs, the 1902 squads with Joseph William Agar, and the first batch of 500. Batches 2–5 add 500 profiles each. Batch 6 adds 1,461 profiles, including 128 verified profiles held over from batch 5. The batch 6 review assigns 74 players to clubs and registers 34 historical clubs outside competitions.
 
-The [complete Gold Edition 3.1 installer](../../downloads/README.md) includes the cumulative catalogue. Each batch directory retains its source references in `players.json`.
+The [complete Gold Edition 3.1.1 installer](../../downloads/README.md) includes the cumulative catalogue. Each batch directory retains its source references in `players.json`.
 
 ## Regenerate from the repository root
 

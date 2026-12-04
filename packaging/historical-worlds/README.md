@@ -19,11 +19,11 @@ prima del filtro temporale applicato alla data scelta.
 
 ## Utilizzo e copertura
 
-La finestra di inizio permette giorno, mese e anno **1900–2026**; il programma
-sceglie la fonte disponibile più recente che non supera l'anno scelto. Prima
-del 1965 usa la struttura del mondo 1965, filtrando le persone fuori epoca.
-Questo non ricostruisce rose complete nel 1900. La selezione del 1970 indica
-1970/71, come confermato dall'utente.
+In **Nuova partita** si conferma la data iniziale prima di scegliere i
+campionati. Gold carica automaticamente i dati in base all’anno di partenza,
+compreso tra **1900 e 2998**. Per le partenze precedenti al 1965 usa come
+riferimento la struttura del 1965 e filtra i profili fuori epoca. La copertura
+delle rose del 1900 è parziale.
 
 I formati Gold restano: definizioni delle competizioni native, appartenenze
 alle divisioni e regole già salvate. Non vengono ricostruiti campionati o

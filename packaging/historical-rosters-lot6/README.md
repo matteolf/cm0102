@@ -1,6 +1,6 @@
 # Historical databases — Sixth batch of 1,461
 
-Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
+Use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
 This batch includes 1,461 profiles, including 128 verified profiles held over from batch 5. Each profile records the references and the type of observation.
 

@@ -22,7 +22,7 @@ Nessun record precedente viene riscritto per applicare le nuove stime.
 
 ## Using the historical data
 
-Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
+Use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
 ## Verifiche
 Pack/catalogo: CRC, corrispondenza, ID univoci, date, CA/PA signed 1–200,

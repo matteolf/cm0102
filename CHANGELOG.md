@@ -2,6 +2,12 @@
 
 CM 01/02 Gold Edition uses semantic versioning. A patch release (0.1.1) fixes bugs. A minor release (0.2.0) adds features. A major release (1.0.0 and later) can break saved games or settings. Releases below 1.0.0 are test releases.
 
+## 3.1.1
+
+- Gold Edition Options follows the selected game language and supports ten languages. Japanese and Korean use English in the panel.
+- Updated career setup, player import and several club management screens in Italian and English.
+- The complete Windows installer includes the Tuscan pyramid through the standard Italy league selection.
+
 ## 3.1.0
 
 - Updated Gold Edition artwork and bundled the Tuscany 2026/27 custom database, including the Pistoia youth club catalogue, with the full offline Windows installer.

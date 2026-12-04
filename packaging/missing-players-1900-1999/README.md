@@ -16,7 +16,7 @@ dall'ultima presenza documentata; non si forza il ritiro nei salvataggi alternat
 
 ## Using the historical data
 
-Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
+Use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
 ## Riproduzione
 Estrattore: tools/historical/extract_sourced_rosters.py. Le righe fattuali verificate

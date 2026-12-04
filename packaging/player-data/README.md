@@ -35,4 +35,4 @@ installer runs under a different administrator account, the game completes
 the sync on the first launch under the player's account. Saved games and
 user settings are preserved.
 
-For current installations, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The Preview 10 updater was released for Gold Edition 2.0.
+For current installations, use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md). The Preview 10 updater was released for Gold Edition 2.0.

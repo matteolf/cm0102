@@ -268,7 +268,7 @@ a { color: inherit; }
     <p>Start a career with the squads and competition rules of your chosen season.</p>
   </div>
   <div class="flank right">
-    <div class="fact">Free download<br>Version <span data-version>3.1</span>
+    <div class="fact">Free download<br>Version <span data-version>3.1.1</span>
       <div class="marks"><a data-link="mac" href="#release" aria-label="Download for Mac"><svg aria-hidden="true"><use href="#apple"/></svg></a><a data-link="win" href="#release" aria-label="Download for Windows"><svg aria-hidden="true"><use href="#win"/></svg></a><a data-link="linux" href="#release" aria-label="Download for Linux"><svg aria-hidden="true"><use href="#linux"/></svg></a></div>
     </div>
   </div>
@@ -280,7 +280,7 @@ a { color: inherit; }
     <h2 class="bar" id="release-title">What's in the <em>download</em></h2>
     <div class="downloads" data-in>
       <a class="dl" data-link="mac" href="https://github.com/matteolf/cm0102/releases"><svg aria-hidden="true"><use href="#apple"/></svg><span>Download for Mac<small data-note="mac">All releases</small></span></a>
-      <a class="dl" data-link="win" href="https://github.com/matteolf/cm0102/archive/refs/tags/v3.1.0-offline-r2.zip"><svg aria-hidden="true"><use href="#win"/></svg><span>Download for Windows<small data-note="win">Installers and updates</small></span></a>
+      <a class="dl" data-link="win" href="https://github.com/matteolf/cm0102/archive/refs/tags/v3.1.1-offline.zip"><svg aria-hidden="true"><use href="#win"/></svg><span>Download for Windows<small data-note="win">Gold Edition 3.1.1 · Complete offline ZIP</small></span></a>
       <a class="dl" data-link="linux" href="https://github.com/matteolf/cm0102/releases"><svg aria-hidden="true"><use href="#linux"/></svg><span>Download for Linux<small data-note="linux">All releases</small></span></a>
     </div>
     <div class="release history">
@@ -288,7 +288,7 @@ a { color: inherit; }
         <h3 class="sub">Included in Gold Edition</h3>
         <ul>
           <li>The whole game from the 2008 free release, with the last official patch, 3.9.68.</li>
-          <li>A database for every season from 2001/02 to 2025/26, from the Choose Season screen: the official 3.9.68 data, our own Summer 2002, Summer 2004 and Summer 2006, and the CM 01/02 Update Team's databases. You can add a database folder of your own.</li>
+          <li>Historical career data. Confirm your starting date in Start New Game and the game prepares the database automatically before league selection.</li>
           <li>Widescreen at 1280 × 800, in a window you can resize. The old 800 × 600 layout is one setting away.</li>
           <li>One Mac app for Apple silicon and Intel, macOS 11 or later.</li>
           <li>An installer for 64-bit Windows 10 and 11.</li>
@@ -305,21 +305,19 @@ a { color: inherit; }
 <section class="screen" id="seasons" aria-labelledby="seasons-title">
   <div class="inner">
     <h2 class="bar" id="seasons-title">Choose your <em>season</em></h2>
-    <p class="lead" data-in>Pick a starting season from 2001/02 to 2025/26 and follow the competition formats of that era.</p>
+    <p class="lead" data-in>Start a new game, confirm your starting date and select the leagues you want to play.</p>
     <div class="preview">
       <div class="release">
         <div class="panel" data-in>
           <h3 class="sub">What it adds</h3>
           <ul class="adds">
-            <li>A Choose Season screen with a tile for each season. The tile picks the database, so you never install one by hand.</li>
-            <li>A database for every season comes in the download: the official 3.9.68 data for 2001/02, our own Summer 2002, Summer 2004 and Summer 2006 for 2002/03, 2004/05 and 2006/07, and the CM 01/02 Update Team's databases for the other seasons. Each one unpacks the first time you pick its season.</li>
-            <li>The game starts in July of the season you pick. Every player has the right age for that July, and the competition history lists the real winners up to that season.</li>
+            <li>Pick a starting year from 1900 to 2998. Choose a day and month or use the automatic date based on the league calendar.</li>
+            <li>The game prepares the career database automatically. Eligibility and documented historical affiliations follow the starting date.</li>
             <li>Each league has that season's number of clubs, promotion and relegation places, play-offs and splits. Domestic cups have that season's format.</li>
             <li>The number of substitutes, foreign player rules, work permits and transfer windows follow the season. The bench holds at most nine players.</li>
             <li>Competitions and their rounds carry the names they had that season, such as the Championship or the Europa League.</li>
             <li>In a long game, each rule changes in the July it changed in real life, and a news item lists the changes. You can switch this off for a new game.</li>
             <li>The Nations League, the 48-team World Cup and other international competitions come in from the year they started.</li>
-            <li>A Custom database tile for a database folder of your own. You tell it which season the data is from.</li>
             <li>The base game stays: 2001/02 with the 3.9.68 data and the rule changes off. Saves from earlier versions load and play as before.</li>
           </ul>
         </div>
@@ -450,6 +448,7 @@ a { color: inherit; }
     <div class="release history">
     <div class="panel" data-in>
       <ul>
+        <li><b>3.1.1</b> adds translations for Gold Edition Options in ten languages and updates additional setup and club management screens in Italian and English.</li>
         <li><b>1.0.0</b> (6 November 2026): the first stable Gold Edition release, with the full season database and rules features, quality-of-life options and the 0.6.1 fixes.</li>
         <li><b>0.6.1</b> (30 October 2026): fixes for crashes at save and start, the Linux AppImage on current systems, season short names, goalkeeper groups in every language, an Open folder button for your saves and faster new games.</li>
         <li><b>0.6.0</b> (29 October 2026): any season from 2001/02 to 2025/26 with its own database, leagues, cups and rules, changing rules in a long game, Best XI with squad depth, a new Setup Game.</li>
@@ -511,7 +510,7 @@ a { color: inherit; }
       <div class="panel" data-in>
         <h3 class="sub"><svg aria-hidden="true"><use href="#win"/></svg>Windows</h3>
         <ol>
-          <li><span>Download the <b>Setup.exe</b> file and run it.</span></li>
+          <li><span>Download and extract the complete ZIP. Run <b>Setup.exe</b> with <b>installer-data</b> beside it.</span></li>
           <li><span>If a blue box says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</span></li>
           <li><span>Click through the installer. The game appears in the <b>Start menu</b> and on the desktop.</span></li>
         </ol>
@@ -556,8 +555,6 @@ a { color: inherit; }
           <li><code>save_backups = on</code> keeps the last three copies of each save in the <code>backups</code> folder.</li>
           <li><code>remember_window = on</code> opens the window at the size and place it had when you quit.</li>
           <li><code>condition_colours = on</code> colours condition and morale: red, amber or green.</li>
-          <li><code>database = 3.9.60</code> is the database for the next new game: the original 2001/02 data. <code>3.9.65</code> is its December 2001 update and <code>3.9.68</code> the 2001/02 data with the summer 2002 transfers. <code>folder:May 2026</code> is a folder of your own in <code>Databases</code> (see the FAQ). The Choose Season screen changes this line.</li>
-          <li><code>season = 2001/02</code> is the season of the next new game. The Choose Season screen changes this line.</li>
           <li><code>changing_rules = on</code> changes each rule in the July it changed in real life. <code>off</code> keeps the rules of the start season for the whole game. The Changing rules button sets it for each new game.</li>
           <li><code>squad_views = on</code> adds Team views (best XI, squad depth, compare players) to the Assistant menu of every squad screen, and the polygon to the comparison screen.</li>
           <li><code>attribute_groups = on</code> shows the player profile's attributes in Technical, Mental and Physical groups.</li>
@@ -566,7 +563,7 @@ a { color: inherit; }
         </ul>
         <p>Prints go to the <code>Prints</code> folder as PDF files. To get the old text files, set Print To to File in the game's own options.</p></details>
       <details><summary>Is the database updated?</summary>
-        <p>Yes. Each season from 2001/02 to 2025/26 has a database in the download, and the Choose Season screen starts it: the official data for 2001/02, our own Summer 2002, Summer 2004 and Summer 2006, and the CM 01/02 Update Team's databases (<a href="https://champman0102.co.uk">champman0102.co.uk</a>) for the other seasons. The game starts in July of the season you pick. To play another database, copy it into a new folder in <code>Databases</code> in your save folder, for example <code>Databases/May 2026</code>, with every file, euro.cfg included. Then pick the Custom database tile and say which season it holds. The 2001/02 tile has three versions of the official data: 3.9.60, the original data, 3.9.65, the December 2001 update, and 3.9.68, with the summer 2002 transfers. Each click on the chosen tile changes the version, and the tile shows the version in use.</p></details>
+        <p>Gold Edition loads the database for your career automatically when you confirm your starting date. For the Tuscan pyramid, enable Italy in league selection.</p></details>
       <details><summary>Something does not work</summary>
         <p>Open an issue on GitHub. Say which computer you use and what you clicked before the problem.</p></details>
     </div>

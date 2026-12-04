@@ -1,6 +1,6 @@
 # Campionati di Europa e Americhe per Gold Edition 2.6
 
-For current installations, use the [complete Gold Edition 3.1 installer](../../downloads/README.md).
+For current installations, use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md).
 
 - Europa aggiunge 34 prime divisioni alle 21 già giocabili. Il Liechtenstein
   usa un campionato simulato con i suoi club. Nel mondo reale questi club
@@ -12,6 +12,6 @@ For current installations, use the [complete Gold Edition 3.1 installer](../../d
 
 Le nuove divisioni sono disponibili dal 1900 al 2998. Usano calendari
 ricostruiti con gironi di andata e ritorno. Il gioco sceglie fino a 12 club
-dal database selezionato o da una selezione di club reali. Se i dati di un
+dal database della carriera o da una selezione di club reali. Se i dati di un
 campionato sono scarsi, può aggiungere squadre generiche per arrivare a quattro.
 [Archivi RSSSF](https://www.rsssf.org/resultsc.html)
