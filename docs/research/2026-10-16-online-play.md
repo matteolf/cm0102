@@ -39,6 +39,6 @@ The traffic is expected to be small: the game exchanges data once for each game 
 ## 6. Open decisions for the grilling
 
 1. Which way to connect (recommended: join code and helper server on Cloudflare).
-2. Where Host and Join go: Bosman Edition Options, the start screen, or the original's network game screens.
+2. Where Host and Join go: Gold Edition Options, the start screen, or the original's network game screens.
 3. Who runs and pays for the helper server.
 4. How many players a game takes.

@@ -73,11 +73,9 @@ a { color: inherit; }
 /* Hero: the box art's red net with the original logo */
 .hero {
   position: relative; min-height: 100svh; overflow: hidden; background-color: #4d070a;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='180' viewBox='0 0 104 180'%3E%3Cpath d='M52.0 4.0 100.5 32.0 100.5 88.0 52.0 116.0 3.5 88.0 3.5 32.0zM0.0 94.0 48.5 122.0 48.5 178.0 0.0 206.0 -48.5 178.0 -48.5 122.0zM104.0 94.0 152.5 122.0 152.5 178.0 104.0 206.0 55.5 178.0 55.5 122.0zM0.0 -86.0 48.5 -58.0 48.5 -2.0 0.0 26.0 -48.5 -2.0 -48.5 -58.0zM104.0 -86.0 152.5 -58.0 152.5 -2.0 104.0 26.0 55.5 -2.0 55.5 -58.0z' fill='%238a0d12' stroke='%23b8171e' stroke-width='3'/%3E%3C/svg%3E");
-  background-size: 104px 180px; animation: net 60s linear infinite;
+  background-image: radial-gradient(ellipse at center, #31281b, #101217 72%);
   display: grid; place-items: center; padding: 96px var(--margin) 160px;
 }
-@keyframes net { to { background-position: 104px 180px; } }
 .hero h1 { margin: 0; width: min(1000px, 92vw); text-align: center; }
 .hero h1 img { width: 100%; height: auto; margin: 0 auto; filter: drop-shadow(0 6px 0 rgba(0,0,0,.45)); }
 .hero .flank {
@@ -112,10 +110,6 @@ a { color: inherit; }
 .release .later li::before { background: #7a7a86; }
 .release .later { margin-top: 28px; color: var(--muted); }
 .release.history { grid-template-columns: minmax(0, 1fr); }
-.shot { position: relative; aspect-ratio: 4 / 3; min-width: 0; width: 100%; }
-.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; border: 2px solid #2433b8; }
-.shot.wide { aspect-ratio: 1600 / 1000; align-self: start; }
-.shot figcaption { font-size: var(--step-small); color: var(--muted); margin-top: 10px; }
 .downloads { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 0 0 32px; }
 .dl {
   display: flex; align-items: center; justify-content: center; gap: .7em; padding: 20px 16px;
@@ -172,10 +166,6 @@ a { color: inherit; }
 /* 0.6.0: the era colours of the Choose Season tiles */
 .preview { display: grid; gap: 32px; }
 .preview .release { align-items: start; }
-.preview .mock { margin: 0; max-width: 960px; width: 100%; justify-self: center; }
-.preview .mock.real { max-width: 800px; }
-.preview .mock img { width: 100%; height: auto; border: 2px solid #2433b8; }
-.preview .mock figcaption { text-align: center; font-size: var(--step-small); color: var(--muted); margin-top: 10px; }
 .preview .release > .panel { align-self: stretch; }
 .preview ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .preview .adds li { padding-left: 1.4em; position: relative; font-size: 1.125rem; line-height: 1.45; }
@@ -237,8 +227,6 @@ a { color: inherit; }
   .screen { padding: 56px 16px; }
   .bar { padding: 14px 12px; margin-bottom: 28px; }
   .release, .steps, .plans, .downloads { grid-template-columns: 1fr; }
-  .shot { aspect-ratio: auto; }
-  .shot img { position: static; height: auto; }
   .panel { padding: 20px; }
   .preview { gap: 20px; }
   .eras { grid-template-columns: 1fr; gap: 10px; }
@@ -274,13 +262,13 @@ a { color: inherit; }
     <a class="btn" href="#release" data-dl-label>Download</a>
   </nav>
   <h1>
-    <img src="assets/logo.png" width="1294" height="671" alt="Championship Manager Season 01/02: Gold Edition">
+    <img src="assets/gold-edition.png" width="1200" height="620" alt="Championship Manager Season 01/02: Gold Edition">
   </h1>
   <div class="flank left">
-    <p>Championship Manager 01/02, rebuilt to run on Mac, Windows and Linux.</p>
+    <p>Start a career with the squads and competition rules of your chosen season.</p>
   </div>
   <div class="flank right">
-    <div class="fact">Free download<br>Version <span data-version>1.0.0</span>
+    <div class="fact">Free download<br>Version <span data-version>3.0</span>
       <div class="marks"><a data-link="mac" href="#release" aria-label="Download for Mac"><svg aria-hidden="true"><use href="#apple"/></svg></a><a data-link="win" href="#release" aria-label="Download for Windows"><svg aria-hidden="true"><use href="#win"/></svg></a><a data-link="linux" href="#release" aria-label="Download for Linux"><svg aria-hidden="true"><use href="#linux"/></svg></a></div>
     </div>
   </div>
@@ -291,13 +279,13 @@ a { color: inherit; }
   <div class="inner">
     <h2 class="bar" id="release-title">What's in the <em>download</em></h2>
     <div class="downloads" data-in>
-      <a class="dl" data-link="mac" href="https://github.com/maxevans60/cm0102-bosman-edition/releases"><svg aria-hidden="true"><use href="#apple"/></svg><span>Download for Mac<small data-note="mac">All releases</small></span></a>
-      <a class="dl" data-link="win" href="https://github.com/maxevans60/cm0102-bosman-edition/releases"><svg aria-hidden="true"><use href="#win"/></svg><span>Download for Windows<small data-note="win">All releases</small></span></a>
-      <a class="dl" data-link="linux" href="https://github.com/maxevans60/cm0102-bosman-edition/releases"><svg aria-hidden="true"><use href="#linux"/></svg><span>Download for Linux<small data-note="linux">All releases</small></span></a>
+      <a class="dl" data-link="mac" href="https://github.com/matteolf/cm0102/releases"><svg aria-hidden="true"><use href="#apple"/></svg><span>Download for Mac<small data-note="mac">All releases</small></span></a>
+      <a class="dl" data-link="win" href="https://github.com/matteolf/cm0102/tree/main/downloads"><svg aria-hidden="true"><use href="#win"/></svg><span>Download for Windows<small data-note="win">Installers and updates</small></span></a>
+      <a class="dl" data-link="linux" href="https://github.com/matteolf/cm0102/releases"><svg aria-hidden="true"><use href="#linux"/></svg><span>Download for Linux<small data-note="linux">All releases</small></span></a>
     </div>
-    <div class="release">
+    <div class="release history">
       <div class="panel" data-in>
-        <h3 class="sub">You get</h3>
+        <h3 class="sub">Included in Gold Edition</h3>
         <ul>
           <li>The whole game from the 2008 free release, with the last official patch, 3.9.68.</li>
           <li>A database for every season from 2001/02 to 2025/26, from the Choose Season screen: the official 3.9.68 data, our own Summer 2002, Summer 2004 and Summer 2006, and the CM 01/02 Update Team's databases. You can add a database folder of your own.</li>
@@ -310,22 +298,15 @@ a { color: inherit; }
           <li>Not in this version yet: network play.</li>
         </ul>
       </div>
-      <figure class="shot" data-in style="margin:0">
-        <img src="assets/s1@2x.png" width="1600" height="1200" alt="The Setup Game screen: Start New Game, Quick Start Game, Restore Saved Game and the other options." loading="lazy">
-      </figure>
     </div>
   </div>
 </section>
 
 <section class="screen" id="seasons" aria-labelledby="seasons-title">
   <div class="inner">
-    <h2 class="bar" id="seasons-title">New in <em>0.6.0</em></h2>
-    <p class="lead" data-in>Start a game in any season from 2001/02 to 2025/26, with that season's squads and rules. Version 0.6.0 came out on 29 October 2026.</p>
+    <h2 class="bar" id="seasons-title">Choose your <em>season</em></h2>
+    <p class="lead" data-in>Pick a starting season from 2001/02 to 2025/26 and follow the competition formats of that era.</p>
     <div class="preview">
-      <figure class="mock real" data-in>
-        <img src="assets/post-060-choose-season.png" width="800" height="600" alt="The Choose Season screen. Season tiles sit in three rows for the 2000s, 2010s and 2020s, from 2001/02 to 2025/26, each marked Included, with 2001/02 marked Official and a Custom database tile at the end. 2002/03 is picked: Summer 2002, Gold Edition database, data from CM 02/03. Europe: Champions League with two group stages, UEFA Cup, Intertoto Cup. Starts July 2002. Changing rules is on." loading="lazy">
-        <figcaption>The Choose Season screen with 2002/03 picked, which plays our own Summer 2002 database.</figcaption>
-      </figure>
       <div class="release">
         <div class="panel" data-in>
           <h3 class="sub">What it adds</h3>
@@ -372,10 +353,6 @@ a { color: inherit; }
           <div class="era e5"><h4>Mid 2020s<span>2024/25 on</span></h4><p>The Champions League, the Europa League and the Conference League each start with a league phase of 36 clubs.</p></div>
         </div>
       </div>
-      <figure class="mock real" data-in>
-        <img src="assets/post-060-new-rules-news.png" width="800" height="600" alt="A news item headed New rules for the 2004/05 season. The UEFA Cup now has a group stage of 8 groups of 5 clubs, then a round of 32. The Conference Cup is played for the first time. The First Division is now called the Football League Championship, the Second Division League One and the Third Division League Two." loading="lazy">
-        <figcaption>The news item a game that started in 2003/04 shows in July 2004.</figcaption>
-      </figure>
       <div class="faq more" data-in>
         <details><summary>The European cups, year by year</summary>
           <ul class="dates">
@@ -485,7 +462,7 @@ a { color: inherit; }
         <li><b>0.1.0</b> (14 October 2026): the first release, for Mac and Windows, in widescreen or classic.</li>
       </ul>
       <ul class="later">
-        <li>Each option can be switched off in the options box or in settings.txt. The <a href="https://github.com/maxevans60/cm0102-bosman-edition/releases">GitHub releases</a> list every change.</li>
+        <li>Each option can be switched off in the options box or in settings.txt. The <a href="https://github.com/matteolf/cm0102/releases">GitHub releases</a> list every change.</li>
       </ul>
     </div>
     </div>
@@ -515,7 +492,7 @@ a { color: inherit; }
         </ul>
       </div>
     </div>
-    <p class="follow" data-in><a href="https://github.com/maxevans60/cm0102-bosman-edition/milestones">Follow progress on GitHub</a>.</p>
+    <p class="follow" data-in><a href="https://github.com/matteolf/cm0102/milestones">Follow progress on GitHub</a>.</p>
   </div>
 </section>
 
@@ -599,12 +576,12 @@ a { color: inherit; }
 
 <footer class="foot">
   <div class="inner">
-    <img src="assets/logo-sm.png" width="647" height="335" alt="Championship Manager Season 01/02: Gold Edition" loading="lazy">
-    <p>CM 01/02 Gold Edition is an unofficial fan project. Not affiliated with or endorsed by Sports Interactive, SEGA, Eidos or Square Enix. The download includes the game files from the 2008 free release. Logo from the 2001 manual.</p>
+    <img src="assets/gold-edition.png" width="1200" height="620" alt="Championship Manager Season 01/02: Gold Edition" loading="lazy">
+    <p>CM 01/02 Gold Edition is an unofficial fan project. Not affiliated with or endorsed by Sports Interactive, SEGA, Eidos or Square Enix. The download includes the game files from the 2008 free release.</p>
     <ul>
-      <li><a href="https://github.com/maxevans60/cm0102-bosman-edition">Source on GitHub</a></li>
-      <li><a href="https://github.com/maxevans60/cm0102-bosman-edition/releases">All releases</a></li>
-      <li><a href="https://github.com/maxevans60/cm0102-bosman-edition/issues">Report a problem</a></li>
+      <li><a href="https://github.com/matteolf/cm0102">Source on GitHub</a></li>
+      <li><a href="https://github.com/matteolf/cm0102/releases">All releases</a></li>
+      <li><a href="https://github.com/matteolf/cm0102/issues">Report a problem</a></li>
     </ul>
   </div>
 </footer>
@@ -626,7 +603,7 @@ document.documentElement.classList.add('js');
 
   // "The road to 1.0": the open milestones with their descriptions and feature issues, read live
   // from GitHub, so the site follows the build without edits. The list in the HTML stays when the request fails.
-  var api = 'https://api.github.com/repos/maxevans60/cm0102-bosman-edition/';
+  var api = 'https://api.github.com/repos/matteolf/cm0102/';
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
   fetch(api + 'milestones?state=open&per_page=20')
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
@@ -658,7 +635,7 @@ document.documentElement.classList.add('js');
   // back through the recent releases until it finds its own file.
   var ua = navigator.platform || navigator.userAgent;
   var isMac = /Mac/.test(ua), isWin = /Win/.test(ua), isLinux = /Linux/.test(ua) && !/Android/.test(navigator.userAgent);
-  fetch('https://api.github.com/repos/maxevans60/cm0102-bosman-edition/releases?per_page=10')
+  fetch(api + 'releases?per_page=10')
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (list) {
       var rels = (list || []).filter(function (x) { return !x.draft; });
@@ -666,7 +643,7 @@ document.documentElement.classList.add('js');
       document.querySelectorAll('[data-version]').forEach(function (v) { v.textContent = rels[0].tag_name.replace(/^v/, ''); });
       var find = function (re) {
         for (var i = 0; i < rels.length; i++) {
-          var a = (rels[i].assets || []).filter(function (x) { return re.test(x.name); })[0];
+          var a = (rels[i].assets || []).filter(function (x) { return /^CM[- ]?01[- ]?02[- ]Gold[- ]Edition[- ]/i.test(x.name) && re.test(x.name); })[0];
           if (a) return { file: a, ver: rels[i].tag_name.replace(/^v/, '') };
         }
         return null;

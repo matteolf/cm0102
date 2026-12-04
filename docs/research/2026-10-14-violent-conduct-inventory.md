@@ -103,7 +103,7 @@ Inference from the formulas. Not measured.
 - Push the referee: double the punch rate, and only if the punch roll failed.
 - Inference: across a full season of all leagues this gives a few referee assaults per season. A human manager may see one every few seasons. A run is needed to confirm.
 
-## 5. Recommendation for the Bosman Edition
+## 5. Recommendation for the Gold Edition
 
 A switch that makes these events more frequent changes the game's decisions. The 0.2.0 build brief forbids that ("No feature may change match results or the game's decisions"). Max must approve an exception before any build.
 

@@ -1,5 +1,10 @@
-# Gold intro
+# Grafica Gold Edition
 
-`gold-intro.rgn` sostituisce i pixel del file legacy `game/Data/bosman_logo.rgn` in entrambi gli installer. Dimensioni 520x520, RGB565, 46 colori come il logo originale: stessa allocazione nativa.
+Il marchio Gold Edition è condiviso dal sito, dal pacchetto Mac e dalla schermata di avvio. Il file introduttivo usa 520×520 pixel in formato RGB565 e 46 colori, come l'immagine originale su cui si basa l'allocazione del motore.
 
-Rigenerazione: `tools/logo/make_bosman_logo.py` sul `logo-original.png` del pacchetto pubblico https://github.com/maxevans60/cm0102-bosman-edition/releases/download/v0.6.1/site-assets.zip, quindi `tools/release/make_intro_logo.py` sul PNG Gold risultante. Il nome del generatore è storico: il testo generato è GOLD EDITION.
+Per rigenerare la grafica servono Python, Pillow e i caratteri DejaVu Sans e Serif.
+
+```sh
+python3 tools/logo/make_gold_logo.py site/assets/gold-edition.png
+python3 tools/release/make_intro_logo.py site/assets/gold-edition.png packaging/assets/gold-intro.rgn
+```

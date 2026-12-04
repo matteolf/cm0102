@@ -13,7 +13,7 @@ The intro fades each picture with 0x5e30e0, which allocates one block for each c
 (0x5e31e3, a table of 65536 entries). So the logo also has the colour count of the SI logo, COLOURS:
 black and COLOURS - 1 colours of a median cut. With another count the game's later days differ (Q152).
 
-The logo itself is not in git: make_release.sh makes the file from the site pictures (--site-assets).
+Gold Edition uses the checked-in site artwork as its shared source.
 Only the standard library: an 8-bit RGB or RGBA PNG without interlace.
 """
 import struct

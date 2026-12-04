@@ -215,7 +215,7 @@ Slice 11c note: `season_history_fill` finds a competition only through history r
 
 - The meaning of the bytes +0x57 and +0x58, and every reader of +0x57, +0x58 and +0x69 other than 0x79d410.
 - The struct that 0x79d410 reads with a comp id at +0xc.
-- Whether the Bosman Edition lets the player choose a language other than that of the data. If not, 0x5339a0 never passes 0x5339dd and its wrap is only for safety.
+- Whether the Gold Edition lets the player choose a language other than that of the data. If not, 0x5339a0 never passes 0x5339dd and its wrap is only for safety.
 - Whether `eng_lng_load_tables` 0x544fc0 places the nation names as 0x5339a0 does. Only its count check (0x5451c1..0x5451d4) was read.
 - Whether the friendly load 0x5c8a00 reads +0xaf from its file. It does not matter for the design (no grow at a load), but it does for any grow at a load.
 - Whether the runtime's wrap of 0x5315a0 sees the call from inside the recompiled 0x528540. Inference: yes, as other wraps of called functions work (for example 0x8386f0 in the load doc).

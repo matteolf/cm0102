@@ -18,7 +18,7 @@ These switches default to off. Instruction matching and C syntax have been check
 
 ## Remaining work
 
-Audit the other launcher settings (year, speed, currency, coloured attributes, substitutions, regen fixes, Tapani regen code, attribute uncapping, foreign player rules, display and loader options) against existing Bosman features and port missing behaviour. Binary patch files cannot be applied directly to the rebuilt executable. Conflicting and version-specific patches require individual review.
+Audit the other launcher settings (year, speed, currency, coloured attributes, substitutions, regen fixes, Tapani regen code, attribute uncapping, foreign player rules, display and loader options) against existing Gold Edition features and port missing behaviour. Binary patch files cannot be applied directly to the rebuilt executable. Conflicting and version-specific patches require individual review.
 
 `research/starter-kit-patch-inventory.json` records every `.patch` file in the upstream MiscPatches archive. It is an inventory, not a list of supported options. Do not expose unsupported switches in the UI or treat combined patch bundles as independent compatible features.
 
