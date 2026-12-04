@@ -14,6 +14,7 @@
 #include "season_names.h"
 #include "season_comps.h"
 #include "season_pyramid.h"
+#include "season_league_entries.h"
 #include "season_records.h"
 #include "subteam_preparation.h"
 #include "season_oceania.h"
@@ -971,6 +972,7 @@ static void retain_competition_club(uint32_t id)
 }
 
 #include "ita_second_team_records.inc"
+#include "pyramid_records.inc"
 #include "domestic_catalog_records.inc"
 void o_0060ba80(void);
 /* Native key-club test, cdecl (old_id,new_id), returns 1 for retained keys.
@@ -993,6 +995,7 @@ void season_records_before_load(const char *dir, int start_year)
     loaded_records = 0;
     loaded_season = 0;
     memset(&result,0,sizeof result);
+    pyramid_seed_count = 0;
     free(extra_club_keep);extra_club_keep=NULL;extra_club_keep_size=0;
     in_data_load = 1;
     win_memory_files_clear();
@@ -1012,6 +1015,7 @@ void season_records_before_load(const char *dir, int start_year)
         k+=extra_clubs_add(&merged);
         clubs_reserve_future(&merged,start_year);
         if (season_code_on()) {
+            k += italian_pyramid_records(&merged);
             k += ita_second_team_records(&merged, start_year);
             int added = oceania_records_add(&merged, (unsigned)start_year);
             if (added >= 0) k += added;
@@ -1188,7 +1192,7 @@ static void trim_rows(void);
 
 static void retain_prepared_pyramid_clubs(void)
 {
-    if (!season_comps_on() || !season_change_is_creating()) return;
+    if (!season_code_on() || !season_change_is_creating()) return;
     uint32_t clubs = rd32(g_mem, 0xae23b4u);
     uint32_t count = rd32(g_mem, 0xae235cu);
     uint32_t nations = rd32(g_mem, 0xae2350u);

@@ -1,11 +1,12 @@
 # Regional to national connections
 
-The connector uses the competition records in the prepared database. The
+The connector uses the competition records in the career database. The
 [Italy profile](../../src/recomp_rt/win/season_pyramid_italy.inc) registers
 all 45 senior groups in Gold 3.1. The route from Terza Categoria runs
 through Seconda, Prima, Promozione and Eccellenza to Serie D. The Italian
 season change pairs Serie C A with Serie D A–C, Serie C B with D–F and
-Serie C C with G–I.
+Serie C C with G–I. The runtime generates the Italian groups and seeds
+their membership from the 2026/27 catalogues when Italy is selected.
 
 ## Add a region or country
 

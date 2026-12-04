@@ -779,12 +779,12 @@ static int held_net[SEASON_LEAGUE_ACTIVE_CAPACITY];       /* 1 while an entry wa
 
 /* The marked leagues of an entry with a built stage and a year before the game year. 0: none; 1: all their
  * stages are complete; 2: one is not (*file gets its file). */
-static int entry_playoffs(int e, int year, const char **file)
+static int entry_playoffs(int e, int year, const char **file, int standard)
 {
     uint32_t buf[COMPS_MAX];
     int n = season_change_entry_comps(e, buf, COMPS_MAX), seen = 0;
     for (int i = 0; i < n && !rt_unwinding; i++) {
-        if ((!marked(buf[i]) && !amateur_marked(buf[i])) ||
+        if ((!(standard && marked(buf[i])) && !amateur_marked(buf[i])) ||
             (int32_t)rd32(g_mem, buf[i] + COMP_STAGE_NOW) < 0 ||
             (int16_t)rd16(g_mem, buf[i] + COMP_YEAR) >= year)
             continue;
@@ -822,18 +822,20 @@ static int entry_unfinished(int e, int year, const char **file)
 
 int season_playoffs_hold(void)
 {
-    if (!season_game_changes()) return 0;
+    if (!season_code_on()) return 0;
+    int standard = season_game_changes();
     int today = (int16_t)rd16(g_mem, GAME_DATE), year = (int16_t)rd16(g_mem, GAME_DATE + 2), any = 0;
     for (int e = 0; e < (int)rt_league_entry_count() && !rt_unwinding; e++) {
+        if (!standard && e != SEASON_LEAGUE_ENTRY_ITALY) continue;
         uint32_t at = season_league_entry_address(e);
         int upd = (int16_t)rd16(g_mem, at + ENTRY_UPDATE_DAY);
         held[e] = 0;
         if (upd < 0 || upd >= LATE_DAY || today < upd || today - upd > WAIT_DAYS) continue;
         const char *file = "";
-        int p = playoffs_on() ? entry_playoffs(e, year, &file) : 0;
+        int p = entry_playoffs(e, year, &file, playoffs_on());
         /* The net only for an entry with a plain league that is not complete on its update day itself. */
         const char *f2 = "";
-        int u = today == upd || held_net[e] ? entry_unfinished(e, year, &f2) : 0;
+        int u = standard && (today == upd || held_net[e]) ? entry_unfinished(e, year, &f2) : 0;
         if (today == upd) held_net[e] = u == 2;
         int net = held_net[e];
         int state = p == 2 || (net && u == 2) ? 2 : p || (net && u) ? 1 : 0;

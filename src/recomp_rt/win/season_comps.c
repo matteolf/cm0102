@@ -549,9 +549,9 @@ static void comps_after(const SeasonChange *c)
     }
 }
 
-static void comps_new_game(int year)
+void season_comps_pyramid_new_game(int year)
 {
-    if (!season_comps_on()) return;
+    if (!season_code_on()) return;
     for (int i = 0; i < season_comp_def_count && i < MAX_DEFS && !rt_unwinding; i++) {
         const SeasonCompDef *d = def_at(i);
         if (!d || d->make != pyramid_group_make || objects[i] || !entry_in_game(d->entry)) continue;
@@ -559,7 +559,7 @@ static void comps_new_game(int year)
     }
 }
 
-const SeasonRuleKind season_kind_comps = {"comps", comps_new_game, NULL, NULL, comps_entry, NULL, comps_after};
+const SeasonRuleKind season_kind_comps = {"comps", NULL, NULL, NULL, comps_entry, NULL, comps_after};
 
 void season_bra_states_reset(void);    /* slice 20e: season_bra_states.h */
 void season_comps_reset(void) { reset(); season_domestic_reset(); season_bra_states_reset(); }
@@ -585,12 +585,13 @@ static void save_file(uint32_t rec, char *out, size_t room)
  * folder, as the game's own *.tmp files of a run are. */
 void season_comps_before_comp_table(void)
 {
-    if (season_comps_on() && !season_change_is_creating()) {
+    if (season_code_on() && !season_change_is_creating()) {
         reset();
         int year = (int16_t)rd16(g_mem, GAME_YEAR);
         for (int i = 0; i < season_comp_def_count && i < MAX_DEFS; i++) {
             const SeasonCompDef *d = def_at(i);
-            if (!d || !entry_in_game(d->entry)) continue;
+            if (!d || (!season_comps_on() && d->make != pyramid_group_make) ||
+                !entry_in_game(d->entry)) continue;
             uint32_t rec = season_comps_record(d->record);
             if (!rec) continue;
             char file[128], host[2048];

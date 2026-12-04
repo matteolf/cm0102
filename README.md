@@ -50,7 +50,7 @@ The new-career selector groups **227 nations and territories** across **six geog
 
 ## 3. Tuscany 2026/27 and the Italian football pyramid
 
-Select **`Toscana 2026-27 (Gold 3.1)`** as your custom database and enable **Italy** when creating the career. If you choose a 2001/02 starting season with this database, enable **Changing Rules**.
+Enable **Italy** when creating a career. The Italian pyramid includes the Tuscan divisions with the database selected for that career. The regional groups use the 2026/27 catalogue as their starting point. Clubs already assigned to a professional or custom division keep that assignment for the selected start season.
 
 The senior catalogue covers **45 groups**, including all nine Serie D groups and the Tuscan levels below them.
 
@@ -116,7 +116,7 @@ Catalogue changes apply when preparing a **new career**. A running save keeps th
 
 - **Classic CM:** Choose **2001/02**, select an official database and decide whether you want the rules to evolve.
 - **Modern career:** Choose a later season from the bundled databases and use the continent selector to build your league setup.
-- **Road to Serie D:** Select **Toscana 2026-27 (Gold 3.1)**, enable Italy and start with a Terza Categoria club.
+- **Road to Serie D:** Enable Italy and start with a Terza Categoria club.
 - **Historical career:** Pick an early starting year and explore the available club records, historical affiliations and player intake.
 
 ## Feedback and credits

@@ -37,6 +37,7 @@ void season_records_team_pick_log(uint32_t club, uint32_t opponent, uint32_t fix
 
 /* The squad fill (Q509) at the start of 0x524d70, after slice 15's club moves (season_clubs.c). */
 void season_records_fill(int season);
+void season_records_seed_pyramid(void);
 
 /* The staff reserve rows that the new clubs of this load need (staff_reserve.c): 16 for each new club, for the
  * coaches, scouts, physios and manager that 0x527240 makes. */
