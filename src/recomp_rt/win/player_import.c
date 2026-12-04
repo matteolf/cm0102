@@ -102,6 +102,7 @@ static int bundled_path(char *out,size_t room,const char *relative)
 }
 static int bundled_folder(char *out,size_t room){return bundled_path(out,room,"PlayerData/PlayerImports");}
 static int historical_bundled_folder(char *out,size_t room){return bundled_path(out,room,"HistoricalImports");}
+static int scouting_bundled_folder(char *out,size_t room){return bundled_path(out,room,"ScoutingImports");}
 static int early_bundled_folder(char *out,size_t room){return bundled_path(out,room,"EarlyFootballImports");}
 const char *player_import_historical_pack_path(void)
 {

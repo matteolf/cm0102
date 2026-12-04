@@ -1,3 +1,4 @@
+#include "club_organization.h"
 #include "startup_log.h"
 /* The season of a game: start year, changing rules and the season part of a save (season.h).
  *
@@ -597,6 +598,7 @@ RT_WRAP(00828110, create_game)
         STARTUP_PHASE("season rules", season_change_new_game());
         if (!rt_unwinding) {season_records_assign_subteams();STARTUP_PHASE("historical player intake", historical_intake_new_game());}
         if (!rt_unwinding) STARTUP_PHASE("youth leagues", (void)youth_leagues_sync());
+        if(!rt_unwinding)academy_new_game();
     }
 }
 

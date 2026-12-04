@@ -61,7 +61,7 @@ static inline void gold_club_parent_key(const char *s,char out[52])
    if(n<51)word[n++]=(char)ch;
   }else{
    word[n]=0;
-   static const char *const ignore[]={"fc","afc","ac","cd","cf","sc","ud","sl","cs","fk","sk","sv","hnk","nk","ca","cr","se","fr","clube","club","futebol","football","de","do","da","das","dos","and","e","regatas","esporte","esportiva","sociedade","sport","associacao","oaf","scu","sg","ec","rcd"};
+   static const char *const ignore[]={"asd","usd","us","gs","fc","afc","ac","cd","cf","sc","ud","sl","cs","fk","sk","sv","hnk","nk","ca","cr","se","fr","clube","club","futebol","football","de","do","da","das","dos","and","e","regatas","esporte","esportiva","sociedade","sport","associacao","oaf","scu","sg","ec","rcd"};
    int skip=0;for(unsigned j=0;j<sizeof ignore/sizeof *ignore;j++)if(!strcmp(word,ignore[j]))skip=1;
    if(!skip)for(unsigned j=0;j<n&&used<51;j++)out[used++]=word[j];n=0;
    if(!ch)break;

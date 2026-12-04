@@ -7,6 +7,9 @@
 #include "intake_ledger.h"
 #include "club_teams.h"
 #include "start_date.h"
+#include "options.h"
+static int academy_regional;
+int options_enum(OptionId id){return id==OPT_ACADEMY_JUNIORES?academy_regional:0;}
 #ifdef NDEBUG
 #undef NDEBUG
 #endif

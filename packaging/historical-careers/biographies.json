@@ -1489,5 +1489,22 @@
     "revision_id": 1387065300,
     "revision_timestamp": "2026-11-22T07:53:38Z",
     "source_sha256": "29e6c93f4ae6623fe16af8359b0e1bb98b57f5df989e1c6d00178b1f76549a81"
+  },
+  {
+    "name": "Francesco Camarda",
+    "birth_date": "2008-03-10",
+    "nation": "Italy",
+    "career": [
+      {
+        "start": 2015,
+        "end": 2023,
+        "club": "AC Milan",
+        "source_years": "2015/16 academy entry; extends the existing Milan interval back from 2023/24"
+      }
+    ],
+    "sources": [
+      "https://www.acmilan.com/en/teams/men-primavera/players/francesco-camarda",
+      "https://www.figc.it/it/giovani/news/camarda-il-milan-sulla-pelle-e-la-fiorentina-nel-destino-dal-gol-scudetto-in-under-15-allesordio-da-record-in-x3p2xoxg"
+    ]
   }
 ]

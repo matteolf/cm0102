@@ -58,5 +58,19 @@
         "club": "Boca Juniors"
       }
     ]
+  },
+  {
+    "name": "Andrea Silenzi",
+    "birth_date": "1966-02-10",
+    "nation": "Italy",
+    "career": [{"start": 2000, "end": 2001, "club": "Ravenna"}],
+    "biography_source": "https://www.legab.it/news/andrea-silenzi-la-storia-del-primo-italiano-in-premier-league"
+  },
+  {
+    "name": "Enrico Buonocore",
+    "birth_date": "1971-07-23",
+    "nation": "Italy",
+    "career": [{"start": 2011, "end": 2012, "club": "Riccione"}],
+    "biography_source": "https://www.carrierecalciatori.it/it/giocatori/4712-Enrico%20Buonocore"
   }
 ]

@@ -56,7 +56,7 @@ int youth_tactics_ui_build(uint32_t club,unsigned team,unsigned mode,int top,int
  if(mode!=1 && mode<4)return 0;
  if(!scratch)scratch=rt_alloc_zero(128);
  if(team<CLUB_U20){cell(area(top+57,1),0,"Use the original Tactics screen for First team and Reserves.",0,0,1);return 1;}
- if(!youth_category_enabled(team)){cell(area(top+57,1),0,"Youth category disabled in Setup.",0,0,1);return 1;}
+ if(!youth_category_enabled_for(club,team)){cell(area(top+57,1),0,"Youth category disabled in Setup.",0,0,1);return 1;}
  if(!youth_context_begin(club,0,team))return 1;
  last_club=club;last_team=team;memset(players,0,sizeof players);
  uint32_t bar=area(top+57,6);cell(bar,0,"Formation",managed?MODE:0,4,1);cell(bar,1,"Auto pick",managed?AUTO:0,0,1);cell(bar,2,"Roles",MODE,6,1);cell(bar,3,"Shootout",MODE,7,1);cell(bar,4,"Clear",managed?CLEAR:0,0,1);cell(bar,5,"Undo",managed?UNDO:0,0,1);
@@ -90,7 +90,7 @@ int youth_tactics_ui_build(uint32_t club,unsigned team,unsigned mode,int top,int
 int youth_tactics_ui_input(uint32_t club,unsigned team,uint32_t id,uint32_t data,int managed)
 {
  if(id<CHOOSE || id>UNDO)return 0;
- if(!managed || team<CLUB_U20 || team>=CLUB_TEAMS || !youth_category_enabled(team))return 1;
+ if(!managed || team<CLUB_U20 || team>=CLUB_TEAMS || !youth_category_enabled_for(club,team))return 1;
  if(id==CHOOSE && data<20){put(16,data);put(19,0);put(15,5);put(14,0);return 1;}
  if(id==ROLE && data<12){put(16,data);put(19,1);put(15,5);put(14,0);return 1;}
  if(!youth_context_begin(club,0,team))return 1;

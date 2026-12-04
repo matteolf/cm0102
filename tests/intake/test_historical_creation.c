@@ -15,7 +15,7 @@ int main(void)
  char timeline[1200];snprintf(timeline,sizeof timeline,"%s/HistoricalCareers",root);assert(!mkdir(timeline,0700));strcat(timeline,"/careers.tsv");f=fopen(timeline,"wb");assert(f);
  fputs("Old Player\t1900\t69\tItaly\t19600101\t19800101\tAC Milan\tItaly\nFuture Child\t1987\t69\tItaly\t19700101\t19900101\tUnavailable Club\tItaly\nFuture Child\t1987\t69\tItaly\t19900101\t20000101\tAC Milan\tItaly\n",f);fclose(f);
  uint8_t before[70];memcpy(before,g_mem+PLAYER_BASE,70);date(1970,0);historical_intake_new_game();
- assert(regen_calls==0&&rd32(g_mem,0xae236c)==1&&intake_ledger_sealed());
+ assert(regen_calls==1&&rd32(g_mem,0xae236c)==2&&intake_ledger_sealed()); /* eligible historical actors appear immediately */
  historical_intake_day();idle_polls(4000);uint8_t old_key[32]={1},future_key[32]={2};uint32_t old_id,future_id;
  assert(intake_ledger_find(old_key,&old_id)&&!intake_ledger_find(future_key,&future_id));assert(regen_calls==1&&rd32(g_mem,0xae236c)==2&&!memcmp(before,g_mem+PLAYER_BASE,70));
  date(1999,69);historical_intake_day();idle_polls(4000);

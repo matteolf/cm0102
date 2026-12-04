@@ -18,7 +18,7 @@ static void flush(void)
 }
 void youth_runtime_reset(void){club_team_context_reset();for(unsigned i=0;i<2;i++)cache[i].valid=0;}
 int youth_context_begin(uint32_t home,uint32_t away,unsigned team)
-{if(!home || !youth_category_enabled(team))return 0;flush();return club_team_context_push(rd32(g_mem,home),away?rd32(g_mem,away):UINT32_MAX,team);}
+{if(!home || !youth_category_enabled_for(home,team))return 0;flush();return club_team_context_push(rd32(g_mem,home),away?rd32(g_mem,away):UINT32_MAX,team);}
 void youth_context_end(void){flush();club_team_context_pop();}
 unsigned youth_context_team(uint32_t club)
 {return club?club_team_context(rd32(g_mem,club)):0;}
@@ -31,6 +31,7 @@ static int eligible(uint32_t club,uint32_t player,unsigned team)
  uint32_t n=rd32(g_mem,0xae2364u),base=rd32(g_mem,0xae23bcu);
  if(!base || player>=n)return 0;
  uint32_t person=base+player*110u;
+ if(!academy_player_eligible(club,team,person))return 0;
  if(rd32(g_mem,person)!=player || !rd32(g_mem,person+0x61) || !player_is_visible(person))return 0;
  if(club_team_matches(rd32(g_mem,club),player,team,(int16_t)rd16(g_mem,person+0x18))!=1)return 0;
  uint32_t a=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);
@@ -317,8 +318,8 @@ RT_WRAP(004cbd20, youth_original_squad_move)
 }
 int club_team_move_guest(uint32_t club,uint32_t person,unsigned team)
 {
- if(!club || !person || team>=CLUB_TEAMS || !youth_category_enabled(team) || rd32(g_mem,person)>=rd32(g_mem,0xae2364u))return 0;
- int age=(int16_t)rd16(g_mem,person+0x18);if(!player_is_visible(person) || !club_team_eligible(team,age))return 0;
+ if(!club || !person || team>=CLUB_TEAMS || !youth_category_enabled_for(club,team) || rd32(g_mem,person)>=rd32(g_mem,0xae2364u))return 0;
+ int age=(int16_t)rd16(g_mem,person+0x18);if(!academy_player_eligible(club,team,person) || !player_is_visible(person) || !club_team_eligible(team,age))return 0;
  uint32_t owner[]={club,0,1};if(!invoke(0x600c90u,0,3,owner) || rt_unwinding)return 0;
  uint32_t data=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;
  for(uint32_t i=0;i<cap;i++)if(rd32(g_mem,data+i*4)==person){found=1;break;}

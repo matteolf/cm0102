@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "season_start_year": 2026,
+  "runtime_ready": false,
+  "scope": "Italian male non-professional youth football, 2026/27 only. Do not extrapolate outside the dated edition as historical fact.",
+  "sources": {
+    "sgs": "https://toscana.lnd.it/tesseramento/",
+    "sgs_attachment": "https://files.figc.it/version/c:Njc2YWYzNzgtYjBkYy00:NWZjZDNhZmMtZGFhYS00/Allegato%201%20-%20Tabella%20modalit%C3%A0%20di%20gioco%20-%20Categorie%20di%20Base%20e%20Giovanili%202026-2027.pdf",
+    "juniores": "https://www.figcmarche.it/pesaro-urbino/wp-content/uploads/sites/5/2026/02/C.U.-n.-299-LND.pdf",
+    "tuscany_confirmation": "https://toscana.lnd.it/wp-content/uploads/2026/03/CUSI-n-52-del-11-03-26.pdf"
+  },
+  "eligibility_basis": "birth year within the sporting season, plus minimum age on match day; not a hard birthday-based upper age cutoff",
+  "categories": [
+    {
+      "id": "juniores_regional",
+      "label": "Juniores Under 19 regionali",
+      "born_from": 2008,
+      "minimum_age": 15,
+      "overage": {
+        "maximum_on_match_sheet": 3,
+        "born_from": 2007,
+        "requires_regional_adoption": true
+      }
+    },
+    {
+      "id": "juniores_provincial",
+      "label": "Juniores Under 19 provinciali",
+      "born_from": 2008,
+      "minimum_age": 15,
+      "overage": {
+        "maximum_on_match_sheet": 4,
+        "born_from": 2006,
+        "requires_regional_adoption": true
+      }
+    },
+    {
+      "id": "u18",
+      "label": "Under 18 dilettanti",
+      "born_from": 2009,
+      "minimum_age": 15,
+      "overage": null
+    },
+    {
+      "id": "u17",
+      "label": "Allievi Under 17",
+      "birth_years": [
+        2010,
+        2011
+      ],
+      "minimum_age": 14,
+      "younger_birth_years": [
+        2012,
+        2013
+      ],
+      "players_per_side": 11,
+      "half_minutes": 45
+    },
+    {
+      "id": "u16",
+      "label": "Allievi Under 16",
+      "birth_years": [
+        2011
+      ],
+      "minimum_age": 14,
+      "younger_birth_years": [
+        2012,
+        2013
+      ],
+      "players_per_side": 11,
+      "half_minutes": 40
+    },
+    {
+      "id": "u15",
+      "label": "Giovanissimi Under 15",
+      "birth_years": [
+        2012,
+        2013
+      ],
+      "younger": {
+        "birth_years": [
+          2014
+        ],
+        "minimum_age": 12,
+        "maximum_on_match_sheet": 5
+      },
+      "players_per_side": 11,
+      "half_minutes": 35
+    },
+    {
+      "id": "u14",
+      "label": "Giovanissimi Under 14",
+      "birth_years": [
+        2013
+      ],
+      "younger": {
+        "birth_years": [
+          2014
+        ],
+        "minimum_age": 12,
+        "maximum_on_match_sheet": 5
+      },
+      "players_per_side": [
+        11,
+        9
+      ],
+      "half_minutes": 35
+    },
+    {
+      "id": "u13",
+      "label": "Esordienti secondo anno",
+      "birth_years": [
+        2014
+      ],
+      "younger": {
+        "birth_years": [
+          2015
+        ],
+        "maximum_on_match_sheet": 3,
+        "requires_necessity": true
+      },
+      "players_per_side": 9
+    },
+    {
+      "id": "u12",
+      "label": "Esordienti primo anno",
+      "birth_years": [
+        2015
+      ],
+      "younger": {
+        "birth_years": [
+          2016
+        ],
+        "minimum_age": 10,
+        "maximum_on_match_sheet": 3,
+        "requires_necessity": true
+      },
+      "players_per_side": [
+        9,
+        7
+      ]
+    },
+    {
+      "id": "u11",
+      "label": "Pulcini secondo anno",
+      "birth_years": [
+        2016
+      ],
+      "younger": {
+        "birth_years": [
+          2017
+        ],
+        "maximum_on_match_sheet": 3,
+        "requires_necessity": true
+      },
+      "players_per_side": 7
+    },
+    {
+      "id": "u10",
+      "label": "Pulcini primo anno",
+      "birth_years": [
+        2017
+      ],
+      "younger": {
+        "birth_years": [
+          2018
+        ],
+        "minimum_age": 8,
+        "maximum_on_match_sheet": 3,
+        "requires_necessity": true
+      },
+      "players_per_side": [
+        7,
+        5
+      ]
+    },
+    {
+      "id": "first_kicks",
+      "label": "Primi Calci",
+      "birth_years": [
+        2018,
+        2019
+      ],
+      "younger": {
+        "birth_years": [
+          2020
+        ],
+        "minimum_age": 6
+      },
+      "players_per_side": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "little_friends",
+      "label": "Piccoli Amici",
+      "birth_years": [
+        2020,
+        2021
+      ],
+      "minimum_age": 5,
+      "players_per_side": [
+        2,
+        3
+      ]
+    }
+  ],
+  "club_organization_types": [
+    "professional",
+    "semi_professional",
+    "amateur",
+    "youth_only"
+  ],
+  "youth_only_game_policy": {
+    "source": "user instructions; contract dates and automatic release are requested game behavior, not a legal conclusion from the FIGC age table",
+    "first_team": false,
+    "reserve_team": false,
+    "ordinary_registration_starts": "07-01",
+    "registration_expires": "06-30",
+    "renewal_earliest_for_target_season": "06-01 of the target season start year",
+    "renewal_window_applies_only_to_next_season": true,
+    "midseason_first_registration": "actual registration date until June 30 of the current season",
+    "release_when_no_category_eligible": true,
+    "respect_permitted_overage": true,
+    "release_on_season_transition_not_birthday": true,
+    "exclude_transferred_players": true,
+    "professionals_affected": false,
+    "annual_generated_intake": {
+      "date": "06-16",
+      "category": "Piccoli Amici Under 6",
+      "minimum_completed_age": 5,
+      "scope": "running career only",
+      "modify_starting_database": false,
+      "modify_shared_catalogue": false,
+      "state_saved_in_career": true,
+      "idempotence_key": [
+        "career",
+        "club_id",
+        "intake_year"
+      ],
+      "must_not_duplicate_after_reload": true,
+      "applies_to_professional_clubs": false,
+      "number_of_players": "configurable; not fixed by FIGC regulations"
+    }
+  },
+  "club_research": [
+    {
+      "name": "Chiesina Uzzanese",
+      "country": "Italy",
+      "province": "Pistoia",
+      "organization": "amateur",
+      "exists": true,
+      "source": "https://www.chiesinauzzanesecalcio.it/"
+    },
+    {
+      "name": "Ponte 2000",
+      "country": "Italy",
+      "province": "Pistoia",
+      "organization": "youth_only",
+      "organization_basis": "user-confirmed",
+      "exists": true,
+      "source": "https://www.coni.it/it/registro-societa-sportive/home/registro-2-0/RegistroDettaglio.html?id_societa=56387"
+    }
+  ],
+  "runtime_implementation": {
+    "classification": "Explicit Ponte 2000 youth-only and Chiesina Uzzanese amateur profiles; other native statuses retained.",
+    "categories": "Stable separate IDs Juniores U19 through Piccoli Amici U6; no first/reserves navigation for the explicit youth-only profile.",
+    "juniores": "Options: provincial (four overage through season-20), regional (no overage), regional-overage (three through season-19; explicit committee adoption). Setting is global and persisted in settings.txt; eligibility updates immediately, seasonal release at rollover.",
+    "career_policy": "Annual July-June contracts, renewals from June 1, season-rollover overage release, June16 eight five-year-olds, PA1-200, same-nation existing first/surname combinations, saved idempotent event.",
+    "base_categories": "Squad and training only. Small-sided match engine not implemented.",
+    "historical_scope": "2026/27 cohort offsets are the current game policy for this profile, not verified historical FIGC regulations for other seasons."
+  }
+}

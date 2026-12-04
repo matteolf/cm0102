@@ -1,12 +1,20 @@
 # Download Gold Edition
 
+[Ultimo updater: regole Juniores provinciali/regionali](Gold-Update-3.0.0-Juniores-Rules-x64-Setup.exe). Include l’aggiornamento società giovanili precedente e aggiunge nelle opzioni i tre profili Juniores. [Dettagli e limiti](../docs/release/2026-12-02-youth-only-update.md).
+
+[Aggiornamento società solo giovanili](Gold-Update-3.0.0-Youth-Only-Clubs-x64-Setup.exe): Ponte 2000, categorie U6–Juniores, intake annuale del 16 giugno, PA casuale e contratti annuali. Include le correzioni precedenti. [Funzioni verificate e limiti](../docs/release/2026-12-02-youth-only-update.md).
+
+[Ultimo aggiornamento: intake iniziale prioritario e promesse Barcellona](Gold-Update-3.0.0-Immediate-Intake-Scouting-x64-Setup.exe). Include le precedenti correzioni, sette profili e le fonti delle stime in `packaging/scouting/barcelona-u14-2026.json`.
+
+[Aggiornamento intake: Camarda e collegamenti AC Milan/Milan](Gold-Update-3.0.0-Intake-Clubs-x64-Setup.exe). Include le precedenti correzioni; risolve i nomi equivalenti dei club anche all’avvio nel 2022. [Verifica](../docs/research/2026-12-02-camarda-intake.md).
+
 [Ultimo aggiornamento: rimozione dei club (R), (R) Two e Under separati](Gold-Update-3.0.0-Remove-Reserve-Clubs-x64-Setup.exe). Include la preparazione fisica dei database delle nuove carriere. [Dettagli e limiti](../docs/release/gold-3.0-subteams.md).
 
 [Ultimo aggiornamento: catalogo e nazioni](Gold-Update-3.0.0-World-Catalog-x64-Setup.exe). Incluso automaticamente nel nuovo setup completo. [Dettagli](../docs/release/gold-3.0-world-catalog.md).
 
 [Aggiornamento Gold 3.0: riserve e catalogo Under](Gold-Update-3.0.0-Reserves-Under-x64-Setup.exe). Correzione permanente del catalogo e attributi mancanti basati sulla CA. [Istruzioni e limiti](Gold-3.0-Squad-Catalog.md).
 
-[Gold Edition 3.0 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-subteams-offline.zip).
+[Gold Edition 3.0 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-scouting-offline.zip).
 Estrai tutto lo ZIP e avvia Setup.exe. Il pacchetto include il gioco e gli aggiornamenti successivi alla 2.6.
 [Note di versione](../docs/release/gold-3.0.md)
 

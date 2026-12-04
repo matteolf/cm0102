@@ -1,6 +1,7 @@
 #include "win.h"
 #include "club_teams.h"
 #include "club_teams_ui.h"
+#include "club_foundings.h"
 #include "youth_club_screen.h"
 #include "youth_runtime.h"
 #include "youth_tactics_ui.h"
@@ -23,7 +24,7 @@
 static uint32_t scratch,cache[ROWS],cache_club,press=UINT32_MAX;
 static const char *error;
 static int enabled(uint32_t club,unsigned t)
-{return youth_category_enabled(t) && (t<CLUB_U20 || youth_club_playable(club));}
+{return youth_category_enabled_for(club,t) && (t<CLUB_U20 || youth_club_playable(club));}
 static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
 {if(rt_unwinding)return 0;Cpu saved=cpu;cpu.ecx=self;uint32_t v=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return v;}
 static uint32_t slot(unsigned i){return call(0x7ff010u,STACK,1,&i);}
@@ -44,7 +45,7 @@ static void move_popup(uint32_t button,unsigned row,int age)
  uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};
  uint32_t popup=call(0x55fba0u,display(),11,a);
  for(unsigned t=0;t<CLUB_TEAMS;t++)if(enabled(cache_club,t) && club_team_eligible(t,age)){
-  uint32_t w[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),text(club_team_name(t)),0,MOVE_ID,row*8+t,popup};
+  uint32_t w[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),text(club_team_name(t)),0,MOVE_ID,row*32+t,popup};
   call(0x55f990u,display(),18,w);
  }
 }
@@ -60,15 +61,106 @@ static int row_compare(const void *x,const void *y)
  if(c)return sort_reverse?(c<0?1:-1):(c<0?-1:1);
  return (a->id>b->id)-(a->id<b->id);
 }
+typedef struct {
+ unsigned club, from, until;
+ const char *label;
+} ClubStaffEntry;
+
+static const ClubStaffEntry club_staff[] = {
+#include "../../../packaging/club-organizations/club-staff.inc"
+};
+
+static unsigned club_info_date(void)
+{
+ static const int days[]={31,28,31,30,31,30,31,31,30,31,30,31};
+ int year=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u);
+ int leap=year%4==0&&(year%100!=0||year%400==0);
+ unsigned month=0;
+ while(month<11){
+  int length=days[month]+(month==1&&leap);
+  if(day<length)break;
+  day-=length;
+  month++;
+ }
+ return (unsigned)year*10000+(month+1)*100+(unsigned)day+1;
+}
+
+static void club_identity_info(unsigned organization,int top)
+{
+ int ponte=organization==ORG_YOUTH_ONLY;
+ unsigned identity=ponte?VERIFIED_PONTE:VERIFIED_CHIESINA;
+ const VerifiedClub *data=verified_clubs+identity;
+ char line[128];
+ snprintf(line,sizeof line,"%s - founded 1 July %u",ponte?"Youth-only club":"Amateur club",data->founding_year);
+ cell(area(top+57,1,NULL),0,line,0,0,1);
+ snprintf(line,sizeof line,"%s (PT), Italy",data->city);
+ cell(area(top+84,1,NULL),0,line,0,0,1);
+ snprintf(line,sizeof line,"%s%s%s",data->ground,data->secondary_ground?" / ":"",data->secondary_ground?data->secondary_ground:"");
+ cell(area(top+111,1,NULL),0,line,0,0,1);
+ cell(area(top+138,1,NULL),0,ponte?"Home: white and red / Away: blue":"Home: maroon / Away: white",0,0,1);
+ unsigned when=club_info_date();
+ int y=top+165;
+ for(size_t i=0;i<sizeof club_staff/sizeof *club_staff;i++){
+  const ClubStaffEntry *entry=club_staff+i;
+  if(entry->club!=identity||when<entry->from||when>=entry->until)continue;
+  cell(area(y,1,NULL),0,entry->label,0,0,1);
+  y+=25;
+ }
+}
+static ClubFounding club_lifecycle(uint32_t club)
+{
+ uint32_t nation=rd32(g_mem,club+0x53),base=rd32(g_mem,0xae23a8u),count=rd32(g_mem,0xae2350u);
+ const char *code=NULL;
+ if(base&&nation>=base&&(nation-base)%290u==0&&(nation-base)/290u<count)
+  code=win_str(nation+83);
+ return club_founding(win_str(club+4),code);
+}
+static void club_lifecycle_info(ClubFounding found,int top)
+{
+ char line[128];
+ if(found.date){
+  snprintf(line,sizeof line,"Fondazione: %02u/%02u/%04u",found.date%100u,found.date/100u%100u,found.date/10000u);
+  cell(area(top+57,1,NULL),0,line,0,0,1);
+ }
+ if(found.end){
+  if(found.end<10000u)snprintf(line,sizeof line,"Cessazione documentata: %u (anno)",found.end);
+  else snprintf(line,sizeof line,"Cessazione documentata: %02u/%02u/%04u",found.end%100u,found.end/100u%100u,found.end/10000u);
+  cell(area(top+84,1,NULL),0,line,0,0,1);
+ }
+}
 void club_teams_ui_build(uint32_t club,int top)
 {
  if(!scratch)scratch=rt_alloc_zero(144);
  cache_club=club;memset(cache,0,sizeof cache);
- unsigned group=slot(13),page=slot(14);if(group>CLUB_TEAMS || (group<CLUB_TEAMS && !enabled(club,group))){group=0;set_slot(13,0);set_slot(14,0);set_slot(15,0);page=0;}
- uint32_t ar=area(top+3,7,NULL);
- for(unsigned t=0;t<CLUB_TEAMS;t++)if(enabled(club,t))cell(ar,t,club_team_name(t),GROUP_ID,t,1);
- cell(ar,6,"All squads",GROUP_ID,CLUB_TEAMS,1);
- ar=area(top+30,4,NULL);cell(ar,0,"Squad",0x7d78,0,1);cell(ar,1,"Tactics",0x7d78,1,1);cell(ar,2,"Calendar",0x7d78,2,1);cell(ar,3,"Table",0x7d78,3,1);
+ unsigned group=slot(13),page=slot(14);if(group>CLUB_TEAMS || (group<CLUB_TEAMS && !enabled(club,group))){group=club_youth_only(club)?CLUB_JUNIORES:0;set_slot(13,group);set_slot(14,0);set_slot(15,0);page=0;}
+ uint32_t ar;
+ if(club_youth_only(club)){
+  ar=area(top+3,2,NULL);
+  uint32_t button=cell(ar,0,group<CLUB_TEAMS?club_team_name(group):"All squads",0x7d77u,0,1);
+  uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};
+  uint32_t popup=call(0x55fba0u,display(),11,a);
+  for(unsigned t=CLUB_JUNIORES;t<CLUB_TEAMS;t++){
+   uint32_t w[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),text(club_team_name(t)),0,GROUP_ID,t,popup};
+   call(0x55f990u,display(),18,w);
+  }
+  cell(ar,1,"All squads",GROUP_ID,CLUB_TEAMS,1);
+ }else{
+  ar=area(top+3,7,NULL);
+  for(unsigned t=0;t<CLUB_JUNIORES;t++)if(enabled(club,t))cell(ar,t,club_team_name(t),GROUP_ID,t,1);
+  cell(ar,6,"All squads",GROUP_ID,CLUB_TEAMS,1);
+ }
+ unsigned organization=club_organization(club);
+ ClubFounding found=club_lifecycle(club);
+ int information=organization!=ORG_NATIVE||found.date||found.end;
+ ar=area(top+30,information?5:4,NULL);cell(ar,0,"Squad",0x7d78,0,1);cell(ar,1,"Tactics",0x7d78,1,1);cell(ar,2,"Calendar",0x7d78,2,1);cell(ar,3,"Table",0x7d78,3,1);
+ if(information){
+  cell(ar,4,"Information",0x7d78,8,1);
+  if(slot(15)==8){
+   if(organization!=ORG_NATIVE)club_identity_info(organization,top);
+   else club_lifecycle_info(found,top);
+   return;
+  }
+ }
  if(group<CLUB_TEAMS && youth_leagues_ui_build(club,group,slot(15),top))return;
  if(group<CLUB_TEAMS && youth_tactics_ui_build(club,group,slot(15),top,own(club)))return;
  uint32_t data=rt_club_roster_data(club,0),capacity=rt_club_roster_capacity(club),count=0;
@@ -100,7 +192,7 @@ void club_teams_ui_build(uint32_t club,int top)
  char summary[100];snprintf(summary,sizeof summary,"%u players - %u/%u",count,page+1,pages);cell(ar,1,summary,0,0,1);
  if(page+1<pages)cell(ar,2,"Next",PAGE_ID,page+1,1);
  if(error)cell(area(484,1,NULL),0,error,0,0,1);
- else if(!options_enum(OPT_YOUTH_TEAMS))cell(area(484,1,NULL),0,"Under teams disabled: choose 1-4 in Options.",0,0,1);
+ else if(!club_youth_only(club)&&!options_enum(OPT_YOUTH_TEAMS))cell(area(484,1,NULL),0,"Under teams disabled: choose 1-4 in Options.",0,0,1);
  else if(!youth_club_playable(club))cell(area(484,1,NULL),0,"This club uses reserves: its league is not playable.",0,0,1);
 }
 int club_teams_ui_input(uint32_t club,uint32_t widget)
@@ -112,14 +204,14 @@ int club_teams_ui_input(uint32_t club,uint32_t widget)
  if(slot(13)!=CLUB_TEAMS && !enabled(club,slot(13)))return 1;
  if(id==SORT_ID){if(v>=1 && v<=4){set_slot(DIRECTION_SLOT,slot(SORT_SLOT)==v?!slot(DIRECTION_SLOT):0);set_slot(SORT_SLOT,v);set_slot(14,0);}return 1;}
  if(id==PAGE_ID){if(v<UINT32_MAX/ROWS)set_slot(14,v);return 1;}
- if(id==0x7d78u){if(v==0 || v==1 || v==2 || v==3 || v==4 || v==6 || v==7){set_slot(15,v);set_slot(14,0);}return 1;}
+ if(id==0x7d78u){if(v==0 || v==1 || v==2 || v==3 || v==4 || v==6 || v==7 || v==8){set_slot(15,v);set_slot(14,0);}return 1;}
  if(id==0x7d8bu)return youth_leagues_ui_input(club,slot(13),id,v,own(club));
  if(id>=0x7d80u && id<=0x7d8au)return youth_tactics_ui_input(club,slot(13),id,v,own(club));
- if(cache_club!=club || v/8>=ROWS || v%8>=CLUB_TEAMS || !enabled(club,v%8) || !own(club))return 1;
- uint32_t staff=cache[v/8],data=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;
+ if(cache_club!=club || v/32>=ROWS || v%32>=CLUB_TEAMS || !enabled(club,v%32) || !own(club))return 1;
+ uint32_t staff=cache[v/32],data=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;
  for(uint32_t i=0;i<cap;i++)if(staff && rd32(g_mem,data+i*4)==staff){found=1;break;}
  if(!found || !player_is_visible(staff) || rd32(g_mem,staff)>=rd32(g_mem,0xae2364u)){error="Player no longer available for this club.";return 1;}
- if(!club_team_move_guest(club,staff,v%8))error="Squad change rejected: check age eligibility.";
+ if(!club_team_move_guest(club,staff,v%32))error="Squad change rejected: check age eligibility.";
  return 1;
 }
 

@@ -1,0 +1,55 @@
+{
+  "bundle": "e2acf5cacf1bf55b",
+  "entries": [
+    {
+      "name": "Julen Gallardo Camero",
+      "birth": "2013-01-30",
+      "estimated": false,
+      "ca": 50,
+      "pa": -1
+    },
+    {
+      "name": "Mouhamadou Mounirou Kande",
+      "birth": "2013-11-06",
+      "estimated": true,
+      "ca": 109,
+      "pa": 172
+    },
+    {
+      "name": "Jan Moré Bladé",
+      "birth": "2013-03-20",
+      "estimated": false,
+      "ca": 50,
+      "pa": -1
+    },
+    {
+      "name": "Pep Farrés García",
+      "birth": "2013-04-03",
+      "estimated": false,
+      "ca": 101,
+      "pa": 166
+    },
+    {
+      "name": "Mario Franco de la Fuente",
+      "birth": "2013-04-02",
+      "estimated": false,
+      "ca": 105,
+      "pa": 172
+    },
+    {
+      "name": "Guillem Balcells García",
+      "birth": "2013-02-01",
+      "estimated": false,
+      "ca": 105,
+      "pa": 174
+    },
+    {
+      "name": "Aran Aparicio Vázquez",
+      "birth": "2013-06-21",
+      "estimated": true,
+      "ca": 105,
+      "pa": 174
+    }
+  ],
+  "installation": "recomp: pacchetto consolidato: 7 persone; storico 0 -> 0 errori/correzioni\nrecomp: player import: calcolo CRC catalogo (7 persone, 0 record fonte)\nrecomp: player import: scrittura catalogo: 0 / 0.0 MiB; work/scouting-validation/catalog-000661acdf0fa2bd.dat\nrecomp: player import: scrittura catalogo: 0.0 / 0.0 MiB (100%)\nrecomp: player import: sincronizzazione catalogo su disco\nrecomp: player import: catalogo scritto e sincronizzato\nrecomp: player import: scrittura pacchetto giocatori\nDatabase aggiornato: 7 giocatori disponibili, 7 identita aggiunte, 0 club corretti, 0 profili rivalutati, 0 duplicati consolidati. Correzioni ed eliminazioni locali conservate. Salvataggi invariati.\nCatalogo installer gia aggiornato; correzioni locali conservate."
+}

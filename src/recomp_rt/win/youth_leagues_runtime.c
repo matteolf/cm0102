@@ -6,11 +6,13 @@
 #include "club_teams.h"
 #include "season_change.h"
 #include "season.h"
+#include "club_organization.h"
 /* A live division object exists only after the league selection is built. */
 int youth_club_playable(unsigned club)
 {
  /* Background nations also have competition objects; only SELECTED (bit 1)
   * requests playable youth preparation. */
+ if(club_youth_only(club))return 1;
  uint32_t nation=rd32(g_mem,club+0x53);
  if(!nation || !(g_mem[nation+0x11c]&2u))return 0;
  uint32_t div=rd32(g_mem,club+0x57),base=rd32(g_mem,0xae23d0u);
@@ -21,6 +23,10 @@ int youth_club_playable(unsigned club)
 }
 unsigned youth_team_for_club(unsigned club,int age)
 {
+ if(club_youth_only(club)){
+  int y=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u);int season=day>=(int)(youth_date(y,7,1)-youth_date(y,1,1))?y:y-1;
+  return academy_category(season,y-age);
+ }
  if(!options_bool(OPT_YOUTH_LEAGUES)||!youth_club_playable(club))return CLUB_FIRST;
  unsigned n=(unsigned)options_enum(OPT_YOUTH_TEAMS),t=CLUB_RESERVES;
  for(unsigned i=0;i<n && i<4;i++)if(club_team_eligible(CLUB_U20+i,age))t=CLUB_U20+i;

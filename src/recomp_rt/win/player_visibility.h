@@ -3,6 +3,7 @@
 #ifndef GOLD_PLAYER_VISIBILITY_H
 #define GOLD_PLAYER_VISIBILITY_H
 #include "../rt.h"
+#include "club_organization.h"
 
 static inline int player_visibility_leap(int year)
 { return year % 4 == 0 && (year % 100 != 0 || year % 400 == 0); }
@@ -19,7 +20,8 @@ static inline int player_is_visible(uint32_t staff)
     int born = rd16(g_mem, staff + 0x12u), birthday = (int16_t)rd16(g_mem, staff + 0x10u);
     if (year < 1900 || year > 9999 || day < 0 || day >= 365 + player_visibility_leap(year) ||
         born < 1800 || born > 9999 || birthday < 0 || birthday >= 365 + player_visibility_leap(born)) return 1;
-    if (year - born != 12) return year - born > 12;
+    int minimum=g_mem[staff+0x5f]==2&&club_youth_only(rd32(g_mem,staff+0x39))?5:12;
+    if (year - born != minimum) return year - born > minimum;
     /* Stored dates use zero-based day-of-year. Translate a leap birth date
      * to this year; 29 February reaches the age on 28 February in a common year. */
     if (player_visibility_leap(born) && !player_visibility_leap(year) && birthday >= 59) --birthday;

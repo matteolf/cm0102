@@ -22,6 +22,7 @@
 #include "role_editor.h"
 #include "attribute_trends.h"
 #include "player_market.h"
+#include "academy_state.h"
 const uint32_t rt_site_main_poll=0x12345678;
 int tier_a_in_play(void){return 0;}
 uint64_t host_unix_time_us(void){return 0;}
@@ -29,6 +30,9 @@ void o_008423f0(void){}
 void o_00843e10(void){}
 void historical_intake_reset(void){}
 void historical_intake_day(void){}
+void historical_intake_clubs_changed(void){}
+void academy_day(void){}
+uint32_t rt_league_entry_count(void){return 35;}
 int youth_leagues_sync(void){return 0;}
 void youth_matches_day(void){}
 void youth_runtime_reset(void) {}
@@ -312,12 +316,15 @@ static void youth_test(void)
   check(youth_leagues_begin(2026,entrants,3),"create leagues with tactics suffix");
   YouthFixture match;check(youth_league_fixture(0,CLUB_U20,0,0,&match),"calendar fixture exists");
   check(youth_league_record_on(&match,2,1,match.date+7),"store supplied completed-match result");
+  academy_reset();academies=calloc(1,sizeof *academies);academy_count=academy_capacity=1;
+  academies[0]=(AcademyYear){7,2026,8,2025};
   uint32_t n=season_change_part_size();uint8_t *in=malloc(n+16),*out=malloc(n+16);
   memset(in,MARK,n+16);season_change_part_write(in);
   int guard=1;for(unsigned i=0;i<16;i++)if(in[n+i]!=MARK)guard=0;
   check(guard,"youth suffix respects season part bounds");
   check(season_change_part_form()==(int)form,"youth suffix preserves form");
   check(season_change_part_read(in,n,form),"read season/caps/coaches/youth together");
+  check(academy_count==1 && academies[0].club==7 && academies[0].year==2026 && academies[0].created==8,"academy event survives the complete season save chain");
   uint8_t mask=0;check(coach_assignment_get(7,9,&mask) && mask==31,"coach footer survives youth footer");
   check(club_team_current(7,999,0,12)==999%6,"last youth assignment restored");
   for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){

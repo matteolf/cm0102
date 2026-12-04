@@ -498,7 +498,7 @@ if(NOT WIN32)
     set_tests_properties(season_club_editions PROPERTIES FIXTURES_REQUIRED rules_table)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
-        src/recomp_rt/win/season_change.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
+        src/recomp_rt/win/season_change.c src/recomp_rt/win/academy_state.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
         src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/role_editor.c src/recomp_rt/win/attribute_trends.c src/recomp_rt/win/draw.c src/recomp_rt/win/intake_arrival_news.c src/recomp_rt/win/player_market.c)
     target_include_directories(season_part_test PRIVATE include src/recomp_rt/win src/recomp_rt src/cm3)
     target_link_libraries(season_part_test PRIVATE m)
@@ -526,9 +526,25 @@ if(NOT WIN32)
         add_test(NAME training_capacity COMMAND training_capacity_test)
     endif()
     add_executable(historical_intake_test tests/intake/test_runtime.c
-        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_executable(academy_lifecycle_test tests/intake/test_academy_lifecycle.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
+    target_include_directories(academy_lifecycle_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME academy_career_lifecycle COMMAND academy_lifecycle_test)
+    add_executable(camarda_2022_test tests/intake/test_camarda_2022.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
+    target_include_directories(camarda_2022_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME camarda_2022_club_alias COMMAND camarda_2022_test)
+    add_test(NAME initial_historical_priority COMMAND camarda_2022_test 1950)
+    add_executable(camarda_saved_test tests/intake/test_camarda_saved.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
+    target_include_directories(camarda_saved_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME camarda_saved_club_alias COMMAND camarda_saved_test)
     add_executable(import_variants_test tests/import/test_variants.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     add_executable(add_only_bundle_test tests/import/test_add_only_bundle.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(add_only_bundle_test PRIVATE src/recomp_rt src/recomp_rt/win)
@@ -542,22 +558,22 @@ if(NOT WIN32)
     target_include_directories(import_variants_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME import_identity_variants COMMAND import_variants_test)
     add_executable(missing_player_recovery_test tests/intake/test_missing_recovery.c
-        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(missing_player_recovery_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME missing_player_recovery COMMAND missing_player_recovery_test)
     add_executable(historical_creation_test tests/intake/test_historical_creation.c
-        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(historical_creation_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME historical_creation COMMAND historical_creation_test)
     add_executable(historical_rosters_test tests/intake/test_historical_rosters.c
-        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(historical_rosters_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME historical_rosters COMMAND historical_rosters_test)
     add_executable(reported_messi_test tests/intake/test_reported_messi.c
-        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(reported_messi_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME reported_messi COMMAND reported_messi_test)
@@ -571,7 +587,7 @@ if(NOT WIN32)
     add_test(NAME new_game_player_partial_identity COMMAND historical_intake_test --partial-placement)
     add_test(NAME new_game_player_full_table COMMAND historical_intake_test --full-player-table)
     add_executable(starting_profile_merge_test tests/intake/test_starting_profile_merge.c
-        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
+        src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(starting_profile_merge_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME starting_profile_higher_pa COMMAND starting_profile_merge_test)

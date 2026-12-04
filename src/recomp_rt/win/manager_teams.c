@@ -35,7 +35,7 @@ void manager_teams_widget_after(void)
     /* Nested widget creation overwrites no saved source arguments: the hook
      * matches one exact original return address, never its own callbacks. */
     Cpu saved=cpu;uint32_t args[18];memcpy(args,item_args,sizeof args);
-    if(youth_club_playable(club))for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++)if(youth_category_enabled(t)){
+    if(youth_club_playable(club))for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++)if(youth_category_enabled_for(club,t)){
         args[13]=rt_alloc_str(club_team_name(t));args[15]=UNDER_ID+t;args[16]=club;
         cpu.ecx=item_display;rt_callback(0x55f990u,18,args);rt_free(args[13]);
         if(rt_unwinding)return;
@@ -57,6 +57,6 @@ int manager_teams_input(uint32_t widget)
     if(!managed)return 1;
     if(id==COACH_ID)coach_assignments_open(club);
     else if(id==SCOUT_ID)scout_assignments_open(club);
-    else if(youth_category_enabled(id-UNDER_ID) && youth_club_playable(club))club_teams_open_category(club,id-UNDER_ID);
+    else if(youth_category_enabled_for(club,id-UNDER_ID) && youth_club_playable(club))club_teams_open_category(club,id-UNDER_ID);
     return 1;
 }
