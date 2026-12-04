@@ -6,7 +6,7 @@ Il controllo usa ora `type & 0xff` prima di validare l'intervallo 1..64. Le cond
 
 ## Setup Windows x64 08
 
-Chiudere gioco e preparatore e installare `Gold-Update-2026-11-13-08-Intake-Category-1.0.0-x64-Setup.exe` nella Gold Edition esistente. Il setup include il gioco ricompilato con la correzione e il preparatore 07, compresi invio alla repo, backup CSV e date italiane. Aggiorna anche l'eventuale eseguibile con il vecchio nome Bosman. Conserva copie dei programmi precedenti con suffisso `.before-update-08`.
+Chiudere gioco e preparatore e installare `Gold-Update-2026-11-13-08-Intake-Category-1.0.0-x64-Setup.exe` nella Gold Edition esistente. Il setup include il gioco ricompilato con la correzione e il preparatore 07, compresi invio alla repo, backup CSV e date italiane. Aggiorna anche l'eventuale eseguibile di un’installazione precedente. Conserva copie dei programmi precedenti con suffisso `.before-update-08`.
 
 Non modifica i salvataggi o i pacchetti giocatori già installati e non riprocessa gli ZIP. I dati caricati su main rimangono nella repo, senza essere duplicati in questo aggiornamento dei programmi. Il log dell'intake riporta `build=2026-11-13-08`.
 

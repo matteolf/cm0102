@@ -2,7 +2,7 @@
 
 The objective is to remove the 50-player limit for each club. This change only
 implements the storage core and a read-only diagnostic connection to the runtime.
-It does **not** remove the limit in CM 01/02: Bosman Edition. Extended membership
+It does **not** remove the limit in CM 01/02: Gold Edition. Extended membership
 does not drive the game's slots or screens, and the new byte format is not yet
 written to or read from a game save.
 

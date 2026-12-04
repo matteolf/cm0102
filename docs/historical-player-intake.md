@@ -23,7 +23,7 @@ Under-12 people from imported archives remain catalogue records until their July
 Build/update, from an authenticated MSYS2 MINGW64 checkout:
 
 ```bash
-cd /c/bosman-build-nuovo
+cd /c/cm0102
 git switch main
 git pull --ff-only origin main
 cmake -S . -B build-win
@@ -35,7 +35,7 @@ This builds `build-win/cm0102_recomp.exe` and `build-win/Gold-Roster-Update.exe`
 The offline Python inspection tool remains available for developers:
 
 ```bash
-python tools/intake/catalog.py prepare --seasons "C:/Program Files/CM 01-02 Bosman Edition/game/Seasons" --output build-win/Seasons/historical-intake.bin
+python tools/intake/catalog.py prepare --seasons "C:/Program Files/CM 01-02 Gold Edition/game/Seasons" --output build-win/Seasons/historical-intake.bin
 python tools/intake/catalog.py inspect --catalog build-win/Seasons/historical-intake.sqlite --first Lionel --last Messi
 ```
 
@@ -61,7 +61,7 @@ Virtual file registrations replace an existing case-insensitive path. Historical
 
 The staff reserve and player spare capacity grow before allocation. Preferences are extended at the existing pre-ID-pass boundary, while references are still IDs; every dormant staff row receives its own canonical preference record before resolution and compaction. Historical blank staff are tagged and retained by the original trim, while the original fictional-player quota excludes those dormant rows. The trim's shrink allocations retain the expanded spare too. Managers remain the final sixteen active staff records. Once creation has finished, intake takes only unused blank staff and previously unoccupied player capacity; it never overwrites an existing player or uses a retired person's identity.
 
-For initialization, a temporary one-entry player-data pool is installed on the original regen object. Only that private call suppresses random club placement and Bosman's normal nation redistribution. The original pool pointer/count/capacity and nation count are restored even during unwinding. The importer then installs the canonical identity, actual birth date and nationality, adapts attributes, and requests the exact resolved club through the original placement/contract function. A nonzero return alone is insufficient: the club link and a main contract with matching staff/club IDs are required before assignment and ledger commit.
+For initialization, a temporary one-entry player-data pool is installed on the original regen object. Only that private call suppresses random club placement and Gold Edition's normal nation redistribution. The original pool pointer/count/capacity and nation count are restored even during unwinding. The importer then installs the canonical identity, actual birth date and nationality, adapts attributes, and requests the exact resolved club through the original placement/contract function. A nonzero return alone is insufficient: the club link and a main contract with matching staff/club IDs are required before assignment and ledger commit.
 
 Current ability and reputations are scaled from 25% at age 12 to 100% at 20. Positive potential ability is retained; unknown negative potentials get a bounded initial estimate. The original attribute adaptation runs again. This is a development heuristic, not a reconstruction of each person's true childhood attributes or a promise that the simulated career matches history. No future career history or contracts are copied from later databases.
 

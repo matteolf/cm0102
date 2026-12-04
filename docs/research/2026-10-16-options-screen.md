@@ -98,11 +98,11 @@ An options screen can follow the same path. It would use the original's choice-r
 - Changes would need to follow Ok/Cancel: the box applies only on Ok (0x8259a0). Our options would need the same copy-and-apply logic.
 - Cost: high. Risk: high (wrap of a large original function, row and column numbers in three modes). Looks: native in all modes.
 
-### (b) A new "Bosman Edition options" screen (or box)
+### (b) A new "Gold Edition options" screen (or box)
 
 - A runtime screen like Team views, pushed with 0x7fe600. Opened from:
   - the start screen: an eleventh menu item next to "Database" (database.c already adds item 9 to the menu builder 0x5ed300; the grid is 2 x 6, 10 cells are in use, so two are free. The 0.6.0 "Choose Season" button (Q145) may take one of them);
-  - in a game: a new item "Bosman Edition Options" in the side bar "Game Options" drop-down (0x760254..0x760700), after "Game Settings".
+  - in a game: a new item "Gold Edition Options" in the side bar "Game Options" drop-down (0x760254..0x760700), after "Game Settings".
 - Content: one choice row per option, in the original's style (On / Off buttons, the current value as a yellow framed label). `display` as Classic / Widescreen / HD. `database` as on the start screen. `save_folder` shown as text, not editable (no text entry widget is in use on this box; the original has text entry, flags 0x08, inventory section 7, but a path is long).
 - A change writes `settings.txt` at once through a general `options_set`. No Ok/Cancel needed, or Ok/Cancel as on Game Settings.
 - Two forms: a full screen with side bar and Back/Next (as Team views; 16 rows fit in 13-row grids only with two columns or two tabs), or a box like Game Settings (flag 1 push, 500 high, room for 15 rows plus Ok).
@@ -129,7 +129,7 @@ An options screen can follow the same path. It would use the original's choice-r
 
 ## 6. Open decisions for Max
 
-1. **Where does the screen open from?** Recommended: both the start screen (a menu item "Bosman Edition Options" in a free cell of the Setup Game grid, leaving the other for "Choose Season") and the side bar "Game Options" drop-down, after "Game Settings". Reason: players look for options in those two places, and both entry paths exist in our code.
+1. **Where does the screen open from?** Recommended: both the start screen (a menu item "Gold Edition Options" in a free cell of the Setup Game grid, leaving the other for "Choose Season") and the side bar "Game Options" drop-down, after "Game Settings". Reason: players look for options in those two places, and both entry paths exist in our code.
 2. **Box or full screen?** Recommended: a box like "Game Settings". Reason: same look as the original's options, and 16 rows fit.
 3. **Which options does it show?** Recommended: all 16. `save_folder` is shown read-only with a note "change it in settings.txt". `database` stays also on Setup Game. Reason: one place for every option. A long path needs a text entry, which the original's box has no example of.
 4. **Options that need a restart (`display`, `save_folder`, `sound` unless changed):** Recommended: write the file at once and show "Applies at the next start" next to the row. Do not restart the game for the player. Reason: a live display change would rebuild every area and change the memory layout mid-game.

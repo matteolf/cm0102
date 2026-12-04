@@ -1,6 +1,6 @@
 # Contributing
 
-Problem reports and feature ideas are welcome. Open an [issue](https://github.com/maxevans60/cm0102-bosman-edition/issues/new/choose) with the form for each.
+Problem reports and feature ideas are welcome. Open an [issue](https://github.com/matteolf/cm0102/issues/new/choose) with the form for each.
 
 For code:
 

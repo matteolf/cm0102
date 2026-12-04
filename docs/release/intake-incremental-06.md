@@ -16,7 +16,7 @@ Il test del runtime verifica anche il wrapper della pulizia, lo stack, le assegn
 
 ## Installazione
 
-Chiudere gioco e preparatore, eseguire `Gold-Update-2026-11-13-06-Incremental-Intake-1.0.0-x64-Setup.exe` selezionando la Gold Edition esistente. Include tutte le modifiche precedenti e il preparatore consolidato. Aggiorna anche l'eventuale eseguibile con il vecchio nome Bosman per evitare che un collegamento precedente avvii un programma non aggiornato; salva i programmi precedenti come `.before-update-06` e crea `Avvia Gold Edition.lnk` nella cartella del gioco.
+Chiudere gioco e preparatore, eseguire `Gold-Update-2026-11-13-06-Incremental-Intake-1.0.0-x64-Setup.exe` selezionando la Gold Edition esistente. Include tutte le modifiche precedenti e il preparatore consolidato. Aggiorna anche l'eventuale eseguibile di un’installazione precedente per evitare che un collegamento precedente avvii un programma non aggiornato; salva i programmi precedenti come `.before-update-06` e crea `Avvia Gold Edition.lnk` nella cartella del gioco.
 
 Le modifiche riguardano l'inserimento delle nuove carriere. Non aggiungono persone caricando un salvataggio e non spostano i file di partita. L'inclusione del catalogo privato nel setup resta predisposta, ma nella repo al momento di questa build non erano presenti manifest e parti esportate dell'utente.
 

@@ -1,4 +1,4 @@
-# Bosman Edition 0.1.0 release
+# CM 01/02 — Release 0.1.0 baseline
 Status: Shipped 2026-10-14 (v0.1.0 pre-release)
 
 ## Problem
@@ -25,9 +25,9 @@ A player opens the site, clicks the button for Mac or Windows, installs, double-
 Settled in the grilling interview of 2026-10-14 (Q1 to Q45).
 
 **Product**
-- Name: "CM 01/02: Bosman Edition" (renamed from "Re-Signed Edition" by Max on 2026-10-14, after the Bosman free transfers; this file keeps its old name). The description says "an unofficial port of Championship Manager 01/02". The full name of the original appears only in descriptive text.
-- Logo: the classic CM 01/02 logo with the Apple and Windows marks from Simple Icons underneath. The logo files stay out of git. They come from the clean files at build time, or sit in the release assets.
-- Repo: `maxevans60/cm0102-bosman-edition` (renamed from `cm0102-mac`, then from `cm0102-re-signed-edition`). Site: `maxevans60.github.io/cm0102-bosman-edition`.
+- Name: "CM 01/02: Gold Edition" (branding updated for this edition). The description says "an unofficial port of Championship Manager 01/02". The full name of the original appears only in descriptive text.
+- Logo: the Gold Edition artwork is checked in with the site and shared by the release packages.
+- Repo: `matteolf/cm0102`. Site: `matteolf.github.io/cm0102`.
 
 **Clean files**
 - Free release: `CM0102.iso`, 303,628,288 bytes, SHA-256 `853134bbfc9e774424e62f9694ad7fe9dd7361c8bab93033f82fc906b31a5c53`. It holds version 3.9.60. The data sits in InstallShield cabinets.
@@ -58,7 +58,7 @@ Settled in the grilling interview of 2026-10-14 (Q1 to Q45).
 
 **Site**
 - Content and order follow the OpenSGolf page (`crspytopgn.github.io/opensgolf`). The look follows the `design-taste-frontend` skill.
-- Top picture: the classic logo, cut from the 2001 manual cover, on a red hexagon net, with "Bosman Edition" in the style of "SEASON 01/02" (Max, 2026-10-14). Below it three sections in the style of the game's own screens: what's in the release (with the two downloads and one 4:3 screenshot), how to install, and questions. No donation link. No visit counter.
+- Top picture: the Gold Edition wordmark on a dark background with a gold football pitch. Below it three sections in the style of the game's own screens: what's in the release (with the platform downloads), how to install, and questions. No donation link. No visit counter.
 - Footer: "An unofficial fan project. Not affiliated with or endorsed by Sports Interactive, SEGA, Eidos or Square Enix. The download includes the game files from the 2008 free release."
 - The site lives in `site/` and publishes with a GitHub Pages workflow. Downloads live in GitHub Releases only.
 
@@ -131,7 +131,7 @@ Merge danger: two-way door. Blast radius: the Mac build, which the smoke run gua
 - [x] The installer installs and the game starts under CrossOver
 - [x] Saves go to `%APPDATA%\cm0102`
 - Build: download the SDL2 2.x mingw development release (`SDL2-devel-2.x-mingw.tar.gz`) from github.com/libsdl-org/SDL, then `cmake -B build-win -DCMAKE_TOOLCHAIN_FILE=packaging/windows/mingw-w64-x86_64.cmake -DSDL2_DIR=<SDL2>/x86_64-w64-mingw32/lib/cmake/SDL2 -DCM0102_EXE=<exe> -DCM0102_GAME_DIR=<clean files>` and `cmake --build build-win -j --target windows_installer`.
-- The runtime reaches the system through `src/recomp_rt/host.h`: `host/posix.c` on the Mac, `host/win32.c` on Windows. The installer puts the program in `C:\Program Files\CM 01-02 Bosman Edition` and the clean files in its folder `game`, which the program finds beside itself. The uninstaller always keeps the saves and says where they are.
+- The runtime reaches the system through `src/recomp_rt/host.h`: `host/posix.c` on the Mac, `host/win32.c` on Windows. The installer puts the program in `C:\Program Files\CM 01-02 Gold Edition` and the clean files in its folder `game`, which the program finds beside itself. The uninstaller always keeps the saves and says where they are.
 
 ### 7. Release 0.1.0
 Blocked by: 2, 4, 5, 6

@@ -5,9 +5,9 @@ an Actions artifact named `experimental-roster-setup`. It never publishes a
 release. A successful build is required before an installer is available.
 
 This is an **update for an existing complete Gold Edition installation**.
-Select its installation folder. The setup checks for the Bosman executable,
+Select its installation folder. The setup checks for the game executable,
 `game/cm0102.exe` and `game/Data/club.dat`, backs up the previous executable with
-the suffix `.before-roster-update`, and replaces the Bosman executable. It does
+the suffix `.before-roster-update`, and replaces the game executable. It does
 not bundle or replace the game data, season databases, settings or saved games.
 It cannot install into the original Windows CM 01/02 folder by itself.
 
@@ -31,5 +31,5 @@ more than 32767 displayed rows fail explicitly instead of corrupting memory.
 This is not a promise of unlimited storage or identical AI behaviour.
 
 Keep separate copies of saves used for experiments. Loading an extended-roster
-save in an older Bosman build has not been validated. To restore the previous
+save in an older game build has not been validated. To restore the previous
 program, close the game and replace the installed executable with its backup.

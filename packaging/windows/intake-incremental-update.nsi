@@ -71,7 +71,7 @@ Section "Aggiornamento Gold Edition (Windows x64)"
     ClearErrors
     CopyFiles /SILENT "$INSTDIR\${LEGACY_PROGRAM}" "$INSTDIR\${LEGACY_PROGRAM}.before-update-06"
     ${If} ${Errors}
-      MessageBox MB_OK|MB_ICONSTOP "Chiudi anche la vecchia versione Bosman. Backup non riuscito."
+      MessageBox MB_OK|MB_ICONSTOP "Backup non riuscito. Chiudi tutte le istanze del gioco e riprova."
       Abort
     ${EndIf}
   ${EndIf}

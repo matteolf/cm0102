@@ -8,7 +8,7 @@ Each playing club has First team, Reserves, Under 20, Under 18, Under 16 and Und
 
 Age limits are strict: <20, <18, <16 and <14. An explicitly assigned player who ages out is displayed in the next eligible older category, eventually Reserves. First team and Reserves have no age cap. Existing players retain their original first/reserve membership until assigned. Parent and borrowing clubs retain separate assignments.
 
-Explicit assignments filter the original squad query and Bosman's picker, including clubs with 50 or fewer players. Under contexts exclude unassigned players as well as players assigned to other categories. Availability, status and position filters still run.
+Explicit assignments filter the original squad query and Gold Edition's picker, including clubs with 50 or fewer players. Under contexts exclude unassigned players as well as players assigned to other categories. Availability, status and position filters still run.
 
 ## Original squad commands
 
@@ -18,7 +18,7 @@ This is a bridge to that original command, not a claim that every contract, rele
 
 ## Independent youth tactics
 
-The youth Tactics subview provides twenty selection slots, preset formations, Bosman's Auto pick, captain, five pairs of set-piece takers, two playmakers, eleven shootout places, Clear and Undo. Names use the original player font and profile widgets. First/reserve tactics continue through the original screen. Full pitch editing, team/player instructions and tactic file commands are not connected to the new youth editor yet.
+The youth Tactics subview provides twenty selection slots, preset formations, Gold Edition's Auto pick, captain, five pairs of set-piece takers, two playmakers, eleven shootout places, Clear and Undo. Names use the original player font and profile widgets. First/reserve tactics continue through the original screen. Full pitch editing, team/player instructions and tactic file commands are not connected to the new youth editor yet.
 
 Each youth category owns a separate 145-byte selection/role record and an optional 6,371-byte tactic block. Native wrappers route the original selection APIs (`0x8968f0`–`0x8984d0`) to those records under an explicit youth context or native youth category. Normal original bank 0/1 calls delegate to the original implementation. `0x5fbd00` redirects a human manager's current tactic only while that manager's club has an active youth context. Two guest working blocks keep home and away tactics separate. Their contents are copied back when the context ends.
 

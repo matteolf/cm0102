@@ -4,7 +4,7 @@ area below where the app and the Applications folder sit, with an arrow between 
 Usage:
     python tools/mac/dmg_background.py <out.tiff> [--logo <logo.png>] [--edition "Gold Edition"]
 
-The logo is the Gold Edition logo (the site's logo.png, made by tools/logo/make_bosman_logo.py), which
+The logo is the Gold Edition logo (site/assets/gold-edition.png), which
 already has GOLD EDITION in its art. It is not in git, so the release passes it in. With it the band shows
 the logo alone. Without it the band shows only the edition name. Writes one TIFF with a
 1x and a 2x picture (tiffutil), so the window is sharp on Retina screens. Needs Pillow.

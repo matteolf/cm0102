@@ -3,7 +3,7 @@
 #
 # Usage:
 #   tools/release/make_release.sh --game <clean files> --data-3960 <folder> --data-3965 <folder>
-#       --sdl2-mac <folder> --sdl2-mingw <folder> --site-assets <folder> --season-dbs <folder> --own-dbs <folder>
+#       --sdl2-mac <folder> --sdl2-mingw <folder> --season-dbs <folder> --own-dbs <folder>
 #       --run-set <folder> [--publish]
 #
 #   --game         the clean files (tools/clean_files/make_clean_files.py). The script checks them
@@ -23,9 +23,6 @@
 #                  folder. make_season_zips.py reads it as a second source.
 #   --sdl2-mac     the folder with mac-arm64 and mac-x86_64 SDL2 builds (tools/mac/build_sdl2.sh)
 #   --sdl2-mingw   the SDL2 mingw development release (SDL2-2.x.y)
-#   --site-assets  the site's pictures (logo, screenshots). They go into site-assets.zip on the release,
-#                  where the Pages workflow fetches them, so git never holds them. logo.png also gives
-#                  the intro logo, Data/bosman_logo.rgn of each download (tools/release/make_intro_logo.py).
 #   --run-set      the --out folder of a run of the whole future run set (tests/seasons/future/run_set.py, 0.6.2 slice
 #                  15). Before any build the script runs its release check (run_set.py --verify) and stops when a
 #                  game of the set did not pass, when the checker of this checkout finds a fault on a save the run
@@ -40,8 +37,9 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-GH_REPO="maxevans60/cm0102-bosman-edition"
-GAME=""; DATA_3960=""; DATA_3965=""; SDL_MAC=""; SDL_MINGW=""; SITE=""; SEASON_DBS=""; OWN_DBS=""; RUN_SET=""; STAGE_ONLY=0
+GH_REPO="matteolf/cm0102"
+SITE="$REPO/site/assets"
+GAME=""; DATA_3960=""; DATA_3965=""; SDL_MAC=""; SDL_MINGW=""; SEASON_DBS=""; OWN_DBS=""; RUN_SET=""; STAGE_ONLY=0
 PUBLISH=0
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -50,7 +48,6 @@ while [ $# -gt 0 ]; do
         --data-3965) DATA_3965="$2"; shift 2 ;;
         --sdl2-mac) SDL_MAC="$2"; shift 2 ;;
         --sdl2-mingw) SDL_MINGW="$2"; shift 2 ;;
-        --site-assets) SITE="$2"; shift 2 ;;
         --season-dbs) SEASON_DBS="$2"; shift 2 ;;
         --own-dbs) OWN_DBS="$2"; shift 2 ;;
         --run-set) RUN_SET="$2"; shift 2 ;;
@@ -59,8 +56,8 @@ while [ $# -gt 0 ]; do
         *) echo "make_release.sh: unknown option $1" >&2; exit 2 ;;
     esac
 done
-NEEDED="GAME DATA_3960 DATA_3965 SDL_MAC SDL_MINGW SITE SEASON_DBS OWN_DBS RUN_SET"
-[ "$STAGE_ONLY" = 1 ] && NEEDED="GAME DATA_3960 DATA_3965 SITE SEASON_DBS OWN_DBS"
+NEEDED="GAME DATA_3960 DATA_3965 SDL_MAC SDL_MINGW SEASON_DBS OWN_DBS RUN_SET"
+[ "$STAGE_ONLY" = 1 ] && NEEDED="GAME DATA_3960 DATA_3965 SEASON_DBS OWN_DBS"
 for v in $NEEDED; do
     [ -n "${!v}" ] || { echo "make_release.sh: give --$(echo $v | tr 'A-Z_' 'a-z-' | sed 's/sdl-/sdl2-/')." >&2; exit 2; }
 done
@@ -94,9 +91,8 @@ mkdir -p "$STAGE"
 rsync -a --delete --exclude .DS_Store --exclude /Data-3.9.60 --exclude /Data-3.9.65 "$GAME/" "$STAGE/"
 rsync -a --delete --exclude .DS_Store "$DATA_3960/" "$STAGE/Data-3.9.60/"
 rsync -a --delete --exclude .DS_Store "$DATA_3965/" "$STAGE/Data-3.9.65/"
-# The intro logo (Q208): made from the site logo, in the downloads only. The game shows it in place of
-# Data/logo.rgn (src/recomp_rt/win/files.c).
-python3 -I "$REPO/tools/release/make_intro_logo.py" "$SITE/logo.png" "$STAGE/Data/bosman_logo.rgn"
+# Ship the same intro that the Windows branding macro installs.
+cp "$REPO/packaging/assets/gold-intro.rgn" "$STAGE/Data/bosman_logo.rgn"
 # The season databases (0.6.0 slice 14): one zip each, checked against the signatures table. The first rsync
 # above removed any Seasons folder of an earlier run, and the tool stops when its output folder is not empty.
 python3 -I "$REPO/tools/release/make_season_zips.py" --season-dbs "$SEASON_DBS" --season-dbs "$OWN_DBS" --out "$STAGE/Seasons"
@@ -133,7 +129,7 @@ fi
 
 echo "== Mac"
 "$REPO/tools/mac/make_app.sh" --game "$GAME" --sdl2-arm64 "$SDL_MAC/mac-arm64" --sdl2-x86_64 "$SDL_MAC/mac-x86_64" \
-    --out "$REPO/build/mac" --dmg-logo "$SITE/logo.png"
+    --out "$REPO/build/mac" --dmg-logo "$SITE/gold-edition.png"
 DMG="$REPO/build/mac/CM-01-02-Gold-Edition-$VERSION-mac.dmg"
 python3 -I "$REPO/tools/mac/check_package.py" "$DMG" ${CHECK_ARGS[@]+"${CHECK_ARGS[@]}"}
 cp "$DMG" "$OUT/"

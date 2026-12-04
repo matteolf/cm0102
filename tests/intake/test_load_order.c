@@ -77,7 +77,7 @@ void historical_intake_loaded(void)
 }
 
 /* The enabled season-code branch sees an original-format save without a
- * Bosman season part. No archive I/O is needed for this load-order regression. */
+ * season save section. No archive I/O is needed for this load-order regression. */
 int win_existing_file(const char *path, char *out, size_t room)
 { (void)path; (void)out; (void)room; return 0; }
 int host_open(const char *p, int flags, int mode)

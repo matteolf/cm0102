@@ -2,7 +2,7 @@
 """Read every season ZIP without changing it; build a deduplicated intake catalogue.
 
 This tool plans imports. It does not edit a live game or acknowledge an import.
-Dates/shifts come from Bosman's authoritative generated metadata, not ZIP labels.
+Dates/shifts come from the generated season metadata, not ZIP labels.
 """
 from __future__ import annotations
 import argparse

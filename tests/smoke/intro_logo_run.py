@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Intro logo test (Q205 to Q208): the intro shows the Bosman logo, and a data folder supplies no picture.
+"""Intro logo test (Q205 to Q208): the intro shows the Gold Edition logo, and a data folder supplies no picture.
 
 Usage:
     python3 tests/smoke/intro_logo_run.py <cm0102_recomp> <game folder> <Update Team folder>

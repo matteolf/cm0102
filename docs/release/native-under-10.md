@@ -33,7 +33,7 @@ Questo aggiornamento uniforma la cornice, i controlli e la navigazione. Non intr
 
 ## Installazione e verifica
 
-Chiudere gioco e preparatore e installare `Gold-Update-2026-11-13-10-Native-Under-1.0.0-x64-Setup.exe` nella Gold Edition esistente. Include tutte le correzioni 09, aggiorna anche l'eventuale vecchio programma Bosman e conserva copie .before-update-10. Nessun ricalcolo degli ZIP o sostituzione del pacchetto giocatori.
+Chiudere gioco e preparatore e installare `Gold-Update-2026-11-13-10-Native-Under-1.0.0-x64-Setup.exe` nella Gold Edition esistente. Include tutte le correzioni 09, aggiorna anche l'eventuale programma di un’installazione precedente e conserva copie .before-update-10. Nessun ricalcolo degli ZIP o sostituzione del pacchetto giocatori.
 
 Test ASan/UBSan: le quattro categorie, nove schede native, navigazione annidata, ritorno dal dettaglio partita, link della stessa categoria, stampa, calendari completi fino a 240 partite, colori/stili dei widget, filtri casa/trasferta, selezioni e schermate senior isolate, opzioni e gestione dell'unwind. Suite campionati con persistenza e gruppi fino a 32.000 club invariata. Build Windows x64 MinGW e setup NSIS, verifica PE/versione/icona/dipendenze.
 
