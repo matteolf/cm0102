@@ -1,6 +1,6 @@
-# Archivio degli installer precedenti
+# Installer archive
 
-Queste versioni sono conservate nelle revisioni in cui sono state pubblicate. Per installare Gold oggi è disponibile il pacchetto completo 2.6. [Scarica Gold 2.6 offline](https://github.com/matteolf/cm0102/archive/refs/tags/v2.6.0-offline.zip)
+Install or update with the [complete Gold Edition 3.1 package](https://github.com/matteolf/cm0102/archive/refs/tags/v3.1.0-offline.zip). Earlier releases remain available from their original revisions.
 
 - [Gold-Career-Data-2.5.2-r4-x64-Setup.exe](https://github.com/matteolf/cm0102/blob/0b2928f9ee4e65e5b7f58b3684acdadf968a5084/downloads/Gold-Career-Data-2.5.2-r4-x64-Setup.exe)
 - [Gold-Update-2.5.2-Recorded-Career-End-x64-Setup.exe](https://github.com/matteolf/cm0102/blob/c3aa4ba94b48c30925471822e1e103cdafb715fb/downloads/Gold-Update-2.5.2-Recorded-Career-End-x64-Setup.exe)
