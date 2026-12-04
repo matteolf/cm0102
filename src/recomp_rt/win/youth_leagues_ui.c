@@ -89,7 +89,8 @@ static int build(uint32_t club,unsigned team,unsigned mode,int top,int whole,uns
  last_club=club;last_team=team;last_mode=mode;
  if(!scratch)scratch=rt_alloc_zero(272);
  if(team<CLUB_U20){cell(area(top+57,1,NULL),0,"Use the original fixtures and table screens for First team and Reserves.",0,0,2);return 1;}
- if(!youth_category_enabled(team) || !youth_club_playable(club)){cell(area(top+57,1,NULL),0,ui_text("Youth competition unavailable for this club or category.","Campionato non disponibile per questa squadra o categoria."),0,0,2);return 1;}
+ if(!youth_category_enabled_for(club,team) || !youth_club_playable(club)){cell(area(top+57,1,NULL),0,ui_text("Youth competition unavailable for this club or category.","Campionato non disponibile per questa squadra o categoria."),0,0,2);return 1;}
+ if(team>=CLUB_ACADEMY_U13){cell(area(top+57,1,NULL),0,ui_text("Grassroots: squad and training. Small-sided matches are not simulated.","Attivita di base: rosa e allenamento. Partite a ranghi ridotti non simulate."),0,0,2);return 1;}
  if(!youth_leagues_sync()){cell(area(top+57,1,NULL),0,ui_text("Youth competition unavailable for this club.","Campionato Under non disponibile per questa squadra."),0,0,2);return 1;}
  if(last_season!=youth_leagues_season())message=NULL;
  last_season=youth_leagues_season();
@@ -188,7 +189,7 @@ int youth_leagues_competition_build(uint32_t club,unsigned team,unsigned mode,in
 int youth_leagues_ui_input(uint32_t club,unsigned team,uint32_t id,uint32_t value,int managed)
 {
  if(id!=PLAY_ID)return 0;
- if(!managed || !options_bool(OPT_YOUTH_LEAGUES) || !youth_category_enabled(team) || !youth_club_playable(club) || club!=last_club || team!=last_team || (last_mode!=2 && last_mode!=5) || last_season!=youth_leagues_season() || value>=30*8)return 1;
+ if(!managed || !options_bool(OPT_YOUTH_LEAGUES) || !youth_category_enabled_for(club,team) || !youth_club_playable(club) || club!=last_club || team!=last_team || (last_mode!=2 && last_mode!=5) || last_season!=youth_leagues_season() || value>=30*8)return 1;
  uint32_t g=youth_league_find(rd32(g_mem,club));YouthFixture f;
  if(!youth_league_fixture(g,team,value/8,value%8,&f) || !opponents_playable(&f) || (f.home!=rd32(g_mem,club) && f.away!=rd32(g_mem,club)))return 1;
  int result=youth_matches_play(&f);if(rt_unwinding)return 1;

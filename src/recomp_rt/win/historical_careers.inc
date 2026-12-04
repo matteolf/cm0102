@@ -1,3 +1,5 @@
+#include "career_corrections.h"
+
 /* New-career only, before IDs become pointers and before contracts exist.
  * An incomplete or ambiguous identity/club never justifies moving a person. */
 static Map career_choices;
@@ -31,12 +33,24 @@ static uint32_t career_at(const char *key,unsigned when)
 static void historical_careers_load(int live)
 {
  historical_careers_reset();career_loaded=1;
- char path[1600];snprintf(path,sizeof path,"%s/HistoricalCareers/careers.tsv",win_game_dir);
- FILE *f=host_fopen(path,"rb");if(!f)return;
+ enum { BASE_CAREERS, TOSCANA_REVIEW };
+ static const char *files[]={
+  [BASE_CAREERS]="careers.tsv",[TOSCANA_REVIEW]="toscana-verified-careers.tsv",
+  "chiesina-careers.tsv","world-cup-2026-careers.tsv","pistoia-careers.tsv","toscana-academy-careers.tsv"
+ };
+ FILE *inputs[sizeof files/sizeof *files];
+ char path[1600];
+ unsigned open=0;
+ for(unsigned i=0;i<sizeof files/sizeof *files;i++){
+  snprintf(path,sizeof path,"%s/HistoricalCareers/%s",win_game_dir,files[i]);
+  inputs[i]=host_fopen(path,"rb");
+  open+=inputs[i]!=NULL;
+ }
+ if(!open)return;
  uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),cb=rd32(g_mem,0xae23b4u),nc=rd32(g_mem,0xae235cu),nb=rd32(g_mem,0xae23a8u),nn=rd32(g_mem,0xae2350u);
  uint32_t *chosen=calloc(sn?sn:1,sizeof *chosen),*joined=calloc(sn?sn:1,sizeof *joined);Map destinations={0};
  career_labels=calloc(nc?nc:1,sizeof *career_labels);
- if(!chosen||!joined||!career_labels||!map_init(&destinations,nc*2u)||!map_init(&career_choices,(size_t)count+sn+1024u)){free(chosen);free(joined);fclose(f);rt_fatal("cannot index career destinations");}
+ if(!chosen||!joined||!career_labels||!map_init(&destinations,nc*2u)||!map_init(&career_choices,(size_t)count+sn+1024u)){free(chosen);free(joined);rt_fatal("cannot index career destinations");}
  career_label_count=nc;
  char key[416];
  for(uint32_t i=0;i<nc;i++){
@@ -45,22 +59,29 @@ static void historical_careers_load(int live)
   if(ni>=nn||!string_at(c+4)||!string_at(nb+ni*290+4))continue;
   snprintf(career_labels[i],52,"%.51s",win_str(c+4));snprintf(career_labels[i]+52,52,"%.51s",win_str(nb+ni*290+4));
   pair_key(key,win_str(c+4),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career club");
-  char parent_key[52];gold_club_parent_key(win_str(c+4),parent_key);char parent_index[80];snprintf(parent_index,sizeof parent_index,"parent:%s",parent_key);pair_key(key,parent_index,win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career parent club");
+  club_key(key,win_str(c+4),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index canonical career club");
   if(string_at(c+56)&&*win_str(c+56)){pair_key(key,win_str(c+56),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career club alias");}
  }
  StartDate date={season_start_year(),1,1};start_date_read(season_start_year(),&date);
  unsigned when=(unsigned)(date.year*10000+date.month*100+date.day),matched=0,moved=0,deferred=0,extended=0;
  char line[1024];
+ for(unsigned i=0;i<sizeof files/sizeof *files;i++){
+ FILE *f=inputs[i];
+ if(!f)continue;
  while(fgets(line,sizeof line,f)){
   if(line[0]=='#')continue;
   char *v[8],*p=line;unsigned n=0;v[n++]=p;
   while(*p){if(*p=='\t'){*p=0;if(n<8)v[n++]=p+1;else{n=0;break;}}if(*p=='\r'||*p=='\n'){*p=0;break;}p++;}
   if(n!=8)continue;
-  unsigned from=(unsigned)strtoul(v[4],NULL,10),to=(unsigned)strtoul(v[5],NULL,10);
+  const char *fields[]={v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7]};
+  if(i==BASE_CAREERS&&inputs[TOSCANA_REVIEW]&&career_toscana_reviewed(fields))continue;
+  const char *start=career_camarda_legacy_row(fields)?CAMARDA_ACADEMY_START:v[4];
+  unsigned from=(unsigned)strtoul(start,NULL,10),to=(unsigned)strtoul(v[5],NULL,10);
   pair_key(key,v[6],v[7]);uint32_t club=map_get(&destinations,key);
   char parent[52];if(gold_club_alias_base(v[6],parent)){
-   char normalized[52],parent_index[80];gold_club_parent_key(parent,normalized);snprintf(parent_index,sizeof parent_index,"parent:%s",normalized);
-   pair_key(key,parent_index,v[7]);uint32_t owner=map_get(&destinations,key);if(owner&&owner!=UINT32_MAX)club=owner;
+   club_key(key,parent,v[7]);uint32_t owner=map_get(&destinations,key);if(owner&&owner!=UINT32_MAX)club=owner;
+  }else if(!club){
+   club_key(key,v[6],v[7]);club=map_get(&destinations,key);
   }
   if(!club)club=UINT32_MAX;
   alias_key(key,v[0],(unsigned)strtoul(v[1],NULL,10),(unsigned)strtoul(v[2],NULL,10),v[3]);
@@ -74,6 +95,7 @@ static void historical_careers_load(int live)
   matched++;
  }
  fclose(f);
+ }
  /* Detach all outgoing players first. Full-club swaps must not depend on
   * staff order. This is the raw new-game ID phase, never a saved-world move. */
  for(uint32_t i=0;!live&&i<sn;i++){
@@ -110,6 +132,5 @@ static uint32_t historical_career_club(const uint8_t *r)
  uint32_t choice=career_at(key,when);
  if(!choice&&r[136]){alias_key(key,(char *)r+136,get16(r+188),get16(r+190),(char *)r+300);choice=career_at(key,when);}
  if(!choice||choice==UINT32_MAX||choice>career_label_count)return choice==UINT32_MAX?UINT32_MAX:0;
- pair_key(key,career_labels[choice-1],career_labels[choice-1]+52);
- uint32_t club=map_get(&clubs,key);return club?club:UINT32_MAX;
+ uint32_t club=club_lookup(career_labels[choice-1],career_labels[choice-1]+52);return club?club:UINT32_MAX;
 }

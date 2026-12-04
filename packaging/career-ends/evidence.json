@@ -11120,6 +11120,16 @@
     "input": "packaging/historical-careers/biographies.json"
   },
   {
+    "name": "Francesco Camarda",
+    "birth_date": "2008-03-10",
+    "nation": "Italy",
+    "playing_end_year": 2023,
+    "sources": [
+      ""
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
     "name": "Achille Armando Brioschi",
     "birth_date": "1892-09-08",
     "nation": "Italy",
@@ -14426,6 +14436,26 @@
     "playing_end_year": 1927,
     "sources": [
       "https://historiadeboca.com.ar/jugadores/americo-miguel-tesoriere/7131/1905/2026/6/0/3/0/0.html"
+    ],
+    "input": "packaging/career-ends/additions.json"
+  },
+  {
+    "name": "Andrea Silenzi",
+    "birth_date": "1966-02-10",
+    "nation": "Italy",
+    "playing_end_year": 2001,
+    "sources": [
+      "https://www.legab.it/news/andrea-silenzi-la-storia-del-primo-italiano-in-premier-league"
+    ],
+    "input": "packaging/career-ends/additions.json"
+  },
+  {
+    "name": "Enrico Buonocore",
+    "birth_date": "1971-07-23",
+    "nation": "Italy",
+    "playing_end_year": 2012,
+    "sources": [
+      "https://www.carrierecalciatori.it/it/giocatori/4712-Enrico%20Buonocore"
     ],
     "input": "packaging/career-ends/additions.json"
   }

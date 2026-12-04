@@ -345,6 +345,11 @@ int main(void)
             CHECK(options_set(oid, "invalid") == 0);
         } else if (oid == OPT_LAST_SETUP) {
             CHECK(options_set(oid, "1:2001:setup") == 1);
+        } else if (oid == OPT_ACADEMY_JUNIORES) {
+            CHECK(options_set(oid, "regional") == 1 && options_enum(oid) == 1);
+            CHECK(options_set(oid, "regional-overage") == 1);options_load(path);
+            CHECK(options_enum(oid) == 2);
+            CHECK(options_set(oid, "under23") == 0);
         } else if (oid == OPT_YOUTH_TEAMS) {
             CHECK(options_set(oid, "2") == 1 && options_enum(oid) == 2);
             CHECK(options_set(oid, "5") == 0);

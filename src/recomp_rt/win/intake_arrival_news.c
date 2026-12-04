@@ -1,3 +1,4 @@
+#include "club_teams.h"
 /* A normal, serialized native inbox item, delivered only to the receiving
  * club's human manager. See docs/research/2026-11-20-intake-identities.md. */
 #include "win.h"
@@ -12,7 +13,7 @@ int intake_arrival_item(uint32_t item)
 {return item&&rd32(g_mem,item)==ARRIVAL_TYPE&&rd32(g_mem,item+5)==ARRIVAL_MAGIC;}
 void intake_arrival_news(uint32_t staff,uint32_t club,unsigned team,int age,int birthday)
 {
- if(!staff||!club||team>=6||age<12||rt_unwinding)return;
+ if(!staff||!club||team>=CLUB_TEAMS||age<12||rt_unwinding)return;
  uint32_t base=rd32(g_mem,0xae23bcu),n=rd32(g_mem,0xae2364u),manager=rd32(g_mem,club+0xcf),store=rd32(g_mem,0xb7431cu);
  if(n<16||!base||!manager||!store||manager<base||(manager-base)%110u||(manager-base)/110u>=n)return;
  uint32_t manager_id=rd32(g_mem,manager),id=rd32(g_mem,staff);

@@ -190,7 +190,7 @@ static void destinations(uint32_t person,uint32_t popup)
     if(rt_unwinding||button>=1200)return;
     uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};uint32_t sub=call(0x55fba0u,d,11,a);
     int age=(int16_t)rd16(g_mem,person+0x18);
-    for(unsigned t=0;t<CLUB_TEAMS&&!rt_unwinding;t++)if(youth_category_enabled(t)&&club_team_eligible(t,age)&&(t<CLUB_U20||youth_club_playable(club))){
+    for(unsigned t=0;t<CLUB_TEAMS&&!rt_unwinding;t++)if(youth_category_enabled_for(club,t)&&club_team_eligible(t,age)&&(t<CLUB_U20||youth_club_playable(club))){
         if(!labels[t])labels[t]=rt_alloc_str(t==CLUB_FIRST?"Prima squadra":t==CLUB_RESERVES?"Riserve":club_team_name(t));
         item(sub,labels[t],MOVE_ID,t);
     }

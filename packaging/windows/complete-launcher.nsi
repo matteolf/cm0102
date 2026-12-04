@@ -58,9 +58,12 @@ VIAddVersionKey "FileDescription" "Gold Edition ${DISPLAY_VERSION} - installazio
 Function .onInit
 !ifdef POST_UPDATE
  SetRegView 64
+ ; Preserve a command-line /D= destination; only fall back from the default.
+ ${If} $INSTDIR == "$PROGRAMFILES64\CM 01-02 Gold Edition"
  ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102GoldEdition" "InstallLocation"
  ${If} $0 != ""
   StrCpy $INSTDIR $0
+ ${EndIf}
  ${EndIf}
 !endif
  ${IfNot} ${RunningX64}
@@ -133,6 +136,8 @@ Section
 !endif
  ${If} ${Errors}
   SetErrorLevel 6
+  MessageBox MB_OK|MB_ICONSTOP "Impossibile avviare il setup base: correzioni non applicate." /SD IDOK
+  Quit
  ${Else}
   SetErrorLevel $0
  ${EndIf}

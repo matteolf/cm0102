@@ -996,6 +996,7 @@ void season_records_before_load(const char *dir, int start_year)
             if(!db_read(&merged,folder,log,sizeof log))rt_fatal("historical clubs: %s",log);
         }
         k+=extra_clubs_add(&merged);
+        clubs_reserve_future(&merged,start_year);
         if (season_code_on()) {
             k += ita_second_team_records(&merged, start_year);
             int added = oceania_records_add(&merged, (unsigned)start_year);

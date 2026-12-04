@@ -5,9 +5,9 @@
 static inline const char *ui_text(const char *english,const char *italian)
 {return rd32(g_mem,0x9eb2dcu)==4?italian:english;}
 static inline const char *ui_squad_name(unsigned team)
-{static const char *const en[]={"First team","Reserves","Under 20","Under 18","Under 16","Under 14"};
- static const char *const it[]={"Prima Squadra","Riserve","Under 20","Under 18","Under 16","Under 14"};
- return team<6?ui_text(en[team],it[team]):"";}
+{static const char *const en[]={"First team","Reserves","Under 20","Under 18","Under 16","Under 14","Juniores U19","Allievi U17","Allievi U16","Giovanissimi U15","Giovanissimi U14","Esordienti U13","Esordienti U12","Pulcini U11","Pulcini U10","Primi Calci U9","Primi Calci U8","Piccoli Amici U7","Piccoli Amici U6"};
+ static const char *const it[]={"Prima Squadra","Riserve","Under 20","Under 18","Under 16","Under 14","Juniores U19","Allievi U17","Allievi U16","Giovanissimi U15","Giovanissimi U14","Esordienti U13","Esordienti U12","Pulcini U11","Pulcini U10","Primi Calci U9","Primi Calci U8","Piccoli Amici U7","Piccoli Amici U6"};
+ return team<19?ui_text(en[team],it[team]):"";}
 static inline const char *ui_attribute_label(const char *label)
 {
  static const char *const en[]={"Goalkeeping","Technical","Mental","Physical","One On Ones","Consistency","Adaptability","Big Matches","Corners","Dirtiness","Fitness","Injury Prone","Loyalty","Penalties","Versatility"};

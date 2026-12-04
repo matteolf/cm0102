@@ -2,7 +2,7 @@
   "schema": 1,
   "date_rules": 4,
   "people": 391034,
-  "interval_rows": 1190631,
+  "interval_rows": 1190633,
   "ambiguous_seasons_held": 226625,
   "sources": [
     {
@@ -218,7 +218,7 @@
   ],
   "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
   "save_policy": "New careers only; existing saves keep game transfers.",
-  "sha256": "bbb00c58bed0d838cfaf6d218a4fded5c3e8b372e1d8ee4300950497f4eb93df",
+  "sha256": "a20506f9011d5a0052e6891901bc3053eca025b39d6e102010d9a233ffea9ff6",
   "biography_inputs": [
     {
       "file": "packaging/early-football/biographies.json",
@@ -230,7 +230,7 @@
     },
     {
       "file": "packaging/historical-careers/biographies.json",
-      "sha256": "ca518a5b2e9bb1b2069be1f7003c4856f24e8fef7726dc4025dbab12c0141857"
+      "sha256": "379e18d2e1af4ddf99e6205b9b3b9f235785e34086e06d2e0bcd2194680a84f6"
     }
   ],
   "baseline_sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769",
@@ -241,5 +241,25 @@
     "date": "2026-12-01",
     "rows": 4975,
     "sha256": "bdb1698866b2745c1db9dae4a4db95a740e4c8a261c797ace3ab5bdf02aaec64"
+  },
+  "academy_interval_correction": {
+    "player": "Francesco Camarda",
+    "rows": 1,
+    "from": "2015-07-01",
+    "date_precision": "Sporting-season boundary"
+  },
+  "toscana_career_review": {
+    "players": [
+      "Andrea Silenzi",
+      "Enrico Buonocore"
+    ],
+    "corrections": "packaging/toscana/verified-careers.tsv",
+    "date_precision": "Season start or first day of a documented transfer month. Multi-club periods without reliable boundaries are held.",
+    "sources": [
+      "https://www.legab.it/news/andrea-silenzi-la-storia-del-primo-italiano-in-premier-league",
+      "https://www.carrierecalciatori.it/it/giocatori/21622-Andrea%20Silenzi",
+      "https://www.carrierecalciatori.it/it/giocatori/4712-Enrico%20Buonocore",
+      "https://it.wikipedia.org/wiki/Enrico_Buonocore"
+    ]
   }
 }

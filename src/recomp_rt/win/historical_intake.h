@@ -17,6 +17,7 @@ void historical_intake_after_load(void);
 uint32_t historical_intake_reserve_count(void);
 void historical_intake_reset(void);
 void historical_intake_day(void);
+void historical_intake_clubs_changed(void);
 void historical_intake_new_game(void);
 void historical_intake_loaded(void);
 void historical_intake_reconcile_poll(uint32_t ret);

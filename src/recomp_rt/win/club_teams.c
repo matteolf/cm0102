@@ -13,9 +13,9 @@ int club_staff_team_move(uint32_t c,uint32_t s,unsigned t)
 {return s<0x7fffffffu && club_team_move(c,s|0x80000000u,t,0);}
 unsigned club_staff_team(uint32_t c,uint32_t s)
 {unsigned t;return s<0x7fffffffu && club_team_assigned(c,s|0x80000000u,&t)?t:CLUB_FIRST;}
-const char *club_team_name(unsigned t){static const char *const names[]={"First team","Reserves","Under 20","Under 18","Under 16","Under 14"};return t<CLUB_TEAMS?names[t]:"";}
-int club_team_age_limit(unsigned t){static const int limits[]={0,0,20,18,16,14};return t<CLUB_TEAMS?limits[t]:-1;}
-int club_team_eligible(unsigned t,int age){return t<CLUB_TEAMS && (t<CLUB_U20 || (age>=0 && age<club_team_age_limit(t)));}
+const char *club_team_name(unsigned t){static const char *const names[]={"First team","Reserves","Under 20","Under 18","Under 16","Under 14","Juniores U19","Allievi U17","Allievi U16","Giovanissimi U15","Giovanissimi U14","Esordienti U13","Esordienti U12","Pulcini U11","Pulcini U10","Primi Calci U9","Primi Calci U8","Piccoli Amici U7","Piccoli Amici U6"};return t<CLUB_TEAMS?names[t]:"";}
+int club_team_age_limit(unsigned t){static const int limits[]={0,0,20,18,16,14,21,17,16,15,14,13,12,11,10,9,8,7,6};return t<CLUB_TEAMS?limits[t]:-1;}
+int club_team_eligible(unsigned t,int age){return t<CLUB_TEAMS && (t<CLUB_U20 || (age>=0 && (t>=CLUB_JUNIORES?age<=club_team_age_limit(t):age<club_team_age_limit(t))));}
 void club_teams_reset(void){club_team_context_reset();free(rows);rows=NULL;count=capacity=0;}
 int club_teams_reserve(uint32_t additional)
 {
@@ -36,8 +36,10 @@ int club_team_move(uint32_t c,uint32_t s,unsigned t,int age)
 unsigned club_team_current(uint32_t c,uint32_t s,unsigned legacy,int age)
 {
  unsigned t;if(!club_team_assigned(c,s,&t))return legacy<2?legacy:CLUB_FIRST;
+ /* FIGC academy promotion is handled at sporting-season rollover. */
+ if(t>=CLUB_JUNIORES)return t;
  if(t>=CLUB_U20 && age<0)return CLUB_RESERVES;
- while(t>=CLUB_U20 && !club_team_eligible(t,age))t=t==CLUB_U20?CLUB_RESERVES:t-1;
+ while(t>=CLUB_U20 && !club_team_eligible(t,age))t=(t==CLUB_U20||t==CLUB_JUNIORES)?CLUB_RESERVES:t-1;
  return t;
 }
 uint32_t club_teams_tail_size(void){return count?24u+count*12u:0;}

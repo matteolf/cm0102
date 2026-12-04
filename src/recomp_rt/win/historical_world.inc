@@ -9,6 +9,7 @@ static int historical_world_overlay(const char *dir,int year)
  if(!valid)rt_fatal("invalid historical world marker");
  char log[300];if(!db_read(&merged,dir,log,sizeof log))rt_fatal("historical world: %s",log);
  loaded_file_clubs=count(&merged,T_CLUB);loaded_records=extra_clubs_add(&merged);
+ clubs_reserve_future(&merged,year);
  if(season_code_on())loaded_records+=ita_second_team_records(&merged,year);
  loaded_season=year;loaded_staff_rows=(uint32_t)count(&merged,T_STAFF);
  if(merged.staff_size!=STAFF_FILE_SIZE)rt_fatal("historical world requires canonical staff format");

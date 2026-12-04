@@ -227,9 +227,9 @@ static void coach_assignments_build(uint32_t club,int top)
         uint32_t button=call_this(0x8040a0u,SCREENS,11,button_args);
         uint32_t popup_args[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};
         uint32_t popup=call_this(AREA_CREATE,display(),11,popup_args);
-        for(unsigned t=0;t<CLUB_TEAMS;t++)if(youth_category_enabled(t) && (t<CLUB_U20 || youth_club_playable(club))){
+        for(unsigned t=0;t<CLUB_TEAMS;t++)if(youth_category_enabled_for(club,t) && (t<CLUB_U20 || youth_club_playable(club))){
             snprintf(win_str(label),VIEWS_TEXT_SIZE,"%s",club_team_name(t));
-            uint32_t item[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),label,0,COACH_SQUAD_ID,index*8+t,popup};
+            uint32_t item[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),label,0,COACH_SQUAD_ID,index*32+t,popup};
             call_this(WIDGET_CREATE,display(),18,item);
         }
     }
@@ -342,10 +342,10 @@ static void views_input(void)
             uint32_t id=(uint16_t)rd32(g_mem,at),data=rd32(g_mem,at+0x40);
             if(id==COACH_SQUAD_ID){
                 uint32_t club=node_slot(0),count=rt_training_coach_count(club);
-                if(!rt_unwinding && data/8<count && data%8<CLUB_TEAMS && youth_category_enabled(data%8) &&
-                   (data%8<CLUB_U20 || youth_club_playable(club))){
-                    uint32_t staff=rt_training_coach_staff(club,data/8);
-                    if(staff && !club_staff_team_move(rd32(g_mem,club),rd32(g_mem,staff),data%8))rt_fatal("cannot retain coach squad assignment");
+                if(!rt_unwinding && data/32<count && data%32<CLUB_TEAMS && youth_category_enabled_for(club,data%32) &&
+                   (data%32<CLUB_U20 || youth_club_playable(club))){
+                    uint32_t staff=rt_training_coach_staff(club,data/32);
+                    if(staff && !club_staff_team_move(rd32(g_mem,club),rd32(g_mem,staff),data%32))rt_fatal("cannot retain coach squad assignment");
                 }
                 if(!rt_unwinding)rt_ret_cdecl(REBUILD);return;
             }

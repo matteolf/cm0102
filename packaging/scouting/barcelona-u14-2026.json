@@ -1,0 +1,110 @@
+{
+  "as_of": "2026-12-02",
+  "identity_source": "https://u12-juniorsoccer-wc.com/2025/teams?id=2534",
+  "scouting_source": "https://mesgazette.com/scout-cards/generation-2013/",
+  "policy": "Editorial conversion: CA and PA = round(MG x 200/99); group skills = round(MG x 20/99). The runtime applies its normal age scaling. Missing skills/personality remain zero for native CA-based initialization. Year-only birthdays keep the sourced year and use a reproducible pseudorandom day, explicitly marked estimated, as authorized by the user. Qualitative-only prospects use CA 50 and variable PA -1, not a purported measured scout rating.",
+  "players": [
+    {
+      "first": "Guillem",
+      "last": "Balcells García",
+      "birth_date": "2013-02-01",
+      "role": "DC",
+      "scout": {
+        "overall": 52,
+        "potential": 86,
+        "technical": 54,
+        "mental": 52,
+        "physical": 57,
+        "defending": 55
+      },
+      "source": "https://mesgazette.com/scout-cards/guillem-balcells/"
+    },
+    {
+      "first": "Aran",
+      "last": "Aparicio Vázquez",
+      "birth_date": null,
+      "birth_year": 2013,
+      "role": "AMR",
+      "foot": "left",
+      "scout": {
+        "overall": 52,
+        "potential": 86,
+        "technical": 61,
+        "mental": 55,
+        "physical": 46,
+        "defending": 43
+      },
+      "source": "https://mesgazette.com/scout-cards/aran-aparicio/"
+    },
+    {
+      "first": "Pep",
+      "last": "Farrés García",
+      "birth_date": "2013-04-03",
+      "role": "AMR",
+      "scout": {
+        "overall": 50,
+        "potential": 82,
+        "technical": 55,
+        "mental": 49,
+        "physical": 52,
+        "defending": 42,
+        "individual": {
+          "Dribbling": 60,
+          "Pace": 58,
+          "Acceleration": 57,
+          "Finishing": 56
+        }
+      },
+      "source": "https://mesgazette.com/scout-cards/pep-farres/"
+    },
+    {
+      "first": "Mouhamadou Mounirou",
+      "last": "Kande",
+      "birth_date": null,
+      "birth_year": 2013,
+      "role": "SC",
+      "scout": {
+        "overall": 54,
+        "potential": 85,
+        "technical": 56,
+        "mental": 53,
+        "physical": 62,
+        "defending": 48,
+        "individual": {
+          "Pace": 65,
+          "Acceleration": 65,
+          "Finishing": 64,
+          "Strength": 62
+        }
+      },
+      "source": "https://mesgazette.com/scout-cards/mounirou-kande/"
+    },
+    {
+      "first": "Mario",
+      "last": "Franco de la Fuente",
+      "birth_date": "2013-04-02",
+      "role": "MC",
+      "scout": {
+        "overall": 52,
+        "potential": 85
+      },
+      "source": "https://mesgazette.com/scout-cards/generation-2013/"
+    },
+    {
+      "first": "Jan",
+      "last": "Moré Bladé",
+      "birth_date": "2013-03-20",
+      "role": "MC",
+      "scout": null,
+      "source": "https://cronicaglobal.elespanol.com/culemania/secciones/20260403/masia-apuesta-perla-israeli-cuarto-fichaje-temporada/1003742748286_0.html"
+    },
+    {
+      "first": "Julen",
+      "last": "Gallardo Camero",
+      "birth_date": "2013-01-30",
+      "role": "MC",
+      "scout": null,
+      "source": "https://cronicaglobal.elespanol.com/culemania/secciones/20260403/masia-apuesta-perla-israeli-cuarto-fichaje-temporada/1003742748286_0.html"
+    }
+  ]
+}

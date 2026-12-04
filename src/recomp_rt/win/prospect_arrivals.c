@@ -43,7 +43,7 @@ static void arrived(Signing s,int loan)
  int age=(int16_t)rd16(g_mem,s.person+0x18);unsigned team=CLUB_RESERVES;
  if(age>=0&&age<20&&youth_club_playable(s.club))
   for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++)
-   if(youth_category_enabled(t)&&club_team_eligible(t,age))team=t;
+   if(youth_category_enabled_for(s.club,t)&&club_team_eligible(t,age)&&academy_player_eligible(s.club,t,s.person))team=t;
  int ok=club_team_move_guest(s.club,s.person,team);
  if(!rt_unwinding)fprintf(stderr,"recomp: prospect arrival: staff=%u club=%u status=%u age=%d team=%s %s\n",
    rd32(g_mem,s.person),rd32(g_mem,s.club),status,age,club_team_name(team),ok?"assigned":"not assigned");

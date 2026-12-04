@@ -104,7 +104,7 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 
 #define TEXT_SIZE 0x200u
 
-typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW, ROW_NICK, ROW_COMMENTARY } RowKind;
+typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW, ROW_NICK, ROW_COMMENTARY, ROW_JUNIORES } RowKind;
 
 typedef struct {
     int tab;                        /* 1 Graphics, 2 Game */
@@ -124,6 +124,7 @@ static const Row rows[] = {
     {4, OPT_EXPANDED_SCOUTS, ROW_SWITCH, "Additional scouts", "Up to 124 per club"},
     {4, OPT_PRESERVE_STARTING_PLAYERS, ROW_SWITCH, "Keep database players", "New games; real intake only"},
     {4, OPT_YOUTH_TEAMS, ROW_YOUTH, "Under teams", "Playable clubs only"},
+    {4, OPT_ACADEMY_JUNIORES, ROW_JUNIORES, "Juniores societa giovanili", "FIGC 2026/27; solo giovanili\nDeroga: solo se autorizzata"},
     {4, OPT_YOUTH_LEAGUES, ROW_SWITCH, "Youth leagues", "After game creation"},
     {1, OPT_FULLSCREEN, ROW_WINDOW, "Visualizzazione", "Modifica immediata\nFinestra riducibile a icona"},
     {1, OPT_DISPLAY, ROW_DISPLAY, "Display mode", "Applies at the next start"},
@@ -295,7 +296,7 @@ static int open_save_folder(const char *dir)
 static int current_index(const Row *r)
 {
     if (r->kind == ROW_SWITCH || r->kind == ROW_WINDOW) return options_bool(r->id) ? 0 : 1;
-    if (r->kind == ROW_DISPLAY || r->kind == ROW_YOUTH || r->kind == ROW_COMMENTARY) return options_enum(r->id);
+    if (r->kind == ROW_DISPLAY || r->kind == ROW_YOUTH || r->kind == ROW_COMMENTARY || r->kind == ROW_JUNIORES) return options_enum(r->id);
     return 0;
 }
 
@@ -356,11 +357,11 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
         return;
     }
     int cur = current_index(r);
-    int count = r->kind == ROW_YOUTH ? 5 : r->kind == ROW_DISPLAY ? 3 : 2;
+    int count = r->kind == ROW_YOUTH ? 5 : (r->kind == ROW_DISPLAY || r->kind == ROW_JUNIORES) ? 3 : 2;
     static const char *const youth_words[] = {"0","1","2","3","4"};
     int a = area(CONTROL_X1, y1, ROW_X2, y2, count, NULL, 1, 0);
     for (int i = 0; i < count; i++) {
-        const char *value = r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
+        const char *value = r->kind == ROW_JUNIORES ? (i==2?"Reg. + deroga":i?"Regionali":"Provinciali") : r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
         if (i == cur) current(a, i, value);
         else choice(a, i, value, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
     }
@@ -498,6 +499,7 @@ static void apply(const Row *r, int index, int value)
     if (r->kind == ROW_DISPLAY && value < 3) word = display_word[value];
     static const char *const youth_words[] = {"0","1","2","3","4"};
     if (r->kind == ROW_YOUTH && value >= 0 && value < 5) word = youth_words[value];
+    if (r->kind == ROW_JUNIORES && value >= 0 && value < 3) word = value==2?"regional-overage":value?"regional":"provincial";
     if (!word) return;
     char old[1100];
     snprintf(old, sizeof old, "%s", options_string(r->id));

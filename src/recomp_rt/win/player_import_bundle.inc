@@ -36,6 +36,7 @@ static uint8_t *bundle_local_keys(const Catalog *local,const Catalog *baseline,u
 static const char *bundle_marker_name(const char *bundle)
 {
  const char *leaf=strrchr(bundle,'/');if(!leaf)leaf=strrchr(bundle,'\\');leaf=leaf?leaf+1:bundle;
+ if(!strcasecmp(leaf,"ScoutingImports"))return "installed-scouting-bundle";
  if(!strcasecmp(leaf,"EarlyFootballImports"))return "installed-early-football-bundle";
  if(!strcasecmp(leaf,"IndependentHistoricalImports"))return "installed-independent-historical-bundle";
  return !strcasecmp(leaf,"HistoricalImports")?"installed-historical-bundle":"installed-bundle";
@@ -58,6 +59,7 @@ int player_import_bundle_pending(void)
  char bundle[1600];
  if(bundled_folder(bundle,sizeof bundle)&&bundle_pending_at(bundle,"installed-bundle"))return 1;
  if(historical_bundled_folder(bundle,sizeof bundle)&&bundle_pending_at(bundle,"installed-historical-bundle"))return 1;
+ if(scouting_bundled_folder(bundle,sizeof bundle)&&bundle_pending_at(bundle,"installed-scouting-bundle"))return 1;
  return early_bundled_folder(bundle,sizeof bundle)&&bundle_pending_at(bundle,"installed-early-football-bundle");
 }
 
@@ -84,7 +86,7 @@ int player_import_install_bundle(const char *bundle,char *report,size_t room)
  snprintf(path,sizeof path,"%s/players-%s.bin",bundle,token);if(!generation_crc(path,0)){message(report,room,"Pacchetto giocatori installer non valido. Dati locali conservati.");goto done;}
  int exists=current(dir,old);if(exists<0||(exists==1&&!load_catalog(dir,&local))){message(report,room,"Catalogo locale non valido: nessuna sostituzione automatica.");goto done;}
  const char *marker=bundle_marker_name(bundle);
- int add_only=!strcmp(marker,"installed-early-football-bundle")||!strcmp(marker,"installed-independent-historical-bundle");
+ int add_only=!strcmp(marker,"installed-scouting-bundle")||!strcmp(marker,"installed-early-football-bundle")||!strcmp(marker,"installed-independent-historical-bundle");
  if(add_only&&local.n){
   existing=malloc((size_t)local.n*2*32);if(!existing)goto memory;
   for(uint32_t i=0;i<local.n;i++)for(int j=0;j<2;j++)if(bundle_existing_signature(local.p+i,j,existing+32u*ne))ne++;
@@ -198,6 +200,10 @@ int player_import_install_all_bundles(char *report,size_t room)
   player_import_prune_bundle(bundle,cleanup,sizeof cleanup);
  }
  if(early_bundled_folder(bundle,sizeof bundle)&&current(bundle,token)==1){
+  found=1;if(!player_import_install_bundle(bundle,report,room))return 0;
+  player_import_prune_bundle(bundle,cleanup,sizeof cleanup);
+ }
+ if(scouting_bundled_folder(bundle,sizeof bundle)&&current(bundle,token)==1){
   found=1;if(!player_import_install_bundle(bundle,report,room))return 0;
   player_import_prune_bundle(bundle,cleanup,sizeof cleanup);
  }

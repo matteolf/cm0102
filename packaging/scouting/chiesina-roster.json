@@ -1,0 +1,323 @@
+{
+  "club": "Chiesina Uzzanese",
+  "source_roster_2025_26": "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+  "match_and_birth_year_sources": [
+    "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+    "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/",
+    "https://www.luccaindiretta.it/sport/calcio/promozione/2026/11/15/dalla-promozione-alla-seconda-tutto-sulla-giornata-del-calcio-dilettanti/529610/",
+    "https://www.toscanagol.it/2026/07/16/sono-tre-i-nuovi-acquisti-per-una-neopromossa-in-prima-categoria-038265/",
+    "https://pistoiasport.com/mercato-dilettanti-pistoia-estate-2026-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/",
+    "https://pistoiasport.com/il-chiesina-festeggia-il-ritorno-in-prima-categoria-con-una-vittoria/",
+    "https://pistoiasport.com/mercato-calcio-dilettanti-pistoia-estate-2024-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/"
+  ],
+  "published_roster_2025_26": [
+    "Filippo Niccolai",
+    "Fabrizio Flammia",
+    "Giacomo Gianni",
+    "Marco Rosellini",
+    "Leonardo Antonelli",
+    "Cosimo Mazzei",
+    "Andrea Quiriconi",
+    "Mattia Tardella",
+    "Davide Tonelli",
+    "Manuel Luciano",
+    "Andrea Della Maggiora",
+    "Lorenzo Menchini",
+    "Federico Nardi",
+    "Elia Tuccori",
+    "Nicolas Verdinelli",
+    "Francesco Quiriconi",
+    "Alessio Domini",
+    "Luca Betti"
+  ],
+  "model_notes": "Year-of-birth sources only. The game uses a stable provisional birthday, defaults to Italy for gameplay nationality and generates amateur attributes. Club dates are sporting-season boundaries; the 2026/27 data only reflects affiliations observed in available sources.",
+  "players": [
+    {
+      "first": "Filippo",
+      "last": "Niccolai",
+      "birth_year": 1998,
+      "role": "GK",
+      "start_season": 2024,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://www.iltirreno.it/montecatini/sport/2023/03/09/news/l-portiere-goleador-segna-il-pari-allo-scadere-il-via-nova-si-salva-1.100257401",
+        "https://www.luccaindiretta.it/sport/calcio/promozione/2026/11/15/dalla-promozione-alla-seconda-tutto-sulla-giornata-del-calcio-dilettanti/529610/",
+        "https://pistoiasport.com/mercato-calcio-dilettanti-pistoia-estate-2024-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/"
+      ]
+    },
+    {
+      "first": "Fabrizio",
+      "last": "Flammia",
+      "birth_year": 1994,
+      "role": "DC",
+      "start_season": 2025,
+      "end_season_exclusive": 2026,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://www.valdinievolesport.it/articolo/50/1/il-chiesina-del-neo-mister-paolo-casucci-e-pronto-per-la-nuova-stagione"
+      ]
+    },
+    {
+      "first": "Giacomo Armando",
+      "last": "Gianni",
+      "birth_year": 1999,
+      "role": "DC",
+      "start_season": 2025,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/"
+      ]
+    },
+    {
+      "first": "Marco",
+      "last": "Rosellini",
+      "birth_year": 2001,
+      "role": "MC",
+      "start_season": 2025,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/"
+      ]
+    },
+    {
+      "first": "Leonardo",
+      "last": "Antonelli",
+      "birth_year": 2002,
+      "role": "ML",
+      "start_season": 2025,
+      "end_season_exclusive": 2026,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://www.toscananelpallone.com/2024/07/12/larcianese-il-gradito-ritorno-di-antonelli/"
+      ]
+    },
+    {
+      "first": "Cosimo",
+      "last": "Mazzei",
+      "birth_year": 2000,
+      "role": "MC",
+      "start_season": 2024,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/",
+        "https://pistoiasport.com/mercato-calcio-dilettanti-pistoia-estate-2024-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/"
+      ]
+    },
+    {
+      "first": "Mattia",
+      "last": "Tardella",
+      "birth_year": 1995,
+      "role": "DC",
+      "start_season": 2024,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/",
+        "https://pistoiasport.com/mercato-calcio-dilettanti-pistoia-estate-2024-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/"
+      ]
+    },
+    {
+      "first": "Lorenzo",
+      "last": "Menchini",
+      "birth_year": 1995,
+      "role": "SC",
+      "start_season": 2025,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/"
+      ]
+    },
+    {
+      "first": "Federico",
+      "last": "Nardi",
+      "birth_year": 1997,
+      "role": "MC",
+      "start_season": 2024,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/",
+        "https://pistoiasport.com/mercato-calcio-dilettanti-pistoia-estate-2024-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/"
+      ]
+    },
+    {
+      "first": "Elia",
+      "last": "Tuccori",
+      "birth_year": 1997,
+      "role": "MC",
+      "start_season": 2025,
+      "end_season_exclusive": 2026,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://pistoiasport.com/mercato-calcio-dilettanti-pistoia-estate-2025-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/"
+      ]
+    },
+    {
+      "first": "Francesco",
+      "last": "Quiriconi",
+      "birth_year": 1987,
+      "role": "SC",
+      "start_season": 2025,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://sport.quotidiano.net/locale/calcio/dilettanti-il-calciomercato-entra-nel-9c4af466",
+        "https://pistoiasport.com/prima-categoria-il-chiesina-completa-una-rimonta-pazzesca-col-corsagna/"
+      ]
+    },
+    {
+      "first": "Alessio",
+      "last": "Domini",
+      "birth_year": 2004,
+      "role": "SC",
+      "start_season": 2025,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.lanazione.it/massa-carrara/sport/prima-categoria-fivizzanese-di-potenza-b7a4dac7"
+      ]
+    },
+    {
+      "first": "Luca",
+      "last": "Betti",
+      "birth_year": 1997,
+      "role": "SC",
+      "start_season": 2025,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.chiesinauzzanesecalcio.it/prima-squadra/rosa/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/"
+      ]
+    },
+    {
+      "first": "Lorenzo",
+      "last": "Brizzi",
+      "birth_year": 2006,
+      "role": "GK",
+      "start_season": 2025,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://pistoiasport.com/finale-coppa-seconda-il-tabellino-live-di-terricciola-chiesina-uzzanese/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/"
+      ]
+    },
+    {
+      "first": "Giacomo",
+      "last": "Tardiola",
+      "birth_year": 1988,
+      "role": "MC",
+      "start_season": 2024,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.toscanagol.it/news-campionato/toscana/seconda-categoria-girone-b-000051012025/2026/?page=2",
+        "https://www.serchioindiretta.it/sport/calcio/promozione/2026/11/29/tutto-dalla-promozione-alla-seconda-categoria-in-vetta-alla-prima-ce-il-porcari/197314/",
+        "https://pistoiasport.com/mercato-calcio-dilettanti-pistoia-estate-2024-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/"
+      ]
+    },
+    {
+      "first": "Emanuele",
+      "last": "Sali",
+      "birth_year": 2003,
+      "role": "MC",
+      "start_season": 2026,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.toscanagol.it/2026/07/16/sono-tre-i-nuovi-acquisti-per-una-neopromossa-in-prima-categoria-038265/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/"
+      ]
+    },
+    {
+      "first": "Nicolò",
+      "last": "Ferrari",
+      "birth_year": 2002,
+      "role": "DC",
+      "start_season": 2026,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.toscanagol.it/2026/07/16/sono-tre-i-nuovi-acquisti-per-una-neopromossa-in-prima-categoria-038265/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/"
+      ]
+    },
+    {
+      "first": "Matteo",
+      "last": "Moncini",
+      "birth_year": 1992,
+      "role": "MC",
+      "start_season": 2026,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://www.toscanagol.it/2026/07/16/sono-tre-i-nuovi-acquisti-per-una-neopromossa-in-prima-categoria-038265/",
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/"
+      ]
+    },
+    {
+      "first": "Riccardo",
+      "last": "Compagnone",
+      "birth_year": 1993,
+      "role": "AMC",
+      "start_season": 2025,
+      "end_season_exclusive": 2026,
+      "sources": [
+        "https://www.toscanagol.it/2023/05/30/colpo-in-attacco-per-un-club-di-promozione-027850/",
+        "https://www.luccaindiretta.it/sport/calcio/seconda-categoria/2025/12/10/seconda-categoria-al-chiesina-la-ripetizione-della-partita-con-il-cascio/486851/",
+        "https://pistoiasport.com/mercato-dilettanti-pistoia-estate-2026-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/"
+      ],
+      "first_documented_date": "2025-12-10"
+    },
+    {
+      "first": "Lorenzo",
+      "last": "Spatola",
+      "birth_year": 2002,
+      "role": "MC",
+      "start_season": 2026,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://pistoiasport.com/mercato-dilettanti-pistoia-estate-2026-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/",
+        "https://pistoiasport.com/il-chiesina-festeggia-il-ritorno-in-prima-categoria-con-una-vittoria/"
+      ]
+    },
+    {
+      "first": "Andrea",
+      "last": "Guarisa",
+      "birth_year": 1991,
+      "role": "SC",
+      "start_season": 2026,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://pistoiasport.com/mercato-dilettanti-pistoia-estate-2026-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/",
+        "https://pistoiasport.com/il-chiesina-festeggia-il-ritorno-in-prima-categoria-con-una-vittoria/"
+      ]
+    },
+    {
+      "first": "Christian",
+      "last": "Forcieri",
+      "birth_year": 1992,
+      "role": "SC",
+      "start_season": 2024,
+      "end_season_exclusive": 2027,
+      "sources": [
+        "https://almanaccocalciotoscano.it/stagione-2025-2026/rose-25-26/seconda-categoria-girone-b-rose-25-26/",
+        "https://pistoiasport.com/mercato-calcio-dilettanti-pistoia-estate-2024-eccellenza-promozione-prima-categoria-seconda-categoria-terza-categoria/",
+        "https://pistoiasport.com/seconda-un-chiesina-troppo-timido-si-fa-scivolare-una-grande-opportunita/",
+        "https://pistoiasport.com/il-chiesina-festeggia-il-ritorno-in-prima-categoria-con-una-vittoria/"
+      ]
+    }
+  ]
+}
