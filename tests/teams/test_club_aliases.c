@@ -4,6 +4,9 @@
 int main(void)
 {
  const char *names[]={"Milan (R)","Milan (R2)","Milan (R3)","Milan (R12)","Milan U19","Milan U20","Milan U21","Milan U22","Milan U23","Milan Sub-23","Milan Under-16","Milan (U18)","Milan Reserves","Milan Primavera Two","Milan (R) Two","Milan (R) Three","Milan (R2) Two","Milan(R2)","Milan (R)Two","Milan (R) 17","Milan (R) III"};
+ assert(gold_club_required_subteam("BAYER 04 LEVERKUSEN U21"));
+ assert(gold_club_required_subteam("1.FC K\366ln U23"));
+ assert(!gold_club_required_subteam("Milan U21"));
  char base[52];for(unsigned i=0;i<sizeof names/sizeof *names;i++){assert(gold_club_alias_base(names[i],base));assert(!strcmp(base,"Milan"));}
  const char *real[]={"Milan","Real Madrid B","Porto B","Bayern II","U19","Paris 13 Atletico","Club R3","Milan U99","Milan Two"};
  for(unsigned i=0;i<sizeof real/sizeof *real;i++)assert(!gold_club_alias_base(real[i],base));

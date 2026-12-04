@@ -16,8 +16,6 @@ static char store[MAX_NAMES][52];
 static const char *names[MAX_NAMES];
 static int count, failures;
 
-int key_club_required(const char *name, const char *(*name_at)(uint32_t));
-
 /* The exe: a name address maps to its section in the file (the PE section table). */
 static unsigned char *exe;
 static long exe_size;
@@ -88,10 +86,6 @@ int main(int argc, char **argv)
         printf("FAIL  usage: season_load_check_test <cm0102.exe> <Data folder>\n");
         return 1;
     }
-    check(key_club_required("Bayer 04 Leverkusen U21", name_at),
-          "the Bayer reserve team sets a required native club key");
-    check(!key_club_required("Unregistered Gold Reserve Team", name_at),
-          "an artificial reserve team has no required native key");
     read_records(argv[2], "club_comp.dat");
     read_records(argv[2], "nation_comp.dat");
     int n = season_key_comps_missing(names, count, name_at);

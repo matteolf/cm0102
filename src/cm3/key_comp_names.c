@@ -6,7 +6,6 @@
 #include "key_index.h"
 
 #include <stdint.h>
-#include <strings.h>
 
 int key_comp_entry_count(void) { return g_key_club_comp_chain_length; }
 
@@ -19,16 +18,3 @@ uint32_t key_comp_entry(int i, int *slot, int *slot2)
 
 /* 1 when set_key_ids shows the box index.cpp 5809 for this key id when no record sets it. */
 int key_id_reported(int slot) { return slot >= 0 && slot < KEY_ID_COUNT && g_key_id_globals[slot].report; }
-
-
-/* Reserve teams that supply a required native club key must keep their row. */
-int key_club_required(const char *name, const char *(*name_at)(uint32_t))
-{
-    for (int i = 0; i < g_key_club_chain_length; i++) {
-        const key_id_entry_t *entry = &g_key_club_chain[i];
-        if (!key_id_reported(entry->slot) && !key_id_reported(entry->slot2)) continue;
-        const char *key = name_at(entry->name);
-        if (key && !strcasecmp(key, name)) return 1;
-    }
-    return 0;
-}
