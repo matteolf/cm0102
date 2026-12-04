@@ -403,6 +403,9 @@ if(NOT WIN32)
     target_include_directories(season_playoff_winners_test PRIVATE src/recomp_rt/win)
     add_test(NAME season_playoff_winners COMMAND season_playoff_winners_test "${CMAKE_BINARY_DIR}/seasons/rules-test.tsv")
     set_tests_properties(season_playoff_winners PROPERTIES FIXTURES_REQUIRED rules_table)
+    add_executable(season_pyramid_test tests/seasons/test_season_pyramid.c src/recomp_rt/win/season_pyramid.c)
+    target_include_directories(season_pyramid_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME season_pyramid COMMAND season_pyramid_test)
     # Domestic cups that the rules table does not hold in some seasons (0.6.0 slice 21b).
     add_executable(season_cup_breaks_test tests/seasons/test_season_cup_breaks.c
         src/recomp_rt/win/season_cup_breaks.c src/recomp_rt/win/season_rules.c src/recomp_rt/host/posix.c)
@@ -974,7 +977,20 @@ if(EXISTS "${CM0102_EXE}")
     add_custom_target(seasons_rules ALL DEPENDS "${CMAKE_BINARY_DIR}/seasons/rules.tsv"
         "${CMAKE_BINARY_DIR}/seasons/names.tsv" "${CMAKE_BINARY_DIR}/seasons/clubs.tsv"
         "${CMAKE_BINARY_DIR}/seasons/club_records.tsv")
-    target_sources(cm0102_recomp PRIVATE "${CMAKE_BINARY_DIR}/seasons/comp_classes.c")
+    set(ITALY_CATALOGUES "${CMAKE_SOURCE_DIR}/packaging/lower-leagues/italy")
+    set(ITALY_PYRAMID_PROFILE "${CMAKE_SOURCE_DIR}/src/recomp_rt/win/season_pyramid_italy.inc")
+    file(GLOB ITALY_CATALOG_FILES CONFIGURE_DEPENDS "${ITALY_CATALOGUES}/*.json")
+    add_custom_command(
+        OUTPUT "${RECOMP_OUT}/gen/italian_pyramid_roster.inc"
+        COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/seasons/make_pyramid_roster.py"
+            --catalogues "${ITALY_CATALOGUES}" --profile "${ITALY_PYRAMID_PROFILE}"
+            --out "${RECOMP_OUT}/gen/italian_pyramid_roster.inc"
+        DEPENDS "${CMAKE_SOURCE_DIR}/tools/seasons/make_pyramid_roster.py"
+            "${ITALY_PYRAMID_PROFILE}" ${ITALY_CATALOG_FILES}
+        COMMENT "Building the Italian pyramid roster"
+        VERBATIM)
+    target_sources(cm0102_recomp PRIVATE "${CMAKE_BINARY_DIR}/seasons/comp_classes.c"
+        "${RECOMP_OUT}/gen/italian_pyramid_roster.inc")
     add_dependencies(cm0102_recomp seasons_rules)
     # The season change (0.6.0 slice 16): the committed wraps of start_new_season match the class table.
     add_test(NAME season_starts COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/seasons/make_start_wraps.py"

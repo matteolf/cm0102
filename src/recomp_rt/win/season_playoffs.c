@@ -48,7 +48,7 @@
 #include "season_names.h"
 #include "season_rules.h"
 #include "season_playoffs.h"
-#include "season_divisions_ita.h"
+#include "season_pyramid.h"
 #include "season_domestic.h"
 #include "season_cup_third_place.h"
 
@@ -284,7 +284,7 @@ static int amateur_marked(uint32_t obj)
 {
     int promotion;
     return plain_league(obj) && rd32(g_mem, obj + COMP_STAGE_COUNT) &&
-           (season_ita_amateur_places(rd32(g_mem, obj + COMP_RECORD), &promotion) || promotion);
+           (season_pyramid_places(rd32(g_mem, obj + COMP_RECORD), &promotion) || promotion);
 }
 
 /* The Korean league class supplies the amateur league table. It has no
@@ -293,7 +293,7 @@ static int amateur_league_rules(uint32_t obj)
 {
     uint32_t record = rd32(g_mem, obj + COMP_RECORD);
     int promotion;
-    int feeders = season_ita_amateur_places(record, &promotion);
+    int feeders = season_pyramid_places(record, &promotion);
     if (!promotion && !feeders) return 0;
 
     uint32_t arr = rd32(g_mem, obj + COMP_STAGES);
@@ -375,7 +375,7 @@ static int build_amateur_stage(uint32_t obj, int slot, unsigned kind, const int 
 static void build_amateur_stages(uint32_t obj)
 {
     int promotion;
-    int feeders = season_ita_amateur_places(rd32(g_mem, obj + COMP_RECORD), &promotion);
+    int feeders = season_pyramid_places(rd32(g_mem, obj + COMP_RECORD), &promotion);
     int clubs = rd16(g_mem, obj + COMP_CLUBS);
     int limit = clubs - 2 * feeders - !!feeders;
     int played = 0;
@@ -383,7 +383,7 @@ static void build_amateur_stages(uint32_t obj)
         int eligible[5], count = 0;
         for (int i = 0; i < limit && count < 5; i++) {
             uint32_t club = row_club(obj, i);
-            if (readable(club) && !season_ita_amateur_reserve(club)) eligible[count++] = i;
+            if (readable(club) && !season_pyramid_reserve(club)) eligible[count++] = i;
         }
         if (count == 5) {
             int rows[] = {eligible[4], eligible[1], eligible[3], eligible[2]};
@@ -645,7 +645,7 @@ RT_WRAP(00686940, playoff_result)
 {
     if (amateur_marked(cpu.ecx) && g_mem[cpu.esp + 0xc] != 0xff) {
         int promotion;
-        season_ita_amateur_places(rd32(g_mem, cpu.ecx + COMP_RECORD), &promotion);
+        season_pyramid_places(rd32(g_mem, cpu.ecx + COMP_RECORD), &promotion);
         /* A league with only a play-out stores it in slot zero. The
          * Italian result handler expects logical kind one for relegation. */
         if (!promotion) g_mem[cpu.esp + 0xc] = 1;
@@ -779,12 +779,12 @@ static int held_net[SEASON_LEAGUE_ACTIVE_CAPACITY];       /* 1 while an entry wa
 
 /* The marked leagues of an entry with a built stage and a year before the game year. 0: none; 1: all their
  * stages are complete; 2: one is not (*file gets its file). */
-static int entry_playoffs(int e, int year, const char **file)
+static int entry_playoffs(int e, int year, const char **file, int standard)
 {
     uint32_t buf[COMPS_MAX];
     int n = season_change_entry_comps(e, buf, COMPS_MAX), seen = 0;
     for (int i = 0; i < n && !rt_unwinding; i++) {
-        if ((!marked(buf[i]) && !amateur_marked(buf[i])) ||
+        if ((!(standard && marked(buf[i])) && !amateur_marked(buf[i])) ||
             (int32_t)rd32(g_mem, buf[i] + COMP_STAGE_NOW) < 0 ||
             (int16_t)rd16(g_mem, buf[i] + COMP_YEAR) >= year)
             continue;
@@ -822,7 +822,8 @@ static int entry_unfinished(int e, int year, const char **file)
 
 int season_playoffs_hold(void)
 {
-    if (!season_game_changes()) return 0;
+    if (!season_code_on()) return 0;
+    int standard = season_game_changes();
     int today = (int16_t)rd16(g_mem, GAME_DATE), year = (int16_t)rd16(g_mem, GAME_DATE + 2), any = 0;
     for (int e = 0; e < (int)rt_league_entry_count() && !rt_unwinding; e++) {
         uint32_t at = season_league_entry_address(e);
@@ -830,10 +831,10 @@ int season_playoffs_hold(void)
         held[e] = 0;
         if (upd < 0 || upd >= LATE_DAY || today < upd || today - upd > WAIT_DAYS) continue;
         const char *file = "";
-        int p = playoffs_on() ? entry_playoffs(e, year, &file) : 0;
+        int p = entry_playoffs(e, year, &file, playoffs_on());
         /* The net only for an entry with a plain league that is not complete on its update day itself. */
         const char *f2 = "";
-        int u = today == upd || held_net[e] ? entry_unfinished(e, year, &f2) : 0;
+        int u = standard && (today == upd || held_net[e]) ? entry_unfinished(e, year, &f2) : 0;
         if (today == upd) held_net[e] = u == 2;
         int net = held_net[e];
         int state = p == 2 || (net && u == 2) ? 2 : p || (net && u) ? 1 : 0;

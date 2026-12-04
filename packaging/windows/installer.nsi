@@ -204,13 +204,6 @@ Section "Install"
   CreateShortCut "$INSTDIR\game\Repair catalogue clubs.lnk" "$INSTDIR\game\add from downloaded database.exe" "--repair-clubs"
   !insertmacro InstallGoldClubCatalog
 !endif
-!ifdef GOLD_TUSCANY_DB
-  SetShellVarContext current
-  SetOverwrite off
-  SetOutPath "$APPDATA\cm0102\Databases\Toscana 2026-27 (Gold 3.1)"
-  File "${GOLD_TUSCANY_DB}\*.dat"
-  SetOverwrite on
-!endif
   SetOutPath "$INSTDIR"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"

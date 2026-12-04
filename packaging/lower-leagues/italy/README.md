@@ -73,29 +73,26 @@ Nello stesso passaggio, `--cup packaging/lower-leagues/italy/coppa-terza-pistoia
 aggiunge al rapporto il tabellone del Trofeo Pezzimenti con gli ID delle 21
 squadre. Il controllo usa i cataloghi senior di Pistoia, Prato e Lucca e
 distingue le seconde squadre dalle rispettive prime squadre.
-Per avviare una carriera con questi gironi, inserire la cartella preparata
-in `Databases` nella cartella utente di Gold, selezionarla come database
-personalizzato e abilitare l'Italia.
-
-Le cartelle di destinazione devono essere nuove. Ogni passaggio scrive
-`lower-leagues-report.json`. Il motore usa i record di girone del
-database preparato quando l'Italia è selezionata. Crea le competizioni
-nella stessa carriera, usa un calendario generico di andata e ritorno e
-ricostruisce i gironi al caricamento della partita. I cataloghi senior
-coprono 45 gironi, inclusi i nove di Serie D, i due di Eccellenza, i tre di
-Promozione, i sei di Prima e gli undici di Seconda Toscana. I 14 gironi di
-Terza coprono tutte le dieci province. In Firenze sono inclusi i gironi
-A, B e C. In Lucca e Pisa sono inclusi A e B.
+Per giocare con la piramide è sufficiente selezionare l’Italia nella
+creazione della carriera. Il motore aggiunge i record di girone al database
+della carriera, conserva le assegnazioni ai campionati professionistici o
+personalizzati e integra le iscrizioni regionali dal catalogo 2026/27.
+Ricostruisce i gironi al caricamento di un salvataggio che li contiene.
+Ogni cartella generata dallo script di preparazione contiene anche
+`lower-leagues-report.json`, utile per controllare le corrispondenze.
+I cataloghi senior coprono 45 gironi, inclusi i nove di Serie D, i due di
+Eccellenza, i tre di Promozione, i sei di Prima e gli undici di Seconda
+Toscana. I 14 gironi di Terza coprono tutte le dieci province. In Firenze
+sono inclusi i gironi A, B e C. In Lucca e Pisa sono inclusi A e B.
 La dimensione effettiva di ogni girone dipende dalle identità risolte
 nell'importazione.
 
-The [complete Gold Edition 3.1 installer](../../../downloads/README.md)
-includes the **Toscana 2026-27 (Gold 3.1)** database. Select it as the custom
-database and enable Italy when creating a career. The 2026/27 lineups are used
-even if you select an earlier season. Enable Changing Rules for a 2001/02 start.
-Per prepararlo da riga di comando, aggiungere ai cataloghi già elencati
-quelli di Terza Categoria di Arezzo, Grosseto, Livorno, Massa Carrara,
-Pisa e Siena. [LND Toscana, comunicato regionale n. 30](https://toscana.lnd.it/wp-content/uploads/2026/11/CU-CRT-30-DEL-12-11-2026.pdf#page=41)
+Nelle partenze precedenti la composizione dilettantistica usa il
+catalogo 2026/27 e tiene conto dei club già iscritti alle divisioni del
+database. L’opzione **Changing Rules** controlla l’evoluzione delle regole
+nazionali, compresa la transizione storica alla Serie C unica.
+I database Toscana distribuiti con Gold 3.1 restano utilizzabili come
+database personalizzati.
 
 Se tutti e nove i gironi di Serie D hanno concluso
 la stagione e ciascun girone di Serie C ha tre retrocesse, sale la prima
@@ -108,6 +105,7 @@ aggregata. Gli spareggi per il primo posto in D richiedono regole dedicate.
 Ogni girone di Terza è collegato a Seconda, Prima, Promozione,
 Eccellenza e Serie D. I gironi D ed E della Serie D ricevono le
 promosse dei due gironi di Eccellenza Toscana.
+I punti di collegamento sono descritti nella [guida per regioni e nazioni](../README.md).
 
 Il modello usa gruppi di destinazione fissi. La prima squadra eleggibile
 sale direttamente e le quattro successive si contendono un secondo
@@ -125,8 +123,8 @@ Il caricamento di una nuova carriera assegna le seconde squadre ai gironi
 senior della stagione iniziale. Usa il record riserve o della seconda squadra
 se esiste e crea una scheda collegata se manca. Le edizioni successive al
 2026/27 usano l'ultima composizione documentata come base per la partenza.
-La scelta del database di prova della Serie D consente di conservare il
-record del girone B. Gold usa la Serie D aggregata quando quel record manca.
+Milan Futuro usa il record del girone B quando disponibile. Gold usa la
+Serie D aggregata quando quel record manca.
 
 - Juventus Under 23 debutta nel 2018/19 e assume il nome Juventus Next Gen
   nel 2022/23. [Juventus](https://www.juventus.com/it/news/articoli/da-under-23-a-next-gen-la-nuova-identita-della-juventus)

@@ -34,7 +34,8 @@ int season_records_prepare_subteams(const char *dir,char *report,size_t room)
  for(int i=0;i<nat;i++)if(gets32(row(&db,T_NAT_CLUB,i))!=n+i)goto done;
  for(int i=0;i<n;i++){
   uint8_t *c=row(&db,T_CLUB,i);char name[52],base[52],key[52];field(c+4,51,name);
-  if(!gold_club_alias_base(name,base))continue;gold_club_parent_key(base,key);
+  if(!gold_club_alias_base(name,base) || gold_club_required_subteam(name))continue;
+  gold_club_parent_key(base,key);
   int found=-1,matches=0;
   for(int j=0;j<n;j++){
    uint8_t *p=row(&db,T_CLUB,j);char full[52],shortname[27],candidate[52],unused[52];
@@ -60,7 +61,12 @@ int season_records_prepare_subteams(const char *dir,char *report,size_t room)
   for(int i=0;i<count(&db,t);i++){uint8_t *p=row(&db,t,i);subteam_ref(p,map,n+nat);for(int k=0xb3;k<=0xbb;k+=4)subteam_ref(p+k,map,n+nat);}touch(&db,t);
  }
  for(int i=0;i<count(&db,T_STAFF);i++){
-  uint8_t *p=row(&db,T_STAFF,i);subteam_ref(p+0x24,map,n+nat);subteam_ref(p+0x39,map,n+nat);
+  uint8_t *p=row(&db,T_STAFF,i);
+  subteam_ref(p+0x24,map,n+nat);
+  /* Players join the parent's squads. The parent's non-playing staff slots
+   * still belong to its own staff, so displaced staff become unattached. */
+  if(assigned[i] && p[95]!=2)put32(p+0x39,UINT32_MAX);
+  else subteam_ref(p+0x39,map,n+nat);
   if(db.staff_size==STAFF_FILE_SIZE)for(int k=0;k<6;k++)subteam_ref(p+0x61+k*4,map,n+nat);
  }touch(&db,T_STAFF);
  for(int i=0;i<count(&db,T_PREFS);i++)for(int k=0;k<6;k++)subteam_ref(row(&db,T_PREFS,i)+4+k*4,map,n+nat);

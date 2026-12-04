@@ -1059,6 +1059,8 @@ void season_change_new_game(void)
     int start_year = season_start_year();
     if (season_point < start_year) season_point = start_year;
     int reached_year = season_point;
+    season_comps_pyramid_new_game(reached_year);
+    if (rt_unwinding) return;
     test_rename();                              /* test only: a stand-in for a name of slice 15 */
     if (!kinds_on()) return;
     for (int k = 0; k < KIND_COUNT && !rt_unwinding; k++)

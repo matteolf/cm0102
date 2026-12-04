@@ -5,6 +5,12 @@
 #include <ctype.h>
 #include <string.h>
 #include <strings.h>
+/* These two subsidiary names supply required club keys in the 3.9.68
+ * executable. They must survive file preparation in both programs. */
+static inline int gold_club_required_subteam(const char *name)
+{
+ return !strcasecmp(name, "1.FC K\366ln U23") || !strcasecmp(name, "Bayer 04 Leverkusen U21");
+}
 static inline int gold_club_alias_base(const char *name,char out[52])
 {
  size_t n=strlen(name);if(n>51)return 0;

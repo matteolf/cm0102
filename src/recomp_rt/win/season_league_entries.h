@@ -11,6 +11,7 @@ enum {
     SEASON_LEAGUE_STORAGE_END = SEASON_LEAGUE_ORDER_BASE + 256,
     SEASON_LEAGUE_ENTRY_SIZE = 0x48u,
     SEASON_LEAGUE_ENTRY_COUNT = 35,
+    SEASON_LEAGUE_ENTRY_ITALY = 21,
     /* Match the nation import scan (staff_reserve.c), plus the eight native
      * world and continental rows. */
     SEASON_LEAGUE_ENTRY_CAPACITY = 1024 + 8,
