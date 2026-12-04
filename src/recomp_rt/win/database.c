@@ -10,7 +10,7 @@
  *   over (the option changing_rules keeps the default). They take the place of the Choose Season item and
  *   the "Changing rules" item of 0.6.0 slice 13;
  * - a grid of 2 columns and 5 rows: items 0 to 5 of the original (Start New Game to Game Settings), then
- *   ui_text("Gold Edition Options", "Opzioni Gold Edition"), ui_text("Extras", "Extra"), and ui_text("Import players", "Importa giocatori") in place of items 6 to 8;
+ *   options_screen_title(), ui_text("Extras", "Extra"), and ui_text("Import players", "Importa giocatori") in place of items 6 to 8;
  * - Extras: a screen of the runtime with the original's items 6 to 8, Hall Of Fame, Game Credits and Web
  *   Sites. A click on one goes to the original input 0x81bd70 with the same ids (7, 8, 9), so each opens as
  *   it did from Setup Game.
@@ -401,7 +401,7 @@ RT_WRAP(005ed300, menu_build)
                                                         : !strcmp(d, "3.9.65") ? "2001/02 Dec (3.9.65)"
                                                                                : "2002/03 (3.9.68)");
             fill_item(item + 9 * ITEM_SIZE, text, SEASON_ID);
-            fill_item(item + 10 * ITEM_SIZE, ui_text("Gold Edition Options", "Opzioni Gold Edition"), OPTIONS_ID);
+            fill_item(item + 10 * ITEM_SIZE, options_screen_title(), OPTIONS_ID);
             wr32(g_mem, cpu.esp + 4 + 4 * 7, 11);
             o_005ed300();
             return;
@@ -415,7 +415,7 @@ RT_WRAP(005ed300, menu_build)
             season_screen_database_text(db, dbfolders_label_room(rt_screen_w));
             snprintf(text, sizeof text, "Choose Season: %d/%02d\n%s", year, (year + 1) % 100, db);
             fill_item(item + 9 * ITEM_SIZE, text, SEASON_ID);
-            fill_item(item + 10 * ITEM_SIZE, ui_text("Gold Edition Options", "Opzioni Gold Edition"), OPTIONS_ID);
+            fill_item(item + 10 * ITEM_SIZE, options_screen_title(), OPTIONS_ID);
             fill_item(item + 11 * ITEM_SIZE,
                       season_code_on() && season_screen_rules_on() ? "Changing rules: On" : "Changing rules: Off", 0);
             wr32(g_mem, cpu.esp + 4 + 4 * 7, 12);
@@ -431,7 +431,7 @@ RT_WRAP(005ed300, menu_build)
         memcpy(g_mem+menu_items,g_mem+item,9*ITEM_SIZE);item=menu_items;
         wr32(g_mem,cpu.esp+4+4*8,item);
         fill_item(item + 9 * ITEM_SIZE,ui_text("Updates", "Aggiornamenti"),UPDATES_ID);
-        fill_item(item + 6 * ITEM_SIZE, ui_text("Gold Edition Options", "Opzioni Gold Edition"), OPTIONS_ID);
+        fill_item(item + 6 * ITEM_SIZE, options_screen_title(), OPTIONS_ID);
         fill_item(item + 7 * ITEM_SIZE, ui_text("Extras", "Extra"), EXTRAS_ID);
         fill_item(item + 8 * ITEM_SIZE, ui_text("Import players", "Importa giocatori"), IMPORT_ID);
         /* Year/date selection lives in the new-game date dialog. No season

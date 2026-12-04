@@ -55,6 +55,7 @@
 #include "win.h"
 #include "options.h"
 #include "ui_strings.h"
+#include "cp1252.h"
 #include "dbfolders.h"
 #include "../host.h"
 
@@ -212,16 +213,32 @@ static uint32_t display(void)
     return rd32(g_mem, DISPLAYS + (uint32_t)(int32_t)(int16_t)rd16(g_mem, PLAYER_SLOT) * 0x300u);
 }
 
+static unsigned options_language(void)
+{
+    unsigned language = ui_language();
+    return language >= UI_FRENCH && language <= UI_SWEDISH ? language : UI_ENGLISH;
+}
+
 static const char *option_text(const char *source)
 {
-    static const struct { const char *english, *italian; } messages[] = {
+    static const char *const messages[][UI_SWEDISH + 1] = {
 #include "options_strings.inc"
     };
-    if (ui_is_italian()) {
-        for (size_t i = 0; i < sizeof messages / sizeof *messages; i++)
-            if (!strcmp(source, messages[i].english)) return messages[i].italian;
+    unsigned language = options_language();
+    if (language != UI_ENGLISH) {
+        for (size_t i = 0; i < sizeof messages / sizeof *messages; i++) {
+            if (!strcmp(source, messages[i][UI_ENGLISH])) {
+                const char *translation = messages[i][language];
+                return translation ? translation : source;
+            }
+        }
     }
     return source;
+}
+
+const char *options_screen_title(void)
+{
+    return option_text("Gold Edition Options");
 }
 
 static uint32_t text(const char *s)
@@ -457,9 +474,10 @@ static void pick_save_folder(int index)
 {
     char dir[1100];
     const char *test = getenv("RECOMP_PICK_FOLDER");
+    char title[160];
+    cp1252_to_utf8(option_text("Choose the folder for saved games"), title, sizeof title);
     int got = test ? (snprintf(dir, sizeof dir, "%s", test), *test ? 1 : 0)
-                   : host_pick_folder(ui_text("Choose the folder for saved games", "Scegli la cartella dei salvataggi"),
-                                      dir, sizeof dir);
+                   : host_pick_folder(title, dir, sizeof dir);
     if (got <= 0) {
         fprintf(stderr, "recomp: save folder picker: %s\n", got < 0 ? "none on this computer" : "cancelled");
         return;
@@ -668,12 +686,12 @@ int options_screen_widget_before(void)
  * text block is made at the first side bar build of each game, so each run has it. */
 void options_screen_widget_after(void)
 {
-    static uint32_t labels[2];
-    unsigned italian = ui_is_italian();
-    if (!labels[italian]) labels[italian] = rt_alloc_str(option_text("Gold Edition Options"));
+    static uint32_t labels[UI_SWEDISH + 1];
+    unsigned language = options_language();
+    if (!labels[language]) labels[language] = rt_alloc_str(options_screen_title());
     uint32_t args[18];
     memcpy(args, item_args, sizeof args);
-    args[13] = labels[italian];
+    args[13] = labels[language];
     args[15] = ITEM_ID;
     uint32_t eax = cpu.eax;
     call_this(WIDGET_CREATE, item_display, 18, args);

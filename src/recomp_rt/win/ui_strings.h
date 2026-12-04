@@ -3,9 +3,27 @@
 #include "win.h"
 #include <stdbool.h>
 /* Original UI language selector (Config); database-name language is separate. */
+enum UiLanguage {
+    UI_ENGLISH = 0,
+    UI_FRENCH = 2,
+    UI_GERMAN,
+    UI_ITALIAN,
+    UI_SPANISH,
+    UI_DANISH,
+    UI_DUTCH,
+    UI_NORWEGIAN,
+    UI_PORTUGUESE,
+    UI_SWEDISH,
+};
+
+static inline uint32_t ui_language(void)
+{
+    return rd32(g_mem, 0x9eb2dcu);
+}
+
 static inline bool ui_is_italian(void)
 {
-    return rd32(g_mem, 0x9eb2dcu) == 4;
+    return ui_language() == UI_ITALIAN;
 }
 static inline const char *ui_text(const char *english,const char *italian)
 {return ui_is_italian() ? italian : english;}
