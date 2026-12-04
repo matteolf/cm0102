@@ -108,6 +108,7 @@ aggregata. Gli spareggi per il primo posto in D richiedono regole dedicate.
 Ogni girone di Terza è collegato a Seconda, Prima, Promozione,
 Eccellenza e Serie D. I gironi D ed E della Serie D ricevono le
 promosse dei due gironi di Eccellenza Toscana.
+I punti di collegamento sono descritti nella [guida per regioni e nazioni](../README.md).
 
 Il modello usa gruppi di destinazione fissi. La prima squadra eleggibile
 sale direttamente e le quattro successive si contendono un secondo

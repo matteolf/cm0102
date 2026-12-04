@@ -48,7 +48,7 @@
 #include "season_names.h"
 #include "season_rules.h"
 #include "season_playoffs.h"
-#include "season_divisions_ita.h"
+#include "season_pyramid.h"
 #include "season_domestic.h"
 #include "season_cup_third_place.h"
 
@@ -284,7 +284,7 @@ static int amateur_marked(uint32_t obj)
 {
     int promotion;
     return plain_league(obj) && rd32(g_mem, obj + COMP_STAGE_COUNT) &&
-           (season_ita_amateur_places(rd32(g_mem, obj + COMP_RECORD), &promotion) || promotion);
+           (season_pyramid_places(rd32(g_mem, obj + COMP_RECORD), &promotion) || promotion);
 }
 
 /* The Korean league class supplies the amateur league table. It has no
@@ -293,7 +293,7 @@ static int amateur_league_rules(uint32_t obj)
 {
     uint32_t record = rd32(g_mem, obj + COMP_RECORD);
     int promotion;
-    int feeders = season_ita_amateur_places(record, &promotion);
+    int feeders = season_pyramid_places(record, &promotion);
     if (!promotion && !feeders) return 0;
 
     uint32_t arr = rd32(g_mem, obj + COMP_STAGES);
@@ -375,7 +375,7 @@ static int build_amateur_stage(uint32_t obj, int slot, unsigned kind, const int 
 static void build_amateur_stages(uint32_t obj)
 {
     int promotion;
-    int feeders = season_ita_amateur_places(rd32(g_mem, obj + COMP_RECORD), &promotion);
+    int feeders = season_pyramid_places(rd32(g_mem, obj + COMP_RECORD), &promotion);
     int clubs = rd16(g_mem, obj + COMP_CLUBS);
     int limit = clubs - 2 * feeders - !!feeders;
     int played = 0;
@@ -383,7 +383,7 @@ static void build_amateur_stages(uint32_t obj)
         int eligible[5], count = 0;
         for (int i = 0; i < limit && count < 5; i++) {
             uint32_t club = row_club(obj, i);
-            if (readable(club) && !season_ita_amateur_reserve(club)) eligible[count++] = i;
+            if (readable(club) && !season_pyramid_reserve(club)) eligible[count++] = i;
         }
         if (count == 5) {
             int rows[] = {eligible[4], eligible[1], eligible[3], eligible[2]};
@@ -645,7 +645,7 @@ RT_WRAP(00686940, playoff_result)
 {
     if (amateur_marked(cpu.ecx) && g_mem[cpu.esp + 0xc] != 0xff) {
         int promotion;
-        season_ita_amateur_places(rd32(g_mem, cpu.ecx + COMP_RECORD), &promotion);
+        season_pyramid_places(rd32(g_mem, cpu.ecx + COMP_RECORD), &promotion);
         /* A league with only a play-out stores it in slot zero. The
          * Italian result handler expects logical kind one for relegation. */
         if (!promotion) g_mem[cpu.esp + 0xc] = 1;

@@ -403,6 +403,9 @@ if(NOT WIN32)
     target_include_directories(season_playoff_winners_test PRIVATE src/recomp_rt/win)
     add_test(NAME season_playoff_winners COMMAND season_playoff_winners_test "${CMAKE_BINARY_DIR}/seasons/rules-test.tsv")
     set_tests_properties(season_playoff_winners PROPERTIES FIXTURES_REQUIRED rules_table)
+    add_executable(season_pyramid_test tests/seasons/test_season_pyramid.c src/recomp_rt/win/season_pyramid.c)
+    target_include_directories(season_pyramid_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    add_test(NAME season_pyramid COMMAND season_pyramid_test)
     # Domestic cups that the rules table does not hold in some seasons (0.6.0 slice 21b).
     add_executable(season_cup_breaks_test tests/seasons/test_season_cup_breaks.c
         src/recomp_rt/win/season_cup_breaks.c src/recomp_rt/win/season_rules.c src/recomp_rt/host/posix.c)

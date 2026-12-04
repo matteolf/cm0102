@@ -13,6 +13,7 @@
 #include "season_change.h"
 #include "season_names.h"
 #include "season_comps.h"
+#include "season_pyramid.h"
 #include "season_records.h"
 #include "subteam_preparation.h"
 #include "season_oceania.h"
@@ -956,6 +957,19 @@ static int find_source(const char *name, char *folder, size_t room)
 #include "unaffiliated_clubs.inc"
 #include "subteam_preparation.inc"
 #include "oceania_records.inc"
+static void retain_competition_club(uint32_t id)
+{
+    if (id >= extra_club_keep_size) {
+        unsigned size = id + 1;
+        uint8_t *keep = realloc(extra_club_keep, size);
+        if (!keep) rt_fatal("No memory for competition club retention");
+        memset(keep + extra_club_keep_size, 0, size - extra_club_keep_size);
+        extra_club_keep = keep;
+        extra_club_keep_size = size;
+    }
+    extra_club_keep[id] = 1;
+}
+
 #include "ita_second_team_records.inc"
 #include "domestic_catalog_records.inc"
 void o_0060ba80(void);
@@ -1172,7 +1186,7 @@ void o_005267c0(void);
  * language change never reads past the .lng block. */
 static void trim_rows(void);
 
-static void retain_prepared_italian_clubs(void)
+static void retain_prepared_pyramid_clubs(void)
 {
     if (!season_comps_on() || !season_change_is_creating()) return;
     uint32_t clubs = rd32(g_mem, 0xae23b4u);
@@ -1184,14 +1198,14 @@ static void retain_prepared_italian_clubs(void)
         uint32_t nation = rd32(g_mem, club + 83);
         uint32_t division = rd32(g_mem, club + 87);
         if (nation && (g_mem[nation + 0x11cu] & 2u) && division &&
-            season_comps_is_italian_group(division))
-            retain_italian_club(i);
+            season_pyramid_group_entry(division) >= 0)
+            retain_competition_club(i);
     }
 }
 
 RT_WRAP(005267c0, trim_club_table)
 {
-    retain_prepared_italian_clubs();
+    retain_prepared_pyramid_clubs();
     extra_club_trimming=1;
     o_005267c0();
     extra_club_trimming=0;
