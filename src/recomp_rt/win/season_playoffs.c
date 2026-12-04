@@ -826,7 +826,6 @@ int season_playoffs_hold(void)
     int standard = season_game_changes();
     int today = (int16_t)rd16(g_mem, GAME_DATE), year = (int16_t)rd16(g_mem, GAME_DATE + 2), any = 0;
     for (int e = 0; e < (int)rt_league_entry_count() && !rt_unwinding; e++) {
-        if (!standard && e != SEASON_LEAGUE_ENTRY_ITALY) continue;
         uint32_t at = season_league_entry_address(e);
         int upd = (int16_t)rd16(g_mem, at + ENTRY_UPDATE_DAY);
         held[e] = 0;
