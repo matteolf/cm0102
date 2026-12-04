@@ -63,7 +63,7 @@ int season_start_year(void) { return selected_start_year; }
 int season_game_changes(void) { return 1; }
 int season_changing_rules(void) { return 1; }
 int season_code_on(void) { return 1; }
-int season_game_on(void) { return 1; }
+int season_game_on(void) { return 0; }
 int season_day_of_year(int y, int m, int d) { (void)y, (void)m; return d; }
 void season_from_day_of_year(int y, int doy, int *m, int *d) { (void)y; *m = 1, *d = doy; }
 int season_fifa_day(int y, int m, int want) { (void)y, (void)m; return want; }
