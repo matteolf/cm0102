@@ -23,7 +23,7 @@ The package includes the game, season databases, pictures, sounds, tactics and p
 
 If you’d like to support development, database research and testing, you can buy me a coffee. Donations are optional.
 
-[![Buy me a coffee](site/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/cashfarm)
+[![Buy me a coffee](site/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/cm0102gold)
 
 ## 1. Seasons, databases and starting dates
 
