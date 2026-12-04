@@ -30,6 +30,7 @@
  * (compare_widget_drawn, from views_widget_drawn), so the screen dumps hold them too. The code only reads
  * the game's data. */
 #include "win.h"
+#include "ui_strings.h"
 #include "draw.h"
 #include "views.h"
 #include "compare_layout.h"
@@ -341,13 +342,13 @@ static void chooser(int x1, int y1, int x2, int y2, uint32_t colour, const char 
     }
     int size = page_size(y2);
     if (page < 0 || page * size >= n) page = 0;
-    if (page > 0) item(popup, "Earlier players", id, PAGE_ITEM + (uint32_t)page - 1);
+    if (page > 0) item(popup, ui_text("Earlier players", "Giocatori precedenti"), id, PAGE_ITEM + (uint32_t)page - 1);
     for (int i = page * size; i < n && i < (page + 1) * size; i++) {
         char t[64];
         full_name(rd32(g_mem, club + SQUAD + 4 * list[i]), t, sizeof t);
         item(popup, t, id, list[i] + 1);
     }
-    if ((page + 1) * size < n) item(popup, "More players", id, PAGE_ITEM + (uint32_t)page + 1);
+    if ((page + 1) * size < n) item(popup, ui_text("More players", "Altri giocatori"), id, PAGE_ITEM + (uint32_t)page + 1);
 }
 
 /* The groups of the rows: start and count of each group (a heading and its attributes). */

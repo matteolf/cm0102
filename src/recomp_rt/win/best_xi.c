@@ -28,6 +28,7 @@
  * Item 0 is the player's current tactic, where the tab opens. A choice sets node slot 2 and builds the
  * screen again; the cards are then made for the chosen tactic's slots. The team does not change. */
 #include "win.h"
+#include "ui_strings.h"
 #include "views.h"
 
 #include <stdio.h>
@@ -218,10 +219,10 @@ static void formation(uint32_t buf, const Tactic *list, int n, int chosen, uint3
     int size = formation_page_size(), paged = n > size, page = paged ? (int)node_slot(FORM_PAGE) : 0;
     if (!paged) size = n;
     else if (page < 0 || page * size >= n) page = 0;
-    if (paged && page > 0) formation_item(buf, popup, "Earlier formations", PAGE_ITEM + (uint32_t)page - 1);
+    if (paged && page > 0) formation_item(buf, popup, ui_text("Earlier formations", "Moduli precedenti"), PAGE_ITEM + (uint32_t)page - 1);
     for (int i = page * size; i < n && i < (page + 1) * size; i++)
         formation_item(buf, popup, list[i].name, (uint32_t)i + 1);
-    if (paged && (page + 1) * size < n) formation_item(buf, popup, "More formations", PAGE_ITEM + (uint32_t)page + 1);
+    if (paged && (page + 1) * size < n) formation_item(buf, popup, ui_text("More formations", "Altri moduli"), PAGE_ITEM + (uint32_t)page + 1);
 }
 
 /* A length of screen pixels in classic numbers, across and down (the widget create scales them back). */
