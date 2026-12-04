@@ -86,7 +86,7 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "An unofficial fan project"
 !insertmacro MUI_UNPAGE_INSTFILES
 !define MUI_FINISHPAGE_TEXT "${PRODUCT} is removed.$\r$\n$\r$\nYour saved games and settings stay in:$\r$\n$APPDATA\cm0102$\r$\n$\r$\nThe uninstaller does not delete them. Delete that folder yourself to remove them."
 !insertmacro MUI_UNPAGE_FINISH
-!insertmacro MUI_LANGUAGE "Italian"
+!insertmacro MUI_LANGUAGE "English"
 
 Function .onInit
   ${IfNot} ${RunningX64}
@@ -142,7 +142,7 @@ Section "Install"
     ClearErrors
     CopyFiles /SILENT "$OUTDIR\careers.tsv" "$OUTDIR\careers.tsv.before-2.6"
     ${If} ${Errors}
-      MessageBox MB_OK|MB_ICONSTOP "Chiudi il gioco e riprova. Il backup delle carriere non è riuscito."
+      MessageBox MB_OK|MB_ICONSTOP "Could not back up career histories. Close the game and retry."
       Abort
     ${EndIf}
   ${EndIf}
@@ -191,7 +191,7 @@ Section "Install"
   ${If} $0 == 0
     !insertmacro CleanHistoricalPlayerAdditions
   ${Else}
-    DetailPrint "Ripetere la sincronizzazione dal preparatore prima di creare una partita."
+    DetailPrint "Run synchronization again in the player preparation tool before starting a new game."
   ${EndIf}
 !endif
 !ifdef SEASON_ZIP
