@@ -33,7 +33,7 @@ typedef struct {
 static Context contexts[16],*building;
 static uint32_t root_popup,root_button,pending,saved_hook,saved_id;
 static unsigned pending_channel;
-static uint32_t labels[CLUB_TEAMS],move_label;
+static uint32_t labels[2][CLUB_TEAMS], move_labels[2];
 static uint32_t menu_node,menu_display,number_button,role_button,market_button;
 static unsigned channel(void){return (uint16_t)rd16(g_mem,S+0x382a);}
 static uint32_t top(void){unsigned c=channel();return c<16?rd32(g_mem,S+0x7e2+c*0x300):0;}
@@ -130,45 +130,66 @@ static uint32_t submenu(uint32_t popup,uint32_t label)
 }
 static void numbers(uint32_t popup)
 {
- static uint32_t heading,remove,groups[2],labels[51];
- if(!heading){heading=rt_alloc_str("Modifica numeri");remove=rt_alloc_str("Nessun numero");
-  groups[0]=rt_alloc_str("Numeri 1 - 25");groups[1]=rt_alloc_str("Numeri 26 - 50");
-  for(unsigned n=1;n<=50;n++){char text[32];snprintf(text,sizeof text,"%u",n);labels[n]=rt_alloc_str(text);}}
- uint32_t root=submenu(popup,heading);if(rt_unwinding||root==UINT32_MAX)return;
+ static uint32_t headings[2], removals[2], groups[2][2], labels[51];
+ unsigned language=ui_is_italian();
+ if(!headings[language]){
+  headings[language]=rt_alloc_str(ui_text("Edit squad numbers", "Modifica numeri"));
+  removals[language]=rt_alloc_str(ui_text("No number", "Nessun numero"));
+  groups[language][0]=rt_alloc_str(ui_text("Numbers 1 - 25", "Numeri 1 - 25"));
+  groups[language][1]=rt_alloc_str(ui_text("Numbers 26 - 50", "Numeri 26 - 50"));
+ }
+ if(!labels[1])for(unsigned n=1;n<=50;n++){char text[32];snprintf(text,sizeof text,"%u",n);labels[n]=rt_alloc_str(text);}
+ uint32_t root=submenu(popup,headings[language]);if(rt_unwinding||root==UINT32_MAX)return;
  number_button=rd16(g_mem,area(display(),root)+0x20e);
- item(root,remove,NUMBER_ID,0);
+ item(root,removals[language],NUMBER_ID,0);
  /* Each original popup supports at most 30 entries. */
  for(unsigned g=0;g<2&&!rt_unwinding;g++){
-  uint32_t range=submenu(root,groups[g]);if(rt_unwinding||range==UINT32_MAX)return;
+  uint32_t range=submenu(root,groups[language][g]);if(rt_unwinding||range==UINT32_MAX)return;
   for(unsigned n=g*25+1;n<=g*25+25&&!rt_unwinding;n++)item(range,labels[n],NUMBER_ID,n);
  }
 }
 static void role_commands(uint32_t person,uint32_t parent)
 {
  if(!options_bool(OPT_ROLE_EDITOR))return;
- static uint32_t title,restore,whole,roles[8],lanes[5],all_sides;
- if(!title){title=rt_alloc_str("Modifica ruoli");restore=rt_alloc_str("Ripristina tutti i ruoli rimossi");whole=rt_alloc_str("Rimuovi tutto il ruolo");all_sides=rt_alloc_str("Rimuovi lato da tutti i ruoli");
-  const char *rs[]={"Portiere","Libero","Difensore","Centrocampista difensivo","Centrocampista","Centrocampista offensivo","Attaccante / Punta","Fluidificante"};
-  const char *ls[]={"Sinistra","Centro-sinistra","Centro","Centro-destra","Destra"};
-  for(unsigned i=0;i<8;i++)roles[i]=rt_alloc_str(rs[i]);for(unsigned i=0;i<5;i++)lanes[i]=rt_alloc_str(ls[i]);}
- uint32_t root=submenu(parent,title);if(root==UINT32_MAX||rt_unwinding)return;
+ static struct {
+  uint32_t title, restore, whole, roles[8], lanes[5], all_sides;
+ } labels[2];
+ unsigned language=ui_is_italian();
+ if(!labels[language].title){
+  labels[language].title=rt_alloc_str(ui_text("Edit positions", "Modifica ruoli"));
+  labels[language].restore=rt_alloc_str(ui_text("Restore removed positions", "Ripristina tutti i ruoli rimossi"));
+  labels[language].whole=rt_alloc_str(ui_text("Remove entire position", "Rimuovi tutto il ruolo"));
+  labels[language].all_sides=rt_alloc_str(ui_text("Remove side from all positions", "Rimuovi lato da tutti i ruoli"));
+  static const char *const rs[2][8]={
+   {"Goalkeeper","Sweeper","Defender","Defensive midfielder","Midfielder","Attacking midfielder","Forward / Striker","Wing-back"},
+   {"Portiere","Libero","Difensore","Centrocampista difensivo","Centrocampista","Centrocampista offensivo","Attaccante / Punta","Fluidificante"},
+  };
+  static const char *const ls[2][5]={
+   {"Left","Centre-left","Centre","Centre-right","Right"},
+   {"Sinistra","Centro-sinistra","Centro","Centro-destra","Destra"},
+  };
+  for(unsigned i=0;i<8;i++)labels[language].roles[i]=rt_alloc_str(rs[language][i]);
+  for(unsigned i=0;i<5;i++)labels[language].lanes[i]=rt_alloc_str(ls[language][i]);
+ }
+ uint32_t root=submenu(parent,labels[language].title);if(root==UINT32_MAX||rt_unwinding)return;
  role_button=rd16(g_mem,area(display(),root)+0x20e);
  uint32_t data=rd32(g_mem,person+0x61);const unsigned off[]={0xf,0x10,0x11,0x12,0x13,0x14,0x15,0x16};
  for(unsigned r=0;r<8&&!rt_unwinding;r++)if(rd8(g_mem,data+off[r])>=10){
   int available=0;for(unsigned l=0;l<5;l++)if((r||l==2)&&role_editor_allowed(person,r,l)&&(!r||rd8(g_mem,data+(l==0?0x18:l==4?0x17:0x19))>=10))available++;
-  if(!available)continue;uint32_t sub=submenu(root,roles[r]);if(sub==UINT32_MAX||rt_unwinding)return;
-  item(sub,whole,ROLE_ID,r*6+5);
-  for(unsigned l=0;l<5&&!rt_unwinding;l++)if((r||l==2)&&role_editor_allowed(person,r,l)&&(!r||rd8(g_mem,data+(l==0?0x18:l==4?0x17:0x19))>=10))item(sub,lanes[l],ROLE_ID,r*6+l);
+  if(!available)continue;uint32_t sub=submenu(root,labels[language].roles[r]);if(sub==UINT32_MAX||rt_unwinding)return;
+  item(sub,labels[language].whole,ROLE_ID,r*6+5);
+  for(unsigned l=0;l<5&&!rt_unwinding;l++)if((r||l==2)&&role_editor_allowed(person,r,l)&&(!r||rd8(g_mem,data+(l==0?0x18:l==4?0x17:0x19))>=10))item(sub,labels[language].lanes[l],ROLE_ID,r*6+l);
  }
- uint32_t sub=submenu(root,all_sides);if(sub==UINT32_MAX||rt_unwinding)return;
- for(unsigned l=0;l<5&&!rt_unwinding;l++)item(sub,lanes[l],ROLE_ID,48+l);
- if(role_editor_changed(person))item(root,restore,ROLE_ID,54);
+ uint32_t sub=submenu(root,labels[language].all_sides);if(sub==UINT32_MAX||rt_unwinding)return;
+ for(unsigned l=0;l<5&&!rt_unwinding;l++)item(sub,labels[language].lanes[l],ROLE_ID,48+l);
+ if(role_editor_changed(person))item(root,labels[language].restore,ROLE_ID,54);
 }
 static void destinations(uint32_t person,uint32_t popup)
 {
     uint32_t club=person?rd32(g_mem,person+0x39):0;if(!club||!player(person))return;
     uint32_t owner[]={club,0,1};if(!call(0x600c90u,0,3,owner)||rt_unwinding)return;
-    if(!move_label)move_label=rt_alloc_str("Squadre");
+    unsigned language=ui_is_italian();
+    if(!move_labels[language])move_labels[language]=rt_alloc_str(ui_text("Squads", "Squadre"));
     uint32_t d=display(),root=area(d,popup),button=UINT32_MAX;
     unsigned n=rd16(g_mem,root+0xb74);
     for(unsigned i=0;i<n&&i<1200;i++){
@@ -186,20 +207,28 @@ static void destinations(uint32_t person,uint32_t popup)
         wr16(g_mem,root+0x212+kept++*2,(uint16_t)id);wr32(g_mem,w+0x1c,kept-1);
     }
     if(removed){wr16(g_mem,root+0xb74,(uint16_t)kept);wr8(g_mem,root+0xbac,(uint8_t)kept);wr32(g_mem,root+0xc,rd32(g_mem,root+0xc)-removed*step);}
-    button=item(popup,move_label,0,0);
+    button=item(popup,move_labels[language],0,0);
     if(rt_unwinding||button>=1200)return;
     uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};uint32_t sub=call(0x55fba0u,d,11,a);
     int age=(int16_t)rd16(g_mem,person+0x18);
     for(unsigned t=0;t<CLUB_TEAMS&&!rt_unwinding;t++)if(youth_category_enabled_for(club,t)&&club_team_eligible(t,age)&&(t<CLUB_U20||youth_club_playable(club))){
-        if(!labels[t])labels[t]=rt_alloc_str(t==CLUB_FIRST?"Prima squadra":t==CLUB_RESERVES?"Riserve":club_team_name(t));
-        item(sub,labels[t],MOVE_ID,t);
+        if(!labels[language][t])labels[language][t]=rt_alloc_str(ui_squad_name(t));
+        item(sub,labels[language][t],MOVE_ID,t);
     }
     if(!rt_unwinding)numbers(popup);
     if(!rt_unwinding&&player_market_can_offer(person)){
-        static uint32_t heading,sale,loan;
-        if(!heading){heading=rt_alloc_str("Trasferimenti");sale=rt_alloc_str("Offri in trasferimento");loan=rt_alloc_str("Offri in prestito");}
-        uint32_t market=submenu(popup,heading);
-        if(!rt_unwinding&&market!=UINT32_MAX){market_button=rd16(g_mem,area(d,market)+0x20e);item(market,sale,MARKET_ID,PLAYER_MARKET_TRANSFER);item(market,loan,MARKET_ID,PLAYER_MARKET_LOAN);}
+        static uint32_t heading[2], sale[2], loan[2];
+        if(!heading[language]){
+            heading[language]=rt_alloc_str(ui_text("Transfers", "Trasferimenti"));
+            sale[language]=rt_alloc_str(ui_text("Offer for transfer", "Offri in trasferimento"));
+            loan[language]=rt_alloc_str(ui_text("Offer on loan", "Offri in prestito"));
+        }
+        uint32_t market=submenu(popup,heading[language]);
+        if(!rt_unwinding&&market!=UINT32_MAX){
+            market_button=rd16(g_mem,area(d,market)+0x20e);
+            item(market,sale[language],MARKET_ID,PLAYER_MARKET_TRANSFER);
+            item(market,loan[language],MARKET_ID,PLAYER_MARKET_LOAN);
+        }
     }
     if(!rt_unwinding)role_commands(person,popup);
     if(rt_unwinding)return;
@@ -319,9 +348,18 @@ RT_WRAP(00888260, player_actions_profile_input)
     if(id==MARKET_ID){
         uint32_t person=slot(0),kind=rd32(g_mem,widget(d,(unsigned)w)+0x40);
         int ok=player_market_offer(person,kind);if(rt_unwinding)return;
-        static uint32_t title,done,failed;
-        if(!title){title=rt_alloc_str("Offri ad altre squadre");done=rt_alloc_str("Invio della proposta a tutti i club avviato. Ogni squadra valutera interesse e condizioni. Eventuali richieste arriveranno tramite le normali trattative. Il trasferimento usa il prezzo richiesto gia impostato.");failed=rt_alloc_str("Operazione non disponibile. Verifica il contratto, la squadra gestita e che il giocatore non sia gia in prestito.");}
-        call(0x5e8290u,0,3,(uint32_t[]){title,ok?done:failed,0});if(rt_unwinding)return;
+        static uint32_t title[2], done[2], failed[2];
+        unsigned language=ui_is_italian();
+        if(!title[language]){
+            title[language]=rt_alloc_str(ui_text("Offer to clubs", "Offri ad altre squadre"));
+            done[language]=rt_alloc_str(ui_text(
+                "The offer is being sent to clubs. Interested clubs will respond through normal negotiations. Transfer offers use the current asking price.",
+                "Invio della proposta ai club avviato. Le squadre interessate risponderanno tramite le normali trattative. Il trasferimento usa il prezzo richiesto."));
+            failed[language]=rt_alloc_str(ui_text(
+                "The offer is unavailable. Check the contract, that you manage the player's club and that the player is not already on loan.",
+                "Operazione non disponibile. Verifica il contratto, la squadra gestita e che il giocatore non sia gi\xe0 in prestito."));
+        }
+        call(0x5e8290u,0,3,(uint32_t[]){title[language],ok?done[language]:failed[language],0});if(rt_unwinding)return;
         if(c)discard(c);rt_ret_cdecl(c?0xfffffffeu:0xfffffff5u);return;
     }
     if(id==ROLE_ID){
@@ -330,7 +368,17 @@ RT_WRAP(00888260, player_actions_profile_input)
         if(options_bool(OPT_ROLE_EDITOR)&&player(person)&&club&&call(0x600c90u,0,3,owner)&&!rt_unwinding)
             ok=code==54?role_editor_restore(person):code<53?role_editor_remove(person,code/6,code%6):0;
         if(rt_unwinding)return;
-        if(!ok){static uint32_t title,message;if(!title){title=rt_alloc_str("Modifica ruoli");message=rt_alloc_str("Modifica non applicata. Deve restare almeno una posizione valida; verifica anche di gestire la squadra del giocatore.");}uint32_t a[]={title,message,0};call(0x5e8290u,0,3,a);if(rt_unwinding)return;}
+        if(!ok){
+            static uint32_t title[2], message[2];
+            unsigned language=ui_is_italian();
+            if(!title[language]){
+                title[language]=rt_alloc_str(ui_text("Edit positions", "Modifica ruoli"));
+                message[language]=rt_alloc_str(ui_text(
+                    "The edit could not be applied. Keep at least one valid position and make sure you manage the player's club.",
+                    "Modifica non applicata. Deve restare almeno una posizione valida. Verifica di gestire la squadra del giocatore."));
+            }
+            call(0x5e8290u,0,3,(uint32_t[]){title[language],message[language],0});if(rt_unwinding)return;
+        }
         fprintf(stderr,"recomp: role edit: staff=%u command=%u %s\n",person?rd32(g_mem,person):UINT32_MAX,code,ok?"accepted":"rejected");
         if(c)discard(c);rt_ret_cdecl(c?0xfffffffeu:0xfffffff5u);return;
     }

@@ -6,6 +6,7 @@
 #include "season.h"
 #include "cp1252.h"
 #include "win.h"
+#include "ui_strings.h"
 #include "../host.h"
 #include <SDL.h>
 
@@ -20,7 +21,7 @@
 
 static uint32_t scratch;
 static char status[1400];
-static char worker_report[1400];
+static int worker_result;
 static SDL_Thread *worker;
 static SDL_atomic_t completed;
 static char prepare_dir[1400];
@@ -60,7 +61,7 @@ static void label_at(int left,int right,int width,int y1, int y2, const char *s,
         if (*s == '\n') ++s;
         while (*s == ' ') ++s;
         if (*s && y + 45 > y2)
-            snprintf(line, sizeof line, "Altri dettagli nel log del gioco.");
+            snprintf(line, sizeof line, "%s", ui_text("See the game log for details.", "Altri dettagli nel log del gioco."));
         uint32_t a[] = {(uint32_t)left, (uint32_t)y, (uint32_t)right, (uint32_t)(y + 22), 1, 0, 1, font,
                         rd16(g_mem, TEXT_LIGHT), text(line), 0};
         invoke(0x803fd0u, SCREENS, 11, a);
@@ -76,14 +77,20 @@ static void build(void)
     invoke(0x803f30u, SCREENS, 3,
            (uint32_t[]){rd16(g_mem, HEADING_RED), rd16(g_mem, TEXT_LIGHT), text("Championship Manager: Gold Edition")});
     invoke(0x75db00u, 0, 2, (uint32_t[]){4, 0});
-    invoke(0x803f80u, SCREENS, 2, (uint32_t[]){text(bundle_sync?"Aggiornamento database giocatori":"Importa giocatori"), 0});
-    label_at(120,785,90,145,215,bundle_sync?"Installazione del catalogo corretto incluso nell’aggiornamento. Non serve reimportare il CSV.":"ZIP, correzioni CSV, compattazione e pulizia sono disponibili nel preparatore esterno.",2);
+    invoke(0x803f80u, SCREENS, 2, (uint32_t[]){text(bundle_sync
+        ? ui_text("Player database update", "Aggiornamento database giocatori")
+        : ui_text("Import players", "Importa giocatori")), 0});
+    label_at(120,785,90,145,215,bundle_sync
+        ? ui_text("Installing the corrected catalog included in the update. The CSV does not need to be imported again.",
+                  "Installazione del catalogo corretto incluso nell’aggiornamento. Non serve reimportare il CSV.")
+        : ui_text("Use the external player preparer to import ZIP or CSV files, compact data and clean up records.",
+                  "ZIP, correzioni CSV, compattazione e pulizia sono disponibili nel preparatore esterno."),2);
     label_at(120,785,90,225,405,status,2);
     if (!worker && !bundle_sync) {
         uint32_t item=scratch+1600;
         memset(g_mem+item,0,ITEM_SIZE);
         wr16(g_mem,item,0xffff);
-        win_put_str(item+4,"Avvia preparatore",0xc8);
+        win_put_str(item+4,ui_text("Open player preparer", "Avvia preparatore"),0xc8);
         wr32(g_mem,item+0xcc,CHOOSE_ID);
         invoke(0x5ed300u,0,11,(uint32_t[]){120,425,445,480,2,2,3,1,item,0,0});
     }
@@ -95,19 +102,33 @@ static int import_worker(void *unused)
 {
     (void)unused;
     char program[1800];
-    int result=(size_t)snprintf(program,sizeof program,"%s/add from downloaded database.exe",win_game_dir)<sizeof program
+    worker_result=(size_t)snprintf(program,sizeof program,"%s/add from downloaded database.exe",win_game_dir)<sizeof program
         ?host_run_player_preparer(program,bundle_sync?NULL:prepare_dir):-1;
-    snprintf(worker_report,sizeof worker_report,result<0
-        ?"Impossibile avviare il preparatore esterno. Installa l'aggiornamento Windows."
-        :result==2?"Preparazione annullata."
-        :result==0?"Preparazione non completata. Consulta il riepilogo nella finestra esterna."
-        :"Preparatore chiuso. Consulta il suo riepilogo. Riavvia il gioco prima di creare una nuova carriera con i dati aggiornati.");
-    if(bundle_sync)snprintf(worker_report,sizeof worker_report,result==1
-        ?"Database giocatori aggiornato. Correzioni ed eliminazioni locali conservate. Puoi proseguire con Indietro."
-        :"Aggiornamento database non completato. Dati precedenti conservati. Consulta bundle-update.log nella cartella dati utente.");
     /* Do not reload the multi-gigabyte audit catalogue when the child exits. */
     SDL_AtomicSet(&completed,1);
     return 0;
+}
+
+static const char *report(int result)
+{
+    if (bundle_sync) {
+        if (result == 1) return ui_text(
+            "Player database updated. Local edits and deletions were preserved. Select Back to continue.",
+            "Database giocatori aggiornato. Correzioni ed eliminazioni locali conservate. Puoi proseguire con Indietro.");
+        return ui_text(
+            "Update failed. Previous data was preserved. See bundle-update.log in the user data folder.",
+            "Aggiornamento database non completato. Dati precedenti conservati. Consulta bundle-update.log nella cartella dati utente.");
+    }
+    if (result < 0) return ui_text(
+        "Could not open the player preparer. Install the Windows update.",
+        "Impossibile avviare il preparatore esterno. Installa l'aggiornamento Windows.");
+    if (result == 2) return ui_text("Preparation cancelled.", "Preparazione annullata.");
+    if (result == 0) return ui_text(
+        "Preparation did not finish. Check the report in the external window.",
+        "Preparazione non completata. Consulta il riepilogo nella finestra esterna.");
+    return ui_text(
+        "Player preparer closed. Check its report and restart the game before starting a new career with the updated data.",
+        "Preparatore chiuso. Consulta il suo riepilogo. Riavvia il gioco prima di creare una nuova carriera con i dati aggiornati.");
 }
 
 static void start_preparer(void)
@@ -115,11 +136,15 @@ static void start_preparer(void)
     const char *dir=win_data_set_dir();
     if(dir&&*dir)snprintf(prepare_dir,sizeof prepare_dir,"%s",dir);
     else snprintf(prepare_dir,sizeof prepare_dir,"%s/Data",win_game_dir);
-    snprintf(status,sizeof status,"Preparatore aperto in una finestra separata. Chiudilo dopo il riepilogo per tornare al gioco. Nessun catalogo viene letto da questa schermata.");
-    if(bundle_sync)snprintf(status,sizeof status,"Aggiornamento del database giocatori incluso nell’installer. Attendi: le correzioni locali e i salvataggi vengono conservati.");
+    const char *progress = bundle_sync
+        ? ui_text("Updating the bundled player database. Local edits and saved games will be preserved.",
+                  "Aggiornamento del database giocatori incluso nell’installer. Attendi: le correzioni locali e i salvataggi vengono conservati.")
+        : ui_text("The player preparer is open in a separate window. Close it after reviewing the report to return to the game.",
+                  "Preparatore aperto in una finestra separata. Chiudilo dopo il riepilogo per tornare al gioco.");
+    snprintf(status,sizeof status,"%s",progress);
     SDL_AtomicSet(&completed,0);
     worker=SDL_CreateThread(import_worker,"player-preparer",NULL);
-    if(!worker)snprintf(status,sizeof status,"Impossibile avviare il preparatore: %s",SDL_GetError());
+    if(!worker)snprintf(status,sizeof status,ui_text("Could not start the player preparer: %s", "Impossibile avviare il preparatore: %s"),SDL_GetError());
 }
 
 static void input(void)
@@ -127,7 +152,7 @@ static void input(void)
     if(worker){
         if(SDL_AtomicGet(&completed)){
             SDL_WaitThread(worker,NULL);worker=NULL;
-            snprintf(status,sizeof status,"%s",worker_report);
+            snprintf(status,sizeof status,"%s",report(worker_result));
             fprintf(stderr,"recomp: external player launcher: %s\n",status);
             rt_ret_cdecl(REBUILD);
         }else rt_ret_cdecl(0);

@@ -14,6 +14,7 @@
  * The mark is runtime state, not in the saved game: after a load the holiday goes on as in the original.
  * Days on holiday pass as on any holiday. The end changes nothing but the flag, as a click would. */
 #include "win.h"
+#include "ui_strings.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -136,11 +137,12 @@ int holiday_widget_before(void)
 /* After Go on Holiday: the same item below it, with the new text and id. Greyed when it is greyed. */
 void holiday_widget_after(void)
 {
-    static uint32_t text;
-    if (!text) text = rt_alloc_str("Holiday until next match");
+    static uint32_t text[2];
+    unsigned language = ui_is_italian();
+    if (!text[language]) text[language] = rt_alloc_str(ui_text("Holiday until next match", "In vacanza fino alla prossima partita"));
     uint32_t args[18];
     memcpy(args, item_args, sizeof args);
-    args[13] = text;
+    args[13] = text[language];
     if (args[15] == HOLIDAY_ID) args[15] = NEXT_MATCH_ID;
     uint32_t eax = cpu.eax;
     call_this(0x55f990u, item_display, 18, args);
@@ -150,7 +152,7 @@ void holiday_widget_after(void)
 static void message(const char *text)
 {
     Cpu saved = cpu;
-    uint32_t args[3] = {rt_alloc_str("Holiday until next match"), rt_alloc_str(text), 0};
+    uint32_t args[3] = {rt_alloc_str(ui_text("Holiday until next match", "In vacanza fino alla prossima partita")), rt_alloc_str(text), 0};
     rt_callback(MESSAGE_BOX, 3, args);
     cpu = saved;
     rt_free(args[0]);
@@ -177,7 +179,7 @@ RT_WRAP(007615d0, side_bar_input)
             uint32_t manager = current_manager();
             uint32_t club = manager ? club_of(manager) : 0;
             if (!club || next_fixture(club) < 0) {
-                message("Your club has no match in the next 60 days.");
+                message(ui_text("Your club has no match in the next 60 days.", "La tua squadra non ha partite nei prossimi 60 giorni."));
             } else {
                 pending = 1;
                 Cpu saved = cpu;

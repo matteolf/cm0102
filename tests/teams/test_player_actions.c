@@ -93,12 +93,12 @@ static void open(void)
  uint32_t draw[]={UINT32_MAX,UINT32_MAX,UINT32_MAX,UINT32_MAX};args(4,draw,0x40000000);f_0055f300();assert(cpu.esp==STACK+20);
 }
 static void input(uint32_t id,uint32_t data){wr16(g_mem,widget(5),(uint16_t)id);wr32(g_mem,widget(5)+0x40,data);uint32_t a[]={5};args(1,a,0x40000000);f_00888260();}
-static void menu_order_and_left(void)
+static void menu_order_and_left(int italian)
 {
- uint32_t root=area(1);unsigned n=rd16(g_mem,root+0xb74);assert(n<=30);unsigned first=rd16(g_mem,root+0x212);assert(!strcmp(win_str(widget(first)+0x78),"Squadre"));
- int release=-1,number=-1,status=-1,market=-1;for(unsigned i=0;i<n;i++){unsigned id=rd16(g_mem,root+0x212+i*2);assert(rd32(g_mem,widget(id)+0x1c)==i);if(rd16(g_mem,widget(id))==9)release=(int)i;if(rd16(g_mem,widget(id))==5)status=(int)i;if(!strcmp(win_str(widget(id)+0x78),"Trasferimenti"))market=(int)i;if(!strcmp(win_str(widget(id)+0x78),"Modifica numeri"))number=(int)i;}
+ uint32_t root=area(1);unsigned n=rd16(g_mem,root+0xb74);assert(n<=30);unsigned first=rd16(g_mem,root+0x212);assert(!strcmp(win_str(widget(first)+0x78),italian?"Squadre":"Squads"));
+ int release=-1,number=-1,status=-1,market=-1;for(unsigned i=0;i<n;i++){unsigned id=rd16(g_mem,root+0x212+i*2);assert(rd32(g_mem,widget(id)+0x1c)==i);if(rd16(g_mem,widget(id))==9)release=(int)i;if(rd16(g_mem,widget(id))==5)status=(int)i;if(!strcmp(win_str(widget(id)+0x78),italian?"Trasferimenti":"Transfers"))market=(int)i;if(!strcmp(win_str(widget(id)+0x78),italian?"Modifica numeri":"Edit squad numbers"))number=(int)i;}
  assert(release>=0&&number==release-1);assert(status>=0&&market==status+1);
- unsigned last=rd16(g_mem,root+0x212+(n-1)*2);if(role_enabled)assert(!strcmp(win_str(widget(last)+0x78),"Modifica ruoli"));
+ unsigned last=rd16(g_mem,root+0x212+(n-1)*2);if(role_enabled)assert(!strcmp(win_str(widget(last)+0x78),italian?"Modifica ruoli":"Edit positions"));
  unsigned child=rd16(g_mem,widget(first)+0x74);uint32_t ar=area(child);wr32(g_mem,root,700);wr32(g_mem,ar,0);wr32(g_mem,ar+8,200);wr32(g_mem,ar+4,0);wr32(g_mem,ar+12,100);wr32(g_mem,widget(first)+0xc,25);
  uint32_t a[]={0x16000,0x16004};args(2,a,0x40000000);cpu.ecx=ar;f_00403760();assert(rd32(g_mem,a[0])==497&&rd32(g_mem,a[1])==25&&cpu.eax==42&&cpu.esp==STACK+12);
  unsigned market_widget=rd16(g_mem,root+0x212+(unsigned)market*2),market_area=rd16(g_mem,widget(market_widget)+0x74);ar=area(market_area);
@@ -125,13 +125,13 @@ int main(void)
  assert(rd32(g_mem,D)==1&&rd16(g_mem,D+0x12f52d)==1);assert(rd16(g_mem,D+0x12f4f6)==1&&rd16(g_mem,D+0x12e9a2)==1&&!rd16(g_mem,D+0x12f4f8));
  for(unsigned i=0;i<64;i++)assert(g_mem[PIXELS+i]==0x55);
  assert(item_ids[0]==3&&item_ids[1]==5&&items==67); /* Native commands, squad destinations and the 54-widget number submenu. */
- menu_order_and_left();
+ menu_order_and_left(0);
  for(unsigned t=0;t<CLUB_TEAMS;t++)assert(item_ids[4+t]==0x7dc9&&item_data[4+t]==t);
  args(0,NULL,rt_site_profile_background);f_005e3fd0();assert(!background_calls);args(0,NULL,123);f_005e3fd0();assert(background_calls==1);
  input(0x7dc9,CLUB_U14);assert(moves==1&&move_team==CLUB_U14&&cpu.eax==0xfffffffeu&&!original_inputs);
  prepare(0);open();input(0x7e71,PLAYER_MARKET_LOAN);assert(market_offers==1&&market_kind==PLAYER_MARKET_LOAN&&cpu.eax==0xfffffffeu);
  /* Editing is Off by default; when enabled, commands are independent. */
- prepare(0);role_enabled=1;wr8(g_mem,0x14000+0x11,20);wr8(g_mem,0x14000+0x13,20);wr8(g_mem,0x14000+0x17,20);wr8(g_mem,0x14000+0x19,20);open();menu_order_and_left();
+ prepare(0);wr32(g_mem,0x9eb2dcu,4);role_enabled=1;wr8(g_mem,0x14000+0x11,20);wr8(g_mem,0x14000+0x13,20);wr8(g_mem,0x14000+0x17,20);wr8(g_mem,0x14000+0x19,20);open();menu_order_and_left(1);
  int whole_d=0,right_d=0,right_side=0;for(unsigned i=0;i<items;i++)if(item_ids[i]==0x7e70){whole_d|=item_data[i]==17;right_d|=item_data[i]==16;right_side|=item_data[i]==52;}assert(whole_d&&right_d&&right_side);
  input(0x7e70,16);assert(!role_editor_allowed(PERSON,2,4)&&role_editor_allowed(PERSON,4,4));
  args(0,NULL,0x40000000);f_00870700();int restore=0;for(unsigned i=0;i<items;i++)restore|=item_ids[i]==0x7e70&&item_data[i]==54;assert(restore);

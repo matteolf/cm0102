@@ -19,7 +19,7 @@ int manager_teams_widget_before(void)
 {
     uint32_t ret=rd32(g_mem,cpu.esp);
     if(ret!=rt_site_manager_reserves_item && ret!=rt_site_manager_first_item)return 0;
-    unsigned team=ret==rt_site_manager_first_item?CLUB_FIRST:CLUB_RESERVES,language=rd32(g_mem,0x9eb2dcu)==4;
+    unsigned team=ret==rt_site_manager_first_item?CLUB_FIRST:CLUB_RESERVES,language=ui_is_italian();
     if(!squad_labels[language][team])squad_labels[language][team]=rt_alloc_str(ui_squad_name(team));
     wr32(g_mem,cpu.esp+4+13*4,squad_labels[language][team]);
     if(team==CLUB_FIRST)return 0;

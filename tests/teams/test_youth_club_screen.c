@@ -71,7 +71,7 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
     if(fn==0x454900){
         assert(club_team_context(7)>=CLUB_U20);builds++;
         Cpu old=cpu;cpu.esp=STACK+0x800;wr32(g_mem,cpu.esp,rt_site_squad_selector_item);
-        youth_club_selector_prepare();assert(rt_arg(15)==0x60&&rt_arg(16)==8&&!strcmp(win_str(rt_arg(13)),"Prima squadra"));cpu=old;
+        youth_club_selector_prepare();assert(rt_arg(15)==0x60&&rt_arg(16)==8&&!strcmp(win_str(rt_arg(13)),rd32(g_mem,0x9eb2dcu)==4?"Prima Squadra":"First team"));cpu=old;
         strcpy(win_str(ITEMS+0x2000),"Milan Reserves");uint32_t h[]={0,0,ITEMS+0x2000};native_call(f_00803f30,3,h,0x454eb0);
         for(unsigned i=0;i<10;i++){wr32(g_mem,ITEMS+i*0xd4+0xcc,0x1f);wr32(g_mem,ITEMS+i*0xd4+0xd0,i+1);}
         uint32_t tabs[]={ITEMS,10,slots[depth][4],0,0,1};native_call(f_005ed780,6,tabs,0x455248);
@@ -119,10 +119,10 @@ int main(void)
     pop();frame(1,104);assert(depth==3);frame(0,0);pop();pop();
     /* Keep host and remote screens alive simultaneously. Record reclamation
      * must inspect each record's own channel, not just the active stack. */
-    uint32_t host_node=rd32(g_mem,TOP);wr16(g_mem,CHANNEL,3);
+    uint32_t host_node=rd32(g_mem,TOP);wr16(g_mem,CHANNEL,3);wr32(g_mem,0x9eb2dcu,4);
     youth_club_open(CLUB,CLUB_U14);assert(depth==1);frame(0,0);assert(!strcmp(heading,"Milan - Under 14"));
     frame(1,101);frame(0,0);frame(1,103);assert(depth==3);frame(0,0);pop();pop();
-    wr16(g_mem,CHANNEL,0);assert(rd32(g_mem,TOP)==host_node);frame(0,0);assert(!strcmp(heading,"Milan - Under 18"));
+    wr16(g_mem,CHANNEL,0);wr32(g_mem,0x9eb2dcu,0);assert(rd32(g_mem,TOP)==host_node);frame(0,0);assert(!strcmp(heading,"Milan - Under 18"));
     wr16(g_mem,CHANNEL,3);frame(0,0);assert(!strcmp(heading,"Milan - Under 14"));pop();wr16(g_mem,CHANNEL,0);
     /* Native Campionato and Risultati tabs dispatch youth data, preserving
      * the original node's own slot 14 rather than clobbering club state. */

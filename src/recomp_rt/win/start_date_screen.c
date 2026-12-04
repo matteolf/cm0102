@@ -1,5 +1,6 @@
 /* Original widgets and screen stack. Changes remain a draft until Apply. */
 #include "win.h"
+#include "ui_strings.h"
 #include "season.h"
 #include "options.h"
 #include "start_date.h"
@@ -35,15 +36,15 @@ static void build(void)
     invoke(0x41c0d0u,0,1,(uint32_t[]){text(picture)});
     invoke(0x803f30u,SCREENS,3,(uint32_t[]){rd16(g_mem,0xae31a8u),rd16(g_mem,0xae3184u),text("Championship Manager: Gold Edition")});
     invoke(0x75db00u,0,2,(uint32_t[]){4,0});
-    invoke(0x803f80u,SCREENS,2,(uint32_t[]){text("Data iniziale della nuova partita"),0});
-    snprintf(line,sizeof line,"Data da applicare: %02d/%02d/%04d",draft.day,draft.month,draft.year);
+    invoke(0x803f80u,SCREENS,2,(uint32_t[]){text(ui_text("New game start date", "Data iniziale della nuova partita")),0});
+    snprintf(line,sizeof line,ui_text("Selected date: %02d/%02d/%04d", "Data scelta: %02d/%02d/%04d"),draft.day,draft.month,draft.year);
     label(155,line,3);
-    label(195,draft.year<1965?"Prima del 1965: persone documentate e intake disponibili, non rose complete.":draft.year<2001?"Rose e staff storici, con i formati dei campionati Gold.":draft.year<=SEASONS_LAST_REAL_START?"Database disponibili dell epoca e date reali di nascita.":"Database precedente con eta e stagioni proiettate.",2);
-    label(225,"Scegli giorno, mese e anno. La data vale solo per nuove partite.",1);
+    label(195,draft.year<1965?ui_text("Before 1965: documented people and player arrivals, with partial squads.", "Prima del 1965: persone documentate, nuovi giocatori e rose parziali."):draft.year<2001?ui_text("Historical squads and staff with Gold league formats.", "Rose e staff storici con i formati dei campionati Gold."):draft.year<=SEASONS_LAST_REAL_START?ui_text("Period databases and real dates of birth.", "Database dell\x92""epoca e date di nascita reali."):ui_text("Earlier database with projected ages and seasons.", "Database precedente con et\xe0 e stagioni proiettate."),2);
+    label(225,ui_text("Choose a day, month and year. Applies to new games only.", "Scegli giorno, mese e anno. La data vale solo per nuove partite."),1);
     if(error[0])label(255,error,1);
-    else{snprintf(line,sizeof line,"Periodo disponibile: 01/01/%d - 31/12/%d.",START_DATE_YEAR_FIRST,season_last_start_year());label(255,line,1);}
+    else{snprintf(line,sizeof line,ui_text("Available dates: 01/01/%d - 31/12/%d.", "Periodo disponibile: 01/01/%d - 31/12/%d."),START_DATE_YEAR_FIRST,season_last_start_year());label(255,line,1);}
     uint32_t items=scratch+600;
-    static const char *const names[]={"Giorno -","Giorno +","Mese -","Mese +","Anno -", "Anno +","Usa data scelta","Data automatica","Annulla","Anno -10","Anno +10"};
+    const char *const names[]={ui_text("Day -", "Giorno -"),ui_text("Day +", "Giorno +"),ui_text("Month -", "Mese -"),ui_text("Month +", "Mese +"),ui_text("Year -", "Anno -"), ui_text("Year +", "Anno +"),ui_text("Use selected date", "Usa data scelta"),ui_text("Automatic date", "Data automatica"),ui_text("Cancel", "Annulla"),ui_text("Year -10", "Anno -10"),ui_text("Year +10", "Anno +10")};
     memset(g_mem+items,0,11*0xd4);
     for(unsigned i=0;i<11;i++){
         uint32_t row=items+i*0xd4;wr16(g_mem,row,0xffff);win_put_str(row+4,names[i],0xc8);wr32(g_mem,row+0xcc,FIRST_ID+i);
@@ -78,9 +79,9 @@ static void input(void)
     if(id==APPLY||id==AUTOMATIC){
         if(!season_screen_prepare_year(draft.year,error,sizeof error)){rt_ret_cdecl(REBUILD);return;}
         int ok=id==APPLY?start_date_save(draft.year,&draft):start_date_save_auto(draft.year);
-        if(ok&&!season_set_new_game(draft.year,-1)){snprintf(error,sizeof error,"Anno non disponibile.");rt_ret_cdecl(REBUILD);return;}
+        if(ok&&!season_set_new_game(draft.year,-1)){snprintf(error,sizeof error,"%s",ui_text("Year unavailable.", "Anno non disponibile."));rt_ret_cdecl(REBUILD);return;}
         if(ok){if(confirm_mode)confirmed=1;confirm_mode=0;rt_ret_cdecl(0xfffffffeu);return;}
-        snprintf(error,sizeof error,"Data non valida: controlla giorno, mese e anno.");rt_ret_cdecl(REBUILD);return;
+        snprintf(error,sizeof error,"%s",ui_text("Invalid date: check the day, month and year.", "Data non valida: controlla giorno, mese e anno."));rt_ret_cdecl(REBUILD);return;
     }
     if(id==CANCEL){confirm_mode=confirmed=0;rt_ret_cdecl(0xfffffffeu);return;}
     uint32_t arg=rt_arg(0),r=invoke(0x7615d0u,0,1,&arg);
@@ -94,7 +95,7 @@ void start_date_screen_open(int season)
     if(!start_date_read(season,&draft)){
         draft=(StartDate){season,5,1};
         if(!strncmp(options_string(OPT_START_DATE),"next:",5))
-            snprintf(error,sizeof error,"Date nell anno seguente non supportate: scegli nell anno della stagione.");
+            snprintf(error,sizeof error,"%s",ui_text("Choose a date in the starting year of the season.", "Scegli una data nell\x92""anno di inizio della stagione."));
     }
     invoke(0x7fe600u,SCREENS,5,(uint32_t[]){rt_host_fn("start_date_build",build),rt_host_fn("start_date_input",input),0,0,0});
 }

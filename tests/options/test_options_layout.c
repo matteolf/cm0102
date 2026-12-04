@@ -53,10 +53,38 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *args)
     }
     return 0;
 }
+static void localized_options(void)
+{
+    static const char *const titles[] = {
+        "Gold Edition Options", "Gold Edition Options", "Options Gold Edition", "Gold Edition-Optionen",
+        "Opzioni Gold Edition", "Opciones de Gold Edition", "Gold Edition-indstillinger", "Gold Edition-opties",
+        "Gold Edition-innstillinger", "Op\xe7\xf5""es Gold Edition", "Gold Edition-inst\xe4llningar",
+        "Gold Edition Options", "Gold Edition Options",
+    };
+    static const char *const enabled[] = {
+        "On", "On", "Oui", "An", "S\xec", "S\xed", "Til", "Aan", "P\xe5", "Sim", "P\xe5", "On", "On",
+    };
+    for (unsigned locale = 0; locale < sizeof titles / sizeof *titles; locale++) {
+        wr32(g_mem, 0x9eb2dcu, locale);
+        slots[0] = 1;
+        slots[2] = 0;
+        area_count = row_controls = text_count = 0;
+        options_build();
+        assert(!strcmp(texts[0].value, titles[locale]));
+        assert(!strcmp(options_screen_title(), titles[locale]));
+        assert(!strcmp(option_text("On"), enabled[locale]));
+        assert(!strcmp(option_text("C:/Saves"), "C:/Saves"));
+    }
+    wr32(g_mem, 0x9eb2dcu, UINT32_MAX);
+    assert(!strcmp(options_screen_title(), "Gold Edition Options"));
+    wr32(g_mem, 0x9eb2dcu, UI_ENGLISH);
+}
+
 int main(void)
 {
     g_mem=calloc(1,16*1024*1024);assert(g_mem);
     wr32(g_mem,DISPLAYS,0x10000);
+    localized_options();
     for(int mode=0;mode<3;mode++)for(large_fonts=0;large_fonts<2;large_fonts++)for(int tab=1;tab<=5;tab++){
         rt_screen_w=mode==0?800:mode==1?1280:1920;
         int count=0;for(int i=0;i<ROW_COUNT;i++)if(rows[i].tab==tab)count++;

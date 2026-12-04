@@ -10,7 +10,7 @@
  *   over (the option changing_rules keeps the default). They take the place of the Choose Season item and
  *   the "Changing rules" item of 0.6.0 slice 13;
  * - a grid of 2 columns and 5 rows: items 0 to 5 of the original (Start New Game to Game Settings), then
- *   "Gold Edition Options", "Extras", and "Importa giocatori" in place of items 6 to 8;
+ *   options_screen_title(), ui_text("Extras", "Extra"), and ui_text("Import players", "Importa giocatori") in place of items 6 to 8;
  * - Extras: a screen of the runtime with the original's items 6 to 8, Hall Of Fame, Game Credits and Web
  *   Sites. A click on one goes to the original input 0x81bd70 with the same ids (7, 8, 9), so each opens as
  *   it did from Setup Game.
@@ -32,6 +32,7 @@
  * play test of 0.6.0). The title is a text, not a picture. The widget keeps its text in the widget record
  * (+0x80), so the longer text takes no game memory. */
 #include "win.h"
+#include "ui_strings.h"
 #include "youth_club_screen.h"
 #include "draw.h"
 #include "options.h"
@@ -307,12 +308,12 @@ static void make_top_row(void)
     if (season_code_on() && year != SEASON_FIRST_YEAR && !strncmp(opt, "folder:", 7) &&
         dbfolders_path(win_databases_root(), opt + 7, path, sizeof path) && !seasons_db_identify(path) &&
         !season_dates_custom_check(path, &shift))
-        snprintf(db + strlen(db), sizeof db - strlen(db), " (ages not checked)");
+        snprintf(db + strlen(db), sizeof db - strlen(db), "%s", ui_text(" (ages not checked)", " (et\xe0 non verificate)"));
     uint32_t yellow = rd16(g_mem, TEXT_YELLOW), light = rd16(g_mem, TEXT_LIGHT);
     int mid = (TOP_Y1 + TOP_Y2) / 2;
     top_label(112, TOP_Y1 + 4, MIDDLE_X - 2, mid + 6, 5, yellow, season);
     top_label(112, mid + 6, MIDDLE_X - 2, TOP_Y2 - 4, 1, light, db);
-    top_label(MIDDLE_X + 2, TOP_Y1 + 4, 778, mid, 3, light, "Changing rules");
+    top_label(MIDDLE_X + 2, TOP_Y1 + 4, 778, mid, 3, light, ui_text("Changing rules", "Regole variabili"));
     /* A box of one colour, then both values in it, the same in both states; setup_widget_drawn shows the one
      * of the next new game. */
     int q = (MIDDLE_X + 780) / 2, bx1 = q - 60, bx2 = q + 60;
@@ -320,8 +321,8 @@ static void make_top_row(void)
                         VALUE_BOX, 0xc, 1, 0, top_text, 0, 0, 0, 0xffffffffu};
     win_put_str(top_text, "", ITEM_TEXT_SIZE);
     rules_px.box = (int16_t)call_this(WIDGET_CREATE, display(), 18, box);
-    rules_px.on_label = word_label(bx1, mid, q, TOP_Y2 - 4, yellow, "On");
-    rules_px.off_label = word_label(q, mid, bx2, TOP_Y2 - 4, yellow, "Off");
+    rules_px.on_label = word_label(bx1, mid, q, TOP_Y2 - 4, yellow, ui_text("On", "S\xec"));
+    rules_px.off_label = word_label(q, mid, bx2, TOP_Y2 - 4, yellow, ui_text("Off", "No"));
 }
 
 /* After the game draws a widget (names.c, through views_widget_drawn). The right button of the top row: the
@@ -400,7 +401,7 @@ RT_WRAP(005ed300, menu_build)
                                                         : !strcmp(d, "3.9.65") ? "2001/02 Dec (3.9.65)"
                                                                                : "2002/03 (3.9.68)");
             fill_item(item + 9 * ITEM_SIZE, text, SEASON_ID);
-            fill_item(item + 10 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
+            fill_item(item + 10 * ITEM_SIZE, options_screen_title(), OPTIONS_ID);
             wr32(g_mem, cpu.esp + 4 + 4 * 7, 11);
             o_005ed300();
             return;
@@ -414,7 +415,7 @@ RT_WRAP(005ed300, menu_build)
             season_screen_database_text(db, dbfolders_label_room(rt_screen_w));
             snprintf(text, sizeof text, "Choose Season: %d/%02d\n%s", year, (year + 1) % 100, db);
             fill_item(item + 9 * ITEM_SIZE, text, SEASON_ID);
-            fill_item(item + 10 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
+            fill_item(item + 10 * ITEM_SIZE, options_screen_title(), OPTIONS_ID);
             fill_item(item + 11 * ITEM_SIZE,
                       season_code_on() && season_screen_rules_on() ? "Changing rules: On" : "Changing rules: Off", 0);
             wr32(g_mem, cpu.esp + 4 + 4 * 7, 12);
@@ -429,10 +430,10 @@ RT_WRAP(005ed300, menu_build)
         if(!menu_items)menu_items=win_static_alloc(10*ITEM_SIZE);
         memcpy(g_mem+menu_items,g_mem+item,9*ITEM_SIZE);item=menu_items;
         wr32(g_mem,cpu.esp+4+4*8,item);
-        fill_item(item + 9 * ITEM_SIZE,"Aggiornamenti",UPDATES_ID);
-        fill_item(item + 6 * ITEM_SIZE, "Gold Edition Options", OPTIONS_ID);
-        fill_item(item + 7 * ITEM_SIZE, "Extras", EXTRAS_ID);
-        fill_item(item + 8 * ITEM_SIZE, "Importa giocatori", IMPORT_ID);
+        fill_item(item + 9 * ITEM_SIZE,ui_text("Updates", "Aggiornamenti"),UPDATES_ID);
+        fill_item(item + 6 * ITEM_SIZE, options_screen_title(), OPTIONS_ID);
+        fill_item(item + 7 * ITEM_SIZE, ui_text("Extras", "Extra"), EXTRAS_ID);
+        fill_item(item + 8 * ITEM_SIZE, ui_text("Import players", "Importa giocatori"), IMPORT_ID);
         /* Year/date selection lives in the new-game date dialog. No season
          * or Changing rules strip is drawn on the initial screen. */
         memset(&rules_px,0,sizeof rules_px);memset(&strip_frame,0,sizeof strip_frame);
@@ -463,7 +464,7 @@ static void extras_build(void)
     call_this(HEADING, SCREENS, 3,
               (uint32_t[3]){rd16(g_mem, HEADING_RED), rd16(g_mem, TEXT_LIGHT), extras_text(TITLE_GOLD)});
     call(SIDE_BAR, 2, (uint32_t[2]){4, 0});
-    call_this(SUB_HEADING, SCREENS, 2, (uint32_t[2]){extras_text("Extras"), 0});
+    call_this(SUB_HEADING, SCREENS, 2, (uint32_t[2]){extras_text(ui_text("Extras", "Extra")), 0});
     call(MENU, 11, (uint32_t[11]){110, MENU_Y, 780, MENU_Y + 2 * ROW_H, 2, 2, 3, EXTRAS, extras_items, 0, 0});
     uint32_t back = call_this(CANNOT_GO_BACK, SCREENS, 1, (uint32_t[1]){0}) == 0;
     call(BACK_BAR, 2, (uint32_t[2]){back, 0});
@@ -505,41 +506,42 @@ static void updates_build(void)
     call(SET_PICTURE,1,(uint32_t[]){extras_text(title)});
     call_this(HEADING,SCREENS,3,(uint32_t[]){rd16(g_mem,HEADING_RED),rd16(g_mem,TEXT_LIGHT),extras_text(TITLE_GOLD)});
     call(SIDE_BAR,2,(uint32_t[]){4,0});
-    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text("Aggiornamenti - Gold Edition 2.6"),0});
+    call_this(SUB_HEADING,SCREENS,2,(uint32_t[]){extras_text(ui_text("Updates - Gold Edition " CM0102_VERSION, "Aggiornamenti - Gold Edition " CM0102_VERSION)),0});
     const char *lines[]={
-        "Agg. 2.6 Integrati installer completo, catalogo storico, club e banner iniziale Gold.",
-        "Agg. 2.5.2 Integrate date iniziali delle carriere r4 e fine carriera documentata.",
-        "Agg. 2.5 Aggiornati installer completo e velocita commento condivisa tra Gold e match.",
-        "Agg. 2.24 Aggiornati offerte ai club, prestiti e limiti delle tabelle giocatori.",
-        "Agg. 2.23 Aggiornati profili storici e popolazione per gli eventi infortuni.",
-        "Agg. 2.22 Aggiornati giocatori, ritiri storici, CA non valide, duplicati Antonioli e avvio dal setup.",
-        "Agg. 2.21 Aggiornati titolo stile 2.10, Supercoppa storica e visibilita giocatori nel 1900.",
-        "Agg. 2.20 Aggiornati carriere, profili Leggende e 1000 giocatori storici.",
-        "Agg. 2.19 Aggiornato titolo iniziale: testo leggibile; corretta creazione con Carica tutti i giocatori.",
-        "Agg. 2.18 Aggiornati club storici: squadre mancanti senza competizioni e giocatori assegnati.",
-        "Agg. 2.17 Aggiornati giocatori storici 1900-1950: Mondiali, Olimpiadi e biografie verificate.",
-        "Agg. 2.16 Aggiornati database storici: rose e staff, con i formati dei campionati Gold.",
-        "Agg. 2.16 Aggiornata partenza: giorno, mese e anno 1900-2026; intake storico graduale.",
-        "Agg. 2.15 Aggiornato catalogo: Pato all'Internacional e 25 nuove identita Legends verificate.",
-        "Agg. 2.14 Aggiornate partenze: conservate le regole della stagione raggiunta durante la creazione.",
-        "Agg. 2.13 Aggiornato database: identita verificate, club recuperati e duplicati unificati.",
-        "Agg. 2.13 Aggiornate frecce profilo: variazioni reali negli ultimi 30 giorni.",
-        "Agg. 2.13 Aggiornate notizie: arrivi intake con giocatore cliccabile e squadra effettiva.",
-        "Agg. 2.12 Aggiornata descrizione ruoli: nomi originali estesi, senza ruoli aggiunti.",
-        "Agg. 2.11 Aggiornato menu Azioni: voci separate, sottomenu a sinistra e rosa isolata.",
-        "Agg. 2.10 Aggiornata modifica ruoli: ruolo e lato indipendenti, ripristino e salvataggio.",
-        "Agg. 2.09 Aggiornata scelta formazione: piede preferito e lato effettivo del modulo.",
-        "Agg. 2.08 Aggiornato menu Assistente: accesso diretto dalla pagina Tattiche.",
-        "Agg. 2.07 Aggiornata riparazione dei riferimenti ai contratti nei salvataggi.",
-        "Agg. 2.07 Aggiornati controlli squadre senza nazione e intake nei turni.",
-        "Agg. 2.06 Aggiornati filtri Nascoste: CA e PA sulla prima riga.",
-        "Agg. 2.05 Aggiornata gestione news: identificativi e recupero infortuni.",
-        "Agg. 2.04 Aggiornate grafiche Nascoste e Under; clic rapido sui valori.",
-        "Agg. 2.03 Aggiornati logo Gold e interruttore della ricerca Nascoste.",
-        "Agg. 2.03 Aggiornate news e controllo intake leggero dopo il caricamento.",
-        "Agg. 2.02 Aggiornata ricerca: scheda Nascoste con 13 filtri reali, CA e PA.",
-        "Agg. 2.02 Aggiornate Under: colonne, caratteri e geometria dei pannelli nativi.",
-        "Agg. 2.01 Aggiornato profilo: CA e potenziale allineati nella prima colonna.",
+        CM0102_VERSION " - La lingua di tutte le impostazioni e di tutto il gioco",
+        ui_text("2.6 Integrated the full installer, historical catalog, clubs and Gold startup banner.", "Agg. 2.6 Integrati installer completo, catalogo storico, club e banner iniziale Gold."),
+        ui_text("2.5.2 Integrated r4 career start dates and documented career endings.", "Agg. 2.5.2 Integrate date iniziali delle carriere r4 e fine carriera documentata."),
+        ui_text("2.5 Updated the full installer and shared Gold and match commentary speed.", "Agg. 2.5 Aggiornati installer completo e velocita commento condivisa tra Gold e match."),
+        ui_text("2.24 Updated club offers, loans and player table limits.", "Agg. 2.24 Aggiornati offerte ai club, prestiti e limiti delle tabelle giocatori."),
+        ui_text("2.23 Updated historical profiles and injury event coverage.", "Agg. 2.23 Aggiornati profili storici e popolazione per gli eventi infortuni."),
+        ui_text("2.22 Updated players, historical retirements, invalid CA, Antonioli duplicates and startup.", "Agg. 2.22 Aggiornati giocatori, ritiri storici, CA non valide, duplicati Antonioli e avvio dal setup."),
+        ui_text("2.21 Updated the 2.10 title style, historical Super Cup and player visibility in 1900.", "Agg. 2.21 Aggiornati titolo stile 2.10, Supercoppa storica e visibilita giocatori nel 1900."),
+        ui_text("2.20 Updated careers, Legends profiles and 1,000 historical players.", "Agg. 2.20 Aggiornati carriere, profili Leggende e 1000 giocatori storici."),
+        ui_text("2.19 Made the startup title legible and fixed Load All Players for new games.", "Agg. 2.19 Aggiornato titolo iniziale: testo leggibile; corretta creazione con Carica tutti i giocatori."),
+        ui_text("2.18 Updated historical clubs: missing squads without competitions and assigned players.", "Agg. 2.18 Aggiornati club storici: squadre mancanti senza competizioni e giocatori assegnati."),
+        ui_text("2.17 Updated 1900-1950 players with World Cup, Olympic and verified biographical data.", "Agg. 2.17 Aggiornati giocatori storici 1900-1950: Mondiali, Olimpiadi e biografie verificate."),
+        ui_text("2.16 Updated historical squads and staff with Gold league formats.", "Agg. 2.16 Aggiornati database storici: rose e staff, con i formati dei campionati Gold."),
+        ui_text("2.16 Updated the start date to day, month and year (1900-2026) and gradual historical arrivals.", "Agg. 2.16 Aggiornata partenza: giorno, mese e anno 1900-2026; intake storico graduale."),
+        ui_text("2.15 Updated the catalog with Pato at Internacional and 25 verified Legends.", "Agg. 2.15 Aggiornato catalogo: Pato all'Internacional e 25 nuove identita Legends verificate."),
+        ui_text("2.14 Kept the chosen season rules during new game creation.", "Agg. 2.14 Aggiornate partenze: conservate le regole della stagione raggiunta durante la creazione."),
+        ui_text("2.13 Verified identities, restored clubs and merged database duplicates.", "Agg. 2.13 Aggiornato database: identita verificate, club recuperati e duplicati unificati."),
+        ui_text("2.13 Updated profile arrows to show actual changes in the last 30 days.", "Agg. 2.13 Aggiornate frecce profilo: variazioni reali negli ultimi 30 giorni."),
+        ui_text("2.13 Added clickable players and their teams to arrival news.", "Agg. 2.13 Aggiornate notizie: arrivi intake con giocatore cliccabile e squadra effettiva."),
+        ui_text("2.12 Updated position descriptions to use full original names.", "Agg. 2.12 Aggiornata descrizione ruoli: nomi originali estesi, senza ruoli aggiunti."),
+        ui_text("2.11 Split Actions menu entries and isolated the squad overlay.", "Agg. 2.11 Aggiornato menu Azioni: voci separate, sottomenu a sinistra e rosa isolata."),
+        ui_text("2.10 Made position and side edits independent and added restore and save.", "Agg. 2.10 Aggiornata modifica ruoli: ruolo e lato indipendenti, ripristino e salvataggio."),
+        ui_text("2.09 Updated team selection for preferred foot and formation side.", "Agg. 2.09 Aggiornata scelta formazione: piede preferito e lato effettivo del modulo."),
+        ui_text("2.08 Added direct access to the Assistant from Tactics.", "Agg. 2.08 Aggiornato menu Assistente: accesso diretto dalla pagina Tattiche."),
+        ui_text("2.07 Updated contract reference repair in saved games.", "Agg. 2.07 Aggiornata riparazione dei riferimenti ai contratti nei salvataggi."),
+        ui_text("2.07 Updated checks for clubs without nations and player arrivals during rounds.", "Agg. 2.07 Aggiornati controlli squadre senza nazione e intake nei turni."),
+        ui_text("2.06 Moved CA and PA to the first row of the hidden filters.", "Agg. 2.06 Aggiornati filtri Nascoste: CA e PA sulla prima riga."),
+        ui_text("2.05 Updated news IDs and injury recovery.", "Agg. 2.05 Aggiornata gestione news: identificativi e recupero infortuni."),
+        ui_text("2.04 Updated Hidden and Youth layouts and quick value clicks.", "Agg. 2.04 Aggiornate grafiche Nascoste e Under; clic rapido sui valori."),
+        ui_text("2.03 Updated the Gold logo and hidden search switch.", "Agg. 2.03 Aggiornati logo Gold e interruttore della ricerca Nascoste."),
+        ui_text("2.03 Updated news and the lightweight player arrival check after loading.", "Agg. 2.03 Aggiornate news e controllo intake leggero dopo il caricamento."),
+        ui_text("2.02 Added 13 hidden filters plus CA and PA.", "Agg. 2.02 Aggiornata ricerca: scheda Nascoste con 13 filtri reali, CA e PA."),
+        ui_text("2.02 Updated Youth columns, fonts and native panel layout.", "Agg. 2.02 Aggiornate Under: colonne, caratteri e geometria dei pannelli nativi."),
+        ui_text("2.01 Aligned CA and potential in the first profile column.", "Agg. 2.01 Aggiornato profilo: CA e potenziale allineati nella prima colonna."),
     };
     const unsigned count=sizeof lines/sizeof *lines;
     static uint32_t items;if(!items)items=win_static_alloc(count*ITEM_SIZE);

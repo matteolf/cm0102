@@ -1,6 +1,7 @@
 /* Reuse the ORIGINAL club/tactics/training screens. Each screen callback has
  * a scoped youth context; no club record or senior selection is substituted. */
 #include "win.h"
+#include "ui_strings.h"
 #include "club_teams.h"
 #include "youth_runtime.h"
 #include "youth_settings.h"
@@ -149,15 +150,19 @@ uint32_t youth_club_heading(uint32_t original)
     if(!heading_text)heading_text=win_static_alloc(512);
     uint32_t name[]={active->club,0,heading_text+384,128,3,1};
     invoke(0x542100u,6,name);if(rt_unwinding)return original;
-    snprintf(win_str(heading_text),384,"%.127s - %s",win_str(heading_text+384),club_team_name(active->team));
+    snprintf(win_str(heading_text),384,"%.127s - %s",win_str(heading_text+384),ui_squad_name(active->team));
     return heading_text;
 }
 void youth_club_selector_prepare(void)
 {
     if(!active||active->build!=0x454900u||rd32(g_mem,cpu.esp)!=rt_site_squad_selector_item)return;
-    static uint32_t first;
-    if(!first){first=win_static_alloc(32);win_put_str(first,"Prima squadra",32);}
-    wr32(g_mem,cpu.esp+4+13*4,first);wr32(g_mem,cpu.esp+4+15*4,0x60);wr32(g_mem,cpu.esp+4+16*4,8);
+    static uint32_t first[2];
+    unsigned language=ui_is_italian();
+    if(!first[language]){
+        first[language]=win_static_alloc(32);
+        win_put_str(first[language],ui_squad_name(CLUB_FIRST),32);
+    }
+    wr32(g_mem,cpu.esp+4+13*4,first[language]);wr32(g_mem,cpu.esp+4+15*4,0x60);wr32(g_mem,cpu.esp+4+16*4,8);
 }
 void o_005ed780(void);
 RT_WRAP(005ed780, youth_club_tabs)
@@ -165,10 +170,10 @@ RT_WRAP(005ed780, youth_club_tabs)
     if(active&&active->build==0x454900u&&rd32(g_mem,cpu.esp)==rt_site_youth_club_tabs&&rt_arg(1)==10){
         uint32_t items=rt_arg(0);
         for(unsigned i=0;i<10;i++){active->tabs[i]=rd32(g_mem,items+i*0xd4+0xcc);active->values[i]=rd32(g_mem,items+i*0xd4+0xd0);}
-        snprintf(win_str(items+7*0xd4+4),0xc8,"Ultima Partita");
+        snprintf(win_str(items+7*0xd4+4),0xc8,"%s",ui_text("Last Match", "Ultima partita"));
         wr32(g_mem,items+7*0xd4+0xcc,RESULTS_ID);wr32(g_mem,items+7*0xd4+0xd0,8);
         wr32(g_mem,items+8*0xd4+0xcc,TABLE_ID);wr32(g_mem,items+8*0xd4+0xd0,9);
-        snprintf(win_str(items+8*0xd4+4),0xc8,"Campionato %s",club_team_name(active->team));
+        snprintf(win_str(items+8*0xd4+4),0xc8,ui_text("%s League", "Campionato %s"),ui_squad_name(active->team));
         if(active->view)wr32(g_mem,cpu.esp+12,active->view==3?9:8);
     }
     o_005ed780();

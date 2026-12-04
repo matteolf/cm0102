@@ -54,6 +54,8 @@
  * numbers, so the box needs no leave function. */
 #include "win.h"
 #include "options.h"
+#include "ui_strings.h"
+#include "cp1252.h"
 #include "dbfolders.h"
 #include "../host.h"
 
@@ -158,7 +160,7 @@ static const Row rows[] = {
     {3, OPT_STARTER_FIVE_SUBS, ROW_SWITCH, "9 on bench / 5 changes", "Upcoming fixtures"},
     {4, OPT_HIDDEN_SEARCH, ROW_SWITCH, "Search hidden attributes", "Hidden tab and filters\nOff keeps your thresholds"},
     {4, OPT_SHOW_ABILITY, ROW_SWITCH, "Show CA and potential", "Player profile"},
-    {4, OPT_SHOW_REGEN_ORIGIN, ROW_SWITCH, "Mostra Regenerated From", "Scheda Trasferimento"},
+    {4, OPT_SHOW_REGEN_ORIGIN, ROW_SWITCH, "Show regen origin", "Transfer tab"},
     {4, OPT_ROLE_EDITOR, ROW_SWITCH, "Edit player positions", "Actions in the player profile\nRemove a position or side, or reset"},
     {4, OPT_DEBUG_MODE, ROW_SWITCH, "Debug mode", "Show/hide log console\nApplies immediately"},
 };
@@ -211,9 +213,37 @@ static uint32_t display(void)
     return rd32(g_mem, DISPLAYS + (uint32_t)(int32_t)(int16_t)rd16(g_mem, PLAYER_SLOT) * 0x300u);
 }
 
+static unsigned options_language(void)
+{
+    unsigned language = ui_language();
+    return language >= UI_FRENCH && language <= UI_SWEDISH ? language : UI_ENGLISH;
+}
+
+static const char *option_text(const char *source)
+{
+    static const char *const messages[][UI_SWEDISH + 1] = {
+#include "options_strings.inc"
+    };
+    unsigned language = options_language();
+    if (language != UI_ENGLISH) {
+        for (size_t i = 0; i < sizeof messages / sizeof *messages; i++) {
+            if (!strcmp(source, messages[i][UI_ENGLISH])) {
+                const char *translation = messages[i][language];
+                return translation ? translation : source;
+            }
+        }
+    }
+    return source;
+}
+
+const char *options_screen_title(void)
+{
+    return option_text("Gold Edition Options");
+}
+
 static uint32_t text(const char *s)
 {
-    win_put_str(scratch, s, TEXT_SIZE);
+    win_put_str(scratch, option_text(s), TEXT_SIZE);
     return scratch;
 }
 
@@ -312,7 +342,7 @@ static int current_index(const Row *r)
 static void row_note(const char *value, int y, int height, uint32_t colour)
 {
     char line[192];
-    snprintf(line, sizeof line, "%s", value);
+    snprintf(line, sizeof line, "%s", option_text(value));
     for (char *c=line; *c; c++) if (*c=='\n') *c=' ';
     box_text(NOTE_X1, y, ROW_X2-4, y+height-1, 1, 0, 1, 1, colour, line);
 }
@@ -444,8 +474,10 @@ static void pick_save_folder(int index)
 {
     char dir[1100];
     const char *test = getenv("RECOMP_PICK_FOLDER");
+    char title[160];
+    cp1252_to_utf8(option_text("Choose the folder for saved games"), title, sizeof title);
     int got = test ? (snprintf(dir, sizeof dir, "%s", test), *test ? 1 : 0)
-                   : host_pick_folder("Choose the folder for saved games", dir, sizeof dir);
+                   : host_pick_folder(title, dir, sizeof dir);
     if (got <= 0) {
         fprintf(stderr, "recomp: save folder picker: %s\n", got < 0 ? "none on this computer" : "cancelled");
         return;
@@ -579,7 +611,7 @@ RT_WRAP(0058f7c0, file_dialog_build)
     if (rt_unwinding || !is_load_dialog()) return;
     Cpu saved = cpu;
     int a = area(190, 517, 390, 547, 1, NULL, 1, 0);
-    win_put_str(BUTTON_TEXT_BUFFER, "Save folders", 0x40);
+    win_put_str(BUTTON_TEXT_BUFFER, option_text("Save folders"), 0x40);
     uint32_t b[11] = {(uint32_t)a, 0, 0, 0x30, colour16(BUTTON_COLOUR), 0xc, 3, colour16(BUTTON_TEXT),
                       BUTTON_TEXT_BUFFER, LOAD_OPEN_ID, 0};
     call_this(CELL_BUTTON, SCREENS, 11, b);
@@ -654,11 +686,12 @@ int options_screen_widget_before(void)
  * text block is made at the first side bar build of each game, so each run has it. */
 void options_screen_widget_after(void)
 {
-    static uint32_t label;
-    if (!label) label = rt_alloc_str("Gold Edition Options");
+    static uint32_t labels[UI_SWEDISH + 1];
+    unsigned language = options_language();
+    if (!labels[language]) labels[language] = rt_alloc_str(options_screen_title());
     uint32_t args[18];
     memcpy(args, item_args, sizeof args);
-    args[13] = label;
+    args[13] = labels[language];
     args[15] = ITEM_ID;
     uint32_t eax = cpu.eax;
     call_this(WIDGET_CREATE, item_display, 18, args);

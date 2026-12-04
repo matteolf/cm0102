@@ -15,6 +15,7 @@
  * (views.c). Another club's squad screen has no Clear Squad button (0x600c90 at 0x458a37), so it gets
  * an Assistant button with Team views only, in the same cell. */
 #include "win.h"
+#include "ui_strings.h"
 #include "assistant.h"
 #include "youth_club_screen.h"
 #include "options.h"
@@ -75,12 +76,17 @@ static uint32_t display(void)
  * (a save differs after one more block of 11 bytes), so squad_views on and off must make the same blocks. */
 static uint32_t text(int i)
 {
-    static const char *const texts[] = {"Assistant", "Pick best team", "Pick most match-fit team",
-                                        "Pick under-21 team", "Clear squad", "Undo clear", "Team views", "Club teams", "Coach assignments", "Scout assignments"};
-    static uint32_t at[10];
-    if (!at[0])
-        for (int k = 0; k < 10; k++) at[k] = rt_alloc_str(texts[k]);
-    return at[i];
+    static const char *const texts[2][10] = {
+        {"Assistant", "Pick best team", "Pick most match-fit team", "Pick under-21 team", "Clear squad",
+         "Undo clear", "Team views", "Club teams", "Coach assignments", "Scout assignments"},
+        {"Assistente", "Migliore formazione", "Formazione pi\xf9 in forma", "Formazione under 21", "Svuota formazione",
+         "Annulla svuotamento", "Viste della squadra", "Squadre del club", "Assegnazioni preparatori", "Assegnazioni osservatori"},
+    };
+    static uint32_t at[2][10];
+    unsigned language = ui_is_italian();
+    if (!at[language][0])
+        for (int k = 0; k < 10; k++) at[language][k] = rt_alloc_str(texts[language][k]);
+    return at[language][i];
 }
 
 void o_008040a0(void);
@@ -115,18 +121,17 @@ void club_teams_selector_widget_before(void)
 }
 static uint32_t under_text(unsigned team)
 {
-    static uint32_t at[CLUB_TEAMS];
-    if(!at[team])at[team]=rt_alloc_str(club_team_name(team));
-    return at[team];
+    static uint32_t at[2][CLUB_TEAMS];
+    unsigned language=ui_is_italian();
+    if(!at[language][team])at[language][team]=rt_alloc_str(ui_squad_name(team));
+    return at[language][team];
 }
 static void under_items(uint32_t popup,uint32_t club,int first_already_present)
 {
     if(!youth_club_playable(club))return;
     if(youth_club_screen_team(club)&&!club_youth_only(club)){
-        static uint32_t first,reserves;
-        if(!first){first=rt_alloc_str("Prima squadra");reserves=rt_alloc_str("Riserve");}
-        if(!first_already_present)popup_item(popup,first,PICK_ID,8);
-        popup_item(popup,reserves,PICK_ID,9);
+        if(!first_already_present)popup_item(popup,under_text(CLUB_FIRST),PICK_ID,8);
+        popup_item(popup,under_text(CLUB_RESERVES),PICK_ID,9);
     }
     for(unsigned t=CLUB_U20;t<CLUB_TEAMS && !rt_unwinding;t++)
         if(youth_category_enabled_for(club,t))popup_item(popup,under_text(t),PICK_ID,32+t);
