@@ -8,13 +8,13 @@ Le divisioni sono selezionabili con tutte le date di partenza supportate.
 
 Le nuove divisioni usano un girone di andata e ritorno da agosto a maggio.
 Il gioco riusa fino a 12 club del database
-selezionato, privilegiando la reputazione. Per alcune federazioni
+della carriera, privilegiando la reputazione. Per alcune federazioni
 con pochi club usa anche partecipanti documentati. Un database
 personalizzato che omette più club può ricevere squadre generiche
 per arrivare al minimo di quattro. Le date, il numero di partecipanti
 e le regole sono adattamenti giocabili. Le nuove leghe coprono la stagione regolare delle prime divisioni.
 
-For current installations, use the [complete Gold Edition 3.1 installer](../../downloads/README.md).
+For current installations, use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md).
 
 - [Federazioni membro della CAF](https://www.cafonline.com/inside-caf/member-associations/)
 - [Sudafrica, Premier Soccer League](https://www.psl.co.za/news/article/5615294-psl-confirms-the-202627-season-calend)

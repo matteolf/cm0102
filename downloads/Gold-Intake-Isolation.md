@@ -1,6 +1,6 @@
 # Gold Edition — protezione valori durante l'intake
 
-> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The material below documents an earlier release.
+> For a fresh installation or an update, use the [complete Gold Edition 3.1.1 installer](README.md). The material below documents an earlier release.
 
 A gioco chiuso, avvia `Gold-Intake-Isolation-1.0.0-Setup.exe` e seleziona
 la cartella Gold Edition già installata. È un aggiornamento del programma:

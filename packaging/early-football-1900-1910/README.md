@@ -6,7 +6,7 @@ Of the new profiles, 316 have documented activity during the decade. The other 2
 
 ## Using the historical data
 
-The [complete Gold Edition 3.1 installer](../../downloads/README.md) includes this data. Start a new career to use the historical player and club records.
+The [complete Gold Edition 3.1.1 installer](../../downloads/README.md) includes this data. Start a new career to use the historical player and club records.
 
 The pack retains all 664 previously published team records and adds 61. It creates no leagues. Ambiguous club matches remain unresolved. The update preserves local corrections and leaves the error CSV in place.
 

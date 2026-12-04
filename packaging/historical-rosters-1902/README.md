@@ -19,7 +19,7 @@ quelle senza un anno di nascita accertato.
   La fonte supplementare sul campionato 1900 colloca Agar nel Genoa
   dal 1899 al 1905.
 
-Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in 1902.
+Use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md) and start a new career in 1902.
 
 ## Compilazione
 

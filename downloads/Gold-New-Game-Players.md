@@ -1,6 +1,6 @@
 # Aggiornamento Windows x64 — giocatori elaborati localmente
 
-> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The material below documents an earlier release.
+> For a fresh installation or an update, use the [complete Gold Edition 3.1.1 installer](README.md). The material below documents an earlier release.
 
 1. Chiudi il gioco e installa `Gold-New-Game-Players-1.0.0-x64-Setup.exe` nella cartella Gold Edition esistente.
 2. Avvia `game\add from downloaded database.exe` o il collegamento omonimo dentro `game`. Puoi anche aprire **Importa giocatori → Avvia preparatore** dal menu del gioco prima di iniziare una carriera. All’avvio si apre Esplora risorse: seleziona la cartella che contiene gli ZIP, ad esempio `C:\Program Files\CM 01-02 Gold Edition\game\Seasons`. Annulla chiude il preparatore senza avviare importazioni. Il programma separato elabora tutti gli ZIP della cartella, conserva il catalogo locale e prepara i nomi. Attendi `COMPLETATO` e controlla il riepilogo delle identità da correggere.

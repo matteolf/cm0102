@@ -10,7 +10,7 @@ Tallinna Kalev viene creato quando assente, senza confonderlo con Sillamäe Kale
 
 Il registro `clubs.tsv` contiene 664 club da conservare, inclusi quelli già
 riconosciuti. Il piano comprende 273 denominazioni assenti nel database storico
-di riferimento. Il numero effettivo creato dipende dal database selezionato:
+di riferimento. Il numero effettivo creato dipende dai club già presenti nei dati della carriera:
 i record esistenti vengono riutilizzati e quelli estinti riattivati.
 Nel controllo 1900: 258 nuovi e 13 riattivati, tutti senza competizioni;
 nel controllo 2001: 296 nuovi e 22 riattivati. Tutti i 664 club sono conservati.

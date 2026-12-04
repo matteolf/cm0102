@@ -1,6 +1,6 @@
 # Archived Windows updates
 
-For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md).
+For a fresh installation or an update, use the [complete Gold Edition 3.1.1 installer](README.md).
 
 These notes document changes originally shipped as separate Windows updates on 13 November 2026.
 

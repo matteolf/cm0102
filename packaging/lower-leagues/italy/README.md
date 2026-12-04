@@ -91,8 +91,8 @@ Nelle partenze precedenti la composizione dilettantistica usa il
 catalogo 2026/27 e tiene conto dei club già iscritti alle divisioni del
 database. L’opzione **Changing Rules** controlla l’evoluzione delle regole
 nazionali, compresa la transizione storica alla Serie C unica.
-I database Toscana distribuiti con Gold 3.1 restano utilizzabili come
-database personalizzati.
+Il gioco carica automaticamente il database della carriera dopo la conferma
+della data iniziale.
 
 Se tutti e nove i gironi di Serie D hanno concluso
 la stagione e ciascun girone di Serie C ha tre retrocesse, sale la prima

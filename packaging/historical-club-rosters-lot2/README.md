@@ -27,7 +27,7 @@ dichiara copertura dal 1950; resta per i lotti successivi. Pro Football Referenc
 
 ## Using the historical data
 
-Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
+Use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
 ## Verifiche
 CRC pack/catalogo, ID, date, CA/PA signed, attributi e metadati carriera verificati.

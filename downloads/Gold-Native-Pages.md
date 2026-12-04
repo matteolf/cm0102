@@ -1,6 +1,6 @@
 # Calendari Under e pagine preparatori/osservatori
 
-> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The material below documents an earlier release.
+> For a fresh installation or an update, use the [complete Gold Edition 3.1.1 installer](README.md). The material below documents an earlier release.
 
 Chiudere il gioco e avviare `Gold-Native-Pages-1.0.0-Setup.exe` nella cartella
 Gold Edition installata. Include le modifiche precedenti, Debug mode e lo ZIP

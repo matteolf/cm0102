@@ -1,6 +1,6 @@
 # Formati delle coppe per Gold Edition 2.6
 
-For current installations, use the [complete Gold Edition 3.1 installer](../../downloads/README.md).
+For current installations, use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md).
 
 Con **Regole variabili** le coppe adottano le regole successive durante
 la carriera. Le stagioni 2020/21 e 2021/22 usano il formato ordinario del

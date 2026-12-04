@@ -1,6 +1,6 @@
 # Diagnostica giocatori e salvataggi — Windows x64
 
-> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The material below documents an earlier release.
+> For a fresh installation or an update, use the [complete Gold Edition 3.1.1 installer](README.md). The material below documents an earlier release.
 
 Chiudi il gioco e avvia `Gold-State-Diagnostic-1.0.0-x64-Setup.exe`. Seleziona la cartella Gold Edition esistente. Il setup aggiorna solo il programma, conservando una copia `.before-state-diagnostic`; non distribuisce database o salvataggi.
 

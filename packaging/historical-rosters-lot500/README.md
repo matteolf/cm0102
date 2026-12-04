@@ -1,6 +1,6 @@
 # Historical databases — First batch of 500
 
-Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
+Use the [complete Gold Edition 3.1.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
 The cumulative catalogue adds 500 players and retains the 3,761 profiles from the 1902 squad package with Joseph William Agar. The first documented club was resolved for 494 new players. Six remain free agents because the import registry has no unambiguous match for their starting clubs.
 

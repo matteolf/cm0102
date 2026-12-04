@@ -1,6 +1,6 @@
 # Aggiornamento Debug mode
 
-> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The material below documents an earlier release.
+> For a fresh installation or an update, use the [complete Gold Edition 3.1.1 installer](README.md). The material below documents an earlier release.
 
 Chiudi il gioco e avvia `Gold-Debug-Update-1.0.0-Setup.exe`, scegliendo la
 cartella della Gold Edition gia installata. Questo e un aggiornamento del

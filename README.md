@@ -1,25 +1,25 @@
-# CM 01/02 Gold Edition 3.1
+# CM 01/02 Gold Edition 3.1.1
 
 ![Championship Manager 01/02 Gold Edition](site/assets/gold-edition.png)
 
-**Gold Edition 3.1 brings season-specific databases and competition rules, a worldwide league selector, historical careers, the Tuscan football pyramid, expanded club management and player import tools into one complete offline installation.**
+**Gold Edition 3.1.1 brings date-based career setup and historical competition rules, a worldwide league selector, historical careers, the Tuscan football pyramid, expanded club management and player import tools into one complete offline installation.**
 
-You can revisit 2001/02 with the classic database, take over a club in a later season, explore the early years of football or try to climb the Italian pyramid from a provincial division. Start by choosing your season and database, selecting your leagues and deciding whether competition rules should evolve over the course of your career.
+You can revisit 2001/02, take over a club in a later season, explore the early years of football or try to climb the Italian pyramid from a provincial division. Set **Changing Rules**, click **Start New Game**, confirm your starting date and select the leagues you want to play. Gold Edition loads the database for the career automatically.
 
 ## Download and installation
 
-Use the complete 3.1 package for a fresh installation or an update. The older standalone installers are listed in the archive for historical reference.
+Use the complete 3.1.1 package for a fresh installation or an update. The older standalone installers are listed in the archive for historical reference.
 
-**[Download CM 01/02 Gold Edition 3.1 — Complete Offline ZIP for Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.1.0-offline-r2.zip)**
+**[Download CM 01/02 Gold Edition 3.1.1 — Complete Offline ZIP for Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.1.1-offline.zip)**
 
 1. Download and extract the **entire ZIP**.
 2. Keep the **`installer-data`** folder next to **`Setup.exe`**.
 3. Run **`Setup.exe`**. For an update, close the game and player preparation tool first, then select your existing Gold Edition folder.
 4. Launch the game and start a **new career** to use the updated starting squads, club records and historical affiliations.
 
-The package includes the game, season databases, pictures, sounds, tactics and player preparation tool. Installation works offline after the ZIP has been extracted. The Tuscany 2026/27 database and the Italy–Uruguay early football data are both included.
+The package includes the game, historical data, pictures, sounds, tactics and the player preparation tool. Installation works offline after the ZIP has been extracted. The Tuscan league catalogue for 2026/27 and the Italy–Uruguay early football data are both included.
 
-[Release notes](docs/release/gold-3.1.md) · [Installer archive](downloads/ARCHIVIO.md)
+[Release notes](docs/release/gold-3.1.1.md) · [Installer archive](downloads/ARCHIVIO.md)
 
 ## Support Gold Edition
 
@@ -27,19 +27,15 @@ If you’d like to support development, database research and testing, you can b
 
 [![Buy me a coffee](site/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/cm0102gold)
 
-## 1. Seasons, databases and starting dates
+## 1. Starting dates and historical data
 
-- **25 bundled season databases from 2001/02 through 2025/26.** Choose a season in the setup screen and its database unpacks on first use.
-- **Classic databases.** The original 3.9.60 data, the 3.9.65 update and the official 3.9.68 data are available for the original era.
-- **Later-season snapshots.** The collection includes CM 01/02 Update Team databases and the Gold Edition Summer 2002, Summer 2004 and Summer 2006 databases.
-- **Custom databases.** Add a database folder to `Databases`, select it in setup and choose the season whose rules it should use.
-- **Manual or automatic start dates.** Use the automatic route for the selected season or choose a specific day and month within its starting year.
+In **Start New Game**, choose a starting year from **1900 to 2998**. Confirm the day and month for a manual start or use the automatic date based on the league calendar. The game prepares the career database before opening league selection.
 
-The starting date affects player eligibility, available historical affiliations and documented career endings. Database snapshots have their own starting squads. For example, using the Tuscany 2026/27 database with an earlier start date still gives you the 2026/27 lineups.
+The starting date affects player eligibility, available historical affiliations and documented career endings. Coverage varies by year.
 
 ## 2. Worldwide league selection and evolving competition rules
 
-The new-career selector groups **227 nations and territories** across **six geographical continents**. You can expand several groups, make your selections and collapse the groups while keeping those selections. The regional system includes **200 first divisions** selectable across supported start years from **1900 to 2998**. Available tiers and historical coverage vary by nation and database. Some regional competitions use a generic calendar.
+The new-career selector groups **227 nations and territories** across **six geographical continents**. You can expand several groups, make your selections and collapse the groups while keeping those selections. The regional system includes **200 first divisions** selectable across supported start years from **1900 to 2998**. Available tiers and historical coverage vary by nation and starting date. Some regional competitions use a generic calendar.
 
 **Changing Rules** lets supported competitions and regulations evolve as your career progresses. Switch the option off to keep the rules of your chosen starting season. The choice is stored with the career.
 
@@ -50,7 +46,7 @@ The new-career selector groups **227 nations and territories** across **six geog
 
 ## 3. Tuscany 2026/27 and the Italian football pyramid
 
-Enable **Italy** when creating a career. The Italian pyramid includes the Tuscan divisions with the database selected for that career. The regional groups use the 2026/27 catalogue as their starting point. Clubs already assigned to a professional or custom division keep that assignment for the selected start season.
+Enable **Italy** when creating a career. The game adds the Tuscan divisions to the Italian pyramid automatically. The regional groups use the 2026/27 catalogue as their starting point. Clubs already assigned to a professional or custom division keep that assignment for the selected start season.
 
 The senior catalogue covers **45 groups**, including all nine Serie D groups and the Tuscan levels below them.
 
@@ -69,7 +65,7 @@ The regional calendar uses a generic home-and-away format. Pistoia’s youth cat
 
 ## 4. Historical worlds, player careers and scouting data
 
-The complete package includes five historical database snapshots, **1965/66, 1970/71, 1984/85, 1993/94 and 1998/99**, plus a wider historical club and player catalogue.
+The historical data draws on snapshots from **1965/66, 1970/71, 1984/85, 1993/94 and 1998/99**, alongside a wider catalogue of clubs and players.
 
 - **Italy–Uruguay 1900–1910.** Early football players, clubs and career data are included. The updated package adds **467 career intervals** to the main timeline. The installation check confirmed that career records for all **656 covered identities** were retained.
 - **Club history and name matching.** Documented founding and dissolution dates help determine when supported clubs appear. Name aliases help resolve clubs recorded differently across databases.
@@ -114,14 +110,14 @@ Catalogue changes apply when preparing a **new career**. A running save keeps th
 
 ## Suggested first saves
 
-- **Classic CM:** Choose **2001/02**, select an official database and decide whether you want the rules to evolve.
-- **Modern career:** Choose a later season from the bundled databases and use the continent selector to build your league setup.
-- **Road to Serie D:** Enable Italy and start with a Terza Categoria club.
-- **Historical career:** Pick an early starting year and explore the available club records, historical affiliations and player intake.
+- **Classic CM.** Start in **2001** and decide whether you want the rules to evolve.
+- **Modern career.** Set a later starting date and use the continent selector to build your league setup.
+- **Road to Serie D.** Enable Italy and start with a Terza Categoria club.
+- **Historical career.** Pick an early starting year and explore the available club records, historical affiliations and player intake.
 
 ## Feedback and credits
 
-If you find a problem, please share the **Gold Edition version, database, starting date, selected leagues and Changing Rules setting**. Say whether it happened in a new career or after loading a save. For competition or promotion issues, include the competition name and in-game date. For import issues, include the affected ZIP name and the relevant report entry.
+If you find a problem, please share the **Gold Edition version, starting date, selected leagues and Changing Rules setting**. Say whether it happened in a new career or after loading a save. For competition or promotion issues, include the competition name and in-game date. For import issues, include the affected ZIP name and the relevant report entry.
 
 Gold Edition is an unofficial fan project. Credit goes to the original Championship Manager developers, the CM 01/02 Update Team and the researchers and contributors whose work supports the databases and competition rules.
 
