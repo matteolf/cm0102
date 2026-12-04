@@ -40,6 +40,7 @@
  * (start year), 4 the state (0, 1 unpack next, 2 error). Slot 5 held the version page until Q417 and stays 0.
  * Only numbers, so the screen needs no leave function. */
 #include "win.h"
+#include "ui_strings.h"
 #include "draw.h"
 #include "options.h"
 #include "season.h"
@@ -108,23 +109,21 @@
  * Summer 2002 takes its facts from SI's Xbox data of Championship Manager: Season 02/03 and its ratings from 3.9.68
  * (Summer 2002 spec, Q13; the text is Max's, Q44).
  * Never a person's name in the code. One table, so a later change is one line. */
-typedef struct { const char *name; const char *credit; } Credit;
+typedef struct { const char *name, *english, *italian; } Credit;
 static const Credit credits[] = {
-    {"3.9.68", "Data by Sports Interactive"},
-    {"3.9.60", "Data by Sports Interactive"},
-    {"3.9.65", "Data by Sports Interactive"},
-    {"Summer 2004", "Gold Edition database, ratings by the CM 01/02 Update Team"},
-    {"Summer 2006", "Gold Edition database, ratings by the CM 01/02 Update Team"},
-    {"Summer 2002", "Gold Edition database, data from CM 02/03"},
+    {"3.9.68", "Data by Sports Interactive", "Dati di Sports Interactive"},
+    {"3.9.60", "Data by Sports Interactive", "Dati di Sports Interactive"},
+    {"3.9.65", "Data by Sports Interactive", "Dati di Sports Interactive"},
+    {"Summer 2004", "Gold Edition database, ratings by the CM 01/02 Update Team", "Database Gold Edition, valutazioni del CM 01/02 Update Team"},
+    {"Summer 2006", "Gold Edition database, ratings by the CM 01/02 Update Team", "Database Gold Edition, valutazioni del CM 01/02 Update Team"},
+    {"Summer 2002", "Gold Edition database, data from CM 02/03", "Database Gold Edition, dati di CM 02/03"},
 };
-#define CREDIT_UPDATE_TEAM "Database by the CM 01/02 Update Team"
-#define CREDIT_CUSTOM "Your own database"
 
 const char *season_screen_credit(const char *name)
 {
     for (size_t i = 0; i < sizeof credits / sizeof credits[0]; i++)
-        if (!strcmp(credits[i].name, name)) return credits[i].credit;
-    return CREDIT_UPDATE_TEAM;
+        if (!strcmp(credits[i].name, name)) return ui_text(credits[i].english, credits[i].italian);
+    return ui_text("Database by the CM 01/02 Update Team", "Database del CM 01/02 Update Team");
 }
 
 /* ---- Layout C (Max, Q346): three decade rows, ten columns by the last digit of the start year ----
@@ -190,32 +189,37 @@ typedef struct { uint8_t r, g, b; } Rgb;
 
 /* The decades (Q346): the colour of the bar, a lighter colour for text on the dark details and the run of
  * seasons. The names come from seasons_db_decade_name (seasons_db.c): one table for every screen. */
-typedef struct { Rgb bar, text; const char *range; } DecadeLook;
+typedef struct { Rgb bar, text; const char *range, *italian; } DecadeLook;
 static const DecadeLook decade_look[3] = {
-    {{224, 138, 0}, {255, 184, 74}, "2001/02 to 2009/10"},
-    {{44, 154, 68}, {111, 216, 138}, "2010/11 to 2019/20"},
-    {{47, 98, 224}, {142, 170, 255}, "2020/21 to 2025/26"},
+    {{224, 138, 0}, {255, 184, 74}, "2001/02 to 2009/10", "Dal 2001/02 al 2009/10"},
+    {{44, 154, 68}, {111, 216, 138}, "2010/11 to 2019/20", "Dal 2010/11 al 2019/20"},
+    {{47, 98, 224}, {142, 170, 255}, "2020/21 to 2025/26", "Dal 2020/21 al 2025/26"},
 };
+static const char *decade_name(SeasonsDecade decade)
+{
+    static const char *const italian[] = {"Anni 2000", "Anni 2010", "Anni 2020"};
+    return ui_is_italian() && (unsigned)decade < 3 ? italian[decade] : seasons_db_decade_name(decade);
+}
 static const Rgb custom_bar = {138, 138, 160};
 
 /* The European cups of a season, for the details (the mockup's europe()). */
 static const char *europe_text(int y)
 {
-    if (y <= 2002) return "Champions League with two group stages, UEFA Cup, Intertoto Cup";
-    if (y == 2003) return "Champions League, UEFA Cup, Intertoto Cup";
-    if (y <= 2008) return "Champions League, UEFA Cup with groups, Intertoto Cup";
+    if (y <= 2002) return ui_text("Champions League with two group stages, UEFA Cup, Intertoto Cup", "Champions League con due fasi a gironi, Coppa UEFA, Coppa Intertoto");
+    if (y == 2003) return ui_text("Champions League, UEFA Cup, Intertoto Cup", "Champions League, Coppa UEFA, Coppa Intertoto");
+    if (y <= 2008) return ui_text("Champions League, UEFA Cup with groups, Intertoto Cup", "Champions League, Coppa UEFA con gironi, Coppa Intertoto");
     if (y <= 2020) return "Champions League, Europa League";
     if (y <= 2023) return "Champions League, Europa League, Conference League";
-    return "Champions League, Europa League, Conference League, each with a 36-club league phase";
+    return ui_text("Champions League, Europa League, Conference League, each with a 36-club league phase", "Champions League, Europa League e Conference League, tutte con 36 club nella fase campionato");
 }
 
 /* The tags of the tiles: text and box colours. */
-typedef struct { const char *text; Rgb box, ink; int boxed; } Tag;
-static const Tag tag_official = {"Official", {217, 168, 0}, {26, 18, 0}, 1};
-static const Tag tag_installed = {"Installed", {42, 154, 68}, {255, 255, 255}, 1};
-static const Tag tag_included = {"Included", {58, 62, 104}, {230, 233, 255}, 1};
-static const Tag tag_missing = {"Missing", {128, 32, 32}, {255, 255, 255}, 1};
-static const Tag tag_none = {"No database", {40, 40, 52}, {154, 154, 171}, 0};
+typedef struct { const char *text, *italian; Rgb box, ink; int boxed; } Tag;
+static const Tag tag_official = {"Official", "Ufficiale", {217, 168, 0}, {26, 18, 0}, 1};
+static const Tag tag_installed = {"Installed", "Installato", {42, 154, 68}, {255, 255, 255}, 1};
+static const Tag tag_included = {"Included", "Incluso", {58, 62, 104}, {230, 233, 255}, 1};
+static const Tag tag_missing = {"Missing", "Manca", {128, 32, 32}, {255, 255, 255}, 1};
+static const Tag tag_none = {"No database", "Nessun database", {40, 40, 52}, {154, 154, 171}, 0};
 
 static const Rgb yellow_rgb = {245, 224, 0}, navy_rgb = {14, 18, 66}, white_rgb = {255, 255, 255};
 static const Rgb pale_rgb = {214, 220, 255}, grey_text = {138, 138, 156}, greyed_box = {40, 40, 52};
@@ -257,11 +261,11 @@ static void scan_saves(void)
 /* ---- The data sets of the 2001/02 tile (item 11 of 0.6.1) ---- */
 
 /* In the order of the clicks. The tag is the short text of the tile, the name the text of the details. */
-typedef struct { const char *value, *name; } DataSet;
+typedef struct { const char *value, *name, *italian; } DataSet;
 static const DataSet data_sets[] = {
-    {"3.9.60", "3.9.60, original data"},
-    {"3.9.65", "3.9.65, December 2001 update"},
-    {"3.9.68", "3.9.68, with the summer 2002 transfers"},
+    {"3.9.60", "3.9.60, original data", "3.9.60, dati originali"},
+    {"3.9.65", "3.9.65, December 2001 update", "3.9.65, aggiornamento dicembre 2001"},
+    {"3.9.68", "3.9.68, with the summer 2002 transfers", "3.9.68, con i trasferimenti dell'estate 2002"},
 };
 #define DATA_SETS (int)(sizeof data_sets / sizeof data_sets[0])
 
@@ -324,7 +328,7 @@ void season_screen_database_text(char *out, size_t room)
 {
     const char *db = options_string(OPT_DATABASE);
     if (strncmp(db, "folder:", 7)) {
-        snprintf(out, room, "%s data", db);
+        snprintf(out, room, ui_text("%s data", "Dati %s"), db);
         return;
     }
     if (!season_code_on()) {                            /* RECOMP_SEASON_CODE=off: no folder is read */
@@ -333,8 +337,8 @@ void season_screen_database_text(char *out, size_t room)
     }
     int exists;
     const SeasonKnownDb *k = folder_db(db + 7, &exists);
-    if (!exists) snprintf(out, room, "3.9.68 data");
-    else if (k && k->role == SEASONS_ROLE_OFFICIAL_BASE) snprintf(out, room, "3.9.68 data");
+    if (!exists) snprintf(out, room, "%s", ui_text("3.9.68 data", "Dati 3.9.68"));
+    else if (k && k->role == SEASONS_ROLE_OFFICIAL_BASE) snprintf(out, room, "%s", ui_text("3.9.68 data", "Dati 3.9.68"));
     else if (k) snprintf(out, room, "%s", k->name);
     else dbfolders_label(db + 7, out, room);
 }
@@ -659,7 +663,7 @@ static int folder_fault(const char *name);
 /* A database name for the player: "Official data 3.9.68" for the data sets. */
 static void db_title(const char *name, char *out, size_t room)
 {
-    if (!strncmp(name, "3.9.", 4)) snprintf(out, room, "Official data %s", name);
+    if (!strncmp(name, "3.9.", 4)) snprintf(out, room, ui_text("Official data %s", "Dati ufficiali %s"), name);
     else snprintf(out, room, "%s", name);
 }
 
@@ -674,8 +678,8 @@ typedef struct {
 
 static const char *folder_fault_text(int fault)
 {
-    return fault == 1 ? "Rename this folder: its name starts or ends with a space."
-                      : "Rename this folder: its name holds a tab or another control character.";
+    return fault == 1 ? ui_text("Rename this folder: its name starts or ends with a space.", "Rinomina la cartella: il nome inizia o finisce con uno spazio.")
+                      : ui_text("Rename this folder: its name holds a tab or another control character.", "Rinomina la cartella: il nome contiene un carattere di controllo.");
 }
 
 static void details_of(int sel, Details *d)
@@ -687,8 +691,8 @@ static void details_of(int sel, Details *d)
         d->custom = 1;
         d->year = (int)node_slot(3);
         if (d->year < SEASONS_FIRST || d->year >= SEASONS_FIRST + SEASONS_COUNT) d->year = 2025;
-        snprintf(d->big, sizeof d->big, "Custom");
-        snprintf(d->decade, sizeof d->decade, "Season: %d/%02d", d->year, (d->year + 1) % 100);
+        snprintf(d->big, sizeof d->big, ui_text("Custom", "Personalizzato"));
+        snprintf(d->decade, sizeof d->decade, ui_text("Season: %d/%02d", "Stagione: %d/%02d"), d->year, (d->year + 1) % 100);
         d->decade_rgb = pale_rgb;
         d->top_rgb = custom_bar;
         int folder = (int)(node_slot(2) % (uint32_t)(list.custom_count ? list.custom_count : 1));
@@ -696,45 +700,45 @@ static void details_of(int sel, Details *d)
             dbfolders_label(list.custom[folder], d->db, sizeof d->db);
             int fault = folder_fault(list.custom[folder]);
             snprintf(d->credit, sizeof d->credit, "%s",
-                     fault ? folder_fault_text(fault) : "A folder in Databases. You name its season.");
+                     fault ? folder_fault_text(fault) : ui_text("A folder in Databases. You name its season.", "Scegli la stagione per la cartella in Databases."));
             if (fault) d->ok = 0;
         } else {
             d->ok = 0;
-            snprintf(d->db, sizeof d->db, "No folder found");
+            snprintf(d->db, sizeof d->db, ui_text("No folder found", "Nessuna cartella trovata"));
             snprintf(d->credit, sizeof d->credit,
-                     "Copy a database folder into Databases in the save folder, then open this screen again.");
+                     ui_text("Copy a database folder into Databases in the save folder, then open this screen again.", "Copia una cartella di database in Databases, nella cartella dei salvataggi, e riapri la schermata."));
         }
     } else {
         const SeasonsEntry *s = &list.season[sel];
         d->year = s->start_year;
         snprintf(d->big, sizeof d->big, "%s", s->label);
-        snprintf(d->decade, sizeof d->decade, "%s", seasons_db_decade_name(s->decade));
+        snprintf(d->decade, sizeof d->decade, "%s", decade_name(s->decade));
         d->decade_rgb = decade_look[s->decade].text;
         d->top_rgb = decade_look[s->decade].bar;
         if (s->start_year == SEASONS_FIRST) {
             int i = data_set_chosen();
-            snprintf(d->db, sizeof d->db, "%s", data_sets[i].name);
+            snprintf(d->db, sizeof d->db, "%s", ui_text(data_sets[i].name, data_sets[i].italian));
             snprintf(d->credit, sizeof d->credit, "%s", season_screen_credit(data_sets[i].value));
             if (data_set_next(i) != i) {
                 static char note[120];
-                snprintf(note, sizeof note, "Click the 2001/02 tile to change to %s.",
-                         data_sets[data_set_next(i)].name);
+                snprintf(note, sizeof note, ui_text("Click the 2001/02 tile to change to %s.", "Fai clic su 2001/02 per passare a %s."),
+                         ui_text(data_sets[data_set_next(i)].name, data_sets[data_set_next(i)].italian));
                 d->row_note = note;
             }
         } else {
-            db_title(s->database ? s->database : "No database", d->db, sizeof d->db);
+            db_title(s->database ? s->database : ui_text("No database", "Nessun database"), d->db, sizeof d->db);
             if (s->database) snprintf(d->credit, sizeof d->credit, "%s", season_screen_credit(s->database));
         }
         if (!s->database || s->status == SEASONS_NO_DATABASE || s->status == SEASONS_MISSING) d->ok = 0;
-        if (s->status == SEASONS_IN_DOWNLOAD) d->row_note = "The first start unpacks this database into Databases.";
-        else if (s->status == SEASONS_MISSING) d->row_note = "This database is not in this game folder.";
+        if (s->status == SEASONS_IN_DOWNLOAD) d->row_note = ui_text("The first start unpacks this database into Databases.", "Al primo avvio il database viene estratto in Databases.");
+        else if (s->status == SEASONS_MISSING) d->row_note = ui_text("This database is not in this game folder.", "Il database manca nella cartella del gioco.");
         d->row_rgb = pale_rgb;
     }
     start_date_text(d->year, d->start, sizeof d->start);
     snprintf(d->europe, sizeof d->europe, "%s", europe_text(d->year));
     if (state == 1) {
         static char unpack[120];
-        snprintf(unpack, sizeof unpack, "Unpacking %d/%02d into Databases. This takes a few seconds.", d->year,
+        snprintf(unpack, sizeof unpack, ui_text("Unpacking %d/%02d into Databases. This takes a few seconds.", "Estrazione di %d/%02d in Databases. Attendi qualche secondo."), d->year,
                  (d->year + 1) % 100);
         d->row_note = unpack;
         d->row_rgb = yellow_rgb;
@@ -752,15 +756,16 @@ static void custom_choices(const Details *d, int x, int y, int x2)
     int h = L->button_h, f = L->text_fonts[0];
     char a[16];
     snprintf(a, sizeof a, "%d/%02d", d->year, (d->year + 1) % 100);
-    int lw = text_w(f, "Season:") + 10, yw = text_w(f, a) + 16;
-    plabel(x, y, x + lw, y + h, 1, f, pale_rgb, "Season:");
+    int lw = text_w(f, ui_text("Season:", "Stagione:")) + 10, yw = text_w(f, a) + 16;
+    plabel(x, y, x + lw, y + h, 1, f, pale_rgb, ui_text("Season:", "Stagione:"));
     x += lw;
     pbutton(x, y, x + h, y + h, f, "<", CUSTOM_YEAR_ID, 0, d->year > SEASONS_FIRST);
     plabel(x + h, y, x + h + yw, y + h, 0xc, f, yellow_rgb, a);
     pbutton(x + h + yw, y, x + 2 * h + yw, y + h, f, ">", CUSTOM_YEAR_ID, 1, d->year < SEASONS_FIRST + SEASONS_COUNT - 1);
     x += 2 * h + yw + 12;
-    int nw = text_w(f, "Next folder") + 20;
-    if (list.custom_count > 1 && x + nw <= x2) pbutton(x, y, x + nw, y + h, f, "Next folder", FOLDER_ID, 0, 1);
+    const char *next_folder = ui_text("Next folder", "Prossima cartella");
+    int nw = text_w(f, next_folder) + 20;
+    if (list.custom_count > 1 && x + nw <= x2) pbutton(x, y, x + nw, y + h, f, next_folder, FOLDER_ID, 0, 1);
 }
 
 /* Classic: the strip below the grid. Two columns: the year, the decade and the start; the database, the
@@ -788,8 +793,8 @@ static void details_strip(const Details *d)
     y += line_h(df);
     y = paragraph(rx, y, width, tf, pale_rgb, d->credit, 2);
     if (!d->custom) {
-        int ew = text_w(tf, "Europe:") + 8;
-        plabel(rx, y + 2, rx + ew, y + 2 + line_h(tf), 1, tf, pale_rgb, "Europe:");
+        int ew = text_w(tf, ui_text("Europe:", "Europa:")) + 8;
+        plabel(rx, y + 2, rx + ew, y + 2 + line_h(tf), 1, tf, pale_rgb, ui_text("Europe:", "Europa:"));
         y = paragraph(rx + ew, y + 2, width - ew, tf, white_rgb, d->europe, 2);
     }
     y += 6;
@@ -830,8 +835,9 @@ static void details_panel(const Details *d)
         y += h + 6;
         if (list.custom_count > 1 && x + 300 > ex) {
             /* the Next folder button goes on its own row when the row above has no room */
-            int nw = text_w(2, "Next folder") + 20;
-            pbutton(x, y, x + nw, y + h, 2, "Next folder", FOLDER_ID, 0, 1);
+            const char *next_folder = ui_text("Next folder", "Prossima cartella");
+            int nw = text_w(2, next_folder) + 20;
+            pbutton(x, y, x + nw, y + h, 2, next_folder, FOLDER_ID, 0, 1);
             y += h + 6;
         }
     }
@@ -839,7 +845,7 @@ static void details_panel(const Details *d)
     y += 4;
     pbox(x, y, ex, y + 1, rule_rgb);
     y += 8;
-    plabel(x, y, ex, y + line_h(1), 1, 1, pale_rgb, "Europe");
+    plabel(x, y, ex, y + line_h(1), 1, 1, pale_rgb, ui_text("Europe", "Europa"));
     y += line_h(1);
     paragraph(x, y, w, 2, white_rgb, d->europe, 4);
 }
@@ -857,13 +863,16 @@ static void rules_row(const Layout *L, int x, int y)
     int h = L->link_h;
     uint32_t f = L->text_fonts[0];
     int on = season_screen_rules_on();
-    const char *name = "Changing rules", *note = on ? "The rules change each July, as they did in real life."
-                                                    : "The rules of the start season stay for the whole game.";
-    int nw = text_w(f, name) + 12, bw = text_w(f, "Off") + 28;
+    const char *name = ui_text("Changing rules", "Regole variabili"), *note = on ? ui_text("The rules change each July, as they did in real life.", "Le regole cambiano ogni luglio come nella realt\xe0.")
+                                                    : ui_text("The rules of the start season stay for the whole game.", "Le regole iniziali valgono per tutta la partita.");
+    const char *values[] = {ui_text("Off", "No"), ui_text("On", "S\xec")};
+    int nw = text_w(f, name) + 12, bw = text_w(f, values[0]) + 28;
+    int on_width = text_w(f, values[1]) + 28;
+    if (on_width > bw) bw = on_width;
     plabel(x, y, x + nw, y + h, 1, f, white_rgb, name);
     x += nw;
     for (int v = 1; v >= 0; v--) {
-        const char *t = v ? "On" : "Off";
+        const char *t = values[v];
         if (v == on)
             widget(1, px(x), py(y), px(x + bw), py(y + h), 0x221, rgb565(yellow_rgb), 0xc, f, rgb565(yellow_rgb), t, 0, 0);
         else
@@ -887,7 +896,7 @@ static void season_build(void)
     if (prev) snprintf(title, sizeof title, "%.259s", win_str(prev + NODE_TITLE));
     uint32_t p[1] = {text(title)};
     call(SET_PICTURE, 1, p);
-    uint32_t h[3] = {colour16(HEADING_RED), colour16(TEXT_LIGHT), text("Choose Season")};
+    uint32_t h[3] = {colour16(HEADING_RED), colour16(TEXT_LIGHT), text(ui_text("Choose Season", "Scegli stagione"))};
     call_this(HEADING, SCREENS, 3, h);
     uint32_t sb[2] = {4, 0};
     call(SIDE_BAR, 2, sb);
@@ -907,7 +916,7 @@ static void season_build(void)
     for (int dec = 0; dec < 3; dec++) {
         int y = L->grid_y + dec * (L->bar_h + L->bar_gap + L->tile_h + L->row_gap);
         bar(L->grid_x, y, L->grid_x + grid_w - 1, y + L->bar_h, decade_look[dec].bar,
-            seasons_db_decade_name((SeasonsDecade)dec), decade_look[dec].range);
+            decade_name((SeasonsDecade)dec), ui_text(decade_look[dec].range, decade_look[dec].italian));
         int ty = y + L->bar_h + L->bar_gap;
         for (int col = 0; col < 10; col++) {
             int year = 2000 + 10 * dec + col, i = year - SEASONS_FIRST;
@@ -915,6 +924,7 @@ static void season_build(void)
             const SeasonsEntry *s = &list.season[i];
             int tx = L->grid_x + col * (L->tile_w + L->tile_gap);
             Tag t = status_tag(s);
+            t.text = ui_text(t.text, t.italian);
             if (s->start_year == SEASONS_FIRST) t.text = data_sets[data_set_chosen()].value;   /* item 11 of 0.6.1 */
             tile(tx, ty, tx + L->tile_w - 1, ty + L->tile_h, s->label, t, decade_look[dec].bar, i,
                  s->status != SEASONS_NO_DATABASE, starred[i], sel == i);
@@ -923,10 +933,10 @@ static void season_build(void)
             int col = SEASONS_FIRST + SEASONS_COUNT - 2020;
             int tx = L->grid_x + col * (L->tile_w + L->tile_gap);
             char tag[40];
-            snprintf(tag, sizeof tag, list.custom_count == 1 ? "1 folder" : "%d folders", list.custom_count);
+            snprintf(tag, sizeof tag, list.custom_count == 1 ? ui_text("1 folder", "1 cartella") : ui_text("%d folders", "%d cartelle"), list.custom_count);
             Tag t = tag_included;
             t.text = tag;
-            tile(tx, ty, L->grid_x + grid_w - 1, ty + L->tile_h, "Custom database", t, custom_bar, CUSTOM_TILE, 1, 0,
+            tile(tx, ty, L->grid_x + grid_w - 1, ty + L->tile_h, ui_text("Custom database", "Database personalizzato"), t, custom_bar, CUSTOM_TILE, 1, 0,
                  sel == CUSTOM_TILE);
         }
     }
@@ -942,29 +952,29 @@ static void season_build(void)
     } else {
         panel(px(L->det_x1), py(L->det_y1), px(L->det_x2), py(L->det_y2));
         paragraph(L->det_x1 + L->pad, L->det_y1 + L->pad, L->det_x2 - L->det_x1 - 2 * L->pad, 2, pale_rgb,
-                  "Click a season to see its database.", 2);
+                  ui_text("Click a season to see its database.", "Scegli una stagione per vedere il database."), 2);
     }
 
     /* The changing rules switch at the foot of the strip, under the database column. */
     if (sel >= 0) rules_row(L, L->det_x1 + L->pad + 4 + L->left_w + 20, L->det_y2 - L->pad - L->link_h);
 
-    const char *more = "More versions of each season are on the Update Team's forum.", *open = "Open champman0102.co.uk";
+    const char *more = ui_text("More versions of each season are on the Update Team's forum.", "Trovi altre versioni sul forum dell\x92Update Team."), *open = ui_text("Open champman0102.co.uk", "Apri champman0102.co.uk");
     uint32_t lf = L->text_fonts[0];
     int link_w = text_w(lf, open) + 24;
     (void)more;
     pbutton(L->left + 4, L->link_y, L->right - link_w - 8, L->link_y + L->link_h,
-            lf, "Data iniziale...", DATE_ID, 0, sel >= 0);
+            lf, ui_text("Start date...", "Data iniziale..."), DATE_ID, 0, sel >= 0);
     pbutton(L->right - link_w, L->link_y, L->right, L->link_y + L->link_h, lf, open, LINK_ID, 0, 1);
 
     /* Back, and the yellow Start button of the chosen season. */
     int by = L->bottom_y, bh = L->bottom_h, sx = L->right - L->start_w;
-    pbutton(L->left, by, sx - 4, by + bh, 3, "Back", BACK_ID, 0, 1);
+    pbutton(L->left, by, sx - 4, by + bh, 3, ui_text("Back", "Indietro"), BACK_ID, 0, 1);
     char start[40];
     int state = (int)node_slot(4);
     int year = sel == CUSTOM_TILE ? (sel >= 0 ? d.year : 0) : sel >= 0 ? SEASONS_FIRST + sel : 0;
-    if (state == 1) snprintf(start, sizeof start, "Please wait");
-    else if (year) snprintf(start, sizeof start, "Start %d/%02d", year, (year + 1) % 100);
-    else snprintf(start, sizeof start, "Start");
+    if (state == 1) snprintf(start, sizeof start, "%s", ui_text("Please wait", "Attendi"));
+    else if (year) snprintf(start, sizeof start, ui_text("Start %d/%02d", "Avvia %d/%02d"), year, (year + 1) % 100);
+    else snprintf(start, sizeof start, "%s", ui_text("Start", "Avvia"));
     if (ok && state != 1)
         widget(2, px(sx), py(by), px(L->right), py(by + bh), 0x30, rgb565(yellow_rgb), 0xc, 3, rgb565(start_ink), start,
                CHOOSE_ID, 0);
@@ -1023,7 +1033,7 @@ static int choose_apply(void)
                     r.name, r.unpacked);
             if (st != SEASONS_PREPARE_OK) {
                 snprintf(error_text, sizeof error_text, "%s",
-                         r.error[0] ? r.error : "The database of this season cannot be started.");
+                         r.error[0] ? r.error : ui_text("The database of this season cannot be started.", "Impossibile avviare il database di questa stagione."));
                 seasons_db_scan(&list);
                 return 0;
             }
@@ -1041,7 +1051,7 @@ static int choose_apply(void)
     int a = options_set(OPT_DATABASE, value), b = options_set(OPT_SEASON, season_word);
     if (!a || !b || strcmp(options_string(OPT_DATABASE), value)) {
         /* options_set refused or changed the value: the next new game would start another data set. */
-        snprintf(error_text, sizeof error_text, "This database cannot be chosen: its folder name cannot be stored.");
+        snprintf(error_text, sizeof error_text, "%s", ui_text("This database cannot be chosen: its folder name cannot be stored.", "Impossibile selezionare il database: il nome della cartella non pu\xf2 essere salvato."));
         fprintf(stderr, "cm0102_recomp: database = %s was not stored as it is\n", value);
         return 0;
     }
@@ -1177,5 +1187,5 @@ int season_screen_prepare_year(int year,char *error,size_t room)
         if(!strcmp(value,"3.9.60")||!strcmp(value,"3.9.65")||!strcmp(value,"3.9.68"))return 1;
         if(options_set(OPT_DATABASE,"3.9.68")){win_data_set_changed();return 1;}
     }
-    snprintf(error,room,"%s",result.error[0]?result.error:"Impossibile preparare il database. Nessuna partita avviata.");return 0;
+    snprintf(error,room,"%s",result.error[0]?result.error:ui_text("Could not prepare the database.", "Impossibile preparare il database."));return 0;
 }

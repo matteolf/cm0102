@@ -1,9 +1,14 @@
 #ifndef GOLD_UI_STRINGS_H
 #define GOLD_UI_STRINGS_H
 #include "win.h"
+#include <stdbool.h>
 /* Original UI language selector (Config); database-name language is separate. */
+static inline bool ui_is_italian(void)
+{
+    return rd32(g_mem, 0x9eb2dcu) == 4;
+}
 static inline const char *ui_text(const char *english,const char *italian)
-{return rd32(g_mem,0x9eb2dcu)==4?italian:english;}
+{return ui_is_italian() ? italian : english;}
 static inline const char *ui_squad_name(unsigned team)
 {static const char *const en[]={"First team","Reserves","Under 20","Under 18","Under 16","Under 14","Juniores U19","Allievi U17","Allievi U16","Giovanissimi U15","Giovanissimi U14","Esordienti U13","Esordienti U12","Pulcini U11","Pulcini U10","Primi Calci U9","Primi Calci U8","Piccoli Amici U7","Piccoli Amici U6"};
  static const char *const it[]={"Prima Squadra","Riserve","Under 20","Under 18","Under 16","Under 14","Juniores U19","Allievi U17","Allievi U16","Giovanissimi U15","Giovanissimi U14","Esordienti U13","Esordienti U12","Pulcini U11","Pulcini U10","Primi Calci U9","Primi Calci U8","Piccoli Amici U7","Piccoli Amici U6"};
