@@ -5,6 +5,8 @@
 #include "club_teams.h"
 #include "youth_leagues_runtime.h"
 static int subteam_prepare_busy;
+int key_club_required(const char *name, const char *(*name_at)(uint32_t));
+static const char *subteam_key_name(uint32_t address) { return win_str(address); }
 static void subteam_ref(uint8_t *p,const int *map,int n)
 {int v=gets32(p);if(v>=0&&v<n)put32(p,(uint32_t)map[v]);}
 static int subteam_copy(const char *a,const char *b)
@@ -34,7 +36,8 @@ int season_records_prepare_subteams(const char *dir,char *report,size_t room)
  for(int i=0;i<nat;i++)if(gets32(row(&db,T_NAT_CLUB,i))!=n+i)goto done;
  for(int i=0;i<n;i++){
   uint8_t *c=row(&db,T_CLUB,i);char name[52],base[52],key[52];field(c+4,51,name);
-  if(!gold_club_alias_base(name,base))continue;gold_club_parent_key(base,key);
+  if(!gold_club_alias_base(name,base) || key_club_required(name, subteam_key_name))continue;
+  gold_club_parent_key(base,key);
   int found=-1,matches=0;
   for(int j=0;j<n;j++){
    uint8_t *p=row(&db,T_CLUB,j);char full[52],shortname[27],candidate[52],unused[52];
