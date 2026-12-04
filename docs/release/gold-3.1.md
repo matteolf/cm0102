@@ -6,6 +6,10 @@ For a new career with the regional pyramid, select the custom database **Toscana
 
 The Pistoia youth entries identify clubs and teams in the database. Standalone Pistoia youth and provincial cup calendars are still pending. [Regional data and rules](../../packaging/lower-leagues/italy/README.md)
 
+## Early football data
+
+The full installer includes the Italy–Uruguay 1900–1910 players, clubs and career intervals. Existing career records take precedence where the timelines overlap.
+
 ## Player import
 
 Open **Import Players** to launch the player preparation tool. Its right side lists fully imported ZIP files separately from partial or rejected archives. **Open import reports** opens the folder containing the detailed report and `correzioni.csv`. After editing the correction file, choose **Re-import corrections CSV**. [Recovery instructions](../player-import-recovery.md)

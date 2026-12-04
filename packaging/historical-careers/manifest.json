@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date_rules": 4,
-  "people": 391034,
-  "interval_rows": 1190633,
+  "people": 391367,
+  "interval_rows": 1191100,
   "ambiguous_seasons_held": 226625,
   "sources": [
     {
@@ -218,7 +218,7 @@
   ],
   "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
   "save_policy": "New careers only; existing saves keep game transfers.",
-  "sha256": "a20506f9011d5a0052e6891901bc3053eca025b39d6e102010d9a233ffea9ff6",
+  "sha256": "5459cf56cd2f7e1051f50ae78440348bd4ee0ef854db0ebef16e0b60263de096",
   "biography_inputs": [
     {
       "file": "packaging/early-football/biographies.json",
@@ -261,5 +261,9 @@
       "https://www.carrierecalciatori.it/it/giocatori/4712-Enrico%20Buonocore",
       "https://it.wikipedia.org/wiki/Enrico_Buonocore"
     ]
+  },
+  "early_italy_uruguay": {
+    "supplemental_intervals": 467,
+    "source": "packaging/early-football-1900-1910/HistoricalCareers/careers.tsv.zip"
   }
 }

@@ -6,7 +6,7 @@ Pacchetto cumulativo: 338 nuovi giocatori (191 italiani, 85 uruguagi, 62 di altr
 
 ## Installazione
 
-Chiudere il gioco e installare `Gold-Data-2.22-Italy-Uruguay-1900-1910-x64-Setup.exe` nella cartella di Gold 2.22. Iniziare una nuova partita per utilizzare i nuovi giocatori. Il setup installa dati già preparati: nessuno ZIP sorgente viene analizzato all'avvio.
+The historical data is included in the [complete Gold Edition 3.1 installer](../../downloads/README.md). Start a new career to use the historical player and club records.
 
 Il pacchetto conserva tutte le 664 registrazioni di squadre già distribuite e ne aggiunge 61, senza creare campionati. Gli abbinamenti non verificabili restano irrisolti anziché assegnare una squadra omonima arbitraria. Le correzioni locali e il CSV degli errori non vengono riaperti o rigenerati.
 
