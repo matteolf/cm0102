@@ -1,3 +1,4 @@
+!include "gold-club-catalog.nsh"
 !include "gold-branding.nsh"
 !include "player-data.nsh"
 !include "historical-additions.nsh"
@@ -199,13 +200,8 @@ Section "Install"
 !endif
 !ifdef GOLD_REPAIR_CLUBS
   SetOutPath "$INSTDIR\game"
-  File "/oname=catalog-club-aliases.tsv" "../catalog-club-aliases.tsv"
   CreateShortCut "$INSTDIR\game\Repair catalogue clubs.lnk" "$INSTDIR\game\add from downloaded database.exe" "--repair-clubs"
-  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --repair-clubs' $0
-  ${If} $0 != 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "Club catalogue repair could not finish. Close the game and run Repair catalogue clubs from the game folder."
-    SetErrorLevel 7
-  ${EndIf}
+  !insertmacro InstallGoldClubCatalog
 !endif
 !ifdef GOLD_TUSCANY_DB
   SetShellVarContext current

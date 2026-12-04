@@ -1,8 +1,8 @@
-# Grafica Gold Edition
+# Gold Edition artwork
 
-Il marchio Gold Edition è condiviso dal sito, dal pacchetto Mac e dalla schermata di avvio. Il file introduttivo usa 520×520 pixel in formato RGB565 e 46 colori, come l'immagine originale su cui si basa l'allocazione del motore.
+The website, Mac package and game intro share the Gold Edition artwork. The intro uses 520 × 520 RGB565 pixels and a 46-colour palette to match the original engine's allocation.
 
-Per rigenerare la grafica servono Python, Pillow e i caratteri DejaVu Sans e Serif.
+To regenerate the files, install Python, Pillow and the DejaVu Sans and Serif fonts.
 
 ```sh
 python3 tools/logo/make_gold_logo.py site/assets/gold-edition.png
