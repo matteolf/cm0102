@@ -417,7 +417,9 @@ def run():
         command('sync-errors','--export');meta,full,cols=db_read('sync-errors')
         player=next(r for r in full if r['tipo']=='giocatore')
         command('sync-errors','--csv',db_write('sync-errors',meta,[player],cols));assert not csv_rows('sync-errors')
-        _,data,people=invoke('free-agents',[16]);assert people['Alpha'][430:432]==b'FA' and not people['Alpha'][196]
+        _,data,people=invoke('free-agents',[16])
+        assert not people['Alpha'][196]
+        assert struct.unpack_from('<H',people['Alpha'],430)[0]==(0x8000|2008)
         _,data,people=invoke('nicknames',[17]);assert struct.unpack_from('<I',data,12)[0]==2
         assert all(not data[24+i*432+32] and data[24+i*432+84] for i in range(2))
         _,data,people=invoke('exact-homonyms',[18]);assert set(people)=={'Alpha'} and not csv_rows('exact-homonyms')
