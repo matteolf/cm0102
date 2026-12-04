@@ -1,9 +1,9 @@
-# CM 01/02 Gold Edition 3.0
+# CM 01/02 Gold Edition 3.1
 
-**[Scarica il gioco completo offline per Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-subteams-offline.zip)**
+**[Download the complete offline game for Windows x64](https://github.com/matteolf/cm0102/releases/download/v3.1.0/CM0102-Gold-Edition-3.1.0-Windows-x64.zip)**
 
-Estrai tutto lo ZIP e avvia **Setup.exe**, con la cartella `installer-data`
-accanto. Include già la correzione permanente del catalogo, delle riserve e del raggruppamento geografico. Puoi installare da zero o aggiornare la cartella Gold già in uso.
-[Note di versione](docs/release/gold-3.0.md) · [Archivio degli installer](downloads/ARCHIVIO.md)
+Extract the ZIP and run **Setup.exe**. Use it for a fresh installation or to update your existing Gold Edition. The installer includes the new Gold Edition artwork and the Tuscany 2026/27 database, including the Pistoia youth club catalogue.
 
-Per includere dati giocatori aggiornati nelle compilazioni successive: [esportazione e caricamento del pacchetto](packaging/player-data/README.md).
+[Release notes](docs/release/gold-3.1.md) · [Installer archive](downloads/ARCHIVIO.md)
+
+For future builds, see how to [export and upload the player data package](packaging/player-data/README.md).

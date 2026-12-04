@@ -197,6 +197,23 @@ Section "Install"
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"
 !endif
+!ifdef GOLD_REPAIR_CLUBS
+  SetOutPath "$INSTDIR\game"
+  File "/oname=catalog-club-aliases.tsv" "../catalog-club-aliases.tsv"
+  CreateShortCut "$INSTDIR\game\Repair catalogue clubs.lnk" "$INSTDIR\game\add from downloaded database.exe" "--repair-clubs"
+  ExecWait '"$INSTDIR\game\add from downloaded database.exe" --repair-clubs' $0
+  ${If} $0 != 0
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Club catalogue repair could not finish. Close the game and run Repair catalogue clubs from the game folder."
+    SetErrorLevel 7
+  ${EndIf}
+!endif
+!ifdef GOLD_TUSCANY_DB
+  SetShellVarContext current
+  SetOverwrite off
+  SetOutPath "$APPDATA\cm0102\Databases\Toscana 2026-27 (Gold 3.1)"
+  File "${GOLD_TUSCANY_DB}\*.dat"
+  SetOverwrite on
+!endif
   SetOutPath "$INSTDIR"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"

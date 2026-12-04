@@ -1,14 +1,10 @@
-# Download Gold Edition
+# Gold Edition downloads
 
-[Ultimo aggiornamento: rimozione dei club (R), (R) Two e Under separati](Gold-Update-3.0.0-Remove-Reserve-Clubs-x64-Setup.exe). Include la preparazione fisica dei database delle nuove carriere. [Dettagli e limiti](../docs/release/gold-3.0-subteams.md).
+**[Download the complete offline game for Windows x64](https://github.com/matteolf/cm0102/releases/download/v3.1.0/CM0102-Gold-Edition-3.1.0-Windows-x64.zip)**
 
-[Ultimo aggiornamento: catalogo e nazioni](Gold-Update-3.0.0-World-Catalog-x64-Setup.exe). Incluso automaticamente nel nuovo setup completo. [Dettagli](../docs/release/gold-3.0-world-catalog.md).
+Extract the ZIP and run **Setup.exe**. Use it for a fresh installation or to update your existing Gold Edition. The installer includes the new Gold Edition artwork and the Tuscany 2026/27 database, including the Pistoia youth club catalogue.
 
-[Aggiornamento Gold 3.0: riserve e catalogo Under](Gold-Update-3.0.0-Reserves-Under-x64-Setup.exe). Correzione permanente del catalogo e attributi mancanti basati sulla CA. [Istruzioni e limiti](Gold-3.0-Squad-Catalog.md).
-
-[Gold Edition 3.0 — gioco completo offline Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-subteams-offline.zip).
-Estrai tutto lo ZIP e avvia Setup.exe. Il pacchetto include il gioco e gli aggiornamenti successivi alla 2.6.
-[Note di versione](../docs/release/gold-3.0.md)
+[Release notes](../docs/release/gold-3.1.md) · [Installer archive](ARCHIVIO.md)
 
 ## Gold Edition 2.6
 
