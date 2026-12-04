@@ -1,5 +1,7 @@
 # Gold Edition 2.07 preview 9: Lionel Messi e CSV senza action
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.7-preview9/downloads/Gold-Update-2.07-preview9-Messi-CSV-x64-Setup.exe).
 
 Chiudere gioco e preparatore; installare nella cartella Gold Edition esistente e avviare `Avvia Gold Edition.lnk`. Il setup aggiorna entrambi gli eseguibili, mantiene dati/impostazioni/salvataggi e conserva il programma precedente come `.before-2.07-preview9`. La versione nelle impostazioni e **2.07 preview 9**.

@@ -1,9 +1,6 @@
 # Campionati di Europa e Americhe per Gold Edition 2.6
 
-Ogni setup Windows x64 funziona su Gold Edition 2.6 e attiva la propria regione.
-I tre setup usano la stessa versione del programma e si possono installare in
-qualsiasi ordine. Il programma riconosce anche i precedenti setup Oceania,
-Africa e Asia attraverso le copie di backup create nelle installazioni.
+For current installations, use the [complete Gold Edition 3.1 installer](../../downloads/README.md).
 
 - Europa aggiunge 34 prime divisioni alle 21 già giocabili. Il Liechtenstein
   usa un campionato simulato con i suoi club. Nel mondo reale questi club

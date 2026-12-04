@@ -1,5 +1,7 @@
 # Gold 2.08 — Assistente in Tattiche
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica l'aggiornamento Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.8-tactics/downloads/Gold-Update-2.08-Tactics-Assistant-x64-Setup.exe).
 
 Installare prima **2.07 preview 11**, chiudere il gioco e installare questo file nella stessa cartella. Avviare **Avvia Gold Edition.lnk**. Questo aggiornamento separato distribuisce soltanto l'eseguibile del gioco; non reinstalla database, preparatore o modifiche ai dati. Conserva impostazioni e salvataggi. Il programma precedente viene copiato con suffisso `.before-2.08`.

@@ -1,5 +1,7 @@
 # Prepara database: pulizia, preparazione e spazio
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il pulsante **Importa giocatori > Prepara database** esegue ora queste operazioni:
 
 1. Richiede la compressione dei cataloghi, backup e CSV esistenti per liberare spazio prima di scrivere la nuova generazione. Restano i limiti NTFS gia descritti in `import-storage-compression.md`; l'eventuale indisponibilita viene segnalata senza annullare la pulizia.

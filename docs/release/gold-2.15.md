@@ -1,5 +1,7 @@
 # Gold 2.15 — Pato e Legends verificati
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.15/downloads/Gold-Update-2.15-Reviewed-Legends-x64-Setup.exe).
 
 Richiede Gold **2.13 o 2.14**. Chiudi il gioco, esegui il setup nella stessa

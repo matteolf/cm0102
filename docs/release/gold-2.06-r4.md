@@ -1,5 +1,7 @@
 # Gold Edition 2.06 aggiornata (r4)
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.6-r4/downloads/Gold-Update-2.06-r4-x64-Setup.exe).
 
 Chiudi il gioco e installa nella cartella Gold Edition esistente, poi riapri il profilo. Versione mostrata: **2.06 r4**. Conserva dati, impostazioni e salvataggi. Backup programma `.before-2.06-r4`; rimuove i precedenti backup eseguibile.

@@ -1,5 +1,7 @@
 # Rimozione dei club secondari dal database delle nuove carriere
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il caso mostrato (Mattia Liberali al Milan (R), Inter (R) Two ancora nella ricerca)
 non era risolto dalla sola correzione del catalogo: il database iniziale poteva
 contenere già quei club. Ora la preparazione rimuove fisicamente le righe dei

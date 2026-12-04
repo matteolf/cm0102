@@ -1,5 +1,7 @@
 # Gold Edition 2.0 — installazione completa Windows x64
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 ## Download e installazione
 
 [Scarica il pacchetto completo 2.0](https://github.com/matteolf/cm0102/archive/refs/tags/gold-edition-2.0.0-installer.zip).

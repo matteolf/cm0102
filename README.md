@@ -8,6 +8,8 @@ You can revisit 2001/02 with the classic database, take over a club in a later s
 
 ## Download and installation
 
+Use the complete 3.1 package for a fresh installation or an update. The older standalone installers are listed in the archive for historical reference.
+
 **[Download CM 01/02 Gold Edition 3.1 — Complete Offline ZIP for Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.1.0-offline-r2.zip)**
 
 1. Download and extract the **entire ZIP**.

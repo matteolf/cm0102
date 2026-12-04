@@ -1,5 +1,7 @@
 # Gold 2.19 — titolo leggibile e creazione con tutti i giocatori
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.19/downloads/Gold-Update-2.19-Readable-Title-x64-Setup.exe).
 
 Richiede **2.18**. Chiudi il gioco e installa nella stessa cartella.

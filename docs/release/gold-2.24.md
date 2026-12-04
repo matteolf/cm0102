@@ -1,5 +1,7 @@
 # Gold 2.24 — offerte ai club e prestiti
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Nel menu del giocatore, sotto **Imposta stato nella rosa**, aggiunge **Trasferimenti**, con apertura a sinistra:
 
 - **Offri in trasferimento**: usa il prezzo richiesto già impostato.

@@ -1,5 +1,7 @@
 # Gold 2.09 — Piede preferito e lato della formazione
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.9/downloads/Gold-Update-2.09-Foot-Side-x64-Setup.exe).
 
 Richiede **Gold 2.08** già installata. Chiudere il gioco, installare nella stessa

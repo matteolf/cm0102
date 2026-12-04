@@ -1,5 +1,7 @@
 # CM 01/02 Gold Edition 3.0
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il pacchetto per Windows x64 comprende il gioco completo della Gold Edition
 2.6 e i suoi aggiornamenti successivi. Estrai tutto lo ZIP e avvia
 `Setup.exe` dalla cartella che contiene anche `installer-data`.

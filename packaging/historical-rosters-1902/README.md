@@ -19,12 +19,7 @@ quelle senza un anno di nascita accertato.
   La fonte supplementare sul campionato 1900 colloca Agar nel Genoa
   dal 1899 al 1905.
 
-Chiudi gioco e preparatore, quindi installa nella cartella di Gold 2.5 o 2.5.1.
-Crea una nuova partita con anno iniziale 1902. L'installer include i tre lotti
-precedenti e usa il preparatore già installato. Copia eventuali tabelle club e
-carriere preesistenti in `game/HistoricalResearch/Rose-1902` prima di installare
-quelle cumulative. Il motore Gold può completare l'inserimento dei giocatori
-all'arrivo nella schermata principale.
+Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in 1902.
 
 ## Compilazione
 

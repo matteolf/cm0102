@@ -1,5 +1,7 @@
 # Gold 2.10 — Modifica ruoli giocatore
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.10/downloads/Gold-Update-2.10-Role-Editor-x64-Setup.exe).
 
 Richiede **2.09** già installata. Chiudere il gioco e installare nella stessa

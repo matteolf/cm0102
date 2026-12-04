@@ -1,5 +1,7 @@
 # Gold Edition 2.02 — ricerca Nascoste e pannelli Under
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/raw/refs/tags/v2.0.2/downloads/Gold-Update-2.02-x64-Setup.exe).
 
 A gioco chiuso, avviare il setup di aggiornamento e selezionare l'installazione completa Gold Edition 2.0. Avviare poi `Avvia Gold Edition.lnk`. La versione visibile è 2.02 (risorsa Windows 2.0.2). Il programma precedente viene conservato come `.before-2.02`; il backup `.before-2.01` viene rimosso solo dopo la sostituzione del programma. Non vengono rimossi o spostati salvataggi, database, ZIP o impostazioni.

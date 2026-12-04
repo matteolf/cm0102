@@ -1,5 +1,7 @@
 # Gold Edition 2.5 — installazione completa
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il pacchetto completo offline](https://github.com/matteolf/cm0102/archive/refs/tags/v2.5.0-installer.zip).
 Estrai **tutto** e avvia **Setup.exe**.
 

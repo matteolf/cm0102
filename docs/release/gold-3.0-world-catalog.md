@@ -1,5 +1,7 @@
 # Gold 3.0: pacchetto completo con catalogo e nazioni corretti
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Installazione completa offline](https://github.com/matteolf/cm0102/archive/refs/tags/v3.0.0-world-catalog-offline.zip).
 Estrarre tutto lo ZIP e avviare Setup.exe lasciando accanto installer-data.
 

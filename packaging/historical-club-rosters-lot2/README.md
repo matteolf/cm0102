@@ -25,16 +25,9 @@ sul calcio africano, FootballDatabase.eu, FBref e Legends Database. FBref rispon
 dichiara copertura dal 1950; resta per i lotti successivi. Pro Football Reference
 è escluso perché riguarda football americano, come confermato dall'utente.
 
-## Installazione
-Chiudi gioco e preparatore. Avvia Gold-Database-Storici-Lotto-2-x64-Setup.exe
-nella cartella Gold 2.5 o 2.5.1. È un aggiornamento dei dati; non cambia il programma.
-Contiene anche i profili del lotto 1: puoi installarlo direttamente su Gold 2.5.
-Attendi la sincronizzazione. La spunta finale Avvia Gold Edition è selezionata.
-Correzioni ed eliminazioni locali restano prioritarie; i .sav non vengono riscritti.
-Per vedere i nuovi profili, crea una partita in un anno compatibile con la carriera.
-Dopo sincronizzazione riuscita elimina solo le precedenti copie note dei pacchetti
-in game/EarlyFootballImports; conserva catalogo utente, CSV personali e salvataggi.
-In caso di mancata sincronizzazione ripeti dal preparatore prima della nuova partita.
+## Using the historical data
+
+Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
 ## Verifiche
 CRC pack/catalogo, ID, date, CA/PA signed, attributi e metadati carriera verificati.

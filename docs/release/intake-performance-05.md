@@ -1,5 +1,7 @@
 # Aggiornamento 05 — Inserimento giocatori
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il controllo dell'importazione confrontava sempre il club del contratto con la squadra richiesta. Il costruttore originale (`0x85ea42..0x85ea6d`) può invece registrare il contratto con la società madre e lasciare il giocatore nella squadra B/C. Ora il controllo applica esattamente la relazione e il flag restituiti da `0x540a50`, conservando la distinzione fra squadra del giocatore e società del contratto. Questo elimina i falsi «incomplete placement» dovuti a questa relazione; le righe fornite dall'utente non contenevano i dettagli necessari per attribuire ogni singolo avviso allo stesso caso.
 
 ## Lavoro ridotto

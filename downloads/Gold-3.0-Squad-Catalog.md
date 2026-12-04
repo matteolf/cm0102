@@ -1,5 +1,7 @@
 # Gold 3.0: riserve, club secondari e valori mancanti
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](README.md). The material below documents an earlier release.
+
 Chiudi il gioco e avvia **Gold-Update-3.0.0-Reserves-Under-x64-Setup.exe**
 selezionando la cartella della Gold Edition completa. Il setup aggiorna il gioco
 alla main 221f41ed con queste correzioni e il preparatore offline. Conserva una

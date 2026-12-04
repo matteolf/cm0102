@@ -1,5 +1,7 @@
 # Squadra Under nel titolo del profilo
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il titolo dei giocatori con club viene disegnato dal testo con collegamenti nativo `comp_text` (0x4aeaf0), attraverso quattro percorsi del profilo. La precedente correzione agiva soltanto sul titolo semplice 0x803f30 chiamato a 0x871000, saltato da quei percorsi: per questo il titolo restava «Milan Riserve».
 
 Il renderer ora prende la categoria effettiva dall'assegnazione del giocatore e sostituisce il solo suffisso dopo il collegamento al club, per esempio **29. Massimo De Martin (Milan Under 18)**. Restano intatti numero di maglia, token e destinazioni dei collegamenti al giocatore e al club, lingua e impaginazione nativa. Funziona per Under 20/18/16/14 e per i rientri alla prima squadra; senza un'assegnazione esplicita usa il titolo nativo. Il nome del club e i dati di squadra non vengono rinominati.

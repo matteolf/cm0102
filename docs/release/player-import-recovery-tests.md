@@ -1,5 +1,7 @@
 # Player import recovery — verifica del 2026-11-11
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Base: `67e95b025f9d2a8903bb86b173d220b82b355157`. Installer di aggiornamento per Windows 10/11 x64: `Gold-Import-Recovery-1.0.0-x64-Setup.exe`.
 
 ## Test automatici eseguiti

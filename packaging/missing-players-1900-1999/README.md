@@ -14,17 +14,9 @@ CA/PA e attributi sono stime editoriali; i valori non sono attribuiti alle fonti
 I piedi restano neutri se non documentati. Il termine certo di carriera è distinto
 dall'ultima presenza documentata; non si forza il ritiro nei salvataggi alternativi.
 
-## Installazione
-Chiudi gioco e preparatore. Avvia Gold-Database-Storici-Lotto-1-x64-Setup.exe,
-seleziona la cartella Gold 2.5/2.5.1 e attendi la sincronizzazione. Il pacchetto
-aggiorna solo i dati, senza sostituire il programma o cambiare la sua versione.
-Alla fine è selezionato Avvia Gold Edition. Per verificare gli inserimenti usa una
-nuova partita con anno compatibile con la carriera; le normali regole dell'intake
-restano attive. Il pacchetto non riscrive direttamente un file .sav.
-Se la sincronizzazione fallisce, ripetila dal preparatore prima di creare la partita.
-Correzioni ed eliminazioni locali restano prioritarie. Nessuna modifica alla rete.
-Solo dopo sincronizzazione riuscita viene eliminata la precedente copia di fabbrica
-in game/EarlyFootballImports; cataloghi locali, CSV personali e salvataggi restano intatti.
+## Using the historical data
+
+Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
 ## Riproduzione
 Estrattore: tools/historical/extract_sourced_rosters.py. Le righe fattuali verificate

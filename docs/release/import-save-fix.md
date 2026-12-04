@@ -1,5 +1,7 @@
 # Correzione errore di salvataggio importazione
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il precedente pack aveva un limite di 400.000 giocatori disponibili, inferiore ai 2.000.000 di identita ammessi dal catalogo. Superando il primo limite, la scrittura falliva e mostrava il generico messaggio «Impossibile salvare l'importazione». Questo e un difetto riprodotto, non ancora una conferma della causa dell'errore sul PC dell'utente: anche spazio, permessi o file bloccati possono provocarlo.
 
 Il limite del pack e ora condiviso tra scrittore e lettore dell'intake ed e pari a 2.000.000. Riguarda il catalogo delle sorgenti, non il numero di giocatori attivi ammessi in una carriera. Nessuna selezione o troncamento automatico elimina giocatori per rientrare nel limite. Prima di scrivere viene controllata la capacita supportata.

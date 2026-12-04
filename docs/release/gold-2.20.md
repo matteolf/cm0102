@@ -1,5 +1,7 @@
 # Gold Edition 2.20 — carriere, Leggende e 1.000 giocatori
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Richiede Gold **2.19**. Chiudere il gioco ed eseguire il setup nella cartella
 dell'installazione esistente. Le correzioni alle rose iniziali, alle abilità e
 le nuove identità si applicano a una **nuova partita**. I salvataggi conservano

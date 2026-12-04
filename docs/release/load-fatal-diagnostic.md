@@ -1,5 +1,7 @@
 # Recuperare il motivo della chiusura a fine caricamento
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il log fornito arriva a «Carica Dati Partita 45/45», registra «skipped the box CD Not Required» e termina con il solo prefisso «recomp:». Il percorso fisico del salvataggio e G:/il mio drive/cmgames/Milan.sav. Non contiene il motivo della terminazione.
 
 `rt_fatal` scriveva il prefisso e il ritorno a capo tramite `fprintf` intercettato dal logger persistente, ma il messaggio variabile tramite `vfprintf` diretto: il motivo veniva mandato solo alla console e mancava nel file. Ora formatta prima il messaggio e lo invia in un'unica chiamata, con prefisso FATAL, a console e log. Il codice di uscita resta 70.

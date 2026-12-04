@@ -1,5 +1,7 @@
 # Aggiornamento 10 — navigazione e grafica native delle Under
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 ## Schermate club
 
 Le Under 20/18/16/14 mantengono il renderer originale 0x454900: intestazione, cinque schede superiori, cinque comandi inferiori, rosa, Visualizza/Ordina/Filtra/Assistente, profili, tattiche e allenamento. Le selezioni e i record tattici restano separati per club e categoria; prima squadra e riserve mantengono il percorso originale.

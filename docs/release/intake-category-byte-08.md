@@ -1,5 +1,7 @@
 # Aggiornamento 08 — categorie delle preferenze durante l'intake
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il chiamante originale scrive la categoria con un'istruzione byte nello slot dello stack precedentemente usato per il puntatore staff, poi passa il DWORD intero. Il remover originale legge soltanto il byte basso. Il precedente controllo `type > 64` rifiutava gli argomenti validi con byte superiori residui, disabilitando il salto delle 64 ricerche vuote per giocatore.
 
 Il controllo usa ora `type & 0xff` prima di validare l'intervallo 1..64. Le condizioni sul chiamante, sullo staff corrente e sull'assenza di preferenze restano necessarie. Questo corregge una perdita di prestazioni; non costituisce una diagnosi delle precedenti variazioni degli attributi.

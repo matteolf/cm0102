@@ -1,32 +1,14 @@
-# Database storici — Sesto lotto da 1461
+# Historical databases — Sixth batch of 1,461
 
-Il pacchetto aggiunge 1461 profili e include i 128 già verificati rimasti
-fuori dal Lotto 5. Le schede riportano i riferimenti e il tipo di osservazione.
+Use the [complete Gold Edition 3.1 installer](../../downloads/README.md) and start a new career in a year covered by the player's documented career.
 
-- Rose e biografie di [CarriereCalciatori](https://www.carrierecalciatori.it/it/calciatori)
-  e dati anagrafici del [registro Reep](https://github.com/withqwerty/reep).
-- Presenze alle Olimpiadi dal progetto [Olympic History di R. Griffin](https://github.com/rgriff23/Olympic_history),
-  basato sugli archivi di Sports Reference.
-- Reti registrate in Bundesliga e DFB-Pokal da [Football Data di David Schoch](https://github.com/schochastics/football-data),
-  [licenza ODC-BY 1.0](https://opendatacommons.org/licenses/by/1-0/). Le partite con reti
-  documentate costituiscono un minimo di presenze, aggregato per club e stagione.
-- Reti in nazionale da [International Football Results di Mart Jürisoo](https://github.com/martj42/international_results).
+This batch includes 1,461 profiles, including 128 verified profiles held over from batch 5. Each profile records the references and the type of observation.
 
-La revisione club assegna 74 giocatori, registra 34 società mancanti
-fuori dalle competizioni e conserva 435 svincolati il cui club non emerge
-dalle fonti consultate. Il registro viene unito a quello già installato.
-Le affiliazioni olimpiche vengono da [Olympedia](https://www.olympedia.org/).
-Il foglio Assegnazioni-club.csv riporta le fonti e i nomi usati in Gold.
-I profili già installati ricevono il club se corrispondono ancora esattamente
-alla versione originale del Lotto 6. Le date con precisione al solo anno sono
-rappresentate dal 1º luglio. CA e PA sono stime editoriali.
+- Squad lists and biographies from [CarriereCalciatori](https://www.carrierecalciatori.it/it/calciatori) and biographical data from the [Reep registry](https://github.com/withqwerty/reep).
+- Olympic appearances from [R. Griffin's Olympic History project](https://github.com/rgriff23/Olympic_history), based on Sports Reference archives.
+- Bundesliga and DFB-Pokal goals from [David Schoch's Football Data](https://github.com/schochastics/football-data), under the [ODC-BY 1.0 licence](https://opendatacommons.org/licenses/by/1-0/). Matches with documented goals establish a minimum number of appearances per club and season.
+- International goals from [Mart Jürisoo's International Football Results](https://github.com/martj42/international_results).
 
-Compatibile con Gold 2.5, 2.5.1 e 2.5.2. L'installer aggiunge le nuove
-identità al catalogo locale e conserva i dati e i pacchetti già installati.
-Chiudi il gioco e il preparatore, esegui l'installer nella cartella di Gold
-e crea una nuova partita con anno iniziale compatibile.
+The club review assigns 74 players, adds 34 missing clubs outside competitions and retains 435 free agents whose clubs could not be established from the sources. The club registry is merged with the existing registry. Olympic affiliations come from [Olympedia](https://www.olympedia.org/). The `Assegnazioni-club.csv` worksheet lists the sources and Gold club names. Previously installed profiles receive a club assignment if they still exactly match the original batch 6 profile. Dates known only to the year use 1 July. CA and PA are editorial estimates.
 
-Il catalogo precedente e i mondi storici sono usati per il controllo delle
-identità. Il CSV elenca le nuove aggiunte. Il JSON conserva le referenze e
-le osservazioni di carriera. Il manifesto elenca le assegnazioni risolte
-e le identità rimaste svincolate.
+The previous catalogue and historical databases were used to check player identities. The CSV lists the additions. The JSON records sources and career observations. The manifest lists confirmed club assignments and players who remain free agents.

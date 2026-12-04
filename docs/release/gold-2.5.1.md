@@ -1,5 +1,7 @@
 # Gold 2.5.1 — historical admission and squads
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Based on main 62491b1 / Gold 2.5. No source database or CSV regeneration.
 
 New player admissions are bounded at age 65, including background missing-player recovery and the historical source overlay. Birth years retain all four digits: 1875 is never rewritten to 1975/1985. The guard does not delete or retire existing saved actors. Rejected admissions log original birth year, current year and calculated age.

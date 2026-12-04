@@ -1,5 +1,7 @@
 # Aggiornamento 02 — Pacchetto giocatori consolidato
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Installare a gioco e preparatore chiusi nella Gold Edition esistente, aggiornata al preparatore offline del 13 novembre. Il setup sostituisce solo `game/add from downloaded database.exe`, conservandone una copia `.before-update-02`; non sostituisce l'eseguibile del gioco e conserva le sue correzioni. Formati catalogo v5 e pacchetto BOSINPK1 rimangono compatibili.
 
 Avviare **game > Compatta pacchetto giocatori** (nuovo collegamento), oppure aprire `add from downloaded database.exe` e premere il pulsante omonimo. Converte i dati gia salvati senza rileggere i 26 ZIP, rigenera i file derivati e le tabelle nomi, poi pulisce gli obsoleti. **Pulisci file elaborati** permette di ripetere la pulizia separatamente. Il menu include anche preparazione ZIP e reimportazione correzioni CSV.

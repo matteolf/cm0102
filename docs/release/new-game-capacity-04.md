@@ -1,5 +1,7 @@
 # Aggiornamento 04 — nuova partita e salvataggi
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Il log del 13 novembre termina dopo Liste Selezionati, durante l'inserimento dei giocatori. Con 97.706 giocatori la tabella allenamenti ha 586.240 byte: 586.236 byte di righe e quattro di padding. Il controllo precedente rifiutava qualsiasi dimensione non divisibile per sei e provocava `FATAL: cannot reserve the new-game player database` prima dell'espansione a 410.150 giocatori.
 
 Il controllo verifica ora che tutte le righe esistenti siano contenute nel blocco. L'espansione preserva i sei byte di ogni giocatore esistente e inizializza le nuove righe a partire dal conteggio logico, senza interpretare il padding come righe. Le capacità insufficienti o eccessive continuano a essere rifiutate.

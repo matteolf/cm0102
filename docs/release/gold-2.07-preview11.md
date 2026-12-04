@@ -1,5 +1,7 @@
 # Gold 2.07 preview 11 — riparazione dei riferimenti contratti
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Chiudere il gioco, installare il setup nella cartella Gold Edition esistente
 e avviare **Avvia Gold Edition.lnk**. Caricare la stessa partita `Milan.sav`:
 la riparazione avviene in memoria al termine del caricamento. Usare **Salva con

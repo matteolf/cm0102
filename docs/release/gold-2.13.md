@@ -1,5 +1,7 @@
 # Gold 2.13 — Catalogo, intake e crescita
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 [Scarica il setup Windows x64](https://github.com/matteolf/cm0102/blob/v2.0.13/downloads/Gold-Update-2.13-Intake-Identities-x64-Setup.exe).
 
 Richiede **2.12** già installata. Chiudi il gioco, installa nella stessa cartella

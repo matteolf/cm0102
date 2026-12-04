@@ -1,5 +1,7 @@
 # Salvataggi esterni visibili e intake sospeso al caricamento
 
+> For a fresh installation or an update, use the [complete Gold Edition 3.1 installer](../../downloads/README.md). The material below documents an earlier release.
+
 Installer: `downloads/Gold-Visible-Saves-Safe-Load-1.0.0-x64-Setup.exe`. Installare a gioco chiuso nella Gold Edition esistente; backup eseguibile `.before-visible-save-load`. Include gli aggiornamenti precedenti.
 
 ## Salvataggio su G:

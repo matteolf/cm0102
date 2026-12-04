@@ -2,8 +2,8 @@
 
 L'aggiornamento aggiunge 44 prime divisioni giocabili. Australia, Giappone e
 Corea del Sud usano le divisioni già presenti in Gold, per un totale di 47
-federazioni AFC. Il setup attiva soltanto l'Asia su Gold 2.6 e conserva
-gli aggiornamenti Oceania e Africa già installati con i rispettivi setup.
+federazioni AFC.
+
 
 Le nuove divisioni usano un girone di andata e ritorno da agosto a maggio.
 La composizione si basa sui club del database selezionato, fino a 12
@@ -16,8 +16,7 @@ Il selettore della data accetta il 1° gennaio 2027 e le altre date dal 1900 al
 più recente fino all'anno scelto e proietta le date delle rose. Il motore
 usa il 2999 per segnare le competizioni che non devono essere disputate.
 
-Il setup Windows x64 aggiorna il programma di Gold Edition 2.6 e conserva
-una copia dell'eseguibile precedente nella cartella di installazione.
+For current installations, use the [complete Gold Edition 3.1 installer](../../downloads/README.md).
 
 - [Federazioni membro dell'AFC](https://www.the-afc.com/en/about_afc/member_associations.html/)
 - [Archivio dei campionati asiatici RSSSF](https://www.rsssf.org/results-asia.html)
