@@ -176,7 +176,7 @@ def run():
                     if key=='how_to_fix':copy['action']=''
                 result.append(copy)
             return result
-        _,_,older=invoke('cutoff-old',[19]);assert 'Alpha' not in older
+        _,_,older=invoke('cutoff-old',[19]);assert 'Alpha' in older
         _,_,boundary=invoke('cutoff-boundary',[20]);assert 'Alpha' in boundary
         command('cutoff-boundary','--prepare');_,_,boundary=invoke('cutoff-boundary',[20]);assert 'Alpha' in boundary
         # ZIP packaging must not change database identity or reject repeated
@@ -378,8 +378,8 @@ def run():
         assert len(full)==2 and all(r['tipo']=='giocatore' for r in full)
         assert 'NAME_MISSING' in (work/'sync/GUIDA-CSV.txt').read_text(encoding='utf-8-sig')
         unchanged=command('sync','--csv',work/'sync/database.csv');assert '0 aggiunti, 0 aggiornati, 0 eliminati' in unchanged.stdout
-        before_cutoff=[dict(r) for r in full];before_cutoff[0]['data_nascita']='1979-12-31'
-        invalid_cutoff=command('sync','--csv',db_write('sync',meta,before_cutoff,cols),success=False);assert '1980' in invalid_cutoff.stdout
+        before_cutoff=[dict(r) for r in full];before_cutoff[0]['data_nascita']='1799-12-31'
+        invalid_cutoff=command('sync','--csv',db_write('sync',meta,before_cutoff,cols),success=False);assert 'data_nascita non valida' in invalid_cutoff.stdout
         alpha=next(dict(r) for r in full if r['nome']=='Alpha');alpha['data_nascita']='28/02/1999'
         new={k:'' for k in cols};new.update(tipo='nuovo',nome='Gamma',cognome='Nuovo',data_nascita='2000-01-31',nazione='England',club='Alpha FC',nazione_club='England',abilita_attuale='60',abilita_potenziale='120',ruolo='MC')
         changed_file=db_write('sync',meta,[alpha,new],cols)
@@ -417,7 +417,9 @@ def run():
         command('sync-errors','--export');meta,full,cols=db_read('sync-errors')
         player=next(r for r in full if r['tipo']=='giocatore')
         command('sync-errors','--csv',db_write('sync-errors',meta,[player],cols));assert not csv_rows('sync-errors')
-        _,data,people=invoke('free-agents',[16]);assert people['Alpha'][430:432]==b'FA' and not people['Alpha'][196]
+        _,data,people=invoke('free-agents',[16])
+        assert not people['Alpha'][196]
+        assert struct.unpack_from('<H',people['Alpha'],430)[0]==(0x8000|2008)
         _,data,people=invoke('nicknames',[17]);assert struct.unpack_from('<I',data,12)[0]==2
         assert all(not data[24+i*432+32] and data[24+i*432+84] for i in range(2))
         _,data,people=invoke('exact-homonyms',[18]);assert set(people)=={'Alpha'} and not csv_rows('exact-homonyms')

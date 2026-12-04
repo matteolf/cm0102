@@ -238,6 +238,9 @@ CALLBACKS = {
     0x944CF1: ("6a01ff742408e85c", "operator new (size), cdecl: an entry's competition array (season_change.c)"),
     0x944C94: ("ff742404e82d0600", "operator delete (block), cdecl"),
     # season_playoffs.c (slice 19): the play-off stage of a league with none
+    0x5230C0: ("568bf1e838020000", "Cup_Stage deleting destructor"),
+    0x6531A0: ("8a44240481ec0002", "ItaSerC2a::create_schedule postseason templates"),
+    0x654180: ("8a44240c5355563c", "ItaSerC2a result handler for a Cup_Stage"),
     0x522E00: ("6aff683b78950064", "Cup_Stage::Cup_Stage, thiscall, 15 arguments"),
     0x51C800: ("6aff68d976950064", "Cup::set_up_round, thiscall (round)"),
     0x521E60: ("8b4c24148b442418", "cup_set_round_draw_date, cdecl"),

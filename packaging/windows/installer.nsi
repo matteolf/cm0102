@@ -1,3 +1,5 @@
+Target amd64-unicode
+!include "gold-club-catalog.nsh"
 !include "gold-branding.nsh"
 !include "player-data.nsh"
 !include "historical-additions.nsh"
@@ -85,7 +87,7 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "An unofficial fan project"
 !insertmacro MUI_UNPAGE_INSTFILES
 !define MUI_FINISHPAGE_TEXT "${PRODUCT} is removed.$\r$\n$\r$\nYour saved games and settings stay in:$\r$\n$APPDATA\cm0102$\r$\n$\r$\nThe uninstaller does not delete them. Delete that folder yourself to remove them."
 !insertmacro MUI_UNPAGE_FINISH
-!insertmacro MUI_LANGUAGE "Italian"
+!insertmacro MUI_LANGUAGE "English"
 
 Function .onInit
   ${IfNot} ${RunningX64}
@@ -141,7 +143,7 @@ Section "Install"
     ClearErrors
     CopyFiles /SILENT "$OUTDIR\careers.tsv" "$OUTDIR\careers.tsv.before-2.6"
     ${If} ${Errors}
-      MessageBox MB_OK|MB_ICONSTOP "Chiudi il gioco e riprova. Il backup delle carriere non è riuscito."
+      MessageBox MB_OK|MB_ICONSTOP "Could not back up career histories. Close the game and retry."
       Abort
     ${EndIf}
   ${EndIf}
@@ -190,12 +192,24 @@ Section "Install"
   ${If} $0 == 0
     !insertmacro CleanHistoricalPlayerAdditions
   ${Else}
-    DetailPrint "Ripetere la sincronizzazione dal preparatore prima di creare una partita."
+    DetailPrint "Run synchronization again in the player preparation tool before starting a new game."
   ${EndIf}
 !endif
 !ifdef SEASON_ZIP
   SetOutPath "$INSTDIR\game\Seasons"
   File "/oname=3.9.68.zip" "${SEASON_ZIP}"
+!endif
+!ifdef GOLD_REPAIR_CLUBS
+  SetOutPath "$INSTDIR\game"
+  CreateShortCut "$INSTDIR\game\Repair catalogue clubs.lnk" "$INSTDIR\game\add from downloaded database.exe" "--repair-clubs"
+  !insertmacro InstallGoldClubCatalog
+!endif
+!ifdef GOLD_TUSCANY_DB
+  SetShellVarContext current
+  SetOverwrite off
+  SetOutPath "$APPDATA\cm0102\Databases\Toscana 2026-27 (Gold 3.1)"
+  File "${GOLD_TUSCANY_DB}\*.dat"
+  SetOverwrite on
 !endif
   SetOutPath "$INSTDIR"
 

@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Livorno",
+  "database_name": "Italian Terza Categoria Livorno",
+  "short_name": "Terza Livorno",
+  "tier": 9,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-LI-23-DEL-11-11-2026.pdf#page=30",
+  "groups": {
+    "A": [
+      "ACCADEMIA CECINA ASD",
+      "ARCI-LA CALIFORNIA AMATOR",
+      "ARENA DEL POPOLO VADA ASD",
+      "CALCIO POPOLARE FL",
+      "CAPOLIVERI CALCIO",
+      "FAN CALCIO SSD A RL",
+      "ORLANDO CALCIO LIVORNO",
+      "P. CARLI SALVIANO A.S.D.",
+      "PONTEGINORI 1929",
+      "PORTO AZZURRO",
+      "RIO MARINA",
+      "SALIVOLI CALCIO",
+      "SASSO PISANO A.S.D.",
+      "SPORTING CLUB ROSIGNANO",
+      "SUVERETO CALCIO 2020",
+      "TANCREDI ROSIGNANO"
+    ]
+  }
+}

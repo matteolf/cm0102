@@ -1,0 +1,48 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Pisa",
+  "database_name": "Italian Terza Categoria Pisa",
+  "short_name": "Terza Pisa",
+  "tier": 9,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-PI-20-del-04-11-2026.pdf",
+  "groups": {
+    "A": [
+      "A. BELLANI A.S.D.",
+      "CASTELDELBOSCO ASD",
+      "FILETTOLE CALCIO",
+      "FORNACE BRICKS",
+      "FRECCIA AZZURRA",
+      "MARCIANA 2.0",
+      "MONTESERRA POL.",
+      "PERIGNANO",
+      "PISAOVEST",
+      "POLISPORTIVA ARCI ZAMBRA",
+      "S.C. COLLINE PISANE",
+      "SAN FREDIANO CALCIO",
+      "SANTACROCE CALCIO US ASD",
+      "SC VIA DI CORTE",
+      "SCINTILLA 1945",
+      "SEXTUM BIENTINA"
+    ],
+    "B": [
+      "AMATORI SALINE A.S.D.",
+      "ATLETICO CASTEL DEL BOSCO",
+      "ATLETICO LE MELORIE ASD",
+      "CALCIO CASCIANA TERMERLARI",
+      "CERRETTI FOOTBALL CLUB",
+      "FABBRICA CALCIO 2024 ASD",
+      "LA BORRA CALCIO",
+      "LAIATICO",
+      "LEGOLI 1994",
+      "OLTRERA A.S.D.",
+      "PALAIA ASD",
+      "PONTE A EGOLA",
+      "PONZANO",
+      "ROMAIANO SRL S.S.D.",
+      "SANROMANESE VALDARNO",
+      "SPORTING VOLTERRA ASD"
+    ]
+  }
+}

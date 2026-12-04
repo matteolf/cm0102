@@ -71,6 +71,90 @@ extern const SeasonCompDef season_bra_state_ma, season_bra_state_am, season_bra_
  * makes C2/A only with the extra division flag; without it the module makes the object. */
 extern const SeasonCompDef season_ita_group_c;
 
+/* Prepared Italian databases carry a separate competition record for each group. */
+static uint32_t italian_lower_make(const SeasonCompDef *d, uint32_t rec, int year, int loading)
+{
+    (void)d;
+    uint32_t nation = rd32(g_mem, rec + 0x5du);
+    uint32_t club[SEASON_DOMESTIC_MAX_CLUBS];
+    size_t count = season_domestic_clubs(rec, nation, club);
+    uint32_t obj = season_domestic_make(rec, nation, (unsigned)year, 2, -1, NULL);
+    if (obj && !loading) {
+        for (size_t i = 0; i < count; i++) g_mem[club[i] + 0x244u] = 1;
+    }
+    return obj;
+}
+
+static int italian_lower_held(const SeasonCompDef *d, int year)
+{
+    (void)year;
+    uint32_t record = season_comps_record(d->record);
+    if (!record) return 0;
+    uint32_t clubs[SEASON_DOMESTIC_MAX_CLUBS];
+    return season_domestic_clubs(record, rd32(g_mem, record + 0x5du), clubs) != 0;
+}
+
+#define ITALIAN_GROUP(title, letter, key) {.comp = title " " letter, .file = key, \
+    .record = "Italian " title " Group " letter, .entry = 21, \
+    .make = italian_lower_make, .held = italian_lower_held}
+static const SeasonCompDef italian_lower[] = {
+    ITALIAN_GROUP("Serie D", "A", "ita_serie_d_a"),
+    ITALIAN_GROUP("Serie D", "B", "ita_serie_d_b"),
+    ITALIAN_GROUP("Serie D", "C", "ita_serie_d_c"),
+    ITALIAN_GROUP("Serie D", "D", "ita_serie_d_d"),
+    ITALIAN_GROUP("Serie D", "E", "ita_serie_d_e"),
+    ITALIAN_GROUP("Serie D", "F", "ita_serie_d_f"),
+    ITALIAN_GROUP("Serie D", "G", "ita_serie_d_g"),
+    ITALIAN_GROUP("Serie D", "H", "ita_serie_d_h"),
+    ITALIAN_GROUP("Serie D", "I", "ita_serie_d_i"),
+    ITALIAN_GROUP("Eccellenza Toscana", "A", "ita_ecc_toscana_a"),
+    ITALIAN_GROUP("Eccellenza Toscana", "B", "ita_ecc_toscana_b"),
+    ITALIAN_GROUP("Promozione Toscana", "A", "ita_prom_toscana_a"),
+    ITALIAN_GROUP("Promozione Toscana", "B", "ita_prom_toscana_b"),
+    ITALIAN_GROUP("Promozione Toscana", "C", "ita_prom_toscana_c"),
+    ITALIAN_GROUP("Terza Categoria Firenze", "A", "ita_terza_firenze_a"),
+    ITALIAN_GROUP("Terza Categoria Firenze", "B", "ita_terza_firenze_b"),
+    ITALIAN_GROUP("Terza Categoria Firenze", "C", "ita_terza_firenze_c"),
+    ITALIAN_GROUP("Terza Categoria Pistoia", "A", "ita_terza_pistoia_a"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "A", "ita_prima_toscana_a"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "B", "ita_prima_toscana_b"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "B", "ita_seconda_toscana_b"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "C", "ita_seconda_toscana_c"),
+    ITALIAN_GROUP("Terza Categoria Prato", "A", "ita_terza_prato_a"),
+    ITALIAN_GROUP("Terza Categoria Lucca", "A", "ita_terza_lucca_a"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "C", "ita_prima_toscana_c"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "D", "ita_prima_toscana_d"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "E", "ita_prima_toscana_e"),
+    ITALIAN_GROUP("Prima Categoria Toscana", "F", "ita_prima_toscana_f"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "A", "ita_seconda_toscana_a"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "D", "ita_seconda_toscana_d"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "E", "ita_seconda_toscana_e"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "F", "ita_seconda_toscana_f"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "G", "ita_seconda_toscana_g"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "H", "ita_seconda_toscana_h"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "I", "ita_seconda_toscana_i"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "L", "ita_seconda_toscana_l"),
+    ITALIAN_GROUP("Seconda Categoria Toscana", "M", "ita_seconda_toscana_m"),
+    ITALIAN_GROUP("Terza Categoria Siena", "A", "ita_terza_siena_a"),
+    ITALIAN_GROUP("Terza Categoria Grosseto", "A", "ita_terza_grosseto_a"),
+    ITALIAN_GROUP("Terza Categoria Livorno", "A", "ita_terza_livorno_a"),
+    ITALIAN_GROUP("Terza Categoria Massa Carrara", "A", "ita_terza_massa_carrara_a"),
+    ITALIAN_GROUP("Terza Categoria Lucca", "B", "ita_terza_lucca_b"),
+    ITALIAN_GROUP("Terza Categoria Arezzo", "A", "ita_terza_arezzo_a"),
+    ITALIAN_GROUP("Terza Categoria Pisa", "A", "ita_terza_pisa_a"),
+    ITALIAN_GROUP("Terza Categoria Pisa", "B", "ita_terza_pisa_b"),
+};
+#undef ITALIAN_GROUP
+
+int season_comps_is_italian_group(uint32_t record)
+{
+    const char *name = season_change_data_name(record);
+    if (!name) return 0;
+    for (size_t i = 0; i < sizeof italian_lower / sizeof *italian_lower; i++)
+        if (!strcmp(name, italian_lower[i].record)) return 1;
+    return 0;
+}
+
 const SeasonCompDef *const season_comp_defs[] = {
     &test_new_cup,                      /* test only, see above */
     /* slice 26c */
@@ -93,6 +177,18 @@ const SeasonCompDef *const season_comp_defs[] = {
     &season_def_conf_cup,
     &season_def_all_ireland,
     &season_ita_group_c,                /* slice 20b */
+    &italian_lower[0], &italian_lower[1], &italian_lower[2], &italian_lower[3],
+    &italian_lower[4], &italian_lower[5], &italian_lower[6], &italian_lower[7],
+    &italian_lower[8], &italian_lower[9], &italian_lower[10], &italian_lower[11],
+    &italian_lower[12], &italian_lower[13], &italian_lower[14], &italian_lower[15],
+    &italian_lower[16], &italian_lower[17], &italian_lower[18], &italian_lower[19],
+    &italian_lower[20], &italian_lower[21], &italian_lower[22], &italian_lower[23],
+    &italian_lower[24], &italian_lower[25], &italian_lower[26], &italian_lower[27],
+    &italian_lower[28], &italian_lower[29], &italian_lower[30], &italian_lower[31],
+    &italian_lower[32], &italian_lower[33], &italian_lower[34], &italian_lower[35],
+    &italian_lower[36],
+    &italian_lower[37], &italian_lower[38], &italian_lower[39], &italian_lower[40],
+    &italian_lower[41], &italian_lower[42], &italian_lower[43], &italian_lower[44],
 };
 const int season_comp_def_count = (int)(sizeof season_comp_defs / sizeof season_comp_defs[0]);
 
@@ -151,7 +247,7 @@ static const SeasonCompDef *def_at(int i)
 
 /* ---- State of the game that runs ---- */
 
-#define MAX_DEFS 64
+#define MAX_DEFS ((int)(sizeof season_comp_defs / sizeof season_comp_defs[0]))
 static uint32_t objects[MAX_DEFS];      /* the object of each def, 0 when not made */
 
 static void reset(void) { memset(objects, 0, sizeof objects); }
@@ -495,7 +591,17 @@ static void comps_after(const SeasonChange *c)
     }
 }
 
-const SeasonRuleKind season_kind_comps = {"comps", NULL, NULL, NULL, comps_entry, NULL, comps_after};
+static void comps_new_game(int year)
+{
+    if (!season_comps_on()) return;
+    for (int i = 0; i < season_comp_def_count && i < MAX_DEFS && !rt_unwinding; i++) {
+        const SeasonCompDef *d = def_at(i);
+        if (!d || d->make != italian_lower_make || objects[i] || !entry_in_game(d->entry)) continue;
+        if (season_comps_def_held(d, year) == 1) make(d, i, year, 0);
+    }
+}
+
+const SeasonRuleKind season_kind_comps = {"comps", comps_new_game, NULL, NULL, comps_entry, NULL, comps_after};
 
 void season_bra_states_reset(void);    /* slice 20e: season_bra_states.h */
 void season_comps_reset(void) { reset(); season_domestic_reset(); season_bra_states_reset(); }

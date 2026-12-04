@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Siena",
+  "database_name": "Italian Terza Categoria Siena",
+  "short_name": "Terza Siena",
+  "tier": 9,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-SI-25-DEL-11-11-2026.pdf#page=26",
+  "groups": {
+    "A": [
+      "BERARDENGA",
+      "C.S. SAN ROCCO",
+      "CHIUSDINO",
+      "CHIUSI 2018 A.C.",
+      "CIRCOLO AGRESTONE ASD",
+      "GEGGIANO ASD",
+      "GRACCIAN CALCIO 1964",
+      "LA SORBA CASCIANO",
+      "MONTALLESE",
+      "NUOVA RADICOFANI",
+      "PIEVESCOLA",
+      "POL.VA STAGGIA 53038",
+      "RAPOLANO TERME",
+      "S.ALBINO TERME",
+      "SPORTING GRACCIANO ASD",
+      "TRESSA"
+    ]
+  }
+}

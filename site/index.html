@@ -268,7 +268,7 @@ a { color: inherit; }
     <p>Start a career with the squads and competition rules of your chosen season.</p>
   </div>
   <div class="flank right">
-    <div class="fact">Free download<br>Version <span data-version>3.0</span>
+    <div class="fact">Free download<br>Version <span data-version>3.1</span>
       <div class="marks"><a data-link="mac" href="#release" aria-label="Download for Mac"><svg aria-hidden="true"><use href="#apple"/></svg></a><a data-link="win" href="#release" aria-label="Download for Windows"><svg aria-hidden="true"><use href="#win"/></svg></a><a data-link="linux" href="#release" aria-label="Download for Linux"><svg aria-hidden="true"><use href="#linux"/></svg></a></div>
     </div>
   </div>
@@ -280,7 +280,7 @@ a { color: inherit; }
     <h2 class="bar" id="release-title">What's in the <em>download</em></h2>
     <div class="downloads" data-in>
       <a class="dl" data-link="mac" href="https://github.com/matteolf/cm0102/releases"><svg aria-hidden="true"><use href="#apple"/></svg><span>Download for Mac<small data-note="mac">All releases</small></span></a>
-      <a class="dl" data-link="win" href="https://github.com/matteolf/cm0102/tree/main/downloads"><svg aria-hidden="true"><use href="#win"/></svg><span>Download for Windows<small data-note="win">Installers and updates</small></span></a>
+      <a class="dl" data-link="win" href="https://github.com/matteolf/cm0102/archive/refs/tags/v3.1.0-offline.zip"><svg aria-hidden="true"><use href="#win"/></svg><span>Download for Windows<small data-note="win">Installers and updates</small></span></a>
       <a class="dl" data-link="linux" href="https://github.com/matteolf/cm0102/releases"><svg aria-hidden="true"><use href="#linux"/></svg><span>Download for Linux<small data-note="linux">All releases</small></span></a>
     </div>
     <div class="release history">
@@ -648,7 +648,7 @@ document.documentElement.classList.add('js');
         }
         return null;
       };
-      var files = { mac: find(/\.dmg$/i), win: find(/setup\.exe$/i), linux: find(/\.appimage$/i) };
+      var files = { mac: find(/\.dmg$/i), win: find(/windows-x64\.zip$/i), linux: find(/\.appimage$/i) };
       ['mac', 'win', 'linux'].forEach(function (k) {
         var f = files[k]; if (!f) return;
         document.querySelectorAll('[data-link="' + k + '"]').forEach(function (a) { a.href = f.file.browser_download_url; });

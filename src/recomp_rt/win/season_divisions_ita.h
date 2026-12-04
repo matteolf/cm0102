@@ -47,4 +47,8 @@ uint32_t rt_ita_start_c2(uint32_t c2a);                         /* 0x641986: the
  * holds the one wrap of 0x6835c0). */
 int season_ita_no_fixtures(uint32_t league);
 
+/* Number of feeder groups, and whether the record feeds a higher amateur group. */
+int season_ita_amateur_places(uint32_t record, int *promotion);
+int season_ita_amateur_reserve(uint32_t club);
+
 #endif

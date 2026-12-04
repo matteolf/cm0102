@@ -48,6 +48,8 @@
 #include "season_names.h"
 #include "season_rules.h"
 #include "season_playoffs.h"
+#include "season_divisions_ita.h"
+#include "season_domestic.h"
 #include "season_cup_third_place.h"
 
 #include <stdio.h>
@@ -67,6 +69,9 @@
 #define F_LINKED 0x00540a50u            /* club_get_linked_b_team, cdecl (club, &out, require_in_league) */
 #define CLUB_DIVISION 0x57u             /* the competition record of a club's division (the club lines of the report) */
 #define F_NEW 0x00944cf1u               /* operator new, cdecl (size) */
+#define F_ITA_ROUNDS 0x006531a0u        /* Serie C2 cup templates for stages 0 and 1 */
+#define F_ITA_RESULT 0x00654180u        /* Serie C2 stage result on base League fields */
+#define F_STAGE_DELETE 0x005230c0u
 
 #define GAME_DATE 0x00ae2c90u           /* s16 day of the year (0 = 1 January), +2 s16 year */
 #define ENTRY_UPDATE_DAY 0x15u          /* s16 day of the year of the season change (compared at 0x5d5bc8) */
@@ -273,6 +278,128 @@ static uint32_t row_club(uint32_t obj, int index)
     int n = (int16_t)rd16(g_mem, obj + COMP_CLUBS);
     if (!readable(table) || index < 0 || index >= n) return 0;
     return rd32(g_mem, table + (uint32_t)index * ROW_SIZE);
+}
+
+static int amateur_marked(uint32_t obj)
+{
+    int promotion;
+    return plain_league(obj) && rd32(g_mem, obj + COMP_STAGE_COUNT) &&
+           (season_ita_amateur_places(rd32(g_mem, obj + COMP_RECORD), &promotion) || promotion);
+}
+
+/* The Korean league class supplies the amateur league table. It has no
+ * postseason of its own, so install the stage array when its rules reset. */
+static int amateur_league_rules(uint32_t obj)
+{
+    uint32_t record = rd32(g_mem, obj + COMP_RECORD);
+    int promotion;
+    int feeders = season_ita_amateur_places(record, &promotion);
+    if (!promotion && !feeders) return 0;
+
+    uint32_t arr = rd32(g_mem, obj + COMP_STAGES);
+    int count = (int32_t)rd32(g_mem, obj + COMP_STAGE_NOW) + 1;
+    for (int i = 0; readable(arr) && i < count && i < 2 && !rt_unwinding; i++) {
+        uint32_t stage = rd32(g_mem, arr + 4u * (uint32_t)i);
+        const uint32_t destroy[] = {1};
+        if (readable(stage)) call_this(F_STAGE_DELETE, stage, 1, destroy);
+    }
+    if (rt_unwinding) return 1;
+    game_free(arr);
+    if (rt_unwinding) return 1;
+    wr32(g_mem, obj + COMP_STAGES, 0);
+    wr32(g_mem, obj + COMP_STAGE_COUNT, 0);
+    wr32(g_mem, obj + COMP_STAGE_NOW, UINT32_MAX);
+    uint32_t clubs[SEASON_DOMESTIC_MAX_CLUBS];
+    size_t size = season_domestic_clubs(record, rd32(g_mem, record + 0x5du), clubs);
+    if (size >= (size_t)(promotion * 5 + feeders * 2 + !!feeders)) {
+        uint32_t n = (uint32_t)(promotion + !!feeders);
+        arr = game_malloc(n * 4);
+        if (rt_unwinding) return 1;
+        if (arr) {
+            wr32(g_mem, obj + COMP_STAGES, arr);
+            wr32(g_mem, obj + COMP_STAGE_COUNT, n);
+        }
+    }
+    return 1;
+}
+
+static int build_amateur_stage(uint32_t obj, int slot, unsigned kind, const int *rows, unsigned teams)
+{
+    uint32_t scratch = game_malloc(32);
+    if (!scratch) return 0;
+    uint32_t round_args[] = {kind, scratch, scratch + 4, scratch + 8};
+    uint32_t table = call_this(F_ITA_ROUNDS, obj, 4, round_args);
+    int rounds = rd16(g_mem, scratch);
+    uint32_t stage_name = rd16(g_mem, scratch + 4);
+    if (rt_unwinding || !readable(table) || rounds != (kind ? 1 : 2)) {
+        game_free(table);
+        game_free(scratch);
+        return 0;
+    }
+
+    uint32_t year = rd16(g_mem, obj + COMP_YEAR);
+    if (kind) {
+        /* Serie C2 has two play-out ties. This group reserves one. */
+        wr16(g_mem, table + 0x18, (uint16_t)teams);
+        wr16(g_mem, table + 0x1a, (uint16_t)(teams / 2));
+        wr16(g_mem, table + 0x1c, (uint16_t)teams);
+    }
+    set_dates(table, 0, 1, 3, 1, 0, year);
+    if (!kind && !rt_unwinding) set_dates(table, 1, 12, 14, 2, 0, year);
+    uint32_t list = scratch + 12, seeds = scratch + 28;
+    for (unsigned i = 0; i < teams; i++) {
+        wr32(g_mem, list + i * 4, row_club(obj, rows[i]));
+        g_mem[seeds + i] = (uint8_t)rows[i];
+    }
+    const uint32_t size[] = {0xb2};
+    uint32_t stage = rt_unwinding ? 0 : call_cdecl(F_NEW, 1, size);
+    if (!readable(stage) || rt_unwinding) {
+        game_free(scratch);
+        game_free(table);
+        return 0;
+    }
+    uint32_t args[] = {obj, teams, list, (uint32_t)rounds, rd32(g_mem, obj + COMP_RECORD),
+                       table, year, (uint32_t)slot, 1, stage_name, 0x14, 0, 0, 0, seeds};
+    call_this(F_CUP_STAGE, stage, 15, args);
+    if (rt_unwinding) return 0;
+    wr32(g_mem, rd32(g_mem, obj + COMP_STAGES) + 4u * (uint32_t)slot, stage);
+    game_free(table);
+    game_free(scratch);
+    const uint32_t first_round[] = {0};
+    if (!rt_unwinding) call_this(F_SET_UP_ROUND, stage, 1, first_round);
+    return !rt_unwinding;
+}
+
+/* A champion has the first berth, the next four eligible clubs play for
+ * another. The playout contests one relegation, with the other places direct. */
+static void build_amateur_stages(uint32_t obj)
+{
+    int promotion;
+    int feeders = season_ita_amateur_places(rd32(g_mem, obj + COMP_RECORD), &promotion);
+    int clubs = rd16(g_mem, obj + COMP_CLUBS);
+    int limit = clubs - 2 * feeders - !!feeders;
+    int played = 0;
+    if (promotion) {
+        int eligible[5], count = 0;
+        for (int i = 0; i < limit && count < 5; i++) {
+            uint32_t club = row_club(obj, i);
+            if (readable(club) && !season_ita_amateur_reserve(club)) eligible[count++] = i;
+        }
+        if (count == 5) {
+            int rows[] = {eligible[4], eligible[1], eligible[3], eligible[2]};
+            played += build_amateur_stage(obj, played, 0, rows, 4);
+        }
+    }
+    if (feeders && limit >= 0 && (!promotion || played) && !rt_unwinding) {
+        int rows[] = {limit + 1, limit};
+        played += build_amateur_stage(obj, played, 1, rows, 2);
+    }
+    if (!rt_unwinding) {
+        wr32(g_mem, obj + COMP_STAGE_COUNT, (uint32_t)played);
+        wr32(g_mem, obj + COMP_STAGE_NOW, (uint32_t)(played - 1));
+        fprintf(stderr, "recomp: amateur postseason: %s %u: %d stages drawn\n",
+                season_change_file(obj), rd16(g_mem, obj + COMP_YEAR), played);
+    }
 }
 
 /* No time for the play-off: the first play-off place goes up as the winner would (status 0, as 0x576d9e). */
@@ -501,6 +628,10 @@ static void build_stage(uint32_t obj)
 
 int season_playoffs_advance(uint32_t obj)
 {
+    if (amateur_marked(obj)) {
+        if ((int32_t)rd32(g_mem, obj + COMP_STAGE_NOW) == -1) build_amateur_stages(obj);
+        return 1;
+    }
     if (!marked(obj) || (int32_t)rd32(g_mem, obj + COMP_STAGE_NOW) != -1) return 0;
     if (!readable(rd32(g_mem, obj + COMP_STAGES))) return 0;
     build_stage(obj);
@@ -512,6 +643,15 @@ int season_playoffs_advance(uint32_t obj)
 void o_00686940(void);
 RT_WRAP(00686940, playoff_result)
 {
+    if (amateur_marked(cpu.ecx) && g_mem[cpu.esp + 0xc] != 0xff) {
+        int promotion;
+        season_ita_amateur_places(rd32(g_mem, cpu.ecx + COMP_RECORD), &promotion);
+        /* A league with only a play-out stores it in slot zero. The
+         * Italian result handler expects logical kind one for relegation. */
+        if (!promotion) g_mem[cpu.esp + 0xc] = 1;
+        rt_jump(F_ITA_RESULT);
+        return;
+    }
     if (marked(cpu.ecx) && g_mem[cpu.esp + 0xc] != 0xff) {
         if (getenv("RECOMP_PLAYOFF_LOG"))
             fprintf(stderr, "recomp: playoffs: %s: result club %x (%.30s) code %d stage %d, day %d of %d\n",
@@ -583,6 +723,7 @@ static int balanced(uint32_t obj, int direct)
 
 void season_playoffs_rules(uint32_t obj)
 {
+    if (readable(obj) && amateur_league_rules(obj)) return;
     if (!playoffs_on() || !plain_league(obj)) return;
     const char *file = season_change_file(obj);
     int direct = 0, season = season_now(obj, file);
@@ -643,7 +784,8 @@ static int entry_playoffs(int e, int year, const char **file)
     uint32_t buf[COMPS_MAX];
     int n = season_change_entry_comps(e, buf, COMPS_MAX), seen = 0;
     for (int i = 0; i < n && !rt_unwinding; i++) {
-        if (!marked(buf[i]) || (int32_t)rd32(g_mem, buf[i] + COMP_STAGE_NOW) < 0 ||
+        if ((!marked(buf[i]) && !amateur_marked(buf[i])) ||
+            (int32_t)rd32(g_mem, buf[i] + COMP_STAGE_NOW) < 0 ||
             (int16_t)rd16(g_mem, buf[i] + COMP_YEAR) >= year)
             continue;
         seen = 1;

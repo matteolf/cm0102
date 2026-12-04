@@ -2,6 +2,10 @@
 
 CM 01/02 Gold Edition uses semantic versioning. A patch release (0.1.1) fixes bugs. A minor release (0.2.0) adds features. A major release (1.0.0 and later) can break saved games or settings. Releases below 1.0.0 are test releases.
 
+## 3.1.0
+
+- Updated Gold Edition artwork and bundled the Tuscany 2026/27 custom database, including the Pistoia youth club catalogue, with the full offline Windows installer.
+
 ## Unreleased — Gold Edition 1.0 updates
 
 - Under categories have direct links in the squad selector and Assistant, including empty squads; disabled categories and non-playable clubs are explained in Club teams.

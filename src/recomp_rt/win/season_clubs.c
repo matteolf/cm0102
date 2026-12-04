@@ -11,6 +11,7 @@
 #include "season_rules.h"
 #include "season_sizes.h"
 #include "season_divisions.h"
+#include "ita_second_teams.h"
 #include "../host.h"
 
 #include <stdio.h>
@@ -375,7 +376,9 @@ static int fill_takes(const Club *c, const Division *div, int ncomps, uint32_t c
     if (c->kept || c->national || c->nation != d->nation || c->div == d->at) return 0;
     if (season_tur_groups_tagged(c->at)) return 0;      /* Summer 2002: the first season places it in its group */
     int t = c->db_div >= comps ? (int)((c->db_div - comps) / COMP_SIZE) : -1;
-    int reserve_ok = !reserve_name(win_str(c->at + CLUB_NAME)) || d->missing_reserve;
+    const char *name = win_str(c->at + CLUB_NAME);
+    if (ita_second_team_dormant(name)) return 0;
+    int reserve_ok = !reserve_name(name) || d->missing_reserve;
     if (group == 0)                     /* a club that left a division of a higher rank */
         return !c->div && t >= 0 && t < ncomps && div[t].rank > d->rank && reserve_ok;
     if (group == 4)                     /* a club that left a lower division with a list */

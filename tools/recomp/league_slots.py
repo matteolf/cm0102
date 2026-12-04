@@ -144,6 +144,7 @@ for address, dest, source in (
     (0x76522B, "eax", "eax + esi"), (0x809586, "eax", "edi"),
     (0x814986, "eax", "eax"), (0x815B87, "eax", "edx"),
     (0x81D725, "eax", "ecx + edx"), (0x81D757, "eax", "ecx + edx"),
+    (0x81D9C9, "eax", "ecx + edx"), (0x81DA3B, "eax", "ecx + edx"),
     (0x81E994, "eax", "eax + ebp"), (0x822470, "eax", "edi + ecx"),
     (0x82250C, "eax", "esi + edi"), (0x8F5645, "eax", "ebx + edx"),
     (0x5ABFBF, "edx", "esp + 0x228"),

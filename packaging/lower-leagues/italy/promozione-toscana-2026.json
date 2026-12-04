@@ -1,0 +1,80 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Promozione Toscana",
+  "database_name": "Italian Promozione Toscana",
+  "short_name": "Prom. Toscana",
+  "tier": 6,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/11/CU-CRT-30-DEL-12-11-2026.pdf",
+  "groups": {
+    "A": [
+      "JOLO CALCIO",
+      "CALENZANO CALCIO SSDARL",
+      "AC MONTIGNOSO",
+      "A.C. SETTIMELLO",
+      "AM AGLIANESE S.S.D. ARL.",
+      "FORTE DEI MARMI 2015",
+      "ATLETICO LUCCA S.C.",
+      "MONTELUPO A.S.D.",
+      "CARRARESE GIOVANI",
+      "INTERCOMUNALE MONSUMMANO",
+      "LANCIOTTO CAMPI V.S.D.",
+      "SAN MARCO AVENZA 1926",
+      "MASSESE 1919 SSDRL",
+      "FORTIS JUVENTUS 1909",
+      "PONTEBUGGIANESE SRL",
+      "LUCO A.S.D."
+    ],
+    "B": [
+      "ORBETELLO A.S.D.",
+      "ATLETICO MAREMMA",
+      "CASTIGLIONCELLO",
+      "CASOLESE CALCIO SSD A RL",
+      "CERBAIA",
+      "ATLETICO PIOMBINO SSD ARL",
+      "FIRENZE OVEST A.S.D.",
+      "PRO LIVORNO 1919 SORGENTI",
+      "GEOTERMICA",
+      "MASSA VALPIANA",
+      "INVICTASAURO",
+      "SALINE",
+      "SAN MINIATO BASSO CALCIO",
+      "CASTELFIORENTINOUNITEDASD",
+      "SANCASCIANESE CALCIO ASD",
+      "CENAIA 1969 S.C."
+    ],
+    "C": [
+      "MONTAGNANO 1966",
+      "NUOVA A.C. FOIANO",
+      "ACQUAVIVA A.S.D.",
+      "AUDACE GALLUZZO OLTRARNO",
+      "AFRICO SSD A RL.",
+      "IDEAL CLUB INCISA",
+      "ALLEANZA GIOVANILE A.S.D.",
+      "CENTRO STORICO LEBOWSKI",
+      "CASENTINO ACADEMY",
+      "F.C. CUBINO",
+      "CORTONA CAMUCIA CALCIO",
+      "ALBERORO 1977",
+      "RESCO REGGELLO",
+      "SINALUNGHESE A.S.D.",
+      "SETTIGNANESE A.S.D.",
+      "PONTASSIEVE"
+    ]
+  },
+  "aliases": {
+    "MASSESE 1919 SSDRL": "Massese",
+    "FORTIS JUVENTUS 1909": "Fortis Juventus",
+    "ORBETELLO A.S.D.": "Orbetello",
+    "ATLETICO PIOMBINO SSD ARL": "Piombino",
+    "FIRENZE OVEST A.S.D.": "Firenze Ovest",
+    "PRO LIVORNO 1919 SORGENTI": "Pro Livorno",
+    "NUOVA A.C. FOIANO": "Foiano",
+    "SINALUNGHESE A.S.D.": "Sinalunghese"
+  },
+  "affiliates": {},
+  "review": {
+    "CARRARESE GIOVANI": "Verificare l’identità e l’eventuale legame con la Carrarese."
+  }
+}

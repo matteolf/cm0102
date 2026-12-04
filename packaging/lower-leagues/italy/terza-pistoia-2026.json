@@ -1,0 +1,38 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Pistoia",
+  "database_name": "Italian Terza Categoria Pistoia",
+  "short_name": "Terza Pistoia",
+  "tier": 9,
+  "clubs_per_group": 16,
+  "source": "https://toscana.lnd.it/wp-content/uploads/2026/09/terza-categoria-pistoia-2026-27.pdf",
+  "groups": {
+    "A": [
+      "ARCI SARRIPOLI CALCIO",
+      "LARCIANESE U21",
+      "BUGIANI POOL 84 PT",
+      "CAPOSTRADA BELVEDERE SB",
+      "GIOVANI VIA NOVA B.P.",
+      "GRANDUCATO ASD",
+      "LAMPO CALCIO",
+      "MARLIANA 1969 ASD",
+      "MONTAGNA PISTOIESE B",
+      "MONTALBANO CECINA B",
+      "OLIMPIA PISTOIESE S.S.D A",
+      "PISTOIA OVEST",
+      "REAL MONTECATINI TERME",
+      "TRAVERSAGNA GS ASD",
+      "VENERI CALCIO",
+      "VIRTUS BOTTEGONE"
+    ]
+  },
+  "aliases": {},
+  "affiliates": {},
+  "review": {},
+  "reserve_teams": {
+    "LARCIANESE U21": "ART.IND.LARCIANESE",
+    "MONTAGNA PISTOIESE B": "MONTAGNA PISTOIESE",
+    "MONTALBANO CECINA B": "MONTALBANO CECINA"
+  }
+}
