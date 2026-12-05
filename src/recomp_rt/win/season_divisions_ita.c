@@ -632,8 +632,8 @@ static int exchange_prepared_serie_d(uint32_t serie_a, const uint32_t groups[GRO
     };
     SeasonPyramidNationalGroup bands[GROUPS];
     for (int i = 0; i < GROUPS; i++)
-        bands[i] = (SeasonPyramidNationalGroup){groups[i], serie_d[i], 3};
-    return season_pyramid_exchange_champions(SEASON_LEAGUE_ENTRY_ITALY, serie_a, bands, GROUPS, send_down);
+        bands[i] = (SeasonPyramidNationalGroup){groups[i], serie_d[i], 3, NULL};
+    return season_pyramid_exchange_qualified(SEASON_LEAGUE_ENTRY_ITALY, serie_a, bands, GROUPS, send_down);
 }
 
 /* The chain of the Serie C era, in place of ItaSerA::process_promotion_relegation_chain 0x642410. */

@@ -233,7 +233,7 @@ void season_pyramid_exchange(int entry, uint32_t anchor)
     }
 }
 
-static int plan_champions(int entry, uint32_t nation, int year,
+static int plan_qualifiers(int entry, uint32_t nation, int year,
                           const SeasonPyramidNationalGroup *group,
                           AmateurExchange *moves, size_t *used)
 {
@@ -252,20 +252,21 @@ static int plan_champions(int entry, uint32_t nation, int year,
         if (status != STATUS_DOWN) continue;
         if (feeder == group->count || rd32(g_mem, relegated + 0x57) != upper) return 0;
 
-        uint32_t lower_league = finished_league(group->feeders[feeder++], year);
+        uint32_t lower_league = finished_league(group->feeders[feeder], year);
         if (!lower_league || !rd16(g_mem, lower_league + 0x3e)) return 0;
         uint32_t lower = rd32(g_mem, lower_league + 4);
-        uint32_t champion = row_club(lower_league, 0, NULL);
-        AmateurExchange move = {champion, relegated, lower, upper};
+        uint32_t qualifier = group->qualifiers ? group->qualifiers[feeder] : row_club(lower_league, 0, NULL);
+        feeder++;
+        AmateurExchange move = {qualifier, relegated, lower, upper};
         if (season_pyramid_group_entry(lower) != entry || rd32(g_mem, lower + 0x5du) != nation || lower == upper ||
-            !readable(champion) || rd32(g_mem, champion + 0x57) != lower ||
+            !readable(qualifier) || rd32(g_mem, qualifier + 0x57) != lower ||
             !distinct_move(moves, *used, move)) return 0;
         moves[(*used)++] = move;
     }
     return feeder == group->count;
 }
 
-int season_pyramid_exchange_champions(int entry, uint32_t anchor,
+int season_pyramid_exchange_qualified(int entry, uint32_t anchor,
                                      const SeasonPyramidNationalGroup *groups, size_t count,
                                      void (*relegate)(uint32_t, uint32_t, uint32_t))
 {
@@ -275,7 +276,8 @@ int season_pyramid_exchange_champions(int entry, uint32_t anchor,
 
     size_t total = 0;
     for (size_t i = 0; i < count; i++) {
-        if (!groups[i].count || groups[i].count > 60 || groups[i].count > SIZE_MAX - total) return 0;
+        if (!groups[i].feeders || !groups[i].count || groups[i].count > 60 ||
+            groups[i].count > SIZE_MAX - total) return 0;
         total += groups[i].count;
     }
     if (!total || total > SIZE_MAX / sizeof(AmateurExchange)) return 0;
@@ -285,11 +287,11 @@ int season_pyramid_exchange_champions(int entry, uint32_t anchor,
     size_t used = 0;
     int ready = 1;
     for (size_t i = 0; i < count && ready; i++)
-        ready = plan_champions(entry, nation, year, &groups[i], moves, &used);
+        ready = plan_qualifiers(entry, nation, year, &groups[i], moves, &used);
     if (ready) {
         for (size_t i = 0; i < used && !rt_unwinding; i++) apply_move(anchor, moves[i], relegate);
         if (!rt_unwinding)
-            fprintf(stderr, "recomp: pyramid: %zu champions promoted and %zu clubs relegated for %d (entry %d)\n",
+            fprintf(stderr, "recomp: pyramid: %zu clubs promoted and %zu clubs relegated for %d (entry %d)\n",
                     used, used, year, entry);
     }
     free(moves);
