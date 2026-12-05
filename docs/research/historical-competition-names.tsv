@@ -6,9 +6,13 @@ first	last	file	league	name	source
 1964	2000	conmebol_liber	0	Copa Libertadores	https://cdn.conmebol.com/wp-content/uploads/documents/manual-de-broadcasting-2019-esp_1.pdf#page=11
 1994-04-17		date:Chinese First Division A	1	Chinese Jia-A League	https://www.rsssf.org/tablesc/china94.html https://www.sport.gov.cn/n20001280/n20745751/n20767274/c21273507/content.html
 2004-05-15		date:Chinese First Division A	1	Chinese Super League	https://www.rsssf.org/tablesc/china04.html https://www.sport.gov.cn/n20001280/n20745751/n20767274/c21273507/content.html
+1996-12-17		date:Indian National Football League	1	National Football League	https://www.the-aiff.com/history https://timesofindia.indiatimes.com/sports/football/top-stories/nfl-when-indian-football-took-the-first-step-towards-professionalism/articleshow/88331505.cms
+2007-11-24		date:Indian National Football League	1	I-League	https://www.the-aiff.com/history https://hssportingclub.com/publications/Football-Week-2015.pdf#page=30
+2026-02-27		date:Indian National Football League	1	Indian Football League	https://www.the-aiff.com/index.php/article/indian-football-league-to-begin-on-february-27 https://www.the-aiff.com/article/indian-football-league-lays-a-strong-foundation-for-the-future-with-star-cement
 2012-07-20		date:Mexican First Division	1	Liga MX	https://www.rsssf.org/tablesm/mex2013.html https://www.informador.mx/Deportes/Nace-la-Liga-MX-20120605-0226.html
 1996-04-20		date:Singaporean League	1	S.League	https://www.rsssf.org/tabless/sing96.html https://fas.org.sg/wp-content/uploads/2019/08/FAS-Annual-Report-2017.pdf#page=3
 2018-03-31		date:Singaporean League	1	Singapore Premier League	https://fas.org.sg/wp-content/uploads/2019/08/FAS-Annual-Report-2017.pdf#page=27
+2017-02-11		date:Thai Premier League	1	Thai League 1	https://fathailand.org/uploads/download/ef7e653c291c6b600017cffddfe8e3ee.pdf#page=42 https://www.rsssf.org/tablest/thai2017.html https://soccer365.net/competitions/718/2017/
 1900	1991	eng_first	1	Football League Second Division	https://www.efl.com/about-the-efl/history/innovation/
 1992	2000	eng_first	1	Football League First Division	https://www.efl.com/about-the-efl/history/innovation/ https://www.premierleague.com/en/news/59001
 1900	1991	eng_prm	1	Football League First Division	https://www.efl.com/about-the-efl/history/innovation/ https://www.premierleague.com/en/news/59001
@@ -18,14 +22,40 @@ first	last	file	league	name	source
 1958	1991	eng_third	1	Football League Fourth Division	https://bradfordfc.org.uk/assets/applets/clubs-and-grounds-list.pdf#page=66
 1992	2000	eng_third	1	Football League Third Division	https://www.efl.com/about-the-efl/history/innovation/ https://www.rsssf.org/tablese/eng93.html
 1973	2000	eur_super_cup	0	UEFA Super Cup	https://www.uefa.com/uefasupercup/history/
+1958	1966	euro_champ	0	European Nations’ Cup	https://www.uefa.com/uefaeuro/history/news/025a-0eb123af9b7b-df3264614b74-1000--euro-1968-all-you-need-to-know/ https://www.uefa.com/news-media/news/0211-0f8a33ea7347-2deab64333ba-1000--uefa-history-early-days-and-constant-expansion/
+1967	2000	euro_champ	0	UEFA European Championship	https://www.uefa.com/uefaeuro/history/news/025a-0eb123af9b7b-df3264614b74-1000--euro-1968-all-you-need-to-know/ https://www.uefa.com/news-media/news/0211-0f8a33ea7347-2deab64333ba-1000--uefa-history-early-days-and-constant-expansion/
 1955	1991	european_cup	0	European Champion Clubs’ Cup	https://www.uefa.com/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/
 1992	2000	european_cup	0	UEFA Champions League	https://www.uefa.com/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/
+1992	1996	fifa_confed	0	King Fahd Cup	https://inside.fifa.com/en/news/16-days-to-go-16-games-at-the-tournament-of-champions-2883431 https://www.archives.fifa.com/fifa_confederations_cup
+1997	2000	fifa_confed	0	FIFA Confederations Cup	https://inside.fifa.com/en/news/16-days-to-go-16-games-at-the-tournament-of-champions-2883431 https://www.archives.fifa.com/fifa_confederations_cup
+1929	1988	fin_prm	1	Mestaruussarja	https://www.veikkausliiga.com/uutiset/2016/06/11/ennakko-ps-kemi-fc-lahti https://www.theseus.fi/bitstream/handle/10024/113899/1/Rosendahl_Riku%20Jansson_Lauri.pdf#page=9
+1989	1990	fin_prm	1	Futisliiga	https://www.veikkausliiga.com/uutiset/2023/04/29/tasan-33-vuotta-kulunut-veikkausliigan-avauspotkusta https://yle.fi/a/3-11303098
+1991	2000	fin_prm	1	Veikkausliiga	https://www.veikkausliiga.com/uutiset/2023/04/29/tasan-33-vuotta-kulunut-veikkausliigan-avauspotkusta https://yle.fi/a/3-11303098
+1917	1918	fra_cup	0	Coupe Charles-Simon	https://www.fff.fr/797-histoire-de-la-coupe-de-france.html https://www.fff.fr/473-palmares-de-la-coupe-de-france.html
+1919	2000	fra_cup	0	Coupe de France	https://www.fff.fr/797-histoire-de-la-coupe-de-france.html https://www.fff.fr/473-palmares-de-la-coupe-de-france.html
 1945	2000	fra_first	1	Division 1	https://ligue1.com/en/articles/l1_article_4089-strasbourg-vs-metz-the-derby-de-l-est-explained
 1945	2000	fra_second	1	Division 2	https://ligue1.com/en/articles/l1_article_4089-strasbourg-vs-metz-the-derby-de-l-est-explained
+1955	1956	fra_super	0	Challenge des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1958	1959	fra_super	0	Challenge des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1961	1961	fra_super	0	Challenge des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1965	1966	fra_super	0	Challenge des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1968	1969	fra_super	0	Challenge des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1971	1973	fra_super	0	Challenge des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1985	1986	fra_super	0	Challenge des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1995	1995	fra_super	0	Trophée des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1997	2000	fra_super	0	Trophée des Champions	https://ligue1.com/en/articles/l1_article_1554-trophee-des-champions-a-history-lesson https://www.rsssf.org/tablesf/fransupcuphist.html
+1934	1943	ger_cup	0	Tschammer-Pokal	https://www.dfb.de/news/heute-vor-90-jahren-nuernberg-gewinnt-das-erste-pokalfinale/ https://assets.dfb.de/uploads/000/315/783/original_DFB-Journal_2025-01.pdf#page=20
+1952	2000	ger_cup	0	DFB-Pokal	https://www.dfb.de/news/heute-vor-90-jahren-nuernberg-gewinnt-das-erste-pokalfinale/ https://assets.dfb.de/uploads/000/315/783/original_DFB-Journal_2025-01.pdf#page=20
 1963	2000	ger_first	1	Bundesliga	https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga
 1981	2000	ger_second	1	2. Bundesliga	https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga https://www.rsssf.org/tablesd/duit82.html
+1916	1974	goldcup	0	Campeonato Sudamericano de Selecciones	https://cdn.conmebol.com/wp-content/uploads/2021/06/guia_de_medios_copa_america_v7_2021.pdf#page=11
+1975	2000	goldcup	0	Copa América	https://cdn.conmebol.com/wp-content/uploads/2021/06/guia_de_medios_copa_america_v7_2021.pdf#page=11
 1956	2000	hol_first	1	Eerste Divisie	https://www.knvb.nl/competities/keuken-kampioen-divisie
 1956	2000	hol_prm	1	Eredivisie	https://www.knvb.nl/nieuws/betaald-voetbal/eredivisie/20052/eredivisie-viert-zijn-zestigste-verjaardag
+1991	1993	hol_super	0	PTT Telecom Cup	https://www.knvb.nl/competities/overige-competities/johan-cruijff-schaal https://www.knvb.nl/node/182
+1994	1995	hol_super	0	Dutch Super Cup	https://www.knvb.nl/competities/overige-competities/johan-cruijff-schaal https://www.knvb.nl/node/182
+1996	2000	hol_super	0	Johan Cruyff Shield	https://www.knvb.nl/competities/overige-competities/johan-cruijff-schaal https://www.knvb.nl/node/182
+1995	2000	intertoto_cup	0	UEFA Intertoto Cup	https://www.uefa.com/news-media/news/021b-0e9b869b0ed2-d14061c0ab62-1000--in-tune-with-a-new-football-world/
 1929	2000	ita_ser_a	1	Serie A	https://www.legaseriea.it/serie-a/news/ascolta-destinazione-scudetto-by-panini-su-radio-tv-serie-a
 1929	2000	ita_ser_b	1	Serie B	https://www.legab.it/news/i-piu-giovani-che-hanno-debuttato-nella-storia-della-serie-b
 1978	2000	ita_ser_c1a	1	Serie C1 girone A	https://www.figc.it/it/giovani/competizioni/under-17-serie-c https://www.rsssf.org/tablesi/ital79.html
@@ -36,12 +66,23 @@ first	last	file	league	name	source
 1992	1997	jap_j1	1	J.League	https://www.jleague.jp/corporate/about_j/history_j/
 1998	2000	jap_j1	1	J.League Division 1	https://www.jleague.jp/corporate/about_j/history_j/
 1998	2000	jap_j2	1	J.League Division 2	https://www.jleague.jp/corporate/about_j/history_j/
+1937	1938	nor_prm	1	Norgesserien	https://www.eliteserien.no/om-eliteserien/historie https://www.eliteserien.no/om-eliteserien/serievinnere
+1947	1947	nor_prm	1	Norgesserien	https://www.eliteserien.no/om-eliteserien/historie https://www.eliteserien.no/om-eliteserien/serievinnere
+1948	1961	nor_prm	1	Hovedserien	https://www.eliteserien.no/om-eliteserien/historie https://www.eliteserien.no/om-eliteserien/serievinnere
+1962	1988	nor_prm	1	1. divisjon	https://www.eliteserien.no/om-eliteserien/historie https://www.eliteserien.no/om-eliteserien/serievinnere
+1989	2000	nor_prm	1	Tippeligaen	https://www.eliteserien.no/om-eliteserien/historie https://www.eliteserien.no/om-eliteserien/serievinnere
 1964	1996	record:African Champions League	0	African Cup of Champions Clubs	https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/
 1997	2027	record:African Champions League	0	CAF Champions League	https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/
 2002	2017	record:Austrian First Division	1	Erste Liga	https://www.bundesliga.at/de/news/artikel/kommende-liga-spielzeit-als-bergangssaison-vor-reform https://www.rsssf.org/tableso/oost03.html
 2018	2027	record:Austrian First Division	1	2. Liga	https://www.bundesliga.at/de/news/artikel/kommende-liga-spielzeit-als-bergangssaison-vor-reform
 1974	2027	record:Austrian Premier Division	1	Bundesliga	https://www.bundesliga.at/de/geschichte/klub-historie/titel-uebersicht
 1960	1998	record:European Cup Winners Cup	0	European Cup Winners’ Cup	https://editorial.uefa.com/resources/01e8-0f8426dc5045-444514c19232-1000/uefa_direct_100_08.2010_.pdf#page=15 https://www.uefa.com/uefasupercup/history/
+1994	2008	record:Mexican First Division A	1	Primera División A	https://rei.iteso.mx/server/api/core/bitstreams/b2cb5d08-b116-457b-95ba-8335d60207d1/content#page=6
+2009	2011	record:Mexican First Division A	1	Liga de Ascenso	https://www.rsssf.org/tablesm/mex2-2010.html https://arbitraje.fmf.mx/ficha-arbitro/erick-yair-miranda-galindo_65184_12_4
+2012	2019	record:Mexican First Division A	1	Ascenso MX	https://arbitraje.fmf.mx/ficha-arbitro/erick-yair-miranda-galindo_65184_12_4 https://www.rsssf.org/tablesm/mex2020.html
+1997	2000	record:South African Superbowl	0	BobSave SuperBowl	https://www.psl.co.za/content/124854 https://www.psl.co.za/news/article/4370224-supersport-chiefs-renew-cup-rivalry
+2002	2006	record:South African Superbowl	0	Absa Cup	https://www.psl.co.za/content/124854 https://www.psl.co.za/news/article/4370224-supersport-chiefs-renew-cup-rivalry
+2007	2027	record:South African Superbowl	0	Nedbank Cup	https://www.psl.co.za/content/124854 https://www.psl.co.za/news/article/4370224-supersport-chiefs-renew-cup-rivalry
 1944	2002	record:Swiss National Division A	1	Nationalliga A	https://sfl.ch/de/geschichte-kurz-und-bundig
 2003	2027	record:Swiss National Division A	1	Swiss Super League	https://sfl.ch/de/geschichte-kurz-und-bundig
 1944	2002	record:Swiss National Division B	1	Nationalliga B	https://sfl.ch/de/geschichte-kurz-und-bundig
@@ -53,8 +94,16 @@ first	last	file	league	name	source
 1998	2000	sco_prm	1	Scottish Premier League	https://downloads.bbc.co.uk/aboutthebbc/insidethebbc/howwework/accountability/consultations/scottish_pro_football_league.pdf#page=2
 1975	2000	sco_second	1	Scottish Second Division	https://spfl.co.uk/league/league-one/archive
 1994	2000	sco_third	1	Scottish Third Division	https://spfl.co.uk/league/league-two/archive
+1902	1930	spa_cup	0	Copa del Rey	https://rfef.es/sites/default/files/2023-05/Dosier_CopaRey23_ok_V4.pdf#page=4
+1931	1935	spa_cup	0	Copa del Presidente de la República	https://rfef.es/sites/default/files/2023-05/Dosier_CopaRey23_ok_V4.pdf#page=4
+1938	1938	spa_cup	0	Torneo Nacional de Fútbol	https://rfef.es/sites/default/files/2023-05/Dosier_CopaRey23_ok_V4.pdf#page=4
+1939	1975	spa_cup	0	Copa del Generalísimo	https://rfef.es/sites/default/files/2023-05/Dosier_CopaRey23_ok_V4.pdf#page=4
+1976	2000	spa_cup	0	Copa del Rey	https://rfef.es/sites/default/files/2023-05/Dosier_CopaRey23_ok_V4.pdf#page=4 https://rfef.es/es/noticias/se-cumplen-40-anos-de-la-actual-copa-de-sm-el-rey
 1928	2000	spa_first	1	Primera División	https://assets.laliga.com/assets/2019/12/17/originals/67259e2bc07e72ac1fa4b6706710ef71.pdf#page=149
 1999	2000	swe_first	1	Superettan	https://www.svenskfotboll.se/nyheter/serier/2019/3/infor-superettan/
 1924	2000	swe_prm	1	Allsvenskan	https://www.svenskfotboll.se/serier-cuper/elitfotboll/historik-herr/
 1971	2000	uefa_cup	0	UEFA Cup	https://www.uefa.com/news-media/news/0211-0f8a33ea7347-2deab64333ba-1000--uefa-history-early-days-and-constant-expansion/
 1995	2000	usa_mls	1	Major League Soccer	https://www.mlssoccer.com/news/about-major-league-soccer-x4174
+1992	2000	wel_first	1	League of Wales	https://faw.cymru/cymru-leagues/news/jd-cymru-premier-history-maker-mitch-patton-passes-away-aged-59/
+1999	1999	world_club_champ	0	FIFA Club World Championship	https://www.archives.fifa.com/fifa_club_world_cup
+1960	2000	world_club_cup	0	Intercontinental Cup	https://www.fifa.com/en/tournaments/mens/intercontinentalcup/2026/articles/teams-dates-venues-history
