@@ -1,0 +1,104 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Salerno",
+  "database_name": "Italian Terza Categoria Salerno",
+  "short_name": "Terza Categoria Salerno",
+  "tier": 9,
+  "source": "https://campania.lnd.it/wp-content/uploads/2026/10/Gironi-Campionato-Provinciale-Terza-Categoria-2026-2027-1-1.pdf",
+  "groups": {
+    "A": [
+      "ATLETICO BRACIGLIANO",
+      "CALCIO SCALA 2025",
+      "F3 NUCERIA",
+      "FOTBAL CLUB ANGRI",
+      "GUIDO CUORE DI ROCCA",
+      "INTERCAMPANIA",
+      "NASTA SOCCER",
+      "NUCERIA NOVA",
+      "REAL ANGRI 2019 B",
+      "R.CAVA 2000",
+      "SAN LORENZO SOCCER 2026",
+      "SAN ROCCO CALCIO 2024",
+      "SVT",
+      "TRAMONTI CALCIO"
+    ],
+    "B": [
+      "ALBA NUOVA CASABURI PREGIATO 2026",
+      "BERNARDINO DE SIMONE",
+      "CASTELVERNIERI",
+      "INDOMITA ACQUAMELA",
+      "NEW CASTIGLIONE F.C.",
+      "PENTA",
+      "REAL MONTECORVINO ROVELLA 2026",
+      "REAL VASSI",
+      "SALERNO",
+      "SANTA MARIA DEGLI ANGELI",
+      "SCUOLA CALCIO SPES",
+      "SEI CASALI BARONCINO",
+      "SOCCER FRIENDS MP",
+      "STELLA CIOFFI"
+    ],
+    "C": [
+      "ALBANELLA 2015",
+      "ALTAVILLA SILENTINA 2012",
+      "CALCIO CAMPAGNA",
+      "COSILINUM",
+      "LIBERTAS SALA CONSILINA",
+      "MONTECORVINO ROVELLA",
+      "POLISPORTIVA POSTIGLIONE",
+      "POL. D. REAL PALOMONTE",
+      "POLISPORTIVA ATENA LUCANA",
+      "POLISPORTIVA OLIVETO CITRA 1975",
+      "PRO COLLIANO",
+      "REAL SERRESE",
+      "SPORTING BUCCINO",
+      "U.S. POLLESE 1923"
+    ],
+    "D": [
+      "ALL STARS",
+      "ATLETICO SAN MAURO 2026",
+      "CASALVELINO",
+      "CASTEL SAN LORENZO CALCIO 2022",
+      "LAURINO",
+      "LEONI SAN MARCO",
+      "MASSA CALCIO 2026",
+      "NOVI VELIA",
+      "PIAGGINESE",
+      "REAL AKROPOLIS",
+      "REAL OGLIASTRO",
+      "RUTINO NG 2025",
+      "SAN MANGO MONTESTELLA",
+      "STIO CILENTO 2025"
+    ],
+    "E": [
+      "BUONABITACOLO SOCCER",
+      "CASELLE",
+      "LENTISCOSA",
+      "PIXOU GDP",
+      "POLISPORTIVA CENTOLA 2025",
+      "S.C. PORTO INFRESCHI",
+      "SCARIO 1972",
+      "PRO TEGGIANO",
+      "SANGIACOMESE",
+      "SANZESE",
+      "SPES CILENTO",
+      "URSENTINA",
+      "VIRTUS BUXENTUM"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 14,
+    "B": 14,
+    "C": 14,
+    "D": 14,
+    "E": 13
+  },
+  "group_sources": {
+    "B": "https://campania.lnd.it/wp-content/uploads/2026/10/Girone-B-Aggiornato-Campionato-Provinciale-Terza-Categoria-2026-2027-.pdf",
+    "D": "https://campania.lnd.it/wp-content/uploads/2026/10/Girone-D-Aggiornato-Campionato-Provinciale-Terza-Categoria-2026-2027-.pdf"
+  },
+  "reserve_teams": {
+    "REAL ANGRI 2019 B": "REAL ANGRI 2019"
+  }
+}

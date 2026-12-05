@@ -8,7 +8,7 @@ cataloghi registrati nella cartella Italia.
 | --- | --- | --- |
 | Lombardia | 3 Eccellenza, 6 Promozione, 12 Prima, 23 Seconda, 23 Terza | Corrispondenze con Gold e scambi fra livelli |
 | Lazio | 2 Eccellenza, 4 Promozione, 8 Prima, 10 Seconda, 7 Terza | Corrispondenze con Gold, denominazioni abbreviate nei calendari e scambi fra livelli |
-| Campania | 2 Eccellenza, 4 Promozione | Prima, Seconda e Terza, corrispondenze con Gold e scambi fra livelli |
+| Campania | 2 Eccellenza, 4 Promozione, 8 Prima, 10 Seconda, 12 Terza dai C.U. | Corrispondenze con Gold, eventuali rettifiche e scambi fra livelli |
 | Sicilia | 2 gironi di Eccellenza | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
 | Toscana | I gironi già registrati nella piramide | Integrazione con la nuova fase nazionale di Eccellenza |
 | Abruzzo | 1 Eccellenza, 2 Promozione, 4 Prima, 4 Seconda, 7 Terza | Rettifiche successive ai comunicati, corrispondenze con Gold e scambi fra livelli |
