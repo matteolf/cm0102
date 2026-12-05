@@ -20,19 +20,34 @@
 Cpu cpu;
 uint8_t *g_mem;
 int rt_unwinding;
+static int game_year, game_month, game_day;
+enum { DB_RECORD = 0x10400, DB_RECORD_SIZE = 107 };
 void o_008386f0(void) {}
-const SeasonCompClass season_comp_classes[1];
-const int season_comp_class_count = 0;
+const SeasonCompClass season_comp_classes[] = {{0x20000, "eng_prm", "EngPrm", SEASON_KIND_LEAGUE}};
+const int season_comp_class_count = 1;
 int season_code_on(void) { return 1; }
 int season_changing_rules(void) { return 1; }
 int season_start_year(void) { return 2025; }
 int season_change_point(void) { return 0; }
 int season_change_renames(void) { return 0; }
-void season_change_rename(uint32_t rec, const char *name) { (void)rec, (void)name; }
-const char *season_change_data_name(uint32_t rec) { (void)rec; return NULL; }
+uint32_t rt_league_entry_count(void) { return 0; }
+void season_change_rename(uint32_t rec, const char *name) { snprintf(win_str(rec + 4), 52, "%s", name); }
+const char *season_change_data_name(uint32_t rec)
+{
+    if (rec == DB_RECORD) return "Swiss National Division A";
+    if (rec == DB_RECORD + DB_RECORD_SIZE) return "Singaporean League";
+    return NULL;
+}
 const char *season_comps_file(uint32_t obj) { (void)obj; return NULL; }
+uint32_t season_comps_record(const char *name) { (void)name; return 0; }
 void season_comps_before_comp_table(void) {}
-int win_game_date(int *year, int *month, int *day) { (void)year, (void)month, (void)day; return 0; }
+int win_game_date(int *year, int *month, int *day)
+{
+    *year = game_year;
+    *month = game_month;
+    *day = game_day;
+    return game_year != 0;
+}
 
 static int failures;
 
@@ -82,6 +97,91 @@ int main(int argc, char **argv)
      * season with a name, to 2301. */
     int n = season_names_load(argv[1]), files = 0, wrong = 0;
     CHECK(n > 1000, "the names table of the build: %d rows", n);
+    CHECK(is(NAME("eng_prm", 1900, 0), "Football League First Division") &&
+          is(NAME("eng_prm", 1991, 0), "Football League First Division") &&
+          is(NAME("eng_prm", 1992, 0), "FA Premier League") &&
+          is(NAME("eng_first", 1991, 0), "Football League Second Division") &&
+          is(NAME("eng_first", 1992, 0), "Football League First Division") &&
+          is(NAME("eng_third", 1991, 0), "Football League Fourth Division"),
+          "the historical English levels use their names on both sides of 1992/93");
+    CHECK(is(NAME("european_cup", 1954, 0), NULL) &&
+          is(NAME("european_cup", 1991, 0), "European Champion Clubs\x92" " Cup") &&
+          is(NAME("european_cup", 1992, 0), "UEFA Champions League") &&
+          is(NAME("uefa_cup", 1970, 0), NULL) &&
+          is(NAME("uefa_cup", 1971, 0), "UEFA Cup"),
+          "historical European cup names are bounded by their sourced seasons");
+    CHECK(is(NAME("conmebol_liber", 1963, 0), "Copa de Campeones de Am\xe9rica") &&
+          is(NAME("conmebol_liber", 1964, 0), "Copa Libertadores"),
+          "the 1965 Libertadores edition takes its new name in season 1964/65");
+    g_mem = calloc(1, 0xae23d4);
+    if (!g_mem) return 2;
+    const uint32_t object = 0x10000, record = 0x10100, table = 0x10200;
+    wr32(g_mem, 0xadadf8, 1);
+    wr32(g_mem, 0xadadfc, table);
+    wr32(g_mem, table, object);
+    wr32(g_mem, object, 0x20000);
+    wr32(g_mem, object + 4, record);
+    CHECK(season_names_apply(1991) == 1 &&
+          is(win_str(record + 4), "Football League First Division") &&
+          is(win_str(record + 56), "First Division"),
+          "the historical starting season writes both names to the game record");
+    char old[52];
+    CHECK(season_names_rename_object(object, 1992, old, sizeof old) == 1 &&
+          is(old, "Football League First Division") &&
+          is(win_str(record + 4), "FA Premier League") &&
+          season_names_rename_object(object, 1993, old, sizeof old) == 0,
+          "the season update renames the record once");
+    wr32(g_mem, 0xae23d0, DB_RECORD);
+    wr32(g_mem, 0xae2378, 2);
+    CHECK(season_names_apply_records(2002) == 1 &&
+          is(win_str(DB_RECORD + 4), "Nationalliga A") &&
+          season_names_apply_records(2003) == 1 &&
+          is(win_str(DB_RECORD + 4), "Swiss Super League"),
+          "the Swiss name changes on its uninstantiated record using the original key");
+    char *singapore = win_str(DB_RECORD + DB_RECORD_SIZE + 4);
+    strcpy(singapore, "S.League");
+    game_year = 2018;
+    game_month = 3;
+    game_day = 30;
+    season_names_apply_dates(1);
+    CHECK(is(singapore, "S.League"), "the previous name remains the day before the change");
+    game_day = 31;
+    season_names_apply_dates(1);
+    CHECK(is(singapore, "Singapore Premier League"), "the new name is applied on the documented date");
+    strcpy(singapore, "Singaporean League");
+    game_year = 2025;
+    season_names_apply_dates(0);
+    CHECK(is(singapore, "Singapore Premier League"), "a later start uses the latest dated name");
+    free(g_mem);
+    g_mem = NULL;
+    CHECK(is(NAME("new_conference_league", 2020, 0), NULL) &&
+          is(NAME("new_conference_league", 2021, 0), "UEFA Europa Conference League") &&
+          is(NAME("new_conference_league", 2023, 0), "UEFA Europa Conference League") &&
+          is(NAME("new_conference_league", 2024, 0), "UEFA Conference League") &&
+          is(NAME("uefa_cup", 2024, 0), "UEFA Europa League"),
+          "the Conference League changes name in 2024/25 on its own record");
+    CHECK(is(NAME("con_champ", 2007, 0), "CONCACAF Champions Cup") &&
+          is(NAME("con_champ", 2008, 0), "CONCACAF Champions League") &&
+          is(NAME("con_champ", 2022, 0), "CONCACAF Champions League") &&
+          is(NAME("con_champ", 2023, 0), "CONCACAF Champions Cup"),
+          "the CONCACAF changes start with the 2008/09 and 2024 editions");
+    CHECK(is(NAME("oceania_nations", 2022, 0), "OFC Nations Cup") &&
+          is(NAME("oceania_nations", 2023, 0), "OFC Men's Nations Cup") &&
+          is(NAME("oceania_nations", 2024, 0), "OFC Men's Nations Cup"),
+          "the OFC name persists between editions");
+    const char *levain_short = NULL;
+    CHECK(is(NAME("jap_j_cup", 2024, 0), "J.League YBC Levain Cup") &&
+          is(NAME("jap_j_cup", 2025, 0), NULL) &&
+          is(season_names_get_nth("jap_j_cup", 2026, 0, &levain_short),
+             "J.League Yamazaki Biscuit Levain Cup") && is(levain_short, "Levain Cup"),
+          "the Japanese League Cup uses the new name from the 2026/27 edition");
+    CHECK(is(NAME("fra_third", 2025, 0), "Championnat National") &&
+          is(NAME("fra_third", 2026, 0), "Ligue 3") &&
+          is(NAME("fra_cfa", 2025, 0), "National 2") &&
+          is(NAME("fra_cfa", 2026, 0), "National 1") &&
+          is(NAME("fra_lower", 2025, 0), "National 3") &&
+          is(NAME("fra_lower", 2026, 0), "National 2"),
+          "the three French divisions change together in 2026/27");
     FILE *f = fopen(argv[1], "rb");
     char line[512], seen[1024][64];
     int last[1024], most[1024];

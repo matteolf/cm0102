@@ -25,6 +25,9 @@
 #define ABBR_SIZE 4u
 #define COMP_TABLE 0xadadfcu        /* g_comp_object_table: Comp ** */
 #define COMP_SLOTS 0xadadf8u        /* its slot count, s32 */
+#define COMP_RECORDS 0xae23d0u
+#define COMP_RECORD_COUNT 0xae2378u
+#define COMP_RECORD_SIZE 107u
 #define MAX_OBJECTS 4096
 
 typedef struct {
@@ -126,7 +129,7 @@ int season_names_load(const char *path)
         char *c[6];
         if (!split(line, c, columns)) return fail(path, lineno, "a wrong number of columns");
         NameRow *r = &rows[nrows];
-        r->season = number(c[0], SEASON_RULE_FIRST, SEASON_RULE_LAST);
+        r->season = number(c[0], 1900, SEASON_RULE_LAST);
         r->file = c[1];
         r->n = number(c[2], 0, 999);
         r->long_name = c[3];
@@ -308,6 +311,63 @@ static int rename_record(uint32_t rec, const NameRow *r)
     return 1;
 }
 
+/* Some database competitions have no active object. Match their original data names
+ * so a rename is independent of record order and survives successive season changes. */
+static int apply_record_names(int year, int day)
+{
+    if (!season_game_changes() || !nrows) return 0;
+    uint32_t base = rd32(g_mem, COMP_RECORDS);
+    int32_t count = (int32_t)rd32(g_mem, COMP_RECORD_COUNT);
+    if (!readable(base) || count <= 0 || count > 100000) return 0;
+    /* Some unconverted historical databases use Austrian First Division for the
+     * top tier. Gold's second-tier record has a separate Premier Division above it. */
+    int austrian_second = day || season_comps_record("Austrian Premier Division") != 0;
+    int changed = 0;
+    for (int32_t i = 0; i < count; i++) {
+        uint32_t rec = base + (uint32_t)i * COMP_RECORD_SIZE;
+        const char *original = season_change_data_name(rec);
+        if (!original || !*original) continue;
+        if (!austrian_second && !strcmp(original, "Austrian First Division")) continue;
+        char key[sizeof("record:") + LONG_SIZE];
+        snprintf(key, sizeof key, "%s:%.*s", day ? "date" : "record", (int)LONG_SIZE - 1, original);
+        const NameRow *row = NULL;
+        if (!day) row = row_of(key, year, 0);
+        else {
+            int latest = 0;
+            for (int j = 0; j < nrows; j++) {
+                const NameRow *candidate = &rows[j];
+                int date = candidate->season * 512 + candidate->n;
+                if (date > latest && date <= year * 512 + day && !strcmp(candidate->file, key)) {
+                    row = candidate;
+                    latest = date;
+                }
+            }
+        }
+        if (row) changed += rename_record(rec, row);
+    }
+    return changed;
+}
+
+int season_names_apply_records(int season)
+{
+    return apply_record_names(season, 0);
+}
+
+void season_names_apply_dates(int due_only)
+{
+    int year, month, day;
+    if (!nrows || !season_game_changes() || (due_only && !season_changing_rules()) ||
+        !win_game_date(&year, &month, &day)) return;
+    int date = month * 32 + day;
+    if (due_only) {
+        int i = 0;
+        while (i < nrows && (rows[i].season != year || rows[i].n != date ||
+                              strncmp(rows[i].file, "date:", 5))) i++;
+        if (i == nrows) return;
+    }
+    apply_record_names(year, date);
+}
+
 /* The file of an object's class and its number among the objects of that file (from 0), as
  * season_names_apply counts. 0 when the object is not one of the game's competition objects. */
 /* The file of an object for the names table: a new competition that takes a class of the original has the file
@@ -355,7 +415,7 @@ int season_names_apply(int season)
 {
     if (!season_game_changes() || !nrows) return 0;
     static uint32_t objs[MAX_OBJECTS];
-    int n = season_comp_objects(objs, MAX_OBJECTS), changed = 0;
+    int n = season_comp_objects(objs, MAX_OBJECTS), changed = season_names_apply_records(season);
     /* The k-th object of a file takes the k-th name (rules_report_check.py counts the same way). */
     struct { const char *file; int count; } seen[512];
     int nseen = 0;

@@ -75,6 +75,8 @@ const SeasonCompClass *season_comps_class(uint32_t vtable) { (void)vtable; retur
 const char *season_comps_file(uint32_t obj) { (void)obj; return NULL; }
 const char *season_comps_file_of(uint32_t obj) { (void)obj; return NULL; }
 void season_comps_reset(void) {}
+void season_comps_pyramid_new_game(int year) { (void)year; }
+void season_names_apply_dates(int due_only) { (void)due_only; }
 void season_cup_groups_reset(void) {}
 void season_intl_qual_reset(void) {}
 void season_uefa_league_reset(void) {}

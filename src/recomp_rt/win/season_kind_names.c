@@ -9,6 +9,7 @@
  * the same as the record's name changes nothing and gives no news. The renames go through
  * season_names_rename_object (season_names.c), which calls season_change_rename for the long name. */
 #include "win.h"
+#include "season.h"
 #include "season_change.h"
 #include "season_names.h"
 
@@ -27,4 +28,21 @@ static void names_after(const SeasonChange *c)
     else season_change_news("A competition is now called %s.", now);
 }
 
-const SeasonRuleKind season_kind_names = {"names", NULL, NULL, NULL, NULL, NULL, names_after};
+static void names_season(int season)
+{
+    season_names_apply_records(season);
+}
+
+static void names_new_game(int year)
+{
+    (void)year;
+    season_names_apply_dates(0);
+}
+
+static void names_loaded(int year)
+{
+    season_names_apply_records(season_changing_rules() ? season_change_point() : year);
+    if (season_changing_rules()) season_names_apply_dates(0);
+}
+
+const SeasonRuleKind season_kind_names = {"names", names_new_game, names_loaded, names_season, NULL, NULL, names_after};

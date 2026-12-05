@@ -51,6 +51,7 @@
 #include "season_comps.h"
 #include "season.h"
 #include "season_change.h"
+#include "season_names.h"
 #include "season_divisions.h"
 #include "season_comps.h"
 #include "season_cups.h"
@@ -1139,6 +1140,7 @@ static void update_pass(void)
         o_005d5ae0();
         return;
     }
+    season_names_apply_dates(1);
     int day = game_day(), year = game_year(), any = 0;
     int season = year + (day >= LATE_DAY ? 1 : 0);
     for (int e = 0; e < (int)rt_league_entry_count(); e++) {

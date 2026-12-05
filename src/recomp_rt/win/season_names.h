@@ -52,6 +52,8 @@ const char *season_names_get_nth(const char *comp_file, int season, int n, const
 /* Gives every competition object of the game the names of that season. Returns the number of records that
  * changed. Does nothing (returns 0) outside a season game. */
 int season_names_apply(int season);
+int season_names_apply_records(int season);
+void season_names_apply_dates(int due_only);
 
 /* The names kind of slice 16 (season_kind_names.c): gives the competition object obj the long and short name
  * of the season, as season_names_apply does for every object. old gets the long name before (room bytes).

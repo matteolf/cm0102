@@ -38,7 +38,7 @@ WANT = {
 def main():
     errors = []
     rows = make_rules.read_rows()
-    out = make_names.table(rows)
+    out = make_names.historical_table() + make_names.table(rows)
     if not out or len(out[0]) != 6:
         print("names_abbr_check: make_names.table gives no abbreviation column")
         return 1
