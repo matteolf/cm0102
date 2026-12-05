@@ -14,7 +14,7 @@ cataloghi registrati nella cartella Italia.
 | Abruzzo | 1 Eccellenza, 2 Promozione, 4 Prima, 4 Seconda, 7 Terza | Rettifiche successive ai comunicati, corrispondenze con Gold e scambi fra livelli |
 | Calabria | 1 Eccellenza, 2 Promozione, 4 Prima, 5 Seconda, 7 Terza | Riscontro LND da Eccellenza a Seconda, corrispondenze con Gold e scambi fra livelli |
 | Basilicata | 1 Eccellenza, 1 Promozione, 2 Prima, 3 Seconda dai calendari ufficiali | Attività provinciale, corrispondenze con Gold e scambi fra livelli |
-| Veneto | 2 gironi di Eccellenza, 4 di Promozione, 12 di Terza | Riscontro con i C.U., Prima e Seconda, corrispondenze con Gold e scambi fra livelli |
+| Veneto | 2 Eccellenza, 4 Promozione, 8 Prima, 16 Seconda, 12 Terza | Riscontro con i C.U., corrispondenze con Gold e scambi fra livelli |
 | Altri comitati e province autonome | 12 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 
 Per la Lombardia, la fonte degli organici è il comunicato regionale n. 9
