@@ -1,0 +1,29 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Venezia",
+  "database_name": "Italian Terza Categoria Venezia",
+  "short_name": "Terza Categoria Venezia",
+  "tier": 9,
+  "source": "https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Bojon",
+      "Borgo San Giovanni",
+      "Fiesso d'Artico",
+      "Nuovo Quadrifoglio Rottanova",
+      "San Benedetto",
+      "Borbiago",
+      "Gelsi",
+      "Pellestrina",
+      "San Marco Stigliano",
+      "Fossò",
+      "Vetrego",
+      "Pontelongo"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12
+  }
+}

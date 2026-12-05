@@ -1,0 +1,36 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria San Donà-Portogruaro",
+  "database_name": "Italian Terza Categoria San Donà-Portogruaro",
+  "short_name": "Terza Categoria San Donà-Portogruaro",
+  "tier": 9,
+  "source": "https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Aurora San Nicolò",
+      "Lido di Jesolo",
+      "Sandonà U21",
+      "Cortellazzo B",
+      "Giussaghese U21",
+      "Lugugnana",
+      "San Giuseppe San Donà",
+      "Torre di Mosto",
+      "Virtus Summaga",
+      "Meduna",
+      "Liventina",
+      "Roncade"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12
+  },
+  "under_21_teams": {
+    "Sandonà U21": "Sandonà",
+    "Giussaghese U21": "Giussaghese"
+  },
+  "reserve_teams": {
+    "Cortellazzo B": "Cortellazzo"
+  }
+}

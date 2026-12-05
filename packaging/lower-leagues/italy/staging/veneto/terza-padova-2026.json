@@ -1,0 +1,62 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Padova",
+  "database_name": "Italian Terza Categoria Padova",
+  "short_name": "Terza Categoria Padova",
+  "tier": 9,
+  "source": "https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Atletico 2000",
+      "Bronzola",
+      "Dinamo Kave",
+      "Legnaro",
+      "Nativitas",
+      "Nuova Loreggia B",
+      "Olympia",
+      "Pionca",
+      "PSN Legnaro Polverara U21",
+      "San Giacomo",
+      "San Marco Calcio",
+      "San Precario",
+      "Union Voltaroncaglia U21",
+      "Valsugana B",
+      "Vigonovo Tombelle"
+    ],
+    "B": [
+      "Armistizio Esedra Don Bosco B",
+      "Boara Pisani",
+      "Carceri",
+      "Deserto",
+      "Galzignano Terme",
+      "Janus Euganea U21",
+      "Medoacus",
+      "Merlara Castelbaldo",
+      "Polisportiva Pallalpiede",
+      "Polisportiva Tribano",
+      "Santurbano Masi",
+      "Teolo",
+      "Torreglia",
+      "Usma Next Gen",
+      "Virtus Abano U21"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 15,
+    "B": 15
+  },
+  "reserve_teams": {
+    "Nuova Loreggia B": "Nuova Loreggia",
+    "Valsugana B": "Valsugana",
+    "Armistizio Esedra Don Bosco B": "Armistizio Esedra Don Bosco",
+    "Polisportiva Pallalpiede": "Polisportiva Pallalpiede"
+  },
+  "under_21_teams": {
+    "PSN Legnaro Polverara U21": "PSN Legnaro Polverara",
+    "Union Voltaroncaglia U21": "Union Voltaroncaglia",
+    "Janus Euganea U21": "Janus Euganea",
+    "Virtus Abano U21": "Virtus Abano"
+  }
+}

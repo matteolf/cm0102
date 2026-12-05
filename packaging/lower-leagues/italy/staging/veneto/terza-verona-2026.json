@@ -1,0 +1,77 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Verona",
+  "database_name": "Italian Terza Categoria Verona",
+  "short_name": "Terza Categoria Verona",
+  "tier": 9,
+  "source": "https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Amatori Quinzano",
+      "Cavaion",
+      "Lovers Palazzolo",
+      "Lugagnano B",
+      "Mozzecane",
+      "Peschiera del Garda B",
+      "Pieve San Floriano",
+      "Pizzoletta",
+      "San Zeno di Montagna",
+      "Sommacustoza B",
+      "Team San Lorenzo P.",
+      "Valdadige",
+      "Young Boys"
+    ],
+    "B": [
+      "Atlas Vr",
+      "Città di Soave",
+      "Corbiolo",
+      "Crazy Verona",
+      "Evergrin",
+      "Intrepida",
+      "Napoleonica B",
+      "Noi la Sorgente",
+      "Provese B",
+      "Independiente",
+      "Spartak Augusta",
+      "Union Cologna Minerbe U21",
+      "Union MC B"
+    ],
+    "C": [
+      "Sustinenza",
+      "Ter.Ni.Be",
+      "Atze Menà",
+      "Bonavigo U21",
+      "Boys Buttapedra",
+      "Ca' degli Oppi",
+      "GSP Vigo",
+      "Nuova Cometa Santa Maria",
+      "Nuovo Casaleone B",
+      "Povegliano Veronese B",
+      "Raldon B",
+      "Reunion Sanguinetto",
+      "Albaronco"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 13,
+    "B": 13,
+    "C": 13
+  },
+  "reserve_teams": {
+    "Lugagnano B": "Lugagnano",
+    "Peschiera del Garda B": "Peschiera del Garda",
+    "Sommacustoza B": "Sommacustoza",
+    "Napoleonica B": "Napoleonica",
+    "Provese B": "Provese",
+    "Union MC B": "Union MC",
+    "Nuovo Casaleone B": "Nuovo Casaleone",
+    "Povegliano Veronese B": "Povegliano Veronese",
+    "Raldon B": "Raldon"
+  },
+  "under_21_teams": {
+    "Union Cologna Minerbe U21": "Union Cologna Minerbe",
+    "Bonavigo U21": "Bonavigo"
+  }
+}

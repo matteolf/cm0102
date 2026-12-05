@@ -1,0 +1,33 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Vicenza",
+  "database_name": "Italian Terza Categoria Vicenza",
+  "short_name": "Terza Categoria Vicenza",
+  "tier": 9,
+  "source": "https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Atletico Montebello",
+      "Pedezzi",
+      "Piana",
+      "Montecchio San Pietro",
+      "San Bortolo Vicenza",
+      "San Vitale",
+      "Valli",
+      "Lakota",
+      "Lions Alto Chiampo",
+      "PGS Concordia",
+      "Ospedaletto Vicenza",
+      "Recoaro",
+      "Rino Toniolo",
+      "Gazzo",
+      "Junior Monticello",
+      "Riviera Berica"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 16
+  }
+}

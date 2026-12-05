@@ -14,7 +14,8 @@ cataloghi registrati nella cartella Italia.
 | Abruzzo | 1 Eccellenza, 2 Promozione, 4 Prima, 4 Seconda, 7 Terza | Rettifiche successive ai comunicati, corrispondenze con Gold e scambi fra livelli |
 | Calabria | 1 Eccellenza, 2 Promozione, 4 Prima, 5 Seconda, 7 Terza | Riscontro LND da Eccellenza a Seconda, corrispondenze con Gold e scambi fra livelli |
 | Basilicata | 1 Eccellenza, 1 Promozione, 2 Prima, 3 Seconda dai calendari ufficiali | Attività provinciale, corrispondenze con Gold e scambi fra livelli |
-| Altri comitati e province autonome | 14 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
+| Veneto | 2 gironi di Eccellenza, 4 di Promozione, 12 di Terza | Riscontro con i C.U., Prima e Seconda, corrispondenze con Gold e scambi fra livelli |
+| Altri comitati e province autonome | 12 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 
 Per la Lombardia, la fonte degli organici è il comunicato regionale n. 9
 del 6 agosto 2026. Per la Terza Categoria si usa la [pubblicazione ufficiale dei gironi](https://www.crlombardia.it/news/33308/campionato-terza-categoria-20262027-i-gironi). Le matricole FIGC consentono di confrontare le iscrizioni
@@ -42,3 +43,11 @@ play-off. Il quarto posto aggiuntivo va alla vincente dello spareggio
 tra Pescara e Teramo. La rappresentante di Teramo viene scelta con uno
 spareggio tra le qualificate dei suoi due gironi.
 [LND Abruzzo, C.U. Pescara n. 15](https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDpescara2627CU15.pdf#page=8)
+
+I gironi di Terza Categoria Veneto seguono la composizione pubblicata
+ad agosto. Le seconde squadre e le iscrizioni fuori classifica sono
+indicate nei cataloghi. Le iscrizioni U21 sono annotate distintamente
+in attesa di verificare le condizioni di promozione. Belluno non
+organizza un girone separato in questa stagione. Le società bellunesi
+sono incluse nei gironi gestiti da Treviso.
+[Composizione dei gironi](https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027)
