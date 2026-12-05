@@ -1,0 +1,53 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Promozione Marche",
+  "database_name": "Italian Promozione Marche",
+  "short_name": "Promozione Marche",
+  "tier": 6,
+  "source": "https://www.marcheingol.it/2026/08/06/promozione-e-1-categoria-ufficiali-i-gironi-tra-conferme-e-sorprese-056469/",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Atletico Mondolfo 1952",
+      "Biagio Nazzaro",
+      "Castelfrettese",
+      "Fabriano Cerreto",
+      "Falco Acqualagna",
+      "FC Osimo 2011",
+      "Gabicce Gradara",
+      "Montemarcianese",
+      "Ostra Calcio",
+      "Cagliese",
+      "Portuali Calcio Dorica",
+      "San Costanzo Marottese",
+      "Tavullia Valfoglia",
+      "Urbania",
+      "Villa San Martino",
+      "Vismara"
+    ],
+    "B": [
+      "AFC Fermo",
+      "Atletico Calcio Porto Sant'Elpidio",
+      "Atletico Azzurra Colli",
+      "Azzurra Mariner",
+      "Borgo Mogliano Madal",
+      "Calcio Corridonia",
+      "Camerino",
+      "Casette Verdini",
+      "Castel di Lama",
+      "Civitanovese",
+      "Cuprense 1933",
+      "Elpidiense 1930",
+      "Monturano",
+      "Palmense-Fermana",
+      "Potenza Picena",
+      "Settempeda"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 16,
+    "B": 16
+  },
+  "supplementary_source": "https://www.figcmarche.it/wp-content/uploads/2026/08/CU-n.-13-20262027.docx"
+}
