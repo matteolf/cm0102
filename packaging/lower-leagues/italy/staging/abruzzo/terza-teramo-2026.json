@@ -1,0 +1,38 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Teramo",
+  "database_name": "Italian Terza Categoria Teramo",
+  "short_name": "Terza Categoria Teramo",
+  "tier": 9,
+  "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDteramo2627CU10.pdf",
+  "groups": {
+    "A": [
+      "COLLEATTERRATO",
+      "GRAN SASSO",
+      "I MOSCIANESI",
+      "MIANO",
+      "NUOVA CITTA’ DI SANT’EGIDIO",
+      "PIANO GRANDE",
+      "ROCCA SANTA MARIA",
+      "S.EGIDIO 89",
+      "SANTONOFRIO 25"
+    ],
+    "B": [
+      "ARSITA CALCIO 2024",
+      "BASCIANO 2024",
+      "US CANZANO",
+      "CAPRAFICO CALCIO",
+      "AS CASTELLI AA",
+      "CERMIGNANO CALCIO",
+      "GUARDIA VOMANO",
+      "REAL PINETO",
+      "REAL TORDINO 2024",
+      "SPORTING GIULIANOVA"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 9,
+    "B": 10
+  }
+}

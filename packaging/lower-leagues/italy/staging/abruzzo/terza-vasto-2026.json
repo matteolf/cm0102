@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Vasto",
+  "database_name": "Italian Terza Categoria Vasto",
+  "short_name": "Terza Categoria Vasto",
+  "tier": 9,
+  "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDchieti2627CU8.pdf",
+  "groups": {
+    "A": [
+      "A.C. CASTEL FRENTANO",
+      "CARUNCHIO",
+      "CITTÀ DI SAN SALVO 2025",
+      "CUPELLO CALCIO 2026",
+      "FULMINE FRESA",
+      "GUILMI",
+      "LISCIA CALCIO",
+      "MONTAZZOLI",
+      "POLLUTRI",
+      "REAL SAN SALVO MARINA",
+      "TORREBRUNA",
+      "TRE BORGHI",
+      "VIGOR DON BOSCO",
+      "VIRTUS TRE VILLE"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 14
+  }
+}

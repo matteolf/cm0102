@@ -11,7 +11,7 @@ cataloghi registrati nella cartella Italia.
 | Campania | 2 Eccellenza, 4 Promozione | Prima, Seconda e Terza, corrispondenze con Gold e scambi fra livelli |
 | Sicilia | 2 gironi di Eccellenza | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
 | Toscana | I gironi già registrati nella piramide | Integrazione con la nuova fase nazionale di Eccellenza |
-| Abruzzo | 1 Eccellenza, 2 Promozione, 4 Prima, 4 Seconda dai C.U. regionali n. 5 e n. 7 | Terza, rettifiche successive ai comunicati, corrispondenze con Gold e scambi fra livelli |
+| Abruzzo | 1 Eccellenza, 2 Promozione, 4 Prima, 4 Seconda, 7 Terza | Rettifiche successive ai comunicati, corrispondenze con Gold e scambi fra livelli |
 | Calabria | 1 Eccellenza, 2 Promozione, 4 Prima, 5 Seconda, 7 Terza | Riscontro LND da Eccellenza a Seconda, corrispondenze con Gold e scambi fra livelli |
 | Altri comitati e province autonome | 15 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 
@@ -34,3 +34,10 @@ Coppa Italia Dilettanti e la gestione delle quattro retrocessioni da
 ciascun girone di Serie D. I posti degli spareggi dipendono dai risultati
 della fase nazionale. I collegamenti provvisori a coppie della Toscana
 non rappresentano quel tabellone. [Regole delle ammissioni in Serie D](https://comunicati.lnd.it/storage/comunicati/2025/2026/LND/1778075128_CU_N__209_A_FIGC_-_MODIFICHE_ART__49_NOIF.pdf#page=13) · [Regolamento play-out Serie D 2026/27](https://comunicati.lnd.it/storage/comunicati/2026/2027/Interregionale/1788511242_Regolamento_Play_Out_Serie_D.pdf)
+
+La Terza Categoria Abruzzo assegna sette posti diretti, uno per girone.
+Chieti, Vasto e L'Aquila assegnano un ulteriore posto ciascuna tramite
+play-off. Il quarto posto aggiuntivo va alla vincente dello spareggio
+tra Pescara e Teramo. La rappresentante di Teramo viene scelta con uno
+spareggio tra le qualificate dei suoi due gironi.
+[LND Abruzzo, C.U. Pescara n. 15](https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDpescara2627CU15.pdf#page=8)

@@ -42,6 +42,7 @@
     ],
     "C": [
       "ALANNO",
+      "CANTERA ADRIATICA 1975",
       "CIVITAQUANA",
       "COLLECORVINO CALCIO",
       "LETTESE",
@@ -49,7 +50,6 @@
       "RIPA TEATINA",
       "ROCCACASALE",
       "SAN MARCO",
-      "SPOLTORE CALCIO",
       "TIRINO BUSSI ASD",
       "VIANOVA SAMBUCETO",
       "VILLAMAGNA CALCIO",
@@ -72,5 +72,9 @@
       "TOSSICIA 21",
       "VALLE DEL VOMANO"
     ]
-  }
+  },
+  "amendment_sources": [
+    "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2627CU37.pdf#page=24",
+    "https://tuttelemaglie.it/campionati/prima-categoria/abruzzo/"
+  ]
 }

@@ -5,7 +5,12 @@
   "database_name": "Italian Seconda Categoria Abruzzo",
   "short_name": "Seconda Categoria Abruzzo",
   "tier": 8,
-  "clubs_per_group": 16,
+  "clubs_per_group": {
+    "A": 16,
+    "B": 16,
+    "C": 16,
+    "D": 15
+  },
   "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2627CU7.pdf#page=12",
   "source_status": "preliminary_lnd_roster_pending_later_bulletins",
   "groups": {
@@ -68,7 +73,6 @@
       "ATHLETIC TORTORETO 1966",
       "BISENTI CALCIO",
       "CERCHIARA 1990",
-      "COLLARMELE",
       "CONTROGUERRA CALCIO",
       "CORROPOLI CALCIO",
       "MARTINSICURO 1964",
@@ -81,5 +85,8 @@
       "VALLE DEL FINO",
       "VIRTUS ROSETO"
     ]
-  }
+  },
+  "amendment_sources": [
+    "https://www.abruzzopopolare.com/2026/08/20/?print=print-search"
+  ]
 }

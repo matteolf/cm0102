@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Chieti",
+  "database_name": "Italian Terza Categoria Chieti",
+  "short_name": "Terza Categoria Chieti",
+  "tier": 9,
+  "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDchieti2627CU8.pdf",
+  "groups": {
+    "A": [
+      "AMATORI CASACANDITELLA",
+      "ASD CASALINCONTRADA",
+      "ATLETICO ORSOGNA",
+      "ATLETICO ROCCASCALEGNA",
+      "CIVITELLESE",
+      "GESSOPALENA CALCIO",
+      "GUASTAMEROLI 1973",
+      "ORSOGNA CALCIO",
+      "P.F. MATRIX TORREVECCHIA",
+      "PIZZOFERRATO",
+      "PRETORO CALCIO",
+      "PRO BUCCHIANICO FOOTBAL",
+      "QUADRI",
+      "VICTORIA CROSS ORTONA"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 14
+  }
+}
