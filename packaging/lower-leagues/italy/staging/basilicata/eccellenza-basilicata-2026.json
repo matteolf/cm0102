@@ -5,29 +5,31 @@
   "database_name": "Italian Eccellenza Basilicata",
   "short_name": "Eccellenza Basilicata",
   "tier": 5,
-  "source": "https://it.wikipedia.org/wiki/Eccellenza_Basilicata_2026-2027",
   "groups": {
     "A": [
-      "A.S.D. Angelo Cristofaro Oppido",
-      "Avigliano Calcio",
-      "Brienza Calcio",
-      "A.S.D. Circolo Sport Vultur 1921",
-      "Calcio San Cataldo",
-      "A.S.D. Elettra Marconia",
-      "A.S.D. Ferrandina",
-      "A.S.D. Castro CV Lagonegro 1929",
-      "A.S.D. Lykos",
-      "Matera 1933",
-      "Murese Marmo Platano",
-      "S.C. Paternicum",
-      "A.S.D. Policoro",
-      "A.S.D. Real Chiaromonte",
-      "Santarcangiolese",
-      "A.S.D. Tricarico Pozzo di Sicar"
+      "A.S.D. LYKOS",
+      "ANGELO CRISTOFARO OPPIDO",
+      "AVIGLIANO CALCIO PZ",
+      "BRIENZA CALCIO",
+      "CALCIO SAN CATALDO",
+      "CASTRO CV 1921 LAGONEGRO",
+      "CIRCOLO SPORT VULTUR 1921",
+      "ELETTRA MARCONIA",
+      "FERRANDINA 17890",
+      "MATERA 1933 SSD A R.L.",
+      "MURESE MARMO PLATANO",
+      "PATERNICUM",
+      "POLICORO CALCIO & ACADEMY",
+      "REAL CHIAROMONTE",
+      "SANTARCANGIOLESE",
+      "TRICARICO POZZO DI SICAR"
     ]
   },
-  "source_status": "secondary_pending_lnd_verification",
   "clubs_per_group": {
     "A": 16
-  }
+  },
+  "group_sources": {
+    "A": "https://www.lndbasilicata.it/wp-content/uploads/2026/08/ECCELLENZA_2627.pdf"
+  },
+  "source": "https://www.lndbasilicata.it/wp-content/uploads/2026/08/ECCELLENZA_2627.pdf"
 }
