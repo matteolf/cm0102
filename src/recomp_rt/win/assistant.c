@@ -172,8 +172,8 @@ static uint32_t tactics_context(void)
 void assistant_tactics_area_before(void)
 {
  if(rd32(g_mem,cpu.esp)!=rt_site_tactics_assistant_area||!tactics_context())return;
- /* Keep the two original 125px cells exactly in place; append a third. */
- wr32(g_mem,cpu.esp+4+2*4,485);wr32(g_mem,cpu.esp+4+4*4,3);
+ /* Share the player list's x=110..440 span across the three buttons. */
+ wr32(g_mem,cpu.esp+4+2*4,440);wr32(g_mem,cpu.esp+4+4*4,3);
 }
 static void tactics_button(void)
 {
