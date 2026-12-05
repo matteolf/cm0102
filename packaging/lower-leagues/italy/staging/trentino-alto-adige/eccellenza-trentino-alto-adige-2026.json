@@ -1,0 +1,33 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Trentino-Alto Adige",
+  "database_name": "Italian Eccellenza Trentino-Alto Adige",
+  "short_name": "Eccellenza Trentino-Alto Adige",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Trentino-Alto_Adige_2026-2027",
+  "groups": {
+    "A": [
+      "S.S.V. Ahrntal",
+      "A.S.D. Anaune Val di Non",
+      "S.S.D. Benacense 1905",
+      "F.C. Bozner",
+      "S.S.V. Bruneck",
+      "A.S.D. Comano Terme Fiavé",
+      "U.S. Levico Terme",
+      "A.S.D. Mori Santo Stefano",
+      "S.S.V. Naturns",
+      "A.S.V. Partschins Raiffeisen",
+      "F.C. Rovereto",
+      "A.S.C. St. Georgen",
+      "F.C.D. St. Pauls",
+      "A.S.V. Tramin Fussball",
+      "A.S.D. Union Trento Ravinense",
+      "U.S.D. Vipo Trento"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 16
+  }
+}

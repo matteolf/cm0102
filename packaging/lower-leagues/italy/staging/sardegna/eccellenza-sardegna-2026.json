@@ -1,0 +1,33 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Sardegna",
+  "database_name": "Italian Eccellenza Sardegna",
+  "short_name": "Eccellenza Sardegna",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Sardegna_2026-2027",
+  "groups": {
+    "A": [
+      "Alghero",
+      "Atletico Uri",
+      "Bonorva",
+      "Calangianus",
+      "Iglesias",
+      "Ilvamaddalena",
+      "Lanusei",
+      "Nuorese",
+      "Santa Teresa Gallura",
+      "Taloro Gavoi",
+      "Tempio",
+      "Terralba",
+      "Tortolì",
+      "Usinese",
+      "Villacidrese",
+      "Villasimius"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 16
+  }
+}

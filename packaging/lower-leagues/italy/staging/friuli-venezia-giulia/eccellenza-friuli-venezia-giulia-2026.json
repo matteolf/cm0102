@@ -1,0 +1,34 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Friuli-Venezia Giulia",
+  "database_name": "Italian Eccellenza Friuli-Venezia Giulia",
+  "short_name": "Eccellenza Friuli-Venezia Giulia",
+  "tier": 5,
+  "source": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/08/CU-08.pdf",
+  "groups": {
+    "A": [
+      "AZZURRA PREMARIACCO",
+      "CALCIO TEOR",
+      "CASARSA",
+      "CHIONS",
+      "COMUNALE FONTANAFREDDA",
+      "FORUM JULII CALCIO",
+      "JUVENTINA S.ANDREA",
+      "MUGGIA 1967",
+      "N.K. KRAS REPEN",
+      "NUOVO PORDENONE 2024 FC",
+      "POLISPORTIVA CODROIPO",
+      "POLISPORTIVA TAMAI ASD",
+      "PRO FAGAGNA",
+      "PRO GORIZIA",
+      "SAN LUIGI CALCIO",
+      "SANVITESE",
+      "TOLMEZZO CARNIA",
+      "U.FINCANTIERI MONFALCONE"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 18
+  }
+}

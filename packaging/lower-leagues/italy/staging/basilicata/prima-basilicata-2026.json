@@ -1,0 +1,52 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Prima Categoria Basilicata",
+  "database_name": "Italian Prima Categoria Basilicata",
+  "short_name": "Prima Categoria Basilicata",
+  "tier": 7,
+  "groups": {
+    "A": [
+      "A.S.D. FILIANO",
+      "ACERENZA",
+      "ASD UNIONE CALCIO LAVELLO",
+      "BEATO BONAVENTURA",
+      "CANDIDA 1984",
+      "COMPRENSORIO BRADANICO",
+      "F.S.T.RIONERO",
+      "FC CITTADELLA",
+      "GRASSANO",
+      "LA FIASCA",
+      "MOVING ON THE GREEN",
+      "NOVA CASTELGRANDE",
+      "POSSIDENTE",
+      "RAPOLLA CALCIO",
+      "U.S.DORIA LAGOPESOLE 1951"
+    ],
+    "B": [
+      "A.S.D. LATRONICO CALCIO",
+      "A.S.D. NOVA SIRI CALCIO",
+      "A.S.D. REAL MONTESANO",
+      "ASD LAGONEGRESE CALCIO",
+      "ASD POL.TRAMUTOLA APS ETS",
+      "ASD SPORTING LUCANIA",
+      "AVIS BURGENTIA",
+      "BORUSSIA ERACLEA POLICORO",
+      "CASTRUM VIGGIANELLO",
+      "MARSICOVETERE",
+      "MOLITERNO",
+      "PEPPINO CAMPAGNA BERNALDA",
+      "SPORTING CORLETO",
+      "VR EPISCOPIA CALCIO 2023"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 15,
+    "B": 14
+  },
+  "group_sources": {
+    "A": "https://www.lndbasilicata.it/wp-content/uploads/2026/09/PRIMA-CATEGORIA-GIR-A_2627.pdf",
+    "B": "https://www.lndbasilicata.it/wp-content/uploads/2026/09/PRIMA-CATEGORIA-GIR-B_2627.pdf"
+  },
+  "source": "https://www.lndbasilicata.it/wp-content/uploads/2026/09/PRIMA-CATEGORIA-GIR-A_2627.pdf"
+}

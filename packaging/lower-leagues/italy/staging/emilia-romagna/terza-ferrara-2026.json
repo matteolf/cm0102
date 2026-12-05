@@ -1,0 +1,49 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Ferrara",
+  "database_name": "Italian Terza Categoria Ferrara",
+  "short_name": "Terza Categoria Ferrara",
+  "tier": 9,
+  "source": "https://www.figccrer.it/files/comunicati/2026/7542/cu18.pdf",
+  "groups": {
+    "A": [
+      "ATLETICO COSTA SSD ARL",
+      "ATLETICO DELTA",
+      "BARCO",
+      "FISCAGLIA",
+      "FORMIGNANA 2024",
+      "FRUTTETI U21",
+      "PORTOMAGGIORE",
+      "PORTOVERRARA CALCIO",
+      "RICCI FRANCESCO",
+      "SAN GIUSEPPE",
+      "SORGENTE",
+      "VACCOLINO",
+      "VOGHENZA F.C.",
+      "VOGHIERA FOOTBALL CLUB 1231 1231"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 14
+  },
+  "federation_ids": {
+    "ATLETICO COSTA SSD ARL": 954772,
+    "ATLETICO DELTA": 935810,
+    "BARCO": 76789,
+    "FISCAGLIA": 965414,
+    "FORMIGNANA 2024": 962996,
+    "FRUTTETI U21": 630403,
+    "PORTOMAGGIORE": 965367,
+    "PORTOVERRARA CALCIO": 964046,
+    "RICCI FRANCESCO": 42020,
+    "SAN GIUSEPPE": 949417,
+    "SORGENTE": 49940,
+    "VACCOLINO": 58083,
+    "VOGHENZA F.C.": 965415,
+    "VOGHIERA FOOTBALL CLUB 1231 1231": 955022
+  },
+  "under_21_teams": {
+    "FRUTTETI U21": "FRUTTETI"
+  }
+}

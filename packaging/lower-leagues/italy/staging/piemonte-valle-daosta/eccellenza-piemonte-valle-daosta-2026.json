@@ -1,0 +1,52 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Piemonte-Valle d'Aosta",
+  "database_name": "Italian Eccellenza Piemonte-Valle d'Aosta",
+  "short_name": "Eccellenza Piemonte-Valle d'Aosta",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Piemonte-Valle_d%27Aosta_2026-2027",
+  "groups": {
+    "A": [
+      "A.S.D. Accademia Borgomanero 1961",
+      "A.S.D. Autovip San Mauro",
+      "A.S.D. Aygreville",
+      "Baveno Stresa S.S.D. A R.L.",
+      "Borgaro",
+      "A.C.D. Briga",
+      "Casale",
+      "A.S.D. Druentina",
+      "A.S.D. Dufour Varallo",
+      "A.S.D. Fulgor Chiavazzese Ronco Valdengo",
+      "A.S.D. Pro Eureka",
+      "U.S.D. Quincinetto Tavagnasco",
+      "S.S.D. Rivarolese",
+      "A.S.D. Calcio Settimo",
+      "Sparta NovaRomentino",
+      "G.S.D. Volpiano Pianese"
+    ],
+    "B": [
+      "Albese 1917",
+      "Csf Carmagnola",
+      "U.S. Cheraschese 1904",
+      "Chieri",
+      "A.C. Cuneo 1905 Olmo",
+      "S.S.D Fossano Calcio",
+      "A.S.D. Giovanile Centallo",
+      "A.S.D. Polisportiva Gaviese",
+      "S.C.S.D. Monregale",
+      "A.S.D. U.S. Moretta",
+      "S.S.D. Ovadese",
+      "A.C.D. Pro Dronero",
+      "A.S.D. Pro Villafranca",
+      "A.S.D. San Domenico Savio Asti",
+      "A.S.D. Spartak San Damiano",
+      "U.S.D. Vanchiglia"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 16,
+    "B": 16
+  }
+}

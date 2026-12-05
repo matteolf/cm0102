@@ -1,0 +1,33 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Carbonia-Iglesias",
+  "database_name": "Italian Terza Categoria Carbonia-Iglesias",
+  "short_name": "Terza Categoria Carbonia-Iglesias",
+  "tier": 9,
+  "source": "https://tuttelemaglie.it/campionati/terza-categoria/sardegna/",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Antiochense Sant'Antioco B",
+      "Calasetta",
+      "Carloforte B",
+      "Fer Massenti S.Giovanni",
+      "Fluminese Calcio",
+      "Is Urigus",
+      "Nuxis",
+      "Portoscuso Calcio",
+      "San Giovanni Suergiu",
+      "Sant'Antioco Calcio",
+      "Santadi Calcio",
+      "Sporting Santadi 2026"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12
+  },
+  "reserve_teams": {
+    "Antiochense Sant'Antioco B": "Antiochense Sant'Antioco",
+    "Carloforte B": "Carloforte"
+  }
+}

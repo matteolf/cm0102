@@ -1,0 +1,34 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Rovigo",
+  "database_name": "Italian Terza Categoria Rovigo",
+  "short_name": "Terza Categoria Rovigo",
+  "tier": 9,
+  "source": "https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Trecenta",
+      "Audace Bagnolo Canda",
+      "Bergantino",
+      "Canalbianco",
+      "La Fenice Lusia",
+      "La Vittoriosa U21",
+      "Piano",
+      "Polesine Camerini",
+      "Portotollese",
+      "Sampietrese",
+      "Voluntas Villadose",
+      "Zona Marina",
+      "Stientese",
+      "Destra Adige"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 14
+  },
+  "under_21_teams": {
+    "La Vittoriosa U21": "La Vittoriosa"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Basilicata",
+  "database_name": "Italian Eccellenza Basilicata",
+  "short_name": "Eccellenza Basilicata",
+  "tier": 5,
+  "groups": {
+    "A": [
+      "A.S.D. LYKOS",
+      "ANGELO CRISTOFARO OPPIDO",
+      "AVIGLIANO CALCIO PZ",
+      "BRIENZA CALCIO",
+      "CALCIO SAN CATALDO",
+      "CASTRO CV 1921 LAGONEGRO",
+      "CIRCOLO SPORT VULTUR 1921",
+      "ELETTRA MARCONIA",
+      "FERRANDINA 17890",
+      "MATERA 1933 SSD A R.L.",
+      "MURESE MARMO PLATANO",
+      "PATERNICUM",
+      "POLICORO CALCIO & ACADEMY",
+      "REAL CHIAROMONTE",
+      "SANTARCANGIOLESE",
+      "TRICARICO POZZO DI SICAR"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 16
+  },
+  "group_sources": {
+    "A": "https://www.lndbasilicata.it/wp-content/uploads/2026/08/ECCELLENZA_2627.pdf"
+  },
+  "source": "https://www.lndbasilicata.it/wp-content/uploads/2026/08/ECCELLENZA_2627.pdf"
+}

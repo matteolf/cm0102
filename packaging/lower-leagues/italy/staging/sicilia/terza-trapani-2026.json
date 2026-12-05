@@ -1,0 +1,42 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Trapani",
+  "database_name": "Italian Terza Categoria Trapani",
+  "short_name": "Terza Categoria Trapani",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. ATLETICO TRAPANI",
+      "A.S.D. SHAKALAB F.C.",
+      "A.S.D. 91025 MARSALA",
+      "ASD ATHENA MARSALA 2026",
+      "ASD ATHLETIC CAMPOREALE",
+      "ASD ATHLETIC PARTANNA 202",
+      "ASD NUOVA CAMPOBELLO 2026",
+      "A.S.D. BOSCO 1970",
+      "A.S.D. GALACTIC PAOLINI MARSALA",
+      "A.S.D. GESAN ALCAMO ASD",
+      "A.S.D. SALEMI POLISPORTIVA",
+      "A.S.D. VIRTUS STRASATTI"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12
+  },
+  "federation_ids": {
+    "A.S.D. ATLETICO TRAPANI": 965672,
+    "A.S.D. SHAKALAB F.C.": 965829,
+    "A.S.D. 91025 MARSALA": 966012,
+    "ASD ATHENA MARSALA 2026": 965772,
+    "ASD ATHLETIC CAMPOREALE": 965190,
+    "ASD ATHLETIC PARTANNA 202": 965892,
+    "ASD NUOVA CAMPOBELLO 2026": 965913,
+    "A.S.D. BOSCO 1970": 955530,
+    "A.S.D. GALACTIC PAOLINI MARSALA": 947242,
+    "A.S.D. GESAN ALCAMO ASD": 962841,
+    "A.S.D. SALEMI POLISPORTIVA": 945800,
+    "A.S.D. VIRTUS STRASATTI": 964747
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Nuoro",
+  "database_name": "Italian Terza Categoria Nuoro",
+  "short_name": "Terza Categoria Nuoro",
+  "tier": 9,
+  "source": "https://tuttelemaglie.it/campionati/terza-categoria/sardegna/",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "H": [
+      "Anela",
+      "Benetutti",
+      "Bolotanese",
+      "Gennargentu Desulo",
+      "La Caletta",
+      "Oniferi Calcio 2025",
+      "Orotelli 2013",
+      "Posada",
+      "Siniscola 2010",
+      "Siniscola Montalbo B",
+      "Sorgono",
+      "Torpè"
+    ]
+  },
+  "clubs_per_group": {
+    "H": 12
+  },
+  "reserve_teams": {
+    "Siniscola Montalbo B": "Siniscola Montalbo"
+  }
+}

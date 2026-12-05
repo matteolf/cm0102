@@ -1,0 +1,29 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Bassano",
+  "database_name": "Italian Terza Categoria Bassano",
+  "short_name": "Terza Categoria Bassano",
+  "tier": 9,
+  "source": "https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Campolongo",
+      "Cogitana",
+      "Zanè",
+      "Calcionovoledo Villaverla",
+      "Per Santa Maria",
+      "San Vito Bassano",
+      "Real Lugo",
+      "Tre-Vi",
+      "Atletico Cassola",
+      "Solagna",
+      "Facca",
+      "Marola"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Sassari",
+  "database_name": "Italian Terza Categoria Sassari",
+  "short_name": "Terza Categoria Sassari",
+  "tier": 9,
+  "source": "https://tuttelemaglie.it/campionati/terza-categoria/sardegna/",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "I": [
+      "1976 Audax Alghero",
+      "Ale.Castiglia",
+      "Boyl di Putifigari",
+      "C.U.S.Sassari B",
+      "Caniga Sassari",
+      "Deportivo Baddelonga",
+      "Fertilia FC",
+      "Football Club S. Giovanni",
+      "Gymnasium Sassari 2022",
+      "La Nurrese 2023",
+      "S.Maria Regina Tottubella",
+      "Sant'Orsola",
+      "Tergu"
+    ],
+    "L": [
+      "Atletico Cossoine",
+      "Bantine Football Club",
+      "Ebadottu Carlo Fresu",
+      "Fulgor 1953",
+      "Marzio Lepri Torres",
+      "Monserrato",
+      "Monte Muros",
+      "Morese",
+      "Nughedu",
+      "Polisportiva Ossese",
+      "Sporting Sorso",
+      "Supporter Ardara",
+      "Tottubella Academy",
+      "Wilier"
+    ]
+  },
+  "clubs_per_group": {
+    "I": 13,
+    "L": 14
+  },
+  "reserve_teams": {
+    "C.U.S.Sassari B": "C.U.S.Sassari"
+  }
+}

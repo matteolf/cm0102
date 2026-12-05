@@ -1,0 +1,67 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Roma",
+  "database_name": "Italian Terza Categoria Roma",
+  "short_name": "Terza Categoria Roma",
+  "tier": 9,
+  "source": "https://comunicatilazio.it/storage/comunicati/2026/2027/Roma/Provinciali/4/COMUNICATO_UFFICIALE_4.pdf",
+  "groups": {
+    "A": [
+      "ACADEMY MONTI DELLA TOLFA",
+      "ACROS 2008",
+      "AMATORI ALLUMIERE 1983",
+      "ASD GDZ CAMPAGNANO CALCIO",
+      "ATLETICO",
+      "BLACK LIONS",
+      "DELTA CALCIO",
+      "DLF YOUTH ACADEMY",
+      "F.C. CORRIERE DELLO SPORT",
+      "PALLA AL CENTRO",
+      "PALMAROLA CLUB A R.L.",
+      "PINETO UNITED",
+      "PRO CALCIO CERVETERI",
+      "TUSKER ROMA A.S.D.",
+      "VIGOR MELLIS"
+    ],
+    "B": [
+      "AISA CALCIO A.S.D.",
+      "CASAL BRUCIATO",
+      "ATLETICO RIANO",
+      "BASTOGI",
+      "CALCIO 90",
+      "CINQUESTELLESPORT AR.L.",
+      "F.C. PALOMBARA",
+      "G. CASTELLO",
+      "GORILLA",
+      "IL CASALE DI ROMA",
+      "LA SBOFARDA FC",
+      "POL. PIAN DUE TORRI",
+      "REAL TIBERINUS",
+      "SPORT LAB 75",
+      "VILLA GORDIANI"
+    ],
+    "C": [
+      "A.P.D. VERMICINO",
+      "ACADEMY CYNTHIA GENZANO",
+      "ASD FOOTBALL CLUB DRAGONC",
+      "ATHLETIC S. RITA AUDAX",
+      "ATLETICO COLLEFERRO 2.0",
+      "ATLETICO MARINO",
+      "CINECITTA BETTINI S.R.L.",
+      "COCCIANO FRASCATI",
+      "FOOTBALL ROMA",
+      "FORTITUDO ROCCA PRIORA 26",
+      "LUCKY JUNIOR",
+      "REAL FLAVIO 91",
+      "SPORT ARTENA CALCIO",
+      "VALMONTONESE CALCIO",
+      "VIRTUS ANZIO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 15,
+    "B": 15,
+    "C": 15
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Promozione Friuli-Venezia Giulia",
+  "database_name": "Italian Promozione Friuli-Venezia Giulia",
+  "short_name": "Promozione Friuli-Venezia Giulia",
+  "tier": 6,
+  "source": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/08/CU-08.pdf",
+  "groups": {
+    "A": [
+      "ANCONA LUMIGNACCO",
+      "BUJESE CALCIO",
+      "CENTRO SEDIA CALCIO NATISONE",
+      "CORNO CALCIO 1929",
+      "CORVA",
+      "CUSSIGNACCO CALCIO",
+      "DEPORTIVO JUNIOR",
+      "FIUME VENETO-BANNIA",
+      "FIUMICELLO 2004",
+      "MARANESE",
+      "PRO CERVIGNANO RUDA",
+      "RIVE D ARCANO FLAIBANO",
+      "SANT ANDREA SAN VITO",
+      "SISTIANA SESLJAN",
+      "TRICESIMO CALCIO",
+      "TRIESTE VICTORY ACADEMY",
+      "UNION MARTIGNACCO",
+      "UNION PASIANO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 18
+  }
+}

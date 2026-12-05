@@ -1,0 +1,35 @@
+{
+  "season": 2026,
+  "admission_season": 2027,
+  "source": "https://comunicaticalabria.lnd.it/storage/comunicati/2026/2027/C.R.%20Calabria/1796302156_Comunicato_Ufficiale_n__70_del_3_Dicembre_2026__Segreteria_e_Provvedimenti_Giudice_Sportivo_Territoriale_.pdf#page=36",
+  "bulletin": "LND C.U. 199, 1 December 2026",
+  "league_position": 2,
+  "places": 7,
+  "first_round": {
+    "dates": ["2027-05-23", "2027-05-30"],
+    "ties": {
+      "A": [["piemonte-valle-daosta", "A"], ["lombardia", "B"]],
+      "B": [["lombardia", "C"], ["veneto", "B"]],
+      "C": [["lombardia", "A"], ["trentino-alto-adige", "A"]],
+      "D": [["veneto", "A"], ["liguria", "A"]],
+      "E": [["friuli-venezia-giulia", "A"], ["piemonte-valle-daosta", "B"]],
+      "F": [["sardegna", "A"], ["umbria", "A"]],
+      "G": [["marche", "A"], ["lazio", "B"]],
+      "H": [["emilia-romagna", "B"], ["abruzzo", "A"]],
+      "I": [["toscana", "A"], ["lazio", "A"]],
+      "L": [["emilia-romagna", "A"], ["toscana", "B"]],
+      "M": [["campania", "A"], ["sicilia", "B"]],
+      "N": [["basilicata", "A"], ["campania", "B"]],
+      "O": [["sicilia", "A"], ["calabria", "A"]],
+      "P": [["molise", "A"], ["puglia", "A"]]
+    }
+  },
+  "second_round": {
+    "dates": ["2027-06-06", "2027-06-13"],
+    "first_round_winners": [
+      ["D", "B"], ["C", "E"], ["A", "H"], ["L", "G"], ["F", "I"], ["P", "N"], ["M", "O"]
+    ],
+    "first_leg_hosts": "opposite_to_first_round_or_draw_if_same"
+  },
+  "tie_breakers": ["match_points", "aggregate_goals", "extra_time", "penalties"]
+}

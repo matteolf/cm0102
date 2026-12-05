@@ -1,0 +1,31 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Frosinone",
+  "database_name": "Italian Terza Categoria Frosinone",
+  "short_name": "Terza Categoria Frosinone",
+  "tier": 9,
+  "source": "https://comunicatilazio.it/storage/comunicati/01M48TA68RQD1DACGZGJ123111.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. ATLETICO MB SORA",
+      "REAL VICO NEL LAZIO",
+      "ACUTO",
+      "ASD REAL GAVIGNANO 2026",
+      "M.S.G.C. 2018",
+      "CITTA DI ARPINO",
+      "NUOVA TREVI",
+      "ASD ATLETICO FONTECHIARI",
+      "REAL MONTELANICO",
+      "F.C. CASALATTICO",
+      "STELAUDIA",
+      "FRASSATI ANAGNI",
+      "VIRTUS FUMONE",
+      "NUOVA VIRTUS GUARCINO",
+      "CAMPOLI APPENNINO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 15
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Olbia-Tempio",
+  "database_name": "Italian Terza Categoria Olbia-Tempio",
+  "short_name": "Terza Categoria Olbia-Tempio",
+  "tier": 9,
+  "source": "https://tuttelemaglie.it/campionati/terza-categoria/sardegna/",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "M": [
+      "Aggius",
+      "Aglientu",
+      "Arzachena 2015",
+      "Arzachena Calcio C.S. B",
+      "Bassacutena 2020",
+      "Controsterzo",
+      "Ilvamaddalena 1903 B",
+      "Lauras B",
+      "Lungoni 2026 S.T.G.",
+      "Luogosanto B",
+      "Pausania",
+      "Tre Monti"
+    ],
+    "N": [
+      "Atletico Tomi's Oschiri",
+      "Audax Padru",
+      "B. Selleri Città di Olbia",
+      "Berchiddeddu",
+      "Golfo Aranci B",
+      "La Tulese",
+      "Loculese",
+      "Pol.Calcio Budoni",
+      "Polisportiva Erula",
+      "Rudalza",
+      "San Paolo",
+      "Telti"
+    ]
+  },
+  "clubs_per_group": {
+    "M": 12,
+    "N": 12
+  },
+  "reserve_teams": {
+    "Arzachena Calcio C.S. B": "Arzachena Calcio C.S.",
+    "Ilvamaddalena 1903 B": "Ilvamaddalena 1903",
+    "Lauras B": "Lauras",
+    "Luogosanto B": "Luogosanto",
+    "Golfo Aranci B": "Golfo Aranci"
+  }
+}

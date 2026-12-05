@@ -1,0 +1,48 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Varese",
+  "database_name": "Italian Terza Categoria Varese",
+  "short_name": "Terza Categoria Varese",
+  "tier": 9,
+  "source": "https://www.crlombardia.it/storage/uploads/files/33308/6a7b403ec04a7_TerzaCategoria.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. AURORA GOLASECCA",
+      "BIANDRONNO CALCIO ASD",
+      "BODIO ACADEMY ASD",
+      "CALCIO BOSTO USD",
+      "CASBENO VARESE ASD",
+      "A.S.D. CASPORT",
+      "A.S.D. CITTIGLIO FOOTBALL CLUB",
+      "POL.D. CONCAGNESE",
+      "DINAMO GALLARATESE A.S.D.",
+      "FIDES VARESE A.S.D.",
+      "A.S.D. NUOVA ABBIATE",
+      "POL.D. S.LUIGI ACADEMY VISCONTI",
+      "A.S.D. SUMIRAGHESE",
+      "A.S.D. TAINO",
+      "A.S.D. VIRTUS BISUSCHIO"
+    ]
+  },
+  "federation_ids": {
+    "A.S.D. AURORA GOLASECCA": 932937,
+    "BIANDRONNO CALCIO ASD": 945428,
+    "BODIO ACADEMY ASD": 952868,
+    "CALCIO BOSTO USD": 947319,
+    "CASBENO VARESE ASD": 675753,
+    "A.S.D. CASPORT": 10750,
+    "A.S.D. CITTIGLIO FOOTBALL CLUB": 955024,
+    "POL.D. CONCAGNESE": 62170,
+    "DINAMO GALLARATESE A.S.D.": 965112,
+    "FIDES VARESE A.S.D.": 964226,
+    "A.S.D. NUOVA ABBIATE": 954906,
+    "POL.D. S.LUIGI ACADEMY VISCONTI": 914036,
+    "A.S.D. SUMIRAGHESE": 962071,
+    "A.S.D. TAINO": 934190,
+    "A.S.D. VIRTUS BISUSCHIO": 951736
+  },
+  "clubs_per_group": {
+    "A": 15
+  }
+}

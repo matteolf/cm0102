@@ -1,0 +1,79 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Piacenza",
+  "database_name": "Italian Terza Categoria Piacenza",
+  "short_name": "Terza Categoria Piacenza",
+  "tier": 9,
+  "source": "https://www.figccrer.it/files/comunicati/2026/7542/cu18.pdf",
+  "groups": {
+    "A": [
+      "AUDAX CALCIO LIBERTAS",
+      "BIVIO VOLANTE",
+      "FOLGORE",
+      "POL. G.S.D. GERBIDOSIPA",
+      "GOAT PRIMOGENITA",
+      "JUNIOR CALENDASCO 2015",
+      "LIBERTAS S.CORRADO",
+      "LIFE IN SPORT",
+      "F.C. ROTTOFRENO A.C.D. U21",
+      "ROYAL PIACE ASSOCIAZIONE",
+      "G.S.P. SAN FILIPPO NERI A.S.D.",
+      "A.P.SAN ROCCO CALCIO A.S.D.",
+      "TRAVESE"
+    ],
+    "B": [
+      "ALSENO CALCIO",
+      "ATLETICO PONTOLLIESE",
+      "BARACCALUGA",
+      "G.S.CADEO A.S.D. U21",
+      "CORTE CALCIO",
+      "FORTITUDO 2025 ASD",
+      "FULGOR FIORENZUOLA",
+      "OMI ACADEMY",
+      "PODENZANESE",
+      "POL. PODENZANO 1945 U21",
+      "PONTOLLIESE 1907 ASD U21",
+      "PRO VILLANOVA",
+      "VERNASCA"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 13,
+    "B": 13
+  },
+  "federation_ids": {
+    "AUDAX CALCIO LIBERTAS": 953693,
+    "BIVIO VOLANTE": 932668,
+    "FOLGORE": 18770,
+    "POL. G.S.D. GERBIDOSIPA": 17877,
+    "GOAT PRIMOGENITA": 919175,
+    "JUNIOR CALENDASCO 2015": 943502,
+    "LIBERTAS S.CORRADO": 66574,
+    "LIFE IN SPORT": 964100,
+    "F.C. ROTTOFRENO A.C.D. U21": 74672,
+    "ROYAL PIACE ASSOCIAZIONE": 965107,
+    "G.S.P. SAN FILIPPO NERI A.S.D.": 930786,
+    "A.P.SAN ROCCO CALCIO A.S.D.": 44910,
+    "TRAVESE": 52920,
+    "ALSENO CALCIO": 932089,
+    "ATLETICO PONTOLLIESE": 963065,
+    "BARACCALUGA": 932421,
+    "G.S.CADEO A.S.D. U21": 70718,
+    "CORTE CALCIO": 14410,
+    "FORTITUDO 2025 ASD": 964016,
+    "FULGOR FIORENZUOLA": 915698,
+    "OMI ACADEMY": 953648,
+    "PODENZANESE": 954783,
+    "POL. PODENZANO 1945 U21": 913795,
+    "PONTOLLIESE 1907 ASD U21": 942999,
+    "PRO VILLANOVA": 940695,
+    "VERNASCA": 917069
+  },
+  "under_21_teams": {
+    "F.C. ROTTOFRENO A.C.D. U21": "F.C. ROTTOFRENO A.C.D.",
+    "G.S.CADEO A.S.D. U21": "G.S.CADEO A.S.D.",
+    "POL. PODENZANO 1945 U21": "POL. PODENZANO 1945",
+    "PONTOLLIESE 1907 ASD U21": "PONTOLLIESE 1907 ASD"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Pescara",
+  "database_name": "Italian Terza Categoria Pescara",
+  "short_name": "Terza Categoria Pescara",
+  "tier": 9,
+  "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDpescara2627CU11.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. ALCYONE CALCIO",
+      "A.S.D. TOCCO CALCIO",
+      "ASD CITTA DI SPOLTORE",
+      "ASD CITTA SANTANGELO",
+      "CAPRARA 2025",
+      "CITTA DI CEPAGATTI",
+      "DEPORTIVO VILLA RASPA",
+      "ELICE",
+      "MV6 ACADEMY MANOPPELL",
+      "NOCCIANO CALCIO",
+      "PICCIANO FC",
+      "RAPID",
+      "SCAFA",
+      "ZANNI CALCIO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 14
+  }
+}

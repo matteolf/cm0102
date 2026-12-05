@@ -147,13 +147,8 @@ static int update_day(uint32_t rec)
     if (id < 0 || id > 0xffff) return -1;
     uint32_t obj = rd32(g_mem, table + 4u * (uint32_t)id);
     if (!readable(obj)) return -1;
-    uint32_t comps[128];
-    for (int e = 0; e < (int)rt_league_entry_count(); e++) {
-        int n = season_change_entry_comps(e, comps, 128);
-        for (int i = 0; i < n; i++)
-            if (comps[i] == obj) return (int16_t)rd16(g_mem, season_league_entry_address(e) + ENTRY_UPDATE_DAY);
-    }
-    return -1;
+    int entry = season_change_comp_entry(obj);
+    return entry < 0 ? -1 : (int16_t)rd16(g_mem, season_league_entry_address(entry) + ENTRY_UPDATE_DAY);
 }
 
 static int before(int y1, int d1, int y2, int d2) { return y1 < y2 || (y1 == y2 && d1 < d2); }

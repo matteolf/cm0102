@@ -1,0 +1,48 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Mantova",
+  "database_name": "Italian Terza Categoria Mantova",
+  "short_name": "Terza Categoria Mantova",
+  "tier": 9,
+  "source": "https://www.crlombardia.it/storage/uploads/files/33308/6a7b403ec04a7_TerzaCategoria.pdf",
+  "groups": {
+    "A": [
+      "ATHLETIC MANTOVA ASD",
+      "F.C. BOCA JUNIOR 2005",
+      "CALCIO SUSTINENTE ASD",
+      "CASTEI ASD",
+      "G.POL. CORREGGIOLI A.S.D.",
+      "POL. DON BOSCO A.S.D.",
+      "MANTOVANA JUNIOR U.S. ASD",
+      "ASDPOL POMPONESCO",
+      "A.S.D. RIVER FOOTBALL CLUB",
+      "ROBUR MARMIROLO A.S.D.",
+      "A.S.D. S.EGIDIO E S.PIO X",
+      "SEGNATE U.S. A.S.D.",
+      "A.S.D. SPORTING PEGOGNAGA 2004",
+      "UNION TEAM SAN GIORGIO",
+      "A.S.D. UNION VILLA"
+    ]
+  },
+  "federation_ids": {
+    "ATHLETIC MANTOVA ASD": 965269,
+    "F.C. BOCA JUNIOR 2005": 915752,
+    "CALCIO SUSTINENTE ASD": 932629,
+    "CASTEI ASD": 965143,
+    "G.POL. CORREGGIOLI A.S.D.": 964186,
+    "POL. DON BOSCO A.S.D.": 918811,
+    "MANTOVANA JUNIOR U.S. ASD": 913723,
+    "ASDPOL POMPONESCO": 914063,
+    "A.S.D. RIVER FOOTBALL CLUB": 940746,
+    "ROBUR MARMIROLO A.S.D.": 932556,
+    "A.S.D. S.EGIDIO E S.PIO X": 930009,
+    "SEGNATE U.S. A.S.D.": 48640,
+    "A.S.D. SPORTING PEGOGNAGA 2004": 932554,
+    "UNION TEAM SAN GIORGIO": 964096,
+    "A.S.D. UNION VILLA": 953229
+  },
+  "clubs_per_group": {
+    "A": 15
+  }
+}

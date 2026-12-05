@@ -1,0 +1,54 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Abruzzo",
+  "database_name": "Italian Eccellenza Abruzzo",
+  "short_name": "Eccellenza Abruzzo",
+  "tier": 5,
+  "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2627CU5.pdf#page=6",
+  "groups": {
+    "A": [
+      "BACIGALUPO VASTO MARINA",
+      "CELANO CALCIO",
+      "CHIETI F.C. 1922 S.R.L.",
+      "FOLGORE DELFINO CURI PE",
+      "FORZA E CORAGGIO AVEZZANO",
+      "FRANCAVILLA CALCIO 1927",
+      "FUCENSE TRASACCO",
+      "MONTORIO 88",
+      "MOSCIANO CALCIO",
+      "OVIDIANA SULMONA",
+      "PONTEVOMANO CALCIO S.R.L.",
+      "PRO VASTO",
+      "ROSETANA CALCIO",
+      "SAN GIOVANNI TEATINO",
+      "SAN SALVO CALCIO",
+      "TORRESE",
+      "VIRTUS CUPELLO",
+      "1954 MONTESILVANO CALCIO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 18
+  },
+  "federation_ids": {
+    "BACIGALUPO VASTO MARINA": 949189,
+    "CELANO CALCIO": 917399,
+    "CHIETI F.C. 1922 S.R.L.": 600521,
+    "FOLGORE DELFINO CURI PE": 920518,
+    "FORZA E CORAGGIO AVEZZANO": 60736,
+    "FRANCAVILLA CALCIO 1927": 945114,
+    "FUCENSE TRASACCO": 938775,
+    "MONTORIO 88": 77711,
+    "MOSCIANO CALCIO": 58812,
+    "OVIDIANA SULMONA": 945111,
+    "PONTEVOMANO CALCIO S.R.L.": 65971,
+    "PRO VASTO": 932223,
+    "ROSETANA CALCIO": 930964,
+    "SAN GIOVANNI TEATINO": 914027,
+    "SAN SALVO CALCIO": 952783,
+    "TORRESE": 82105,
+    "VIRTUS CUPELLO": 951471,
+    "1954 MONTESILVANO CALCIO": 915460
+  }
+}

@@ -44,7 +44,7 @@
 #define NO_DRAW_FLAG 0x12f53du     /* Display + this: 1 while a build runs */
 #define BUILD_TIME 0x12f4fau
 #define VIEWS 5                     /* views 1 to 4 and the history screen */
-#define MAX_OBJECTS 1024
+#define MAX_OBJECTS SEASON_COMP_LIMIT
 
 static int on = -1;
 static uint32_t objects[MAX_OBJECTS];

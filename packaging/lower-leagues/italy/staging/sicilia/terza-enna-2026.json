@@ -1,0 +1,32 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Enna",
+  "database_name": "Italian Terza Categoria Enna",
+  "short_name": "Terza Categoria Enna",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. AGIRA",
+      "ARMERINA 2000 A.S.D.",
+      "ASD SPORTING VALGUARNERA",
+      "A.P.D. CRISAS ASSORO",
+      "PIAZZA ARMERINA A.S.D.",
+      "POLISPORTIVA PIETRINA ASD",
+      "SAN SEBASTIANO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 7
+  },
+  "federation_ids": {
+    "A.S.D. AGIRA": 67339,
+    "ARMERINA 2000 A.S.D.": 964735,
+    "ASD SPORTING VALGUARNERA": 965650,
+    "A.P.D. CRISAS ASSORO": 952218,
+    "PIAZZA ARMERINA A.S.D.": 962545,
+    "POLISPORTIVA PIETRINA ASD": 963558,
+    "SAN SEBASTIANO": 963257
+  }
+}

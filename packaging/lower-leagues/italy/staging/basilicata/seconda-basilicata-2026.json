@@ -1,0 +1,70 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Seconda Categoria Basilicata",
+  "database_name": "Italian Seconda Categoria Basilicata",
+  "short_name": "Seconda Categoria Basilicata",
+  "tier": 8,
+  "groups": {
+    "A": [
+      "A.S.D. LYKOS",
+      "ASD GAL",
+      "ATELLA",
+      "ATLETICO RUOTI",
+      "ATLETICO SAN CATALDO 2024",
+      "LE FRAZIONI",
+      "MURO WOLVES APS ETS",
+      "ORIENS TITO",
+      "PESCOPAGANO 1926",
+      "POL. BELLESE 1962-2025",
+      "S.C. VIETRI",
+      "SPORT MELFI 1983",
+      "SPORTING BALVANO",
+      "SPORTING VENOSA CALCIO",
+      "US VAGLIO ASD"
+    ],
+    "B": [
+      "ACCETTURA G. COLUCCI",
+      "ACS 09",
+      "ASD ATLETICO SENISE",
+      "ATLETICO ALBANO",
+      "BEFORE & AFTER GYM",
+      "BERNALDA CALCIO 2026",
+      "CALVELLO VAL CAMASTRA",
+      "FOOTBALL TRICARICO",
+      "FRANCO SELVAGGI",
+      "GROTTOLE",
+      "PIETRAPERTOSA DOLOMITI L.",
+      "POLISPORTIVA ROCCANOVA",
+      "TOLVE",
+      "TURSI CALCIO 2026"
+    ],
+    "C": [
+      "A.S.D. JSS",
+      "A.S.D. N. ROTONDA",
+      "A.S.D. REAL GRUMENTO 2023",
+      "ATLETICO MARSICO",
+      "CASTELSARACENO",
+      "MONTEMURRO",
+      "NEW TEAM ACADEMY NERULUM",
+      "POL. SANTANGIOLESE 2024",
+      "POLISPORTIVA SARCONI",
+      "SANTARCANGIOLESE",
+      "SAVOIA",
+      "SPINOSO SPORT & SALUTE",
+      "TARDIANO CALCIO",
+      "VIRTUS FRANCAVILLA"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 15,
+    "B": 14,
+    "C": 14
+  },
+  "group_sources": {
+    "A": "https://www.lndbasilicata.it/wp-content/uploads/2026/10/SECONDA-CATEGORIA-GIR-A_2627.pdf",
+    "B": "https://www.lndbasilicata.it/wp-content/uploads/2026/10/SECONDA-CATEGORIA-GIR-B_2627.pdf",
+    "C": "https://www.lndbasilicata.it/wp-content/uploads/2026/10/SECONDA-CATEGORIA-GIR-C_2627.pdf"
+  },
+  "source": "https://www.lndbasilicata.it/wp-content/uploads/2026/10/SECONDA-CATEGORIA-GIR-A_2627.pdf"
+}

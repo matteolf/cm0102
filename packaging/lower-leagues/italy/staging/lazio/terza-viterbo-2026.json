@@ -1,0 +1,30 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Viterbo",
+  "database_name": "Italian Terza Categoria Viterbo",
+  "short_name": "Terza Categoria Viterbo",
+  "tier": 9,
+  "source": "https://comunicatilazio.it/storage/comunicati/01M4G60JNCCTE2R7FYPA2F6G9D.pdf",
+  "groups": {
+    "A": [
+      "AMATORI C. BASSANO ROMANO",
+      "VEJANESE",
+      "ASD AMATORI CAPRANICA 198",
+      "CORCHIANO",
+      "ATLETICO VITERBO",
+      "BOLSENA CALCIO",
+      "BARCO MURIALDINA A R.L.",
+      "SPORTING BAGNOREGIO",
+      "SIPICCIANO",
+      "PRO ALBA CANINO",
+      "SPORT EDUCATION",
+      "GIGLIO VECCHIO A.D.S.",
+      "TUSCIA UNITED",
+      "VETRIOLO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 14
+  }
+}

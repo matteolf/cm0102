@@ -1,0 +1,33 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Calabria",
+  "database_name": "Italian Eccellenza Calabria",
+  "short_name": "Eccellenza Calabria",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Calabria_2026-2027",
+  "groups": {
+    "A": [
+      "Admo Pro Pellaro",
+      "Brancaleone",
+      "D.B. Rossoblu Città di Luzzi",
+      "Deliese",
+      "Gioiosa Jonica",
+      "Isola Capo Rizzuto",
+      "Morrone Cosenza",
+      "Palmese",
+      "Paolana",
+      "Reggio Ravagnese",
+      "Rossanese",
+      "San Nicola Chiaravalle Soverato",
+      "Sersale",
+      "Soriano Fabrizia",
+      "Trebisacce",
+      "Virtus Rosarno"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 16
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Benevento",
+  "database_name": "Italian Terza Categoria Benevento",
+  "short_name": "Terza Categoria Benevento",
+  "tier": 9,
+  "source": "https://campania.lnd.it/wp-content/uploads/2026/10/CU-n.-12-del-17-ottobre-2026-D.P.-Benevento-2.pdf",
+  "groups": {
+    "A": [
+      "AIROLA CALCIO ASD",
+      "A.S.D. AURELIO M.PACILLO ASD",
+      "A.S.D. AZZURRA PAUPISI NEXT",
+      "A.S.D. CASTELFRANCO CALCIO",
+      "CLUB AMICI DI LUZZANO",
+      "A.S.D. GIORGIO FERRINI",
+      "A.S.D. MOIANO",
+      "A.S.D. MONTEFALCONE FOOTBALL CL.",
+      "A.S.D. PADULI CALCIO 1975",
+      "A.S.D. PAOLISI",
+      "POL. VIRTUS TELESIA",
+      "POLISPORTIVA APOLLOSA ASD",
+      "S.S.C. PUGLIANELLO",
+      "ASDPOL S.GIORGIOLAMOLARA1992 APS",
+      "SANTANGELO A CUPOLO ASSO",
+      "A.S.D. SPORTING AIROLA CALCIO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 16
+  },
+  "federation_ids": {
+    "AIROLA CALCIO ASD": 964519,
+    "A.S.D. AURELIO M.PACILLO ASD": 953550,
+    "A.S.D. AZZURRA PAUPISI NEXT": 963716,
+    "A.S.D. CASTELFRANCO CALCIO": 941885,
+    "CLUB AMICI DI LUZZANO": 81339,
+    "A.S.D. GIORGIO FERRINI": 963228,
+    "A.S.D. MOIANO": 963800,
+    "A.S.D. MONTEFALCONE FOOTBALL CL.": 962838,
+    "A.S.D. PADULI CALCIO 1975": 965994,
+    "A.S.D. PAOLISI": 964267,
+    "POL. VIRTUS TELESIA": 963598,
+    "POLISPORTIVA APOLLOSA ASD": 962429,
+    "S.S.C. PUGLIANELLO": 965824,
+    "ASDPOL S.GIORGIOLAMOLARA1992 APS": 939164,
+    "SANTANGELO A CUPOLO ASSO": 964825,
+    "A.S.D. SPORTING AIROLA CALCIO": 965942
+  }
+}

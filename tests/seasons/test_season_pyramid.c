@@ -133,16 +133,32 @@ int main(void)
     g_mem[row(C_A, 1) + 0x37] = 3;
     g_mem[row(C_A, 2) + 0x37] = 3;
     const char *const feeders[] = {names[D_A], names[D_B]};
-    const SeasonPyramidNationalGroup band = {object(C_A), feeders, 2};
+    const SeasonPyramidNationalGroup band = {object(C_A), feeders, 2, NULL};
     incomplete = D_B;
-    check(!season_pyramid_exchange_champions(SEASON_LEAGUE_ENTRY_ITALY, object(C_A), &band, 1, relegate) &&
+    check(!season_pyramid_exchange_qualified(SEASON_LEAGUE_ENTRY_ITALY, object(C_A), &band, 1, relegate) &&
           moves == 6 && relegations == 0, "The national exchange should fall back before moving any club");
     incomplete = -1;
-    check(season_pyramid_exchange_champions(SEASON_LEAGUE_ENTRY_ITALY, object(C_A), &band, 1, relegate) &&
+    check(season_pyramid_exchange_qualified(SEASON_LEAGUE_ENTRY_ITALY, object(C_A), &band, 1, relegate) &&
           moves == 8 && relegations == 2 &&
           division(club(D_A, 0)) == record(C_A) && division(club(D_B, 0)) == record(C_A) &&
           division(club(C_A, 1)) == record(D_A) && division(club(C_A, 2)) == record(D_B),
           "The national exchange should pair champions and relegated clubs by feeder order");
+
+    make_league(C_A, 3);
+    make_league(D_A, 3);
+    make_league(D_B, 3);
+    g_mem[row(C_A, 1) + 0x37] = 3;
+    g_mem[row(C_A, 2) + 0x37] = 3;
+    uint32_t qualifiers[] = {club(D_A, 1), club(D_A, 2)};
+    const SeasonPyramidNationalGroup playoff_band = {object(C_A), feeders, 2, qualifiers};
+    check(!season_pyramid_exchange_qualified(SEASON_LEAGUE_ENTRY_ITALY, object(C_A), &playoff_band, 1, relegate) &&
+          moves == 8 && relegations == 2, "A qualifier from the wrong feeder must reject every move");
+    qualifiers[1] = club(D_B, 2);
+    check(season_pyramid_exchange_qualified(SEASON_LEAGUE_ENTRY_ITALY, object(C_A), &playoff_band, 1, relegate) &&
+          moves == 10 && relegations == 4 &&
+          division(club(D_A, 1)) == record(C_A) && division(club(D_B, 2)) == record(C_A) &&
+          division(club(D_A, 0)) == record(D_A) && division(club(D_B, 0)) == record(D_B),
+          "Explicit qualifiers should be promoted in place of the first-place clubs");
 
     free(g_mem);
     return 0;

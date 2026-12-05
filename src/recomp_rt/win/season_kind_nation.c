@@ -292,8 +292,8 @@ static void limit_text(int v, char *out, size_t room, const char *kind)
 /* The nations that have a competition in the game: only their changes are news. */
 static int nation_in_game(const char *nation, int season)
 {
-    uint32_t comps[512];
-    int n = season_change_comps(comps, 512);
+    uint32_t comps[SEASON_COMP_LIMIT];
+    int n = season_change_comps(comps, SEASON_COMP_LIMIT);
     for (int i = 0; i < n; i++) {
         const char *file = season_change_file(comps[i]);
         const SeasonRule *r = strcmp(file, "?") ? season_rules_find(season, file, 0) : NULL;

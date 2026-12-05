@@ -1,0 +1,76 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Ravenna",
+  "database_name": "Italian Terza Categoria Ravenna",
+  "short_name": "Terza Categoria Ravenna",
+  "tier": 9,
+  "source": "https://www.figccrer.it/files/comunicati/2026/7542/cu18.pdf",
+  "groups": {
+    "A": [
+      "AC CONSELICE",
+      "ATLETICO LUGO CALCIO",
+      "BOCCIOFILA IMOLESE DIL AS",
+      "G.S.D. GIOVECCA",
+      "GRUPPO SPORTIVO ROMAGNA",
+      "JUVENILIA IMOLA",
+      "POLISPORTIVA SASSO MORELLI",
+      "PORTO CORSINI A.S.D.",
+      "S.ALBERTO FOOTBALL CLUB",
+      "STELLA AZZURRA",
+      "ULISSE E PENELOPE",
+      "VILLANOVA",
+      "ZETA RAVENNA"
+    ],
+    "B": [
+      "BANDA DI VIA TESEO",
+      "BIANCANIGO CALCIO",
+      "BISANZIO S.MICHELE A.S.D.",
+      "BRISIGHELLA VAL LAMONE U21",
+      "CRAL ENRICO MATTEI",
+      "ENDAS M.MONTI",
+      "GODO",
+      "NUOVA CASOLA VALSENIO",
+      "POL COYOTES A.S.D.",
+      "POL.D. COMPAGNIA DELL ALBERO",
+      "PRADA",
+      "PRO LOCO REDA",
+      "REAL MAMANTE 1232 1232"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 13,
+    "B": 13
+  },
+  "federation_ids": {
+    "AC CONSELICE": 13930,
+    "ATLETICO LUGO CALCIO": 964268,
+    "BOCCIOFILA IMOLESE DIL AS": 965400,
+    "G.S.D. GIOVECCA": 65645,
+    "GRUPPO SPORTIVO ROMAGNA": 952947,
+    "JUVENILIA IMOLA": 68865,
+    "POLISPORTIVA SASSO MORELLI": 965459,
+    "PORTO CORSINI A.S.D.": 75301,
+    "S.ALBERTO FOOTBALL CLUB": 964339,
+    "STELLA AZZURRA": 962961,
+    "ULISSE E PENELOPE": 943232,
+    "VILLANOVA": 67411,
+    "ZETA RAVENNA": 965421,
+    "BANDA DI VIA TESEO": 965439,
+    "BIANCANIGO CALCIO": 946971,
+    "BISANZIO S.MICHELE A.S.D.": 630259,
+    "BRISIGHELLA VAL LAMONE U21": 47740,
+    "CRAL ENRICO MATTEI": 932026,
+    "ENDAS M.MONTI": 71623,
+    "GODO": 60764,
+    "NUOVA CASOLA VALSENIO": 949626,
+    "POL COYOTES A.S.D.": 921786,
+    "POL.D. COMPAGNIA DELL ALBERO": 916051,
+    "PRADA": 630198,
+    "PRO LOCO REDA": 920935,
+    "REAL MAMANTE 1232 1232": 964056
+  },
+  "under_21_teams": {
+    "BRISIGHELLA VAL LAMONE U21": "BRISIGHELLA VAL LAMONE"
+  }
+}

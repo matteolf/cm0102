@@ -1,0 +1,57 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Siracusa",
+  "database_name": "Italian Terza Categoria Siracusa",
+  "short_name": "Terza Categoria Siracusa",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "ASD ATLETICO SAN PAOLO",
+      "BELVEDERE CITTA GIARDINO",
+      "ASD CLUB ATLETICO CARLENTINI",
+      "MARZAMEMI A.S.D.",
+      "A.S.D. PRIOLO FOOTBALL CLUB",
+      "A.P.D. RINASCITANETINA 2008",
+      "A.P.D. SORTINO",
+      "A.S.D. SPORTLAND 2000",
+      "UNIONE SPORTIVA FLORIDIA"
+    ],
+    "B": [
+      "ASD CASSARO CALCIO 2026",
+      "ASD MARINA DI RAGUSA FC 2",
+      "ASD POLISPORTIVA PEDALINO",
+      "ASD REAL CALCIO MONTEROSS",
+      "DREAMS CLUB ASD",
+      "A.S.D. FERLA",
+      "A.S.D. REAL RAGUSA",
+      "SCICLI BRUFFALORI SSD ARL",
+      "A.S.D. VITTORIA FOOTBALL CLUB"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 9,
+    "B": 9
+  },
+  "federation_ids": {
+    "ASD ATLETICO SAN PAOLO": 965871,
+    "BELVEDERE CITTA GIARDINO": 965336,
+    "ASD CLUB ATLETICO CARLENTINI": 964631,
+    "MARZAMEMI A.S.D.": 963482,
+    "A.S.D. PRIOLO FOOTBALL CLUB": 965505,
+    "A.P.D. RINASCITANETINA 2008": 921437,
+    "A.P.D. SORTINO": 945210,
+    "A.S.D. SPORTLAND 2000": 911843,
+    "UNIONE SPORTIVA FLORIDIA": 965649,
+    "ASD CASSARO CALCIO 2026": 965661,
+    "ASD MARINA DI RAGUSA FC 2": 965780,
+    "ASD POLISPORTIVA PEDALINO": 966015,
+    "ASD REAL CALCIO MONTEROSS": 964970,
+    "DREAMS CLUB ASD": 962152,
+    "A.S.D. FERLA": 740559,
+    "A.S.D. REAL RAGUSA": 946102,
+    "SCICLI BRUFFALORI SSD ARL": 740393,
+    "A.S.D. VITTORIA FOOTBALL CLUB": 950390
+  }
+}

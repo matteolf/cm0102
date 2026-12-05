@@ -1,0 +1,35 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Promozione Basilicata",
+  "database_name": "Italian Promozione Basilicata",
+  "short_name": "Promozione Basilicata",
+  "tier": 6,
+  "groups": {
+    "A": [
+      "A.S.D. F. C. BARILE",
+      "A.S.D. VIRTUS GENZANO",
+      "ACS 09",
+      "ATLETICO AGROMONTE LAURIA",
+      "ATLETICO MONTALBANO",
+      "BALVANO",
+      "CORLETO PERTICARA",
+      "IDEALE MONTESCAGLIOSO",
+      "LIBERTAS MONTESCAGLIOSO",
+      "MARATEA",
+      "MIGLIONICO CALCIO",
+      "PIETRAGALLA",
+      "POLISPORTIVA BARAGIANO",
+      "POLISPORTIVA TITO",
+      "SPORTING LAVELLO",
+      "VIGGIANO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 16
+  },
+  "group_sources": {
+    "A": "https://www.lndbasilicata.it/wp-content/uploads/2026/08/PROMOZIONE_2627.pdf"
+  },
+  "source": "https://www.lndbasilicata.it/wp-content/uploads/2026/08/PROMOZIONE_2627.pdf"
+}

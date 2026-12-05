@@ -1,0 +1,67 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria L'Aquila",
+  "database_name": "Italian Terza Categoria L'Aquila",
+  "short_name": "Terza Categoria L'Aquila",
+  "tier": 9,
+  "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDaquila2627CU8.pdf",
+  "groups": {
+    "A": [
+      "BUGNARA",
+      "CAGNANO AMITERNO",
+      "COPPITO CALCIO C.A.",
+      "GORIANOSICOLI",
+      "GS RAIANO 1968",
+      "PELTUINUM",
+      "PIANOLA",
+      "PRETARA",
+      "SANGREGORIESE",
+      "SOAP HILL FOOTBALL CLUB",
+      "UNITED L AQUILA",
+      "UNIVAQ"
+    ],
+    "B": [
+      "ATLETICO CARSOLI",
+      "CERCHIO",
+      "COLLARMELE",
+      "DALLAS TRASACCO",
+      "FOCE AVEZZANO",
+      "FORME MASSA ALBE",
+      "INVICTA CAPISTRELLO",
+      "NEW SULMONA",
+      "REAL MARSI",
+      "VALLES",
+      "VILLAVALLELONGA 2026"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12,
+    "B": 11
+  },
+  "federation_ids": {
+    "BUGNARA": 951999,
+    "CAGNANO AMITERNO": 965560,
+    "COPPITO CALCIO C.A.": 955108,
+    "GORIANOSICOLI": 953674,
+    "GS RAIANO 1968": 964395,
+    "PELTUINUM": 949714,
+    "PIANOLA": 964596,
+    "PRETARA": 962585,
+    "SANGREGORIESE": 600637,
+    "SOAP HILL FOOTBALL CLUB": 964510,
+    "UNITED L AQUILA": 949692,
+    "UNIVAQ": 963466,
+    "ATLETICO CARSOLI": 964549,
+    "CERCHIO": 945667,
+    "COLLARMELE": 65768,
+    "DALLAS TRASACCO": 965564,
+    "FOCE AVEZZANO": 963227,
+    "FORME MASSA ALBE": 941159,
+    "INVICTA CAPISTRELLO": 964580,
+    "NEW SULMONA": 965538,
+    "REAL MARSI": 955344,
+    "VALLES": 964450,
+    "VILLAVALLELONGA 2026": 965563
+  }
+}

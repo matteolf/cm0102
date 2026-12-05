@@ -68,6 +68,7 @@
  * - +0x1c and +0x20 (s32) the record ids of the divisions above and below: EngFirst 0x572dea and 0x572df6
  *   store the key ids [0x9cf5bc] (English Premier Division) and [0x9cf5c4]; EngPrm 0x574bd0 stores -1. */
 #include "win.h"
+#include "season_change.h"
 #include "season_league_entries.h"
 #include "season_comps.h"
 #include "season.h"
@@ -87,7 +88,6 @@
 #define MATCH_ENGINE_ON 0xa5a390u   /* u8, 1 in the exe data */
 #define COMP_TABLE 0xadadfcu        /* Comp ** */
 #define COMP_SLOTS 0xadadf8u        /* s32 */
-#define MAX_COMPS 4096
 
 static int jump_to = -1;            /* -1: off */
 static int started;                 /* the first human turn has run */
@@ -283,15 +283,15 @@ static void write_season(int season, const char *phase)
     win_game_date(&y, &m, &d);
     fprintf(report, "season\t%d\t%s\t%04d-%02d-%02d\t%d\t%s\n", season, phase, y, m, d, season_start_year(),
             season_changing_rules() ? "on" : "off");
-    static uint32_t seen[MAX_COMPS];
+    static uint32_t seen[SEASON_COMP_LIMIT];
     int nseen = 0;
     uint32_t table = rd32(g_mem, COMP_TABLE);
     int32_t slots = (int32_t)rd32(g_mem, COMP_SLOTS);
     char slot[32];
-    for (int32_t i = 0; readable(table) && i < slots && i < MAX_COMPS; i++) {
+    for (int32_t i = 0; readable(table) && i < slots && i < SEASON_COMP_LIMIT; i++) {
         uint32_t obj = rd32(g_mem, table + 4u * (uint32_t)i);
         if (!readable(obj)) continue;
-        if (nseen < MAX_COMPS) seen[nseen++] = obj;
+        if (nseen < SEASON_COMP_LIMIT) seen[nseen++] = obj;
         snprintf(slot, sizeof slot, "t%d", i);
         write_comp(report, season, phase, slot, obj);
     }
@@ -299,13 +299,13 @@ static void write_season(int season, const char *phase)
         uint32_t entry = season_league_entry_address(e);
         int32_t n = (int32_t)rd32(g_mem, entry + 0xc);
         uint32_t arr = rd32(g_mem, entry + 0x10);
-        for (int32_t k = 0; readable(arr) && k < n && k < 256; k++) {
+        for (int32_t k = 0; readable(arr) && k < n && k < SEASON_COMP_LIMIT; k++) {
             uint32_t obj = rd32(g_mem, arr + 4u * (uint32_t)k);
             if (!readable(obj)) continue;
             int dup = 0;
             for (int s = 0; s < nseen && !dup; s++) dup = seen[s] == obj;
             if (dup) continue;
-            if (nseen < MAX_COMPS) seen[nseen++] = obj;
+            if (nseen < SEASON_COMP_LIMIT) seen[nseen++] = obj;
             snprintf(slot, sizeof slot, "e%u.%d", e, k);
             write_comp(report, season, phase, slot, obj);
         }

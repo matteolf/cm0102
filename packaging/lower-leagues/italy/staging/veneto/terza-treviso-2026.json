@@ -1,0 +1,55 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Treviso",
+  "database_name": "Italian Terza Categoria Treviso",
+  "short_name": "Terza Categoria Treviso",
+  "tier": 9,
+  "source": "https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Albaredo Insieme",
+      "Altivolese Maser B",
+      "Arsiè",
+      "Arten Seren",
+      "Bessica",
+      "Crocetta Academy",
+      "Dynamo Vellai",
+      "Loria",
+      "Loria B",
+      "Union Riese SPV U21",
+      "Vidor",
+      "Virtus Campigo"
+    ],
+    "B": [
+      "Arcade",
+      "Belluno Summer Cup",
+      "Fortogna",
+      "Codognè B",
+      "Follinese",
+      "Longarone Alpina",
+      "Parè",
+      "Socrates",
+      "Union Monte U21",
+      "Unione LPVM",
+      "Uniongaia B",
+      "Vitt San Giacomo B"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12,
+    "B": 12
+  },
+  "reserve_teams": {
+    "Altivolese Maser B": "Altivolese Maser",
+    "Loria B": "Loria",
+    "Codognè B": "Codognè",
+    "Uniongaia B": "Uniongaia",
+    "Vitt San Giacomo B": "Vitt San Giacomo"
+  },
+  "under_21_teams": {
+    "Union Riese SPV U21": "Union Riese SPV",
+    "Union Monte U21": "Union Monte"
+  }
+}

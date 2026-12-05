@@ -1,0 +1,47 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Parma",
+  "database_name": "Italian Terza Categoria Parma",
+  "short_name": "Terza Categoria Parma",
+  "tier": 9,
+  "source": "https://www.figccrer.it/files/comunicati/2026/7542/cu18.pdf",
+  "groups": {
+    "A": [
+      "AC LESIGNANO ASD",
+      "ASTRA U21",
+      "ATHLETIC FELINO 1966 SSDR",
+      "BEDONIESE UNITED",
+      "CERVO COLLECCHIO CIR.POL",
+      "FELEGARESE 1951",
+      "FELINO",
+      "IL PONTE",
+      "MONTANARA CALCIO DUCALE61",
+      "NEVIANESE 1977",
+      "POLISPORTIVA FORNOVOSPORT",
+      "TEAM CORCAGNANO SSD ARL",
+      "VIGATTO ASD"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 13
+  },
+  "federation_ids": {
+    "AC LESIGNANO ASD": 965489,
+    "ASTRA U21": 203916,
+    "ATHLETIC FELINO 1966 SSDR": 965275,
+    "BEDONIESE UNITED": 940774,
+    "CERVO COLLECCHIO CIR.POL": 955114,
+    "FELEGARESE 1951": 943556,
+    "FELINO": 920878,
+    "IL PONTE": 962895,
+    "MONTANARA CALCIO DUCALE61": 78792,
+    "NEVIANESE 1977": 954812,
+    "POLISPORTIVA FORNOVOSPORT": 962992,
+    "TEAM CORCAGNANO SSD ARL": 952944,
+    "VIGATTO ASD": 962159
+  },
+  "under_21_teams": {
+    "ASTRA U21": "ASTRA"
+  }
+}

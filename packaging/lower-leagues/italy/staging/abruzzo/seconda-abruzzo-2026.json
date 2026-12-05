@@ -1,0 +1,92 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Seconda Categoria Abruzzo",
+  "database_name": "Italian Seconda Categoria Abruzzo",
+  "short_name": "Seconda Categoria Abruzzo",
+  "tier": 8,
+  "clubs_per_group": {
+    "A": 16,
+    "B": 16,
+    "C": 16,
+    "D": 15
+  },
+  "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2627CU7.pdf#page=12",
+  "source_status": "preliminary_lnd_roster_pending_later_bulletins",
+  "groups": {
+    "A": [
+      "ACADEMY ANGIZIA LUCO FC",
+      "ATLETICO AMITERNUM",
+      "BALSORANO",
+      "CAPITIGNANO CALCIO",
+      "CESAPROBA CALCIO",
+      "GROTTE DI STIFFE SAN DEMETRIO",
+      "LYCIA",
+      "MONTICCHIO 88",
+      "PESCASSEROLI",
+      "POLISPORTIVA MORRONESE",
+      "PRATOLA CALCIO",
+      "PRETURO",
+      "PRO CALCIO PATERNO",
+      "SCOPPITO",
+      "VELINO SPORTING CLUB",
+      "VILLA SANT’ANGELO"
+    ],
+    "B": [
+      "AUDAX",
+      "CALCIO CASTEL DI SANGRO",
+      "DRAGHI SAN LUCA",
+      "GIULIANO AF ALE",
+      "LUPI MARINI",
+      "MONTALFANO",
+      "PALENA",
+      "REAL SAN GIACOMO",
+      "ROBUR 1989",
+      "S. APOLLINARE",
+      "SAN BUONO",
+      "TREGLIO",
+      "TRIGNO CELENZA",
+      "VILLA S. MARIA",
+      "VIRTUS PAGLIETA 2024",
+      "VIRTUS ROCCA SAN GIOVANNI"
+    ],
+    "C": [
+      "ATLETICO PASSO CORDONE",
+      "ATLETICO CUGNOLI 2024",
+      "CAPPELLE SUL TAVO 2008",
+      "VIVE CASTELLAMARE PESCARA NORD",
+      "CITERIUS SAN VALENTINO",
+      "CITTÀ PENNESE",
+      "FARESINA CALCIO",
+      "MIGLIANICO CALCIO",
+      "MONTEBELLO DI BERTONA",
+      "MONTESILVANO 2015",
+      "POLISPORTIVA VACRI",
+      "POPOLI CALCIO",
+      "REAL MONTESILVANO",
+      "REAL TORRESE",
+      "VILLA CELIERA",
+      "WAVES"
+    ],
+    "D": [
+      "ANCARANO CALCIO",
+      "ATHLETIC TORTORETO 1966",
+      "BISENTI CALCIO",
+      "CERCHIARA 1990",
+      "CONTROGUERRA CALCIO",
+      "CORROPOLI CALCIO",
+      "MARTINSICURO 1964",
+      "NEPEZZANO CALCIO",
+      "PATERNO TOFO",
+      "POLISPORTIVA PINETUM 2023",
+      "REAL CASTELLALTO",
+      "SANNICOLESE 2011",
+      "TORTORETO",
+      "VALLE DEL FINO",
+      "VIRTUS ROSETO"
+    ]
+  },
+  "amendment_sources": [
+    "https://www.abruzzopopolare.com/2026/08/20/?print=print-search"
+  ]
+}

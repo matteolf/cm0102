@@ -19,13 +19,16 @@ typedef struct {
     uint32_t league;
     const char *const *feeders;
     size_t count;
+    /* Optional club pointers selected by the feeder competitions. A null
+     * array selects each feeder's first-place club. */
+    const uint32_t *qualifiers;
 } SeasonPyramidNationalGroup;
 
-/* Exchange one first-place club per feeder for one club marked relegated in
+/* Exchange one qualified club per feeder for one club marked relegated in
  * the national group. All groups must have final results and matching counts.
  * Returns 0 before making any moves if the national fallback is needed.
  * An optional relegation callback can preserve national bookkeeping. */
-int season_pyramid_exchange_champions(int entry, uint32_t anchor,
+int season_pyramid_exchange_qualified(int entry, uint32_t anchor,
                                      const SeasonPyramidNationalGroup *groups, size_t count,
                                      void (*relegate)(uint32_t anchor, uint32_t club, uint32_t record));
 

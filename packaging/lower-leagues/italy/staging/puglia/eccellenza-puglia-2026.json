@@ -1,0 +1,35 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Puglia",
+  "database_name": "Italian Eccellenza Puglia",
+  "short_name": "Eccellenza Puglia",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Puglia_2026-2027",
+  "groups": {
+    "A": [
+      "Squinzano",
+      "Canosa",
+      "Soccer Trani",
+      "Taurisano",
+      "Ostuni",
+      "UC Bisceglie",
+      "Taranto",
+      "Brilla Campi",
+      "Bitonto",
+      "Atletico Racale",
+      "Atletico Acquaviva",
+      "Polimnia",
+      "Cosmano Sport",
+      "Novoli",
+      "Toma Maglie",
+      "Ugento",
+      "Galatina",
+      "Nuova Spinazzola"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 18
+  }
+}

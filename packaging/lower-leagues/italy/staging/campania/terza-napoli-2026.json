@@ -1,0 +1,51 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Napoli",
+  "database_name": "Italian Terza Categoria Napoli",
+  "short_name": "Terza Categoria Napoli",
+  "tier": 9,
+  "source": "https://campania.lnd.it/wp-content/uploads/2026/11/TERZA_CATEGORIA_NAPOLI-_GIRONE_A_.pdf",
+  "groups": {
+    "A": [
+      "ACADEMIADEFUTEBOL",
+      "UNION LUPI 081",
+      "ELITE ACADEMY LOD.",
+      "STELLA NAPOLI",
+      "KAIROS DOMINI ASD",
+      "UNION SOCCER ANGRI",
+      "MAGMA NAPOLI U21",
+      "POL. D. BOYS MEL.",
+      "MONDO SPORT",
+      "NEW VIRTUS PARTEN.",
+      "POZZUOLI",
+      "REAL FORCELLA",
+      "MUGNANO NEXT GEN"
+    ],
+    "B": [
+      "ANACAPRI S.D.C.",
+      "LOCURA ABATESE",
+      "MILLENIUM",
+      "LICIGNANO",
+      "NAPOLI EST 2025",
+      "OASI S.ANASTASIA",
+      "SPORT.CARMINE UL.",
+      "MASTIA CALCIO",
+      "SPORTING SS S.ANT.",
+      "ACADEMY MADRIGAL",
+      "UNION POLLENA TR.",
+      "C.SPORT.S.GIORGIO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 13,
+    "B": 12
+  },
+  "group_sources": {
+    "A": "https://campania.lnd.it/wp-content/uploads/2026/11/TERZA_CATEGORIA_NAPOLI-_GIRONE_A_.pdf",
+    "B": "https://campania.lnd.it/wp-content/uploads/2026/11/TERZA_CATEGORIA_NAPOLI-_GIRONE_B_.pdf"
+  },
+  "under_21_teams": {
+    "MAGMA NAPOLI U21": "MAGMA NAPOLI"
+  }
+}
