@@ -9,7 +9,7 @@ cataloghi registrati nella cartella Italia.
 | Lombardia | 3 Eccellenza, 6 Promozione, 12 Prima, 23 Seconda, 23 Terza | Corrispondenze con Gold e scambi fra livelli |
 | Lazio | 2 Eccellenza, 4 Promozione, 8 Prima, 10 Seconda, 7 Terza | Corrispondenze con Gold, denominazioni abbreviate nei calendari e scambi fra livelli |
 | Campania | 2 Eccellenza, 4 Promozione, 8 Prima, 10 Seconda, 12 Terza dai C.U. | Corrispondenze con Gold, eventuali rettifiche e scambi fra livelli |
-| Sicilia | 2 gironi di Eccellenza | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
+| Sicilia | 2 Eccellenza, 4 Promozione, 6 Prima, 7 Seconda, 13 Terza dai C.U. | Corrispondenze con Gold, eventuali rettifiche e scambi fra livelli |
 | Toscana | I gironi già registrati nella piramide | Integrazione con la nuova fase nazionale di Eccellenza |
 | Abruzzo | 1 Eccellenza, 2 Promozione, 4 Prima, 4 Seconda, 7 Terza | Rettifiche successive ai comunicati, corrispondenze con Gold e scambi fra livelli |
 | Calabria | 1 Eccellenza, 2 Promozione, 4 Prima, 5 Seconda, 7 Terza | Riscontro LND da Eccellenza a Seconda, corrispondenze con Gold e scambi fra livelli |
@@ -81,3 +81,10 @@ In Terza il primo posto dà accesso alla Seconda e i play-off servono
 a formare le graduatorie di ripescaggio.
 [C.U. FVG n. 16](https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/09/CU-16.pdf) ·
 [Riepilogo dei meccanismi](https://www.calciofvg.live/calcio-fvg-le-regole-per-promozioni-retrocessioni-playoff-e-playout/)
+
+Per la Sicilia il C.U. n. 71 riporta la composizione di Promozione,
+Prima e Seconda Categoria. Il C.U. n. 247 del 1º dicembre riunisce
+gli organici di Terza delle nove delegazioni interessate. I meccanismi
+di Promozione, Prima e Seconda sono pubblicati nel C.U. n. 143.
+[Organici provinciali](https://sicilia.lnd.it/archivio/comunicati/2026/12/cu-247) ·
+[Promozioni e retrocessioni](https://sicilia.lnd.it/archivio/comunicati/2026/10/cu-143)
