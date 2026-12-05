@@ -1,0 +1,32 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Molise",
+  "database_name": "Italian Eccellenza Molise",
+  "short_name": "Eccellenza Molise",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Molise_2026-2027",
+  "groups": {
+    "A": [
+      "A.S.D. Aesernia Fraterna",
+      "A.S.D. Alife",
+      "A.S.D. Atletico Torremaggiore",
+      "A.S.D. Aurora Alto Casertano",
+      "U.S.D. Bojano",
+      "C.N.C. Sporting",
+      "A.C.D. Castel di Sangro",
+      "Città di Isernia San Leucio",
+      "F.C. Matese",
+      "A.S.D. Montenero Calcio",
+      "Pol. Olympia Agnonese",
+      "A.S.D. Pietramontecorvino",
+      "A.S.D. Real Guglionesi",
+      "A.S.D. Sesto Campano Calcio",
+      "A.S.D. United Alife Gioiese"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 15
+  }
+}

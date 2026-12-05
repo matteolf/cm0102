@@ -1,0 +1,35 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Friuli-Venezia Giulia",
+  "database_name": "Italian Eccellenza Friuli-Venezia Giulia",
+  "short_name": "Eccellenza Friuli-Venezia Giulia",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Friuli-Venezia_Giulia_2026-2027",
+  "groups": {
+    "A": [
+      "A.S.D. Azzurra Premariacco",
+      "A.S.D. Calcio Teor",
+      "S.A.S. Casarsa",
+      "A.S.D. Chions",
+      "A.S.D. Comunale Fontanafredda",
+      "A.S.D. Forum Julii Calcio",
+      "A.S.D. Juventina S.Andrea",
+      "A.S.D. Muggia 1967",
+      "A.S.D. N.K. Kras Repen",
+      "Nuovo Pordenone 2024 F.C.",
+      "A.S.D. Polisportiva Codroipo",
+      "Polisportiva Tamai A.S.D.",
+      "A.S.D. U.S. Pro Fagagna",
+      "A.S.D. Pro Gorizia",
+      "A.S.D. San Luigi Calcio",
+      "A.S.D. Sanvitese",
+      "A.S.D. Tolmezzo Carnia",
+      "A.S.D. Unione Fincantieri Monfalcone"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 18
+  }
+}

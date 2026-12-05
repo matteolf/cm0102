@@ -1,0 +1,56 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Emilia-Romagna",
+  "database_name": "Italian Eccellenza Emilia-Romagna",
+  "short_name": "Eccellenza Emilia-Romagna",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Emilia-Romagna_2026-2027",
+  "groups": {
+    "A": [
+      "Agazzanese",
+      "Arcetana",
+      "Ars et Labor Ferrara",
+      "Atletic CDR Mutina",
+      "Bobbiese",
+      "Brescello Piccardo",
+      "Campagnola",
+      "Castellana Fontana",
+      "Castellarano",
+      "Fidentina Borgo San Donnino",
+      "Futura Fornovo Medesano",
+      "Medolla San Felice",
+      "Pontenurese",
+      "Rolo Fabbrico",
+      "Sant'Agostino",
+      "Vianese",
+      "Vis Cittadella",
+      "Zola Predosa"
+    ],
+    "B": [
+      "Castenaso",
+      "Comacchiese",
+      "Fratta Terme",
+      "Futball Cava Ronco",
+      "Imolese",
+      "Massa Lombarda",
+      "Medicina Fossatone",
+      "Osteria Grande",
+      "Pietracuta",
+      "Rimini",
+      "Russi",
+      "Sammaurese",
+      "San Marino",
+      "Sanpaimola",
+      "Savignanese",
+      "Santarcangelo",
+      "Valsanterno",
+      "Vis Novafeltria"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 18,
+    "B": 18
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Marche",
+  "database_name": "Italian Eccellenza Marche",
+  "short_name": "Eccellenza Marche",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Marche_2026-2027",
+  "groups": {
+    "A": [
+      "Aurora Treia",
+      "Castelfidardo",
+      "Chiesanuova",
+      "Fano",
+      "Fermignanese",
+      "Fermana",
+      "Jesina",
+      "Lunano",
+      "Matelica",
+      "Montefano",
+      "Montegranaro",
+      "Osimana",
+      "Sangiustese",
+      "Tolentino",
+      "Trodica",
+      "Urbino"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 16
+  }
+}

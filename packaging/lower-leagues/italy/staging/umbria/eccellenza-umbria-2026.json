@@ -1,0 +1,33 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Umbria",
+  "database_name": "Italian Eccellenza Umbria",
+  "short_name": "Eccellenza Umbria",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Umbria_2026-2027",
+  "groups": {
+    "A": [
+      "ASD Agape Pierantonio Umbertide",
+      "A.S.D. Atletico B.M.G.",
+      "A.C.D. Bastia 1924",
+      "A.S.D. Cannara",
+      "A.S.D. Ellera Calcio",
+      "ACD Montone",
+      "A.S.D. Narnese Calcio",
+      "ASR Nuova Alba A R.L.",
+      "A.S.D. Olympia Thyrus San Valentino",
+      "A.S.D. Padule 1976",
+      "A.S.D. Pontevecchio SRL",
+      "A.S.D. Spoleto",
+      "A.S.D. Tavernelle Calcio",
+      "A.S.D. Terni Football Club",
+      "Torgiano Calcio A.S.D.",
+      "SSDSRL Vivi Altotevere Sansepolcro"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 16
+  }
+}

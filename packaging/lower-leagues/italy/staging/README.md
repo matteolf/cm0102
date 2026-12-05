@@ -6,15 +6,16 @@ cataloghi registrati nella cartella Italia.
 
 | Territorio | Organici documentati qui | Lavoro ancora necessario |
 | --- | --- | --- |
-| Lombardia | 3 Eccellenza, 6 Promozione, 12 Prima, 23 Seconda | Terza per delegazione, corrispondenze con Gold e scambi fra livelli |
+| Lombardia | 3 Eccellenza, 6 Promozione, 12 Prima, 23 Seconda, 23 Terza | Corrispondenze con Gold e scambi fra livelli |
 | Lazio | 2 gironi di Eccellenza | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
 | Campania | 2 Eccellenza, 4 Promozione | Prima, Seconda e Terza, corrispondenze con Gold e scambi fra livelli |
 | Sicilia | 2 gironi di Eccellenza | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
 | Toscana | I gironi già registrati nella piramide | Integrazione con la nuova fase nazionale di Eccellenza |
-| Altri comitati e province autonome | Riferimenti ai gironi di Eccellenza nel tabellone nazionale | Organici senior e regole per ciascun territorio |
+| Abruzzo | 1 girone di Eccellenza dal C.U. regionale n. 5 | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
+| Altri comitati e province autonome | 16 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 
 Per la Lombardia, la fonte degli organici è il comunicato regionale n. 9
-del 6 agosto 2026. Le matricole FIGC consentono di confrontare le iscrizioni
+del 6 agosto 2026. Per la Terza Categoria si usa la [pubblicazione ufficiale dei gironi](https://www.crlombardia.it/news/33308/campionato-terza-categoria-20262027-i-gironi). Le matricole FIGC consentono di confrontare le iscrizioni
 con le rettifiche successive e di distinguere gli omonimi. Il portale
 federale raggruppa Piemonte e Valle d'Aosta sotto lo stesso comitato e
 distingue le attività territoriali di Trento e Bolzano. L'Eccellenza del

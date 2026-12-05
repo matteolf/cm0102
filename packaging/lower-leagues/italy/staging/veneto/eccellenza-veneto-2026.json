@@ -1,0 +1,52 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Veneto",
+  "database_name": "Italian Eccellenza Veneto",
+  "short_name": "Eccellenza Veneto",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Veneto_2026-2027",
+  "groups": {
+    "A": [
+      "Adriese",
+      "Ambrosiana",
+      "Berton Bolzano Vicentino",
+      "AQS Borgo Veneto",
+      "Castelnuovo D.G.",
+      "Chiampo A.S.D.",
+      "Limena A.S.D.",
+      "Mestrino United",
+      "Montecchio",
+      "Montorio F.C.S.S.D.A.R.L.",
+      "Oppeano A.C.D.",
+      "Piovese",
+      "Pozzonovo Calcio 1963",
+      "Vigasio",
+      "A.S.D. Villafranca Veronese",
+      "Villafranchese"
+    ],
+    "B": [
+      "Arcella Padova A.S.D.",
+      "Borgo Valbelluna Calcio A.S.D.",
+      "Cavarzano Belluno A.S.D.",
+      "Dolo 1909 Pianiga",
+      "Eclisse Careni Pievigina",
+      "Galliera",
+      "Godigese A.S.D.",
+      "LeO Oderzo",
+      "Liapiave",
+      "Marosticense",
+      "Portogruaro",
+      "Portomansuè",
+      "Thiene 1908",
+      "Union Monte 2026",
+      "Union Pro",
+      "United Borgoricco Campetra"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 16,
+    "B": 16
+  }
+}

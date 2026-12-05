@@ -1,0 +1,50 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Lodi",
+  "database_name": "Italian Terza Categoria Lodi",
+  "short_name": "Terza Categoria Lodi",
+  "tier": 9,
+  "source": "https://www.crlombardia.it/storage/uploads/files/33308/6a7b403ec04a7_TerzaCategoria.pdf",
+  "groups": {
+    "A": [
+      "POL. ALPINA",
+      "U.S.D. CASONI BORGHETTO",
+      "CASTELNOVESE A.S.D.",
+      "EDELWEISS S.S.D. ASD",
+      "POL. FULGOR LODI VECCHIO A.S.D",
+      "A.P.D. LA LOCOMOTIVA",
+      "GSOD LAUDENSE AUSILIATRICE",
+      "U.S.D. LODI VECCHIO 1928",
+      "G.S.D. ORATORIO BREMBIO",
+      "POL. ORATORIO SAN GUALTERO ASD",
+      "A.S.D. SAN BERNARDO CALCIO",
+      "U.S. SANMARTINESE.",
+      "SENNA CALCIO A.S.D.",
+      "SUPERGA MUZZA A.S.D.",
+      "A.S.D. TURANO",
+      "U.S. VIRTUS MALEO A.S.D."
+    ]
+  },
+  "federation_ids": {
+    "POL. ALPINA": 918755,
+    "U.S.D. CASONI BORGHETTO": 913936,
+    "CASTELNOVESE A.S.D.": 935538,
+    "EDELWEISS S.S.D. ASD": 200730,
+    "POL. FULGOR LODI VECCHIO A.S.D": 75831,
+    "A.P.D. LA LOCOMOTIVA": 80971,
+    "GSOD LAUDENSE AUSILIATRICE": 69354,
+    "U.S.D. LODI VECCHIO 1928": 930006,
+    "G.S.D. ORATORIO BREMBIO": 676255,
+    "POL. ORATORIO SAN GUALTERO ASD": 935807,
+    "A.S.D. SAN BERNARDO CALCIO": 66542,
+    "U.S. SANMARTINESE.": 59018,
+    "SENNA CALCIO A.S.D.": 964036,
+    "SUPERGA MUZZA A.S.D.": 951824,
+    "A.S.D. TURANO": 932492,
+    "U.S. VIRTUS MALEO A.S.D.": 56710
+  },
+  "clubs_per_group": {
+    "A": 16
+  }
+}

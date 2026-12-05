@@ -1,0 +1,48 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Como",
+  "database_name": "Italian Terza Categoria Como",
+  "short_name": "Terza Categoria Como",
+  "tier": 9,
+  "source": "https://www.crlombardia.it/storage/uploads/files/33308/6a7b403ec04a7_TerzaCategoria.pdf",
+  "groups": {
+    "A": [
+      "2004 ANDRATESE ASD APS",
+      "A.S.D. ALBATE HF CALCIO",
+      "A.S.D. ARDISCI E MASLIANICO 1902",
+      "ASSESE CALCIO 2025 A.S.D.",
+      "CALCIO PIAZZA 1989 ASD",
+      "G.S. CARIMATE",
+      "POL. CASNATESE",
+      "COMIO FC A.S.D.",
+      "A.S.D. LARIO",
+      "LOMAZZO CALCIO A.S.D.",
+      "PONTE CHIASSO 1995 A.S.D.",
+      "PORLEZZESE A.S.D.",
+      "SAGNINO A.C. A.S.D.",
+      "U.S. TAVERNOLA",
+      "A.S D VALBASCA LIPOMO"
+    ]
+  },
+  "federation_ids": {
+    "2004 ANDRATESE ASD APS": 963221,
+    "A.S.D. ALBATE HF CALCIO": 952771,
+    "A.S.D. ARDISCI E MASLIANICO 1902": 951373,
+    "ASSESE CALCIO 2025 A.S.D.": 964148,
+    "CALCIO PIAZZA 1989 ASD": 965265,
+    "G.S. CARIMATE": 675827,
+    "POL. CASNATESE": 72556,
+    "COMIO FC A.S.D.": 965150,
+    "A.S.D. LARIO": 675475,
+    "LOMAZZO CALCIO A.S.D.": 962151,
+    "PONTE CHIASSO 1995 A.S.D.": 964341,
+    "PORLEZZESE A.S.D.": 917088,
+    "SAGNINO A.C. A.S.D.": 675837,
+    "U.S. TAVERNOLA": 675121,
+    "A.S D VALBASCA LIPOMO": 945107
+  },
+  "clubs_per_group": {
+    "A": 15
+  }
+}

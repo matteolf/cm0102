@@ -1,0 +1,33 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Liguria",
+  "database_name": "Italian Eccellenza Liguria",
+  "short_name": "Eccellenza Liguria",
+  "tier": 5,
+  "source": "https://it.wikipedia.org/wiki/Eccellenza_Liguria_2026-2027",
+  "groups": {
+    "A": [
+      "Albissole 1909",
+      "Arenzano",
+      "Athletic Club Albaro",
+      "Busalla Calcio",
+      "Cairese",
+      "Campomorone Sant'Olcese",
+      "Carcarese",
+      "Genova Calcio",
+      "Golfo Paradiso Pro Recco Camogli Avegno",
+      "Lavagnese",
+      "Molassana Boero",
+      "Pietra Ligure",
+      "Rivasamba H.C.A.",
+      "Sammargheritese",
+      "Savona",
+      "Vallescrivia"
+    ]
+  },
+  "source_status": "secondary_pending_lnd_verification",
+  "clubs_per_group": {
+    "A": 16
+  }
+}
