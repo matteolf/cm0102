@@ -96,11 +96,19 @@ static void historical_careers_load(int live)
   }
   if(!club&&live)club=translated_career_destination(v[6],v[7],cb,nc);
   if(!club)club=UINT32_MAX;
-  alias_key(key,v[0],(unsigned)strtoul(v[1],NULL,10),(unsigned)strtoul(v[2],NULL,10),v[3]);
+  unsigned born=(unsigned)strtoul(v[1],NULL,10),day=(unsigned)strtoul(v[2],NULL,10);
+  alias_key(key,v[0],born,day,v[3]);
   career_add(key,from,to,club);
+  char ae[416]="";
+  if(gold_ae_nation(v[3])){
+   ae_alias_key(ae,v[0],born,day,v[3]);
+   if(*ae)career_add(ae,from,to,club);
+  }
   if(live||when<from||when>=to)continue;
   if(club==UINT32_MAX){deferred++;continue;}
-  uint32_t id=map_get(&aliases,key);if(!id||id==UINT32_MAX||id>sn)continue;
+  uint32_t id=map_get(&aliases,key);
+  if(!id&&*ae)id=map_get(&aliases,ae);
+  if(!id||id==UINT32_MAX||id>sn)continue;
   uint32_t s=staff+(id-1)*110;if(rd32(g_mem,s+0x61)>=rd32(g_mem,PLAYER_N))continue;
   if(chosen[id-1]&&chosen[id-1]!=club)chosen[id-1]=UINT32_MAX;else chosen[id-1]=club;
   if(!joined[id-1]||from<joined[id-1])joined[id-1]=from;
@@ -143,6 +151,10 @@ static uint32_t historical_career_club(const uint8_t *r)
  alias_key(key,full,get16(r+188),get16(r+190),(char *)r+300);
  uint32_t choice=career_at(key,when);
  if(!choice&&r[136]){alias_key(key,(char *)r+136,get16(r+188),get16(r+190),(char *)r+300);choice=career_at(key,when);}
+ if(!choice&&!get32(r+192)&&gold_ae_nation((char*)r+300)){
+  ae_alias_key(key,full,get16(r+188),get16(r+190),(char*)r+300);
+  if(*key)choice=career_at(key,when);
+ }
  if(!choice||choice==UINT32_MAX||choice>career_label_count)return choice==UINT32_MAX?UINT32_MAX:0;
  uint32_t club=club_lookup(career_labels[choice-1],career_labels[choice-1]+52);return club?club:UINT32_MAX;
 }

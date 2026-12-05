@@ -94,7 +94,7 @@ static int recovery_index_step(void)
    if(born<1800||born>9987||day>=365u+(rd32(g_mem,s+20)!=0))continue;
    month_day(rd32(g_mem,s+20)?2000:2001,day,&m,&d);if(d>month_days(born,m))continue;
    char country[32];snprintf(country,sizeof country,"nation%u",rd32(g_mem,nation));
-   if(!index_aliases(a?win_str(a):"",win_str(b),string_at(common)?win_str(common):"",born,doy(born,m,d),country,i+1))return -1;
+   if(!index_aliases(a?win_str(a):"",win_str(b),string_at(common)?win_str(common):"",born,doy(born,m,d),country,string_at(nation+4)&&gold_ae_nation(win_str(nation+4)),i+1))return -1;
   }else if(recovery.phase==5){
    if(i>=nn){recovery.phase++;recovery.index=0;continue;}
    uint32_t p=nat+i*290;if(!string_at(p+4))return -1;nation_key(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return -1;
@@ -254,7 +254,7 @@ static void recovery_poll_inner(void)
   if(inserted){
    intake_ledger_seal();recovery.added++;
    char country[32];snprintf(country,sizeof country,"nation%u",rd32(g_mem,nation));
-   if(intake_ledger_find(r,&id)&&!get32(r+192)&&!index_aliases((char*)r+32,(char*)r+84,(char*)r+136,get16(r+188),get16(r+190),country,id+1))recovery.indexed=0;
+   if(intake_ledger_find(r,&id)&&!get32(r+192)&&!index_aliases((char*)r+32,(char*)r+84,(char*)r+136,get16(r+188),get16(r+190),country,gold_ae_nation((char*)r+300),id+1))recovery.indexed=0;
    fprintf(stderr,"recomp: missing-player recovered: %.51s %.51s age=%d staff=%u; existing career preserved\n",r+32,r+84,age,id);
   }else recovery_problem(r,"no unused staff/name slot or native placement could not complete");
   recovery.cursor++;return; /* one native lifecycle per main idle poll */
