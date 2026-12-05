@@ -36,6 +36,7 @@ const char *season_change_data_name(uint32_t rec)
 {
     if (rec == DB_RECORD) return "Swiss National Division A";
     if (rec == DB_RECORD + DB_RECORD_SIZE) return "Singaporean League";
+    if (rec == DB_RECORD + 2 * DB_RECORD_SIZE) return "Indian National Football League";
     return NULL;
 }
 const char *season_comps_file(uint32_t obj) { (void)obj; return NULL; }
@@ -113,6 +114,17 @@ int main(int argc, char **argv)
     CHECK(is(NAME("conmebol_liber", 1963, 0), "Copa de Campeones de Am\xe9rica") &&
           is(NAME("conmebol_liber", 1964, 0), "Copa Libertadores"),
           "the 1965 Libertadores edition takes its new name in season 1964/65");
+    CHECK(is(NAME("euro_champ", 1966, 0), "European Nations\x92" " Cup") &&
+          is(NAME("euro_champ", 1967, 0), "UEFA European Championship") &&
+          is(NAME("goldcup", 1974, 0), "Campeonato Sudamericano de Selecciones") &&
+          is(NAME("goldcup", 1975, 0), "Copa Am\xe9rica"),
+          "the European and South American championships follow their historical editions");
+    CHECK(is(NAME("spa_cup", 1935, 0), "Copa del Presidente de la Rep\xfa" "blica") &&
+          is(NAME("spa_cup", 1936, 0), NULL) &&
+          is(NAME("spa_cup", 1938, 0), "Torneo Nacional de F\xfatbol") &&
+          is(NAME("spa_cup", 1975, 0), "Copa del General\xedsimo") &&
+          is(NAME("spa_cup", 1976, 0), "Copa del Rey"),
+          "the Spanish cup uses the documented editions and retains the wartime gap");
     g_mem = calloc(1, 0xae23d4);
     if (!g_mem) return 2;
     const uint32_t object = 0x10000, record = 0x10100, table = 0x10200;
@@ -132,7 +144,7 @@ int main(int argc, char **argv)
           season_names_rename_object(object, 1993, old, sizeof old) == 0,
           "the season update renames the record once");
     wr32(g_mem, 0xae23d0, DB_RECORD);
-    wr32(g_mem, 0xae2378, 2);
+    wr32(g_mem, 0xae2378, 3);
     CHECK(season_names_apply_records(2002) == 1 &&
           is(win_str(DB_RECORD + 4), "Nationalliga A") &&
           season_names_apply_records(2003) == 1 &&
@@ -152,6 +164,15 @@ int main(int argc, char **argv)
     game_year = 2025;
     season_names_apply_dates(0);
     CHECK(is(singapore, "Singapore Premier League"), "a later start uses the latest dated name");
+    char *india = win_str(DB_RECORD + 2 * DB_RECORD_SIZE + 4);
+    game_year = 2026;
+    game_month = 2;
+    game_day = 26;
+    season_names_apply_dates(0);
+    CHECK(is(india, "I-League"), "a start before the first IFL match still uses I-League");
+    game_day = 27;
+    season_names_apply_dates(1);
+    CHECK(is(india, "Indian Football League"), "the Indian league takes its new name on opening day");
     free(g_mem);
     g_mem = NULL;
     CHECK(is(NAME("new_conference_league", 2020, 0), NULL) &&

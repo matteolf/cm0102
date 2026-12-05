@@ -88,6 +88,7 @@ SHORTER = [("FIFA World Cup inter-confederation play-offs", "WC play-offs"),
            ("European Championship qualifying", "Euro qualifying"),
            ("Football at the Summer Olympics", "Olympic Games"),
            ("J.League Yamazaki Biscuit Levain Cup", "Levain Cup"),
+           ("Copa del Presidente de la República", "Copa de la República"),
            ("Supercoppa di Lega di ", "Supercoppa "), ("Supertaça Cândido de Oliveira", "Supertaça"),
            (' "Julio H. Grondona"', "")]
 # Openings that a short name drops.
@@ -104,7 +105,8 @@ ABBREVIATIONS = {"Championship": "CH", "Football League Championship": "CH", "Bu
                  "J.League Division 1": "J1", "J.League Division 2": "J2", "J1 League": "J1", "J2 League": "J2",
                  "J3 League": "J3", "CFA 2": "CF2", "Football League": "FL", "Football Conference": "CON",
                  "Conference National": "CON", "Conference Premier": "CON",
-                 "Chinese Super League": "CSL", "S.League": "SL", "Singapore Premier League": "SPL"}
+                 "Chinese Super League": "CSL", "S.League": "SL", "Singapore Premier League": "SPL",
+                 "Indian Football League": "IFL", "National Football League": "NFL", "I-League": "IL"}
 NUMBERS = {"first": "1", "1st": "1", "one": "1", "prima": "1", "primera": "1", "primeira": "1", "eerste": "1",
            "prva": "1", "i": "1", "second": "2", "2nd": "2", "two": "2", "seconda": "2", "segunda": "2",
            "druga": "2", "tweede": "2", "ii": "2", "third": "3", "3rd": "3", "three": "3", "terza": "3",
