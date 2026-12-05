@@ -233,6 +233,18 @@ void season_pyramid_exchange(int entry, uint32_t anchor)
     }
 }
 
+/* A postseason result must name a club from this edition's league table.
+ * The club's current division alone also matches stale or undrawn clubs. */
+static uint32_t resolve_qualifier(uint32_t league, const uint32_t *selected)
+{
+    if (!selected) return row_club(league, 0, NULL);
+    unsigned clubs = rd16(g_mem, league + 0x3e);
+    if (!readable(*selected) || clubs > 60 || season_pyramid_reserve(*selected)) return 0;
+    for (unsigned place = 0; place < clubs && !rt_unwinding; place++)
+        if (row_club(league, (int)place, NULL) == *selected) return *selected;
+    return 0;
+}
+
 static int plan_qualifiers(int entry, uint32_t nation, int year,
                           const SeasonPyramidNationalGroup *group,
                           AmateurExchange *moves, size_t *used)
@@ -255,7 +267,7 @@ static int plan_qualifiers(int entry, uint32_t nation, int year,
         uint32_t lower_league = finished_league(group->feeders[feeder], year);
         if (!lower_league || !rd16(g_mem, lower_league + 0x3e)) return 0;
         uint32_t lower = rd32(g_mem, lower_league + 4);
-        uint32_t qualifier = group->qualifiers ? group->qualifiers[feeder] : row_club(lower_league, 0, NULL);
+        uint32_t qualifier = resolve_qualifier(lower_league, group->qualifiers ? &group->qualifiers[feeder] : NULL);
         feeder++;
         AmateurExchange move = {qualifier, relegated, lower, upper};
         if (season_pyramid_group_entry(lower) != entry || rd32(g_mem, lower + 0x5du) != nation || lower == upper ||
