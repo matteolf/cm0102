@@ -276,6 +276,16 @@ from coach_slots import INSNS as COACH_INSNS  # noqa: E402
 assert not set(COACH_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(COACH_INSNS)
 
+# Select Team reserves the top row for its division selector and renders
+# only one page from the complete, originally sorted list of eligible clubs.
+INSNS[0x82257F] = ("push 3", "edi = 0xaau; esp -= 4; W32(esp, 3u);")
+INSNS[0x82270E] = (
+    "add esp, 0x10",
+    "t0 = esp; esp += 0x10u; SETF(K_ADD | SZ4, t0, 0x10u, esp, 0); "
+    "{ extern uint32_t rt_team_picker_page(uint32_t, unsigned, uint32_t); "
+    "SYNC(); t0 = rt_team_picker_page(esi, eax, ebp); LOAD(); RT_AFTER_CALL(); eax = t0; }",
+)
+
 from league_slots import INSNS as LEAGUE_INSNS  # noqa: E402
 assert not set(LEAGUE_INSNS) & (set(INSNS) | set(PATCHES))
 INSNS.update(LEAGUE_INSNS)
