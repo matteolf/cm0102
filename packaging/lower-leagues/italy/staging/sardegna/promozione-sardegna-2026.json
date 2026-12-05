@@ -1,0 +1,52 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Promozione Sardegna",
+  "database_name": "Italian Promozione Sardegna",
+  "short_name": "Promozione Sardegna",
+  "tier": 6,
+  "source": "https://www.unionesarda.it/sport/calcioregionale/due-gironi-32-squadre-la-promozione-scalda-i-motori-pknngfq5",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "A": [
+      "Accademia Sulcitana",
+      "Antiochense Sant’Antioco",
+      "Arbus Guspini Costa Verde",
+      "Atletico Cagliari",
+      "Atletico Masainas",
+      "Cannonau Jerzu Picchi",
+      "Castiadas 1973",
+      "Cus Cagliari",
+      "Ferrini Cagliari",
+      "Samugheo",
+      "Sant’Elena Quartu",
+      "Selargius",
+      "Tharros",
+      "Arborea",
+      "Uta 2020",
+      "Vecchio Borgo Sant’Elia"
+    ],
+    "B": [
+      "Arzachena Costa Smeralda",
+      "Bosa",
+      "Buddusò",
+      "Campanedda",
+      "Castelsardo",
+      "Coghinas",
+      "Fonni",
+      "Li Punti",
+      "Luogosanto",
+      "Macomer",
+      "Macomerese",
+      "Monte Alma",
+      "Ovodda",
+      "Ozierese 1926",
+      "San Giorgio Perfugas",
+      "Thiesi"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 16,
+    "B": 16
+  }
+}

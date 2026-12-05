@@ -1,0 +1,83 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Cagliari",
+  "database_name": "Italian Terza Categoria Cagliari",
+  "short_name": "Terza Categoria Cagliari",
+  "tier": 9,
+  "source": "https://tuttelemaglie.it/campionati/terza-categoria/sardegna/",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "B": [
+      "Accademia Sulcitana B",
+      "Antas Calcio",
+      "Asseminese B",
+      "Atletico Audace",
+      "Atletico Capoterra 2025",
+      "Calcio San Sperate",
+      "Frassinetti Elmas B",
+      "Gonnesa Calcio",
+      "Nova Domus 2022",
+      "Pula B",
+      "Runtobewild",
+      "Sporting Vigor Capoterra"
+    ],
+    "C": [
+      "Accademia Dolianova",
+      "Decimo 07 B",
+      "Futura Mellow",
+      "Jupiter B",
+      "Nivea Sport",
+      "Nora Nuraminis",
+      "Pimentel",
+      "San Biagio Villasor",
+      "Serrenti",
+      "Sestu B",
+      "Soleminis",
+      "Su Planu Calcio 1985"
+    ],
+    "D": [
+      "Burcerese",
+      "Città di Settimo C.A.S.",
+      "Dolianova Calcio",
+      "Gairo",
+      "Lotzorai",
+      "Maracalagonis",
+      "Muravera Calcio 1965 Sgs",
+      "Quartucciu Calcio",
+      "S.G. Flumini Quartu",
+      "Settimo 1967 B",
+      "Villasimius Calcio 2026"
+    ],
+    "E": [
+      "Andreana SAF",
+      "Andromeda Siurgus Donigala",
+      "Armungia Calcio",
+      "F.C. Nurri",
+      "F.C. United Guasila",
+      "Fulgor Senorbì",
+      "Gialeto 1909 B",
+      "San Giorgio Suelli",
+      "Santa Lucia Barrali 2013",
+      "Stella Azzurra Guasila",
+      "WS 10"
+    ]
+  },
+  "clubs_per_group": {
+    "B": 12,
+    "C": 12,
+    "D": 11,
+    "E": 11
+  },
+  "reserve_teams": {
+    "Accademia Sulcitana B": "Accademia Sulcitana",
+    "Asseminese B": "Asseminese",
+    "Frassinetti Elmas B": "Frassinetti Elmas",
+    "Pula B": "Pula",
+    "Decimo 07 B": "Decimo 07",
+    "Jupiter B": "Jupiter",
+    "Sestu B": "Sestu",
+    "Settimo 1967 B": "Settimo 1967",
+    "Gialeto 1909 B": "Gialeto 1909"
+  }
+}

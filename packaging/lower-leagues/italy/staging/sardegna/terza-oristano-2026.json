@@ -1,0 +1,48 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Oristano",
+  "database_name": "Italian Terza Categoria Oristano",
+  "short_name": "Terza Categoria Oristano",
+  "tier": 9,
+  "source": "https://tuttelemaglie.it/campionati/terza-categoria/sardegna/",
+  "source_status": "secondary_pending_lnd_verification",
+  "groups": {
+    "F": [
+      "Arbus Guspini Costa Verde B",
+      "Colonia Julia",
+      "Emmeci Football Academy",
+      "Laconi",
+      "Lunamatrona",
+      "Olimpia Arbus",
+      "Santa Barbara Nureci",
+      "Seddori",
+      "Strovina",
+      "Villacidrese Calcio B",
+      "Villacidro Soccer 24",
+      "Virtus Villamar"
+    ],
+    "G": [
+      "Arriora",
+      "Bonarcado Calcio",
+      "Cuglieri 1952",
+      "Folgore",
+      "Mogorella Calcio",
+      "Montiferru",
+      "Nikeyon 1962",
+      "Norbello Calcio",
+      "Palmas Calcio",
+      "Sant'Anna 2010",
+      "Silì Calcio",
+      "Tirso Grighine"
+    ]
+  },
+  "clubs_per_group": {
+    "F": 12,
+    "G": 12
+  },
+  "reserve_teams": {
+    "Arbus Guspini Costa Verde B": "Arbus Guspini Costa Verde",
+    "Villacidrese Calcio B": "Villacidrese Calcio"
+  }
+}

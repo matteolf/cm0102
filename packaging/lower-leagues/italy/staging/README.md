@@ -18,7 +18,8 @@ cataloghi registrati nella cartella Italia.
 | Emilia-Romagna | 2 Eccellenza, 4 Promozione, 8 Prima, 14 Seconda, 18 Terza dai C.U. n. 12 e n. 18 | Rettifiche successive, corrispondenze con Gold e scambi fra livelli |
 | Marche | 1 Eccellenza, 2 Promozione, 4 Prima, 8 Seconda, 7 Terza | Riscontro con i C.U., corrispondenze con Gold e scambi fra livelli |
 | Friuli Venezia Giulia | 1 Eccellenza, 1 Promozione, 2 Prima, 4 Seconda, 4 Terza dal C.U. n. 8 | Rettifiche successive, corrispondenze con Gold e scambi fra livelli |
-| Altri comitati e province autonome | 8 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
+| Sardegna | 1 Eccellenza, 2 Promozione, 4 Prima, 8 Seconda, 12 Terza | Riscontro con i C.U., corrispondenze con Gold e scambi fra livelli |
+| Altri comitati e province autonome | 7 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 
 Per la Lombardia, la fonte degli organici è il comunicato regionale n. 9
 del 6 agosto 2026. Per la Terza Categoria si usa la [pubblicazione ufficiale dei gironi](https://www.crlombardia.it/news/33308/campionato-terza-categoria-20262027-i-gironi). Le matricole FIGC consentono di confrontare le iscrizioni
@@ -88,3 +89,9 @@ gli organici di Terza delle nove delegazioni interessate. I meccanismi
 di Promozione, Prima e Seconda sono pubblicati nel C.U. n. 143.
 [Organici provinciali](https://sicilia.lnd.it/archivio/comunicati/2026/12/cu-247) ·
 [Promozioni e retrocessioni](https://sicilia.lnd.it/archivio/comunicati/2026/10/cu-143)
+
+La Seconda Categoria Sardegna comprende sei gironi da 14 squadre e
+due da 15, B e H. I play-out interessano la dodicesima e la tredicesima
+nei gironi da 14, la tredicesima e la quattordicesima nei gironi da
+15. La Terza comprende dodici gironi gestiti da sei delegazioni.
+[Meccanismi 2026/27](https://www.unionesarda.it/sport/calcioregionale/promozioni-e-retrocessioni-ecco-il-meccanismo-della-stagione-2026-27-otdflh6n)
