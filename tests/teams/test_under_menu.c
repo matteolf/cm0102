@@ -97,10 +97,10 @@ int main(void)
  current_youth=CLUB_U18;slots[4]=4;selector();assert(links==4);input(CLUB_U14);assert(opened_group==CLUB_U14);
  frame();wr32(g_mem,cpu.esp+4,3);wr32(g_mem,0x100000+0xba966+3*0x18c,0x60);wr32(g_mem,0x100000+0xba966+3*0x18c+0x40,8);
  f_004671f0();assert(opened_group==CLUB_FIRST);wr32(g_mem,0x100000+0xba966+3*0x18c+0x40,9);frame();wr32(g_mem,cpu.esp+4,3);f_004671f0();assert(opened_group==CLUB_RESERVES);
- /* Tactics uses the same commands, working formation and native geometry. */
+ /* Tactics uses the same commands and working formation, with three buttons over the player list. */
  slots[0]=0x80000;wr32(g_mem,0x80000,0x20000);wr32(g_mem,0x80008,1);wr32(g_mem,0x80010,UINT32_MAX);
  for(unsigned i=0;i<11;i++)wr16(g_mem,0x80000+0xe44+0x12d+2*i,0x101+i);
- frame();wr32(g_mem,cpu.esp,rt_site_tactics_assistant_area);wr32(g_mem,cpu.esp+12,360);wr32(g_mem,cpu.esp+20,2);assistant_tactics_area_before();assert(rt_arg(2)==485&&rt_arg(4)==3);
+ frame();wr32(g_mem,cpu.esp,rt_site_tactics_assistant_area);wr32(g_mem,cpu.esp+4,110);wr32(g_mem,cpu.esp+12,360);wr32(g_mem,cpu.esp+20,2);assistant_tactics_area_before();assert(rt_arg(0)==110&&rt_arg(2)==440&&rt_arg(4)==3);
  frame();wr32(g_mem,cpu.esp,rt_site_tactics_assistant_edit);f_008040a0();assert(added_button==1&&cpu.eax==7);
  uint8_t working[0x18e3];memcpy(working,g_mem+0x80000+0xe44,sizeof working);
  for(int kind=1;kind<=3;kind++){
