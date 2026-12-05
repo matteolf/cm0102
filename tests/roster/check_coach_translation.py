@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--cc", default="cc")
     args = parser.parse_args()
     image = Image(args.exe)  # SHA256 is checked by Image.
-    entries = [0x53B9A0, 0x53BD10, 0x53C190, 0x8CD450, 0x84A020,
+    entries = [0x527240, 0x53B9A0, 0x53BD10, 0x53C190, 0x8CD450, 0x84A020,
                0x598370, 0x7AAEB0, 0x690890, 0x870700, 0x888260,
                0x889C30, 0x460590]
     known = {int(x, 16) for x in (ROOT / "tools/recomp/functions.txt").read_text().split()}

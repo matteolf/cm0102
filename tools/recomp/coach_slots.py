@@ -18,6 +18,18 @@ def bound(address, index, club):
                       "t2 = t0 - t1; SETF(K_SUB | SZ4, t0, t1, t2, 0);")
 
 
+# database_generate_extra_non_playing_staff 0x527240 checks whether each
+# employed coach belongs to their club. The five-slot cache can omit coaches
+# in the extended list. Keep the error for a failed membership check.
+INSNS[0x527288] = (
+    "add edx, 0x19f",
+    "t0 = edx; edx = rt_club_coach_data(edx, 0u); "
+    "SETF(K_ADD | SZ4, t0, 0x19fu, t0 + 0x19fu, 0);",
+)
+for address in (0x527296, 0x52729B):
+    bound(address, "ecx", "R32(esi + 0x39u)")
+
+
 # can_add_staff 0x53b9a0. Unlike a read-only membership query, this predicate
 # asks whether another coach can join, so reserve an empty vector entry.
 pointer(0x53BAA9, "edx", "eax", 1)
