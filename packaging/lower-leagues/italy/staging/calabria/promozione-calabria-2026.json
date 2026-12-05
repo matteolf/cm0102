@@ -1,0 +1,53 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Promozione Calabria",
+  "database_name": "Italian Promozione Calabria",
+  "short_name": "Promozione Calabria",
+  "tier": 6,
+  "source": "https://www.rcsport.it/blog-detail/post/624026/eccellenza-e-promozione-s-s-2026-2027-ufficializzati-organici-e-gironi",
+  "source_status": "secondary_pending_lnd_verification",
+  "bulletin": "https://calabria.lnd.it/regionale/svelati-i-calendari-dei-campionati-di-eccellenza-e-promozione/",
+  "groups": {
+    "A": [
+      "BISIGNANO",
+      "CAMPORA",
+      "CASSANO SYBARIS",
+      "CITY RENDE",
+      "CORIGLIANO MARCA",
+      "COTRONEI",
+      "KRATOS BISIGNANO",
+      "MESORACA",
+      "PINO DONATO TAVERNA",
+      "ROCCA DI NETO",
+      "SAN FILI",
+      "SCALEA",
+      "SCANDALE",
+      "SILANA",
+      "SOCCER MONTALTO",
+      "VIRTUS ACRI"
+    ],
+    "B": [
+      "AFRICO",
+      "ATLETICO MAIDA",
+      "BOVALINESE",
+      "CATONA",
+      "COMPR. CAPO VATICANO",
+      "LOCRI",
+      "PIZZO",
+      "POLISPORTIVA BOVESE",
+      "POLISPORTIVA MELITESE",
+      "ROCCELLA",
+      "ROSARNESE",
+      "MELITO",
+      "SIDERNO",
+      "SPORTING CITTANOVA",
+      "SPORTING POLISTENA",
+      "VAL GALLICO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 16,
+    "B": 16
+  }
+}

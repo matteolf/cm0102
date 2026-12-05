@@ -12,7 +12,8 @@ cataloghi registrati nella cartella Italia.
 | Sicilia | 2 gironi di Eccellenza | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
 | Toscana | I gironi già registrati nella piramide | Integrazione con la nuova fase nazionale di Eccellenza |
 | Abruzzo | 1 girone di Eccellenza dal C.U. regionale n. 5 | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
-| Altri comitati e province autonome | 16 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
+| Calabria | 1 Eccellenza, 2 Promozione, 4 Prima, 5 Seconda, 7 Terza | Riscontro LND da Eccellenza a Seconda, corrispondenze con Gold e scambi fra livelli |
+| Altri comitati e province autonome | 15 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 
 Per la Lombardia, la fonte degli organici è il comunicato regionale n. 9
 del 6 agosto 2026. Per la Terza Categoria si usa la [pubblicazione ufficiale dei gironi](https://www.crlombardia.it/news/33308/campionato-terza-categoria-20262027-i-gironi). Le matricole FIGC consentono di confrontare le iscrizioni
