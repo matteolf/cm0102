@@ -109,7 +109,6 @@ static const SeasonRuleKind *const season_rule_kinds[] = {
 #define COMP_RECORD_COUNT 0xae2378u     /* s32: the records of that array (set_key_ids reads it at 0x604241) */
 #define RECORD_SIZE 0x6bu
 #define ENTRY_DAY 0x15u                 /* s16 */
-#define MAX_COMPS 4096
 /* Days of the year, day 0 is 1 January. In a leap year each limit is one day earlier in the calendar (151 is
  * 31 May, 273 is 30 September). No update day lies within a week of these limits (the table in
  * docs/research/2026-10-17-season-change.md), so the limits are kept the same in every year. */
@@ -219,7 +218,7 @@ int season_change_entry_comps(int entry, uint32_t *out, int max)
     uint32_t arr = rd32(g_mem, entry_at(entry) + 0x10);
     int32_t count = (int32_t)rd32(g_mem, entry_at(entry) + 0xc);
     int n = 0;
-    for (int32_t k = 0; readable(arr) && k < count && k < 256; k++)
+    for (int32_t k = 0; readable(arr) && k < count && k < SEASON_COMP_LIMIT && n < max; k++)
         n = add_unique(out, n, max, rd32(g_mem, arr + 4u * (uint32_t)k));
     return n;
 }
@@ -229,12 +228,12 @@ int season_change_comps(uint32_t *out, int max)
     int n = 0;
     uint32_t table = rd32(g_mem, COMP_TABLE);
     int32_t slots = (int32_t)rd32(g_mem, COMP_SLOTS);
-    for (int32_t i = 0; readable(table) && i < slots && i < MAX_COMPS; i++)
+    for (int32_t i = 0; readable(table) && i < slots && i < SEASON_COMP_LIMIT; i++)
         n = add_unique(out, n, max, rd32(g_mem, table + 4u * (uint32_t)i));
     for (int e = 0; e < (int)rt_league_entry_count(); e++) {
         uint32_t arr = rd32(g_mem, entry_at(e) + 0x10);
         int32_t count = (int32_t)rd32(g_mem, entry_at(e) + 0xc);
-        for (int32_t k = 0; readable(arr) && k < count && k < 256; k++)
+        for (int32_t k = 0; readable(arr) && k < count && k < SEASON_COMP_LIMIT; k++)
             n = add_unique(out, n, max, rd32(g_mem, arr + 4u * (uint32_t)k));
     }
     return n;
@@ -244,9 +243,17 @@ static int in_entry(int e, uint32_t obj)
 {
     uint32_t arr = rd32(g_mem, entry_at(e) + 0x10);
     int32_t count = (int32_t)rd32(g_mem, entry_at(e) + 0xc);
-    for (int32_t k = 0; readable(arr) && k < count && k < 256; k++)
+    for (int32_t k = 0; readable(arr) && k < count && k < SEASON_COMP_LIMIT; k++)
         if (rd32(g_mem, arr + 4u * (uint32_t)k) == obj) return 1;
     return 0;
+}
+
+int season_change_comp_entry(uint32_t obj)
+{
+    if (!readable(obj)) return -1;
+    for (int e = 0; e < (int)rt_league_entry_count(); e++)
+        if (in_entry(e, obj)) return e;
+    return -1;
 }
 
 int season_change_add_comp(int entry, uint32_t obj)
@@ -254,7 +261,7 @@ int season_change_add_comp(int entry, uint32_t obj)
     if (entry < 0 || entry >= (int)rt_league_entry_count() || !readable(obj) || in_entry(entry, obj)) return 0;
     uint32_t e = entry_at(entry), old = rd32(g_mem, e + 0x10);
     int32_t count = (int32_t)rd32(g_mem, e + 0xc);
-    if (count < 0 || count >= 255) return 0;
+    if (count < 0 || count >= SEASON_COMP_LIMIT) return 0;
     uint32_t size[1] = {4u * (uint32_t)(count + 1)};
     uint32_t arr = call_cdecl(GAME_NEW, 1, size);
     if (rt_unwinding || !readable(arr)) return 0;
@@ -938,7 +945,7 @@ static uint32_t timed_competition[32];
 static int in_pass;                     /* 1 while a pass with hooks runs */
 static int pass_season;                 /* S of that pass */
 static int due[SEASON_LEAGUE_ACTIVE_CAPACITY];            /* the entries on their update day in that pass */
-static uint32_t started[MAX_COMPS];     /* the competitions whose start_new_season ran in that pass */
+static uint32_t started[SEASON_COMP_LIMIT];     /* the competitions whose start_new_season ran in that pass */
 static int started_count;
 static int stack[32], depth;            /* the entry of each start_new_season that runs, inner last */
 static int pass_start;                  /* 1: S of that pass is the start season of the game */
@@ -1032,7 +1039,7 @@ int season_change_start(uint32_t comp, int after)
         int e = depth > 0 && depth <= 32 ? stack[depth - 1] : -1, skipped = e <= -2;
         if (skipped) e = -2 - e;
         if (depth > 0) depth--;
-        if (started_count < MAX_COMPS) started[started_count++] = comp;
+        if (started_count < SEASON_COMP_LIMIT) started[started_count++] = comp;
         hooks(2, comp, e, !skipped);
 #ifdef GOLD_DIAGNOSTIC_LOG
         if(level>=0 && level<32 && timed_competition[level]==comp) {
@@ -1077,8 +1084,8 @@ void season_change_new_game(void)
             fprintf(stderr, "recomp: season change: entry %d starts %d/%02d before the game (start season)\n", e,
                     pass_season, (pass_season + 1) % 100);
         hooks(0, 0, e, 0);
-        uint32_t comps[256];
-        int n = season_change_entry_comps(e, comps, 256);
+        uint32_t comps[SEASON_COMP_LIMIT];
+        int n = season_change_entry_comps(e, comps, SEASON_COMP_LIMIT);
         for (int i = 0; i < n && !rt_unwinding; i++) hooks(2, comps[i], e, 0);
     }
     creating = 0;
@@ -1189,8 +1196,8 @@ static void update_pass(void)
     /* The competitions of the day's entries that did not start. */
     for (int e = 0; e < (int)rt_league_entry_count(); e++) {
         if (!due[e]) continue;
-        uint32_t comps[256];
-        int n = season_change_entry_comps(e, comps, 256);
+        uint32_t comps[SEASON_COMP_LIMIT];
+        int n = season_change_entry_comps(e, comps, SEASON_COMP_LIMIT);
         for (int i = 0; i < n && !rt_unwinding; i++) {
             int seen = 0;
             for (int k = 0; k < started_count && !seen; k++) seen = started[k] == comps[i];

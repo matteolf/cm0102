@@ -578,8 +578,8 @@ static void sizes_new_game(int start_year)
 {
     (void)start_year;
     if (!sizes_on()) return;
-    uint32_t comps[512];
-    int n = season_change_comps(comps, 512);
+    uint32_t comps[SEASON_COMP_LIMIT];
+    int n = season_change_comps(comps, SEASON_COMP_LIMIT);
     nseen = 0;
     for (int i = 0; i < n && !rt_unwinding; i++) {
         /* Only the classes whose set_up_rules season_size_wraps.c wraps: those are the leagues that these rules
@@ -600,8 +600,8 @@ static void sizes_loaded(int start_year)
     (void)start_year;
     nseen = 0;
     if (!sizes_on()) return;
-    uint32_t comps[512];
-    int n = season_change_comps(comps, 512);
+    uint32_t comps[SEASON_COMP_LIMIT];
+    int n = season_change_comps(comps, SEASON_COMP_LIMIT);
     for (int i = 0; i < n && !rt_unwinding; i++)
         if (size_file(season_change_file(comps[i]))) note(comps[i]);
 }

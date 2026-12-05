@@ -1,0 +1,32 @@
+# Estensione della piramide italiana 2026/27
+
+Gli organici di lavoro restano in questa cartella finché i gironi hanno
+collegamenti verificati. Il generatore del database di gioco legge i
+cataloghi registrati nella cartella Italia.
+
+| Territorio | Organici documentati qui | Lavoro ancora necessario |
+| --- | --- | --- |
+| Lombardia | 3 Eccellenza, 6 Promozione, 12 Prima, 23 Seconda | Terza per delegazione, corrispondenze con Gold e scambi fra livelli |
+| Lazio | 2 gironi di Eccellenza | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
+| Toscana | I gironi già registrati nella piramide | Integrazione con la nuova fase nazionale di Eccellenza |
+| Altri comitati e province autonome | Riferimenti ai gironi di Eccellenza nel tabellone nazionale | Organici senior e regole per ciascun territorio |
+
+Per la Lombardia, la fonte degli organici è il comunicato regionale n. 9
+del 6 agosto 2026. Le matricole FIGC consentono di confrontare le iscrizioni
+con le rettifiche successive e di distinguere gli omonimi. Il portale
+federale raggruppa Piemonte e Valle d'Aosta sotto lo stesso comitato e
+distingue le attività territoriali di Trento e Bolzano. L'Eccellenza del
+Trentino-Alto Adige usa un girone comune. [Gare LND](https://gare.lnd.it/) ·
+[Regolamento LND](https://lnd.it/wp-content/uploads/2026/06/Regolamento-LND_Aggiornato-al-27-Aprile-2026.pdf#page=28)
+
+Il [tabellone nazionale](eccellenza-serie-d-playoffs-2026.json) documenta
+28 gironi di Eccellenza. Le seconde classificate si affrontano in 14
+doppi confronti e poi in sette finali di andata e ritorno. Nei gironi
+unici, `A` è la chiave interna del girone. Gli abbinamenti e le date
+riguardano la stagione 2026/27. [LND, C.U. n. 199](https://comunicaticalabria.lnd.it/storage/comunicati/2026/2027/C.R.%20Calabria/1796302156_Comunicato_Ufficiale_n__70_del_3_Dicembre_2026__Segreteria_e_Provvedimenti_Giudice_Sportivo_Territoriale_.pdf#page=36)
+
+Il passaggio nazionale richiede anche il posto assegnato tramite la
+Coppa Italia Dilettanti e la gestione delle quattro retrocessioni da
+ciascun girone di Serie D. I posti degli spareggi dipendono dai risultati
+della fase nazionale. I collegamenti provvisori a coppie della Toscana
+non rappresentano quel tabellone. [Regole delle ammissioni in Serie D](https://comunicati.lnd.it/storage/comunicati/2025/2026/LND/1778075128_CU_N__209_A_FIGC_-_MODIFICHE_ART__49_NOIF.pdf#page=13) · [Regolamento play-out Serie D 2026/27](https://comunicati.lnd.it/storage/comunicati/2026/2027/Interregionale/1788511242_Regolamento_Play_Out_Serie_D.pdf)

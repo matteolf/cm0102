@@ -1,0 +1,52 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Lazio",
+  "database_name": "Italian Eccellenza Lazio",
+  "short_name": "Eccellenza Lazio",
+  "tier": 5,
+  "clubs_per_group": 18,
+  "source": "https://lazio.lnd.it/eccellenza/eccellenza-2026-2027-presentati-i-calendari/",
+  "groups": {
+    "A": [
+      "Atletico Ardea",
+      "Boreale",
+      "Borgo Palidoro",
+      "Campus Eur 1960",
+      "Civitavecchia 1920",
+      "Colleferro",
+      "F.C. Rieti",
+      "Fregene 1948",
+      "Grifone Gialloverde",
+      "Luiss",
+      "Montespaccato",
+      "MP Cavese 1919",
+      "Ottavia",
+      "Real Monterotondo",
+      "Sorianese",
+      "Tivoli 1919",
+      "W3 Maccarese",
+      "Astrea"
+    ],
+    "B": [
+      "Alatri",
+      "Arce 1932",
+      "Cassino 1924",
+      "Città di Formia",
+      "Città M.S.G. Campano",
+      "Ferentino Calcio",
+      "Gaeta",
+      "Lodigiani 1972",
+      "L.V.P.A. Frascati",
+      "Pomezia 1957",
+      "Real San Basilio 1960",
+      "Roma City",
+      "Roccasecca T.S.T.",
+      "Salaria F.C.",
+      "SS Romulea",
+      "Sterparo Acul",
+      "Terracina 1925",
+      "Vis Sezze"
+    ]
+  }
+}

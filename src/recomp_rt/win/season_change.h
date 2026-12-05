@@ -144,6 +144,10 @@ const char *season_change_data_name(uint32_t rec);
 /* The number of records with a changed name in this game (slice 15): at a load, the names of the season part. */
 int season_change_renames(void);
 
+/* The native entry array uses a signed 32-bit count. Bound runtime scans
+ * and temporary arrays consistently across all competitions in a country. */
+enum { SEASON_COMP_LIMIT = 4096 };
+
 /* The competition objects that the game holds: the table g_comp_object_table [0xadadfc] and the
  * competition arrays of the 35 league table entries (as the rules report reads them, season_report.c).
  * Fills out with at most max distinct objects and returns their count. It only reads memory. */
@@ -151,6 +155,7 @@ int season_change_comps(uint32_t *out, int max);
 
 /* The competition objects of one league table entry (its array, +0xc count, +0x10 array). */
 int season_change_entry_comps(int entry, uint32_t *out, int max);
+int season_change_comp_entry(uint32_t obj);
 
 /* Keeps a competition idle for the season that starts (a league cup that ends, the Intertoto Cup after 2008).
  * Only inside a before hook. The start_new_season of that competition does not run: it keeps its finished

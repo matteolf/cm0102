@@ -478,8 +478,8 @@ const SeasonRuleKind season_kind_new_cups = {"new_cups", NULL, NULL, NULL, NULL,
 
 static int all_ireland_in_game(void)
 {
-    uint32_t objs[1024];
-    int n = season_change_comps(objs, 1024);
+    uint32_t objs[SEASON_COMP_LIMIT];
+    int n = season_change_comps(objs, SEASON_COMP_LIMIT);
     for (int i = 0; i < n; i++)
         if (!strcmp(season_change_file(objs[i]), "new_all_ireland")) return 1;
     return 0;

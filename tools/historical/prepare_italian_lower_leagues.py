@@ -22,7 +22,11 @@ def prepare(db, catalog):
                  for group in groups.values() for team in group["teams"]}
         groups = {"clubs": sorted(clubs.values())}
     names = [name for group in groups.values() for name in group]
-    if not groups or (not youth and any(len(group) != catalog["clubs_per_group"] for group in groups.values())):
+    sizes = None if youth else catalog["clubs_per_group"]
+    if not groups or (not youth and any(
+        len(clubs) != (sizes[group] if isinstance(sizes, dict) else sizes)
+        for group, clubs in groups.items()
+    )):
         raise ValueError("The group sizes must match the federation edition")
     if len({norm(name) for name in names}) != len(names):
         raise ValueError("Duplicate participant in the federation list")

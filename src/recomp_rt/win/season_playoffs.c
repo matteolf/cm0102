@@ -92,7 +92,6 @@
 #define DOWN_PLAYOFF 0xc0u
 #define DOWN 0xc1u
 
-#define COMPS_MAX 256                   /* the most competitions of an entry that season_change.c reads (its own cap) */
 #define PLAYOFF_CLUBS 4
 #define ROUND_SIZE 0x68u
 #define PLAYOFF_DAYS 12                 /* the last match on day 11 after the table is complete */
@@ -238,9 +237,9 @@ static void date_plus(int n, int *doy, int *year)
 /* The days from today to the update day of the league's table entry (0 to 365), or -1 when not found. */
 static int days_to_change(uint32_t obj)
 {
-    uint32_t buf[COMPS_MAX];
+    uint32_t buf[SEASON_COMP_LIMIT];
     for (int e = 0; e < (int)rt_league_entry_count(); e++) {
-        int n = season_change_entry_comps(e, buf, COMPS_MAX);
+        int n = season_change_entry_comps(e, buf, SEASON_COMP_LIMIT);
         for (int i = 0; i < n; i++) {
             if (buf[i] != obj) continue;
             int upd = (int16_t)rd16(g_mem, season_league_entry_address(e) + ENTRY_UPDATE_DAY);
@@ -781,8 +780,8 @@ static int held_net[SEASON_LEAGUE_ACTIVE_CAPACITY];       /* 1 while an entry wa
  * stages are complete; 2: one is not (*file gets its file). */
 static int entry_playoffs(int e, int year, const char **file, int standard)
 {
-    uint32_t buf[COMPS_MAX];
-    int n = season_change_entry_comps(e, buf, COMPS_MAX), seen = 0;
+    uint32_t buf[SEASON_COMP_LIMIT];
+    int n = season_change_entry_comps(e, buf, SEASON_COMP_LIMIT), seen = 0;
     for (int i = 0; i < n && !rt_unwinding; i++) {
         if ((!(standard && marked(buf[i])) && !amateur_marked(buf[i])) ||
             (int32_t)rd32(g_mem, buf[i] + COMP_STAGE_NOW) < 0 ||
@@ -806,8 +805,8 @@ static int entry_playoffs(int e, int year, const char **file, int standard)
  * wait; 1: all are complete; 2: one is not (*file gets its file). */
 static int entry_unfinished(int e, int year, const char **file)
 {
-    uint32_t buf[COMPS_MAX];
-    int n = season_change_entry_comps(e, buf, COMPS_MAX), seen = 0;
+    uint32_t buf[SEASON_COMP_LIMIT];
+    int n = season_change_entry_comps(e, buf, SEASON_COMP_LIMIT), seen = 0;
     for (int i = 0; i < n && !rt_unwinding; i++) {
         if (!plain_league(buf[i]) || marked(buf[i]) || (int16_t)rd16(g_mem, buf[i] + COMP_YEAR) >= year) continue;
         seen = 1;

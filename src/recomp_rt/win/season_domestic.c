@@ -126,19 +126,21 @@ typedef struct {
     SeasonDomesticDates calendar;
 } DomesticLeague;
 
-static DomesticLeague domestic[SEASON_LEAGUE_ACTIVE_CAPACITY];
+static DomesticLeague domestic[SEASON_COMP_LIMIT];
+static size_t domestic_used;
 
 static const DomesticLeague *domain(uint32_t object)
 {
     if (object)
-        for (size_t i = 0; i < sizeof domestic / sizeof *domestic; i++)
+        for (size_t i = 0; i < domestic_used; i++)
             if (domestic[i].object == object) return &domestic[i];
     return NULL;
 }
 
 void season_domestic_reset(void)
 {
-    memset(domestic, 0, sizeof domestic);
+    memset(domestic, 0, domestic_used * sizeof *domestic);
+    domestic_used = 0;
 }
 
 unsigned rt_domestic_club_count(uint32_t league, unsigned original)
@@ -178,6 +180,7 @@ uint32_t season_domestic_make(uint32_t record, uint32_t nation, unsigned year,
     if (!object || rt_unwinding) return 0;
 
     *entry = (DomesticLeague){object, count, meetings, weekday, calendar};
+    if (entry == domestic + domestic_used) domestic_used++;
     const uint32_t args[] = {year, record};
     cpu.ecx = object;
     rt_callback(F_KOR_LEAGUE, 2, args);
