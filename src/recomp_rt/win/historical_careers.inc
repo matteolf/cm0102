@@ -87,7 +87,7 @@ static void historical_careers_load(int live)
   const char *start=career_camarda_legacy_row(fields)?CAMARDA_ACADEMY_START:v[4];
   unsigned from=(unsigned)strtoul(start,NULL,10),to=(unsigned)strtoul(v[5],NULL,10);
   club_pair_key(key,v[6],v[7]);uint32_t club=map_get(&destinations,key);
-  char parent[52];if(gold_club_alias_base(v[6],parent)){
+  char parent[52];if(gold_club_subsidiary_parent(v[6],v[7],parent)){
    club_key(key,parent,v[7]);uint32_t owner=map_get(&destinations,key);
    if(!owner&&live)owner=translated_career_destination(parent,v[7],cb,nc);
    if(owner&&owner!=UINT32_MAX)club=owner;

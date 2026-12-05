@@ -79,4 +79,42 @@ static inline void gold_club_parent_key(const char *s,char out[52])
  for(unsigned i=0;i<sizeof aliases/sizeof *aliases;i++)if(!strcmp(out,aliases[i][0])){strcpy(out,aliases[i][1]);break;}
 }
 
+/* The Argentine reserve competition is also labelled II in imported data.
+ * Use verified club names rather than treating every II side as a reserve. */
+static inline int gold_club_subsidiary_parent(const char *name,const char *nation,char out[52])
+{
+ if(!strcasecmp(nation,"Argentina")){
+  static const char *const reserves[][2]={
+   {"AA Argentinos Juniors II","Argentinos Juniors"},
+   {"CA Boca Juniors II","Boca Juniors"},
+   {"CA Independiente II","Independiente"},
+   {"CA Lan\372s II","Lan\372s"},
+   {"CA Rosario Central II","Rosario Central"},
+   {"CA Uni\363n (Santa Fe) II","Uni\363n de Santa F\351"},
+   {"CA V\351lez Sarsfield II","V\351lez Sarsfield"},
+   {"CD Godoy Cruz Antonio Tomba II","Godoy Cruz Antonio Tomba"},
+   {"CSD Defensa y Justicia II","Defensa y Justicia"},
+   {"Club Atl\351tico Boca Juniors II","Boca Juniors"},
+   {"Club Atl\351tico Newell's Old Boys II","Newell's Old Boys"},
+   {"Club Atl\351tico Talleres II","Talleres de C\363rdoba"},
+   {"Club Estudiantes de La Plata II","Estudiantes de La Plata"},
+   {"Racing Club II","Racing Club"},
+   {"River Plate II","River Plate"},
+   {"San Lorenzo de Almagro II","San Lorenzo de Almagro"},
+  };
+  for(unsigned i=0;i<sizeof reserves/sizeof *reserves;i++){
+   if(!strcasecmp(name,reserves[i][0])){
+    strcpy(out,reserves[i][1]);
+    return 1;
+   }
+  }
+  if(gold_club_alias_base(name,out)){
+   if(!strcasecmp(out,"River"))strcpy(out,"River Plate");
+   return 1;
+  }
+  return 0;
+ }
+ return gold_club_alias_base(name,out);
+}
+
 #endif

@@ -10,6 +10,12 @@ int main(void)
  char base[52];for(unsigned i=0;i<sizeof names/sizeof *names;i++){assert(gold_club_alias_base(names[i],base));assert(!strcmp(base,"Milan"));}
  const char *real[]={"Milan","Real Madrid B","Porto B","Bayern II","U19","Paris 13 Atletico","Club R3","Milan U99","Milan Two"};
  for(unsigned i=0;i<sizeof real/sizeof *real;i++)assert(!gold_club_alias_base(real[i],base));
+ assert(gold_club_subsidiary_parent("River (R)","Argentina",base)&&!strcmp(base,"River Plate"));
+ assert(gold_club_subsidiary_parent("River Plate II","Argentina",base)&&!strcmp(base,"River Plate"));
+ assert(gold_club_subsidiary_parent("Club Atl\351tico Talleres II","Argentina",base)&&!strcmp(base,"Talleres de C\363rdoba"));
+ assert(!gold_club_subsidiary_parent("River Plate II","Uruguay",base));
+ assert(!gold_club_subsidiary_parent("Argentino de Rosario","Argentina",base));
+ assert(!gold_club_subsidiary_parent("Talleres de Remedios de Escalada II","Argentina",base));
  char key[52],other[52];gold_club_parent_key("FC Porto",key);gold_club_parent_key("Futebol Clube do Porto",other);assert(!strcmp(key,other));
  gold_club_parent_key("SC Braga",key);gold_club_parent_key("Sporting Clube de Braga",other);assert(!strcmp(key,other));
  gold_club_parent_key("Brighton & Hove Albion",key);gold_club_parent_key("Brighton and Hove Albion",other);assert(!strcmp(key,other));

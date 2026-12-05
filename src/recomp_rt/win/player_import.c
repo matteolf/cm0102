@@ -462,7 +462,7 @@ static int club(const Database *d,int32_t id,uint8_t *out,uint8_t *nation)
  char parent[52];
  const uint8_t *country=canonical(d,4,i32(c+83));
  if(!country||!memchr(country+4,0,51))return 0;
- int subsidiary=gold_club_alias_base((const char *)c+4,parent);
+ int subsidiary=gold_club_subsidiary_parent((const char *)c+4,(const char *)country+4,parent);
  if(subsidiary){char parent_key[52],nation_key[52];gold_club_parent_key(parent,parent_key);gold_club_parent_key((char*)country+4,nation_key);if(!strcmp(parent_key,nation_key))subsidiary=0;}
  if(subsidiary){
   const uint8_t *found=NULL;unsigned matches=0;

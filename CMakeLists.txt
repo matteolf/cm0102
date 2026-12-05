@@ -996,6 +996,10 @@ if(EXISTS "${CM0102_EXE}")
         VERBATIM)
     target_sources(cm0102_recomp PRIVATE "${CMAKE_BINARY_DIR}/seasons/comp_classes.c"
         "${RECOMP_OUT}/gen/italian_pyramid_roster.inc")
+    if(TARGET subteam_preparation_test)
+        target_sources(subteam_preparation_test PRIVATE "${RECOMP_OUT}/gen/italian_pyramid_roster.inc")
+        target_include_directories(subteam_preparation_test PRIVATE "${RECOMP_OUT}/gen")
+    endif()
     add_dependencies(cm0102_recomp seasons_rules)
     # The season change (0.6.0 slice 16): the committed wraps of start_new_season match the class table.
     add_test(NAME season_starts COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/seasons/make_start_wraps.py"

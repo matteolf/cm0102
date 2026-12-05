@@ -13,7 +13,7 @@ static unsigned normalize_catalog_clubs(Catalog *c)
  unsigned n=0;
  for(uint32_t i=0;i<c->n;i++){
   const uint8_t *p=c->p[i].b;char parent[52];
-  if(!p[196]||!p[248]||gold_club_alias_base((char*)p+196,parent))continue;
+  if(!p[196]||!p[248]||gold_club_subsidiary_parent((const char*)p+196,(const char*)p+248,parent))continue;
   memcpy(clubs[n].name,p+196,52);memcpy(clubs[n].nation,p+248,52);gold_club_parent_key(clubs[n].name,clubs[n].key);n++;
  }
  qsort(clubs,n,sizeof *clubs,catalog_club_cmp);
@@ -22,7 +22,7 @@ static unsigned normalize_catalog_clubs(Catalog *c)
   uint32_t count=group?c->ni:c->n;
   for(uint32_t i=0;i<count;i++){
    Person *p=group?&c->issues[i].corrected:c->p+i;CatalogClub key;char parent[52];
-   if(!gold_club_alias_base((char*)p->b+196,parent))continue;
+   if(!gold_club_subsidiary_parent((const char*)p->b+196,(const char*)p->b+248,parent))continue;
    memset(&key,0,sizeof key);strcpy(key.name,parent);memcpy(key.nation,p->b+248,52);gold_club_parent_key(parent,key.key);
    char national[52];gold_club_parent_key(key.nation,national);if(!strcmp(key.key,national))continue;
    CatalogClub *found=bsearch(&key,clubs,n,sizeof *clubs,catalog_club_cmp);
