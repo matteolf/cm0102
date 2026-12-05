@@ -97,7 +97,7 @@ static int recovery_index_step(void)
    if(!index_aliases(a?win_str(a):"",win_str(b),string_at(common)?win_str(common):"",born,doy(born,m,d),country,i+1))return -1;
   }else if(recovery.phase==5){
    if(i>=nn){recovery.phase++;recovery.index=0;continue;}
-   uint32_t p=nat+i*290;if(!string_at(p+4))return -1;normalize(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return -1;
+   uint32_t p=nat+i*290;if(!string_at(p+4))return -1;nation_key(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return -1;
   }else if(recovery.phase==6){
    if(i>=nc-natclubs){recovery.phase++;recovery.index=0;continue;}
    uint32_t c=club+i*581,n=rd32(g_mem,c+83);if(n<nat||!nn||(n-nat)%290||(n-nat)/290>=nn||!string_at(n+4)||!string_at(c+4))continue;
@@ -124,7 +124,7 @@ static int recovery_repair_ability(const uint8_t *r,uint32_t id)
  uint32_t p=recovery_invalid_ability(id);int ca=(int16_t)get16(r+357);
  if(!p||ca<1||ca>200||alias_present(r)!=id+1)return 0;
  uint32_t s=rd32(g_mem,STAFF)+id*110u,nation=rd32(g_mem,s+0x1a);char key[416];
- normalize(key,(char*)r+300);
+ nation_key(key,(char*)r+300);
  if(!nation||map_get(&nations,key)!=nation)return 0;
  int before=(int16_t)rd16(g_mem,p+5);wr16(g_mem,p+5,ca);
  fprintf(stderr,"recomp: invalid player ability recovered from verified catalogue identity: staff=%u CA=%d -> %d; remaining live attributes retained\n",id,before,ca);
@@ -147,7 +147,7 @@ static int recovery_repair_reported(const uint8_t *r,uint32_t id,int year,int to
  if(recovery_repair_ability(r,id))return 1;
  if(!gold_messi_record(r)||!recovery_reported_needs_repair(r,id))return 0;
  uint32_t s=rd32(g_mem,STAFF)+id*110u,p=rd32(g_mem,s+0x61),pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);char key[416];
- normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
+ nation_key(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
  unsigned born=rd16(g_mem,s+18),day=rd16(g_mem,s+16);int m,d;
  if(born!=1987||day>=365u+(rd32(g_mem,s+20)!=0)||!nation||nation==UINT32_MAX||rd32(g_mem,s+0x1a)!=nation)return 0;
  month_day(rd32(g_mem,s+20)?2000:2001,day,&m,&d);if(m!=6||d!=24)return 0;
@@ -225,7 +225,7 @@ static void recovery_poll_inner(void)
    uint32_t candidate=map_get(&present,same_name);
    if(candidate&&candidate!=UINT32_MAX){
     uint32_t person=rd32(g_mem,STAFF)+(candidate-1)*110u;unsigned born=rd16(g_mem,person+18),day=rd16(g_mem,person+16);int m,d;
-    char country[416];normalize(country,(char*)r+300);uint32_t nation=map_get(&nations,country);
+    char country[416];nation_key(country,(char*)r+300);uint32_t nation=map_get(&nations,country);
     if(born==get16(r+188)&&day<365u+(rd32(g_mem,person+20)!=0)&&nation&&nation!=UINT32_MAX&&rd32(g_mem,person+0x1a)==nation){
      month_day(rd32(g_mem,person+20)?2000:2001,day,&m,&d);
      if(d<=month_days(born,m)&&doy(born,m,d)==(int)get16(r+190))existing=candidate;
@@ -237,7 +237,7 @@ static void recovery_poll_inner(void)
    else{if(!intake_ledger_record(r,existing-1)){recovery_problem(r,"identity ledger full");goto next;}recovery.existing++;if(recovery_repair_reported(r,existing-1,year,today)){recovery.cursor++;return;}}
    goto next;
   }
-  char key[416];normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
+  char key[416];nation_key(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
   if(!nation||nation==UINT32_MAX){recovery_problem(r,"nationality unavailable/ambiguous in this career");goto next;}
   uint32_t first=map_get(names,(char*)r+32),last=map_get(names+1,(char*)r+84);
   if((r[32]&&!first)||!last){recovery_problem(r,"canonical name missing in saved database");goto next;}

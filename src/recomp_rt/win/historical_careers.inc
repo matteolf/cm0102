@@ -30,6 +30,15 @@ static uint32_t career_at(const char *key,unsigned when)
  for(uint32_t n=map_get(&career_choices,key);n;n=career_spans[n-1].next){CareerSpan *s=career_spans+n-1;if(when<s->from||when>=s->to)continue;if(result&&result!=s->club)return UINT32_MAX;result=s->club;}
  return result?result:(map_get(&career_choices,key)?UINT32_MAX:0);
 }
+static uint32_t translated_career_destination(const char *name,const char *nation,
+                                              uint32_t club_base,uint32_t club_count)
+{
+ /* Reuse the English aliases from the live intake index. */
+ uint32_t club=club_lookup(name,nation);
+ if(club==UINT32_MAX)return club;
+ if(club<club_base||(club-club_base)%581u||(club-club_base)/581u>=club_count)return 0;
+ return (club-club_base)/581u+1u;
+}
 static void historical_careers_load(int live)
 {
  historical_careers_reset();career_loaded=1;
@@ -58,9 +67,9 @@ static void historical_careers_load(int live)
   if(live){if(ni<nb||(ni-nb)%290)continue;ni=(ni-nb)/290;}
   if(ni>=nn||!string_at(c+4)||!string_at(nb+ni*290+4))continue;
   snprintf(career_labels[i],52,"%.51s",win_str(c+4));snprintf(career_labels[i]+52,52,"%.51s",win_str(nb+ni*290+4));
-  pair_key(key,win_str(c+4),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career club");
+  club_pair_key(key,win_str(c+4),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career club");
   club_key(key,win_str(c+4),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index canonical career club");
-  if(string_at(c+56)&&*win_str(c+56)){pair_key(key,win_str(c+56),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career club alias");}
+  if(string_at(c+56)&&*win_str(c+56)){club_pair_key(key,win_str(c+56),win_str(nb+ni*290+4));if(!map_put(&destinations,key,i+1))rt_fatal("cannot index career club alias");}
  }
  StartDate date={season_start_year(),1,1};start_date_read(season_start_year(),&date);
  unsigned when=(unsigned)(date.year*10000+date.month*100+date.day),matched=0,moved=0,deferred=0,extended=0;
@@ -77,12 +86,15 @@ static void historical_careers_load(int live)
   if(i==BASE_CAREERS&&inputs[TOSCANA_REVIEW]&&career_toscana_reviewed(fields))continue;
   const char *start=career_camarda_legacy_row(fields)?CAMARDA_ACADEMY_START:v[4];
   unsigned from=(unsigned)strtoul(start,NULL,10),to=(unsigned)strtoul(v[5],NULL,10);
-  pair_key(key,v[6],v[7]);uint32_t club=map_get(&destinations,key);
+  club_pair_key(key,v[6],v[7]);uint32_t club=map_get(&destinations,key);
   char parent[52];if(gold_club_alias_base(v[6],parent)){
-   club_key(key,parent,v[7]);uint32_t owner=map_get(&destinations,key);if(owner&&owner!=UINT32_MAX)club=owner;
+   club_key(key,parent,v[7]);uint32_t owner=map_get(&destinations,key);
+   if(!owner&&live)owner=translated_career_destination(parent,v[7],cb,nc);
+   if(owner&&owner!=UINT32_MAX)club=owner;
   }else if(!club){
    club_key(key,v[6],v[7]);club=map_get(&destinations,key);
   }
+  if(!club&&live)club=translated_career_destination(v[6],v[7],cb,nc);
   if(!club)club=UINT32_MAX;
   alias_key(key,v[0],(unsigned)strtoul(v[1],NULL,10),(unsigned)strtoul(v[2],NULL,10),v[3]);
   career_add(key,from,to,club);

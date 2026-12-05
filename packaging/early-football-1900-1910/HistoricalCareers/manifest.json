@@ -7,7 +7,7 @@
   "club_registry_entries": 725,
   "players_sha256": "7594ec22d21015f69cc6c33d41d8a468ddd3b21815b0cba256739d5377b0b76b",
   "catalog_sha256": "87fa9ac679f95378614d5dbc763129cf89d4a4d2c186fe7b8093b355286db91c",
-  "careers_sha256": "9933012a8a27de4d41778ebbf6faae0d3c5d6e1c4700ad8f0351e4c2d097bc00",
+  "careers_sha256": "785d7cb0a342082c4f546023bd8482b1a6cc2cc5cf10abc7dc9f7a81cacf2cb3",
   "unresolved_initial_clubs": [
     "Herbert Kilpin",
     "Renato Ghiselli",
@@ -35,5 +35,11 @@
     "date": "2026-12-01",
     "rows": 4975,
     "sha256": "9933012a8a27de4d41778ebbf6faae0d3c5d6e1c4700ad8f0351e4c2d097bc00"
+  },
+  "academy_interval_correction": {
+    "player": "Francesco Camarda",
+    "rows": 1,
+    "from": "2015-07-01",
+    "date_precision": "Sporting-season boundary"
   }
 }

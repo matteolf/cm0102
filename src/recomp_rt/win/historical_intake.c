@@ -91,6 +91,17 @@ static void normalize(char *out,const char *in)
  }out[n]=0;
 }
 static void pair_key(char out[416],const char *a,const char *b){char x[208],y[208];normalize(x,a);normalize(y,b);snprintf(out,416,"%s|%s",x,y);}
+/* The live database may use localized names even when eng.lng cannot
+ * supply aliases (for example after a save is loaded). */
+static void nation_key(char *out,const char *name)
+{
+ normalize(out,name);
+ if(!strcmp(out,"italia"))strcpy(out,"italy");
+}
+static void club_pair_key(char out[416],const char *name,const char *nation)
+{
+ char x[208],y[208];normalize(x,name);nation_key(y,nation);snprintf(out,416,"%s|%s",x,y);
+}
 static uint32_t hash(const char *s){uint32_t h=2166136261u;while(*s)h=(h^(uint8_t)*s++)*16777619u;return h;}
 static void map_free(Map *m){if(m->rows){for(size_t i=0;i<=m->mask;i++)free(m->rows[i].key);free(m->rows);}memset(m,0,sizeof *m);}
 static int map_init(Map *m,size_t n){map_free(m);size_t cap=16;while(cap<n*2+1)cap*=2;m->rows=calloc(cap,sizeof *m->rows);m->mask=cap-1;return m->rows!=NULL;}
@@ -106,23 +117,23 @@ static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_
 static void club_key(char out[416],const char *name,const char *nation)
 {
  char canonical[52],label[80];gold_club_parent_key(name,canonical);
- snprintf(label,sizeof label,"club:%s",canonical);pair_key(out,label,nation);
+ snprintf(label,sizeof label,"club:%s",canonical);club_pair_key(out,label,nation);
 }
 static int club_index(const char *name,const char *nation,uint32_t club)
 {
- char key[416];pair_key(key,name,nation);if(!map_put(&clubs,key,club))return 0;
+ char key[416];club_pair_key(key,name,nation);if(!map_put(&clubs,key,club))return 0;
  club_key(key,name,nation);return map_put(&clubs,key,club);
 }
 static uint32_t club_lookup(const char *name,const char *nation)
 {
- char key[416];pair_key(key,name,nation);uint32_t c=map_get(&clubs,key);if(c)return c;
+ char key[416];club_pair_key(key,name,nation);uint32_t c=map_get(&clubs,key);if(c)return c;
  club_key(key,name,nation);return map_get(&clubs,key);
 }
 /* Match spelling/split variants through full/common names, but only with the
  * same complete birthday and nationality. Ambiguous aliases never pick an ID. */
 static void alias_key(char out[416],const char *name,unsigned born,unsigned day,const char *nation)
 {
- char n[208],country[208];normalize(n,name);normalize(country,nation);
+ char n[208],country[208];normalize(n,name);nation_key(country,nation);
  if(strlen(n)<3||!*country||born<1800||day>=(unsigned)(365+leap(born))){*out=0;return;}
  snprintf(out,416,"%u:%u:%.100s:%.200s",born,day,country,n);
 }
@@ -158,7 +169,7 @@ static uint32_t alias_present(const uint8_t *r)
 {
  if(get32(r+192))return 0; /* Unknown/estimated day is insufficient evidence. */
  char full[160],key[416],country[32];const char *nation=(char*)r+300;
- normalize(key,nation);uint32_t np=map_get(&nations,key);
+ nation_key(key,nation);uint32_t np=map_get(&nations,key);
  if(nations.rows){if(!np||np==UINT32_MAX)return 0;snprintf(country,sizeof country,"nation%u",rd32(g_mem,np));nation=country;}
  snprintf(full,sizeof full,"%.51s %.51s",r+32,r+84);
  alias_key(key,full,get16(r+188),get16(r+190),nation);uint32_t id=*key?map_get(&aliases,key):0;
@@ -361,7 +372,7 @@ static int translated_aliases(uint32_t club,uint32_t nc,uint32_t natclubs,uint32
  char key[416];int ok=1;uint32_t mapping=rd32(g_mem,0xae23fcu);
  for(uint32_t i=0;i<nn&&i<nations_count&&ok;i++){
   const char *name=(char*)data+na+i*109u;if(!memchr(name,0,51))continue;
-  normalize(key,name);if(*key)ok=map_put(&nations,key,nation+i*290);
+  nation_key(key,name);if(*key)ok=map_put(&nations,key,nation+i*290);
  }
  for(uint32_t i=0;i<nc-natclubs&&ok;i++){
   uint32_t at=club+i*581,old=mapping?rd32(g_mem,mapping+i*4):i,np=rd32(g_mem,at+83);
@@ -405,7 +416,7 @@ static int build_maps(void)
   }
  }
  uint32_t nat=rd32(g_mem,0xae23a8u);if(!nat&&nn)return 0;
- for(uint32_t i=0;i<nn;i++){uint32_t p=nat+i*290;if(!string_at(p+4))return 0;normalize(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return 0;}
+ for(uint32_t i=0;i<nn;i++){uint32_t p=nat+i*290;if(!string_at(p+4))return 0;nation_key(key,win_str(p+4));if(*key&&!map_put(&nations,key,p))return 0;}
  uint32_t club=rd32(g_mem,0xae23b4u),natclubs=rd32(g_mem,0xae2360u);if(!club||natclubs>nc)return 0;
  for(uint32_t i=0;i<nc-natclubs;i++){
   uint32_t c=club+i*581,n=rd32(g_mem,c+83);if(n<nat||!nn||(n-nat)%290||(n-nat)/290>=nn||!string_at(n+4)||!string_at(c+4))continue;
@@ -421,7 +432,7 @@ static uint32_t initial_club(const uint8_t *r)
  char key[416];uint32_t c=club_lookup((char*)r+196,(char*)r+248);if(c)return c;
  const char *legend_alias=gold_legend_club_alias(r);
  if(legend_alias){pair_key(key,legend_alias,(char*)r+248);c=map_get(&clubs,key);if(c)return c;}
- normalize(key,(char*)r+248);uint32_t nation=map_get(&nations,key);
+ nation_key(key,(char*)r+248);uint32_t nation=map_get(&nations,key);
  if(nation&&nation!=UINT32_MAX&&string_at(nation+4)){
   c=club_lookup((char*)r+196,win_str(nation+4));if(c)return c;
   if(legend_alias){pair_key(key,legend_alias,win_str(nation+4));c=map_get(&clubs,key);if(c)return c;}
@@ -789,7 +800,7 @@ void historical_intake_new_game(void)
    unsigned by=rd16(g_mem,rd32(g_mem,STAFF)+(named-1)*110u+18);
    if(by<1800||by==1900||get32(r+192)){existing++;continue;} /* unresolved birthday cannot justify a duplicate */
   }
-  normalize(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
+  nation_key(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
   if(!nation||nation==UINT32_MAX){failed++;continue;}
   uint32_t club=initial_club(r);
   if(club==UINT32_MAX||(!free_agent(r)&&!club)){failed++;if(placement_warnings++<16)fprintf(stderr,"recomp: initial club unavailable: %.51s %.51s -> %.51s; retained for retry, not a free agent\n",r+32,r+84,r+196);continue;}
