@@ -159,5 +159,11 @@
       "bytes": 18593414,
       "sha256": "cf3d9110d5de539011e250910eea93658855c52e692455b59c055dc0c7824b3d"
     }
-  ]
+  ],
+  "post_update": {
+    "source_commit": "a59a742d080080b69838a72b906b459fce65558e",
+    "launcher_sha256": "3d0fdbaeec10a43a39aea15cc6caeff59d8eaad13b7742db1aa959285e470c8a",
+    "embedded_update_sha256": "20600f8f120cb502aa37077102fa9f0cc47e82891d8c1a48f444b1035d9dd143",
+    "game_executable_sha256": "3cc7544742c818205ab5f1548966d891f793f49c196a24408bb2e0c7e809734c"
+  }
 }
