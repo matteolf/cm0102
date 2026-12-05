@@ -17,7 +17,8 @@ cataloghi registrati nella cartella Italia.
 | Veneto | 2 Eccellenza, 4 Promozione, 8 Prima, 16 Seconda, 12 Terza | Riscontro con i C.U., corrispondenze con Gold e scambi fra livelli |
 | Emilia-Romagna | 2 Eccellenza, 4 Promozione, 8 Prima, 14 Seconda, 18 Terza dai C.U. n. 12 e n. 18 | Rettifiche successive, corrispondenze con Gold e scambi fra livelli |
 | Marche | 1 Eccellenza, 2 Promozione, 4 Prima, 8 Seconda, 7 Terza | Riscontro con i C.U., corrispondenze con Gold e scambi fra livelli |
-| Altri comitati e province autonome | 9 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
+| Friuli Venezia Giulia | 1 Eccellenza, 1 Promozione, 2 Prima, 4 Seconda, 4 Terza dal C.U. n. 8 | Rettifiche successive, corrispondenze con Gold e scambi fra livelli |
+| Altri comitati e province autonome | 8 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 
 Per la Lombardia, la fonte degli organici è il comunicato regionale n. 9
 del 6 agosto 2026. Per la Terza Categoria si usa la [pubblicazione ufficiale dei gironi](https://www.crlombardia.it/news/33308/campionato-terza-categoria-20262027-i-gironi). Le matricole FIGC consentono di confrontare le iscrizioni
@@ -71,3 +72,12 @@ alla Prima i play-out determinano due retrocessioni per girone.
 In Seconda ne determinano una. In tutti e quattro i livelli è
 prevista anche una retrocessione diretta per girone.
 [C.U. Marche n. 69](https://www.figcmarche.it/comunicati/meccanismi-di-promozione-e-retrocessione-2026-27-completamento-organici-2027-208)
+
+Il Friuli Venezia Giulia adegua le retrocessioni regionali alle discese
+dalla Serie D. La Prima Categoria può prevedere un play-out di andata
+e ritorno fra gironi. La soglia per la disputa degli spareggi è di
+sette punti nelle categorie superiori e di cinque in Seconda e Terza.
+In Terza il primo posto dà accesso alla Seconda e i play-off servono
+a formare le graduatorie di ripescaggio.
+[C.U. FVG n. 16](https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/09/CU-16.pdf) ·
+[Riepilogo dei meccanismi](https://www.calciofvg.live/calcio-fvg-le-regole-per-promozioni-retrocessioni-playoff-e-playout/)

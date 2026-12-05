@@ -1,0 +1,87 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Seconda Categoria Friuli-Venezia Giulia",
+  "database_name": "Italian Seconda Categoria Friuli-Venezia Giulia",
+  "short_name": "Seconda Categoria Friuli-Venezia Giulia",
+  "tier": 8,
+  "source": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/08/CU-08.pdf",
+  "groups": {
+    "A": [
+      "BARBEANO",
+      "CALCIO SACILE 2026",
+      "CALCIO SAN LEONARDO",
+      "CEOLINI",
+      "MANIAGO",
+      "MONTEREALE VALCELLINA",
+      "POLCENIGO BUDOIA",
+      "PRAVIS 1971",
+      "REAL CASTELLANA",
+      "SARONE 1975 2017",
+      "SESTO BAGNAROLA",
+      "TIEZZO 1954",
+      "VALVASONE ASM",
+      "VIVAI COOP RAUSCEDO"
+    ],
+    "B": [
+      "ARTENIESE",
+      "CAMINO",
+      "CAPORIACCO",
+      "CHIAVRIS",
+      "COLLOREDO M.A.",
+      "COSEANO",
+      "MAGNANO IN RIVIERA",
+      "MORUZZO",
+      "PALMARKET PAGNACCO",
+      "RAGOGNA",
+      "RANGERS",
+      "REANESE",
+      "S.GOTTARDO",
+      "SEDEGLIANO"
+    ],
+    "C": [
+      "AURORA BUONACQUISTO",
+      "BUTTRIO",
+      "COMUNALE GONARS",
+      "MALISANA",
+      "PALAZZOLO",
+      "POLISPORTIVA FLAMBRO",
+      "RIVIGNANO",
+      "SANTAMARIA",
+      "SERENISSIMA PRADAMANO",
+      "TERZO",
+      "UDINE UNITED RIZZI CORMOR",
+      "UNIONE BASSO FRIULI",
+      "VILLANOVA CALCIO",
+      "ZOMPICCHIA"
+    ],
+    "D": [
+      "CAMPANELLE",
+      "CORMONESE",
+      "COSTALUNGA",
+      "ISM GRADISCA",
+      "MOSSA",
+      "PRO ROMANS 1921",
+      "PRO-SECCO PRIMORJE",
+      "SOVODNJE",
+      "STUDENTI",
+      "TORRE TC",
+      "TURRIACO 1922",
+      "TRIVIGNANO",
+      "VESNA",
+      "ZARJA"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 14,
+    "B": 14,
+    "C": 14,
+    "D": 14
+  },
+  "delegations": {
+    "A": "Pordenone",
+    "B": "Udine",
+    "C": "Udine",
+    "D": "Trieste"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Friuli-Venezia Giulia",
+  "database_name": "Italian Terza Categoria Friuli-Venezia Giulia",
+  "short_name": "Terza Categoria Friuli-Venezia Giulia",
+  "tier": 9,
+  "source": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/08/CU-08.pdf",
+  "groups": {
+    "A": [
+      "CALCIO AVIANO B",
+      "CALCIO BANNIA",
+      "CALCIO ZOPPOLA",
+      "MORSANO AL TAGLIAMENTO",
+      "NUOVA VILLANOVA CALCIO",
+      "PRO FAGNIGOLA",
+      "RORAI PORCIA B",
+      "S.QUIRINO",
+      "SACILESE",
+      "SAP RAMUSCELLESE",
+      "TORRE B",
+      "VIRTUS ROVEREDO B",
+      "VIVARINA ASD"
+    ],
+    "B": [
+      "ARZINO",
+      "ASSOSANGIORGINA",
+      "CAR CICONICCO",
+      "CHIAVRIS U21",
+      "DIANA",
+      "MAJANESE",
+      "MOIMACCO",
+      "OSOPPO RUSH SOCCER",
+      "TARCENTINA U21",
+      "TREPPO GRANDE",
+      "U.C. 3 STELLE",
+      "VALERIANO PINZANO",
+      "VALNATISONE"
+    ],
+    "C": [
+      "BISIACA ROMANA B",
+      "BLESSANESE",
+      "CASTIONS",
+      "COMUNALE LESTIZZA",
+      "COMUNALE POCENIA",
+      "DONATELLO SSD",
+      "MERETO CALCIO",
+      "PORPETTO",
+      "POZZUOLO DEL FRIULI",
+      "SANTAMARIA B",
+      "STRASSOLDO",
+      "TORVISCOSA",
+      "VARMESE"
+    ],
+    "D": [
+      "ARIS SAN POLO CALCIO",
+      "AUDAX SANROCCHESE",
+      "CALCIO PIERIS 1925",
+      "CAMPANELLE U21",
+      "DOMIO U21",
+      "GRADESE CALCIO",
+      "MARIANO",
+      "MLADOST SZ",
+      "MORARO",
+      "PRIMOREC",
+      "PRIMORJE 1924",
+      "PRO FARRA",
+      "VILLESSE CALCIO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 13,
+    "B": 13,
+    "C": 13,
+    "D": 13
+  },
+  "delegations": {
+    "A": "Pordenone",
+    "B": "Udine",
+    "C": "Udine",
+    "D": "Gorizia"
+  },
+  "reserve_teams": {
+    "CALCIO AVIANO B": "CALCIO AVIANO",
+    "RORAI PORCIA B": "RORAI PORCIA",
+    "TORRE B": "TORRE",
+    "VIRTUS ROVEREDO B": "VIRTUS ROVEREDO",
+    "BISIACA ROMANA B": "BISIACA ROMANA",
+    "SANTAMARIA B": "SANTAMARIA"
+  },
+  "under_21_teams": {
+    "CHIAVRIS U21": "CHIAVRIS",
+    "TARCENTINA U21": "TARCENTINA",
+    "CAMPANELLE U21": "CAMPANELLE",
+    "DOMIO U21": "DOMIO"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Prima Categoria Friuli-Venezia Giulia",
+  "database_name": "Italian Prima Categoria Friuli-Venezia Giulia",
+  "short_name": "Prima Categoria Friuli-Venezia Giulia",
+  "tier": 7,
+  "source": "https://friuliveneziagiulia.lnd.it/wp-content/uploads/2026/08/CU-08.pdf",
+  "groups": {
+    "A": [
+      "AZZANESE",
+      "BERTIOLO",
+      "CALCIO AVIANO",
+      "MANZANESE CALCIO",
+      "CALCIO MANIAGO VAJONT",
+      "CORDENONESE 3S",
+      "RIVOLTO",
+      "RORAI PORCIA",
+      "SAN DANIELE CALCIO",
+      "SPAL CORDOVADO",
+      "SPILIMBERGO",
+      "TAGLIAMENTO",
+      "TORRE",
+      "CALCIO COM. BASILIANO",
+      "UNIONE SMT CALCIO",
+      "VALLENONCELLO",
+      "VIGONOVO",
+      "VIRTUS ROVEREDO"
+    ],
+    "B": [
+      "AZZURRA",
+      "BISIACA ROMANA",
+      "DOMIO",
+      "GEMONESE",
+      "ISONZO",
+      "LA FORTEZZA GRADISCA",
+      "OPICINA",
+      "POGGIO",
+      "RISANESE",
+      "ROIANESE",
+      "RONCHI CALCIO",
+      "S.GIOVANNI",
+      "SANGIORGINA",
+      "SAVORGNANESE – FAEDIS",
+      "TARCENTINA",
+      "TORREANESE",
+      "U.FRIULI ISONTINA",
+      "UNION 91"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 18,
+    "B": 18
+  }
+}
