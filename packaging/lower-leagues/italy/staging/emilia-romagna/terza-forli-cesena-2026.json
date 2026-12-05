@@ -1,0 +1,77 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Forlì-Cesena",
+  "database_name": "Italian Terza Categoria Forlì-Cesena",
+  "short_name": "Terza Categoria Forlì-Cesena",
+  "tier": 9,
+  "source": "https://www.figccrer.it/files/comunicati/2026/7542/cu18.pdf",
+  "groups": {
+    "A": [
+      "ARTUSIANNA CALCIO",
+      "ATLAS S.STEFANO",
+      "DEPORTIVO-BAGNOLO",
+      "EDELWEISS JOLLY SSDARL U21",
+      "POL. SPORTING CASTROCARO",
+      "POLISPORTIVA COLONNA ASD",
+      "PREDAPPIO A.S.D.",
+      "REAL MEDLA",
+      "RUMAGNA U21",
+      "S.PIETRO IN VINCOLI U21",
+      "UNION SAMMARTINESE U21",
+      "VIGNE A.S.D."
+    ],
+    "B": [
+      "ALFERO CALCIO",
+      "CERVIA UNITED U21",
+      "DUE EMME 1992 U21",
+      "JUNIOR GATTEO",
+      "JUNIOR RUMAGNA F.C.",
+      "LONGIANESE",
+      "POLISPORTIVA SALA",
+      "RANCHIO A.S.D.",
+      "REAL CESENATICO",
+      "SALINE ROMAGNA",
+      "SARSINATE 1966",
+      "SPORTING CLUB VALLESAVIO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12,
+    "B": 12
+  },
+  "federation_ids": {
+    "ARTUSIANNA CALCIO": 947417,
+    "ATLAS S.STEFANO": 630412,
+    "DEPORTIVO-BAGNOLO": 951416,
+    "EDELWEISS JOLLY SSDARL U21": 72840,
+    "POL. SPORTING CASTROCARO": 963382,
+    "POLISPORTIVA COLONNA ASD": 965490,
+    "PREDAPPIO A.S.D.": 962111,
+    "REAL MEDLA": 965420,
+    "RUMAGNA U21": 19280,
+    "S.PIETRO IN VINCOLI U21": 917062,
+    "UNION SAMMARTINESE U21": 951418,
+    "VIGNE A.S.D.": 917527,
+    "ALFERO CALCIO": 932383,
+    "CERVIA UNITED U21": 917330,
+    "DUE EMME 1992 U21": 72858,
+    "JUNIOR GATTEO": 917730,
+    "JUNIOR RUMAGNA F.C.": 952833,
+    "LONGIANESE": 930966,
+    "POLISPORTIVA SALA": 965125,
+    "RANCHIO A.S.D.": 965573,
+    "REAL CESENATICO": 965482,
+    "SALINE ROMAGNA": 953633,
+    "SARSINATE 1966": 945525,
+    "SPORTING CLUB VALLESAVIO": 7090
+  },
+  "under_21_teams": {
+    "EDELWEISS JOLLY SSDARL U21": "EDELWEISS JOLLY SSDARL",
+    "RUMAGNA U21": "RUMAGNA",
+    "S.PIETRO IN VINCOLI U21": "S.PIETRO IN VINCOLI",
+    "UNION SAMMARTINESE U21": "UNION SAMMARTINESE",
+    "CERVIA UNITED U21": "CERVIA UNITED",
+    "DUE EMME 1992 U21": "DUE EMME 1992"
+  }
+}

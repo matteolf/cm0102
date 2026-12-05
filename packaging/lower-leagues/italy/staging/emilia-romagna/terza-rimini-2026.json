@@ -1,0 +1,73 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Rimini",
+  "database_name": "Italian Terza Categoria Rimini",
+  "short_name": "Terza Categoria Rimini",
+  "tier": 9,
+  "source": "https://www.figccrer.it/files/comunicati/2026/7542/cu18.pdf",
+  "groups": {
+    "A": [
+      "C. MULAZZANO 82",
+      "CG PROMOSPORT",
+      "CORPOLO",
+      "FARE PASSI AVANTI ASD",
+      "MAIOLO EVOLUZIONE",
+      "PERTICARA",
+      "POL.D. CANONICA",
+      "POL.SANGES",
+      "RIVAZZURRA CALCIO SSD ARL",
+      "SANTA GIUSTINA",
+      "SANTAGATESE SRL",
+      "VIRTUS OLIMPIA"
+    ],
+    "B": [
+      "AC MONTE CERIGNONE-VALCONCA",
+      "ACCADEMIA MARIGNANESE U21",
+      "ADRIATICA A.S.D.",
+      "BORGO MARINA 012",
+      "GEMMANO",
+      "MONTECOPIOLO",
+      "MONTESCUDO-MONTE COLOMBO",
+      "POL FONTANELLE 1964 ASD",
+      "POL.SAN LORENZO A.S.D.",
+      "SPORT & FUN MISANO",
+      "TAVERNA MONTECOLOMBO",
+      "VICTORIA U21"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 12,
+    "B": 12
+  },
+  "federation_ids": {
+    "C. MULAZZANO 82": 630694,
+    "CG PROMOSPORT": 919260,
+    "CORPOLO": 14350,
+    "FARE PASSI AVANTI ASD": 965456,
+    "MAIOLO EVOLUZIONE": 954841,
+    "PERTICARA": 36980,
+    "POL.D. CANONICA": 630572,
+    "POL.SANGES": 630177,
+    "RIVAZZURRA CALCIO SSD ARL": 82162,
+    "SANTA GIUSTINA": 930049,
+    "SANTAGATESE SRL": 953746,
+    "VIRTUS OLIMPIA": 66454,
+    "AC MONTE CERIGNONE-VALCONCA": 965388,
+    "ACCADEMIA MARIGNANESE U21": 954876,
+    "ADRIATICA A.S.D.": 964124,
+    "BORGO MARINA 012": 936058,
+    "GEMMANO": 932806,
+    "MONTECOPIOLO": 954884,
+    "MONTESCUDO-MONTE COLOMBO": 630627,
+    "POL FONTANELLE 1964 ASD": 962055,
+    "POL.SAN LORENZO A.S.D.": 66925,
+    "SPORT & FUN MISANO": 965453,
+    "TAVERNA MONTECOLOMBO": 80054,
+    "VICTORIA U21": 920573
+  },
+  "under_21_teams": {
+    "ACCADEMIA MARIGNANESE U21": "ACCADEMIA MARIGNANESE",
+    "VICTORIA U21": "VICTORIA"
+  }
+}

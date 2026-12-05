@@ -15,7 +15,8 @@ cataloghi registrati nella cartella Italia.
 | Calabria | 1 Eccellenza, 2 Promozione, 4 Prima, 5 Seconda, 7 Terza | Riscontro LND da Eccellenza a Seconda, corrispondenze con Gold e scambi fra livelli |
 | Basilicata | 1 Eccellenza, 1 Promozione, 2 Prima, 3 Seconda dai calendari ufficiali | Attività provinciale, corrispondenze con Gold e scambi fra livelli |
 | Veneto | 2 Eccellenza, 4 Promozione, 8 Prima, 16 Seconda, 12 Terza | Riscontro con i C.U., corrispondenze con Gold e scambi fra livelli |
-| Altri comitati e province autonome | 12 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
+| Emilia-Romagna | 2 Eccellenza, 4 Promozione, 8 Prima, 14 Seconda, 18 Terza dai C.U. n. 12 e n. 18 | Rettifiche successive, corrispondenze con Gold e scambi fra livelli |
+| Altri comitati e province autonome | 10 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 
 Per la Lombardia, la fonte degli organici è il comunicato regionale n. 9
 del 6 agosto 2026. Per la Terza Categoria si usa la [pubblicazione ufficiale dei gironi](https://www.crlombardia.it/news/33308/campionato-terza-categoria-20262027-i-gironi). Le matricole FIGC consentono di confrontare le iscrizioni
@@ -51,3 +52,11 @@ in attesa di verificare le condizioni di promozione. Belluno non
 organizza un girone separato in questa stagione. Le società bellunesi
 sono incluse nei gironi gestiti da Treviso.
 [Composizione dei gironi](https://www.venetogol.it/news/337240296966/terza-categoria-ecco-i-gironi-di-campionato-per-la-stagione-2026-2027)
+
+In Emilia-Romagna le retrocessioni dirette per girone sono due in
+Eccellenza e una in Promozione, Prima e Seconda Categoria. I play-out
+assegnano altri due posti in ciascun girone di Eccellenza, Promozione
+e Prima, e un posto in Seconda. Questa distribuzione richiede di
+gestire due incontri distinti nello stesso girone, con la soglia
+prevista dal regolamento.
+[C.R.E.R., artt. 7–11](https://figcparma.it/files/contents/2026/4195/PROMOZIONI%20E%20RETROCESSIONI.pdf#page=2)
