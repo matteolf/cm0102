@@ -1,0 +1,28 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Rieti",
+  "database_name": "Italian Terza Categoria Rieti",
+  "short_name": "Terza Categoria Rieti",
+  "tier": 9,
+  "source": "https://comunicatilazio.it/storage/comunicati/2026/2027/Rieti/Provinciali/6/COMUNICATO_UFFICIALE_6.pdf#page=2",
+  "groups": {
+    "A": [
+      "APD REAL CITTADUCALE",
+      "POL. MONTELEONE SABINO",
+      "ASD REAL CORESE",
+      "ASD QUINZIA 2025",
+      "AC CITTAREALE",
+      "ASD SELCI CALCIO",
+      "APD VALLE DEL PESCHIERA",
+      "ASD SPORTING MDC LISCIANO",
+      "CASTELNUOVO DI FARFA 2026",
+      "ASD TOFFIA SPORT",
+      "ASD GIANLUCA MISTICO",
+      "ASD LEONESSA CALCIO",
+      "ASD MONTASOLA",
+      "ASD POGGIO SAN LORENZO"
+    ]
+  },
+  "clubs_per_group": 14
+}

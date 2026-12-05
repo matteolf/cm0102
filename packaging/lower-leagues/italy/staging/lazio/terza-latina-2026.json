@@ -1,0 +1,27 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Latina",
+  "database_name": "Italian Terza Categoria Latina",
+  "short_name": "Terza Categoria Latina",
+  "tier": 9,
+  "source": "https://comunicatilazio.it/storage/comunicati/2026/2027/Latina/Provinciali/9/COMUNICATO_UFFICIALE_9.pdf#page=8",
+  "groups": {
+    "A": [
+      "A.M.B. FROSINONE C5",
+      "ASD OMNIA CECCANO ACADEMY",
+      "A.S.D. PIAVE",
+      "ROCCASECCA DEI VOLSCI",
+      "MARINA CLUB 2026",
+      "NEXT GEN SONNINO 2026",
+      "PENITRO",
+      "CITTÀ DI FONTANA LIRI",
+      "POLISPORTIVA PROSSEDANA",
+      "ASD POLISPORTIVA PONZA",
+      "R11 SIMONETTA",
+      "VALLEMAIO"
+    ]
+  },
+  "clubs_per_group": 12,
+  "supplementary_source": "https://tuttelemaglie.it/campionati/terza-categoria/lazio/2026-27/girone-unico/"
+}
