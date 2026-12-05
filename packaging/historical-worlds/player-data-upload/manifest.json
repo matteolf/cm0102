@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generation": "4d4432ade9019107",
-  "sha256": "d6211aef5a28a9c7e4bd82871ce2494ea1757d7e82077c15aca58017ae07f350",
+  "generation": "c2702833da93d349",
+  "sha256": "91a58027b88364210aac8401e50f7a62e7a046ac6439e11f24a20f5a2485ef5d",
   "parts": [
     {
       "name": "players-data.zip.part-0001",
@@ -9,7 +9,7 @@
     },
     {
       "name": "players-data.zip.part-0002",
-      "bytes": 16289341
+      "bytes": 16288945
     }
   ]
 }

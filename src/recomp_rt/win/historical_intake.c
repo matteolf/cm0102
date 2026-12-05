@@ -159,9 +159,18 @@ static void variant_alias_key(char out[416],const char *first,const char *last,u
  snprintf(name,sizeof name,"%.100s|%.100s",head,surname);alias_key(key,name,born,day,nation);
  if(!*key){*out=0;return;}snprintf(out,416,"v:%.413s",key);
 }
-static int index_aliases(const char *first,const char *last,const char *common,unsigned born,unsigned day,const char *nation,uint32_t value)
+static void ae_alias_key(char out[416],const char *name,unsigned born,unsigned day,const char *nation)
+{
+ char expanded[320],key[416];
+ if(strlen(name)>=(sizeof expanded+1)/2||!gold_ae_candidate(name)){*out=0;return;}
+ gold_expand_ae(expanded,name);
+ alias_key(key,expanded,born,day,nation);
+ if(*key)snprintf(out,416,"ae:%.412s",key);else *out=0;
+}
+static int index_aliases(const char *first,const char *last,const char *common,unsigned born,unsigned day,const char *nation,int nordic,uint32_t value)
 {
  char full[160],key[416];snprintf(full,sizeof full,"%.51s %.51s",first,last);
+ if(nordic){ae_alias_key(key,full,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;}
  variant_alias_key(key,first,last,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;
  alias_key(key,full,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;
  if(common&&*common){alias_key(key,common,born,day,nation);if(*key&&!map_put(&aliases,key,value))return 0;}
@@ -175,11 +184,16 @@ static uint32_t alias_present(const uint8_t *r)
 {
  if(get32(r+192))return 0; /* Unknown/estimated day is insufficient evidence. */
  char full[160],key[416],country[32];const char *nation=(char*)r+300;
+ int nordic=gold_ae_nation(nation);
  nation_key(key,nation);uint32_t np=map_get(&nations,key);
  if(nations.rows){if(!np||np==UINT32_MAX)return 0;snprintf(country,sizeof country,"nation%u",rd32(g_mem,np));nation=country;}
  snprintf(full,sizeof full,"%.51s %.51s",r+32,r+84);
  alias_key(key,full,get16(r+188),get16(r+190),nation);uint32_t id=*key?map_get(&aliases,key):0;
  if(!id&&r[136]){alias_key(key,(char*)r+136,get16(r+188),get16(r+190),nation);id=*key?map_get(&aliases,key):0;}
+ if(!id&&nordic){
+  ae_alias_key(key,full,get16(r+188),get16(r+190),nation);
+  if(*key)id=map_get(&aliases,key);
+ }
  if(!id){
   variant_alias_key(key,(char*)r+32,(char*)r+84,get16(r+188),get16(r+190),nation);
   uint32_t candidate=*key?map_get(&aliases,key):0;
@@ -279,7 +293,7 @@ static void apply_starting_profiles(void)
   int born=rd16(g_mem,at+18),day=(int16_t)rd16(g_mem,at+16),m,d;
   if(ni<nn&&nb&&born>=1800&&day>=0&&day<365+(rd32(g_mem,at+20)!=0)){
    month_day(rd32(g_mem,at+20)?2000:2001,day,&m,&d);
-   if(string_at(nb+ni*290u+4)&&!index_aliases(win_str(first+a*60),win_str(last+b*60),ci<cn&&string_at(cb+ci*60)?win_str(cb+ci*60):"",born,doy(born,m,d),win_str(nb+ni*290u+4),i+1))rt_fatal("cannot index starting player aliases");
+   if(string_at(nb+ni*290u+4)&&!index_aliases(win_str(first+a*60),win_str(last+b*60),ci<cn&&string_at(cb+ci*60)?win_str(cb+ci*60):"",born,doy(born,m,d),win_str(nb+ni*290u+4),gold_ae_nation(win_str(nb+ni*290u+4)),i+1))rt_fatal("cannot index starting player aliases");
   }
  }
  historical_starting_careers();
@@ -418,7 +432,7 @@ static int build_maps(void)
   uint32_t natbase=rd32(g_mem,0xae23a8u);
   if(nation>=natbase&&natbase&&(nation-natbase)%290u==0&&(nation-natbase)/290u<nn&&string_at(nation+4)){
    char country[32];snprintf(country,sizeof country,"nation%u",rd32(g_mem,nation));
-   if(!index_aliases(a?win_str(a):"",win_str(b),string_at(common)?win_str(common):"",rd16(g_mem,s+18),rd16(g_mem,s+16),country,i+1))return 0;
+   if(!index_aliases(a?win_str(a):"",win_str(b),string_at(common)?win_str(common):"",rd16(g_mem,s+18),rd16(g_mem,s+16),country,gold_ae_nation(win_str(nation+4)),i+1))return 0;
   }
  }
  uint32_t nat=rd32(g_mem,0xae23a8u);if(!nat&&nn)return 0;
@@ -825,7 +839,7 @@ void historical_intake_new_game(void)
   }else active++;
   pair_key(key,(char*)r+32,(char*)r+84);if(!map_put(&present,key,id+1))rt_fatal("cannot index the new-game player identity");
   char country[32];snprintf(country,sizeof country,"nation%u",rd32(g_mem,nation));
-  if(!get32(r+192)&&!index_aliases((char*)r+32,(char*)r+84,(char*)r+136,get16(r+188),get16(r+190),country,id+1))rt_fatal("cannot index the new-game player alias");
+  if(!get32(r+192)&&!index_aliases((char*)r+32,(char*)r+84,(char*)r+136,get16(r+188),get16(r+190),country,gold_ae_nation((char*)r+300),id+1))rt_fatal("cannot index the new-game player alias");
  }
  intake_preference_sort_end();
  if(rt_unwinding){free(live);return;}

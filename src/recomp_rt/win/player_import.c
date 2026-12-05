@@ -247,11 +247,9 @@ static int write_blocks(FILE *f,const void *data,size_t bytes,WriteProgress *pro
  return 1;
 }
 #include "player_import_squads.inc"
-static int save_catalog_internal(const char *dir,Catalog *c,uint32_t *ready,int consolidate)
+static int write_catalog_generation(const char *dir,Catalog *c,uint32_t *ready)
 {
  save_error[0]=0;*ready=0;
- if(normalize_catalog_clubs(c)==UINT32_MAX){snprintf(save_error,sizeof save_error,"Memoria insufficiente per correggere i club");return 0;}
- if(consolidate&&!consolidate_catalog(c)){snprintf(save_error,sizeof save_error,"Memoria insufficiente per consolidare il pacchetto");return 0;}
  uint32_t available=0;for(uint32_t i=0;i<c->n;i++)if(!(u32(c->p[i].b+444)&REVIEW))available++;
  if(available>MAX_PLAYERS){snprintf(save_error,sizeof save_error,"Il catalogo contiene %u giocatori disponibili, oltre il limite supportato di %u. Nessun giocatore e stato scartato.",available,MAX_PLAYERS);return 0;}
  char token[17],previous[17]={0},path[1800],cat[1800],pack[1800],temp[1800],target[1800];current(dir,previous);
@@ -294,6 +292,12 @@ static int save_catalog_internal(const char *dir,Catalog *c,uint32_t *ready,int 
 fail_temp:save_failure(stage,failed_path);host_unlink(temp);goto cleanup;
 fail:save_failure(stage,failed_path);
 cleanup:snprintf(path,sizeof path,"%s",cat);host_unlink(path);host_unlink(pack);return 0;
+}
+static int save_catalog_internal(const char *dir,Catalog *c,uint32_t *ready,int consolidate)
+{
+ if(normalize_catalog_clubs(c)==UINT32_MAX){snprintf(save_error,sizeof save_error,"Memoria insufficiente per correggere i club");return 0;}
+ if(consolidate&&!consolidate_catalog(c)){snprintf(save_error,sizeof save_error,"Memoria insufficiente per consolidare il pacchetto");return 0;}
+ return write_catalog_generation(dir,c,ready);
 }
 static int save_catalog(const char *dir,Catalog *c,uint32_t *ready)
 {return save_catalog_internal(dir,c,ready,1);}
@@ -821,7 +825,8 @@ static int consolidate_catalog(Catalog *c)
   if(corrected_known_profile(&v->corrected)&&!u32(v->state)&&!strcmp((char*)v->reason,"CLUB_AMBIGUOUS")&&!(u32(v->corrected.b+444)&REVIEW))put32(v->state,1);
  }
  DeletedIndex deleted;if(!deleted_index(c,&deleted))return 0;uint32_t kept=0;for(uint32_t i=0;i<c->n;i++)if(!deleted_person(&deleted,c->p+i))c->p[kept++]=c->p[i];c->n=kept;free(deleted.keys);
- if(!remove_renamed_profiles(c)||!consolidate_variants(c))return 0;
+ uint32_t ae_removed;
+ if(!remove_renamed_profiles(c)||!consolidate_ae_profiles(c,&ae_removed)||!consolidate_variants(c))return 0;
  if(c->n)qsort(c->p,c->n,sizeof *c->p,person_cmp);
  uint32_t unique=0;for(uint32_t i=0;i<c->n;i++){if(unique&&!person_cmp(c->p+unique-1,c->p+i))merge_person(c->p+unique-1,c->p+i);else c->p[unique++]=c->p[i];}c->n=unique;
  uint8_t *show=NULL;uint32_t *counts=NULL;if(!compact_issues(c,&show,&counts))return 0;
@@ -948,14 +953,18 @@ done:catalog_free(&c);host_rmdir(staging);import_unlock(held);return ok;
 }
 
 static int existing_key_compare(const void *a,const void *b){return memcmp(a,b,36);}
-static int existing_person(const uint8_t *keys,uint32_t n,const Person *p)
-{uint8_t key[36];memcpy(key,p->b,32);memcpy(key+32,p->b+188,4);return n&&bsearch(key,keys,n,36,existing_key_compare)!=NULL;}
+static int existing_person(const uint8_t *keys,uint32_t n,const uint8_t *ae,uint32_t na,const Person *p)
+{
+ uint8_t key[36];memcpy(key,p->b,32);memcpy(key+32,p->b+188,4);
+ if(n&&bsearch(key,keys,n,36,existing_key_compare))return 1;
+ return na&&ae_signature(p,key)&&bsearch(key,ae,na,32,person_cmp)!=NULL;
+}
 /* Explicit catalogue cleanup against the selected base database. The catalogue
  * is a source for future careers; no live world or save is opened here. */
 int player_import_remove_existing(const char *base,char *report,size_t room)
 {
  if(report&&room)*report=0;
- Database db={0};Catalog c={0};char dir[1600],lock[1800],path[1800];intptr_t held=-1;uint8_t *keys=NULL;int ok=0;uint32_t nk=0;
+ Database db={0};Catalog c={0};char dir[1600],lock[1800],path[1800];intptr_t held=-1;uint8_t *keys=NULL,*ae=NULL;int ok=0;uint32_t nk=0,na=0;
  if(!base||!*base||!folder(dir,sizeof dir)||!mkdirs(dir)){message(report,room,"Database base non selezionato.");goto done;}
  for(unsigned i=0;i<8;i++){
   if((size_t)snprintf(path,sizeof path,"%s/%s",base,file_names[i])>=sizeof path)goto done;
@@ -966,16 +975,23 @@ int player_import_remove_existing(const char *base,char *report,size_t room)
   int read=db.files[i].p&&fread(db.files[i].p,1,db.files[i].n,f)==db.files[i].n;fclose(f);if(!read)goto done;
  }
  if(!db_tables(&db)){message(report,room,"Tabelle del database base non valide: nessuna pulizia applicata.");goto done;}
- keys=malloc((size_t)(db.t[6].n?db.t[6].n:1)*36u);if(!keys)goto done;
+ size_t staff_count=db.t[6].n?db.t[6].n:1;
+ keys=malloc(staff_count*36u);ae=malloc(staff_count*32u);
+ if(!keys||!ae)goto done;
  for(uint32_t i=0;i<db.t[6].n;i++){
   const uint8_t *s=row(&db,6,(int32_t)i);unsigned off=db.t[6].size==110?0x61:0x91;
   if(!canonical(&db,10,i32(s+off)))continue;
   Person v={0};if(!name(&db,13,i32(s+4),v.b+32,1)||!name(&db,14,i32(s+8),v.b+84,0)||!identity(&v))continue;
   SeasonDateShifts shifts={0};if(!birth(&v,s,&shifts,(int)u16(s+18)+50)||u32(v.b+192))continue;
   memcpy(keys+nk*36u,v.b,32);memcpy(keys+nk*36u+32,v.b+188,4);nk++;
+  const uint8_t *nation=canonical(&db,4,i32(s+26));
+  if(nation&&memchr(nation+4,0,51)){
+   text(v.b+300,nation+4,50);
+   if(ae_signature(&v,ae+na*32u))na++;
+  }
  }
  /* Compare exactly the normalized identity plus the real birth date. */
- qsort(keys,nk,36,existing_key_compare);
+ qsort(keys,nk,36,existing_key_compare);qsort(ae,na,32,person_cmp);
  snprintf(lock,sizeof lock,"%s/import.lock",dir);held=import_lock(lock);if(held==-1){message(report,room,"Importazione gia in corso.");goto done;}
  if(!load_catalog(dir,&c))goto done;
  uint32_t split[2]={0,0};
@@ -983,7 +999,7 @@ int player_import_remove_existing(const char *base,char *report,size_t room)
   char target[1800],temporary[1800];snprintf(target,sizeof target,"%s/%s",dir,which?"base-updates.bin":"new-players.bin");snprintf(temporary,sizeof temporary,"%s.tmp",target);
   FILE *f=host_fopen(temporary,"wb");if(!f)goto done;
   uint8_t header[24]={0};uint32_t crc=0;int write=fwrite(header,1,24,f)==24;
-  for(uint32_t i=0;i<c.n&&write;i++)if(!(u32(c.p[i].b+444)&REVIEW)&&!!existing_person(keys,nk,&c.p[i])==(int)which){write=fwrite(c.p[i].b,1,ROW,f)==ROW;crc=seasons_crc32(crc,c.p[i].b,ROW);split[which]++;}
+  for(uint32_t i=0;i<c.n&&write;i++)if(!(u32(c.p[i].b+444)&REVIEW)&&!!existing_person(keys,nk,ae,na,&c.p[i])==(int)which){write=fwrite(c.p[i].b,1,ROW,f)==ROW;crc=seasons_crc32(crc,c.p[i].b,ROW);split[which]++;}
   memcpy(header,"BOSINPK1",8);put32(header+8,1);put32(header+12,split[which]);put32(header+16,ROW);put32(header+20,crc);
   if(fseek(f,0,SEEK_SET)||fwrite(header,1,24,f)!=24)write=0;
   if(!flush_close(f)||!write||host_replace(temporary,target)){host_unlink(temporary);goto done;}
@@ -993,7 +1009,7 @@ int player_import_remove_existing(const char *base,char *report,size_t room)
  message(report,room,"Preparati: %u nuovi giocatori, %u profili per aggiornamento iniziale del database base. Catalogo precedente conservato per confrontare i prossimi ZIP.",split[0],split[1]);ok=1;
 done:
  if(!ok&&report&&room&&!*report)message(report,room,"Preparazione dei file non completata: catalogo sorgente conservato.");
- if(held!=-1)import_unlock(held);free(keys);catalog_free(&c);db_free(&db);return ok;
+ if(held!=-1)import_unlock(held);free(keys);free(ae);catalog_free(&c);db_free(&db);return ok;
 }
 
 #include "player_import_bundle.inc"

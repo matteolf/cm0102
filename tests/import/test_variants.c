@@ -45,6 +45,21 @@ int main(void)
  Person g[]={person("Lino","Marzorati",1986,284),person("Lino","Marzoratti",1986,284)};
  ImportIssue decision={0};decision.corrected=g[1];put32(decision.state,1);
  Catalog edited={.p=g,.n=2,.issues=&decision,.ni=1};assert(consolidate_variants(&edited));assert(memcmp(g[0].b,g[1].b,32));
+ Person ae[]={person("Joakim","Maehle",1997,139),person("Joakim","M\346hle",1997,139),
+              person("Joakim","Maehle",1997,140),person("Joakim","M\346hle",1997,139)};
+ for(unsigned i=0;i<3;i++)strcpy((char*)ae[i].b+300,"Denmark");
+ assert(qualified_identity(ae+2,ae[2].b)&&qualified_identity(ae+3,ae[3].b));
+ strcpy((char*)ae[0].b+196,"Aalborg BK");strcpy((char*)ae[1].b+196,"Other Club");
+ put16(ae[0].b+357,140);
+ ImportIssue club_edit={.original=ae[0],.corrected=ae[0]};
+ put32(club_edit.state,1);strcpy((char*)club_edit.reason,"CLUB_AMBIGUOUS");
+ Catalog nordic={.p=ae,.n=4,.issues=&club_edit,.ni=1};uint32_t removed=0;
+ assert(consolidate_ae_profiles(&nordic,&removed)&&removed==1&&nordic.n==3);
+ assert(!strcmp((char*)ae[0].b+84,"M\346hle")&&u16(ae[0].b+357)==140);
+ assert(!(u32(ae[0].b+444)&REVIEW)&&u16(ae[1].b+190)==140);
+ assert(!memcmp(club_edit.corrected.b,ae[0].b,32));
+ assert(!strcmp((char*)club_edit.original.b+84,"Maehle"));
+ assert(consolidate_ae_profiles(&nordic,&removed)&&!removed);
  Person h=person("Mohamud","Sarr",1983,356);strcpy((char*)h.b+300,"Senegal");assert(corrected_known_profile(&h));assert(!strcmp((char*)h.b+32,"Mohamed"));
  Person other=person("Mohamud","Sarr",1983,355);strcpy((char*)other.b+300,"Senegal");assert(!corrected_known_profile(&other));
  Person la=person("Lamine","Yamal",2007,193),lb=person("Lamine Yamal","Nasraoui Ebana",2007,193);
