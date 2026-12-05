@@ -1,0 +1,48 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Sicilia",
+  "database_name": "Italian Eccellenza Sicilia",
+  "short_name": "Eccellenza Sicilia",
+  "tier": 5,
+  "clubs_per_group": 16,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-09/cu62%20LND%20del%204%20settembre%202026%20-%20Calendario%20Campionato%20di%20Eccellenza.pdf",
+  "groups": {
+    "A": [
+      "CITTA DI SAN VITO LO CAPO",
+      "CASTELLAMMARE CALCIO 94",
+      "DON CARLO LAURI MISILMERI",
+      "UNITAS SCIACCA CALCIO",
+      "FC ALCAMO 1928",
+      "LASCARI",
+      "KAMARAT 1972 SSDARL",
+      "MARSALA 1912 A.R.L.",
+      "MONTELEPRE S.S.D. A R.L.",
+      "SAN GIORGIO PIANA",
+      "VIRTUS AKRAGAS SLP",
+      "SANCATALDESE CALCIO",
+      "1959 PARTINICAUDACE",
+      "VIGOR BORGETTO",
+      "90011 BAGHERIA",
+      "PARMONVAL"
+    ],
+    "B": [
+      "ATL CT 1994 VIAGRANDE",
+      "MESSANA RIVIERA ASD",
+      "FC GYMNICA SCORDIA",
+      "MAZZARRONE CALCIO",
+      "GIARRE CALCIO",
+      "AUGUSTA FOOTBALL CLUB",
+      "MELILLI",
+      "ACIREALE FOOTBALL CLUB",
+      "MESSINA 1900 SSD ARL",
+      "SS LEONZIO 1909 SSD A R.L",
+      "NEBROS",
+      "JONICA F.C.",
+      "NISCEMI FOOTBALL CLUB",
+      "ATHLETIC GIOIOSA",
+      "SPORT CLUB PALAZZOLO",
+      "FOOTBALL CLUB VITTORIA"
+    ]
+  }
+}

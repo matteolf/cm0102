@@ -1,0 +1,56 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Eccellenza Campania",
+  "database_name": "Italian Eccellenza Campania",
+  "short_name": "Eccellenza Campania",
+  "tier": 5,
+  "clubs_per_group": 18,
+  "source": "https://campania.lnd.it/calendari-2026-2027/",
+  "groups": {
+    "A": [
+      "CASTEL VOLTURNO CALCIO 22",
+      "PORTICI 1906 A.R.L.",
+      "F.C. POMPEI",
+      "VIRTUS STABIA 1999 S.R.L",
+      "MARIANELLA",
+      "BOYS CAIVANESE",
+      "POMIGLIANO1920",
+      "POLISPORTIVA GRICIGNANO74",
+      "QUARTO 2012 SSD A RL",
+      "VIRTUS PUTEOLANA",
+      "REAL BACOLI SIBILLA",
+      "FOOTBALL CLUB ALBANOVA 64",
+      "REAL CASORIA CALCIO",
+      "IL PUNTO DI SVOLTA",
+      "REAL GRAZZANISE",
+      "SANTA MARIA LA CARITA'",
+      "S.S.CLUB ERCOLANESE 1924",
+      "RANGERS QUALIANO 1998"
+    ],
+    "B": [
+      "BATTIPAGLIESE CALCIO",
+      "AGEROLA SRL",
+      "CITTA DI CAMPAGNA 1919",
+      "U.S. ANGRI 27",
+      "CITTA DI PONT.FAIANOTEME",
+      "ALTA HIRPINIA S",
+      "F.C. POGGIO DE MARINIS",
+      "HERACLEA CALCIO",
+      "G.S. TELESE TERME",
+      "SAN VITO POSITANO 1956",
+      "LMM MONTEMILETTO",
+      "APICE CALCIO 1964",
+      "ROSSOBLU CASTEL S.GIORGIO",
+      "CITTA DI SOLOFRA",
+      "SANSEVERINESE",
+      "SALERNUM BARONISSI",
+      "SPORTING PONTE 2019",
+      "COSTA D AMALFI"
+    ]
+  },
+  "group_sources": {
+    "A": "https://campania.lnd.it/wp-content/uploads/2026/08/Eccellenza_Girone_A.pdf",
+    "B": "https://campania.lnd.it/wp-content/uploads/2026/08/Eccellenza_Girone_B.pdf"
+  }
+}
