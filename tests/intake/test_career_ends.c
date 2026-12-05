@@ -18,5 +18,10 @@ int main(void){
  /* Last documented playing year also bounds new admission, not saved retirement. */
  r[431]|=0x80;assert(!gold_legend_retired_before(r,1912)&&gold_legend_retired_before(r,1913));
  r[430]=0;r[431]=0;assert(!gold_legend_retired_before(r,2000));
+ memset(r,0,sizeof r);strcpy((char*)r+32,"Wael");strcpy((char*)r+84,"Reyad");strcpy((char*)r+300,"Egypt");
+ r[188]=1982&255;r[189]=1982>>8;r[190]=213;
+ assert(!gold_legend_retired_before(r,2011)&&gold_legend_retired_before(r,2022));
+ assert(gold_career_end("Wael","Riad","",1982,213,"Egypt")==2011);
+ assert(!gold_career_end("Wael","Reyad","",1982,214,"Egypt"));
  puts("PASS closed biography careers, exact DOB/nation identity, Prati retirement and stale source admission");
 }

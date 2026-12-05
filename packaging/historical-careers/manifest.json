@@ -2,7 +2,7 @@
   "schema": 1,
   "date_rules": 4,
   "people": 391367,
-  "interval_rows": 1191100,
+  "interval_rows": 1191106,
   "ambiguous_seasons_held": 226625,
   "sources": [
     {
@@ -218,7 +218,7 @@
   ],
   "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
   "save_policy": "New careers only; existing saves keep game transfers.",
-  "sha256": "5459cf56cd2f7e1051f50ae78440348bd4ee0ef854db0ebef16e0b60263de096",
+  "sha256": "8293d3f91e1218d2ca0f6b5fde9b5381a38132fa22a23be1741e863c4b62bd8d",
   "biography_inputs": [
     {
       "file": "packaging/early-football/biographies.json",
@@ -230,7 +230,7 @@
     },
     {
       "file": "packaging/historical-careers/biographies.json",
-      "sha256": "379e18d2e1af4ddf99e6205b9b3b9f235785e34086e06d2e0bcd2194680a84f6"
+      "sha256": "7265aa845882dac1a5115461eae3a8175be398adf68f033f74886a1fa2dc7598"
     }
   ],
   "baseline_sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769",
@@ -265,5 +265,9 @@
   "early_italy_uruguay": {
     "supplemental_intervals": 467,
     "source": "packaging/early-football-1900-1910/HistoricalCareers/careers.tsv.zip"
+  },
+  "wael_reyad_review": {
+    "biography": "packaging/historical-careers/biographies.json",
+    "playing_end_date": "2011-07-01"
   }
 }

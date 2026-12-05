@@ -126,6 +126,7 @@ def build(sources,baseline,reference,biographies,output):
     # Biographies have real year intervals, so do not apply native season-end
     # subtraction to them. They also retain an explicit uncertainty label.
     by_birth=collections.defaultdict(list)
+    playing_end_dates={}
     for key in observations:by_birth[(key[0],key[1])].append(key)
     for path in biographies:
         for p in json.loads(path.read_text()):
@@ -141,10 +142,17 @@ def build(sources,baseline,reference,biographies,output):
                 start=c.get('start');label=c.get('club')
                 if not isinstance(start,int) or not label:continue
                 options=career_club_options(clubs,label)
+                if c.get('club_country'):
+                    documented_country=country(c['club_country'])
+                    options={option for option in options if option[1]==documented_country}
+                    if not options:options={(label,documented_country)}
                 if len(options)!=1:continue # A person's nationality is not proof of a club's country.
                 target=next(iter(options));when,until=biography_interval(c,target[1])
                 intervals.append((when,until,target))
             for identity in identities:
+                if p.get('playing_end_date'):
+                    retirement=dt.date.fromisoformat(p['playing_end_date'])
+                    playing_end_dates[identity]=int(retirement.strftime('%Y%m%d'))
                 for when,until,target in intervals:
                     # A documented club interval wins throughout its period,
                     # not only at the first year's point. This also repairs
@@ -157,13 +165,15 @@ def build(sources,baseline,reference,biographies,output):
         f.write('# GOLDCAREERS1\tnative season starts; sourced biographies override edited careers\n')
         for key,history in sorted(observations.items()):
             full,common,born,nation=labels[key];points=[]
+            cutoff=playing_end_dates.get(key,99991231)
             for when,choices in sorted(history.items()):
+                if when>=cutoff:break
                 best=choices.most_common()
                 if len(best)>1 and best[0][1]==best[1][1]:ambiguous+=1;continue
                 target=best[0][0]
                 if not points or points[-1][1]!=target:points.append((when,target))
             for i,(when,(cname,cn)) in enumerate(points):
-                end=points[i+1][0] if i+1<len(points) else 99991231
+                end=points[i+1][0] if i+1<len(points) else cutoff
                 for name in sorted({full,common}- {''}):
                     values=[cp(name),str(born.year),str((born-dt.date(born.year,1,1)).days),cp(nation),str(when),str(end),cp(cname),cp(cn)]
                     if any('\t' in s or '\n' in s for s in values):continue

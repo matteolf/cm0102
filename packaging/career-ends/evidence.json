@@ -11130,6 +11130,16 @@
     "input": "packaging/historical-careers/biographies.json"
   },
   {
+    "name": "Wael Reyad",
+    "birth_date": "1982-08-02",
+    "nation": "Egypt",
+    "playing_end_year": 2011,
+    "sources": [
+      "https://www.filgoal.com/players/1206"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
     "name": "Achille Armando Brioschi",
     "birth_date": "1892-09-08",
     "nation": "Italy",

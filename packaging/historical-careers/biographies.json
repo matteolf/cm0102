@@ -1506,5 +1506,94 @@
       "https://www.acmilan.com/en/teams/men-primavera/players/francesco-camarda",
       "https://www.figc.it/it/giovani/news/camarda-il-milan-sulla-pelle-e-la-fiorentina-nel-destino-dal-gol-scudetto-in-under-15-allesordio-da-record-in-x3p2xoxg"
     ]
+  },
+  {
+    "name": "Wael Reyad",
+    "aliases": [
+      "Wael Riad",
+      "Wael Riyad",
+      "Wael Reayd"
+    ],
+    "birth_date": "1982-08-02",
+    "nation": "Egypt",
+    "playing_end_date": "2011-07-01",
+    "biography_source": "https://www.filgoal.com/players/1206",
+    "sources": [
+      "https://www.vetogate.com/4397046",
+      "https://www.filgoal.com/articles/173356",
+      "https://www.filgoal.com/articles/169412",
+      "https://www.filgoal.com/articles/169039",
+      "https://www.filgoal.com/articles/156404",
+      "https://www.filgoal.com/articles/147321",
+      "https://www.transfermarkt.com/wael-reyad/profil/spieler/39638",
+      "https://www.masrawy.com/sports/sports_news/details/2024/12/8/2687588/",
+      "https://www.almasryalyoum.com/news/details/110775"
+    ],
+    "date_precision": "Month or season boundaries where exact registration dates are unavailable. The September 2011 El Dakhleya move did not go through.",
+    "career": [
+      {
+        "start": 1998,
+        "end": 2007,
+        "start_date": "1998-07-01",
+        "end_date": "2007-01-01",
+        "club": "Al-Ahly Sporting Club",
+        "club_country": "Egypt",
+        "source_years": "Youth entry in 1998/99, senior appearances from 2000/01"
+      },
+      {
+        "start": 2007,
+        "end": 2007,
+        "start_date": "2007-01-01",
+        "end_date": "2007-07-01",
+        "club": "Grazer AK",
+        "club_country": "Austria",
+        "source_years": "January 2007 loan, returned in summer 2007"
+      },
+      {
+        "start": 2007,
+        "end": 2007,
+        "start_date": "2007-07-01",
+        "end_date": "2007-08-01",
+        "club": "Al-Ahly Sporting Club",
+        "club_country": "Egypt",
+        "source_years": "July 2007 return before the Haras loan"
+      },
+      {
+        "start": 2007,
+        "end": 2008,
+        "start_date": "2007-08-01",
+        "end_date": "2008-07-01",
+        "club": "Harras El Hodoud",
+        "club_country": "Egypt",
+        "source_years": "2007/08 loan"
+      },
+      {
+        "start": 2008,
+        "end": 2008,
+        "start_date": "2008-07-01",
+        "end_date": "2008-08-01",
+        "club": "Al-Ahly Sporting Club",
+        "club_country": "Egypt",
+        "source_years": "July 2008 return from loan"
+      },
+      {
+        "start": 2008,
+        "end": 2009,
+        "start_date": "2008-08-01",
+        "end_date": "2009-07-01",
+        "club": "Telecom Egypt",
+        "club_country": "Egypt",
+        "source_years": "2008/09"
+      },
+      {
+        "start": 2009,
+        "end": 2011,
+        "start_date": "2009-07-01",
+        "end_date": "2011-07-01",
+        "club": "El Gouna FC",
+        "club_country": "Egypt",
+        "source_years": "2009/10 through 2010/11"
+      }
+    ]
   }
 ]
