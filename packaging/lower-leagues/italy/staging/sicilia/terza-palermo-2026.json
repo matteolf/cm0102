@@ -1,0 +1,61 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Palermo",
+  "database_name": "Italian Terza Categoria Palermo",
+  "short_name": "Terza Categoria Palermo",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. CLUB FINALE",
+      "GERACI FOOTBALL CLUB ASD",
+      "SAN MAURO CASTELVERDE POL",
+      "A.S.D. SCIARA",
+      "A.S.D. SPORTING CEFALU",
+      "A.S.D. SPORTING FICARAZZI",
+      "A.S.D. VALLEDOLMO",
+      "ASD VILLAFRATI CALCIO 20",
+      "A.S.D. VIRTUS CALCIO",
+      "A.S.D. VIS BOMPIETRO"
+    ],
+    "B": [
+      "S.S.D. ACADEMY PALERMO CALCIO",
+      "ALTOFONTE FOOTBAL CLUB A.",
+      "ASD ATLETICO HIPPANA PRIZZI",
+      "BORGO VECCHIO MOLO SA ASD",
+      "A.S.D. CITTA DI MONREALE",
+      "A.S.D. LERCARA",
+      "A.S.D. NOU CAMP CAPACI CALCIO A5",
+      "A.S.D. PALAZZO ADRIANO",
+      "SSDARL POLISPORTIVA GONZAGA",
+      "ASD TOMMASO NATALE"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 10,
+    "B": 10
+  },
+  "federation_ids": {
+    "A.S.D. CLUB FINALE": 954158,
+    "GERACI FOOTBALL CLUB ASD": 963712,
+    "SAN MAURO CASTELVERDE POL": 962369,
+    "A.S.D. SCIARA": 966035,
+    "A.S.D. SPORTING CEFALU": 941135,
+    "A.S.D. SPORTING FICARAZZI": 965686,
+    "A.S.D. VALLEDOLMO": 935145,
+    "ASD VILLAFRATI CALCIO 20": 965707,
+    "A.S.D. VIRTUS CALCIO": 954166,
+    "A.S.D. VIS BOMPIETRO": 949977,
+    "S.S.D. ACADEMY PALERMO CALCIO": 945597,
+    "ALTOFONTE FOOTBAL CLUB A.": 962587,
+    "ASD ATLETICO HIPPANA PRIZZI": 965442,
+    "BORGO VECCHIO MOLO SA ASD": 963097,
+    "A.S.D. CITTA DI MONREALE": 915986,
+    "A.S.D. LERCARA": 945402,
+    "A.S.D. NOU CAMP CAPACI CALCIO A5": 955420,
+    "A.S.D. PALAZZO ADRIANO": 964597,
+    "SSDARL POLISPORTIVA GONZAGA": 910616,
+    "ASD TOMMASO NATALE": 965688
+  }
+}

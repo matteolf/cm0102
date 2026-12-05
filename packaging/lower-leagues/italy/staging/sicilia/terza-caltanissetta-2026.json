@@ -1,0 +1,40 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Caltanissetta",
+  "database_name": "Italian Terza Categoria Caltanissetta",
+  "short_name": "Terza Categoria Caltanissetta",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. ATLETICO MUSSOMELI",
+      "A.S.D. VALLELUNGA",
+      "A.S.D. ACQUAVIVA",
+      "ALTARIVA RIESI ASD",
+      "ASD ATLETICO SAN CATALDO",
+      "A.S.D. BOMPENSIERE FAMILY",
+      "A.S.D. BUTERESE",
+      "CATERINESE 2023 A.S.D.",
+      "A.S.D. DON BOSCO MUSSOMELI",
+      "MONTEDORO ASD",
+      "ASD POLISPORTIVA LA RIESINA"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 11
+  },
+  "federation_ids": {
+    "A.S.D. ATLETICO MUSSOMELI": 965635,
+    "A.S.D. VALLELUNGA": 966036,
+    "A.S.D. ACQUAVIVA": 740777,
+    "ALTARIVA RIESI ASD": 965243,
+    "ASD ATLETICO SAN CATALDO": 965706,
+    "A.S.D. BOMPENSIERE FAMILY": 946265,
+    "A.S.D. BUTERESE": 948422,
+    "CATERINESE 2023 A.S.D.": 962640,
+    "A.S.D. DON BOSCO MUSSOMELI": 939158,
+    "MONTEDORO ASD": 963476,
+    "ASD POLISPORTIVA LA RIESINA": 964884
+  }
+}

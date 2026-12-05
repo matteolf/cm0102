@@ -1,0 +1,36 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Barcellona Pozzo di Gotto",
+  "database_name": "Italian Terza Categoria Barcellona Pozzo di Gotto",
+  "short_name": "Terza Categoria Barcellona Pozzo di Gotto",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. CIAPPAZZI CALCIO",
+      "A.S.D. PETTINEO CALCIO",
+      "ASD ATLETICO S AGATA CALC",
+      "ASD CITT DI GIOIOSA MARE",
+      "A.S.D. CARONIA CALCIO",
+      "FUTSAL MERI ASD",
+      "NEBRODI CST ASD",
+      "REAL ACADEMY ACQUEDOLCI",
+      "A.S.D. S.C. STEFANESE"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 9
+  },
+  "federation_ids": {
+    "A.S.D. CIAPPAZZI CALCIO": 965633,
+    "A.S.D. PETTINEO CALCIO": 965773,
+    "ASD ATLETICO S AGATA CALC": 965858,
+    "ASD CITT DI GIOIOSA MARE": 965223,
+    "A.S.D. CARONIA CALCIO": 953452,
+    "FUTSAL MERI ASD": 963343,
+    "NEBRODI CST ASD": 962557,
+    "REAL ACADEMY ACQUEDOLCI": 962639,
+    "A.S.D. S.C. STEFANESE": 964502
+  }
+}

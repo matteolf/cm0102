@@ -1,0 +1,65 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Messina",
+  "database_name": "Italian Terza Categoria Messina",
+  "short_name": "Terza Categoria Messina",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. ARCI GRAZIA",
+      "A.S.D. LA NUOVA SPADAFORESE",
+      "POL. MALFA",
+      "A.S.D. ROCCAVALDINA CALCIO",
+      "ASD SAN PAOLO",
+      "ASD SPORTING CLUB VILLAFRANCA",
+      "ASD SPORTING MILAZZO",
+      "STROMBOLI ASD",
+      "A.S.D. TORREGROTTA 1973",
+      "ZANCLE FOOTBALL CLUB ASD"
+    ],
+    "B": [
+      "ANTILLO A.S.D.",
+      "ASD FC BARRACCA",
+      "A.S.D. ASTRO PAPPOTTELLO",
+      "ASD CITTA DI FRANCAVILLA",
+      "A.C.D. JUVENILIA 1958",
+      "OLIMPIA MESSINA ASD",
+      "PASSION SPORT ASD",
+      "POL. POMPEI",
+      "A.S.D. RAFAEL FURCI SICULO",
+      "SPORTING SAVOCA A.S.D.",
+      "ASD SS KAGGI 1972",
+      "SSD UNIME ARL"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 10,
+    "B": 12
+  },
+  "federation_ids": {
+    "A.S.D. ARCI GRAZIA": 740131,
+    "A.S.D. LA NUOVA SPADAFORESE": 965866,
+    "POL. MALFA": 79085,
+    "A.S.D. ROCCAVALDINA CALCIO": 954212,
+    "ASD SAN PAOLO": 964645,
+    "ASD SPORTING CLUB VILLAFRANCA": 965705,
+    "ASD SPORTING MILAZZO": 965740,
+    "STROMBOLI ASD": 964929,
+    "A.S.D. TORREGROTTA 1973": 951890,
+    "ZANCLE FOOTBALL CLUB ASD": 965741,
+    "ANTILLO A.S.D.": 963539,
+    "ASD FC BARRACCA": 965929,
+    "A.S.D. ASTRO PAPPOTTELLO": 964392,
+    "ASD CITTA DI FRANCAVILLA": 964854,
+    "A.C.D. JUVENILIA 1958": 941417,
+    "OLIMPIA MESSINA ASD": 965835,
+    "PASSION SPORT ASD": 963376,
+    "POL. POMPEI": 59215,
+    "A.S.D. RAFAEL FURCI SICULO": 922815,
+    "SPORTING SAVOCA A.S.D.": 963535,
+    "ASD SS KAGGI 1972": 965623,
+    "SSD UNIME ARL": 953563
+  }
+}

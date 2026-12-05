@@ -1,0 +1,65 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Catania",
+  "database_name": "Italian Terza Categoria Catania",
+  "short_name": "Terza Categoria Catania",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "A.S.D. CASA DEL FANCIULLO",
+      "A.S.D. CITTA DI PATERNO",
+      "ASD PISTACCHIO BRONTE",
+      "ASD SPORTING CALCIO BELPA",
+      "ATLETICO MILITELLO A.S.D.",
+      "ASD CENTRO ATT MOT INTEG CAMI",
+      "CITTA DI BELPASSO 2026 A",
+      "ASD CITTA DI RAMACCA 1962",
+      "A.S.D. FENICE BELPASSESE",
+      "A.S.D. IUDICA CALCIO",
+      "A.S.D. MINEO"
+    ],
+    "B": [
+      "A.S.D. ATLETICO SICILIA",
+      "A.S.D. NEXUS LAB",
+      "ASD CITTA DI SAN GREGORIO",
+      "ASD CITTA DI ZAFFERANA",
+      "ASD ETNA NORD PIEDIMONTE",
+      "F.C. LIBRINO A.S.D.",
+      "FC ACI CATENA CALCIO",
+      "APCS NESIMA 2000 DILETTANT.",
+      "A.S.D. PLAY SOCCER SCHOOL",
+      "SALAMANCA FOOTBALL CLUB A",
+      "A.S.D. SPORTING FIUMEFREDDO"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 11,
+    "B": 11
+  },
+  "federation_ids": {
+    "A.S.D. CASA DEL FANCIULLO": 965928,
+    "A.S.D. CITTA DI PATERNO": 966026,
+    "ASD PISTACCHIO BRONTE": 966016,
+    "ASD SPORTING CALCIO BELPA": 966056,
+    "ATLETICO MILITELLO A.S.D.": 963616,
+    "ASD CENTRO ATT MOT INTEG CAMI": 964422,
+    "CITTA DI BELPASSO 2026 A": 966050,
+    "ASD CITTA DI RAMACCA 1962": 965966,
+    "A.S.D. FENICE BELPASSESE": 938958,
+    "A.S.D. IUDICA CALCIO": 964080,
+    "A.S.D. MINEO": 964754,
+    "A.S.D. ATLETICO SICILIA": 965841,
+    "A.S.D. NEXUS LAB": 965673,
+    "ASD CITTA DI SAN GREGORIO": 965990,
+    "ASD CITTA DI ZAFFERANA": 965515,
+    "ASD ETNA NORD PIEDIMONTE": 966064,
+    "F.C. LIBRINO A.S.D.": 966017,
+    "FC ACI CATENA CALCIO": 965466,
+    "APCS NESIMA 2000 DILETTANT.": 911468,
+    "A.S.D. PLAY SOCCER SCHOOL": 950699,
+    "SALAMANCA FOOTBALL CLUB A": 964874,
+    "A.S.D. SPORTING FIUMEFREDDO": 947782
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Terza Categoria Agrigento",
+  "database_name": "Italian Terza Categoria Agrigento",
+  "short_name": "Terza Categoria Agrigento",
+  "tier": 9,
+  "source": "https://sicilia.lnd.it/sites/default/files/comunicati/2026-12/cu247%20LND%20dell%201%20dicembre%202026%20-%20Organici%20Campionati%20Provinciali%20st.sp_.2026-27.pdf",
+  "groups": {
+    "A": [
+      "AS RACALMUTO HAMILTON ASD",
+      "ATLETICO GATTOPARDO F.C.",
+      "A.S.D. BURGIO",
+      "ASD CANICATTI CALCIO 2025",
+      "CATTOLICA ERACLEA A.S.D.",
+      "CHIARAMONTE FAVARA ASD",
+      "F.C. CAMASTRA A.S.D.",
+      "LINOSA A.S.D.",
+      "A.S.D. MUXAR RAFFADALI",
+      "SPORTING AKRAGAS A.S.D.",
+      "TRE TORRI CAMPOBELLO ASD"
+    ]
+  },
+  "clubs_per_group": {
+    "A": 11
+  },
+  "federation_ids": {
+    "AS RACALMUTO HAMILTON ASD": 965901,
+    "ATLETICO GATTOPARDO F.C.": 963620,
+    "A.S.D. BURGIO": 950311,
+    "ASD CANICATTI CALCIO 2025": 964788,
+    "CATTOLICA ERACLEA A.S.D.": 965960,
+    "CHIARAMONTE FAVARA ASD": 966027,
+    "F.C. CAMASTRA A.S.D.": 964722,
+    "LINOSA A.S.D.": 965874,
+    "A.S.D. MUXAR RAFFADALI": 941564,
+    "SPORTING AKRAGAS A.S.D.": 963387,
+    "TRE TORRI CAMPOBELLO ASD": 963587
+  }
+}
