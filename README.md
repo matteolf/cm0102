@@ -6,4 +6,4 @@
 
 The package installs the complete game offline. For a new career, confirm the starting date in **Start New Game**, then select your leagues. Choose **Italy** to include the Tuscan pyramid. Gold Edition Options follows the language selected in Game Settings.
 
-[Release notes](https://github.com/matteolf/cm0102/releases/tag/v3.1.1) · [Source commit](https://github.com/matteolf/cm0102/commit/e4506ff1aaa6ec6160b2192c374650f6edc5a68d)
+[Release notes](https://github.com/matteolf/cm0102/releases/tag/v3.1.1) · [Source commit](https://github.com/matteolf/cm0102/commit/ecc873704b0ae2bca538ad4ed0df35f38508e36c)
