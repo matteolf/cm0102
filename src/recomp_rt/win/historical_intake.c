@@ -126,7 +126,13 @@ static int club_index(const char *name,const char *nation,uint32_t club)
 }
 static uint32_t club_lookup(const char *name,const char *nation)
 {
- char key[416];club_pair_key(key,name,nation);uint32_t c=map_get(&clubs,key);if(c)return c;
+ char key[416],parent[52];
+ club_pair_key(key,name,nation);uint32_t c=map_get(&clubs,key);if(c)return c;
+ if(!strcasecmp(nation,"Argentina")&&gold_club_subsidiary_parent(name,nation,parent)){
+  club_pair_key(key,parent,nation);uint32_t owner=map_get(&clubs,key);
+  if(!owner){club_key(key,parent,nation);owner=map_get(&clubs,key);}
+  if(owner&&owner!=UINT32_MAX)return owner;
+ }
  club_key(key,name,nation);return map_get(&clubs,key);
 }
 /* Match spelling/split variants through full/common names, but only with the

@@ -34,12 +34,14 @@ int season_records_prepare_subteams(const char *dir,char *report,size_t room)
  for(int i=0;i<nat;i++)if(gets32(row(&db,T_NAT_CLUB,i))!=n+i)goto done;
  for(int i=0;i<n;i++){
   uint8_t *c=row(&db,T_CLUB,i);char name[52],base[52],key[52];field(c+4,51,name);
-  if(!gold_club_alias_base(name,base) || gold_club_required_subteam(name))continue;
+  int nation_id=gets32(c+83);char nation[52]="";
+  if(nation_id>=0&&nation_id<count(&db,T_NATION))field(row(&db,T_NATION,nation_id)+4,51,nation);
+  if(!gold_club_subsidiary_parent(name,nation,base) || gold_club_required_subteam(name))continue;
   gold_club_parent_key(base,key);
   int found=-1,matches=0;
   for(int j=0;j<n;j++){
    uint8_t *p=row(&db,T_CLUB,j);char full[52],shortname[27],candidate[52],unused[52];
-   if(i==j||gets32(p+83)!=gets32(c+83))continue;field(p+4,51,full);if(gold_club_alias_base(full,unused))continue;
+   if(i==j||gets32(p+83)!=gets32(c+83))continue;field(p+4,51,full);if(gold_club_subsidiary_parent(full,nation,unused))continue;
    field(p+56,26,shortname);
    if(!strcasecmp(full,base)||!strcasecmp(shortname,base)){found=j;matches=1;break;}
    gold_club_parent_key(full,candidate);int match=!strcmp(candidate,key);gold_club_parent_key(shortname,candidate);match|=*shortname&&!strcmp(candidate,key);
