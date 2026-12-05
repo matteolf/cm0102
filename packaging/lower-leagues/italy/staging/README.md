@@ -11,7 +11,7 @@ cataloghi registrati nella cartella Italia.
 | Campania | 2 Eccellenza, 4 Promozione | Prima, Seconda e Terza, corrispondenze con Gold e scambi fra livelli |
 | Sicilia | 2 gironi di Eccellenza | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
 | Toscana | I gironi già registrati nella piramide | Integrazione con la nuova fase nazionale di Eccellenza |
-| Abruzzo | 1 girone di Eccellenza dal C.U. regionale n. 5 | Livelli inferiori, corrispondenze con Gold e scambi fra livelli |
+| Abruzzo | 1 Eccellenza, 2 Promozione, 4 Prima, 4 Seconda dai C.U. regionali n. 5 e n. 7 | Terza, rettifiche successive ai comunicati, corrispondenze con Gold e scambi fra livelli |
 | Calabria | 1 Eccellenza, 2 Promozione, 4 Prima, 5 Seconda, 7 Terza | Riscontro LND da Eccellenza a Seconda, corrispondenze con Gold e scambi fra livelli |
 | Altri comitati e province autonome | 15 gironi di Eccellenza da fonti secondarie | Riscontro con i comunicati LND, livelli inferiori e scambi fra livelli |
 

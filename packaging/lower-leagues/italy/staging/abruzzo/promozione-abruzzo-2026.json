@@ -1,0 +1,48 @@
+{
+  "season": 2026,
+  "country": "Italy",
+  "competition": "Promozione Abruzzo",
+  "database_name": "Italian Promozione Abruzzo",
+  "short_name": "Promozione Abruzzo",
+  "tier": 6,
+  "clubs_per_group": 16,
+  "source": "https://abruzzo.lnd.it/wp-content/uploads/simple-file-list/LNDabruzzo2627CU7.pdf#page=6",
+  "groups": {
+    "A": [
+      "ANGIZIA LUCO 1925",
+      "FAVALE 1980",
+      "FOOTBALL CLUB NERETO 1914",
+      "MONTEREALE CALCIO 1970",
+      "MUTIGNANO",
+      "NEW CLUB VILLA MATTONI",
+      "ORTIGIA",
+      "PIZZOLI",
+      "REAL CASTELNUOVO",
+      "ROSCIANO RIVER ARABONA",
+      "S. GREGORIO PAGANICA",
+      "S. OMERO PALMENSE",
+      "SAN BENEDETTO VENERE",
+      "UNIVERSAL ROSETO 1920",
+      "VARANO CALCIO",
+      "1966 CASOLI -FONTANELLE"
+    ],
+    "B": [
+      "ANGOLANA 1923",
+      "CANOSA SANNITA CALCIO",
+      "CASOLANA",
+      "ELICESE",
+      "LAURETUM 1952",
+      "MAIELLA",
+      "NUOVO CHIETI CALCIO",
+      "ORTONA CALCIO",
+      "PENNE 1920 S.R.L.",
+      "PIANELLA 2012",
+      "REAL CASALBORDINO",
+      "S. VITO 83 LND",
+      "SAMBUCETO CALCIO",
+      "SILVI CASTRUM CALCIO",
+      "TURRIS CALCIO VAL PESCARA",
+      "VIRTUS CASTELFRENTANO"
+    ]
+  }
+}
