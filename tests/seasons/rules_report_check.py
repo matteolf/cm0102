@@ -730,6 +730,8 @@ def league_steps(nations, extra):
     """The new game steps of tests/smoke/smoke_run.py with other leagues selected."""
     import smoke_run
     steps = smoke_run.without_intro_click([s for s in smoke_run.STEPS if "dump" not in s and "quit" not in s])
+    # Gold also has a shorter holiday until the next match. Select the open-ended one for a season jump.
+    steps = [s.replace("150 427 | 199 474", "150 407 | 199 454") for s in steps]
     if nations == ["England"] and not [e for e in extra if e in EXTRA]:
         return steps
     points = []                                                     # a step's time counts from the last wait

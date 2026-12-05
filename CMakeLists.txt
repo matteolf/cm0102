@@ -953,6 +953,7 @@ if(EXISTS "${CM0102_EXE}")
         COMMAND "${RECOMP_PYTHON}" -I "${CMAKE_SOURCE_DIR}/tools/seasons/make_names.py"
             --out "${CMAKE_BINARY_DIR}/seasons/names.tsv"
         DEPENDS "${CMAKE_SOURCE_DIR}/tools/seasons/make_names.py" "${CMAKE_SOURCE_DIR}/tools/seasons/make_rules.py"
+            "${CMAKE_SOURCE_DIR}/docs/research/historical-competition-names.tsv"
             ${RULES_PARTS}
         COMMENT "Making the names table"
         VERBATIM)

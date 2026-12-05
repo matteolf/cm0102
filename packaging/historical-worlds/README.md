@@ -30,6 +30,10 @@ alle divisioni e regole già salvate. Non vengono ricostruiti campionati o
 confini territoriali di ogni epoca. Le tabelle delle competizioni 11/12/16
 restano identiche alla base 3.9.68. Club e persone storiche sono mappati su
 questa struttura, senza equiparare ID numerici appartenenti a fonti diverse.
+Il gioco applica ai record le denominazioni documentate per l'epoca. Le fonti
+e gli intervalli verificati sono in
+[`historical-competition-names.tsv`](../../docs/research/historical-competition-names.tsv).
+Dove manca una voce applicabile, il nome visualizzato deriva dai dati caricati.
 Per le coppe Intercontinentale, Interamericana e Supercoppa europea prima
 degli albi d’oro continentali, due club reali sono selezionati dai continenti
 previsti;

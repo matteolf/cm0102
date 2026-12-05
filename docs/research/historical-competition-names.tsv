@@ -1,0 +1,60 @@
+first	last	file	league	name	source
+1985	2000	asia_club_champ	0	Asian Club Championship	https://www.the-afc.com/en/club/afc_champions_league/news/afc_champions_league_the_drama_the_glory.html https://assets.the-afc.com/migration/a/c/acl-2015-programme-25800#page=28
+1977	2000	aus_nsl	1	National Soccer League	https://footballaustralia.com.au/history/nsl
+1961	2000	con_champ	0	CONCACAF Champions Cup	https://www.concacaf.com/competitions/champions-cup/news/the-evolution-of-concacaf-club-competitions
+1959	1963	conmebol_liber	0	Copa de Campeones de América	https://cdn.conmebol.com/wp-content/uploads/documents/manual-de-broadcasting-2019-esp_1.pdf#page=11
+1964	2000	conmebol_liber	0	Copa Libertadores	https://cdn.conmebol.com/wp-content/uploads/documents/manual-de-broadcasting-2019-esp_1.pdf#page=11
+1994-04-17		date:Chinese First Division A	1	Chinese Jia-A League	https://www.rsssf.org/tablesc/china94.html https://www.sport.gov.cn/n20001280/n20745751/n20767274/c21273507/content.html
+2004-05-15		date:Chinese First Division A	1	Chinese Super League	https://www.rsssf.org/tablesc/china04.html https://www.sport.gov.cn/n20001280/n20745751/n20767274/c21273507/content.html
+2012-07-20		date:Mexican First Division	1	Liga MX	https://www.rsssf.org/tablesm/mex2013.html https://www.informador.mx/Deportes/Nace-la-Liga-MX-20120605-0226.html
+1996-04-20		date:Singaporean League	1	S.League	https://www.rsssf.org/tabless/sing96.html https://fas.org.sg/wp-content/uploads/2019/08/FAS-Annual-Report-2017.pdf#page=3
+2018-03-31		date:Singaporean League	1	Singapore Premier League	https://fas.org.sg/wp-content/uploads/2019/08/FAS-Annual-Report-2017.pdf#page=27
+1900	1991	eng_first	1	Football League Second Division	https://www.efl.com/about-the-efl/history/innovation/
+1992	2000	eng_first	1	Football League First Division	https://www.efl.com/about-the-efl/history/innovation/ https://www.premierleague.com/en/news/59001
+1900	1991	eng_prm	1	Football League First Division	https://www.efl.com/about-the-efl/history/innovation/ https://www.premierleague.com/en/news/59001
+1992	2000	eng_prm	1	FA Premier League	https://www.premierleague.com/en/news/59001
+1958	1991	eng_second	1	Football League Third Division	https://bradfordfc.org.uk/assets/applets/clubs-and-grounds-list.pdf#page=66
+1992	2000	eng_second	1	Football League Second Division	https://www.efl.com/about-the-efl/history/innovation/ https://www.rsssf.org/tablese/eng93.html
+1958	1991	eng_third	1	Football League Fourth Division	https://bradfordfc.org.uk/assets/applets/clubs-and-grounds-list.pdf#page=66
+1992	2000	eng_third	1	Football League Third Division	https://www.efl.com/about-the-efl/history/innovation/ https://www.rsssf.org/tablese/eng93.html
+1973	2000	eur_super_cup	0	UEFA Super Cup	https://www.uefa.com/uefasupercup/history/
+1955	1991	european_cup	0	European Champion Clubs’ Cup	https://www.uefa.com/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/
+1992	2000	european_cup	0	UEFA Champions League	https://www.uefa.com/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/
+1945	2000	fra_first	1	Division 1	https://ligue1.com/en/articles/l1_article_4089-strasbourg-vs-metz-the-derby-de-l-est-explained
+1945	2000	fra_second	1	Division 2	https://ligue1.com/en/articles/l1_article_4089-strasbourg-vs-metz-the-derby-de-l-est-explained
+1963	2000	ger_first	1	Bundesliga	https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga
+1981	2000	ger_second	1	2. Bundesliga	https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga https://www.rsssf.org/tablesd/duit82.html
+1956	2000	hol_first	1	Eerste Divisie	https://www.knvb.nl/competities/keuken-kampioen-divisie
+1956	2000	hol_prm	1	Eredivisie	https://www.knvb.nl/nieuws/betaald-voetbal/eredivisie/20052/eredivisie-viert-zijn-zestigste-verjaardag
+1929	2000	ita_ser_a	1	Serie A	https://www.legaseriea.it/serie-a/news/ascolta-destinazione-scudetto-by-panini-su-radio-tv-serie-a
+1929	2000	ita_ser_b	1	Serie B	https://www.legab.it/news/i-piu-giovani-che-hanno-debuttato-nella-storia-della-serie-b
+1978	2000	ita_ser_c1a	1	Serie C1 girone A	https://www.figc.it/it/giovani/competizioni/under-17-serie-c https://www.rsssf.org/tablesi/ital79.html
+1978	2000	ita_ser_c1b	1	Serie C1 girone B	https://www.figc.it/it/giovani/competizioni/under-17-serie-c https://www.rsssf.org/tablesi/ital79.html
+1978	2000	ita_ser_c2a	1	Serie C2 girone A	https://www.figc.it/it/giovani/competizioni/under-17-serie-c https://www.rsssf.org/tablesi/ital79.html
+1978	2000	ita_ser_c2b	1	Serie C2 girone B	https://www.figc.it/it/giovani/competizioni/under-17-serie-c https://www.rsssf.org/tablesi/ital79.html
+1978	2000	ita_ser_c2c	1	Serie C2 girone C	https://www.figc.it/it/giovani/competizioni/under-17-serie-c https://www.rsssf.org/tablesi/ital79.html
+1992	1997	jap_j1	1	J.League	https://www.jleague.jp/corporate/about_j/history_j/
+1998	2000	jap_j1	1	J.League Division 1	https://www.jleague.jp/corporate/about_j/history_j/
+1998	2000	jap_j2	1	J.League Division 2	https://www.jleague.jp/corporate/about_j/history_j/
+1964	1996	record:African Champions League	0	African Cup of Champions Clubs	https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/
+1997	2027	record:African Champions League	0	CAF Champions League	https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/
+2002	2017	record:Austrian First Division	1	Erste Liga	https://www.bundesliga.at/de/news/artikel/kommende-liga-spielzeit-als-bergangssaison-vor-reform https://www.rsssf.org/tableso/oost03.html
+2018	2027	record:Austrian First Division	1	2. Liga	https://www.bundesliga.at/de/news/artikel/kommende-liga-spielzeit-als-bergangssaison-vor-reform
+1974	2027	record:Austrian Premier Division	1	Bundesliga	https://www.bundesliga.at/de/geschichte/klub-historie/titel-uebersicht
+1960	1998	record:European Cup Winners Cup	0	European Cup Winners’ Cup	https://editorial.uefa.com/resources/01e8-0f8426dc5045-444514c19232-1000/uefa_direct_100_08.2010_.pdf#page=15 https://www.uefa.com/uefasupercup/history/
+1944	2002	record:Swiss National Division A	1	Nationalliga A	https://sfl.ch/de/geschichte-kurz-und-bundig
+2003	2027	record:Swiss National Division A	1	Swiss Super League	https://sfl.ch/de/geschichte-kurz-und-bundig
+1944	2002	record:Swiss National Division B	1	Nationalliga B	https://sfl.ch/de/geschichte-kurz-und-bundig
+2003	2027	record:Swiss National Division B	1	Swiss Challenge League	https://sfl.ch/de/geschichte-kurz-und-bundig
+1965	1974	sco_first	1	Scottish Second Division	https://spfl.co.uk/league/championship/archive
+1975	2000	sco_first	1	Scottish First Division	https://spfl.co.uk/league/championship/archive
+1965	1974	sco_prm	1	Scottish First Division	https://spfl.co.uk/league/premiership/archive
+1975	1997	sco_prm	1	Scottish Premier Division	https://spfl.co.uk/league/premiership/archive
+1998	2000	sco_prm	1	Scottish Premier League	https://downloads.bbc.co.uk/aboutthebbc/insidethebbc/howwework/accountability/consultations/scottish_pro_football_league.pdf#page=2
+1975	2000	sco_second	1	Scottish Second Division	https://spfl.co.uk/league/league-one/archive
+1994	2000	sco_third	1	Scottish Third Division	https://spfl.co.uk/league/league-two/archive
+1928	2000	spa_first	1	Primera División	https://assets.laliga.com/assets/2019/12/17/originals/67259e2bc07e72ac1fa4b6706710ef71.pdf#page=149
+1999	2000	swe_first	1	Superettan	https://www.svenskfotboll.se/nyheter/serier/2019/3/infor-superettan/
+1924	2000	swe_prm	1	Allsvenskan	https://www.svenskfotboll.se/serier-cuper/elitfotboll/historik-herr/
+1971	2000	uefa_cup	0	UEFA Cup	https://www.uefa.com/news-media/news/0211-0f8a33ea7347-2deab64333ba-1000--uefa-history-early-days-and-constant-expansion/
+1995	2000	usa_mls	1	Major League Soccer	https://www.mlssoccer.com/news/about-major-league-soccer-x4174

@@ -6,7 +6,13 @@ Usage:
     python3 -I tools/seasons/make_names.py --check               read the parts, write nothing
     python3 -I tools/seasons/make_names.py --list                print every shown name, for a check by eye
 
-Input: the `name` column of the rules table parts (tools/seasons/make_rules.py reads them).
+Input: the `name` column of the rules table parts and the sourced ranges in
+docs/research/historical-competition-names.tsv.
+
+A `record:` key uses the stable original database name for a seasonal range.
+A `date:` key uses one ISO effective date and no end date. Its last name stays
+in use until another sourced date for that record. In the generated table its
+`season` is the calendar year and `n` is month * 32 + day.
 
 Output: Seasons/names.tsv of the download, Windows-1252 (the text form of the game's data files), with tabs.
 Line 1 is "#bosman-names<TAB>2<TAB><row count>", line 2 the column names, then one row per line:
@@ -25,7 +31,7 @@ The game gives each competition object the names of its file and season when a g
 The rows of a file in a season are those of tests/seasons/rules_report_check.py pick_row: the rows whose
 comp_file is that file alone first, then rows of two files; of those the rows that are not a qualifying path;
 the k-th object takes the k-th of these rows. A row whose name is empty, n/a or unknown gives no name, and
-rows of comp_file new or na give none (no class of the original runs them).
+rows of comp_file new give names only for explicitly mapped runtime objects, and na gives none.
 
 The shown name (shown_name): the research name with these changes, so that the screens show a plain name:
     - a part in brackets at the end goes, unless it names a confederation (UEFA, CAF, AFC, CONCACAF, CONMEBOL,
@@ -41,7 +47,7 @@ The shown name (shown_name): the research name with these changes, so that the s
       inter-confederation play-offs"), then it is cut after the last whole word that fits, never inside a
       bracket.
 The stop rule also stops the tool on a long name over 50 or a short name over 26 characters, and on a row that
-the game's loader rejects (a season outside 2001 to 2099, an empty file name, a number over 999, an empty long
+the game's loader rejects (a season outside 1900 to 2099, an empty file name, a number over 999, an empty long
 or short name, a tab in a name, a long or short name that Windows-1252 cannot hold): the loader then drops the
 whole file.
 The short name is the shown name when it has 26 characters or fewer; else shorter words of SHORTER come in
@@ -60,6 +66,8 @@ The stop rule: a name that Windows-1252 cannot hold stops the tool with exit cod
 """
 import argparse
 import collections
+import csv
+import datetime
 import os
 import re
 import sys
@@ -69,6 +77,8 @@ sys.path.insert(0, HERE)
 import make_rules  # noqa: E402
 
 FORMAT = 2          # 0.6.1 item 2: the abbreviation column
+FIRST_NAME_SEASON = 1900
+HISTORICAL_NAMES = os.path.join(HERE, "..", "..", "docs", "research", "historical-competition-names.tsv")
 LONG = 50           # slice 16 (season_change_rename) takes 50 characters; the record holds 52 bytes
 SHORT = 26
 KEEP_BRACKETS = re.compile(r"^(UEFA|CAF|AFC|CONCACAF|CONMEBOL|OFC)$|play-off", re.I)
@@ -77,6 +87,7 @@ SHORTER = [("FIFA World Cup inter-confederation play-offs", "WC play-offs"),
            ("FIFA World Cup qualification", "WC qualifying"),
            ("European Championship qualifying", "Euro qualifying"),
            ("Football at the Summer Olympics", "Olympic Games"),
+           ("J.League Yamazaki Biscuit Levain Cup", "Levain Cup"),
            ("Supercoppa di Lega di ", "Supercoppa "), ("Supertaça Cândido de Oliveira", "Supertaça"),
            (' "Julio H. Grondona"', "")]
 # Openings that a short name drops.
@@ -92,7 +103,8 @@ ABBREVIATIONS = {"Championship": "CH", "Football League Championship": "CH", "Bu
                  "2. Bundesliga": "2BL", "3. Liga": "3L", "Superliga": "SL", "Danish Superliga": "SL",
                  "J.League Division 1": "J1", "J.League Division 2": "J2", "J1 League": "J1", "J2 League": "J2",
                  "J3 League": "J3", "CFA 2": "CF2", "Football League": "FL", "Football Conference": "CON",
-                 "Conference National": "CON", "Conference Premier": "CON"}
+                 "Conference National": "CON", "Conference Premier": "CON",
+                 "Chinese Super League": "CSL", "S.League": "SL", "Singapore Premier League": "SPL"}
 NUMBERS = {"first": "1", "1st": "1", "one": "1", "prima": "1", "primera": "1", "primeira": "1", "eerste": "1",
            "prva": "1", "i": "1", "second": "2", "2nd": "2", "two": "2", "seconda": "2", "segunda": "2",
            "druga": "2", "tweede": "2", "ii": "2", "third": "3", "3rd": "3", "three": "3", "terza": "3",
@@ -153,6 +165,14 @@ def abbreviation(short):
 CONFEDERATIONS = {"UEFA", "CONMEBOL", "AFC", "CONCACAF", "OFC", "CAF", "FIFA"}
 
 
+# The Conference League has its own record despite sharing the Europa League's class.
+NEW_FILES = {("UEFA", "Conference League"): "new_conference_league"}
+
+# The names table labels a persistent record, including between editions.
+EDITION_NAMES = {"Copa América Centenario": "Copa América",
+                 "OFC Nations Cup final": "OFC Nations Cup"}
+
+
 def is_league(row):
     """A league of a nation: a tier of 1 or more (0 is a cup or the rules of a nation) and a nation that is not a
     confederation (the tier of a continental cup is its level: UEFA Cup 2)."""
@@ -193,7 +213,7 @@ def shown_name(name):
         t = re.sub(r"\s*\(([^()]*)\)$", lambda b: " " + b.group(1) if "play-off" in b.group(1) else "", t)
         t = t.replace("FIFA World Cup qualification inter-confederation play-offs",
                       "FIFA World Cup inter-confederation play-offs")
-    return cut(t, LONG) if t else None
+    return cut(EDITION_NAMES.get(t, t), LONG) if t else None
 
 
 def short_name(long):
@@ -223,9 +243,13 @@ def table(rows):
     """[(season, file, n, long, short, abbr)] in a fixed order; abbr is None for a row that is not a league."""
     by = collections.defaultdict(list)
     for r in rows:
-        if r["comp_file"] in ("new", "na"):
-            continue
-        for f in r["comp_file"].split(";"):
+        files = r["comp_file"].split(";")
+        if r["comp_file"] == "new":
+            file = NEW_FILES.get((r["nation"], r["comp"]))
+            files = [file] if file and r["format"] != "not_held" else []
+        elif r["comp_file"] == "na":
+            files = []
+        for f in files:
             by[(r["season"], f)].append(r)
     out = []
     for (season, file) in sorted(by):
@@ -237,10 +261,41 @@ def table(rows):
     return out
 
 
+def historical_table():
+    """Expand sourced ranges for historical starts and database-only competitions."""
+    out = {}
+    with open(HISTORICAL_NAMES, encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            file, name = row["file"], row["name"]
+            if row["league"] not in ("0", "1") or not row["source"]:
+                raise SystemExit(f"{HISTORICAL_NAMES}: invalid league flag or missing source at {file}")
+            if file.startswith("date:"):
+                date = datetime.date.fromisoformat(row["first"])
+                if row["last"]:
+                    raise SystemExit(f"{HISTORICAL_NAMES}: unexpected end date at {file} {date}")
+                keys = [(date.year, file, date.month * 32 + date.day)]
+            else:
+                first, last = int(row["first"]), int(row["last"])
+                end = 2099 if file.startswith("record:") else 2000
+                if not FIRST_NAME_SEASON <= first <= last <= end:
+                    raise SystemExit(f"{HISTORICAL_NAMES}: invalid range at {file} {first}")
+                keys = [(season, file, 0) for season in range(first, last + 1)]
+            long = shown_name(name)
+            if not long:
+                raise SystemExit(f"{HISTORICAL_NAMES}: missing name at {file}")
+            short = short_name(long)
+            abbr = abbreviation(short) if row["league"] == "1" else None
+            for key in keys:
+                if key in out:
+                    raise SystemExit(f"{HISTORICAL_NAMES}: overlapping names at {key}")
+                out[key] = (*key, long, short, abbr)
+    return sorted(out.values())
+
+
 def names_by_key(rows):
     """{(season, file): [long or None, ...]} by n, for the check of the rules report."""
     out = collections.defaultdict(dict)
-    for season, file, n, long, _, _ in table(rows):
+    for season, file, n, long, _, _ in historical_table() + table(rows):
         out[(season, file)][n] = long
     return out
 
@@ -254,7 +309,7 @@ def main(argv):
     if not (a.out or a.check or a.list):
         ap.error("give --out, --check or --list")
     rows = make_rules.read_rows()
-    out = table(rows)
+    out = historical_table() + table(rows)
     for season, file, n, long, short, abbr in out:
         for text in (long, short) + ((abbr,) if abbr is not None else ()):
             if not text or not text.strip() or "\t" in text or "\n" in text:
@@ -265,7 +320,7 @@ def main(argv):
             except UnicodeEncodeError:
                 print(f"make_names.py: {season} {file} {n}: {text!r} has a character that Windows-1252 cannot hold")
                 return 1
-        if not 2001 <= int(season) <= 2099 or not file.strip() or "\t" in file or not 0 <= n <= 999:
+        if not FIRST_NAME_SEASON <= int(season) <= 2099 or not file.strip() or "\t" in file or not 0 <= n <= 999:
             print(f"make_names.py: {season} {file!r} {n}: a season, file or number that the game's loader rejects "
                   f"(season_names.c drops the whole file)")
             return 1
