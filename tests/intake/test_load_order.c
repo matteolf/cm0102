@@ -44,7 +44,7 @@ void caps_wide_reset(void) {}
 void season_change_reset(void) {}
 void season_change_loaded(void) {}
 static int intake_loading;
-int historical_intake_prepare(const char *dir) { (void)dir; return 1; }
+int historical_intake_prepare(const char *dir,int start_screen) { (void)dir; (void)start_screen; return 1; }
 int historical_capacity_prepare(uint32_t count){assert(count==0);return 1;}
 
 void o_0082a9c0(void)

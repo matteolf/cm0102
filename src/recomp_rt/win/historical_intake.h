@@ -3,7 +3,7 @@
 #include <stdint.h>
 /* Processed files seed new careers. Main-idle recovery can add missing eligible
  * people to reserved live rows; existing IDs, employment and development remain. */
-int historical_intake_prepare(const char *data_dir);
+int historical_intake_prepare(const char *data_dir,int start_screen);
 /* Pre-game worker: immutable name preparation only, no guest table allocation. */
 int historical_intake_prebuild(const char *data_dir,char *report,unsigned room);
 /* After a successful manual import, before any new database load. Refuses a

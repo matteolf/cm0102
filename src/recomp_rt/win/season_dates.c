@@ -608,14 +608,18 @@ void season_dates_at_create(void)
 }
 
 void o_00524d50(void);
+extern const uint32_t rt_site_start_screen_database_load;
 
 /* The load of the database files, cdecl (path, flag): 0x528540 with the file source. Called by Start New Game
  * (0x81ce00, only when no nation is loaded) and two other new game paths (0x827110, 0x828110); a saved game
  * loads through 0x524d10 (the stream source) and is not touched. Nonzero when the data is loaded. */
 RT_WRAP(00524d50, database_load_files)
 {
+    /* A load from Select League(s) setup is followed by create_game's reset.
+     * The other callers can load inside game creation and retain the index. */
+    int start_screen = rd32(g_mem, cpu.esp) == rt_site_start_screen_database_load;
     STARTUP_PHASE("prepare club records", season_records_before_load(win_data_set_dir(), season_start_year()));   /* slice 15b: the merged files */
-    STARTUP_PHASE("prepare imported names", historical_intake_prepare(win_data_set_dir()));
+    STARTUP_PHASE("prepare imported names", historical_intake_prepare(win_data_set_dir(), start_screen));
     STARTUP_PHASE("read database and resolve identities", o_00524d50());
     season_records_after_load();
     if (!rt_unwinding && cpu.eax) {starting_players_restore(); historical_intake_after_load();}

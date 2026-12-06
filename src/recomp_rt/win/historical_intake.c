@@ -41,7 +41,7 @@ static uint8_t *pack;
 static uint32_t *contract_owners,contract_owner_count;
 static unsigned placement_warnings;
 static uint32_t count,staff_cursor,generation;
-static int attempted,regenerating,last_year,last_day=-1,preparing_data;
+static int attempted,regenerating,last_year,last_day=-1,preparing_data,preparing_start_screen;
 static uint32_t reconcile_cursor,reconcile_added;
 static unsigned reconcile_wait;
 static int reconcile_active;
@@ -325,9 +325,10 @@ static int load_pack(void)
  fclose(f);pack=p;count=n;append_historical_pack();snprintf(pack_source,sizeof pack_source,"%s",path);fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
 bad:fclose(f);fprintf(stderr,"recomp: historical intake: rejected damaged player pack %s\n",path);return 0;
 }
-int historical_intake_prepare(const char *dir)
+int historical_intake_prepare(const char *dir,int start_screen)
 {
  preparing_data=dir!=NULL;
+ preparing_start_screen=start_screen;
  if(!load_pack()){historical_capacity_prepare(0);return 0;}
  if(!historical_capacity_prepare(count+4096u))return 0;
  if(!dir)return 1;
@@ -357,7 +358,7 @@ static void apply_starting_profiles(void)
    if(string_at(nb+ni*290u+4)&&!index_aliases(win_str(first+a*60),win_str(last+b*60),ci<cn&&string_at(cb+ci*60)?win_str(cb+ci*60):"",born,doy(born,m,d),win_str(nb+ni*290u+4),gold_ae_nation(win_str(nb+ni*290u+4)),i+1))rt_fatal("cannot index starting player aliases");
   }
  }
- historical_starting_careers();
+ historical_starting_careers(preparing_start_screen);
  unsigned changed=0,matured=0;
  for(uint32_t i=0;i<count;i++){
   const uint8_t *r=pack+i*ROW;pair_key(key,(char*)r+32,(char*)r+84);uint32_t id=map_get(&live,key);if(!id)id=alias_present(r);if(!id||id==UINT32_MAX)continue;

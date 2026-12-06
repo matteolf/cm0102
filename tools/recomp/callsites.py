@@ -42,6 +42,9 @@ CALL_SITES = {
     "ratings_area": (0x722FA3, 0x55FBA0),
     # Data set choice (#39): the menu builder call of the Setup Game build 0x81bab0, with 9 items.
     "setup_menu": (0x81BCC5, 0x5ED300),
+    # Start New Game loads the database before the Select League(s) screen.
+    # See docs/research/2026-10-14-start-new-game-inventory.md.
+    "start_screen_database_load": (0x81CEA5, 0x524D50),
     # Setup Game menu B (0.6.0, Max's play test): the sub-heading "Setup Game" of the build 0x81bab0. The
     # season strip takes its place (database.c).
     "setup_subheading": (0x81BB5F, 0x803F80),
