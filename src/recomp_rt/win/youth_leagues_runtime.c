@@ -1,4 +1,5 @@
 #include "win.h"
+#include "playable_divisions.h"
 #include "youth_leagues.h"
 #include "youth_leagues_runtime.h"
 #include <stdlib.h>
@@ -12,6 +13,7 @@ int youth_club_playable(unsigned club)
 {
  /* Background nations also have competition objects; only SELECTED (bit 1)
   * requests playable youth preparation. */
+ if(!playable_club_allowed(club))return 0;
  if(club_youth_only(club))return 1;
  uint32_t nation=rd32(g_mem,club+0x53);
  if(!nation || !(g_mem[nation+0x11c]&2u))return 0;
