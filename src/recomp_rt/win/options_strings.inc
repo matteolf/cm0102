@@ -1,5 +1,6 @@
 /* Windows-1252 strings indexed by the original game's UI language IDs.
  * English is the fallback for an absent entry or an unsupported language. */
+{"Automatic worker limit", [UI_ITALIAN] = "Limite automatico"},
 {"CPU threads", [UI_ITALIAN] = "Thread CPU"},
 {"Database, saves and supported\nmatch operations",
  [UI_ITALIAN] = "Database, salvataggi e operazioni\npartita compatibili"},

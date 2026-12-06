@@ -90,7 +90,7 @@ static void surf_Blt(void)
                                 pitch, (size_t)(d.r - d.l), (uint16_t)colour};
             size_t rows = (size_t)(d.b - d.t);
             unsigned workers = fill.width * rows >= 1024 * 1024 && fill.width * 2 <= pitch ?
-                               (unsigned)options_enum(OPT_NEW_GAME_CPU) + 1 : 1;
+                               startup_worker_limit() : 1;
             startup_worker_ranges(workers, rows, fill_surface_rows, &fill);
         }
         if (self == primary) win_screen_dirty = 1;

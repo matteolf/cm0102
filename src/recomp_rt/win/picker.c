@@ -376,7 +376,7 @@ static int assign(const Candidate *c, int n, const int *first, const uint16_t *m
     long long *w = picker_array((size_t)rows * (size_t)cols, sizeof *w, 0);
     if (!w) { free(col_cand); return 0; }
     PickerWeights weights = {c, first, col_cand, row_slot, masks, w, cols};
-    unsigned workers = (size_t)rows * (size_t)cols >= 1024 ? (unsigned)options_enum(OPT_NEW_GAME_CPU) + 1 : 1;
+    unsigned workers = (size_t)rows * (size_t)cols >= 1024 ? startup_worker_limit() : 1;
     startup_worker_ranges(workers, (size_t)rows, score_picker_rows, &weights);
     if (!hungarian(rows, cols, w, col_of)) { free(w); free(col_cand); return 0; }
     for (int r = 0; r < rows; r++) {

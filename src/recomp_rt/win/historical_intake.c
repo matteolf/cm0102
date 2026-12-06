@@ -315,7 +315,7 @@ static int load_pack(void)
  uint8_t h[24];if(fread(h,1,24,f)!=24||memcmp(h,"BOSINPK1",8)||get32(h+8)!=1||get32(h+16)!=ROW||get32(h+12)>LIMIT)goto bad;
  uint32_t n=get32(h+12);size_t bytes=(size_t)n*ROW;uint8_t *p=malloc(bytes?bytes:1);if(!p)goto bad;
  if(fread(p,1,bytes,f)!=bytes||fgetc(f)!=EOF||
-    !validate_pack(p,n,get32(h+20),(unsigned)options_enum(OPT_NEW_GAME_CPU)+1)){
+    !validate_pack(p,n,get32(h+20),startup_worker_limit())){
   free(p);goto bad;
  }
  /* Filter legacy packs too, after validating their entire CRC and layout. */
@@ -334,7 +334,7 @@ int historical_intake_prepare(const char *dir)
  char folder[1600];if(!*dir){snprintf(folder,sizeof folder,"%s/Data",win_game_dir);dir=folder;}
  HistoricalNameRequest *requests=calloc(count?count:1,sizeof *requests);if(!requests)return 0;
  for(uint32_t i=0;i<count;i++){uint8_t *r=pack+i*ROW;requests[i]=(HistoricalNameRequest){(char *)r+32,(char *)r+84,(char *)r+136};}
- unsigned workers=(unsigned)options_enum(OPT_NEW_GAME_CPU)+1;
+ unsigned workers=startup_worker_limit();
  char error[256];int n=historical_names_prepare_parallel(dir,requests,count,error,sizeof error,workers);free(requests);
  if(n<0){fprintf(stderr,"recomp: historical intake names: %s\n",error);historical_capacity_prepare(0);return 0;}return 1;
 }

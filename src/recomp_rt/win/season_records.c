@@ -1,3 +1,4 @@
+#include "startup_workers.h"
 #include "options.h"
 /* Real club records for missing top and second tier clubs (season_records.h; doc
  * docs/research/2026-10-19-club-records.md, evidence docs/research/2026-10-19-club-table-users.md).
@@ -948,7 +949,7 @@ static int find_source(const char *name, char *folder, size_t room)
         return ok;
     }
     if (known->role != SEASONS_ROLE_SEASON) return 0;
-    SeasonsPrepare r = {.workers = (unsigned)options_enum(OPT_NEW_GAME_CPU) + 1};
+    SeasonsPrepare r = {.workers = startup_worker_limit()};
     if (seasons_db_prepare(known->season, &r) != SEASONS_PREPARE_OK || strlen(r.path) >= room) return 0;
     snprintf(folder, room, "%s", r.path);
     return 1;

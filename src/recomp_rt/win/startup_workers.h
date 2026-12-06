@@ -10,8 +10,39 @@
 typedef HANDLE StartupWorkerHandle;
 #else
 #include <pthread.h>
+#include <unistd.h>
 typedef pthread_t StartupWorkerHandle;
 #endif
+
+/* Auto leaves one logical processor free on machines with at least three.
+ * Explicit settings retain their original numeric values. */
+static inline unsigned startup_worker_auto_limit(void)
+{
+    unsigned available = 0;
+#ifdef _WIN32
+    DWORD_PTR process = 0, system = 0;
+    if (GetProcessAffinityMask(GetCurrentProcess(), &process, &system)) {
+        for (; process; process >>= 1) available += (unsigned)(process & 1);
+    }
+    if (!available) {
+        SYSTEM_INFO info;
+        GetSystemInfo(&info);
+        available = (unsigned)info.dwNumberOfProcessors;
+    }
+#else
+    long online = sysconf(_SC_NPROCESSORS_ONLN);
+    if (online > 0) available = (unsigned)online;
+#endif
+    if (available < 1) return 1;
+    if (available > 2) available--;
+    return available > PLAYER_DATA_CPU_MAX ? PLAYER_DATA_CPU_MAX : available;
+}
+
+static inline unsigned startup_worker_limit(void)
+{
+    int option = options_enum(OPT_NEW_GAME_CPU);
+    return option >= 0 && option < PLAYER_DATA_CPU_MAX ? (unsigned)option + 1 : startup_worker_auto_limit();
+}
 
 typedef struct {
     StartupWorkerHandle handle;
