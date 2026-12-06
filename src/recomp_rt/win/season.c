@@ -488,7 +488,7 @@ done:
     free(stored);
     free(data);
     host_close(fd);
-    int missing = files == 2 && english ? season_key_comps_missing(names, count, exe_name) : 0;
+    int missing = files == 2 && english ? season_key_comps_missing(names, count, exe_name, (unsigned)options_enum(OPT_NEW_GAME_CPU) + 1) : 0;
     if (missing)
         fprintf(stderr, "recomp: the save %s has no season part and lacks %d key competition names\n", host, missing);
     return missing > 0;

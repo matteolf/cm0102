@@ -47,6 +47,7 @@
  * the pick the runtime wraps 0x62c680 and skips it, so the pick only reads what the records hold. A
  * record that no screen has updated today shows the value of its last update. */
 #include "win.h"
+#include "startup_workers.h"
 #include "club_teams.h"
 #include "pick_score.h"
 #include "role_editor.h"
@@ -340,6 +341,25 @@ static int hungarian(int rows, int cols, const long long *w, int *col_of)
 }
 
 /* Fills team[lo..hi) with the best assignment of the candidates not taken. */
+typedef struct {
+    const Candidate *candidates;
+    const int *first, *candidate, *slot;
+    const uint16_t *masks;
+    long long *scores;
+    int columns;
+} PickerWeights;
+
+static void score_picker_rows(void *arg, size_t first, size_t end)
+{
+    const PickerWeights *w = arg;
+    for (size_t row = first; row < end; row++)
+        for (int col = 0; col < w->columns; col++) {
+            int p = w->candidate[col];
+            w->scores[row * (size_t)w->columns + col] = p < 0 ? -W_EMPTY :
+                weight(&w->candidates[p], w->first[p], w->masks[w->slot[row]]);
+        }
+}
+
 static int assign(const Candidate *c, int n, const int *first, const uint16_t *masks, int lo, int hi,
                    int *taken, int *team)
 {
@@ -355,9 +375,9 @@ static int assign(const Candidate *c, int n, const int *first, const uint16_t *m
     if ((size_t)rows > SIZE_MAX / (size_t)cols) { free(col_cand); return 0; }
     long long *w = picker_array((size_t)rows * (size_t)cols, sizeof *w, 0);
     if (!w) { free(col_cand); return 0; }
-    for (int r = 0; r < rows; r++)
-        for (int k = 0; k < cols; k++)
-            w[(size_t)r * (size_t)cols + (size_t)k] = col_cand[k] < 0 ? -W_EMPTY : weight(&c[col_cand[k]], first[col_cand[k]], masks[row_slot[r]]);
+    PickerWeights weights = {c, first, col_cand, row_slot, masks, w, cols};
+    unsigned workers = (size_t)rows * (size_t)cols >= 1024 ? (unsigned)options_enum(OPT_NEW_GAME_CPU) + 1 : 1;
+    startup_worker_ranges(workers, (size_t)rows, score_picker_rows, &weights);
     if (!hungarian(rows, cols, w, col_of)) { free(w); free(col_cand); return 0; }
     for (int r = 0; r < rows; r++) {
         int k = col_of[r], s = row_slot[r];

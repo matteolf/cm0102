@@ -117,7 +117,7 @@ typedef struct {
 } Row;
 
 static const Row rows[] = {
-    {6, OPT_NEW_GAME_CPU, ROW_CPU, "Player data CPU threads", "Check the player catalog\nand prepare imported names"},
+    {6, OPT_NEW_GAME_CPU, ROW_CPU, "CPU threads", "Database, saves and supported\nmatch operations"},
     {2, OPT_COMMENTARY_SPEED, ROW_COMMENTARY, "Commentary speed", "Also saved in the match menu.\nApplies to later matches."},
     {4, OPT_PRESTIGE_INTEREST, ROW_SWITCH, "Interest in higher-reputation clubs", "Includes young players\nContract still to negotiate"},
 #define NICK_OPTION(symbol, key, label, choices) {5, OPT_NICK_##symbol, ROW_NICK, label, "Choose / Disable\nSaved immediately"},

@@ -348,6 +348,7 @@ if(NOT WIN32)
     target_include_directories(seasons_db_test PRIVATE src/recomp_rt/win tests/seasons)
     target_compile_definitions(seasons_db_test PRIVATE
         SIGNATURES_TSV="${CMAKE_SOURCE_DIR}/docs/research/rules-0.6.0/databases-signatures.tsv")
+    target_link_libraries(seasons_db_test PRIVATE Threads::Threads)
     add_test(NAME seasons_db COMMAND seasons_db_test)
     # The heap of the recompiled game: the join of the free blocks at the end of the arena (decision O121).
     add_executable(heap_test tests/recomp/test_heap.c src/recomp_rt/heap.c)
@@ -723,6 +724,7 @@ if(NOT WIN32)
     add_executable(season_load_check_test tests/seasons/test_season_load_check.c
         src/recomp_rt/win/season_load_check.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c)
     target_include_directories(season_load_check_test PRIVATE src/recomp_rt/win include)
+    target_link_libraries(season_load_check_test PRIVATE Threads::Threads)
     get_filename_component(CM0102_GAME_DIR "${CM0102_EXE}" DIRECTORY)
     add_test(NAME season_load_check COMMAND season_load_check_test "${CM0102_EXE}" "${CM0102_GAME_DIR}/Data")
     # The nation rules (0.6.0 slice 17): windows, foreign player limits and the work permit rule. The encoder reads

@@ -3,6 +3,7 @@
  * the primary and the back buffer have the size of the screen (rt_screen_w x rt_screen_h), so Lock gives the original a pointer it can write. The primary surface is what the window
  * shows: a Blt or BltFast to it, or an Unlock of it, marks the screen changed, and user32.c presents it. */
 #include "win.h"
+#include "startup_workers.h"
 
 /* A surface: vtable, count, width +8, height +0xc, pitch +0x10, pixels +0x14, primary +0x18, caps +0x1c. */
 #define S_W 8u
@@ -55,6 +56,21 @@ static void copy_rect(uint32_t dst, int32_t x, int32_t y, uint32_t src, Rect s)
     if (dst == primary) win_screen_dirty = 1;
 }
 
+typedef struct {
+    uint8_t *pixels;
+    size_t pitch, width;
+    uint16_t colour;
+} SurfaceFill;
+
+static void fill_surface_rows(void *arg, size_t first, size_t end)
+{
+    const SurfaceFill *fill = arg;
+    for (size_t y = first; y < end; y++) {
+        uint8_t *row = fill->pixels + y * fill->pitch;
+        for (size_t x = 0; x < fill->width; x++) wr16(row, (uint32_t)(2 * x), fill->colour);
+    }
+}
+
 /* IDirectDrawSurface */
 static void surf_Blt(void)
 {
@@ -69,8 +85,14 @@ static void surf_Blt(void)
         if (d.t < 0) d.t = 0;
         if (d.r > w) d.r = w;
         if (d.b > h) d.b = h;
-        for (int32_t y = d.t; y < d.b; y++)
-            for (int32_t x = d.l; x < d.r; x++) wr16(g_mem, px + (uint32_t)y * pitch + (uint32_t)x * 2, colour);
+        if (d.l < d.r && d.t < d.b) {
+            SurfaceFill fill = {g_mem + px + (size_t)d.t * pitch + (size_t)d.l * 2,
+                                pitch, (size_t)(d.r - d.l), (uint16_t)colour};
+            size_t rows = (size_t)(d.b - d.t);
+            unsigned workers = fill.width * rows >= 1024 * 1024 && fill.width * 2 <= pitch ?
+                               (unsigned)options_enum(OPT_NEW_GAME_CPU) + 1 : 1;
+            startup_worker_ranges(workers, rows, fill_surface_rows, &fill);
+        }
         if (self == primary) win_screen_dirty = 1;
     } else if (src) {
         /* The windowed flip passes the target in screen coordinates; the window has no frame here, so

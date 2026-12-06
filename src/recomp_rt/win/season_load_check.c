@@ -16,6 +16,8 @@
  * The names in another language: set_key_ids then matches the English names of eng.lng (0x603c52..0x603c89),
  * which no rename changes, so the check is only for the English names (season.c). */
 #include "season_load_check.h"
+#include "startup_workers.h"
+#include <stdlib.h>
 
 #include <string.h>
 #include <strings.h>
@@ -26,24 +28,60 @@ int key_id_reported(int slot);
 
 #define MAX_SLOTS 2048
 
-int season_key_comps_missing(const char *const *names, int count, const char *(*name_at)(uint32_t))
+typedef struct {
+    const char *key;
+    int slot[2];
+    int hit;
+} KeyCheck;
+
+typedef struct {
+    const char *const *names;
+    int count;
+    KeyCheck *keys;
+} SaveChecks;
+
+static void scan_keys(void *context, size_t first, size_t end)
 {
-    static unsigned char wanted[MAX_SLOTS], found[MAX_SLOTS];
-    memset(wanted, 0, sizeof wanted);
-    memset(found, 0, sizeof found);
+    const SaveChecks *checks = context;
+    for (size_t i = first; i < end; i++) {
+        KeyCheck *entry = &checks->keys[i];
+        for (int r = 0; entry->key && !entry->hit && r < checks->count; r++)
+            entry->hit = !strcasecmp(checks->names[r], entry->key);
+    }
+}
+
+static void record_key(const KeyCheck *entry, unsigned char *wanted, unsigned char *found)
+{
+    for (unsigned k = 0; k < 2; k++) {
+        int id = entry->slot[k];
+        if (id < 0 || id >= MAX_SLOTS || !key_id_reported(id)) continue;
+        wanted[id] = 1;
+        if (entry->hit) found[id] = 1;
+    }
+}
+
+int season_key_comps_missing(const char *const *names, int count,
+                             const char *(*name_at)(uint32_t), unsigned workers)
+{
+    unsigned char wanted[MAX_SLOTS] = {0}, found[MAX_SLOTS] = {0};
     int entries = key_comp_entry_count();
+    KeyCheck *keys = calloc((size_t)entries, sizeof *keys);
+    SaveChecks checks = {names, count, keys};
     for (int i = 0; i < entries; i++) {
-        int slot, slot2;
-        const char *key = name_at(key_comp_entry(i, &slot, &slot2));
-        int ids[2] = {slot, slot2}, hit = 0;
-        for (int r = 0; key && !hit && r < count; r++) hit = !strcasecmp(names[r], key);
-        for (int k = 0; k < 2; k++) {
-            if (ids[k] < 0 || ids[k] >= MAX_SLOTS || !key_id_reported(ids[k])) continue;
-            wanted[ids[k]] = 1;
-            if (hit) found[ids[k]] = 1;
-        }
+        KeyCheck entry = {0};
+        entry.key = name_at(key_comp_entry(i, &entry.slot[0], &entry.slot[1]));
+        if (keys) { keys[i] = entry; continue; }
+        /* The compatibility check must still run if the work array could not be allocated. */
+        SaveChecks single = {names, count, &entry};
+        scan_keys(&single, 0, 1);
+        record_key(&entry, wanted, found);
+    }
+    if (keys) {
+        startup_worker_ranges(workers, (size_t)entries, scan_keys, &checks);
+        for (int i = 0; i < entries; i++) record_key(&keys[i], wanted, found);
+        free(keys);
     }
     int missing = 0;
-    for (int s = 0; s < MAX_SLOTS; s++) missing += wanted[s] && !found[s];
+    for (int i = 0; i < MAX_SLOTS; i++) missing += wanted[i] && !found[i];
     return missing;
 }

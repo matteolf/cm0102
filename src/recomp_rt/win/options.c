@@ -20,7 +20,7 @@ typedef struct {
 
 static const OptionDef defs[OPT_COUNT] = {
     [OPT_NEW_GAME_CPU] = {"new_game_cpu", KIND_ENUM, "3", "1|2|3|4|5|6",
-        "new_game_cpu = worker threads for checking player data and preparing name tables."},
+        "new_game_cpu = worker limit for parallel database, save and in-game operations."},
     [OPT_COMMENTARY_SPEED] = {"commentary_speed", KIND_ENUM, "native", "native|10|20|55|90|125|150",
         "commentary_speed = Shared Gold/match-screen choice; retained across halves, tactics, matches and restarts."},
     [OPT_PRESTIGE_INTEREST] = {"prestige_interest", KIND_SWITCH, "off", NULL,
