@@ -23,5 +23,17 @@ int main(void){
  assert(!gold_legend_retired_before(r,2011)&&gold_legend_retired_before(r,2022));
  assert(gold_career_end("Wael","Riad","",1982,213,"Egypt")==2011);
  assert(!gold_career_end("Wael","Reyad","",1982,214,"Egypt"));
+ const struct { const char *first, *last; unsigned year, day, end; } greek[] = {
+  {"Dionysis","Chiotis",1977,154,2017}, {"Antonis","Voulgaris",1982,98,2013},
+  {"Alexandros","Papadopoulos",1985,16,2013}, {"Tasos","Skalidis",1982,19,2018},
+  {"Anestis","Anastasiadis",1983,20,2021}, {"Giannis","Kalogeras",1983,73,2020},
+  {"Dimos","Charisteas",1983,198,2011}, {"Lambros","Honos",1983,46,2019}
+ };
+ for(unsigned i=0;i<sizeof greek/sizeof *greek;i++)
+  assert(gold_career_end(greek[i].first,greek[i].last,"",greek[i].year,greek[i].day,"Greece")==greek[i].end);
+ assert(!gold_career_end("Alexandros","Papadopoulos","",1997,60,"Greece"));
+ assert(!gold_career_end("Antonis","Voulgaris","",1980,95,"Greece"));
+ assert(!gold_career_end("Giannis","Kalogeris","",1983,171,"Greece"));
+ assert(!gold_career_end("Christos","Perros","",1985,302,"Greece"));
  puts("PASS closed biography careers, exact DOB/nation identity, Prati retirement and stale source admission");
 }

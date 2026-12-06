@@ -2,7 +2,7 @@
   "schema": 1,
   "date_rules": 4,
   "people": 391367,
-  "interval_rows": 1191106,
+  "interval_rows": 1191132,
   "ambiguous_seasons_held": 226625,
   "sources": [
     {
@@ -218,7 +218,7 @@
   ],
   "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
   "save_policy": "New careers only; existing saves keep game transfers.",
-  "sha256": "8293d3f91e1218d2ca0f6b5fde9b5381a38132fa22a23be1741e863c4b62bd8d",
+  "sha256": "aa004298390b80aa9e330751bc325e154dff116677544d215ae0480ef8bd5962",
   "biography_inputs": [
     {
       "file": "packaging/early-football/biographies.json",
@@ -230,7 +230,7 @@
     },
     {
       "file": "packaging/historical-careers/biographies.json",
-      "sha256": "7265aa845882dac1a5115461eae3a8175be398adf68f033f74886a1fa2dc7598"
+      "sha256": "75626e2424cc6c3678f49ceaaefd01a07b11d6a8e279bab24ff7aaa631a71d72"
     }
   ],
   "baseline_sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769",
@@ -269,5 +269,9 @@
   "wael_reyad_review": {
     "biography": "packaging/historical-careers/biographies.json",
     "playing_end_date": "2011-07-01"
+  },
+  "super_greeks_review": {
+    "biographies": "packaging/historical-careers/biographies.json",
+    "players": 8
   }
 }

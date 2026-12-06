@@ -1595,5 +1595,430 @@
         "source_years": "2009/10 through 2010/11"
       }
     ]
+  },
+  {
+    "name": "Dionisis Chiotis",
+    "aliases": [
+      "Dionysis Chiotis"
+    ],
+    "birth_date": "1977-06-04",
+    "nation": "Greece",
+    "playing_end_year": 2017,
+    "biography_source": "https://www.transfermarkt.com/dionysis-chiotis/profil/spieler/9848",
+    "sources": [
+      "https://www.transfermarkt.com/dionysis-chiotis/profil/spieler/9848",
+      "https://www.fotmob.com/en-GB/players/39463/dionisis-chiotis",
+      "https://en.wikipedia.org/wiki/Dionysis_Chiotis"
+    ],
+    "career": [
+      {
+        "start": 2000,
+        "end": 2007,
+        "start_date": "2000-07-01",
+        "end_date": "2007-07-01",
+        "club": "AEK Athens",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2007,
+        "end": 2008,
+        "start_date": "2007-07-01",
+        "end_date": "2008-07-01",
+        "club": "AOK Kerkyra",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2008,
+        "end": 2015,
+        "start_date": "2008-07-01",
+        "end_date": "2015-07-01",
+        "club": "APOEL Nicosia",
+        "club_country": "Cyprus",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2015,
+        "end": 2017,
+        "start_date": "2015-07-01",
+        "end_date": "2017-07-01",
+        "club": "Apollon Athens",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      }
+    ],
+    "playing_end_date": "2017-07-01"
+  },
+  {
+    "name": "Antonis Voulgaris",
+    "aliases": [],
+    "birth_date": "1982-04-09",
+    "nation": "Greece",
+    "playing_end_year": 2013,
+    "biography_source": "https://www.transfermarkt.com/antonis-voulgaris/profil/spieler/20659",
+    "sources": [
+      "https://www.transfermarkt.com/antonis-voulgaris/profil/spieler/20659",
+      "https://www.sofascore.com/football/player/antonis-voulgaris/2510494",
+      "https://www.sport-fm.gr/article/amp/-amp/43198"
+    ],
+    "career": [
+      {
+        "start": 1999,
+        "end": 2004,
+        "start_date": "1999-07-01",
+        "end_date": "2004-07-01",
+        "club": "Apollon Athens",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2004,
+        "end": 2006,
+        "start_date": "2004-07-01",
+        "end_date": "2006-07-01",
+        "club": "AO Skoda Xanthi",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2006,
+        "end": 2007,
+        "start_date": "2006-07-01",
+        "end_date": "2007-07-01",
+        "club": "AO Chaidariou",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2007,
+        "end": 2008,
+        "start_date": "2007-07-01",
+        "end_date": "2008-07-01",
+        "club": "Aias Salamina",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2008,
+        "end": 2009,
+        "start_date": "2008-07-01",
+        "end_date": "2009-07-01",
+        "club": "AS Rodos",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2009,
+        "end": 2011,
+        "start_date": "2009-07-01",
+        "end_date": "2011-07-01",
+        "club": "AO Agiou Ierotheou",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2011,
+        "end": 2013,
+        "start_date": "2011-07-01",
+        "end_date": "2013-07-01",
+        "club": "AO Aigaleo",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      }
+    ],
+    "playing_end_date": "2013-07-01"
+  },
+  {
+    "name": "Alexandros Papadopoulos",
+    "aliases": [],
+    "birth_date": "1985-01-17",
+    "nation": "Greece",
+    "playing_end_year": 2013,
+    "biography_source": "https://www.transfermarkt.co.uk/alexandros-papadopoulos/profil/spieler/486038",
+    "sources": [
+      "https://www.transfermarkt.co.uk/alexandros-papadopoulos/profil/spieler/486038",
+      "https://www.flashscore.com/player/papadopoulos-alexandros/25yItI3g/transfers/"
+    ],
+    "career": [
+      {
+        "start": 2002,
+        "end": 2013,
+        "start_date": "2002-07-01",
+        "end_date": "2013-07-01",
+        "club": "Ethnikos Asteras",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      }
+    ],
+    "playing_end_date": "2013-07-01"
+  },
+  {
+    "name": "Anastasios Skalidis",
+    "aliases": [
+      "Tasos Skalidis"
+    ],
+    "birth_date": "1982-01-20",
+    "nation": "Greece",
+    "playing_end_year": 2018,
+    "biography_source": "https://www.transfermarkt.com/anastasios-skalidis/profil/spieler/474749",
+    "sources": [
+      "https://www.transfermarkt.com/anastasios-skalidis/profil/spieler/474749",
+      "https://panargeiakos.blogspot.com/2009/01/",
+      "https://rsssf.org/tablesg/grk3-05.html"
+    ],
+    "career": [
+      {
+        "start": 2002,
+        "end": 2003,
+        "start_date": "2002-04-08",
+        "end_date": "2003-01-18",
+        "club": "Chania",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2003,
+        "end": 2005,
+        "start_date": "2003-07-01",
+        "end_date": "2005-07-01",
+        "club": "Keratsini",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2005,
+        "end": 2008,
+        "start_date": "2005-11-08",
+        "end_date": "2008-01-02",
+        "club": "Vizas Megaron",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2008,
+        "end": 2008,
+        "start_date": "2008-01-02",
+        "end_date": "2008-07-01",
+        "club": "Aias Salamina",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2008,
+        "end": 2009,
+        "start_date": "2008-08-20",
+        "end_date": "2009-01-05",
+        "club": "AO Chaidariou",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2009,
+        "end": 2009,
+        "start_date": "2009-01-05",
+        "end_date": "2009-07-01",
+        "club": "Panargeiakos",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      }
+    ],
+    "playing_end_date": "2018-07-01",
+    "date_precision": "Vyzas Megara is also listed as his last club in 2018. The date of the final return is unverified and is not extended across the intervening years."
+  },
+  {
+    "name": "Anestis Anastasiadis",
+    "aliases": [],
+    "birth_date": "1983-01-21",
+    "nation": "Greece",
+    "playing_end_year": 2021,
+    "biography_source": "https://www.transfermarkt.com/anestis-anastasiadis/profil/trainer/94177",
+    "sources": [
+      "https://www.transfermarkt.com/anestis-anastasiadis/profil/trainer/94177",
+      "https://www.athletic.gr/football-league-2/681033-proponitis-tou-poa-kai-episima-o-anastasiadis/",
+      "https://www.sofascore.com/football/player/anestis-anastasiadis/17319"
+    ],
+    "career": [
+      {
+        "start": 2019,
+        "end": 2020,
+        "start_date": "2019-09-19",
+        "end_date": "2020-08-04",
+        "club": "AO Damastas",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2020,
+        "end": 2021,
+        "start_date": "2020-08-04",
+        "end_date": "2021-07-01",
+        "club": "PO Atsalenios",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      }
+    ],
+    "playing_end_date": "2021-07-01"
+  },
+  {
+    "name": "Giannis Kalogeras",
+    "aliases": [
+      "Giannis Kalogeris",
+      "Ioannis Kalogeris"
+    ],
+    "birth_date": "1983-03-15",
+    "nation": "Greece",
+    "playing_end_year": 2020,
+    "biography_source": "https://www.transfermarkt.gr/giannis-kalogeris/transfers/spieler/519829/transfer_id/2227375",
+    "sources": [
+      "https://www.transfermarkt.gr/giannis-kalogeris/transfers/spieler/519829/transfer_id/2227375",
+      "https://www.besoccer.com/player/achievements/giannis-kalogeris-733904",
+      "https://cm0102reborn.com/cm-01-02/players/giannis-kalogeras/",
+      "https://www.isports.gr/2015/08/29/aes-kalogeris/",
+      "https://www.isports.gr/2018/08/13/ae-pellanas-kastoreiou-enisxusi-stin-amuna-me-kalogeri/",
+      "https://www.arcadiaportal.gr/news/metagrafiki-ekplixi-me-gianni-kalogeri-apo-ton-olympiako-leonidioy"
+    ],
+    "career": [
+      {
+        "start": 2001,
+        "end": 2003,
+        "start_date": "2001-07-01",
+        "end_date": "2003-07-01",
+        "club": "Fostiras",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2015,
+        "end": 2016,
+        "start_date": "2015-07-01",
+        "end_date": "2016-07-01",
+        "club": "PS Sparti",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2018,
+        "end": 2019,
+        "start_date": "2018-08-13",
+        "end_date": "2019-07-01",
+        "club": "AE Pellanas Kastoreiou",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2019,
+        "end": 2020,
+        "start_date": "2019-10-19",
+        "end_date": "2020-07-01",
+        "club": "Olympiakos Leonidiou",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      }
+    ],
+    "playing_end_date": "2020-07-01",
+    "date_precision": "The 2019 professional retirement entry is superseded by the documented amateur move to Olympiakos Leonidiou in October 2019. The 2019/20 season is the latest documented affiliation; July 2020 is a modelling boundary, not a confirmed retirement date."
+  },
+  {
+    "name": "Dimos Charisteas",
+    "aliases": [],
+    "birth_date": "1983-07-18",
+    "nation": "Greece",
+    "playing_end_year": 2011,
+    "biography_source": "https://www.iefimerida.gr/news/450717/poios-einai-o-dimos-haristeas-o-gymnastis-toy-nomads-poy-kati-sas-thymizei-eikones",
+    "sources": [
+      "https://www.iefimerida.gr/news/450717/poios-einai-o-dimos-haristeas-o-gymnastis-toy-nomads-poy-kati-sas-thymizei-eikones",
+      "https://www.playmakerstats.com/player/dimos-charisteas/77229"
+    ],
+    "career": [
+      {
+        "start": 2005,
+        "end": 2006,
+        "start_date": "2005-07-01",
+        "end_date": "2006-01-01",
+        "club": "Niki Volou",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2006,
+        "end": 2008,
+        "start_date": "2006-01-01",
+        "end_date": "2008-07-01",
+        "club": "Diagoras Rodos",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      }
+    ],
+    "date_precision": "Reported retirement at age 27 (2010–11). Last dated club spell 2007/08."
+  },
+  {
+    "name": "Lambros Chonos",
+    "aliases": [
+      "Lampros Chonos",
+      "Labros Chonos",
+      "Lambros Honos",
+      "Lampros Honos",
+      "Ross Honos"
+    ],
+    "birth_date": "1983-02-16",
+    "nation": "Greece",
+    "playing_end_year": 2019,
+    "biography_source": "https://www.besoccer.com/player/lampros-honos-546285",
+    "sources": [
+      "https://www.besoccer.com/player/lampros-honos-546285",
+      "https://www.footballvictoria.com.au/sites/ffv/files/2023-02/NPLM_Season_Guide_V1_11.pdf",
+      "https://neoskosmos.com/en/2017/09/25/sport/football/lambros-shines-brightly-for-the-greens/",
+      "https://globalsportsarchive.com/en/soccer/athlete/lambros-honos/96831/",
+      "https://en.wikipedia.org/wiki/Lambros_Honos"
+    ],
+    "career": [
+      {
+        "start": 2005,
+        "end": 2006,
+        "start_date": "2005-07-01",
+        "end_date": "2006-07-01",
+        "club": "AO Aigaleo",
+        "club_country": "Greece",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2014,
+        "end": 2015,
+        "start_date": "2014-01-01",
+        "end_date": "2015-01-01",
+        "club": "Port Melbourne Sharks",
+        "club_country": "Australia",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2015,
+        "end": 2016,
+        "start_date": "2015-01-01",
+        "end_date": "2016-01-01",
+        "club": "Oakleigh Cannons",
+        "club_country": "Australia",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2016,
+        "end": 2018,
+        "start_date": "2016-01-01",
+        "end_date": "2018-01-01",
+        "club": "Bentleigh Greens",
+        "club_country": "Australia",
+        "source_years": "Documented seasons or transfer boundaries"
+      },
+      {
+        "start": 2018,
+        "end": 2019,
+        "start_date": "2018-01-01",
+        "end_date": "2019-01-01",
+        "club": "Northcote City",
+        "club_country": "Australia",
+        "source_years": "Documented seasons or transfer boundaries"
+      }
+    ],
+    "date_precision": "Conservative 2019 intake limit. Football Victoria confirms the Ross Honos seasons through 2018. A 2019 Oakleigh spell is reported elsewhere but unconfirmed in the federation record."
   }
 ]
