@@ -24,6 +24,8 @@ enum {
     COMP_TABLE = 0xae23d0u,
     COMP_COUNT = 0xae2378u,
     COMP_SIZE = 0x6bu,
+    COMP_NAME = 4u,
+    COMP_SHORT_NAME = 0x38u,
     NATION_FLAGS = 0x11cu,
     SELECTED_COLOUR = 0xaebdd4u,
     LIGHT_COLOUR = 0xae3184u,
@@ -200,7 +202,12 @@ unsigned rt_setup_division_rows(uint32_t nation, uint32_t area, unsigned row)
         unsigned id = (record - comps) / COMP_SIZE;
         int playable = selected && playable_division_allowed(nation, record);
         char label[64];
-        snprintf(label, sizeof label, "    %.51s", win_str(record + 4));
+        const char *name = win_str(record + COMP_NAME);
+        const char *short_name = win_str(record + COMP_SHORT_NAME);
+        if (strnlen(name, 51) > 31 && *short_name && *short_name != ' ')
+            snprintf(label, sizeof label, "    %.26s", short_name);
+        else
+            snprintf(label, sizeof label, "    %.51s", name);
         league_cell(area, 0, ++row, 2, LIGHT_COLOUR, 1, label, 0);
         if (!rt_unwinding)
             league_cell(area, 2, row, 2, playable ? SELECTED_COLOUR : GREY_COLOUR,
