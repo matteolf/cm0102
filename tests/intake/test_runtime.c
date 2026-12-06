@@ -63,7 +63,7 @@ uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t ou
 void rt_fatal(const char *f,...){(void)f;abort();}
 int season_game_on(void){return game_on;}
 int season_change_is_creating(void){return 0;}
-int historical_names_prepare(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z){(void)p;(void)r;(void)n;(void)e;(void)z;return 0;}
+int historical_names_prepare_parallel(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z,unsigned workers){(void)p;(void)r;(void)n;(void)e;(void)z;(void)workers;return 0;}
 void historical_names_after_load(void){}
 int historical_names_prebuild(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z){(void)p;(void)r;(void)n;(void)e;(void)z;return 0;}
 int historical_names_cache_hit(void){return 0;}

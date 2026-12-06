@@ -7,6 +7,9 @@ typedef struct { const char *first, *last, *common; } HistoricalNameRequest;
  * Returns new canonical names, or -1. On failure no virtual file is registered. */
 int historical_names_prepare(const char *dir, const HistoricalNameRequest *requests, size_t count,
                              char *error, size_t error_room);
+/* Use up to three threads for separate name tables on a cache miss. */
+int historical_names_prepare_parallel(const char *dir, const HistoricalNameRequest *requests, size_t count,
+                                      char *error, size_t error_room, unsigned workers);
 /* New game only, immediately after original database read, before manager creation. */
 void historical_names_after_load(void);
 /* Prepare immutable cache without publishing virtual files or touching guest data. */

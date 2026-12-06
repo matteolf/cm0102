@@ -97,7 +97,7 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 #define BUTTON_TEXT 0xae3184u
 
 #define VALUE_ID 0x7d3au            /* data: row index * 16 + value index. Ids that the original does not use. */
-#define TAB_ID 0x7d3bu              /* data: the tab, 1 or 2 */
+#define TAB_ID 0x7d3bu              /* data: the tab */
 #define PAGE_ID 0x7d3eu
 #define CLOSE_ID 0x7d3cu
 #define ITEM_ID 0x4b8u              /* the side bar item; the side bar input 0x7615d0 uses no such id */
@@ -106,7 +106,7 @@ extern const uint32_t rt_site_options_item, rt_site_main_poll;
 
 #define TEXT_SIZE 0x200u
 
-typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW, ROW_NICK, ROW_COMMENTARY, ROW_JUNIORES } RowKind;
+typedef enum { ROW_SWITCH, ROW_DISPLAY, ROW_PATH, ROW_YOUTH, ROW_WINDOW, ROW_NICK, ROW_COMMENTARY, ROW_JUNIORES, ROW_CPU } RowKind;
 
 typedef struct {
     int tab;                        /* 1 Graphics, 2 Game */
@@ -117,6 +117,7 @@ typedef struct {
 } Row;
 
 static const Row rows[] = {
+    {6, OPT_NEW_GAME_CPU, ROW_CPU, "Player data CPU threads", "Check the player catalog\nand prepare imported names"},
     {2, OPT_COMMENTARY_SPEED, ROW_COMMENTARY, "Commentary speed", "Also saved in the match menu.\nApplies to later matches."},
     {4, OPT_PRESTIGE_INTEREST, ROW_SWITCH, "Interest in higher-reputation clubs", "Includes young players\nContract still to negotiate"},
 #define NICK_OPTION(symbol, key, label, choices) {5, OPT_NICK_##symbol, ROW_NICK, label, "Choose / Disable\nSaved immediately"},
@@ -166,6 +167,7 @@ static const Row rows[] = {
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
 
+static const char *const cpu_word[] = {"1", "2", "3", "4", "5", "6"};
 static const char *const switch_text[] = {"On", "Off"}, *const switch_word[] = {"on", "off"};
 static const char *const window_text[] = {"Full screen", "Windowed"};
 static const char *const display_text[] = {"1280x800", "Classic", "Desktop"};
@@ -326,7 +328,7 @@ static int open_save_folder(const char *dir)
 static int current_index(const Row *r)
 {
     if (r->kind == ROW_SWITCH || r->kind == ROW_WINDOW) return options_bool(r->id) ? 0 : 1;
-    if (r->kind == ROW_DISPLAY || r->kind == ROW_YOUTH || r->kind == ROW_COMMENTARY || r->kind == ROW_JUNIORES) return options_enum(r->id);
+    if (r->kind == ROW_DISPLAY || r->kind == ROW_YOUTH || r->kind == ROW_COMMENTARY || r->kind == ROW_JUNIORES || r->kind == ROW_CPU) return options_enum(r->id);
     return 0;
 }
 
@@ -387,11 +389,12 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
         return;
     }
     int cur = current_index(r);
-    int count = r->kind == ROW_YOUTH ? 5 : (r->kind == ROW_DISPLAY || r->kind == ROW_JUNIORES) ? 3 : 2;
+    int count = r->kind == ROW_CPU ? PLAYER_DATA_CPU_MAX : r->kind == ROW_YOUTH ? 5 :
+                (r->kind == ROW_DISPLAY || r->kind == ROW_JUNIORES) ? 3 : 2;
     static const char *const youth_words[] = {"0","1","2","3","4"};
     int a = area(CONTROL_X1, y1, ROW_X2, y2, count, NULL, 1, 0);
     for (int i = 0; i < count; i++) {
-        const char *value = r->kind == ROW_JUNIORES ? (i==2?"Reg. + exemption":i?"Regional":"Provincial") : r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
+        const char *value = r->kind == ROW_CPU ? cpu_word[i] : r->kind == ROW_JUNIORES ? (i==2?"Reg. + exemption":i?"Regional":"Provincial") : r->kind == ROW_YOUTH ? youth_words[i] : r->kind == ROW_WINDOW ? window_text[i] : r->kind == ROW_SWITCH ? switch_text[i] : display_text[i];
         if (i == cur) current(a, i, value);
         else choice(a, i, value, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
     }
@@ -407,7 +410,7 @@ static void options_build(void)
 {
     if (!scratch) scratch = rt_alloc_zero(TEXT_SIZE + 16);
     int tab = (int)node_slot(0);
-    if (tab < 1 || tab > 5) {
+    if (tab < 1 || tab > 6) {
         tab = 1;
         set_slot(0, 1);
     }
@@ -425,9 +428,9 @@ static void options_build(void)
     box_text(490, 115, 729, 135, 1, 0, 1, 1, light, tab==5 ? "AI: new game only" : "Saved automatically");
 
     /* The tabs: the open tab as a framed label, the other as a button. */
-    int t = area(160, 142, 729, 168, 5, NULL, 1, 0);
-    static const char *const tab_names[5] = {"Graphics", "Game", "Starter Kit", "Gold", "Nick's Patcher"};
-    for (int i = 1; i <= 5; i++) {
+    int t = area(160, 142, 729, 168, 6, NULL, 1, 0);
+    static const char *const tab_names[6] = {"Graphics", "Game", "Starter Kit", "Gold", "Nick's Patcher", "CPU"};
+    for (int i = 1; i <= 6; i++) {
         if (i == tab) current(t, i - 1, tab_names[i - 1]);
         else choice(t, i - 1, tab_names[i - 1], TAB_ID, (uint32_t)i, green);
     }
@@ -532,6 +535,7 @@ static void apply(const Row *r, int index, int value)
     static const char *const youth_words[] = {"0","1","2","3","4"};
     if (r->kind == ROW_YOUTH && value >= 0 && value < 5) word = youth_words[value];
     if (r->kind == ROW_JUNIORES && value >= 0 && value < 3) word = value==2?"regional-overage":value?"regional":"provincial";
+    if (r->kind == ROW_CPU && value >= 0 && value < PLAYER_DATA_CPU_MAX) word = cpu_word[value];
     if (!word) return;
     char old[1100];
     snprintf(old, sizeof old, "%s", options_string(r->id));
@@ -566,7 +570,7 @@ static void options_input(void)
         uint32_t id = (uint16_t)rd32(g_mem, at), data = rd32(g_mem, at + 0x40);
         if (id == CLOSE_ID) {
             r = CLOSE;
-        } else if (id == TAB_ID && data >= 1 && data <= 5) {
+        } else if (id == TAB_ID && data >= 1 && data <= 6) {
             set_slot(0, data);
             set_slot(2, 0);
             r = REBUILD;

@@ -10,6 +10,8 @@
 #include "intake_arrival_news.h"
 #include "historical_capacity.h"
 #include "historical_names.h"
+#include "options.h"
+#include "startup_workers.h"
 #include "player_import.h"
 #include "intake_ledger.h"
 #include "intake_preference_sort.h"
@@ -57,14 +59,21 @@ static uint32_t get32(const uint8_t *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|
 static unsigned get16(const uint8_t *p){return p[0]|(unsigned)p[1]<<8;}
 static uint32_t crc32_continue(uint32_t c,const uint8_t *p,size_t n)
 {
- /* Reflected CRC-32 lookup table, processed four bits at a time. */
- static const uint32_t table[16]={
+ /* Expand the reflected nibble table locally to process a byte at a time.
+  * Each caller owns its table, including the recovery and startup workers. */
+ static const uint32_t nibble[16]={
   0x00000000u,0x1db71064u,0x3b6e20c8u,0x26d930acu,
   0x76dc4190u,0x6b6b51f4u,0x4db26158u,0x5005713cu,
   0xedb88320u,0xf00f9344u,0xd6d6a3e8u,0xcb61b38cu,
   0x9b64c2b0u,0x86d3d2d4u,0xa00ae278u,0xbdbdf21cu
  };
- while(n--){c^=*p++;c=(c>>4)^table[c&15u];c=(c>>4)^table[c&15u];}return c;
+ uint32_t table[256];
+ for(unsigned i=0;i<256;i++){
+  uint32_t t=(i>>4)^nibble[i&15u];
+  table[i]=(t>>4)^nibble[t&15u];
+ }
+ while(n--)c=(c>>8)^table[(c^*p++)&255u];
+ return c;
 }
 static uint32_t crc32(const uint8_t *p,size_t n){return ~crc32_continue(~0u,p,n);}
 static int leap(int y){return y%4==0&&(y%100!=0||y%400==0);}
@@ -232,6 +241,65 @@ static int free_agent(const uint8_t *r){return (r[430]=='F'&&r[431]=='A')||(!r[1
 
 void historical_intake_clubs_changed(void){historical_careers_reset();}
 
+typedef struct {
+ const uint8_t *rows;
+ size_t bytes;
+ uint32_t expected;
+ int valid;
+} PackChecksum;
+
+typedef struct {
+ const uint8_t *rows;
+ uint32_t first, end, invalid;
+} PackRows;
+
+static void check_pack_crc(void *context)
+{
+ PackChecksum *check=context;
+ check->valid=crc32(check->rows,check->bytes)==check->expected;
+}
+
+static void check_pack_rows(void *context)
+{
+ PackRows *range=context;
+ range->invalid=range->end;
+ for(uint32_t i=range->first;i<range->end;i++){
+  const uint8_t *row=range->rows+(size_t)i*ROW;
+  if(!recovery_row_valid(row,i?row-ROW:NULL)){range->invalid=i;break;}
+ }
+}
+
+/* The checksum and both row ranges read the same immutable buffer. Keep
+ * validation and reporting order deterministic before filtering any rows. */
+static int validate_pack(const uint8_t *rows,uint32_t n,uint32_t checksum,unsigned workers)
+{
+ PackChecksum crc={rows,(size_t)n*ROW,checksum,0};
+ StartupWorker checks[PLAYER_DATA_CPU_MAX-1];
+ PackRows ranges[PLAYER_DATA_CPU_MAX-1];
+ unsigned active=0, parts=1;
+ if(workers>PLAYER_DATA_CPU_MAX)workers=PLAYER_DATA_CPU_MAX;
+ if(workers>=2 && n>=4096 && startup_worker_start(checks,check_pack_crc,&crc)){
+  active=1;parts=workers-1;
+ }else{
+  check_pack_crc(&crc);
+  if(!crc.valid)return 0;
+ }
+ for(unsigned i=0;i<parts;i++){
+  ranges[i]=(PackRows){rows,n*i/parts,n*(i+1)/parts,0};
+  if(i+1<parts && startup_worker_start(&checks[active],check_pack_rows,&ranges[i]))active++;
+  else check_pack_rows(&ranges[i]);
+ }
+ for(unsigned i=0;i<active;i++)startup_worker_join(&checks[i]);
+ if(!crc.valid)return 0;
+ uint32_t invalid=n;
+ for(unsigned i=0;i<parts;i++)if(ranges[i].invalid<ranges[i].end){invalid=ranges[i].invalid;break;}
+ if(invalid==n)return 1;
+ const uint8_t *r=rows+(size_t)invalid*ROW;
+ fprintf(stderr,"recomp: historical intake: invalid row %u (birth=%u day=%u name=%.51s %.51s)\n",
+         invalid+1,get16(r+188),get16(r+190),r+32,r+84);
+ return 0;
+}
+
 static int load_pack(void)
 {
  if(attempted)return pack!=NULL;
@@ -246,17 +314,9 @@ static int load_pack(void)
  FILE *f=host_fopen(path,"rb");if(!f){fprintf(stderr,"recomp: historical intake: no player pack at %s\n",path);return 0;}
  uint8_t h[24];if(fread(h,1,24,f)!=24||memcmp(h,"BOSINPK1",8)||get32(h+8)!=1||get32(h+16)!=ROW||get32(h+12)>LIMIT)goto bad;
  uint32_t n=get32(h+12);size_t bytes=(size_t)n*ROW;uint8_t *p=malloc(bytes?bytes:1);if(!p)goto bad;
- if(fread(p,1,bytes,f)!=bytes||fgetc(f)!=EOF||crc32(p,bytes)!=get32(h+20)){free(p);goto bad;}
- for(uint32_t i=0;i<n;i++){
-  uint8_t *r=p+i*ROW;unsigned year=get16(r+188),day=get16(r+190);uint8_t any=0;for(int k=0;k<32;k++)any|=r[k];
-  if(!any||year<1800||year>9987||day>=(unsigned)(365+leap(year))||get32(r+192)>1||(i&&memcmp(r-ROW,r,32)>=0)){free(p);goto bad;}
-  /* A historical club can have an unresolved country. That is a placement
-   * issue, not a corrupt payload: initial_club defers that person safely.
-   * Rejecting the whole pack here also disabled every valid modern player. */
-  if(!recovery_row_valid(r,i?r-ROW:NULL)){
-   fprintf(stderr,"recomp: historical intake: invalid row %u (birth=%u day=%u name=%.51s %.51s)\n",i+1,year,day,r+32,r+84);
-   free(p);goto bad;
-  }
+ if(fread(p,1,bytes,f)!=bytes||fgetc(f)!=EOF||
+    !validate_pack(p,n,get32(h+20),(unsigned)options_enum(OPT_NEW_GAME_CPU)+1)){
+  free(p);goto bad;
  }
  /* Filter legacy packs too, after validating their entire CRC and layout. */
  uint32_t kept=0;for(uint32_t i=0;i<n;i++)if(gold_intake_birth_allowed(p+i*ROW)){gold_historical_person_fix(p+i*ROW);if(kept!=i)memcpy(p+kept*ROW,p+i*ROW,ROW);kept++;}
@@ -274,7 +334,8 @@ int historical_intake_prepare(const char *dir)
  char folder[1600];if(!*dir){snprintf(folder,sizeof folder,"%s/Data",win_game_dir);dir=folder;}
  HistoricalNameRequest *requests=calloc(count?count:1,sizeof *requests);if(!requests)return 0;
  for(uint32_t i=0;i<count;i++){uint8_t *r=pack+i*ROW;requests[i]=(HistoricalNameRequest){(char *)r+32,(char *)r+84,(char *)r+136};}
- char error[256];int n=historical_names_prepare(dir,requests,count,error,sizeof error);free(requests);
+ unsigned workers=(unsigned)options_enum(OPT_NEW_GAME_CPU)+1;
+ char error[256];int n=historical_names_prepare_parallel(dir,requests,count,error,sizeof error,workers);free(requests);
  if(n<0){fprintf(stderr,"recomp: historical intake names: %s\n",error);historical_capacity_prepare(0);return 0;}return 1;
 }
 uint32_t historical_intake_reserve_count(void){return historical_capacity_extra();}

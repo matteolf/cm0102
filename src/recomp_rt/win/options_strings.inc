@@ -1,5 +1,8 @@
 /* Windows-1252 strings indexed by the original game's UI language IDs.
  * English is the fallback for an absent entry or an unsupported language. */
+{"Player data CPU threads", [UI_ITALIAN] = "Thread CPU per i dati giocatori"},
+{"Check the player catalog\nand prepare imported names",
+ [UI_ITALIAN] = "Verifica il catalogo giocatori\ne prepara i nomi importati"},
 {"Commentary speed",
  [UI_FRENCH] = "Vitesse du commentaire",
  [UI_GERMAN] = "Kommentartempo",
