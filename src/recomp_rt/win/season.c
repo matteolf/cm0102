@@ -606,6 +606,7 @@ RT_WRAP(00828110, create_game)
         if(rt_unwinding)return;
         STARTUP_PHASE("season rules", season_change_new_game());
         if (!rt_unwinding) {season_records_assign_subteams();STARTUP_PHASE("historical player intake", historical_intake_new_game());}
+        if (!rt_unwinding) STARTUP_PHASE("starting youth squads", season_records_assign_starting_youth());
         if (!rt_unwinding) STARTUP_PHASE("youth leagues", (void)youth_leagues_sync());
         if(!rt_unwinding)academy_new_game();
     }

@@ -19,6 +19,7 @@
 #include "season_league_entries.h"
 #include "season_records.h"
 #include "subteam_preparation.h"
+#include "youth_runtime.h"
 #include "season_oceania.h"
 #include "season_domestic_catalog.h"
 #include "season_rules.h"

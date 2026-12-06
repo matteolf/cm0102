@@ -141,4 +141,40 @@ void season_records_assign_subteams(void)
  fclose(f);fprintf(stderr,"recomp: prepared subsidiary clubs: %u players assigned to parent squads\n",assigned);
 }
 
+/* A nonzero club selects the managed club for an explicit Assistant action. */
+static unsigned assign_youth_by_age(uint32_t selected_club)
+{
+ uint32_t staff=rd32(g_mem,0xae23bcu),staff_count=rd32(g_mem,0xae2364u);
+ uint32_t clubs=rd32(g_mem,0xae23b4u),club_count=rd32(g_mem,0xae235cu);
+ if(!staff||!clubs)return 0;
+ unsigned moved=0;
+ for(uint32_t i=0;i<staff_count&&!rt_unwinding;i++){
+  uint32_t person=staff+i*110u;
+  int age=(int16_t)rd16(g_mem,person+0x18);
+  if(!club_team_eligible(CLUB_U20,age)||!rd32(g_mem,person+0x61))continue;
+  uint32_t club=rd32(g_mem,person+0x39);
+  if((selected_club&&club!=selected_club)||club<clubs||(club-clubs)%581u||(club-clubs)/581u>=club_count)continue;
+  unsigned team=youth_squad_for_club(club,age),existing;
+  /* Dedicated academies assign their own age groups in academy_new_game(). */
+  if(team<CLUB_U20||team>CLUB_U14)continue;
+  uint32_t club_id=rd32(g_mem,club);
+  if(club_team_assigned(club_id,i,&existing)&&existing==team)continue;
+  if(selected_club){
+   if(!club_team_move_guest(club,person,team))continue;
+  }else if(!club_team_move(club_id,i,team,age))rt_fatal("cannot assign starting youth squad");
+  moved++;
+ }
+ return moved;
+}
+
+void season_records_assign_starting_youth(void)
+{
+ fprintf(stderr,"recomp: starting youth squads: %u players assigned\n",assign_youth_by_age(0));
+}
+
+unsigned season_records_reassign_youth(uint32_t club)
+{
+ return club?assign_youth_by_age(club):0;
+}
+
 #endif
