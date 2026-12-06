@@ -19,7 +19,7 @@ Use the complete 3.2 package for a fresh installation or an update. The older st
 
 The package includes the game, historical data, pictures, sounds, tactics and the player preparation tool. Installation works offline after the ZIP has been extracted. The Tuscan league catalogue for 2026/27 and the Italy–Uruguay early football data are both included.
 
-[Release notes](docs/release/gold-3.1.1.md) · [Installer archive](downloads/ARCHIVIO.md)
+[Release notes](https://github.com/matteolf/cm0102/releases/tag/v3.2) · [Installer archive](downloads/ARCHIVIO.md)
 
 ## Support Gold Edition
 
