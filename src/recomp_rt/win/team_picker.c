@@ -2,6 +2,7 @@
  * the visible page is sent to the original display's fixed widget pool. */
 #include "win.h"
 #include "ui_strings.h"
+#include "club_name_case.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -173,47 +174,10 @@ RT_WRAP(008228f0, team_picker_input)
     if (!rt_unwinding) rt_ret_cdecl(REBUILD);
 }
 
-/* The database uses single-byte names. Convert all-uppercase display names
- * without changing the saved spelling, matching keys or mixed-case names. */
-static unsigned lower(unsigned c)
-{
-    if ((c >= 'A' && c <= 'Z') || (c >= 0xc0 && c <= 0xde && c != 0xd7)) return c + 32;
-    switch (c) {
-    case 0x8a: return 0x9a;
-    case 0x8c: return 0x9c;
-    case 0x8e: return 0x9e;
-    case 0x9f: return 0xff;
-    default: return c;
-    }
-}
-
-static int lowercase(unsigned c)
-{
-    return (c >= 'a' && c <= 'z') || (c >= 0xdf && c <= 0xff && c != 0xf7) ||
-           c == 0x9a || c == 0x9c || c == 0x9e;
-}
-
-static void title_case(unsigned char *name, unsigned size)
-{
-    unsigned i = 0;
-    for (; i < size && name[i]; i++) if (lowercase(name[i])) return;
-    if (i == size) return;
-    int first = 1;
-    for (i = 0; name[i]; i++) {
-        unsigned c = name[i], lc = lower(c);
-        if (lc != c) {
-            if (!first) name[i] = (unsigned char)lc;
-            first = 0;
-        } else if (c < '0' || c > '9') {
-            first = 1;
-        }
-    }
-}
-
 void o_00542100(void);
 RT_WRAP(00542100, club_display_title_case)
 {
     uint32_t out = rt_arg(2), size = rt_arg(3);
     o_00542100();
-    if (!rt_unwinding && cpu.eax && out && size) title_case(g_mem + out, size);
+    if (!rt_unwinding && cpu.eax && out && size) gold_club_title_case(g_mem + out, size);
 }

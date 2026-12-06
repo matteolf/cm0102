@@ -188,6 +188,7 @@ static int extra_clubs_add(Db *db)
    uint8_t copy[CLUB_SIZE];memcpy(copy,extra_row(db,T_CLUB,template<0?0:template),sizeof copy);
    uint8_t *c=add_row(db,T_CLUB);memcpy(c,copy,sizeof copy);id=(int)(original+added++);fresh=1;put32(c,(uint32_t)id);
    memset(c+4,0,51);memcpy(c+4,name,strlen(name));memset(c+56,0,26);memcpy(c+56,shortname,strlen(shortname));put32(c+83,(uint32_t)ni);
+   gold_club_title_case(c+4,51);gold_club_title_case(c+56,26);
    put32(c+87,UINT32_MAX);put32(c+91,UINT32_MAX);c[95]=255;put32(c+96,UINT32_MAX);put16(c+128,(int)reputation);
    for(int o=155;o<215;o+=4)put32(c+o,UINT32_MAX);
    for(int o=215;o<475;o+=4)put32(c+o,UINT32_MAX);

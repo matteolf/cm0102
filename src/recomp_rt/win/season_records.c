@@ -955,6 +955,7 @@ static int find_source(const char *name, char *folder, size_t room)
 }
 
 
+#include "club_name_case.h"
 #include "unaffiliated_clubs.inc"
 #include "subteam_preparation.inc"
 #include "oceania_records.inc"

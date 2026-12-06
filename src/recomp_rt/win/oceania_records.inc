@@ -130,6 +130,7 @@ static int domestic_file_club(Db *db, const char *names, int nation, int divisio
     char name[51];
     snprintf(name, sizeof name, "%.*s", (int)strcspn(names, "|"), names);
     put32(club, (unsigned)total);
+    gold_club_title_case((unsigned char *)name, sizeof name);
     domestic_file_name(club + 4, 51, name);
     domestic_file_name(club + 56, 26, name);
     put32(club + 83, (unsigned)nation);
