@@ -23,7 +23,7 @@ uint32_t rt_season_year = 2001;
 enum { MEMORY = 0x1000000, CLUB = 0x100000, STAFF = 0x200000,
        STACK = 0x700000, HEAP = 0xc00000 };
 static uint32_t allocation = HEAP;
-static unsigned imported, original_calls;
+static unsigned imported, original_calls, normalized;
 static int load_result = 1, load_unwind;
 static Cpu returned;
 
@@ -61,6 +61,15 @@ void o_0082a9c0(void)
     cpu = (Cpu){(uint32_t)load_result, 2, 3, 4, STACK + 4, 6, 7, 8, 1};
     returned = cpu;
 }
+
+void season_records_normalize_saved_pyramid_names(void)
+{
+    assert(intake_loading && cpu.eax && !rt_unwinding);
+    normalized++;
+}
+
+void season_records_assign_subteams(void) {}
+void academy_new_game(void) {}
 
 void historical_intake_loading(int active){intake_loading=active;}
 void historical_intake_loaded(void)
@@ -142,19 +151,19 @@ int main(int argc, char **argv)
 
     fixture();
     f_0082a9c0();
-    assert(!intake_loading&&imported == 1 && original_calls == 1);
+    assert(!intake_loading&&imported == 1 && original_calls == 1 && normalized == 1);
     assert(!memcmp(&cpu, &returned, sizeof cpu));
     assert(rt_club_roster_count(CLUB) == 51);
     assert(rd32(g_mem, STAFF + 50 * 110 + 0x39) == CLUB);
 
     fixture(); load_result = 0;
     f_0082a9c0();
-    assert(!intake_loading&&imported == 1 && original_calls == 2);
+    assert(!intake_loading&&imported == 1 && original_calls == 2 && normalized == 1);
     assert(!memcmp(&cpu, &returned, sizeof cpu));
 
     fixture(); load_result = 1; load_unwind = 1;
     f_0082a9c0();
-    assert(!intake_loading&&imported == 1 && original_calls == 3 && rt_unwinding);
+    assert(!intake_loading&&imported == 1 && original_calls == 3 && normalized == 1 && rt_unwinding);
     assert(!memcmp(&cpu, &returned, sizeof cpu));
     /* Unwinding must still balance the roster freeze before returning. */
     rt_unwinding = 0;

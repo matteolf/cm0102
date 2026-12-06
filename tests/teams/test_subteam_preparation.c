@@ -1,6 +1,7 @@
 /* File repair and new-game assignment, with real serializer and squad storage. */
 #include "win.h"
 #include "subteam_preparation.h"
+#include "season_records.h"
 #include "club_teams.h"
 #include <assert.h>
 #include <stdlib.h>
@@ -10,6 +11,29 @@ Cpu cpu;uint8_t *g_mem;int rt_unwinding;char win_game_dir[1024];static const cha
 const char *win_data_set_dir(void){return selected;}
 unsigned youth_team_for_club(unsigned club,int age){(void)club;return age<16?CLUB_U16:CLUB_RESERVES;}
 void rt_fatal(const char *fmt,...){(void)fmt;abort();}
+static void check_saved_pyramid_names(void)
+{
+ const uint32_t clubs=0x500000,nations=0x600000;
+ wr32(g_mem,0xae23b4,clubs);wr32(g_mem,0xae235c,8);
+ wr32(g_mem,0xae23a8,nations);wr32(g_mem,0xae2350,2);
+ memcpy(g_mem+nations+83,"ITA",4);
+ memcpy(g_mem+nations+290+83,"ARG",4);
+ for(unsigned i=0;i<8;i++){
+  uint32_t club=clubs+i*581;
+  wr32(g_mem,club+83,i==2?nations+290:nations);
+  strcpy(win_str(club+4),i==1?"AIK":i==3?"MONTAGNA PISTOIESE B":"VIRTUS BOTTEGONE");
+  strcpy(win_str(club+56),i==1?"AIK":i==3?"MONTAGNA PISTOIESE B":"VIRTUS BOTTEGONE");
+  wr32(g_mem,club+87,0x640000);
+ }
+ season_records_normalize_saved_pyramid_names();
+ season_records_normalize_saved_pyramid_names();
+ assert(!strcmp(win_str(clubs+4),"Virtus Bottegone")&&!strcmp(win_str(clubs+56),"Virtus Bottegone"));
+ assert(!strcmp(win_str(clubs+581+4),"AIK"));
+ assert(!strcmp(win_str(clubs+2*581+4),"VIRTUS BOTTEGONE"));
+ assert(!strcmp(win_str(clubs+3*581+4),"Montagna Pistoiese B"));
+ assert(!strcmp(win_str(clubs+4*581+4),"VIRTUS BOTTEGONE"));
+ assert(rd32(g_mem,clubs+87)==0x640000 && rd32(g_mem,clubs+83)==nations);
+}
 int main(int argc,char **argv)
 {
  assert(argc==2);selected=argv[1];char report[512];assert(season_records_prepare_subteams(selected,report,sizeof report));puts(report);
@@ -24,5 +48,6 @@ int main(int argc,char **argv)
  season_records_assign_subteams();
  for(unsigned i=0;i<70;i++){unsigned t;assert(club_team_assigned(i<65?0:1,i,&t)&&t==CLUB_U16);}
  assert(season_records_prepare_subteams(selected,report,sizeof report));puts(report);
+ check_saved_pyramid_names();
  club_teams_reset();free(g_mem);puts("Actual club removal, source identity and all 70 Under assignments passed");
 }

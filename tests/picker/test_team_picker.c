@@ -115,8 +115,13 @@ int main(void)
     click(0x1f, 0);
     assert(list() == page_size && strstr(selected_label, "Tutte"));
     assert(rd32(g_mem, POINTERS) == CLUBS);
-    check_name("CITT\xc0 DI SANT'ANGELO", "Citt\xe0 Di Sant'Angelo");
+    check_name("CITT\xc0 DI SANT'ANGELO", "Citt\xe0 di Sant'Angelo");
     check_name("Inter Miami CF", "Inter Miami CF");
+    check_name("VIRTUS BOTTEGONE ASD", "Virtus Bottegone ASD");
+    check_name("CAMAIORE CALCIO SSD ARL", "Camaiore Calcio SSD ARL");
+    check_name("MONTAGNA PISTOIESE B", "Montagna Pistoiese B");
+    check_name("OLIMPIA PISTOIESE S.S.D A", "Olimpia Pistoiese S.S.D A");
+    check_name("AGOVV", "AGOVV");
     free(g_mem);
     return 0;
 }

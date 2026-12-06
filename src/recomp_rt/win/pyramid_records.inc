@@ -70,6 +70,10 @@ static int italian_pyramid_records(Db *db)
             domestic_file_name(extra_row(db, T_CLUB, club) + 4, 51, canonical);
             touch(db, T_CLUB);
         }
+        uint8_t *record = extra_row(db, T_CLUB, club);
+        int renamed = gold_club_title_case(record + 4, 51);
+        renamed |= gold_club_title_case(record + 56, 26);
+        if (renamed) touch(db, T_CLUB);
         pyramid_seeds[pyramid_seed_count++] = (PyramidSeed){group, club};
     }
     int added = next_id(db, T_CLUB) - first;
@@ -102,4 +106,39 @@ void season_records_seed_pyramid(void)
         assigned++;
     }
     if (assigned) fprintf(stderr, "recomp: Italy: seeded %zu clubs in the domestic pyramid\n", assigned);
+}
+
+/* Older careers stored the federation's display spelling in both club
+ * fields. Match the exact catalogue label before updating an existing club. */
+void season_records_normalize_saved_pyramid_names(void)
+{
+    uint32_t clubs = rd32(g_mem, 0xae23b4u), total = rd32(g_mem, 0xae235cu);
+    uint32_t nations = rd32(g_mem, 0xae23a8u), nation_count = rd32(g_mem, 0xae2350u);
+    if (!clubs || !nations || nation_count > total / 2 || total > (UINT32_MAX - clubs) / CLUB_SIZE)
+        return;
+
+    for (uint32_t i = 0; i < total - 2 * nation_count; i++) {
+        uint8_t *club = g_mem + clubs + i * CLUB_SIZE;
+        uint32_t nation = gets32(club + 83);
+        if (nation < nations || (nation - nations) % 290u ||
+            (nation - nations) / 290u >= nation_count || memcmp(g_mem + nation + 83, "ITA", 3))
+            continue;
+
+        char original[52];
+        field(club + 4, 51, original);
+        unsigned char display[52];
+        size_t original_length = strlen(original);
+        memcpy(display, original, original_length + 1);
+        if (!gold_club_title_case(display, sizeof display)) continue;
+
+        for (size_t j = 0; j < sizeof italian_pyramid_roster / sizeof *italian_pyramid_roster; j++) {
+            const char *names = italian_pyramid_roster[j].club;
+            if (!names) continue;
+            size_t length = strcspn(names, "|");
+            if (length != original_length || memcmp(original, names, length)) continue;
+            memcpy(club + 4, display, length);
+            gold_club_title_case(club + 56, 26);
+            break;
+        }
+    }
 }

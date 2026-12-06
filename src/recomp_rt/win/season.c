@@ -38,6 +38,7 @@
 #include "season_change.h"
 #include "caps_wide.h"
 #include "season_dates.h"
+#include "season_records.h"
 #include "subteam_preparation.h"
 #include "season_intl.h"
 #include "historical_intake.h"
@@ -562,7 +563,10 @@ RT_WRAP(0082a9c0, load_game)
     rt_club_roster_freeze(1);
     roster_load_game_body();
     rt_club_roster_freeze(0);
-    if (!rt_unwinding && cpu.eax) database_integrity_loaded();
+    if (!rt_unwinding && cpu.eax) {
+        season_records_normalize_saved_pyramid_names();
+        database_integrity_loaded();
+    }
     rt_club_roster_reset();
     /* Repair restored references after roster caches are released. Loading
      * must never insert people; the first actual date advance resumes intake. */
