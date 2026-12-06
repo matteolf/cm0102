@@ -1,0 +1,168 @@
+{
+  "version": "3.1.1",
+  "file": "CM0102-Gold-Edition-3.1.1-Setup.exe",
+  "bytes": 665980443,
+  "sha256": "4b646a717b4c95d971cc03708066b41f2d73cd498ae7d29dba2a9616fa535915",
+  "parts": [
+    {
+      "name": "Gold-Edition-3.1.1.001",
+      "bytes": 20971520,
+      "sha256": "a13accd84b2d76f94832f188757129091f11ac62f4fee732ccac0bdedef2236c"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.002",
+      "bytes": 20971520,
+      "sha256": "d4283890504584d0e9f5a86a1bffb4a48ce075eec21f14db515744196e101967"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.003",
+      "bytes": 20971520,
+      "sha256": "7ec4200775f0d9be6d9c50326d661e41da23082d33627aa5cf242ec2b686bd1a"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.004",
+      "bytes": 20971520,
+      "sha256": "57377c0fef87dfffb0a227c396aec5e7ccc8c8094d722834788ec6051981c2d6"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.005",
+      "bytes": 20971520,
+      "sha256": "4ce87a3e499f0a30f18ceae7ed4e21242a86e52e2f2ebc136abf3a9032fbbd3b"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.006",
+      "bytes": 20971520,
+      "sha256": "a512e5142af710e37f946b673fdb72e83b4a57cee6d9dbcd870e3b800cbb2d4f"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.007",
+      "bytes": 20971520,
+      "sha256": "0ccfcd2c03955a580f0ee0aa86e87e8f6b85b7c27c8644c173e8b8c4ba8a8a74"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.008",
+      "bytes": 20971520,
+      "sha256": "f6b1c656e57a366ef44afc9587275cb1921b6ad4ba8bd4fafe6645060c279666"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.009",
+      "bytes": 20971520,
+      "sha256": "396ef874af0747130d61e3230ab4a7e9b252d573c1dd167ffeb3abe637029b0b"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.010",
+      "bytes": 20971520,
+      "sha256": "218e26bb5b71febd56383be2863959f0a3a6a89f9d0fa99b17c853e1d219aced"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.011",
+      "bytes": 20971520,
+      "sha256": "a83f624eb2846be0bc6749d82868dd8e4b7e33c5bda20ff40643913085834070"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.012",
+      "bytes": 20971520,
+      "sha256": "b42ac7d9dc852969898b13ee05622cd82ad27ea0c64b68ce0f5649ef9aa57952"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.013",
+      "bytes": 20971520,
+      "sha256": "5e4bf0790d8732505060bee3b871ae7ee195021d52834ce235d1570e6d5d987a"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.014",
+      "bytes": 20971520,
+      "sha256": "cb12342726a4cff0da1bc5eb9a3dcd1d5584db8a59c6987333711ce00dcd63cf"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.015",
+      "bytes": 20971520,
+      "sha256": "635b12186aa7fd6ca2863bbc9cdaecd89fdfa0560e7b299e6ce1c51a6935a05e"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.016",
+      "bytes": 20971520,
+      "sha256": "ea7a4439bf9f13c23f84555833d5ffad40095b29bb9ca5a0a34eb23e3a29570e"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.017",
+      "bytes": 20971520,
+      "sha256": "45a71c61f08d225ae571d2c1a1d9c87b55bed16298377e642ab9151f7155b520"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.018",
+      "bytes": 20971520,
+      "sha256": "efcb1a12cf8b296c2d88cec6e5d03808cc3366ae84f356c0af9305361f180c13"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.019",
+      "bytes": 20971520,
+      "sha256": "b0688c5822a7d6b7c12939856d9ac4d71cff64edd0c151d8c37dd985dc5eb229"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.020",
+      "bytes": 20971520,
+      "sha256": "38b66e1643fd901ca658d6017a810131af22a9b2fca285015b1eadaa1374ca64"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.021",
+      "bytes": 20971520,
+      "sha256": "1ef8741cace5ce4719a77bf1895e1b251ae8cf9bbd20eefbdfaabe94c10297b2"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.022",
+      "bytes": 20971520,
+      "sha256": "6e6887ef27273eaed0b4b2f5e124202092596c954296f1f68d9630fb3930592f"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.023",
+      "bytes": 20971520,
+      "sha256": "6d3f5cb1be7e9a571305d1556ecf5755dc5b0b7eedd18233317862e6a8abbffb"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.024",
+      "bytes": 20971520,
+      "sha256": "f825c9ca793175657d4823264d03360fb757e9f07a05bd048380e61e96969530"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.025",
+      "bytes": 20971520,
+      "sha256": "0efaaef889b7d8bb30f599b24b868c00aca0c3ced496b3545b212d093f923133"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.026",
+      "bytes": 20971520,
+      "sha256": "e8530a17133eecab503592789e3d06f26266305fdb40475dc8deff1b4e4d7a25"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.027",
+      "bytes": 20971520,
+      "sha256": "eeb043a0cdc1a83f61d480b3137a2b47be5b8c7286b49957a527a1d3d1dcf93c"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.028",
+      "bytes": 20971520,
+      "sha256": "5e4ac80d8e18bf92861f20b9a6b5b7722e228b214b668b7a560695f8ef0fd2e7"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.029",
+      "bytes": 20971520,
+      "sha256": "80383a13bd4244b00407028b4763e3d47ded87ea1d7be5ff5befa992500c986f"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.030",
+      "bytes": 20971520,
+      "sha256": "adb19c84150ec0636562b3e30a9b7b4e590f6715c9ef6f28167f19d0fd10b414"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.031",
+      "bytes": 20971520,
+      "sha256": "1f123d864913b76e00041f54c865aaddfd60ed248166dc214dd33beee0b87c9c"
+    },
+    {
+      "name": "Gold-Edition-3.1.1.032",
+      "bytes": 15863323,
+      "sha256": "c6db11a16ea976ac845d00537b0f93aa290d62d0573c5a43333c69465fddae8f"
+    }
+  ]
+}
