@@ -1,6 +1,7 @@
 /* Select Team still builds and sorts its full list of eligible clubs. Only
  * the visible page is sent to the original display's fixed widget pool. */
 #include "win.h"
+#include "playable_divisions.h"
 #include "ui_strings.h"
 #include "club_name_case.h"
 
@@ -97,6 +98,12 @@ uint32_t rt_team_picker_page(uint32_t clubs, unsigned count, uint32_t area)
     uint32_t category = slot(FILTER_SLOT), menu = slot(MENU_SLOT);
     unsigned page = slot(menu ? CATEGORY_PAGE_SLOT : PAGE_SLOT);
     if (rt_unwinding) return 0;
+    unsigned eligible = 0;
+    for (unsigned i = 0; i < count; i++) {
+        uint32_t club = rd32(g_mem, clubs + i * 4);
+        if (playable_club_allowed(club)) wr32(g_mem, clubs + eligible++ * 4, club);
+    }
+    count = eligible;
     uint32_t *categories = NULL;
     if (menu) {
         /* Include All as a separate first row, and deduplicate by competition

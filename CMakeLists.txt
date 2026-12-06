@@ -130,7 +130,7 @@ if(NOT WIN32)
     add_executable(dynamic_picker_test tests/picker/test_dynamic_picker.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/role_editor.c)
     target_include_directories(dynamic_picker_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME dynamic_picker COMMAND dynamic_picker_test)
-    add_executable(team_picker_test tests/picker/test_team_picker.c src/recomp_rt/win/team_picker.c)
+    add_executable(team_picker_test tests/picker/test_team_picker.c src/recomp_rt/win/team_picker.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(team_picker_test PRIVATE src/recomp_rt)
     add_test(NAME team_picker COMMAND team_picker_test)
     add_executable(prospect_arrivals_test tests/teams/test_prospect_arrivals.c
@@ -273,7 +273,7 @@ if(NOT WIN32)
     add_test(NAME historical_super COMMAND historical_super_test)
     add_executable(youth_leagues_ui_test tests/teams/test_youth_leagues_ui.c
         src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_leagues_runtime.c
-        src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c)
+        src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(youth_leagues_ui_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME youth_leagues_ui COMMAND youth_leagues_ui_test)
     add_executable(youth_competition_screen_test tests/teams/test_youth_competition_screen.c
@@ -301,7 +301,7 @@ if(NOT WIN32)
     add_executable(career_club_repair_test tests/import/test_repair_career_clubs.c src/recomp_rt/host/posix.c)
     target_include_directories(career_club_repair_test PRIVATE src/recomp_rt)
     add_test(NAME career_club_repair COMMAND career_club_repair_test)
-    add_executable(setup_league_groups_test tests/options/test_setup_league_groups.c)
+    add_executable(setup_league_groups_test tests/options/test_setup_league_groups.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(setup_league_groups_test PRIVATE src/recomp_rt src/recomp_rt/win)
     target_compile_options(setup_league_groups_test PRIVATE -ffunction-sections -fdata-sections)
     if(APPLE)
@@ -505,7 +505,7 @@ if(NOT WIN32)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
         src/recomp_rt/win/season_change.c src/recomp_rt/win/academy_state.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
-        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/role_editor.c src/recomp_rt/win/attribute_trends.c src/recomp_rt/win/draw.c src/recomp_rt/win/intake_arrival_news.c src/recomp_rt/win/player_market.c)
+        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/role_editor.c src/recomp_rt/win/attribute_trends.c src/recomp_rt/win/draw.c src/recomp_rt/win/intake_arrival_news.c src/recomp_rt/win/player_market.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(season_part_test PRIVATE include src/recomp_rt/win src/recomp_rt src/cm3)
     target_link_libraries(season_part_test PRIVATE m)
     add_test(NAME season_part COMMAND season_part_test)
@@ -674,7 +674,7 @@ if(NOT WIN32)
     add_test(NAME player_import_reload_code_off COMMAND player_import_reload_test --season-code-off)
     add_executable(setup_preset_test tests/options/test_setup_preset.c
         src/recomp_rt/win/setup_preset.c src/recomp_rt/win/season_league_entries.c
-        src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
+        src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(setup_preset_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME setup_preset COMMAND setup_preset_test)
     add_executable(historical_names_test tests/intake/test_names.c
