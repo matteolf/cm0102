@@ -24,6 +24,7 @@
 #include "scout_assignments.h"
 #include "youth_settings.h"
 #include "youth_leagues_runtime.h"
+#include "subteam_preparation.h"
 
 #include <stdio.h>
 
@@ -45,6 +46,7 @@ extern const uint32_t rt_site_squad_clear, rt_site_squad_filter;
 #define PENALTY_VIEW 0x800u      /* node slot 7: the Penalty Takers view */
 #define REBUILD 0xfffffff5u      /* -0xb: the screen loop builds the screen again (0x7fd3a9) */
 #define NEW_SCREEN 0xfffffffcu   /* -4: build the screen on top, after a push (as the start screen menu) */
+#define REDISTRIBUTE_YOUTH_KIND 10u
 #define VIEWS_KIND 4u            /* the data of the Team views item (views.c) */
 #define CELL_BUTTON 0x8040a0u    /* the cell button create, for the Assistant button of another club */
 #define BUTTON_COLOUR 0xae317eu  /* u16 colours of the Clear Squad button (0x458ad0) */
@@ -76,17 +78,22 @@ static uint32_t display(void)
  * (a save differs after one more block of 11 bytes), so squad_views on and off must make the same blocks. */
 static uint32_t text(int i)
 {
-    static const char *const texts[2][10] = {
+    static const char *const texts[2][11] = {
         {"Assistant", "Pick best team", "Pick most match-fit team", "Pick under-21 team", "Clear squad",
-         "Undo clear", "Team views", "Club teams", "Coach assignments", "Scout assignments"},
+         "Undo clear", "Team views", "Club teams", "Coach assignments", "Scout assignments", "Redistribute by age"},
         {"Assistente", "Migliore formazione", "Formazione pi\xf9 in forma", "Formazione under 21", "Svuota formazione",
-         "Annulla svuotamento", "Viste della squadra", "Squadre del club", "Assegnazioni preparatori", "Assegnazioni osservatori"},
+         "Annulla svuotamento", "Viste della squadra", "Squadre del club", "Assegnazioni preparatori", "Assegnazioni osservatori", "Ridistribuisci per et\xe0"},
     };
-    static uint32_t at[2][10];
+    static uint32_t at[2][11];
     unsigned language = ui_is_italian();
     if (!at[language][0])
-        for (int k = 0; k < 10; k++) at[language][k] = rt_alloc_str(texts[language][k]);
+        for (int k = 0; k < 11; k++) at[language][k] = rt_alloc_str(texts[language][k]);
     return at[language][i];
+}
+
+static int can_redistribute_youth(uint32_t club)
+{
+    return club && youth_category_enabled_for(club,CLUB_U20) && youth_club_playable(club);
 }
 
 void o_008040a0(void);
@@ -186,6 +193,7 @@ static void tactics_button(void)
  popup_item(popup,text(undo?5:4),TACTICS_CLEAR_ID,undo!=0);
  if(options_bool(OPT_SQUAD_VIEWS))popup_item(popup,text(6),TACTICS_PICK_ID,4);
  popup_item(popup,text(7),TACTICS_PICK_ID,5);
+ if(can_redistribute_youth(club))popup_item(popup,text(10),TACTICS_PICK_ID,REDISTRIBUTE_YOUTH_KIND);
  if(!rt_unwinding)cpu=result;
 }
 void o_0089f710(void);
@@ -197,6 +205,7 @@ RT_WRAP(0089f710,tactics_assistant_input)
  uint32_t t=tactics_context();if(!t){o_0089f710();return;}
  uint32_t club=rd32(g_mem,t),team=rd32(g_mem,t+8),kind=rd32(g_mem,at+0x40);int changed=0;
  if(id==TACTICS_CLEAR_ID){uint32_t a[]={club,team,kind!=0,0};call_this(0x896fe0u,rd32(g_mem,0xde1d08u),4,a);changed=1;}
+ else if(kind==REDISTRIBUTE_YOUTH_KIND){if(can_redistribute_youth(club))changed=season_records_reassign_youth(club)>0;}
  else if(kind>=1&&kind<=3){uint16_t masks[11];for(unsigned i=0;i<11;i++)masks[i]=rd16(g_mem,t+0xe44+0x12d+2*i);changed=picker_pick_formation(club,team,(int)kind,masks)>0;}
  else {
   if(kind==4)views_open(club,team);else if(kind==5)club_teams_open(club);else if(kind==6)coach_assignments_open(club);else if(kind==7)scout_assignments_open(club);else {o_0089f710();return;}
@@ -251,7 +260,9 @@ RT_WRAP(008040a0, cell_button)
     popup_item(popup,text(7),PICK_ID,5);
     popup_item(popup,text(8),PICK_ID,6);
     popup_item(popup,text(9),PICK_ID,7);
-    under_items(popup,node_slot(0),0);
+    uint32_t club=node_slot(0);
+    if(can_redistribute_youth(club))popup_item(popup,text(10),PICK_ID,REDISTRIBUTE_YOUTH_KIND);
+    under_items(popup,club,0);
     cpu.eax = button;
 }
 
@@ -278,6 +289,11 @@ RT_WRAP(004671f0, squad_input)
         if(youth_category_enabled_for(club,group) && youth_club_playable(club)) {
             club_teams_open_category(club,group);if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);
         } else rt_ret_cdecl(REBUILD);
+        return;
+    }
+    if(kind==REDISTRIBUTE_YOUTH_KIND){
+        if(can_redistribute_youth(club))season_records_reassign_youth(club);
+        if(!rt_unwinding)rt_ret_cdecl(REBUILD);
         return;
     }
     if(kind==7){scout_assignments_open(club);if(!rt_unwinding)rt_ret_cdecl(NEW_SCREEN);return;}

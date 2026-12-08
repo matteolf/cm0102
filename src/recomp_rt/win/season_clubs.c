@@ -3,6 +3,7 @@
  * division pointer (+0x57) of club records in the game's memory, and only in a season game. */
 #include "win.h"
 #include "season.h"
+#include "start_date.h"
 #include "season_clubs.h"
 #include "season_tur_groups.h"
 #include "season_arg_zones.h"
@@ -712,7 +713,9 @@ static void move_clubs(int season)
     if (to_lower)
         fprintf(stderr, "recomp: club moves: %d clubs that leave a group division of a new form go to its lower division\n",
                 to_lower);
-    /* Write the moves. */
+    /* A January–May start seeds the upcoming UEFA edition from the
+     * source's completed standings. Keep the division paired with its rank. */
+    int keep_standings = start_date_before_june(season);
     int moved = 0;
     for (int i = 0; i < count; i++) {
         if (club[i].div != club[i].db_div) {
@@ -721,7 +724,8 @@ static void move_clubs(int season)
              * database division: the club comes from there. FraLgeCup::collect_entrants 0x5bd160 takes 14 French
              * National clubs whose last division is set and is not CFA (0x5bd222..0x5bd249) and stops at
              * fra_lge_cup.cpp 73 (0x5bca3a) without 54 entrants. A club that had no division keeps its value. */
-            if (club[i].db_div) wr32(g_mem, club[i].at + CLUB_LAST_DIVISION, club[i].db_div);
+            if (club[i].db_div && (!keep_standings || !rd32(g_mem, club[i].at + CLUB_LAST_DIVISION)))
+                wr32(g_mem, club[i].at + CLUB_LAST_DIVISION, club[i].db_div);
             moved++;
         }
     }

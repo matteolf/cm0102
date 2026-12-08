@@ -1,3 +1,4 @@
+#include "startup_workers.h"
 /* The Gold Edition Options box (spec 2026-10-16-features-0.5.0, slice 6; #56).
  *
  * A box the size of the original's Game Settings box (build 0x823950), with every option of the settings
@@ -117,7 +118,7 @@ typedef struct {
 } Row;
 
 static const Row rows[] = {
-    {6, OPT_NEW_GAME_CPU, ROW_CPU, "Player data CPU threads", "Check the player catalog\nand prepare imported names"},
+    {6, OPT_NEW_GAME_CPU, ROW_CPU, "CPU threads", "Database, saves and supported\nmatch operations"},
     {2, OPT_COMMENTARY_SPEED, ROW_COMMENTARY, "Commentary speed", "Also saved in the match menu.\nApplies to later matches."},
     {4, OPT_PRESTIGE_INTEREST, ROW_SWITCH, "Interest in higher-reputation clubs", "Includes young players\nContract still to negotiate"},
 #define NICK_OPTION(symbol, key, label, choices) {5, OPT_NICK_##symbol, ROW_NICK, label, "Choose / Disable\nSaved immediately"},
@@ -167,7 +168,7 @@ static const Row rows[] = {
 };
 #define ROW_COUNT ((int)(sizeof rows / sizeof rows[0]))
 
-static const char *const cpu_word[] = {"1", "2", "3", "4", "5", "6"};
+static const char *const cpu_word[] = {"1", "2", "3", "4", "5", "6", "Auto"};
 static const char *const switch_text[] = {"On", "Off"}, *const switch_word[] = {"on", "off"};
 static const char *const window_text[] = {"Full screen", "Windowed"};
 static const char *const display_text[] = {"1280x800", "Classic", "Desktop"};
@@ -389,7 +390,7 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
         return;
     }
     int cur = current_index(r);
-    int count = r->kind == ROW_CPU ? PLAYER_DATA_CPU_MAX : r->kind == ROW_YOUTH ? 5 :
+    int count = r->kind == ROW_CPU ? PLAYER_DATA_CPU_MAX + 1 : r->kind == ROW_YOUTH ? 5 :
                 (r->kind == ROW_DISPLAY || r->kind == ROW_JUNIORES) ? 3 : 2;
     static const char *const youth_words[] = {"0","1","2","3","4"};
     int a = area(CONTROL_X1, y1, ROW_X2, y2, count, NULL, 1, 0);
@@ -399,6 +400,12 @@ static void build_row(const Row *r, int index, int y1, int y2, uint32_t green, u
         else choice(a, i, value, VALUE_ID, (uint32_t)index * 16u + (uint32_t)i, green);
     }
     const char *n = r->note;
+    char cpu_note[96];
+    if (r->kind == ROW_CPU && cur == PLAYER_DATA_CPU_MAX) {
+        snprintf(cpu_note, sizeof cpu_note, "%s %u",
+                 option_text("Automatic worker limit"), startup_worker_auto_limit());
+        n = cpu_note;
+    }
     if (r->id == OPT_DISPLAY && win_short_screen()) n = "Next start. Classic suits this screen";
     row_note(index == failed_row ? "Not saved: settings.txt cannot be written" : n,
              y2+2, note_height, light);
@@ -535,7 +542,8 @@ static void apply(const Row *r, int index, int value)
     static const char *const youth_words[] = {"0","1","2","3","4"};
     if (r->kind == ROW_YOUTH && value >= 0 && value < 5) word = youth_words[value];
     if (r->kind == ROW_JUNIORES && value >= 0 && value < 3) word = value==2?"regional-overage":value?"regional":"provincial";
-    if (r->kind == ROW_CPU && value >= 0 && value < PLAYER_DATA_CPU_MAX) word = cpu_word[value];
+    if (r->kind == ROW_CPU && value >= 0 && value <= PLAYER_DATA_CPU_MAX)
+        word = value == PLAYER_DATA_CPU_MAX ? "auto" : cpu_word[value];
     if (!word) return;
     char old[1100];
     snprintf(old, sizeof old, "%s", options_string(r->id));

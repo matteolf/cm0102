@@ -28,4 +28,6 @@ static inline int gold_subteams_source_club(const char *dir,int original)
 }
 int season_records_prepare_subteams(const char *dir,char *report,size_t room);
 void season_records_assign_subteams(void);
+void season_records_assign_starting_youth(void);
+unsigned season_records_reassign_youth(uint32_t club);
 #endif

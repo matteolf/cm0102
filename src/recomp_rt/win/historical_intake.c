@@ -41,7 +41,7 @@ static uint8_t *pack;
 static uint32_t *contract_owners,contract_owner_count;
 static unsigned placement_warnings;
 static uint32_t count,staff_cursor,generation;
-static int attempted,regenerating,last_year,last_day=-1,preparing_data;
+static int attempted,regenerating,last_year,last_day=-1,preparing_data,preparing_start_screen;
 static uint32_t reconcile_cursor,reconcile_added;
 static unsigned reconcile_wait;
 static int reconcile_active;
@@ -237,6 +237,14 @@ static int free_agent(const uint8_t *r){return (r[430]=='F'&&r[431]=='A')||(!r[1
 
 #include "historical_pack.inc"
 #include "start_date.h"
+static StartDate historical_starting_date(void)
+{
+ int year=season_start_year();
+ StartDate date;
+ if(start_date_read(year,&date))return date;
+ return (StartDate){year,7,1};
+}
+static int source_birth_shift, game_birth_shift, game_joined_shift;
 #include "historical_careers.inc"
 
 void historical_intake_clubs_changed(void){historical_careers_reset();}
@@ -315,7 +323,7 @@ static int load_pack(void)
  uint8_t h[24];if(fread(h,1,24,f)!=24||memcmp(h,"BOSINPK1",8)||get32(h+8)!=1||get32(h+16)!=ROW||get32(h+12)>LIMIT)goto bad;
  uint32_t n=get32(h+12);size_t bytes=(size_t)n*ROW;uint8_t *p=malloc(bytes?bytes:1);if(!p)goto bad;
  if(fread(p,1,bytes,f)!=bytes||fgetc(f)!=EOF||
-    !validate_pack(p,n,get32(h+20),(unsigned)options_enum(OPT_NEW_GAME_CPU)+1)){
+    !validate_pack(p,n,get32(h+20),startup_worker_limit())){
   free(p);goto bad;
  }
  /* Filter legacy packs too, after validating their entire CRC and layout. */
@@ -325,16 +333,24 @@ static int load_pack(void)
  fclose(f);pack=p;count=n;append_historical_pack();snprintf(pack_source,sizeof pack_source,"%s",path);fprintf(stderr,"recomp: historical intake: %u real players loaded\n",count);return 1;
 bad:fclose(f);fprintf(stderr,"recomp: historical intake: rejected damaged player pack %s\n",path);return 0;
 }
-int historical_intake_prepare(const char *dir)
+void historical_intake_date_shifts(int source_birth,int game_birth,int game_joined)
+{
+ source_birth_shift=source_birth;
+ game_birth_shift=game_birth;
+ game_joined_shift=game_joined;
+}
+
+int historical_intake_prepare(const char *dir,int start_screen)
 {
  preparing_data=dir!=NULL;
+ preparing_start_screen=start_screen;
  if(!load_pack()){historical_capacity_prepare(0);return 0;}
  if(!historical_capacity_prepare(count+4096u))return 0;
  if(!dir)return 1;
  char folder[1600];if(!*dir){snprintf(folder,sizeof folder,"%s/Data",win_game_dir);dir=folder;}
  HistoricalNameRequest *requests=calloc(count?count:1,sizeof *requests);if(!requests)return 0;
  for(uint32_t i=0;i<count;i++){uint8_t *r=pack+i*ROW;requests[i]=(HistoricalNameRequest){(char *)r+32,(char *)r+84,(char *)r+136};}
- unsigned workers=(unsigned)options_enum(OPT_NEW_GAME_CPU)+1;
+ unsigned workers=startup_worker_limit();
  char error[256];int n=historical_names_prepare_parallel(dir,requests,count,error,sizeof error,workers);free(requests);
  if(n<0){fprintf(stderr,"recomp: historical intake names: %s\n",error);historical_capacity_prepare(0);return 0;}return 1;
 }
@@ -354,16 +370,21 @@ static void apply_starting_profiles(void)
   int born=rd16(g_mem,at+18),day=(int16_t)rd16(g_mem,at+16),m,d;
   if(ni<nn&&nb&&born>=1800&&day>=0&&day<365+(rd32(g_mem,at+20)!=0)){
    month_day(rd32(g_mem,at+20)?2000:2001,day,&m,&d);
-   if(string_at(nb+ni*290u+4)&&!index_aliases(win_str(first+a*60),win_str(last+b*60),ci<cn&&string_at(cb+ci*60)?win_str(cb+ci*60):"",born,doy(born,m,d),win_str(nb+ni*290u+4),gold_ae_nation(win_str(nb+ni*290u+4)),i+1))rt_fatal("cannot index starting player aliases");
+   born+=source_birth_shift;
+   int last_day=month_days(born,m),birthday=doy(born,m,d>last_day?last_day:d);
+   if(string_at(nb+ni*290u+4)&&!index_aliases(win_str(first+a*60),win_str(last+b*60),
+      ci<cn&&string_at(cb+ci*60)?win_str(cb+ci*60):"",born,birthday,win_str(nb+ni*290u+4),
+      gold_ae_nation(win_str(nb+ni*290u+4)),i+1))rt_fatal("cannot index starting player aliases");
   }
  }
- historical_starting_careers();
+ historical_starting_careers(preparing_start_screen);
  unsigned changed=0,matured=0;
  for(uint32_t i=0;i<count;i++){
   const uint8_t *r=pack+i*ROW;pair_key(key,(char*)r+32,(char*)r+84);uint32_t id=map_get(&live,key);if(!id)id=alias_present(r);if(!id||id==UINT32_MAX)continue;
   uint32_t at=staff+(id-1)*110,pid=rd32(g_mem,at+0x61);int born=rd16(g_mem,at+0x12),day=(int16_t)rd16(g_mem,at+0x10),m,d;
-  if(born!=(int)get16(r+188)||day<0||day>=365+(rd32(g_mem,at+0x14)!=0))continue;
-  month_day(rd32(g_mem,at+0x14)?2000:2001,day,&m,&d);if(doy(born,m,d)!=(int)get16(r+190))continue;
+  born+=source_birth_shift;
+  if(pid>=pn||born!=(int)get16(r+188)||day<0||day>=365+(rd32(g_mem,at+0x14)!=0))continue;
+  month_day(rd32(g_mem,at+0x14)?2000:2001,day,&m,&d);if(doy(born,m,d>month_days(born,m)?month_days(born,m):d)!=(int)get16(r+190))continue;
   uint32_t p=players+pid*70;if(rd32(g_mem,p)!=pid)continue;
   uint8_t before[70];memcpy(before,g_mem+p,70);
   if(historical_choose_profile(g_mem+p,r+352))historical_best_personality(g_mem+at+0x56,r+422);
@@ -371,7 +392,7 @@ static void apply_starting_profiles(void)
  }
  /* Apply after all source comparisons, once, while attributes are absolute.
   * A restored save never enters this path. */
- StartDate initial={season_start_year(),1,1};start_date_read(season_start_year(),&initial);
+ StartDate initial=historical_starting_date();
  int initial_day=doy(initial.year,initial.month,initial.day);
  for(uint32_t i=0;i<sn;i++){
   uint32_t at=staff+i*110,pid=rd32(g_mem,at+0x61);
@@ -380,7 +401,7 @@ static void apply_starting_profiles(void)
   uint8_t *p=g_mem+players+pid*70;int before=(int16_t)get16(p+5);
   int bm,dd;month_day(rd32(g_mem,at+20)?2000:2001,bd,&bm,&dd);
   int birthday=doy(initial.year,bm,dd>month_days(initial.year,bm)?month_days(initial.year,bm):dd);
-  historical_database_mature(p,initial.year-born-(initial_day<birthday));
+  historical_database_mature(p,initial.year-born-game_birth_shift-(initial_day<birthday));
   matured+=(int16_t)get16(p+5)!=before;
  }
  map_free(&live);map_free(&aliases);fprintf(stderr,"recomp: new-career base profiles: %u source updates, %u age/potential corrections before native initialization\n",changed,matured);
@@ -391,7 +412,12 @@ void historical_intake_before_id_pass(void)
   * reference is still a row ID, so extending the table cannot dangle pointers.
   * Saved worlds already contain these records and do not take this path. */
  uint32_t extra=historical_capacity_extra();
- if(!preparing_data||!extra)return;
+ if(!preparing_data)return;
+ preparing_data=0;
+ if(!extra){
+  apply_starting_profiles();
+  return;
+ }
  uint32_t base=rd32(g_mem,0xae23c8u),n=rd32(g_mem,0xae2370u);
  if(!base||n>2000000u-extra)rt_fatal("historical intake: invalid preferences table");
  uint32_t next=rt_realloc(base,(n+extra)*52u,0);
@@ -408,7 +434,6 @@ void historical_intake_before_id_pass(void)
    wr32(g_mem,s+0x65,n+used++);
  }
  apply_starting_profiles();
- preparing_data=0;
 }
 void historical_intake_after_load(void)
 {
@@ -738,23 +763,14 @@ static int insert_player(const uint8_t *r,uint32_t club,uint32_t nation,int age,
  wr32(g_mem,self+0x3c,old_pool[0]);wr32(g_mem,self+0x40,old_pool[1]);wr32(g_mem,self+0x44,old_pool[2]);wr32(g_mem,nation+0x88,old_nation_count);rt_free(private_pool);
  if(rt_unwinding)return 0;
  if(rd32(g_mem,s+0x61)!=pdata||g_mem[s+0x5f]!=2)goto rollback;
- /* Regen resolves unknowns in relative form, but may choose its own CA.
-  * Decode missing source skills against the requested source CA, never that
-  * temporary regen ability (otherwise a strong imported player gets weak skills). */
- wr16(g_mem,pdata+5,ca);wr16(g_mem,pdata+7,pa);
  uint8_t resolved[70];memcpy(resolved,g_mem+pdata,70);
- for(unsigned off=0x1e;off<=0x44;off++)if(historical_attribute_relative(off)){
-  /* Explicit database values win in historical_attributes_prepare. Resolve
-   * only missing values: the native getter reads CA/raw, never consumes RNG. */
-  int imported=(int8_t)r[352+off];if(imported>=1&&imported<=20)continue;
-  uint32_t rating[]={pdata,(uint32_t)(int32_t)(int8_t)g_mem[pdata+off]};
-  resolved[off]=(uint8_t)call(0x544380u,0,2,rating);if(rt_unwinding)return 0;
- }
  int scale=age<12?10:age>=20?100:25+(age-12)*75/8;
  int scaled_ca=age<12?ca:historical_ability_at_age(ca,pa,age);
- /* Anchor relative skills to the observed source CA, then set the age-based
-  * CA. Anchoring to the target froze a young legend's displayed attributes. */
- historical_attributes_prepare(g_mem+pdata,r+352,resolved,ca);wr32(g_mem,pdata,pn);
+ int missing=historical_missing_skill(ca,pa,age);
+ /* Observed skills develop from the source CA. Missing skills start at
+  * the age-adjusted PA baseline at the player's actual starting CA. */
+ historical_attributes_prepare(g_mem+pdata,r+352,resolved,ca,scaled_ca,missing);
+ wr32(g_mem,pdata,pn);
  {uint32_t tm=rd32(g_mem,0xde1f44u),tr=tm?rd32(g_mem,tm+0x651d):0;
   if(tr){memset(g_mem+tr+pn*6u,0,6);g_mem[tr+pn*6u]=g_mem[pdata+0xf]>=15?6:1;}}
  wr16(g_mem,pdata+5,scaled_ca);wr16(g_mem,pdata+7,pa);

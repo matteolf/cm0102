@@ -29,7 +29,11 @@ unsigned youth_team_for_club(unsigned club,int age)
   int y=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u);int season=day>=(int)(youth_date(y,7,1)-youth_date(y,1,1))?y:y-1;
   return academy_category(season,y-age);
  }
- if(!options_bool(OPT_YOUTH_LEAGUES)||!youth_club_playable(club))return CLUB_FIRST;
+ return options_bool(OPT_YOUTH_LEAGUES)?youth_squad_for_club(club,age):CLUB_FIRST;
+}
+unsigned youth_squad_for_club(unsigned club,int age)
+{
+ if(!options_enum(OPT_YOUTH_TEAMS)||club_youth_only(club)||!youth_club_playable(club))return CLUB_FIRST;
  unsigned n=(unsigned)options_enum(OPT_YOUTH_TEAMS),t=CLUB_RESERVES;
  for(unsigned i=0;i<n && i<4;i++)if(club_team_eligible(CLUB_U20+i,age))t=CLUB_U20+i;
  return t;

@@ -23,3 +23,17 @@ PATCHES = {
     0x633DEB: (0x1B, "rt_uefa_uic_back(ecx, edi)"),
     0x633DF3: (0x3, "rt_uefa_uic_winners(ecx, edi)"),
 }
+
+# New-game constructors for the European club cups and the year read by
+# UefaSeeding::update_season. Keep fixture dates and seeding on the same edition.
+INSNS = {
+    address: ("push edx",
+              "{ extern int rt_uefa_initial_year(int); "
+              "t0 = (uint32_t)rt_uefa_initial_year((int16_t)edx); esp -= 4; W32(esp, t0); }")
+    for address in (0x8314AE, 0x831512, 0x831575, 0x8315D8)
+}
+INSNS[0x9036B6] = (
+    "mov ax, word ptr [0xae2c92]",
+    "{ extern int rt_uefa_initial_year(int); "
+    "eax = (eax & 0xffff0000u) | ((uint32_t)rt_uefa_initial_year((int16_t)R16(0xae2c92u)) & 0xffffu); }",
+)

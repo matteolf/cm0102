@@ -161,7 +161,9 @@ INSNS[0x525F84] = (
 )
 
 # The knockout slot of the Champions League (0.6.0 slice 22) in the same way.
-from uefa import PATCHES as UEFA_PATCHES  # noqa: E402
+from uefa import INSNS as UEFA_INSNS, PATCHES as UEFA_PATCHES  # noqa: E402
+assert not set(UEFA_INSNS) & (set(INSNS) | set(PATCHES))
+INSNS.update(UEFA_INSNS)
 
 assert not set(UEFA_PATCHES) & set(PATCHES)
 PATCHES.update(UEFA_PATCHES)

@@ -44,7 +44,7 @@ void caps_wide_reset(void) {}
 void season_change_reset(void) {}
 void season_change_loaded(void) {}
 static int intake_loading;
-int historical_intake_prepare(const char *dir) { (void)dir; return 1; }
+int historical_intake_prepare(const char *dir,int start_screen) { (void)dir; (void)start_screen; return 1; }
 int historical_capacity_prepare(uint32_t count){assert(count==0);return 1;}
 
 void o_0082a9c0(void)
@@ -99,8 +99,8 @@ int host_close(int fd) { (void)fd; abort(); }
 int season_year_ok(int y) { return y >= 1900 && y <= 9999; }
 int season_change_part_read(const uint8_t *p, uint32_t n, uint32_t version)
 { (void)p; (void)n; (void)version; abort(); }
-int season_key_comps_missing(const char *const *names, int n, const char *(*name_at)(uint32_t))
-{ (void)names; (void)n; (void)name_at; abort(); }
+int season_key_comps_missing(const char *const *names, int n, const char *(*name_at)(uint32_t), unsigned workers)
+{ (void)workers; (void)names; (void)n; (void)name_at; abort(); }
 uint32_t win_static_alloc(uint32_t n) { return rt_alloc_zero(n); }
 uint32_t rt_callback(uint32_t target, int n, const uint32_t *args)
 { (void)target; (void)n; (void)args; abort(); }
@@ -108,6 +108,7 @@ uint32_t rt_callback(uint32_t target, int n, const uint32_t *args)
 static unsigned restores,snapshot_resets,created,intake_new;
 static int creating_now,create_result=1,create_unwind;
 int options_bool(OptionId id){(void)id;return 0;}
+int options_enum(OptionId id){(void)id;return 2;}
 void season_dates_at_create(void){}
 void season_intl_at_create(void){}
 void season_change_creating(int on){creating_now=on;}

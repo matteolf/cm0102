@@ -18,9 +18,10 @@ int rt_unwinding;
 char win_game_dir[1024];
 static uint32_t generation;
 static int game_on, code_on=1, unwind_free;
-static unsigned loads, starts, frees, prepared, after_load;
-enum { MEMORY=0xb00000, NATION=0x100000 };
+static unsigned loads, starts, frees, prepared, prepared_start_screen, after_load;
+enum { MEMORY=0xb00000, NATION=0x100000, STACK=0x200000 };
 
+const uint32_t rt_site_start_screen_database_load=0x81ceaau;
 const SeasonDateShifts season_date_shifts[1]={{0}};
 const int season_date_shifts_count=0;
 int season_code_on(void){return code_on;}
@@ -29,7 +30,7 @@ int start_date_absolute_year(void){return 0;}
 int season_game_on(void){return game_on;}
 const char *win_data_set_dir(void){return "";}
 uint32_t historical_intake_generation(void){return generation;}
-int historical_intake_prepare(const char *dir){assert(dir&&!*dir);prepared++;return 1;}
+int historical_intake_prepare(const char *dir,int start_screen){assert(dir&&!*dir);prepared++;prepared_start_screen+=start_screen;return 1;}
 void starting_players_restore(void){}
 void historical_intake_after_load(void){after_load++;}
 void season_records_before_load(const char *dir,int year){assert(dir&&!*dir&&year==2001);}
@@ -52,7 +53,11 @@ void o_00524d50(void)
 void o_0081ce00(void)
 {
     starts++;
-    if(!rd32(g_mem,0xae23a8))f_00524d50();
+    if(!rd32(g_mem,0xae23a8)){
+        wr32(g_mem,cpu.esp,rt_site_start_screen_database_load);
+        f_00524d50();
+        wr32(g_mem,cpu.esp,0);
+    }
     cpu.eax=42;
 }
 uint32_t rt_callback(uint32_t target,int n,const uint32_t *args)
@@ -69,7 +74,9 @@ int main(int argc,char **argv)
     if(argc>1&&!strcmp(argv[1],"--season-code-off"))code_on=0;
     unsetenv("RECOMP_DATES_LOG");unsetenv("RECOMP_DATES_RESHIFT");
     g_mem=calloc(1,MEMORY);assert(g_mem);
+    cpu.esp=STACK;
     f_00524d50();assert(loads==1&&prepared==1&&after_load==1);
+    assert(!prepared_start_screen);
     f_0081ce00();assert(starts==1&&loads==1&&!frees&&cpu.eax==42);
 
     /* Import completion changes metadata only; existing setup pointers remain
@@ -77,7 +84,7 @@ int main(int argc,char **argv)
     generation++;
     assert(rd32(g_mem,0xae23a8)==NATION&&loads==1&&!frees);
     f_0081ce00();assert(starts==2&&loads==2&&frees==1&&cpu.eax==42);
-    assert(prepared==2&&after_load==2);
+    assert(prepared==2&&prepared_start_screen==1&&after_load==2);
     f_0081ce00();assert(starts==3&&loads==2&&frees==1);
 
     game_on=1;generation++;
@@ -88,7 +95,7 @@ int main(int argc,char **argv)
     assert(!rd32(g_mem,0xae23a8));
     rt_unwinding=0;unwind_free=0;
     f_0081ce00();assert(starts==5&&loads==3&&frees==2&&cpu.eax==42);
-    assert(prepared==3&&after_load==3);
+    assert(prepared==3&&prepared_start_screen==2&&after_load==3);
     season_dates_forget();free(g_mem);
     puts("PASS manual import invalidates retained setup database, live-world guard and unwind");
     return 0;

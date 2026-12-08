@@ -1,16 +1,16 @@
-# CM 01/02 Gold Edition 3.1.1
+# CM 01/02 Gold Edition 3.3
 
 ![Championship Manager 01/02 Gold Edition](site/assets/gold-edition.png)
 
-**Gold Edition 3.1.1 brings date-based career setup and historical competition rules, a worldwide league selector, historical careers, the Tuscan football pyramid, expanded club management and player import tools into one complete offline installation.**
+**Gold Edition 3.3 brings date-based career setup and historical competition rules, a worldwide league selector, historical careers, the Tuscan football pyramid, expanded club management and player import tools into one complete offline installation.**
 
 You can revisit 2001/02, take over a club in a later season, explore the early years of football or try to climb the Italian pyramid from a provincial division. Set **Changing Rules**, click **Start New Game**, confirm your starting date and select the leagues you want to play. Gold Edition loads the database for the career automatically.
 
 ## Download and installation
 
-Use the complete 3.1.1 package for a fresh installation or an update. The older standalone installers are listed in the archive for historical reference.
+Use the complete 3.3 package for a fresh installation or an update. The older standalone installers are listed in the archive for historical reference.
 
-**[Download CM 01/02 Gold Edition 3.1.1 — Complete Offline ZIP for Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.1.1-offline.zip)**
+**[Download CM 01/02 Gold Edition 3.3 — Complete Offline ZIP for Windows x64](https://github.com/matteolf/cm0102/archive/refs/tags/v3.3-offline.zip)**
 
 1. Download and extract the **entire ZIP**.
 2. Keep the **`installer-data`** folder next to **`Setup.exe`**.
@@ -19,7 +19,7 @@ Use the complete 3.1.1 package for a fresh installation or an update. The older 
 
 The package includes the game, historical data, pictures, sounds, tactics and the player preparation tool. Installation works offline after the ZIP has been extracted. The Tuscan league catalogue for 2026/27 and the Italy–Uruguay early football data are both included.
 
-[Release notes](docs/release/gold-3.1.1.md) · [Installer archive](downloads/ARCHIVIO.md)
+[Release notes](https://github.com/matteolf/cm0102/releases/tag/v3.3) · [Installer archive](downloads/ARCHIVIO.md)
 
 ## Support Gold Edition
 

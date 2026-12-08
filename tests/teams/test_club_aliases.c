@@ -11,6 +11,8 @@ int main(void)
  const char *real[]={"Milan","Real Madrid B","Porto B","Bayern II","U19","Paris 13 Atletico","Club R3","Milan U99","Milan Two"};
  for(unsigned i=0;i<sizeof real/sizeof *real;i++)assert(!gold_club_alias_base(real[i],base));
  assert(gold_club_subsidiary_parent("River (R)","Argentina",base)&&!strcmp(base,"River Plate"));
+ assert(gold_club_subsidiary_parent("Gr\352mio (R)","Brazil",base)&&!strcmp(base,"Gr\352mio"));
+ assert(gold_club_subsidiary_parent("Botafogo (R)","Brazil",base)&&!strcmp(base,"Botafogo"));
  assert(gold_club_subsidiary_parent("River Plate II","Argentina",base)&&!strcmp(base,"River Plate"));
  assert(gold_club_subsidiary_parent("Club Atl\351tico Talleres II","Argentina",base)&&!strcmp(base,"Talleres de C\363rdoba"));
  assert(!gold_club_subsidiary_parent("River Plate II","Uruguay",base));

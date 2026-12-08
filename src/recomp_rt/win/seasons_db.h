@@ -142,6 +142,7 @@ typedef struct {
     /* Optional: called after each of the 20 files with (done, 20). Set before the call. */
     void (*progress)(void *ctx, int done, int total);
     void *progress_ctx;
+    unsigned workers;              /* 0 or 1 keeps extraction serial */
 } SeasonsPrepare;
 
 /* The first pick of a season (Q235). If a folder of Databases holds the season's database (found by content,

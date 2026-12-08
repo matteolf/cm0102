@@ -1,3 +1,4 @@
+#include "startup_workers.h"
 #include "club_organization.h"
 #include "startup_log.h"
 /* The season of a game: start year, changing rules and the season part of a save (season.h).
@@ -488,7 +489,7 @@ done:
     free(stored);
     free(data);
     host_close(fd);
-    int missing = files == 2 && english ? season_key_comps_missing(names, count, exe_name) : 0;
+    int missing = files == 2 && english ? season_key_comps_missing(names, count, exe_name, startup_worker_limit()) : 0;
     if (missing)
         fprintf(stderr, "recomp: the save %s has no season part and lacks %d key competition names\n", host, missing);
     return missing > 0;
@@ -605,6 +606,7 @@ RT_WRAP(00828110, create_game)
         if(rt_unwinding)return;
         STARTUP_PHASE("season rules", season_change_new_game());
         if (!rt_unwinding) {season_records_assign_subteams();STARTUP_PHASE("historical player intake", historical_intake_new_game());}
+        if (!rt_unwinding) STARTUP_PHASE("starting youth squads", season_records_assign_starting_youth());
         if (!rt_unwinding) STARTUP_PHASE("youth leagues", (void)youth_leagues_sync());
         if(!rt_unwinding)academy_new_game();
     }

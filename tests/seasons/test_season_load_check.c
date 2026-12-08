@@ -88,7 +88,7 @@ int main(int argc, char **argv)
     }
     read_records(argv[2], "club_comp.dat");
     read_records(argv[2], "nation_comp.dat");
-    int n = season_key_comps_missing(names, count, name_at);
+    int n = season_key_comps_missing(names, count, name_at, 4);
     snprintf(text, sizeof text, "the %d records of the 3.9.68 data: %d key competitions missing", count, n);
     check(count > 400 && n == 0, text);
 
@@ -97,18 +97,20 @@ int main(int argc, char **argv)
     check(premier >= 0, "the data holds English Premier Division");
     if (premier < 0) return 1;
     for (char *p = store[premier]; *p; p++) *p = (char)toupper((unsigned char)*p);
-    n = season_key_comps_missing(names, count, name_at);
+    n = season_key_comps_missing(names, count, name_at, 4);
     check(n == 0, "ENGLISH PREMIER DIVISION still sets its key id");
 
     /* The names of a 2002/03 season game: a save of these records without its season part. */
     snprintf(store[premier], 52, "FA Premier League");
-    n = season_key_comps_missing(names, count, name_at);
+    n = season_key_comps_missing(names, count, name_at, 4);
     snprintf(text, sizeof text, "English Premier Division renamed FA Premier League: %d key competitions missing", n);
     check(n >= 1, text);
     int ligue = find("French First Division");
     check(ligue >= 0, "the data holds French First Division");
     if (ligue >= 0) snprintf(store[ligue], 52, "Ligue 1");
-    int more = season_key_comps_missing(names, count, name_at);
+    int more = season_key_comps_missing(names, count, name_at, 4);
+    check(more == season_key_comps_missing(names, count, name_at, 1),
+          "serial and parallel save checks report the same missing competitions");
     snprintf(text, sizeof text, "and French First Division renamed Ligue 1: %d missing", more);
     check(more > n, text);
 

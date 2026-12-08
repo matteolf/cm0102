@@ -11,7 +11,7 @@ static int historical_world_overlay(const char *dir,int year)
  loaded_file_clubs=count(&merged,T_CLUB);loaded_records=extra_clubs_add(&merged);
  clubs_reserve_future(&merged,year);
  if(season_code_on()){
-  loaded_records+=italian_pyramid_records(&merged);
+  loaded_records+=italian_pyramid_records(&merged,year);
   loaded_records+=ita_second_team_records(&merged,year);
  }
  loaded_season=year;loaded_staff_rows=(uint32_t)count(&merged,T_STAFF);

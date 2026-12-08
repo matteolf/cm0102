@@ -1,3 +1,5 @@
+#include "startup_workers.h"
+#include "options.h"
 /* Real club records for missing top and second tier clubs (season_records.h; doc
  * docs/research/2026-10-19-club-records.md, evidence docs/research/2026-10-19-club-table-users.md).
  *
@@ -17,6 +19,7 @@
 #include "season_league_entries.h"
 #include "season_records.h"
 #include "subteam_preparation.h"
+#include "youth_runtime.h"
 #include "season_oceania.h"
 #include "season_domestic_catalog.h"
 #include "season_rules.h"
@@ -947,8 +950,7 @@ static int find_source(const char *name, char *folder, size_t room)
         return ok;
     }
     if (known->role != SEASONS_ROLE_SEASON) return 0;
-    SeasonsPrepare r;
-    memset(&r, 0, sizeof r);
+    SeasonsPrepare r = {.workers = startup_worker_limit()};
     if (seasons_db_prepare(known->season, &r) != SEASONS_PREPARE_OK || strlen(r.path) >= room) return 0;
     snprintf(folder, room, "%s", r.path);
     return 1;
@@ -987,6 +989,63 @@ RT_WRAP(0060ba80, retain_unaffiliated_clubs)
 
 #include "historical_world.inc"
 
+/* A modern source database can be selected for a career that begins before
+ * some of its staff were born. Keep the table IDs stable, but reserve those
+ * rows so they cannot appear with a negative age in the game. */
+static void season_records_hide_future_staff(Db *db, int year)
+{
+    int total = next_id(db, T_STAFF);
+    uint8_t *hidden = calloc(total ? (size_t)total : 1, 1);
+    if (!hidden) rt_fatal("historical staff: no memory for birth-year filter");
+    for (int i = 0; i < total; i++) {
+        uint8_t *staff = extra_row(db, T_STAFF, i);
+        int born = get16(staff + 18);
+        if (born <= year || born <= EMPTY_YEAR) continue;
+        hidden[i] = 1;
+        memset(staff, 0, (size_t)db->staff_size);
+        put32(staff, (uint32_t)i);
+        for (int offset = 4; offset < 16; offset += 4) put32(staff + offset, UINT32_MAX);
+        put16(staff + 18, EMPTY_YEAR);
+        put32(staff + 26, UINT32_MAX);
+        put32(staff + 30, UINT32_MAX);
+        put32(staff + 36, UINT32_MAX);
+        staff[40] = 0xff;
+        put32(staff + 57, UINT32_MAX);
+        staff[61] = 14;
+        staff[95] = 6;
+        for (int offset = 97; offset <= 153; offset += 4)
+            if (offset + 4 <= db->staff_size) put32(staff + offset, UINT32_MAX);
+    }
+    for (int table = T_CLUB; table <= T_NAT_CLUB; table++) {
+        for (int i = 0; i < next_id(db, table); i++) {
+            uint8_t *club = extra_row(db, table, i);
+            for (int offset = 155; offset < 179; offset += 4) {
+                int id = gets32(club + offset);
+                if (id >= 0 && id < total && hidden[id]) put32(club + offset, UINT32_MAX);
+            }
+            for (int offset = 191; offset < 475; offset += 4) {
+                int id = gets32(club + offset);
+                if (id >= 0 && id < total && hidden[id]) put32(club + offset, UINT32_MAX);
+            }
+            for (int offset = 480; offset < 560; offset += 4) {
+                int id = gets32(club + offset);
+                if (id >= 0 && id < total && hidden[id]) put32(club + offset, UINT32_MAX);
+            }
+        }
+        touch(db, table);
+    }
+    for (int i = 0; i < next_id(db, T_NON_PLAYER); i++) {
+        uint8_t *npc = extra_row(db, T_NON_PLAYER, i);
+        for (int offset = 35; offset < 67; offset += 4) {
+            int id = gets32(npc + offset);
+            if (id >= 0 && id < total && hidden[id]) put32(npc + offset, UINT32_MAX);
+        }
+    }
+    touch(db, T_STAFF);
+    touch(db, T_NON_PLAYER);
+    free(hidden);
+}
+
 void season_records_before_load(const char *dir, int start_year)
 {
     char preparation[512],source[1300];
@@ -1015,8 +1074,9 @@ void season_records_before_load(const char *dir, int start_year)
         }
         k+=extra_clubs_add(&merged);
         clubs_reserve_future(&merged,start_year);
+        if (season_code_on()) season_records_hide_future_staff(&merged, start_year);
         if (season_code_on()) {
-            k += italian_pyramid_records(&merged);
+            k += italian_pyramid_records(&merged, start_year);
             k += ita_second_team_records(&merged, start_year);
             int added = oceania_records_add(&merged, (unsigned)start_year);
             if (added >= 0) k += added;
@@ -1390,35 +1450,41 @@ RT_WRAP(0090d2f0, virtual_staff_fill_check)
     if (season && !rt_unwinding) season_national_fill(fixture);   /* a national side that stays short */
 }
 
-/* Test log (RECOMP_CLUB_LOG=1): the team pick 0x6db500, thiscall, called by CM3_MATCH_ENGINE::init_match 0x6b7f20
+/* Log a short team selection from 0x6db500, called by CM3_MATCH_ENGINE::init_match 0x6b7f20
  * once per side (0x6b89b9 for the away side, args: engine, [club+0xcf], club+0xd7, ..., club, opponent, fixture).
  * init_match shows match_eng.cpp 612 (home) or 652 (away) when it returns fewer than 11 (0x6b89be). The line names
  * the side, its squad slots, the national squad size of NationalTeams (0x775520) and the fixture's competition
  * (record +0x14). It only reads. */
+static int match_log_pointer(uint32_t address)
+{
+    return address >= 0x10000u && address < 0xfff00000u;
+}
+
 void season_records_team_pick_log(uint32_t club, uint32_t opponent, uint32_t fixture)
 {
-    if (rt_unwinding || (int8_t)cpu.eax >= 11 || !getenv("RECOMP_CLUB_LOG")) return;
+    if (rt_unwinding || (int8_t)cpu.eax >= 11 || !match_log_pointer(club) || !match_log_pointer(fixture)) return;
     int n = 0;
     for (uint32_t j = 0; j < SQUAD; j++) n += rd32(g_mem, club + 0xd7 + 4 * j) != 0;
-    char name[52] = "", cname[52] = "", hname[52] = "";
     uint32_t rec = rd32(g_mem, fixture + 0x14), home = rd32(g_mem, fixture + 0x1c);
-    if (club >= 0x10000u) memcpy(name, g_mem + club + 4, 51);
-    if (rec >= 0x10000u) memcpy(cname, g_mem + rec + 4, 51);
-    if (home >= 0x10000u) memcpy(hname, g_mem + home + 4, 51);
-    fprintf(stderr, "recomp: club records: team pick of %s (club %08x) gives %d players from %d squad slots", name, club,
-            (int8_t)cpu.eax, n);
-    uint32_t nt = rd32(g_mem, 0xb74318u), sizes = nt >= 0x10000u ? rd32(g_mem, nt + 4) : 0;
-    uint32_t sides[2] = {club, opponent};
-    for (int k = 0; k < 2; k++) {                     /* 0x7754c0 (+0x42) and 0x775520 (+0x43), kinds 0 to 2 */
-        uint32_t nat = sides[k] >= 0x10000u ? rd32(g_mem, sides[k] + 0x53) : 0;
-        if (sizes < 0x10000u || nat < 0x10000u || rd32(g_mem, nat) >= 0x10000u) continue;
-        fprintf(stderr, ", %s national squad sizes", k ? "opponent" : "its");
-        for (uint32_t t = 0; t < 3; t++)
-            fprintf(stderr, " %d/%d", g_mem[sizes + 110u * rd32(g_mem, nat) + 20 * t + 0x42],
-                    g_mem[sizes + 110u * rd32(g_mem, nat) + 20 * t + 0x43]);
+    fprintf(stderr, "recomp: club records: team pick of %.51s (club %08x) gives %d players from %d squad slots",
+            win_str(club + 4), club, (int8_t)cpu.eax, n);
+    if (getenv("RECOMP_CLUB_LOG")) {
+        uint32_t nt = rd32(g_mem, 0xb74318u), sizes = match_log_pointer(nt) ? rd32(g_mem, nt + 4) : 0;
+        uint32_t sides[2] = {club, opponent};
+        for (int k = 0; k < 2; k++) {
+            uint32_t nat = match_log_pointer(sides[k]) ? rd32(g_mem, sides[k] + 0x53) : 0;
+            if (!match_log_pointer(sizes) || !match_log_pointer(nat) || rd32(g_mem, nat) >= rd32(g_mem, 0xae2350u))
+                continue;
+            uint32_t squad = sizes + 110u * rd32(g_mem, nat);
+            fprintf(stderr, ", %s national squad sizes", k ? "opponent" : "its");
+            for (uint32_t t = 0; t < 3; t++)
+                fprintf(stderr, " %d/%d", g_mem[squad + 20 * t + 0x42], g_mem[squad + 20 * t + 0x43]);
+        }
     }
-    fprintf(stderr, ", record %d %s, home %s, round %d\n", rec >= 0x10000u ? (int)rd32(g_mem, rec) : -1, cname, hname,
-            (int16_t)rd16(g_mem, fixture + 0x30));
+    fprintf(stderr, ", record %d %.51s, home %.51s, round %d, fixture day %u/%u\n",
+            match_log_pointer(rec) ? (int)rd32(g_mem, rec) : -1,
+            match_log_pointer(rec) ? win_str(rec + 4) : "", match_log_pointer(home) ? win_str(home + 4) : "",
+            (int16_t)rd16(g_mem, fixture + 0x30), rd16(g_mem, fixture + 0x2a), rd16(g_mem, fixture + 0x28));
 }
 
 #endif /* GOLD_OFFLINE_SUBTEAMS */

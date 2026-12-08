@@ -1,3 +1,4 @@
+#include "startup_workers.h"
 /* The Choose Season screen (0.6.0 slice 13; spec docs/specs/2026-10-16-seasons-0.6.0-spec.md, "Seasons and
  * databases", "Eras", "Changing rules", "Where it shows").
  *
@@ -1026,8 +1027,7 @@ static int choose_apply(void)
         if (year == SEASONS_FIRST) {
             snprintf(value, sizeof value, "%s", data_sets[data_set_chosen()].value);
         } else {
-            SeasonsPrepare r;
-            memset(&r, 0, sizeof r);
+            SeasonsPrepare r = {.workers = startup_worker_limit()};
             SeasonsPrepareStatus st = seasons_db_prepare(year, &r);
             fprintf(stderr, "recomp: choose season %d: prepare status %d, folder %s, unpacked %d\n", year, (int)st,
                     r.name, r.unpacked);
@@ -1177,7 +1177,7 @@ void season_screen_open(void)
 
 int season_screen_prepare_year(int year,char *error,size_t room)
 {
-    SeasonsPrepare result={0};
+    SeasonsPrepare result={.workers=startup_worker_limit()};
     SeasonsPrepareStatus status=seasons_db_prepare_year_in(win_game_dir,win_databases_root(),year,&result);
     if(status==SEASONS_PREPARE_OK){
         char value[DBFOLDER_NAME+8];snprintf(value,sizeof value,"folder:%s",result.name);

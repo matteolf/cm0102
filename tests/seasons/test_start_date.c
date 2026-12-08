@@ -49,6 +49,20 @@ static void press(unsigned id)
 int main(void)
 {
     g_mem=calloc(1,0xe00000);assert(g_mem);StartDate d;
+    strcpy(preference,"2001-01-01");
+    assert(rt_uefa_initial_year(2000)==2001&&rt_uefa_initial_year(2001)==2001);
+    assert(rt_uefa_initial_year(2002)==2002);
+    strcpy(preference,"2001-05-31");
+    assert(rt_uefa_initial_year(2000)==2001);
+    creating=0;assert(rt_uefa_initial_year(2000)==2000);creating=1;
+    game=1;assert(rt_uefa_initial_year(2000)==2000);game=0;
+    strcpy(preference,"2001-06-01");
+    assert(rt_uefa_initial_year(2000)==2000);
+    strcpy(preference,"auto");
+    wr16(g_mem,0xdd6eca,2001);wr16(g_mem,0xdd6ec8,150);
+    assert(rt_uefa_initial_year(2000)==2001); /* Automatic May 31. */
+    wr16(g_mem,0xdd6ec8,151);
+    assert(rt_uefa_initial_year(2000)==2000); /* Automatic June 1. */
     assert(!start_date_read(2001,&d));
     d=(StartDate){2001,5,1};assert(start_date_save(2001,&d));assert(!strcmp(preference,"2001-05-01"));
     assert(start_date_read(2001,&d)&&d.year==2001&&d.month==5&&d.day==1);

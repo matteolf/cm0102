@@ -1,3 +1,4 @@
+#include "startup_workers.h"
 /* Season databases in the download (seasons_db.h). */
 #include "seasons_db.h"
 #include "start_date.h"
@@ -470,6 +471,36 @@ static int safe_entry_name(const char *name, const char **base)
     return **base != 0;
 }
 
+typedef struct {
+    const char *path, *directory;
+    SeasonsZip *archive;
+    unsigned offset;
+    struct {
+        int entry, file, failed;
+        char hash[65], error[160];
+    } jobs[FILE_COUNT];
+} SeasonExtract;
+
+static void extract_season_files(void *arg, size_t first, size_t end)
+{
+    SeasonExtract *work = arg;
+    /* Separate file positions, with one immutable central directory. */
+    FILE *handle = host_fopen(work->path, "rb");
+    SeasonsZip archive = {handle, work->archive->e, work->archive->count};
+    for (size_t i = work->offset + first; i < work->offset + end; i++) {
+        char out[1400];
+        snprintf(out, sizeof out, "%s/%s", work->directory, data_files[work->jobs[i].file]);
+        if (!handle) {
+            snprintf(work->jobs[i].error, sizeof work->jobs[i].error, "cannot reopen the zip");
+            work->jobs[i].failed = 1;
+            continue;
+        }
+        work->jobs[i].failed = seasons_zip_extract(&archive, work->jobs[i].entry, out,
+            work->jobs[i].hash, work->jobs[i].error, sizeof work->jobs[i].error) != 0;
+    }
+    if (handle) fclose(handle);
+}
+
 /* Unpacks the zip into tmp (a new folder) and checks club.dat and staff.dat against the row. 0 on success,
  * else r->error is set. The caller removes tmp. */
 static int unpack_zip(const char *zip, const char *tmp, const SeasonKnownDb *row, SeasonsPrepare *r)
@@ -481,6 +512,7 @@ static int unpack_zip(const char *zip, const char *tmp, const SeasonKnownDb *row
         return -1;
     }
     int seen[FILE_COUNT] = {0}, done = 0;
+    SeasonExtract extract = {.path = zip, .directory = tmp, .archive = &z};
     char optional_names[64][256];unsigned optional_count=0;
     uint64_t optional_bytes=0;
     char club_hex[65] = "", staff_hex[65] = "";
@@ -521,25 +553,39 @@ static int unpack_zip(const char *zip, const char *tmp, const SeasonKnownDb *row
             return -1;
         }
         seen[k] = 1;
-        char out[1400], hex[65];
-        snprintf(out, sizeof out, "%s/%s", tmp, data_files[k]);
-        if (seasons_zip_extract(&z, i, out, hex, err, sizeof err)) {
-            say(r, "Could not unpack %s: %s.", row->name, err);
-            seasons_zip_close(&z);
-            return -1;
-        }
-        if (!strcmp(data_files[k], "club.dat")) { memcpy(club_hex, hex, 65); club_size = e->size; }
-        if (!strcmp(data_files[k], "staff.dat")) { memcpy(staff_hex, hex, 65); staff_size = e->size; }
-        done++;
-        if (r->progress) r->progress(r->progress_ctx, done, FILE_COUNT);
+        extract.jobs[done].entry = i;
+        extract.jobs[done++].file = k;
     }
-    seasons_zip_close(&z);
     for (int k = 0; k < FILE_COUNT; k++) {
         if (!seen[k]) {
             say(r, "The file for %s lacks %s.", row->name, data_files[k]);
+            seasons_zip_close(&z);
             return -1;
         }
     }
+    unsigned batch = r->workers;
+    if (batch < 1) batch = 1;
+    if (batch > PLAYER_DATA_CPU_MAX) batch = PLAYER_DATA_CPU_MAX;
+    for (unsigned first = 0; first < (unsigned)done; first += batch) {
+        unsigned end = first + batch < (unsigned)done ? first + batch : (unsigned)done;
+        extract.offset = first;
+        startup_worker_ranges(batch, end - first, extract_season_files, &extract);
+        for (unsigned i = first; i < end; i++) {
+            if (extract.jobs[i].failed) {
+                say(r, "Could not unpack %s: %s.", row->name, extract.jobs[i].error);
+                seasons_zip_close(&z);
+                return -1;
+            }
+            if (r->progress) r->progress(r->progress_ctx, (int)i + 1, FILE_COUNT);
+        }
+    }
+    for (int i = 0; i < done; i++) {
+        const char *name = data_files[extract.jobs[i].file];
+        uint64_t size = z.e[extract.jobs[i].entry].size;
+        if (!strcmp(name, "club.dat")) { memcpy(club_hex, extract.jobs[i].hash, 65); club_size = size; }
+        if (!strcmp(name, "staff.dat")) { memcpy(staff_hex, extract.jobs[i].hash, 65); staff_size = size; }
+    }
+    seasons_zip_close(&z);
     if(row->role==SEASONS_ROLE_HISTORICAL){
         /* No historical setup file means no source events, never the 2001
          * game's default future transfers/retirements from its Data folder. */
@@ -558,9 +604,11 @@ SeasonsPrepareStatus seasons_db_prepare_in(const char *game_dir, const char *sav
 {
     void (*progress)(void *, int, int) = r->progress;
     void *progress_ctx = r->progress_ctx;
+    unsigned workers = r->workers;
     memset(r, 0, sizeof *r);
     r->progress = progress;
     r->progress_ctx = progress_ctx;
+    r->workers = workers;
     if ((year < SEASONS_FIRST || year >= SEASONS_FIRST + SEASONS_COUNT) && !seasons_db_for_season(year)) {
         r->status = SEASONS_PREPARE_NO_DATABASE;
         snprintf(r->error, sizeof r->error, "There is no such season.");
