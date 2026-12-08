@@ -2,7 +2,7 @@
   "schema": 1,
   "date_rules": 4,
   "people": 391367,
-  "interval_rows": 1191202,
+  "interval_rows": 1191212,
   "ambiguous_seasons_held": 226625,
   "sources": [
     {
@@ -218,7 +218,7 @@
   ],
   "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
   "save_policy": "New careers only; existing saves keep game transfers.",
-  "sha256": "2cf28935c0d9a81445c5d89f6337f4a8b593b5122ef854cd24877d9a36ca6ee4",
+  "sha256": "7393b22245a805ba62c19f77c5bfb7b993877a94afe3ff1dcdb97dad08695ea8",
   "biography_inputs": [
     {
       "file": "packaging/early-football/biographies.json",

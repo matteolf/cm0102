@@ -9,12 +9,13 @@
   "people": 1043,
   "counts": {
     "already present": 891,
-    "unmapped club": 67,
+    "unmapped club": 61,
     "possible existing identity": 17,
     "added": 56,
+    "verified existing, career revised": 9,
     "loan dates and parent club require review": 3,
-    "unmapped nationality": 4,
-    "birth conflict between editions": 4,
+    "unmapped nationality": 3,
+    "verified existing": 2,
     "playing career requires review": 1
   },
   "interval_rows": 62

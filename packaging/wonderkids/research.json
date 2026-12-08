@@ -82,7 +82,12 @@
         "source": "https://sortitoutsi.net/football-manager-2023/person/12092528/datro-fofana"
       }
     ],
-    "status": "unmapped club"
+    "status": "unmapped club",
+    "verification": {
+      "birth_date": "2002-12-22",
+      "source": "https://en.wikipedia.org/wiki/Datro_Fofana",
+      "note": "Matches David Datro Fofana in the career archive. Confirm dates of the several loans before replacing the Chelsea span."
+    }
   },
   {
     "source_id": "12092872",
@@ -2087,7 +2092,39 @@
         "source": "https://sortitoutsi.net/football-manager-2026/person/2000027530/juanlu"
       }
     ],
-    "status": "unmapped club"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Juanlu Sánchez",
+      "birth_date": "2003-08-15",
+      "nation": "Spain",
+      "source": "https://en.wikipedia.org/wiki/Juanlu_Sánchez",
+      "career": [
+        {
+          "start": 20200701,
+          "end": 20220808,
+          "club": "Sevilla C.F. B",
+          "country": "Spain"
+        },
+        {
+          "start": 20220808,
+          "end": 20230701,
+          "club": "C.D. Mirandés",
+          "country": "Spain"
+        },
+        {
+          "start": 20230701,
+          "end": 20260806,
+          "club": "Sevilla C.F.",
+          "country": "Spain"
+        },
+        {
+          "start": 20260806,
+          "end": 99991231,
+          "club": "AFC Bournemouth",
+          "country": "England"
+        }
+      ]
+    }
   },
   {
     "source_id": "2000027587",
@@ -3819,7 +3856,27 @@
         "source": "https://sortitoutsi.net/football-manager-2026/person/2000094252/beraldo"
       }
     ],
-    "status": "unmapped club"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Lucas Beraldo",
+      "birth_date": "2003-11-24",
+      "nation": "Brazil",
+      "source": "https://en.wikipedia.org/wiki/Lucas_Beraldo",
+      "career": [
+        {
+          "start": 20210101,
+          "end": 20240101,
+          "club": "São Paulo Futebol Clube",
+          "country": "Brazil"
+        },
+        {
+          "start": 20240101,
+          "end": 99991231,
+          "club": "Paris-Saint-Germain",
+          "country": "France"
+        }
+      ]
+    }
   },
   {
     "source_id": "2000094715",
@@ -5831,7 +5888,27 @@
         "source": "https://sortitoutsi.net/football-manager-2027/person/2000138835/kenan-yildiz"
       }
     ],
-    "status": "unmapped nationality"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Kenan Yildiz",
+      "birth_date": "2005-05-04",
+      "nation": "Turkey",
+      "source": "https://en.wikipedia.org/wiki/Kenan_Yıldız",
+      "career": [
+        {
+          "start": 20220701,
+          "end": 20230820,
+          "club": "Juventus Next Gen",
+          "country": "Italy"
+        },
+        {
+          "start": 20230820,
+          "end": 99991231,
+          "club": "Juventus",
+          "country": "Italy"
+        }
+      ]
+    }
   },
   {
     "source_id": "2000139890",
@@ -6415,7 +6492,33 @@
         "source": "https://sortitoutsi.net/football-manager-2026/person/2000160511/ousmane-diomande"
       }
     ],
-    "status": "birth conflict between editions"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Ousmane Diomande",
+      "birth_date": "2003-12-04",
+      "nation": "Ivory Coast",
+      "source": "https://en.wikipedia.org/wiki/Ousmane_Diomande",
+      "career": [
+        {
+          "start": 20220701,
+          "end": 20230131,
+          "club": "CD Mafra",
+          "country": "Portugal"
+        },
+        {
+          "start": 20230131,
+          "end": 20260811,
+          "club": "Sporting Clube de Portugal",
+          "country": "Portugal"
+        },
+        {
+          "start": 20260811,
+          "end": 99991231,
+          "club": "Nottingham Forest",
+          "country": "England"
+        }
+      ]
+    }
   },
   {
     "source_id": "2000161668",
@@ -7158,7 +7261,13 @@
         "source": "https://sortitoutsi.net/football-manager-2026/person/2000181764/kees-smit"
       }
     ],
-    "status": "birth conflict between editions"
+    "status": "verified existing",
+    "verification": {
+      "catalog_name": "Kees Smit",
+      "birth_date": "2006-01-20",
+      "nation": "Holland",
+      "source": "https://en.wikipedia.org/wiki/Kees_Smit"
+    }
   },
   {
     "source_id": "2000181790",
@@ -7861,7 +7970,27 @@
         "source": "https://sortitoutsi.net/football-manager-2027/person/2000198043/tyler-dibling"
       }
     ],
-    "status": "birth conflict between editions"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Tyler Dibling",
+      "birth_date": "2006-02-17",
+      "nation": "England",
+      "source": "https://en.wikipedia.org/wiki/Tyler_Dibling",
+      "career": [
+        {
+          "start": 20210701,
+          "end": 20250825,
+          "club": "Southampton",
+          "country": "England"
+        },
+        {
+          "start": 20250825,
+          "end": 99991231,
+          "club": "Everton",
+          "country": "England"
+        }
+      ]
+    }
   },
   {
     "source_id": "2000198728",
@@ -9170,7 +9299,12 @@
         "source": "https://sortitoutsi.net/football-manager-2027/person/2000224667/arthur-avom-ebong"
       }
     ],
-    "status": "unmapped club"
+    "status": "unmapped club",
+    "verification": {
+      "birth_date": "2004-12-15",
+      "source": "https://en.wikipedia.org/wiki/Arthur_Avom",
+      "note": "Lorient B in 2023/24 and Lorient senior team from 2024. Resolve the Gold identity and club before placement."
+    }
   },
   {
     "source_id": "2000227901",
@@ -11134,7 +11268,27 @@
         "source": "https://sortitoutsi.net/football-manager-2027/person/2000295603/marc-bernal"
       }
     ],
-    "status": "birth conflict between editions"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Marc Bernal",
+      "birth_date": "2007-05-26",
+      "nation": "Spain",
+      "source": "https://www.fcbarcelona.com/en/football/first-team/players/141411/marc-bernal",
+      "career": [
+        {
+          "start": 20230701,
+          "end": 20240817,
+          "club": "F.C. Barcelona B",
+          "country": "Spain"
+        },
+        {
+          "start": 20240817,
+          "end": 99991231,
+          "club": "F.C. Barcelona",
+          "country": "Spain"
+        }
+      ]
+    }
   },
   {
     "source_id": "2000295838",
@@ -12315,7 +12469,12 @@
         "source": "https://sortitoutsi.net/football-manager-2027/person/2000370206/dastan-satpayev"
       }
     ],
-    "status": "unmapped club"
+    "status": "unmapped club",
+    "verification": {
+      "birth_date": "2008-08-12",
+      "source": "https://en.wikipedia.org/wiki/Dastan_Satpayev",
+      "note": "Chelsea owns the contract and Burnley is the loan club. Verify the catalogue identity and loan dates before placement."
+    }
   },
   {
     "source_id": "2000371317",
@@ -13218,7 +13377,12 @@
         "source": "https://sortitoutsi.net/football-manager-2026/person/2000426283/mohamed-meite"
       }
     ],
-    "status": "unmapped club"
+    "status": "unmapped club",
+    "verification": {
+      "birth_date": "2007-10-11",
+      "source": "https://en.wikipedia.org/wiki/Mohamed_Meïté",
+      "note": "Rennes through early 2026, then Al Hilal. Resolve the Gold identity and club before placement."
+    }
   },
   {
     "source_id": "2000426369",
@@ -17198,7 +17362,33 @@
         "source": "https://sortitoutsi.net/football-manager-2026/person/36159445/kostas-koulierakis"
       }
     ],
-    "status": "unmapped club"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Konstantinos Koulierakis",
+      "birth_date": "2003-11-28",
+      "nation": "Greece",
+      "source": "https://en.wikipedia.org/wiki/Kostas_Koulierakis",
+      "career": [
+        {
+          "start": 20210701,
+          "end": 20240829,
+          "club": "PAOK Thessaloniki",
+          "country": "Greece"
+        },
+        {
+          "start": 20240829,
+          "end": 20260801,
+          "club": "VfL Wolfsburg",
+          "country": "Germany"
+        },
+        {
+          "start": 20260801,
+          "end": 99991231,
+          "club": "Roma",
+          "country": "Italy"
+        }
+      ]
+    }
   },
   {
     "source_id": "37060938",
@@ -19926,7 +20116,13 @@
         "source": "https://sortitoutsi.net/football-manager-2026/person/71110357/yehor-yarmoliuk"
       }
     ],
-    "status": "unmapped club"
+    "status": "verified existing",
+    "verification": {
+      "catalog_name": "Yegor Yarmolyuk",
+      "birth_date": "2004-03-01",
+      "nation": "Ukraine",
+      "source": "https://en.wikipedia.org/wiki/Yehor_Yarmoliuk"
+    }
   },
   {
     "source_id": "71113679",
@@ -19943,7 +20139,33 @@
         "source": "https://sortitoutsi.net/football-manager-2024/person/71113679/illia-zabarnyi"
       }
     ],
-    "status": "unmapped club"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Ilya Zabarnyi",
+      "birth_date": "2002-09-01",
+      "nation": "Ukraine",
+      "source": "https://en.wikipedia.org/wiki/Illia_Zabarnyi",
+      "career": [
+        {
+          "start": 20190701,
+          "end": 20230131,
+          "club": "Dynamo Kyiv",
+          "country": "Ukraine"
+        },
+        {
+          "start": 20230131,
+          "end": 20250812,
+          "club": "AFC Bournemouth",
+          "country": "England"
+        },
+        {
+          "start": 20250812,
+          "end": 99991231,
+          "club": "Paris-Saint-Germain",
+          "country": "France"
+        }
+      ]
+    }
   },
   {
     "source_id": "72051281",
@@ -20003,7 +20225,33 @@
         "source": "https://sortitoutsi.net/football-manager-2023/person/76064373/juan-david-cabal"
       }
     ],
-    "status": "unmapped club"
+    "status": "verified existing, career revised",
+    "verification": {
+      "catalog_name": "Juan Cabal",
+      "birth_date": "2001-01-08",
+      "nation": "Colombia",
+      "source": "https://en.wikipedia.org/wiki/Juan_Cabal",
+      "career": [
+        {
+          "start": 20180101,
+          "end": 20220820,
+          "club": "Corporación Deportiva Club Atlético Nacional",
+          "country": "Colombia"
+        },
+        {
+          "start": 20220820,
+          "end": 20240718,
+          "club": "Hellas Verona",
+          "country": "Italy"
+        },
+        {
+          "start": 20240718,
+          "end": 99991231,
+          "club": "Juventus",
+          "country": "Italy"
+        }
+      ]
+    }
   },
   {
     "source_id": "78084541",
