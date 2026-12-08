@@ -48,6 +48,29 @@ int start_date_read(int season,StartDate *d)
     *d=(StartDate){season,(s[0]-'0')*10+s[1]-'0',(s[3]-'0')*10+s[4]-'0'};
     return start_date_valid(season,d);
 }
+int start_date_before_june(int season)
+{
+    StartDate date;
+    return start_date_read(season,&date) && date.month<=5;
+}
+
+/* A January–May new game opens before the summer edition of the same
+ * calendar year. Use that edition for cup construction and its seeding. */
+int rt_uefa_initial_year(int original)
+{
+    int year=season_start_year();
+    if(!season_code_on() || season_game_on() || !season_change_is_creating() || original>=year)
+        return original;
+    StartDate date;
+    if(start_date_read(year,&date))return date.month<=5?year:original;
+
+    /* For automatic starts the original has already set the target by the
+     * time it constructs the cups and calls UEFA seeding. */
+    unsigned june=(unsigned)(31+start_date_days(year,2)+31+30+31);
+    unsigned target_year=rd16(g_mem,0xdd6ecau),target_day=rd16(g_mem,0xdd6ec8u);
+    return target_year==(unsigned)year && target_day<june?year:original;
+}
+
 int start_date_save(int season,const StartDate *d)
 {
     if(!start_date_valid(season,d)||season<START_DATE_YEAR_FIRST||season>SEASON_NEW_GAME_LAST)return 0;

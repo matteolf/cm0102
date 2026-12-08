@@ -619,6 +619,11 @@ RT_WRAP(00524d50, database_load_files)
      * The other callers can load inside game creation and retain the index. */
     int start_screen = rd32(g_mem, cpu.esp) == rt_site_start_screen_database_load;
     STARTUP_PHASE("prepare club records", season_records_before_load(win_data_set_dir(), season_start_year()));   /* slice 15b: the merged files */
+    Plan dates = {0};
+    int year = season_start_year();
+    int shifted = season_code_on() && year != SEASON_FIRST_YEAR && plan_for_folder(win_data_set_dir(), year, &dates);
+    int source_birth = shifted ? (dates.row ? dates.row->birth : dates.birth - (year - dates.D)) : 0;
+    historical_intake_date_shifts(source_birth, shifted ? dates.birth : 0, shifted ? dates.joined : 0);
     STARTUP_PHASE("prepare imported names", historical_intake_prepare(win_data_set_dir(), start_screen));
     STARTUP_PHASE("read database and resolve identities", o_00524d50());
     season_records_after_load();

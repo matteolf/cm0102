@@ -5,13 +5,14 @@
 int historical_attribute_relative(unsigned offset);
 /* Source profiles may describe a teenage legend rather than his peak. */
 int historical_ability_at_age(int source_ca,int potential,int age);
+int historical_missing_skill(int current_ability,int potential,int age);
 void historical_database_mature(uint8_t database[70],int age);
 void historical_ability_pool_prepare(void);
 void rt_attribute_audit(const char *stage);
 /* Database bytes are absolute 1..20; the running game stores 18 fields relative
- * to CA. Resolved contains the original regen's displayed absolute values. */
+ * to CA. Resolved supplies the native regen's lateral positions. */
 void historical_attributes_prepare(uint8_t out[70],const uint8_t database[70],
-                                   const uint8_t resolved[70],int current_ability);
+                                   const uint8_t resolved[70],int current_ability,int effective_ability,int missing_skill);
 
 /* Only database-scale values belong here: never compare CA-relative bytes. */
 static inline unsigned historical_best_u16(const uint8_t *p){return p[0]|(unsigned)p[1]<<8;}

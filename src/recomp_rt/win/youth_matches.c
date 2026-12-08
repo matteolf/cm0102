@@ -200,9 +200,8 @@ int youth_matches_play(const YouthFixture *fixture)
 void o_006db500(void);
 RT_WRAP(006db500,youth_match_team_init)
 {
- uint32_t engine=rt_arg(0),club=rt_arg(5),fixture=rt_arg(7);unsigned team=youth_context_team(club);
+ uint32_t engine=rt_arg(0),club=rt_arg(5),opponent=rt_arg(6),fixture=rt_arg(7);unsigned team=youth_context_team(club);
  if(!active_engine || engine!=active_engine || fixture!=active_fixture || !team){
-  uint32_t opponent=rt_arg(6);
   o_006db500();
   season_records_team_pick_log(club,opponent,fixture);
   return;
@@ -213,7 +212,7 @@ RT_WRAP(006db500,youth_match_team_init)
  uint32_t data=manager?rd32(g_mem,manager+0x69):0;
  wr32(g_mem,self+0x1b,manager);wr32(g_mem,self+0x1f,data);wr32(g_mem,self+0x23,players);wr32(g_mem,self+0x27,rt_arg(2));
  wr8(g_mem,self+0x18,(uint8_t)side);wr8(g_mem,self+0x19,0);wr8(g_mem,self+0x1a,3);
- wr32(g_mem,self+0x12,engine);wr32(g_mem,self+0x2f,club);wr32(g_mem,self+0x33,rt_arg(6));wr32(g_mem,self+0x37,fixture);wr32(g_mem,self+0x3b,0);
+ wr32(g_mem,self+0x12,engine);wr32(g_mem,self+0x2f,club);wr32(g_mem,self+0x33,opponent);wr32(g_mem,self+0x37,fixture);wr32(g_mem,self+0x3b,0);
  wr32(g_mem,self+6,0);wr32(g_mem,self+0xa,0);wr32(g_mem,self+0xe,0);
  for(unsigned i=0;i<3;i++)wr16(g_mem,self+2*i,data?rd16(g_mem,data+(i==0?10:i==1?8:12)):10);
  uint32_t block=engine+0x91e2+side*YOUTH_TACTIC_SIZE;wr32(g_mem,self+0x2b,block);
@@ -221,7 +220,11 @@ RT_WRAP(006db500,youth_match_team_init)
  if(!tactic){rt_ret_stdcall(0,9);return;}memcpy(g_mem+block,g_mem+tactic,YOUTH_TACTIC_SIZE);
  uint32_t count=invoke(0x6dbb80u,self,0,NULL)&255;if(rt_unwinding)return;
  wr8(g_mem,out,(uint8_t)count);unsigned bench=count>11?count-11:0;if(bench>5)bench=5;wr8(g_mem,self+0x17,(uint8_t)bench);
- uint32_t copy[]={club,self+0x3f,team};invoke(0x8983f0u,rd32(g_mem,STORE),3,copy);if(!rt_unwinding)rt_ret_stdcall(count,9);
+ uint32_t copy[]={club,self+0x3f,team};invoke(0x8983f0u,rd32(g_mem,STORE),3,copy);
+ if(!rt_unwinding){
+  rt_ret_stdcall(count,9);
+  if(count<11)season_records_team_pick_log(club,opponent,fixture);
+ }
 }
 /* Every later substitution must stay within the approved match-day squad,
  * even if an original AI path tries to select another roster/virtual row. */
