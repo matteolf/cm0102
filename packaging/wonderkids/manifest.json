@@ -1,0 +1,21 @@
+{
+  "generation": "32511bea77f93a55",
+  "editions": [
+    2023,
+    2024,
+    2026,
+    2027
+  ],
+  "people": 1043,
+  "counts": {
+    "already present": 891,
+    "unmapped club": 67,
+    "possible existing identity": 17,
+    "added": 56,
+    "loan dates and parent club require review": 3,
+    "unmapped nationality": 4,
+    "birth conflict between editions": 4,
+    "playing career requires review": 1
+  },
+  "interval_rows": 62
+}

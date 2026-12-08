@@ -11220,6 +11220,106 @@
     "input": "packaging/historical-careers/biographies.json"
   },
   {
+    "name": "Frank Clark",
+    "birth_date": "1943-09-09",
+    "nation": "England",
+    "playing_end_year": 1979,
+    "sources": [
+      "https://www.sporting-heroes.net/football/nottingham-forest/frank-clark-6580/league-appearances_a13606/default.aspx"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Giuseppe Milano",
+    "birth_date": "1887-09-26",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "sources": [
+      "https://www.coni.it/it/olympiabolario/giochi-estivi/20664-milano-giuseppe.html"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Marcello Bertinetti",
+    "birth_date": "1885-04-26",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "sources": [
+      "https://www.comune.vercelli.it/schede-informative/hall-of-fame-dello-sport-vercellese-pantheon-dei-campioni-vercelli-provincia-che"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Angelo Binaschi",
+    "birth_date": "1889-01-15",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "sources": [
+      "https://www.coni.it/it/olympiabolario/giochi-estivi/binaschi-angelo.html"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Modesto Valle",
+    "birth_date": "1893-03-15",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "sources": [
+      "https://www.guerinsportivo.it/news/calcio/2015/10/31-1142282/bandiere_al_vento_i_campioni_della_gloriosa_pro_vercelli"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Felice Berardo",
+    "birth_date": "1888-07-06",
+    "nation": "Italy",
+    "playing_end_year": 1924,
+    "sources": [
+      "https://www.coni.it/it/olympiabolario/giochi-estivi/berardo-felice-mario-lodovico.html"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "James Richardson Spensley",
+    "birth_date": "1867-05-17",
+    "nation": "England",
+    "playing_end_year": 1906,
+    "sources": [
+      "https://www.fondazionegenoa.com/2023/10/26/26-ottobre-1913-110-anni-e-lode-per-spensley-e-garbutt-che-sconfissero-il-genoa-autarchico/"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Henri Arthur Dapples",
+    "birth_date": "1871-05-04",
+    "nation": "Switzerland",
+    "playing_end_year": 1903,
+    "sources": [
+      "https://www.rsssf.org/tablesp/palladapples.html"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Oscar Luis Schöller",
+    "birth_date": "1882-04-18",
+    "nation": "Italy",
+    "playing_end_year": 1909,
+    "sources": [
+      "https://rsssf.org/tablesg/genoa.html"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Joseph William Agar",
+    "birth_date": "1874-07-01",
+    "nation": "England",
+    "playing_end_year": 1905,
+    "sources": [
+      "https://rsssf.org/tablesg/genoa.html"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
     "name": "Achille Armando Brioschi",
     "birth_date": "1892-09-08",
     "nation": "Italy",

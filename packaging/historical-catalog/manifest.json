@@ -1,6 +1,6 @@
 {
-  "generation": "6c9ae659c44eafc8",
-  "total_factory_players": 7863,
+  "generation": "7e79a37778080161",
+  "total_factory_players": 7919,
   "inputs": [
     {
       "bundle": "historical-rosters-lot500",
@@ -36,15 +36,13 @@
       "bundle": "youth-academy",
       "generation": "b13bba97dd013b0c",
       "players": 141
+    },
+    {
+      "bundle": "wonderkids",
+      "generation": "32511bea77f93a55",
+      "players": 56
     }
   ],
-  "players_sha256": "6c9ae659c44eafc87161b2240ce0fa06a4a8192f7177b394a0bb6d1714087da3",
-  "catalog_sha256": "bae6517cd7f2941a4d692c2f57ed7f483b0bd974ab86c51cac93cbaae78be092",
-  "previous_generation": "75e3a8e21a484d16",
-  "club_revision": {
-    "profiles_assigned": 74,
-    "new_clubs": 34
-  },
-  "historical_profiles": 7722,
-  "youth_profiles": 141
+  "players_sha256": "7e79a37778080161c723976de839c9e9b34ecb23f1e9dbdac2ae10d7b1fb799d",
+  "catalog_sha256": "ba4eab6ff42c6c4a9349f880b07148420a74617cc20c769a4f8b1aa6f95b838a"
 }

@@ -2,7 +2,7 @@
   "schema": 1,
   "date_rules": 4,
   "people": 391367,
-  "interval_rows": 1191132,
+  "interval_rows": 1191202,
   "ambiguous_seasons_held": 226625,
   "sources": [
     {
@@ -218,7 +218,7 @@
   ],
   "date_precision": "Native season-start labels; country/year season calendars; documented biography intervals override inconsistent history. Boundaries estimate transfer days.",
   "save_policy": "New careers only; existing saves keep game transfers.",
-  "sha256": "aa004298390b80aa9e330751bc325e154dff116677544d215ae0480ef8bd5962",
+  "sha256": "2cf28935c0d9a81445c5d89f6337f4a8b593b5122ef854cd24877d9a36ca6ee4",
   "biography_inputs": [
     {
       "file": "packaging/early-football/biographies.json",
@@ -230,7 +230,7 @@
     },
     {
       "file": "packaging/historical-careers/biographies.json",
-      "sha256": "75626e2424cc6c3678f49ceaaefd01a07b11d6a8e279bab24ff7aaa631a71d72"
+      "sha256": "1e3f37f64c7fa66f515131cb5099c30867eeab82672449a04d8f6bfd299d1475"
     }
   ],
   "baseline_sha256": "75d58ab7d854b304acfcd99bf48019c26dfa8748b95d5700e1b46a1c7a437769",
@@ -273,5 +273,9 @@
   "super_greeks_review": {
     "biographies": "packaging/historical-careers/biographies.json",
     "players": 8
+  },
+  "wonderkids_input": {
+    "file": "packaging/wonderkids/careers.tsv",
+    "sha256": "09591f1f6607496e684e2b4634479b6bd0827daaa30e67a7a55bf8f5e95f7fbd"
   }
 }

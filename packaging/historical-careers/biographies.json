@@ -2020,5 +2020,266 @@
       }
     ],
     "date_precision": "Conservative 2019 intake limit. Football Victoria confirms the Ross Honos seasons through 2018. A 2019 Oakleigh spell is reported elsewhere but unconfirmed in the federation record."
+  },
+  {
+    "name": "Frank Clark",
+    "birth_date": "1943-09-09",
+    "nation": "England",
+    "playing_end_year": 1979,
+    "playing_end_date": "1979-07-01",
+    "biography_source": "https://www.sporting-heroes.net/football/nottingham-forest/frank-clark-6580/league-appearances_a13606/default.aspx",
+    "career": [
+      {
+        "start": 1962,
+        "end": 1975,
+        "start_date": "1962-07-01",
+        "end_date": "1975-07-01",
+        "club": "Newcastle United",
+        "club_country": "England",
+        "source_years": "Documented seasons"
+      },
+      {
+        "start": 1975,
+        "end": 1979,
+        "start_date": "1975-07-01",
+        "end_date": "1979-07-01",
+        "club": "Nottingham Forest",
+        "club_country": "England",
+        "source_years": "Documented seasons"
+      }
+    ]
+  },
+  {
+    "name": "Giuseppe Milano",
+    "birth_date": "1887-09-26",
+    "nation": "Italy",
+    "playing_end_year": 1915,
+    "playing_end_date": "1915-07-01",
+    "biography_source": "https://www.coni.it/it/olympiabolario/giochi-estivi/20664-milano-giuseppe.html",
+    "career": [
+      {
+        "start": 1906,
+        "end": 1915,
+        "start_date": "1906-01-01",
+        "end_date": "1915-07-01",
+        "club": "Pro Vercelli",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ]
+  },
+  {
+    "name": "Marcello Bertinetti",
+    "birth_date": "1885-04-26",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "playing_end_date": "1908-07-01",
+    "biography_source": "https://www.comune.vercelli.it/schede-informative/hall-of-fame-dello-sport-vercellese-pantheon-dei-campioni-vercelli-provincia-che",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1908,
+        "start_date": "1907-01-01",
+        "end_date": "1908-07-01",
+        "club": "Pro Vercelli",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ]
+  },
+  {
+    "name": "Angelo Binaschi",
+    "birth_date": "1889-01-15",
+    "nation": "Italy",
+    "playing_end_year": 1921,
+    "playing_end_date": "1921-07-01",
+    "biography_source": "https://www.coni.it/it/olympiabolario/giochi-estivi/binaschi-angelo.html",
+    "career": [
+      {
+        "start": 1907,
+        "end": 1921,
+        "start_date": "1907-01-01",
+        "end_date": "1921-07-01",
+        "club": "Pro Vercelli",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ]
+  },
+  {
+    "name": "Modesto Valle",
+    "birth_date": "1893-03-15",
+    "nation": "Italy",
+    "playing_end_year": 1914,
+    "playing_end_date": "1914-07-01",
+    "biography_source": "https://www.guerinsportivo.it/news/calcio/2015/10/31-1142282/bandiere_al_vento_i_campioni_della_gloriosa_pro_vercelli",
+    "career": [
+      {
+        "start": 1909,
+        "end": 1914,
+        "start_date": "1909-07-01",
+        "end_date": "1914-07-01",
+        "club": "Pro Vercelli",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ]
+  },
+  {
+    "name": "Felice Berardo",
+    "birth_date": "1888-07-06",
+    "nation": "Italy",
+    "playing_end_year": 1924,
+    "playing_end_date": "1924-07-01",
+    "biography_source": "https://www.coni.it/it/olympiabolario/giochi-estivi/berardo-felice-mario-lodovico.html",
+    "career": [
+      {
+        "start": 1908,
+        "end": 1911,
+        "start_date": "1908-07-01",
+        "end_date": "1911-07-01",
+        "club": "Piemonte",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      },
+      {
+        "start": 1911,
+        "end": 1914,
+        "start_date": "1911-07-01",
+        "end_date": "1914-07-01",
+        "club": "Pro Vercelli",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      },
+      {
+        "start": 1914,
+        "end": 1915,
+        "start_date": "1914-07-01",
+        "end_date": "1915-07-01",
+        "club": "Genoa",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      },
+      {
+        "start": 1919,
+        "end": 1921,
+        "start_date": "1919-07-01",
+        "end_date": "1921-07-01",
+        "club": "US Torinese",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      },
+      {
+        "start": 1921,
+        "end": 1924,
+        "start_date": "1921-07-01",
+        "end_date": "1924-07-01",
+        "club": "Torino",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ],
+    "sources": [
+      "https://www.coni.it/it/olympiabolario/giochi-estivi/berardo-felice-mario-lodovico.html",
+      "https://www.olympedia.org/athletes/25996",
+      "https://tuttelemaglie.it/giocatori/felice-berardo/"
+    ]
+  },
+  {
+    "name": "James Richardson Spensley",
+    "birth_date": "1867-05-17",
+    "nation": "England",
+    "playing_end_year": 1906,
+    "playing_end_date": "1906-07-01",
+    "biography_source": "https://www.fondazionegenoa.com/2023/10/26/26-ottobre-1913-110-anni-e-lode-per-spensley-e-garbutt-che-sconfissero-il-genoa-autarchico/",
+    "career": [
+      {
+        "start": 1896,
+        "end": 1906,
+        "start_date": "1896-01-01",
+        "end_date": "1906-07-01",
+        "club": "Genoa",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ]
+  },
+  {
+    "name": "Henri Arthur Dapples",
+    "birth_date": "1871-05-04",
+    "nation": "Switzerland",
+    "playing_end_year": 1903,
+    "playing_end_date": "1903-07-01",
+    "biography_source": "https://www.rsssf.org/tablesp/palladapples.html",
+    "career": [
+      {
+        "start": 1898,
+        "end": 1903,
+        "start_date": "1898-01-01",
+        "end_date": "1903-07-01",
+        "club": "Genoa",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ]
+  },
+  {
+    "name": "Oscar Luis Schöller",
+    "birth_date": "1882-04-18",
+    "nation": "Italy",
+    "playing_end_year": 1908,
+    "playing_end_date": "1909-01-01",
+    "biography_source": "https://rsssf.org/tablesg/genoa.html",
+    "career": [
+      {
+        "start": 1901,
+        "end": 1904,
+        "start_date": "1901-01-01",
+        "end_date": "1904-07-01",
+        "club": "Genoa",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      },
+      {
+        "start": 1908,
+        "end": 1909,
+        "start_date": "1908-01-01",
+        "end_date": "1909-01-01",
+        "club": "Firenze FBC",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ],
+    "aliases": [
+      "Oscar Schöller"
+    ],
+    "sources": [
+      "https://rsssf.org/tablesg/genoa.html",
+      "https://it.wikipedia.org/w/index.php?oldid=151525383"
+    ]
+  },
+  {
+    "name": "Joseph William Agar",
+    "birth_date": "1874-07-01",
+    "nation": "England",
+    "playing_end_year": 1905,
+    "playing_end_date": "1905-07-01",
+    "biography_source": "https://rsssf.org/tablesg/genoa.html",
+    "career": [
+      {
+        "start": 1899,
+        "end": 1905,
+        "start_date": "1899-01-01",
+        "end_date": "1905-07-01",
+        "club": "Genoa",
+        "club_country": "Italy",
+        "source_years": "Documented seasons"
+      }
+    ],
+    "date_precision": "Birth year only. The pre-existing 1 July catalog identity is retained.",
+    "sources": [
+      "https://rsssf.org/tablesg/genoa.html",
+      "https://rsssf.org/players/eng-players-in-it.html"
+    ]
   }
 ]
