@@ -30,10 +30,11 @@
     "Copa Libertadores"
   ],
   "later_step": {
-    "scope": "U15, U16, U17 national-team prospects",
-    "user_source": "https://www.transfermarkt.it/italien-u15/startseite/verein/28461",
-    "status": "page consulted; JavaScript verification required; no new prospects claimed",
-    "cross_check": "FIGC official call-ups and club profiles"
+    "scope": "FIFA U-17 and U-20 World Cup national-team squads",
+    "status": "research backlog opened; no new prospects claimed until tournament squad, date of birth, position, nationality and identity are independently sourced",
+    "cross_check": "FIFA tournament archive, confederation or national federation records, and player biographies",
+    "deduplication": "compare exact identity and birth date against the cumulative historical catalogue and all native staff before import",
+    "coverage_policy": "record each sourced observation by tournament edition; do not imply complete squad or tournament coverage when source evidence is partial"
   },
   "do_not_claim": "complete coverage of all clubs, seasons or eras"
 }
