@@ -63,7 +63,7 @@ uint32_t rt_realloc(uint32_t p,uint32_t n,int inplace){(void)inplace;uint32_t ou
 void rt_fatal(const char *f,...){(void)f;abort();}
 int season_game_on(void){return game_on;}
 int season_change_is_creating(void){return 0;}
-int historical_names_prepare(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z){(void)p;(void)r;(void)n;(void)e;(void)z;return 0;}
+int historical_names_prepare_parallel(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z,unsigned workers){(void)p;(void)r;(void)n;(void)e;(void)z;(void)workers;return 0;}
 void historical_names_after_load(void){}
 int historical_names_prebuild(const char *p,const HistoricalNameRequest *r,size_t n,char *e,size_t z){(void)p;(void)r;(void)n;(void)e;(void)z;return 0;}
 int historical_names_cache_hit(void){return 0;}
@@ -191,7 +191,10 @@ int main(int argc,char **argv)
  assert(intake_ledger_sealed()&&regen_calls==4&&rd32(g_mem,0xae236c)==5&&intake_ledger_count()==4);
  assert(!memcmp(original,g_mem+PLAYER_BASE,70)&&rd32(g_mem,STAFF_BASE+2*110+12)==0x1700000);
  uint8_t key[32]={1};uint32_t child;assert(intake_ledger_find(key,&child));uint32_t child_at=STAFF_BASE+child*110,child_player=rd32(g_mem,child_at+0x61);
- if(complete_attributes)assert((int8_t)g_mem[child_player+0x1e]==60);
+ int child_ca=rd16(g_mem,child_player+5);
+ assert(g_mem[child_player+0x1b]==3); /* PA 180 at age 12 */
+ if(complete_attributes)assert((int8_t)g_mem[child_player+0x1e]==(15*10-120)/2);
+ else assert((child_ca+2*(int8_t)g_mem[child_player+0x1e])/10==3);
  assert(g_mem[child_at+0x5f]==6&&!rd32(g_mem,child_at+0x1a)&&!rd32(g_mem,child_at+0x39));
  assert(rd16(g_mem,child_at+0x12)==(unsigned)(leap_case?2088:1989)&&rd16(g_mem,child_at+0x10)==(unsigned)(leap_case?59:69));
  uint32_t bytes=intake_ledger_tail_size(),base;uint8_t *saved=malloc(bytes);assert(saved);intake_ledger_tail_write(saved);

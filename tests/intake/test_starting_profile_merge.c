@@ -17,7 +17,7 @@ int main(int argc,char **argv)
  }
  wr16(g_mem,PLAYER_BASE+5,120);wr16(g_mem,PLAYER_BASE+7,190);g_mem[PLAYER_BASE+0x23]=18;
  wr32(g_mem,0xae23c8,0x1820000);wr32(g_mem,0xae2370,3);
- assert(historical_intake_prepare("/base"));historical_intake_before_id_pass();
+ assert(historical_intake_prepare("/base",0));historical_intake_before_id_pass();
  assert(rd16(g_mem,PLAYER_BASE+5)==(better?150:120));assert(rd16(g_mem,PLAYER_BASE+7)==(better?190:200));
  assert(g_mem[PLAYER_BASE+0x23]==(better?7:18));
  unlink(path);free(g_mem);puts("PASS new-career base: higher CA chooses full profile, independent highest PA, lower CA cannot replace skills");return 0;

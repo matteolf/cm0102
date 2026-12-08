@@ -206,6 +206,7 @@ def main():
     parser.add_argument("--cook-2023", action="store_true", help="assign the documented 2023 Cook Islands Round Cup")
     parser.add_argument("--fiji-2023", action="store_true", help="assign the documented 2023 Fiji Premier League")
     parser.add_argument("--solomon-2023", action="store_true", help="assign the documented 2023 Telekom S-League")
+    parser.add_argument("--pacific-2023", action="store_true", help="assign the documented Pacific leagues")
     args = parser.parse_args()
     if args.destination.exists():
         parser.error("destination must be a new directory")
@@ -219,6 +220,10 @@ def main():
         assign_catalog_division(db, "fiji-2023.json", "Premier League")
     if args.solomon_2023:
         assign_catalog_division(db, "solomon-islands-2023.json", "Telekom S-League")
+    if args.pacific_2023:
+        for filename in ("samoa-2023.json", "papua-new-guinea-2023.json", "american-samoa-2023.json"):
+            profile = json.loads((CATALOG / filename).read_text())
+            assign_catalog_division(db, filename, profile["short_name"])
     files = db.output()
     args.destination.mkdir(parents=True)
     for name, data in files.items():

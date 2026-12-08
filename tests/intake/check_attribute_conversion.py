@@ -36,15 +36,15 @@ int main(void){
   for(unsigned off=0xf;off<=0x44;off++)raw[off]=(uint8_t)(1+(value+off)%20);
   memcpy(g_mem+0x20000,raw,70);wr32(g_mem,0x10000+0x61,0x20000);
   cpu=(Cpu){0};cpu.esp=0x80000;original();memcpy(expected,g_mem+0x20000,70);
-  historical_attributes_prepare(g_mem+0x20000,raw,raw,(int)ca);
+  historical_attributes_prepare(g_mem+0x20000,raw,raw,(int)ca,(int)ca,20);
   assert(!memcmp(expected,g_mem+0x20000,70));cases++;
  }
  memset(raw,0,sizeof raw);memset(resolved,17,sizeof resolved);
- historical_attributes_prepare(expected,raw,resolved,100);
+ historical_attributes_prepare(expected,raw,resolved,100,100,17);
  assert(expected[0xf]==0 && expected[0x1a]==0); /* unused positions stay absent */
  assert(expected[0x17]==17 && expected[0x18]==17 && expected[0x19]==17);
  raw[0x13]=20;raw[0x18]=20; /* known left midfielder: never add other sides */
- historical_attributes_prepare(expected,raw,resolved,100);
+ historical_attributes_prepare(expected,raw,resolved,100,100,17);
  assert(expected[0x13]==20 && expected[0x17]==0 && expected[0x18]==20 && expected[0x19]==0);
  assert(expected[0x1b]==17 && expected[0x1c]==17 && expected[0x1d]==17);
  assert(expected[0x21]==17 && (int8_t)expected[0x23]==35);

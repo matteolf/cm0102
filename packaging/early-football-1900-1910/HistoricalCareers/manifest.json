@@ -7,7 +7,7 @@
   "club_registry_entries": 725,
   "players_sha256": "7594ec22d21015f69cc6c33d41d8a468ddd3b21815b0cba256739d5377b0b76b",
   "catalog_sha256": "87fa9ac679f95378614d5dbc763129cf89d4a4d2c186fe7b8093b355286db91c",
-  "careers_sha256": "fc7a86e97e760bd328089e096455f42ecdd6b2d421fcfde9b28457f73fa007df",
+  "careers_sha256": "51d969cf7c91af754d93d93a586dff6c381c4a8d08839719079465ef441c1fd1",
   "unresolved_initial_clubs": [
     "Herbert Kilpin",
     "Renato Ghiselli",
@@ -26,7 +26,7 @@
   "errors_csv": "not generated or reopened",
   "requires": "Gold 2.22; new game for new actors",
   "date_rules": 4,
-  "interval_rows": 1191291,
+  "interval_rows": 1191317,
   "sha256": "a981475c014de3776f48fafce569d25be9323e1581e547e71d68ce133103d3dd",
   "biography_identities_repaired": 413,
   "ambiguous_identities_preserved": 66,
@@ -45,5 +45,9 @@
   "wael_reyad_review": {
     "biography": "packaging/historical-careers/biographies.json",
     "playing_end_date": "2011-07-01"
+  },
+  "super_greeks_review": {
+    "biographies": "packaging/historical-careers/biographies.json",
+    "players": 8
   }
 }

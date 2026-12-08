@@ -75,12 +75,26 @@ INSNS[0x81D76D] = ("cmp dword ptr [0xdd7118], ebx",
                   "{ extern uint32_t rt_setup_continent_row(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); "
                   "SYNC(); t3 = rt_setup_continent_row(edx, ecx, ebp, esi, edi); LOAD(); RT_AFTER_CALL(); "
                   "edi = t3 & 0x7fffffffu; if (t3 & 0x80000000u) goto L_81db7e; "
+                  "if (!R32(0xdd7118u)) { extern int rt_setup_nation_heading(uint32_t, unsigned, uint32_t, uint32_t, unsigned); "
+                  "SYNC(); t3 = rt_setup_nation_heading(edx, ecx, ebp, esi, edi); LOAD(); RT_AFTER_CALL(); "
+                  "if (t3) goto L_81da33; } "
                   "t0 = R32(0xdd7118u); t1 = ebx; t2 = t0 - t1; SETF(K_SUB | SZ4,t0,t1,t2,0); }")
+
+INSNS[0x81DB79] = ("mov ecx, dword ptr [esp + 0x14]",
+                  "{ extern unsigned rt_setup_division_rows(uint32_t, uint32_t, unsigned); "
+                  "if (!R32(0xdd7118u)) { SYNC(); t3 = rt_setup_division_rows(ebp, esi, edi); "
+                  "LOAD(); RT_AFTER_CALL(); edi = t3; } ecx = R32(esp + 0x14u); }")
+
+# Preserve the human-club and related-team checks above this point, and the
+# native scouting veto at the quick-result path.
+INSNS[0x6B6834] = ("mov eax, dword ptr [0xae2364]",
+                  "{ extern int rt_playable_match_background(uint32_t); "
+                  "if (rt_playable_match_background(esi)) goto L_6b694d; eax = R32(0xae2364u); }")
 
 # Continent buttons use the same native redraw result as a nation selection.
 INSNS[0x81DCCA] = ("cmp ax, 0xa",
-                  "{ extern int rt_setup_toggle_continent(uint32_t); "
-                  "if (rt_setup_toggle_continent(eax)) goto L_81e48d; "
+                  "{ extern int rt_setup_league_action(uint32_t); "
+                  "if (rt_setup_league_action(eax)) goto L_81e48d; "
                   "t0 = eax & 0xffffu; t1 = 10; t2 = (t0 - t1) & 0xffffu; SETF(K_SUB | SZ2,t0,t1,t2,0); }")
 
 # The same constructor is used on a new game and when reading the league's

@@ -329,10 +329,11 @@ int main(int argc, char **argv)
             printf("%s\n", k ? k->name : "custom");
             return 0;
         }
-        if (!strcmp(argv[1], "prepare") && argc == 5) {
+        if (!strcmp(argv[1], "prepare") && (argc == 5 || argc == 6)) {
             snprintf(win_game_dir, sizeof win_game_dir, "%s", argv[2]);
             SeasonsPrepare r;
             memset(&r, 0, sizeof r);
+            r.workers = argc == 6 ? (unsigned)atoi(argv[5]) : 1;
             seasons_db_prepare_in(argv[2], argv[3], atoi(argv[4]), &r);
             printf("status=%d name=%s unpacked=%d error=%s\n", (int)r.status, r.name, r.unpacked, r.error);
             return 0;

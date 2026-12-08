@@ -1,10 +1,13 @@
 cmake_minimum_required(VERSION 3.20)
-project(cm0102-mac VERSION 3.1.1 LANGUAGES C)
+project(cm0102-mac VERSION 3.3.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CM0102_DISPLAY_VERSION "${PROJECT_VERSION}")
 
 find_package(SDL2 REQUIRED)
+if(NOT WIN32)
+    find_package(Threads REQUIRED)
+endif()
 
 add_executable(cm0102
     src/main.c
@@ -130,7 +133,7 @@ if(NOT WIN32)
     add_executable(dynamic_picker_test tests/picker/test_dynamic_picker.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/role_editor.c)
     target_include_directories(dynamic_picker_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME dynamic_picker COMMAND dynamic_picker_test)
-    add_executable(team_picker_test tests/picker/test_team_picker.c src/recomp_rt/win/team_picker.c)
+    add_executable(team_picker_test tests/picker/test_team_picker.c src/recomp_rt/win/team_picker.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(team_picker_test PRIVATE src/recomp_rt)
     add_test(NAME team_picker COMMAND team_picker_test)
     add_executable(prospect_arrivals_test tests/teams/test_prospect_arrivals.c
@@ -273,7 +276,7 @@ if(NOT WIN32)
     add_test(NAME historical_super COMMAND historical_super_test)
     add_executable(youth_leagues_ui_test tests/teams/test_youth_leagues_ui.c
         src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/youth_leagues_runtime.c
-        src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c)
+        src/recomp_rt/win/youth_leagues_ui.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(youth_leagues_ui_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME youth_leagues_ui COMMAND youth_leagues_ui_test)
     add_executable(youth_competition_screen_test tests/teams/test_youth_competition_screen.c
@@ -301,7 +304,7 @@ if(NOT WIN32)
     add_executable(career_club_repair_test tests/import/test_repair_career_clubs.c src/recomp_rt/host/posix.c)
     target_include_directories(career_club_repair_test PRIVATE src/recomp_rt)
     add_test(NAME career_club_repair COMMAND career_club_repair_test)
-    add_executable(setup_league_groups_test tests/options/test_setup_league_groups.c)
+    add_executable(setup_league_groups_test tests/options/test_setup_league_groups.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(setup_league_groups_test PRIVATE src/recomp_rt src/recomp_rt/win)
     target_compile_options(setup_league_groups_test PRIVATE -ffunction-sections -fdata-sections)
     if(APPLE)
@@ -345,6 +348,7 @@ if(NOT WIN32)
     target_include_directories(seasons_db_test PRIVATE src/recomp_rt/win tests/seasons)
     target_compile_definitions(seasons_db_test PRIVATE
         SIGNATURES_TSV="${CMAKE_SOURCE_DIR}/docs/research/rules-0.6.0/databases-signatures.tsv")
+    target_link_libraries(seasons_db_test PRIVATE Threads::Threads)
     add_test(NAME seasons_db COMMAND seasons_db_test)
     # The heap of the recompiled game: the join of the free blocks at the end of the arena (decision O121).
     add_executable(heap_test tests/recomp/test_heap.c src/recomp_rt/heap.c)
@@ -505,7 +509,7 @@ if(NOT WIN32)
     # The whole season part of a save (0.6.1 items 4 and 10): its write keeps inside its size.
     add_executable(season_part_test tests/seasons/test_season_part.c
         src/recomp_rt/win/season_change.c src/recomp_rt/win/academy_state.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c src/recomp_rt/win/youth_leagues.c src/recomp_rt/win/training_assignments.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/youth_tactics.c src/recomp_rt/win/season_friendly_dates.c src/recomp_rt/win/season_years.c
-        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/role_editor.c src/recomp_rt/win/attribute_trends.c src/recomp_rt/win/draw.c src/recomp_rt/win/intake_arrival_news.c src/recomp_rt/win/player_market.c)
+        src/recomp_rt/win/caps_wide.c src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/regen_origin.c src/recomp_rt/win/hidden_search.c src/recomp_rt/win/role_editor.c src/recomp_rt/win/attribute_trends.c src/recomp_rt/win/draw.c src/recomp_rt/win/intake_arrival_news.c src/recomp_rt/win/player_market.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(season_part_test PRIVATE include src/recomp_rt/win src/recomp_rt src/cm3)
     target_link_libraries(season_part_test PRIVATE m)
     add_test(NAME season_part COMMAND season_part_test)
@@ -535,6 +539,7 @@ if(NOT WIN32)
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
     target_include_directories(historical_intake_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_link_libraries(historical_intake_test PRIVATE Threads::Threads)
     add_executable(academy_lifecycle_test tests/intake/test_academy_lifecycle.c
         src/recomp_rt/win/historical_intake.c src/recomp_rt/win/academy_state.c src/recomp_rt/win/historical_capacity.c src/recomp_rt/win/historical_attributes.c
         src/recomp_rt/win/intake_ledger.c src/recomp_rt/win/club_teams.c src/recomp_rt/win/intake_preference_sort.c)
@@ -674,20 +679,23 @@ if(NOT WIN32)
     add_test(NAME player_import_reload_code_off COMMAND player_import_reload_test --season-code-off)
     add_executable(setup_preset_test tests/options/test_setup_preset.c
         src/recomp_rt/win/setup_preset.c src/recomp_rt/win/season_league_entries.c
-        src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
+        src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c src/recomp_rt/win/playable_divisions.c)
     target_include_directories(setup_preset_test PRIVATE src/recomp_rt src/recomp_rt/win)
     add_test(NAME setup_preset COMMAND setup_preset_test)
     add_executable(historical_names_test tests/intake/test_names.c
         src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(historical_names_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_link_libraries(historical_names_test PRIVATE Threads::Threads)
     add_test(NAME historical_intake_names COMMAND historical_names_test)
     # Exercise the actual file layer and load wrapper with original services
     # doubled; discard unrelated Windows imports from these focused targets.
     add_executable(historical_memory_files_test tests/intake/test_memory_files.c
         src/recomp_rt/win/files.c src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(historical_memory_files_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_link_libraries(historical_memory_files_test PRIVATE Threads::Threads)
     add_executable(historical_load_order_test tests/intake/test_load_order.c
-        src/recomp_rt/win/season.c src/recomp_rt/win/roster_slots.c src/recomp_rt/roster_rebuild.c)
+        src/recomp_rt/win/season.c src/recomp_rt/win/roster_slots.c src/recomp_rt/roster_rebuild.c
+        src/recomp_rt/win/playable_divisions.c)
     target_include_directories(historical_load_order_test PRIVATE src/recomp_rt src/recomp_rt/win)
     foreach(intake_regression historical_memory_files_test historical_load_order_test)
         target_compile_options(${intake_regression} PRIVATE -ffunction-sections -fdata-sections)
@@ -701,6 +709,7 @@ if(NOT WIN32)
         src/recomp_rt/win/files.c src/recomp_rt/win/historical_names.c src/recomp_rt/win/prepared_names.c
         src/recomp_rt/win/seasons_zip.c src/recomp_rt/host/posix.c)
     target_include_directories(june_history_io_test PRIVATE src/recomp_rt src/recomp_rt/win)
+    target_link_libraries(june_history_io_test PRIVATE Threads::Threads)
     target_compile_options(june_history_io_test PRIVATE -ffunction-sections -fdata-sections)
     if(APPLE)
         target_link_options(june_history_io_test PRIVATE "LINKER:-dead_strip")
@@ -715,6 +724,7 @@ if(NOT WIN32)
     add_executable(season_load_check_test tests/seasons/test_season_load_check.c
         src/recomp_rt/win/season_load_check.c src/cm3/key_comp_names.c src/cm3/key_ids_table.c)
     target_include_directories(season_load_check_test PRIVATE src/recomp_rt/win include)
+    target_link_libraries(season_load_check_test PRIVATE Threads::Threads)
     get_filename_component(CM0102_GAME_DIR "${CM0102_EXE}" DIRECTORY)
     add_test(NAME season_load_check COMMAND season_load_check_test "${CM0102_EXE}" "${CM0102_GAME_DIR}/Data")
     # The nation rules (0.6.0 slice 17): windows, foreign player limits and the work permit rule. The encoder reads
@@ -1011,6 +1021,9 @@ if(EXISTS "${CM0102_EXE}")
         --exe "${CM0102_EXE}")
     target_include_directories(cm0102_recomp PRIVATE src/recomp_rt src/recomp_rt/win "${RECOMP_OUT}/gen"
         ${SDL2_INCLUDE_DIRS})
+    if(NOT WIN32)
+        target_link_libraries(cm0102_recomp PRIVATE Threads::Threads)
+    endif()
     target_compile_definitions(cm0102_recomp PRIVATE GOLD_DIAGNOSTIC_LOG=1 CM0102_DEFAULT_EXE="${CM0102_EXE}"
         CM0102_VERSION="${CM0102_DISPLAY_VERSION}")
     if(PROJECT_VERSION_MAJOR GREATER_EQUAL 3)

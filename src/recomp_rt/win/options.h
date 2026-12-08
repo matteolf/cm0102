@@ -65,8 +65,11 @@ typedef enum {
     OPT_COMMENTARY_SPEED, /* last explicit match-screen choice; native until selected */
     OPT_ROLE_EDITOR, /* off: edit exact player roles/lanes in profile Actions */
     OPT_ACADEMY_JUNIORES, /* youth-only clubs: provincial or regional U19 */
+    OPT_NEW_GAME_CPU, /* 1–6 workers for supported parallel operations; default auto */
     OPT_COUNT
 } OptionId;
+
+enum { PLAYER_DATA_CPU_MAX = 6 };
 
 /* Values of OPT_DISPLAY for options_enum. */
 enum { DISPLAY_WIDESCREEN = 0, DISPLAY_CLASSIC = 1, DISPLAY_DESKTOP = 2 };

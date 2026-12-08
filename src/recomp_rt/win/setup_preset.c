@@ -1,5 +1,6 @@
 /* Stable pre-game preferences only; no fixtures, guest pointers or RNG state. */
 #include "win.h"
+#include "playable_divisions.h"
 #include "start_date.h"
 #include "season.h"
 #include "season_league_entries.h"
@@ -75,7 +76,7 @@ static void restore_setup(void)
 }
 void o_00827d50(void),o_0081d010(void),o_0081dc30(void);
 RT_WRAP(00827d50, setup_defaults)
-{o_00827d50();if(!rt_unwinding)restore_pending=1;}
+{playable_divisions_reset();o_00827d50();if(!rt_unwinding)restore_pending=1;}
 RT_WRAP(0081d010, setup_restore)
 {restore_setup();o_0081d010();}
 RT_WRAP(0081dc30, setup_save)

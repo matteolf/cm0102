@@ -12,6 +12,7 @@
 #include <string.h>
 #include <strings.h>
 #include <limits.h>
+#include "startup_workers.h"
 
 #define NAME_SIZE 60u
 #define MAX_NAMES 1000000u
@@ -71,7 +72,88 @@ static int insert_name(uint32_t *slots,size_t mask,uint8_t *data,uint32_t *count
     ++*count;return 1;
 }
 
-static int prepare(const char *dir,const HistoricalNameRequest *requests,size_t count,char *error,size_t room,int publish)
+/* Each task owns its output and hash table. The caller publishes index and
+ * table changes only after every task has finished successfully. */
+typedef struct {
+    const char *dir, *file;
+    const HistoricalNameRequest *requests;
+    size_t count;
+    const char *error;
+    uint8_t *entry, *output;
+    unsigned table, managers, used;
+    int added;
+} NameTable;
+
+static void build_name_table(void *arg)
+{
+    NameTable *job = arg;
+    uint32_t old = get32(job->entry + 55), off = get32(job->entry + 59);
+    size_t size = 0;
+    uint8_t *source = read_input(job->dir, job->file, &size);
+    uint8_t *out = NULL;
+    uint32_t *slots = NULL;
+    if (!source || off || old > MAX_NAMES || size != (size_t)old * NAME_SIZE) {
+        job->error = "invalid name file layout";
+        goto done;
+    }
+    size_t cap = old + job->count + job->managers, slots_n = 1;
+    if (cap > MAX_NAMES) { job->error = "too many historical names"; goto done; }
+    while (slots_n < cap * 2 + 1) slots_n *= 2;
+    out = calloc(cap ? cap : 1, NAME_SIZE);
+    slots = calloc(slots_n, sizeof *slots);
+    if (!out || !slots) { job->error = "no memory for historical names"; goto done; }
+    memcpy(out, source, size);
+
+    /* Duplicate source spellings keep the first canonical row and original IDs. */
+    for (uint32_t i = 0; i < old; i++) {
+        const char *name = (const char *)out + (size_t)i * NAME_SIZE;
+        if (!memchr(name, 0, 51)) { job->error = "unterminated original name"; goto done; }
+        if (!*name) continue;
+        size_t at = hash_name(name) & (slots_n - 1);
+        while (slots[at] && strcmp((const char *)out + (slots[at] - 1) * NAME_SIZE, name))
+            at = (at + 1) & (slots_n - 1);
+        if (!slots[at]) slots[at] = i + 1;
+    }
+    uint32_t used = old;
+    for (size_t i = 0; i < job->count; i++) {
+        const HistoricalNameRequest *r = &job->requests[i];
+        const char *name = job->table == 0 ? r->first : job->table == 1 ? r->last : r->common;
+        int n = insert_name(slots, slots_n - 1, out, &used, name ? name : "", 1);
+        if (n < 0) { job->error = "historical name exceeds 50 bytes"; goto done; }
+        job->added += n;
+    }
+    if (used == old) goto done;
+    for (unsigned i = 0; i < job->managers; i++) {
+        uint8_t *row = out + (size_t)(used + i) * NAME_SIZE;
+        put32(row + 51, used + i);
+        put32(row + 55, UINT32_MAX);
+        row[59] = 1;
+    }
+    job->used = used + job->managers;
+    job->output = out;
+    out = NULL;
+done:
+    free(slots);
+    free(out);
+    free(source);
+}
+
+static void build_name_tables(NameTable jobs[3], unsigned workers)
+{
+    StartupWorker threads[2];
+    unsigned running = 0, next = 0;
+    /* Count the caller as one worker. On thread creation failure use it for
+     * the remaining work, preserving the same ordering of names within a table. */
+    while (next < 2 && running + 1 < workers &&
+           startup_worker_start(&threads[running], build_name_table, &jobs[next])) {
+        running++;
+        next++;
+    }
+    for (; next < 3; next++) build_name_table(&jobs[next]);
+    for (unsigned i = 0; i < running; i++) startup_worker_join(&threads[i]);
+}
+
+static int prepare(const char *dir,const HistoricalNameRequest *requests,size_t count,char *error,size_t room,int publish,unsigned workers)
 {
     static const char *files[]={"first_names.dat","second_names.dat","common_names.dat"};
     if(count>PLAYER_IMPORT_MAX_PLAYERS||(!requests&&count)||!dir)return failure(error,room,"invalid historical name request");
@@ -102,37 +184,34 @@ static int prepare(const char *dir,const HistoricalNameRequest *requests,size_t 
         for(int t=0;t<3;t++){free(inputs[t]);inputs[t]=NULL;names[t]=cached[t+1];names_size[t]=cached_sizes[t+1];}
         goto ready;
     }
-    for(int table=0;table<3;table++){
-        uint8_t *entry=NULL;
-        for(int i=0;i<22;i++)if(get32(index_data+8+i*67+51)==(uint32_t)(13+table)){if(entry)return failure(error,room,"duplicate name index");entry=index_data+8+i*67;}
-        if(!entry)return failure(error,room,"missing name table");
-        uint32_t old=get32(entry+55),off=get32(entry+59);size_t size=0;
-        uint8_t *source=read_input(dir,files[table],&size);
-        if(!source||off||old>MAX_NAMES||size!=(size_t)old*NAME_SIZE){free(source);return failure(error,room,"invalid name file layout");}
-        size_t cap=(size_t)old+count+old_managers;if(cap>MAX_NAMES){free(source);return failure(error,room,"too many historical names");}
-        uint8_t *out=calloc(cap?cap:1,NAME_SIZE);size_t slots_n=1;
-        while(slots_n<cap*2+1)slots_n*=2;
-        uint32_t *slots=calloc(slots_n,sizeof *slots);
-        if(!out||!slots){free(source);free(out);free(slots);return failure(error,room,"no memory for historical names");}
-        memcpy(out,source,size);free(source);
-        /* Existing duplicate strings keep their first canonical row; every original ID remains unchanged. */
-        for(uint32_t i=0;i<old;i++){
-            if(!memchr(out+(size_t)i*NAME_SIZE,0,51)){free(out);free(slots);return failure(error,room,"unterminated original name");}
-            const char *s=(const char *)out+(size_t)i*NAME_SIZE;if(!*s)continue;
-            size_t at=hash_name(s)&(slots_n-1);while(slots[at]&&strcmp((const char *)out+(slots[at]-1)*NAME_SIZE,s))at=(at+1)&(slots_n-1);
-            if(!slots[at])slots[at]=i+1;
+    NameTable jobs[3] = {0};
+    for (unsigned table = 0; table < 3; table++) {
+        uint8_t *entry = NULL;
+        for (int i = 0; i < 22; i++) {
+            uint8_t *row = index_data + 8 + i * 67;
+            if (get32(row + 51) != 13 + table) continue;
+            if (entry) return failure(error, room, "duplicate name index");
+            entry = row;
         }
-        uint32_t used=old;
-        for(size_t i=0;i<count;i++){
-            const char *s=table==0?requests[i].first:table==1?requests[i].last:requests[i].common;
-            int n=insert_name(slots,slots_n-1,out,&used,s?s:"",1);
-            if(n<0){free(out);free(slots);return failure(error,room,"historical name exceeds 50 bytes");}total+=n;
+        if (!entry) return failure(error, room, "missing name table");
+        jobs[table] = (NameTable){.dir = dir, .file = files[table], .requests = requests,
+            .count = count, .entry = entry, .table = table, .managers = old_managers};
+    }
+    build_name_tables(jobs, workers);
+    for (unsigned table = 0; table < 3; table++) {
+        if (jobs[table].error) {
+            for (unsigned i = 0; i < 3; i++) free(jobs[i].output);
+            return failure(error, room, jobs[table].error);
         }
-        free(slots);
-        if(used==old){free(out);continue;}
-        for(uint32_t i=0;i<old_managers;i++){uint8_t *row=out+(size_t)(used+i)*NAME_SIZE;put32(row+51,used+i);put32(row+55,UINT32_MAX);row[59]=1;}
-        used+=old_managers;names[table]=out;names_size[table]=(size_t)used*NAME_SIZE;
-        put32(entry+55,used);changed|=1u<<table;
+    }
+    for (unsigned table = 0; table < 3; table++) {
+        NameTable *job = &jobs[table];
+        if (!job->output) continue;
+        names[table] = job->output;
+        names_size[table] = (size_t)job->used * NAME_SIZE;
+        put32(job->entry + 55, job->used);
+        changed |= 1u << table;
+        total += job->added;
     }
     {
         uint8_t *blocks[]={index_data,names[0],names[1],names[2]};
@@ -167,6 +246,8 @@ void historical_names_after_load(void)
 }
 
 int historical_names_prepare(const char *dir,const HistoricalNameRequest *r,size_t n,char *e,size_t z)
-{return prepare(dir,r,n,e,z,1);}
+{return historical_names_prepare_parallel(dir,r,n,e,z,1);}
+int historical_names_prepare_parallel(const char *dir,const HistoricalNameRequest *r,size_t n,char *e,size_t z,unsigned workers)
+{return prepare(dir,r,n,e,z,1,workers);}
 int historical_names_prebuild(const char *dir,const HistoricalNameRequest *r,size_t n,char *e,size_t z)
-{int result=prepare(dir,r,n,e,z,0);if(result>0 && !cache_ready)result=failure(e,z,"cannot save prepared name tables");historical_names_release();return result;}
+{int result=prepare(dir,r,n,e,z,0,1);if(result>0 && !cache_ready)result=failure(e,z,"cannot save prepared name tables");historical_names_release();return result;}

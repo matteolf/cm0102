@@ -11140,6 +11140,86 @@
     "input": "packaging/historical-careers/biographies.json"
   },
   {
+    "name": "Dionisis Chiotis",
+    "birth_date": "1977-06-04",
+    "nation": "Greece",
+    "playing_end_year": 2017,
+    "sources": [
+      "https://www.transfermarkt.com/dionysis-chiotis/profil/spieler/9848"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Antonis Voulgaris",
+    "birth_date": "1982-04-09",
+    "nation": "Greece",
+    "playing_end_year": 2013,
+    "sources": [
+      "https://www.transfermarkt.com/antonis-voulgaris/profil/spieler/20659"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Alexandros Papadopoulos",
+    "birth_date": "1985-01-17",
+    "nation": "Greece",
+    "playing_end_year": 2013,
+    "sources": [
+      "https://www.transfermarkt.co.uk/alexandros-papadopoulos/profil/spieler/486038"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Anastasios Skalidis",
+    "birth_date": "1982-01-20",
+    "nation": "Greece",
+    "playing_end_year": 2018,
+    "sources": [
+      "https://www.transfermarkt.com/anastasios-skalidis/profil/spieler/474749"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Anestis Anastasiadis",
+    "birth_date": "1983-01-21",
+    "nation": "Greece",
+    "playing_end_year": 2021,
+    "sources": [
+      "https://www.transfermarkt.com/anestis-anastasiadis/profil/trainer/94177"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Giannis Kalogeras",
+    "birth_date": "1983-03-15",
+    "nation": "Greece",
+    "playing_end_year": 2020,
+    "sources": [
+      "https://www.transfermarkt.gr/giannis-kalogeris/transfers/spieler/519829/transfer_id/2227375"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Dimos Charisteas",
+    "birth_date": "1983-07-18",
+    "nation": "Greece",
+    "playing_end_year": 2011,
+    "sources": [
+      "https://www.iefimerida.gr/news/450717/poios-einai-o-dimos-haristeas-o-gymnastis-toy-nomads-poy-kati-sas-thymizei-eikones"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
+    "name": "Lambros Chonos",
+    "birth_date": "1983-02-16",
+    "nation": "Greece",
+    "playing_end_year": 2019,
+    "sources": [
+      "https://www.besoccer.com/player/lampros-honos-546285"
+    ],
+    "input": "packaging/historical-careers/biographies.json"
+  },
+  {
     "name": "Achille Armando Brioschi",
     "birth_date": "1892-09-08",
     "nation": "Italy",

@@ -19,6 +19,8 @@ typedef struct {
 } OptionDef;
 
 static const OptionDef defs[OPT_COUNT] = {
+    [OPT_NEW_GAME_CPU] = {"new_game_cpu", KIND_ENUM, "auto", "1|2|3|4|5|6|auto",
+        "new_game_cpu = auto uses the processors available to the game; 1–6 set a manual worker limit."},
     [OPT_COMMENTARY_SPEED] = {"commentary_speed", KIND_ENUM, "native", "native|10|20|55|90|125|150",
         "commentary_speed = Shared Gold/match-screen choice; retained across halves, tactics, matches and restarts."},
     [OPT_PRESTIGE_INTEREST] = {"prestige_interest", KIND_SWITCH, "off", NULL,

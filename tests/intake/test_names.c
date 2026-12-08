@@ -57,14 +57,14 @@ int main(void)
  for(int i=0;i<4;i++){assert(sizes[i]==expected_sizes[i]);if(sizes[i])assert(!memcmp(registered[i],expected[i],sizes[i]));}
  historical_names_release();memset(registered,0,sizeof registered);registrations=0;
  source_first[0]='N';
- assert(historical_names_prepare("/not-used/merged-input",requests,3,error,sizeof error)>=2);
+ assert(historical_names_prepare_parallel("/not-used/merged-input",requests,3,error,sizeof error,2)>=2);
  assert(!historical_names_cache_hit());source_first[0]='E';
  historical_names_release();memset(registered,0,sizeof registered);registrations=0;
  HistoricalNameRequest different[]={{"Other","Player",""}};
  assert(historical_names_prepare("/not-used/merged-input",different,1,error,sizeof error)==1 && !historical_names_cache_hit());
  historical_names_release();memset(registered,0,sizeof registered);registrations=0;
  FILE *bad=fopen(cache_file,"r+b");assert(bad);assert(!fseek(bad,100,SEEK_SET));fputc(0xff,bad);assert(!fclose(bad));
- assert(historical_names_prepare("/not-used/merged-input",requests,3,error,sizeof error)==2 && !historical_names_cache_hit());
+ assert(historical_names_prepare_parallel("/not-used/merged-input",requests,3,error,sizeof error,3)==2 && !historical_names_cache_hit());
  for(int i=0;i<4;i++)if(expected_sizes[i])assert(!memcmp(registered[i],expected[i],expected_sizes[i]));
  historical_names_release();memset(registered,0,sizeof registered);registrations=0;
  assert(historical_names_prepare("/not-used/merged-input",requests,3,error,sizeof error)==2 && historical_names_cache_hit());

@@ -1,0 +1,37 @@
+CORREZIONI CSV CM0102 - 14 novembre 2026
+
+COME IMPORTARE
+1. Estrai correzioni_corrette.csv dallo ZIP.
+2. Nel gioco apri Importa giocatori > Re-importa CSV e seleziona il file.
+3. Leggi risultato-CSV.txt e il riepilogo del gioco per il numero effettivamente accettato.
+Usa il catalogo dal quale hai esportato il file allegato. Se nel frattempo hai cambiato o reimportato i dati, alcune chiavi potrebbero essere obsolete.
+
+Il CSV conserva il formato selettivo correzioni.csv: contiene soltanto le righe per cui è stata preparata una correzione o una conferma documentata. Le righe assenti restano nel catalogo: questo file NON è database.csv e NON esegue una sincronizzazione con cancellazione delle righe mancanti.
+
+RISULTATO
+Righe originali esaminate: 94,562
+Righe proposte per il recupero: 13,883
+Squadre mancanti ricostruite: 3,596
+Conflitti data risolti: 7,113, di cui 2,622 date effettivamente cambiate; le altre sono conferme della data già esposta.
+Conflitti nazionalità con valore originale confermato: 3,141
+Nazionalità mancanti recuperate: 33
+Righe ancora irrisolte, lasciate nel catalogo: 80,679
+
+METODO
+Squadre: club_id identico, stesso SHA dell'archivio e stessa directory database; la coppia nome squadra/nazione deve essere univoca nelle altre righe originali dell'allegato. Non sono stati assegnati club moderni a giocatori storici né equiparate squadre B/C.
+Date: confronto del nome completo normalizzato (accenti e punteggiatura), con un unico insieme data/nazionalità nel riferimento. Le date già identiche sono confermate; una data differente viene cambiata soltanto con nazionalità compatibile e scarto non superiore a 366 giorni. Non vengono importate date prima del 1980. La cittadinanza britannica generica è compatibile per il controllo della data ma non viene usata per risolvere conflitti fra nazioni calcistiche britanniche.
+Nazionalità: nome completo e data identici. Nei conflitti si conferma solo il valore sorgente se coincide con la cittadinanza del riferimento; non si sostituisce arbitrariamente una nazionalità calcistica con una seconda cittadinanza.
+Conflitti multipli, omonimie esplicite, squadre ambigue e identità non ricostruibili restano da verificare. Non sono stati creati cognomi inventati o svincolati fittizi per aggirare i controlli.
+Nomi: nessun cognome mancante ricostruibile in modo affidabile; i nomi esistenti sono conservati.
+
+VERIFICHE
+Intestazione e 22 colonne conservate; chiavi univoche, provenienza e tutte le colonne original_* invariate. UTF-8 con BOM, separatore punto e virgola, campi quotati e righe CRLF. Date valide, nomi/nazioni/squadre entro 50 byte CP1252. Coppie squadra/nazione e nazioni ricavate esclusivamente dai nomi già presenti nel CSV originale.
+Il gioco non è stato eseguito sul tuo catalogo: il numero di righe proposte non è una garanzia del numero di nuovi giocatori effettivamente aggiunti. Può trattarsi anche di aggiornamenti o conferme di identità già presenti.
+
+FONTI
+- CSV allegato correzioni.csv: SHA-256 4b420e1440dd810277435f5732730d6184da09569a0a1423eef69e56bcd2d55b
+- Riferimento pubblico REEP, basato su identità Wikidata e altri fornitori: https://github.com/withqwerty/reep
+- Snapshot utilizzato: https://raw.githubusercontent.com/withqwerty/reep/HEAD/data/people.csv
+- SHA-256 dello snapshot: 9c3c1eb59ab149dfd45ba43eceafd8f71820aad0451adee8be9d2d9e279adf7e
+- Codice validazione formato: https://github.com/matteolf/cm0102/blob/ee17e5b55644705afd590c778e4761af3c1ef31e/src/recomp_rt/win/player_import_recovery.inc
+modifiche_documentate.csv elenca per ogni proposta riga originale, chiave, valori prima/dopo, criterio e fonte individuale.

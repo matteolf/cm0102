@@ -1,3 +1,4 @@
+#include "startup_workers.h"
 #include "club_organization.h"
 #include "startup_log.h"
 /* The season of a game: start year, changing rules and the season part of a save (season.h).
@@ -28,6 +29,7 @@
  * the name (0.6.1 item 10), and reads it before the load 0x82a9c0 runs. Neither touches the game's memory. The
  * proof: docs/research/2026-10-17-season-save-part.md. */
 #include "win.h"
+#include "playable_divisions.h"
 #include "database_integrity.h"
 #include "historical_attributes.h"
 #include "historical_capacity.h"
@@ -487,7 +489,7 @@ done:
     free(stored);
     free(data);
     host_close(fd);
-    int missing = files == 2 && english ? season_key_comps_missing(names, count, exe_name) : 0;
+    int missing = files == 2 && english ? season_key_comps_missing(names, count, exe_name, startup_worker_limit()) : 0;
     if (missing)
         fprintf(stderr, "recomp: the save %s has no season part and lacks %d key competition names\n", host, missing);
     return missing > 0;
@@ -499,6 +501,7 @@ void o_0082a9c0(void);
  * before any code of the load runs: the load builds the league table from the game year (0x82b845). */
 static void roster_load_game_body(void)
 {
+    playable_divisions_reset();
     season_dates_forget();                      /* slice 11b: the data comes from the save */
     caps_wide_reset();                          /* 0.6.2 slice 12: the season part below gives the caps back */
     if (!season_code_on()) {
@@ -523,6 +526,7 @@ static void roster_load_game_body(void)
         return;
     }
     if (part < 0) {
+        playable_divisions_reset();
         season_change_reset();
         caps_wide_reset();
         /* A damaged part: the season of the game is not known, so the game is not loaded. The load fails
@@ -547,6 +551,7 @@ static void roster_load_game_body(void)
         game_on = 1;
         season_change_loaded();
     } else {                                    /* a failed load: back to the values of a new game */
+        playable_divisions_reset();
         rt_season_year = (uint32_t)new_year;
         rules_now = 0;
         season_change_reset();
@@ -601,6 +606,7 @@ RT_WRAP(00828110, create_game)
         if(rt_unwinding)return;
         STARTUP_PHASE("season rules", season_change_new_game());
         if (!rt_unwinding) {season_records_assign_subteams();STARTUP_PHASE("historical player intake", historical_intake_new_game());}
+        if (!rt_unwinding) STARTUP_PHASE("starting youth squads", season_records_assign_starting_youth());
         if (!rt_unwinding) STARTUP_PHASE("youth leagues", (void)youth_leagues_sync());
         if(!rt_unwinding)academy_new_game();
     }
@@ -613,6 +619,7 @@ void o_0082ff40(void);
 RT_WRAP(0082ff40, free_game)
 {
     game_on = 0;
+    playable_divisions_reset();
     season_dates_forget();
     rt_season_year = (uint32_t)new_year;
     rules_now = 0;

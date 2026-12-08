@@ -12,6 +12,7 @@
 #include "season_pyramid.h"
 #include "season_rules.h"
 #include "season_uefa.h"
+#include "start_date.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -176,7 +177,7 @@ static uint32_t test_make(const SeasonCompDef *d, uint32_t rec, int year, int lo
 static uint32_t ecl_make(const SeasonCompDef *d, uint32_t rec, int year, int loading)
 {
     (void)d;
-    (void)loading;
+    if (!loading) year = rt_uefa_initial_year(year);
     Cpu saved = cpu;
     uint32_t size[1] = {0xb3};
     uint32_t obj = rt_callback(0x944cf1u, 1, size);

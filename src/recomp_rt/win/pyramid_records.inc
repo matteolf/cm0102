@@ -40,8 +40,11 @@ static int pyramid_file_club(Db *db, const char *names, int nation)
     return match;
 }
 
-static int italian_pyramid_records(Db *db)
+static int italian_pyramid_records(Db *db, int year)
 {
+    /* This catalogue is the 2026/27 Italian structure. Do not materialize its
+     * competitions or clubs in careers that start before the catalogue exists. */
+    if (year < 2026) return 0;
     int nation = extra_club_nation(db, "Italy");
     if (nation < 0 || db->e[T_NATION_COMP].table < 0) return 0;
     int first = next_id(db, T_CLUB);

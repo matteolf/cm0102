@@ -1,6 +1,7 @@
 /* Test of the settings file reader (src/recomp_rt/win/options.c).
  * Usage: options_test   (it makes and removes its own temporary folder) */
 #include "options.h"
+#include "startup_workers.h"
 #include "../../src/recomp_rt/host.h"
 
 #include <stdio.h>
@@ -60,6 +61,8 @@ static int has_one_comment(const char *text, OptionId id)
 
 static void check_defaults(void)
 {
+    CHECK(options_enum(OPT_NEW_GAME_CPU) == PLAYER_DATA_CPU_MAX);
+    CHECK(startup_worker_limit() >= 1 && startup_worker_limit() <= PLAYER_DATA_CPU_MAX);
     CHECK(options_bool(OPT_DEBUG_MODE) == 0);
     CHECK(options_enum(OPT_DISPLAY) == DISPLAY_DESKTOP);
     CHECK(options_bool(OPT_SPACE_TO_CONTINUE) == 1);
@@ -353,6 +356,14 @@ int main(void)
         } else if (oid == OPT_YOUTH_TEAMS) {
             CHECK(options_set(oid, "2") == 1 && options_enum(oid) == 2);
             CHECK(options_set(oid, "5") == 0);
+        } else if (oid == OPT_NEW_GAME_CPU) {
+            CHECK(options_set(oid, "1") == 1 && options_enum(oid) == 0);
+            CHECK(options_set(oid, "2") == 1 && options_enum(oid) == 1);
+            CHECK(options_set(oid, "4") == 1 && options_enum(oid) == 3);
+            CHECK(startup_worker_limit() == 4);
+            CHECK(options_set(oid, "6") == 1 && options_enum(oid) == 5);
+            CHECK(options_set(oid, "7") == 0);
+            CHECK(options_set(oid, "auto") == 1 && options_enum(oid) == PLAYER_DATA_CPU_MAX);
         } else if (!strcmp(options_name(oid), "season")) {
             CHECK(options_set(oid, "2025/26") == 1 && options_enum(oid) == 24);
         } else {

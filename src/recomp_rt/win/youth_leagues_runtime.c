@@ -1,4 +1,5 @@
 #include "win.h"
+#include "playable_divisions.h"
 #include "youth_leagues.h"
 #include "youth_leagues_runtime.h"
 #include <stdlib.h>
@@ -12,6 +13,7 @@ int youth_club_playable(unsigned club)
 {
  /* Background nations also have competition objects; only SELECTED (bit 1)
   * requests playable youth preparation. */
+ if(!playable_club_allowed(club))return 0;
  if(club_youth_only(club))return 1;
  uint32_t nation=rd32(g_mem,club+0x53);
  if(!nation || !(g_mem[nation+0x11c]&2u))return 0;
@@ -27,7 +29,11 @@ unsigned youth_team_for_club(unsigned club,int age)
   int y=rd16(g_mem,0xae2c92u),day=rd16(g_mem,0xae2c90u);int season=day>=(int)(youth_date(y,7,1)-youth_date(y,1,1))?y:y-1;
   return academy_category(season,y-age);
  }
- if(!options_bool(OPT_YOUTH_LEAGUES)||!youth_club_playable(club))return CLUB_FIRST;
+ return options_bool(OPT_YOUTH_LEAGUES)?youth_squad_for_club(club,age):CLUB_FIRST;
+}
+unsigned youth_squad_for_club(unsigned club,int age)
+{
+ if(!options_enum(OPT_YOUTH_TEAMS)||club_youth_only(club)||!youth_club_playable(club))return CLUB_FIRST;
  unsigned n=(unsigned)options_enum(OPT_YOUTH_TEAMS),t=CLUB_RESERVES;
  for(unsigned i=0;i<n && i<4;i++)if(club_team_eligible(CLUB_U20+i,age))t=CLUB_U20+i;
  return t;

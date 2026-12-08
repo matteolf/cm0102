@@ -9,7 +9,21 @@
 #include <string.h>
 Cpu cpu;uint8_t *g_mem;int rt_unwinding;char win_game_dir[1024];static const char *selected;
 const char *win_data_set_dir(void){return selected;}
-unsigned youth_team_for_club(unsigned club,int age){(void)club;return age<16?CLUB_U16:CLUB_RESERVES;}
+static int starting_youth_fixture;
+unsigned youth_team_for_club(unsigned club,int age)
+{
+ if(starting_youth_fixture){
+  if(rd32(g_mem,club)==1)return CLUB_FIRST;
+  if(age<14)return CLUB_U14;
+  if(age<16)return CLUB_U16;
+  if(age<18)return CLUB_U18;
+  return age<20?CLUB_U20:CLUB_RESERVES;
+ }
+ return age<16?CLUB_U16:CLUB_RESERVES;
+}
+int club_team_move_guest(uint32_t club,uint32_t person,unsigned team)
+{return club_team_move(rd32(g_mem,club),rd32(g_mem,person),team,(int16_t)rd16(g_mem,person+0x18));}
+unsigned youth_squad_for_club(unsigned club,int age){return youth_team_for_club(club,age);}
 void rt_fatal(const char *fmt,...){(void)fmt;abort();}
 static void check_saved_pyramid_names(void)
 {
@@ -48,6 +62,31 @@ int main(int argc,char **argv)
  season_records_assign_subteams();
  for(unsigned i=0;i<70;i++){unsigned t;assert(club_team_assigned(i<65?0:1,i,&t)&&t==CLUB_U16);}
  assert(season_records_prepare_subteams(selected,report,sizeof report));puts(report);
+ club_teams_reset();
+ starting_youth_fixture=1;
+ wr32(g_mem,0xae23b4,clubs);wr32(g_mem,0xae235c,3);
+ wr32(g_mem,0xae2364,8);
+ for(unsigned i=0;i<8;i++)wr16(g_mem,staff+i*110+0x18,i<5?13+i*2:13);
+ wr32(g_mem,staff+5*110+0x39,clubs+581);
+ wr32(g_mem,staff+6*110+0x61,0);
+ wr32(g_mem,staff+7*110+0x39,0);
+ assert(club_team_move(0,0,CLUB_FIRST,13));
+ season_records_assign_starting_youth();
+ const unsigned expected[]={CLUB_U14,CLUB_U16,CLUB_U18,CLUB_U20};
+ for(unsigned i=0;i<4;i++){
+  unsigned team;
+  assert(club_team_assigned(0,i,&team)&&team==expected[i]);
+  assert(club_team_matches(0,i,CLUB_FIRST,13+(int)i*2)==0);
+ }
+ unsigned team;
+ assert(!club_team_assigned(0,4,&team)&&!club_team_assigned(1,5,&team));
+ assert(!club_team_assigned(0,6,&team)&&!club_team_assigned(0,7,&team));
+ assert(club_team_move(0,0,CLUB_FIRST,13));
+ assert(season_records_reassign_youth(clubs+581)==0);
+ assert(club_team_matches(0,0,CLUB_FIRST,13)==1);
+ assert(season_records_reassign_youth(clubs)==1);
+ assert(club_team_matches(0,0,CLUB_U14,13)==1);
+ assert(season_records_reassign_youth(clubs)==0);
  check_saved_pyramid_names();
  club_teams_reset();free(g_mem);puts("Actual club removal, source identity and all 70 Under assignments passed");
 }
