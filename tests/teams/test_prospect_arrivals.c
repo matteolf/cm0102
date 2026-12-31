@@ -9,6 +9,7 @@ enum {STAFF=0x20000,CLUBS=0x40000,TERMS=0x50000,MAIN=0x50100,LOAN=0x50200,OLD=0x
 #define PERSON (STAFF+7*110u)
 #define CLUB (CLUBS+3*581u)
 static int creating,playable=1,categories=4,owner=1,succeeds=1,renewal,signed_now,loan_mode,native_team=1,clears;
+void rt_fatal(const char *msg,...){fprintf(stderr,"%s\n",msg);abort();}
 void f_004cf720(void);void f_004d01e0(void);
 int season_change_is_creating(void){return creating;}
 int youth_club_playable(unsigned c){assert(c==CLUB);return playable;}
@@ -65,6 +66,17 @@ int main(void){
   prepare(13,6,loan);memset(g_mem+DATA,0,80*4);run();assert(assigned()==UINT32_MAX&&!clears);
  }
  for(unsigned status=0;status<16;status++)if(status!=5&&status!=6){prepare(17,status,0);run();assert(assigned()==UINT32_MAX&&!clears);}
+ /* A child bought from an academy is kept in an Under team even on a
+  * first-team contract, on AI clubs, or with Under options disabled. */
+ for(int loan=0;loan<2;loan++){
+  prepare(11,1,loan);g_mem[PERSON+0x5f]=2;
+  uint32_t academy=CLUBS+581,nation=0x98000;
+  wr32(g_mem,academy,1);wr32(g_mem,academy+0x53,nation);
+  wr32(g_mem,0xae23a8,nation);wr32(g_mem,0xae2350,1);
+  strcpy(win_str(nation+4),"Italy");strcpy(win_str(academy+4),"Ponte 2000");wr32(g_mem,PERSON+0x39,academy);
+  owner=0;run();assert(assigned()==CLUB_U14);assert(club_team_has_academy_history(7));
+  prepare(11,1,loan);wr32(g_mem,PERSON+0x39,academy);categories=0;owner=0;run();assert(assigned()==CLUB_U20);
+ }
  /* Destination assignment uses the normal saved youth suffix. */
  prepare(15,5,0);run();uint32_t n=club_teams_tail_size(),base;uint8_t *tail=malloc(n);assert(tail);club_teams_tail_write(tail);club_teams_reset();assert(club_teams_tail_split(tail,n,&base)&&club_teams_tail_read(tail,n,base));assert(assigned()==CLUB_U16);free(tail);
  club_teams_reset();free(g_mem);puts("Prospect arrivals: both statuses, permanent/loan signings, age boundaries, renewals, failures, missing youth/roster, ownership and save suffix passed");

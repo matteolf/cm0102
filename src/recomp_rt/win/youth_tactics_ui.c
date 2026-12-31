@@ -65,9 +65,9 @@ int youth_tactics_ui_build(uint32_t club,unsigned team,unsigned mode,int top,int
   for(unsigned r=0;r<ROWS && page*ROWS+r<n;r++){uint32_t a[]={page*ROWS+r,1};uint32_t b=invoke(0x896570u,store(),2,a);if(rt_unwinding)break;char label[128];snprintf(label,sizeof label,"%.63s",b?win_str(b):"Unavailable");cell(area(top+84+(int)r*24,1),0,label,managed?PRESET:0,ai+page*ROWS+r,1);}
  }else if(mode==5){
   uint32_t d=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club),count=0;
-  for(unsigned i=0;i<cap;i++){uint32_t p=rd32(g_mem,d+i*4);if(p && rd32(g_mem,p+0x61) && player_is_visible(p) && club_team_matches(rd32(g_mem,club),rd32(g_mem,p),team,(int16_t)rd16(g_mem,p+0x18))==1)count++;}
+  for(unsigned i=0;i<cap;i++){uint32_t p=rd32(g_mem,d+i*4);if(p && rd32(g_mem,p+0x61) && player_is_visible(p) && player_squad_matches(club,p,team)==1)count++;}
   unsigned page=paging(count),index=0,row=0;
-  for(unsigned i=0;i<cap && row<ROWS;i++){uint32_t p=rd32(g_mem,d+i*4);if(!p || !rd32(g_mem,p+0x61) || !player_is_visible(p) || club_team_matches(rd32(g_mem,club),rd32(g_mem,p),team,(int16_t)rd16(g_mem,p+0x18))!=1)continue;if(index++<page*ROWS)continue;
+  for(unsigned i=0;i<cap && row<ROWS;i++){uint32_t p=rd32(g_mem,d+i*4);if(!p || !rd32(g_mem,p+0x61) || !player_is_visible(p) || player_squad_matches(club,p,team)!=1)continue;if(index++<page*ROWS)continue;
    char label[128];name(p,label);players[row]=p;uint32_t a=area(top+84+(int)row*24,2);cell(a,0,label,0x7d7,p,3);cell(a,1,"Select",managed?SELECT:0,row,1);row++;
   }
  }else if(mode==6){

@@ -3,6 +3,7 @@
  * the original's detached fixture convention; native fixture identity/results
  * stay in youth_leagues. No senior fixture manager/result apply is invoked. */
 #include "win.h"
+#include "player_visibility.h"
 #include "options.h"
 #include "club_teams.h"
 #include "youth_tactics.h"
@@ -53,7 +54,7 @@ static int available(uint32_t club,uint32_t person,unsigned team)
  uint32_t base=rd32(g_mem,0xae23bcu),n=rd32(g_mem,0xae2364u);
  if(!academy_player_eligible(club,team,person))return 0;
  if(!base || person<base || (person-base)%110 || (person-base)/110>=n || !rd32(g_mem,person+0x61))return 0;
- uint32_t id=rd32(g_mem,person);if(id!=(person-base)/110 || club_team_matches(rd32(g_mem,club),id,team,(int16_t)rd16(g_mem,person+0x18))!=1)return 0;
+ uint32_t id=rd32(g_mem,person);if(id!=(person-base)/110 || player_squad_matches(club,person,team)!=1)return 0;
  uint32_t d=rt_club_roster_data(club,0),cap=rt_club_roster_capacity(club);int found=0;
  for(uint32_t i=0;i<cap;i++)if(rd32(g_mem,d+i*4)==person){found=1;break;}
  if(!found)return 0;

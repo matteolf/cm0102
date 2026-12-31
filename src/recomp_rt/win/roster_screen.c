@@ -190,7 +190,7 @@ RT_WRAP(004841d0, dynamic_club_squad_list)
     int hidden = 0;
     for (uint32_t i = 0; data && i < capacity; i++) {
         uint32_t staff = rd32(g_mem, data + i * 4);
-        if (staff && !player_is_visible(staff)) { hidden = 1; break; }
+        if (staff && (!player_is_visible(staff)||player_academy_locked(staff))) { hidden = 1; break; }
     }
     if (!hidden && !category && (a.source ||
         (rt_club_roster_count(a.club) <= 50 && !club_team_has_assignments(rd32(g_mem,a.club)) && !club_team_context(rd32(g_mem,a.club))))) {
@@ -211,7 +211,8 @@ RT_WRAP(004841d0, dynamic_club_squad_list)
     uint32_t vector = rt_alloc((capacity + 1) * 4), count = 0;
     for (uint32_t i = 0; i < capacity; i++) {
         uint32_t staff = rd32(g_mem, data + i * 4);
-        int member = staff && (!a.source || category>=CLUB_U20) ? club_team_matches(rd32(g_mem,a.club),rd32(g_mem,staff),category,(int16_t)rd16(g_mem,staff+0x18)) : -1;
+        if(staff&&category<CLUB_U20&&player_academy_locked(staff))continue;
+        int member = staff && (!a.source || category>=CLUB_U20) ? player_squad_matches(a.club,staff,category) : -1;
         if((!a.source || category>=CLUB_U20) && (member==0 || (category>=CLUB_U20 && member!=1)))continue;
         Args filters=a;
         /* An explicit extended assignment replaces the old binary squad test;

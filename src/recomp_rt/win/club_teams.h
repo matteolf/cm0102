@@ -19,6 +19,8 @@ int club_team_move(uint32_t club,uint32_t staff,unsigned team,int age);
 /* Birthday promotion: next eligible older category, then reserves at age 20. */
 unsigned club_team_current(uint32_t club,uint32_t staff,unsigned legacy,int age);
 int club_team_has_assignments(uint32_t club);
+/* Saved academy assignments survive a change of parent club. */
+int club_team_has_academy_history(uint32_t staff);
 int club_team_matches(uint32_t club,uint32_t staff,unsigned team,int age);
 uint32_t club_teams_tail_size(void);
 void club_teams_tail_write(uint8_t *out);

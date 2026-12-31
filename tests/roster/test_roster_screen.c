@@ -3,6 +3,8 @@
 #include "rt.h"
 #include "rt_host.h"
 #include "club_teams.h"
+#include "options.h"
+int options_enum(OptionId id){(void)id;return 4;}
 
 #ifdef NDEBUG
 #undef NDEBUG

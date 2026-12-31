@@ -293,25 +293,13 @@
       "reputation": 2000,
       "competitions": [],
       "players": [
-        "044e2fb2255f32f3d8ee83a6106f36d55636310d2c9dc9b02714eb3b45d9846a"
-      ],
-      "source_names": [
-        "Royal Antwerp F.C."
-      ],
-      "country_basis": "domestic club in the source tournament roster; subject to later historical verification"
-    },
-    {
-      "name": "Royal Antwerp FC",
-      "nation": "Belgium",
-      "short_name": "Royal Antwerp FC",
-      "reputation": 2000,
-      "competitions": [],
-      "players": [
+        "044e2fb2255f32f3d8ee83a6106f36d55636310d2c9dc9b02714eb3b45d9846a",
         "5d5e578352e4330d57018b3b8a1e1663ad36b3061ea564e7cac40678ab6c9f50",
         "2f9b5853ea7b25e0d68890dc43cde1e4336ac64231a5d3414744e6694a542195",
         "314eda2f49b5270c0b6942bfbef426241fddeb7456569dcb862f81c2649d1b58"
       ],
       "source_names": [
+        "Royal Antwerp F.C.",
         "Royal Antwerp FC"
       ],
       "country_basis": "domestic club in the source tournament roster; subject to later historical verification"
@@ -375,29 +363,17 @@
       "country_basis": "domestic club in the source tournament roster; subject to later historical verification"
     },
     {
-      "name": "Royal Standard Club Liege",
-      "nation": "Belgium",
-      "short_name": "Royal Standard Club Liege",
-      "reputation": 2000,
-      "competitions": [],
-      "players": [
-        "9bf048f9382522671eacd4430cad08addc57edc4491da6752dec12cab3dabc3a"
-      ],
-      "source_names": [
-        "Royal Standard Club Liege"
-      ],
-      "country_basis": "domestic club in the source tournament roster; subject to later historical verification"
-    },
-    {
       "name": "Royal Standard Club Liège",
       "nation": "Belgium",
       "short_name": "Royal Standard Club Liège",
       "reputation": 2000,
       "competitions": [],
       "players": [
+        "9bf048f9382522671eacd4430cad08addc57edc4491da6752dec12cab3dabc3a",
         "d257b4ef4a01ce5072ecefe89296e00b7e7b198bdefc9c8d6a70b0bbef305298"
       ],
       "source_names": [
+        "Royal Standard Club Liege",
         "Royal Standard Club Liège"
       ],
       "country_basis": "domestic club in the source tournament roster; subject to later historical verification"
@@ -3178,9 +3154,9 @@
       "country_basis": "domestic club in the source tournament roster; subject to later historical verification"
     },
     {
-      "name": "RCD Espanyol",
+      "name": "R.C.D. Espanyol",
       "nation": "Spain",
-      "short_name": "RCD Espanyol",
+      "short_name": "R.C.D. Espanyol",
       "reputation": 2000,
       "competitions": [],
       "players": [
@@ -5476,7 +5452,7 @@
       "name": "Charles Simons",
       "from_club": "",
       "from_club_nation": "",
-      "to_club": "Royal Antwerp FC",
+      "to_club": "Royal Antwerp F.C.",
       "to_club_nation": "Belgium",
       "source_club": "Royal Antwerp FC",
       "reason": "create_roster_domestic"
@@ -6366,7 +6342,7 @@
       "name": "François Devries",
       "from_club": "",
       "from_club_nation": "",
-      "to_club": "Royal Antwerp FC",
+      "to_club": "Royal Antwerp F.C.",
       "to_club_nation": "Belgium",
       "source_club": "Royal Antwerp FC",
       "reason": "create_roster_domestic"
@@ -6506,7 +6482,7 @@
       "name": "Frans Peeraer",
       "from_club": "",
       "from_club_nation": "",
-      "to_club": "Royal Antwerp FC",
+      "to_club": "Royal Antwerp F.C.",
       "to_club_nation": "Belgium",
       "source_club": "Royal Antwerp FC",
       "reason": "create_roster_domestic"
@@ -7846,7 +7822,7 @@
       "name": "Jean Petit",
       "from_club": "",
       "from_club_nation": "",
-      "to_club": "Royal Standard Club Liege",
+      "to_club": "Royal Standard Club Liège",
       "to_club_nation": "Belgium",
       "source_club": "Royal Standard Club Liege",
       "reason": "create_roster_domestic"
@@ -8246,7 +8222,7 @@
       "name": "José Luis Zabala",
       "from_club": "",
       "from_club_nation": "",
-      "to_club": "RCD Espanyol",
+      "to_club": "R.C.D. Espanyol",
       "to_club_nation": "Spain",
       "source_club": "RCD Espanyol",
       "reason": "create_roster_domestic"
@@ -10146,7 +10122,7 @@
       "name": "Ricardo Zamora",
       "from_club": "",
       "from_club_nation": "",
-      "to_club": "RCD Espanyol",
+      "to_club": "R.C.D. Espanyol",
       "to_club_nation": "Spain",
       "source_club": "RCD Espanyol",
       "reason": "create_roster_domestic"

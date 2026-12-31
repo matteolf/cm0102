@@ -227,7 +227,7 @@ static void coach_assignments_build(uint32_t club,int top)
         uint32_t button=call_this(0x8040a0u,SCREENS,11,button_args);
         uint32_t popup_args[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};
         uint32_t popup=call_this(AREA_CREATE,display(),11,popup_args);
-        for(unsigned t=0;t<CLUB_TEAMS;t++)if(youth_category_enabled_for(club,t) && (t<CLUB_U20 || youth_club_playable(club))){
+        for(unsigned t=0;t<CLUB_TEAMS;t++)if(youth_category_enabled_for(club,t) && (t<CLUB_U20 || youth_club_accessible(club))){
             snprintf(win_str(label),VIEWS_TEXT_SIZE,"%s",club_team_name(t));
             uint32_t item[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),label,0,COACH_SQUAD_ID,index*32+t,popup};
             call_this(WIDGET_CREATE,display(),18,item);
@@ -343,7 +343,7 @@ static void views_input(void)
             if(id==COACH_SQUAD_ID){
                 uint32_t club=node_slot(0),count=rt_training_coach_count(club);
                 if(!rt_unwinding && data/32<count && data%32<CLUB_TEAMS && youth_category_enabled_for(club,data%32) &&
-                   (data%32<CLUB_U20 || youth_club_playable(club))){
+                   (data%32<CLUB_U20 || youth_club_accessible(club))){
                     uint32_t staff=rt_training_coach_staff(club,data/32);
                     if(staff && !club_staff_team_move(rd32(g_mem,club),rd32(g_mem,staff),data%32))rt_fatal("cannot retain coach squad assignment");
                 }
@@ -456,9 +456,12 @@ void club_teams_open_category(uint32_t club,unsigned team)
     youth_club_open(club,team);
 }
 
-void club_teams_open(uint32_t club)
+void club_teams_open_group(uint32_t club,unsigned team)
 {
     views_open(club,0);
-    if(!rt_unwinding)set_slot(4,4);
+    if(!rt_unwinding){set_slot(4,4);set_slot(13,team);set_slot(14,0);set_slot(15,0);}
 }
-
+void club_teams_open(uint32_t club)
+{
+    club_teams_open_group(club,club_youth_only(club)?CLUB_TEAMS:CLUB_FIRST);
+}

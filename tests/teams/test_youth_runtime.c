@@ -125,7 +125,7 @@ int main(void)
  wr32(g_mem,CLUB,7);wr32(g_mem,AWAY,8);wr32(g_mem,0xae23bc,STAFF);wr32(g_mem,0xae2364,24);wr32(g_mem,0xde1d08,STORE);wr32(g_mem,STORE+0x5f5,2);wr32(g_mem,STORE+0x5fd,3);
  for(unsigned i=0;i<3;i++)memset(g_mem+0x500000+i*YOUTH_TACTIC_SIZE,(int)i,YOUTH_TACTIC_SIZE);
  for(unsigned i=0;i<24;i++){uint32_t p=person(i);wr32(g_mem,p,i);wr16(g_mem,p+0x18,13);wr32(g_mem,p+0x61,0x400000+i*80);wr32(g_mem,p+0x39,i<12?CLUB:AWAY);wr32(g_mem,(i<12?DATA:DATA2)+(i%12)*4,p);legacy[i]=1;assert(club_team_move(i<12?7:8,i,CLUB_U20+(i%12)/3,13));}
- for(unsigned t=CLUB_U20;t<CLUB_TEAMS;t++){
+ for(unsigned t=CLUB_U20;t<CLUB_JUNIORES;t++){
   unsigned id=(t-CLUB_U20)*3;uint32_t a[]={CLUB,0,person(id),t};
   assert(call(0x896a90,4,a)==1);uint32_t q[]={CLUB,0,t};assert(call(0x8968f0,3,q)==person(id));
   a[1]=1;assert(call(0x896a90,4,a)==1);q[1]=0;assert(call(0x8968f0,3,q)==0);q[1]=1;assert(call(0x8968f0,3,q)==person(id));

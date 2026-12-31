@@ -211,7 +211,7 @@ static void destinations(uint32_t person,uint32_t popup)
     if(rt_unwinding||button>=1200)return;
     uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};uint32_t sub=call(0x55fba0u,d,11,a);
     int age=(int16_t)rd16(g_mem,person+0x18);
-    for(unsigned t=0;t<CLUB_TEAMS&&!rt_unwinding;t++)if(youth_category_enabled_for(club,t)&&club_team_eligible(t,age)&&(t<CLUB_U20||youth_club_playable(club))){
+    for(unsigned t=0;t<CLUB_TEAMS&&!rt_unwinding;t++)if(youth_category_enabled_for(club,t)&&club_team_eligible(t,age)&&(t>=CLUB_U20||!player_academy_locked(person))&&(t<CLUB_U20||youth_club_accessible(club))){
         if(!labels[language][t])labels[language][t]=rt_alloc_str(ui_squad_name(t));
         item(sub,labels[language][t],MOVE_ID,t);
     }
@@ -256,8 +256,8 @@ uint32_t player_actions_heading(uint32_t original)
 {
     if(rd32(g_mem,cpu.esp)!=0x871005u)return original;
     uint32_t person=slot(0),club=person?rd32(g_mem,person+0x39):0;unsigned assigned;
-    if(!club||!club_team_assigned(rd32(g_mem,club),rd32(g_mem,person),&assigned))return original;
-    assigned=club_team_current(rd32(g_mem,club),rd32(g_mem,person),assigned,(int16_t)rd16(g_mem,person+0x18));
+    if(!club||(!player_academy_locked(person)&&!club_team_assigned(rd32(g_mem,club),rd32(g_mem,person),&assigned)))return original;
+    assigned=player_squad_current(club,person,CLUB_FIRST);
     static uint32_t text;if(!text)text=rt_alloc_zero(640);
     uint32_t name[]={person,text,192,0};call(0x53dba0u,0,4,name);if(rt_unwinding)return original;
     uint32_t cn[]={club,0,text+192,192,3,1};call(0x542100u,0,6,cn);if(rt_unwinding)return original;
@@ -274,8 +274,8 @@ uint32_t player_actions_linked_heading(uint32_t original)
     if(!original||!memchr(g_mem+original,0,1536))return original;
     const char *source=win_str(original);
     uint32_t person=slot(0),club=person?rd32(g_mem,person+0x39):0;unsigned team;
-    if(!club||!player(person)||!club_team_assigned(rd32(g_mem,club),rd32(g_mem,person),&team))return original;
-    team=club_team_current(rd32(g_mem,club),rd32(g_mem,person),team,(int16_t)rd16(g_mem,person+0x18));
+    if(!club||!player(person)||(!player_academy_locked(person)&&!club_team_assigned(rd32(g_mem,club),rd32(g_mem,person),&team)))return original;
+    team=player_squad_current(club,person,CLUB_FIRST);
     static uint32_t text;if(!text)text=rt_alloc_zero(2048);if(!text)return original;
     const char *club_link=strstr(source," - club>");
     if(club_link){
@@ -391,7 +391,7 @@ RT_WRAP(00888260, player_actions_profile_input)
         if(c)discard(c);rt_ret_cdecl(c?0xfffffffeu:0xfffffff5u);return;
     }
     if(id==MOVE_ID){uint32_t person=slot(0),team=rd32(g_mem,widget(d,(unsigned)w)+0x40),club=person?rd32(g_mem,person+0x39):0;
-        int ok=team<CLUB_TEAMS&&(team<CLUB_U20||youth_club_playable(club))&&club_team_move_guest(club,person,team);
+        int ok=team<CLUB_TEAMS&&(team<CLUB_U20||youth_club_accessible(club))&&club_team_move_guest(club,person,team);
         if(rt_unwinding)return;
         fprintf(stderr,"recomp: player squad move: staff=%u team=%u %s\n",person?rd32(g_mem,person):UINT32_MAX,team,ok?"accepted":"rejected");
         if(c)discard(c);rt_ret_cdecl(c?0xfffffffeu:0xfffffff5u);return;

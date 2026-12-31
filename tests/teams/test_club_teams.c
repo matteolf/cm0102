@@ -13,11 +13,11 @@ int main(void)
  assert(!club_team_eligible(CLUB_U16,16));assert(club_team_eligible(CLUB_U16,15));
  assert(!club_team_eligible(CLUB_U18,18));assert(club_team_eligible(CLUB_U18,17));
  assert(!club_team_eligible(CLUB_U20,20));assert(club_team_eligible(CLUB_U20,19));
- assert(!club_team_eligible(6,12));assert(!club_team_eligible(CLUB_U20,-1));
+ assert(!club_team_eligible(CLUB_TEAMS,12));assert(!club_team_eligible(CLUB_U20,-1));
  assert(club_team_current(9,1,CLUB_RESERVES,17)==CLUB_RESERVES);
  assert(!club_team_has_assignments(9));
  /* Every directed move among all six squads for a player eligible for each. */
- for(unsigned from=0;from<CLUB_TEAMS;from++)for(unsigned to=0;to<CLUB_TEAMS;to++){
+ for(unsigned from=0;from<CLUB_JUNIORES;from++)for(unsigned to=0;to<CLUB_JUNIORES;to++){
   assert(club_team_move(9,1,from,13));assert(club_team_move(9,1,to,13));
   assert(club_team_current(9,1,0,13)==to);
  }

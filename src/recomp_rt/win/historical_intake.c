@@ -5,6 +5,7 @@
 #include "historical_attributes.h"
 #include "club_aliases.h"
 #include "club_organization.h"
+#include "player_visibility.h"
 #include "historical_person_fixes.h"
 #include "historical_name_variants.h"
 #include "intake_arrival_news.h"
@@ -998,7 +999,9 @@ void historical_intake_loaded(void)
  uint32_t staff=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),base=rd32(g_mem,0xae23b4u),nc=rd32(g_mem,0xae235cu);unsigned repaired=0;
  for(uint32_t i=0;i<sn;i++){
   uint32_t person=staff+i*110u,club=rd32(g_mem,person+0x39);unsigned old;
-  if(g_mem[person+0x5f]!=2||!base||club<base||(club-base)%581u||(club-base)/581u>=nc||!club_team_assigned(rd32(g_mem,club),i,&old)||old<CLUB_U20)continue;
+  if(g_mem[person+0x5f]!=2||!base||club<base||(club-base)%581u||(club-base)/581u>=nc)continue;
+  if(player_academy_locked(person)){if(!player_sync_locked_team(club,person))rt_fatal("cannot retain transferred academy squad");continue;}
+  if(!club_team_assigned(rd32(g_mem,club),i,&old)||old<CLUB_U20)continue;
   int age=(int16_t)rd16(g_mem,person+0x18);unsigned team=youth_team_for_club(club,age);if(team>=CLUB_U20)continue;
   if(team==CLUB_RESERVES){uint32_t reserve[]={club};if(!call(0x542740u,0,1,reserve))team=CLUB_FIRST;if(rt_unwinding)return;}
   if(!club_team_move(rd32(g_mem,club),i,team,age))rt_fatal("cannot repair unavailable youth squad");repaired++;

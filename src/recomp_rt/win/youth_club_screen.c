@@ -8,6 +8,7 @@
 #include "youth_leagues_runtime.h"
 #include "youth_leagues_ui.h"
 #include "youth_club_screen.h"
+#include "club_teams_ui.h"
 extern const uint32_t rt_site_youth_club_tabs,rt_site_squad_selector_item;
 #define S 0xb74450u
 #define CHANNEL (S+0x382au)
@@ -136,7 +137,8 @@ RT_WRAP(007fe4a0, youth_bound_screen_push){push(1,o_007fe4a0);}
 void youth_club_open(uint32_t club,unsigned team)
 {
     if(club_youth_only(club)&&team<CLUB_JUNIORES)team=CLUB_JUNIORES;
-    if(!club||team>=CLUB_TEAMS||!youth_category_enabled_for(club,team)||(team>=CLUB_U20&&!youth_club_playable(club)))return;
+    if(!club||team>=CLUB_TEAMS||!youth_category_enabled_for(club,team)||(team>=CLUB_U20&&!youth_club_accessible(club)))return;
+    if(club_youth_only(club)||(team>=CLUB_U20&&!youth_club_playable(club))){club_teams_open_group(club,team);return;}
     uint32_t old=opening_club;unsigned old_team=opening_team;
     opening_club=team>=CLUB_U20?club:0;opening_team=team;
     /* open_club_squad_screen's second argument is reserves: 0 first, 1 reserves.

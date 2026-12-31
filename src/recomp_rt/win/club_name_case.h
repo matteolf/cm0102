@@ -44,11 +44,24 @@ static inline int gold_club_title_case(unsigned char *name, size_t size)
         "A", "AL", "DA", "DALLA", "DE", "DEI", "DEL", "DELLA", "DI", "DO", "DOS", "E", "OF"
     };
     size_t length = 0;
+    int mixed = 0, changed = 0;
     for (; length < size && name[length]; length++)
-        if (gold_club_lowercase(name[length])) return 0;
+        if (gold_club_lowercase(name[length])) mixed = 1;
     if (length == size) return 0;
+    /* A dotted legal abbreviation is a single word, not three particles.
+     * Preserve byte layout and fix every case variant, including a.S.D. */
+    for(size_t i=0;i+4<length;i++){
+        if((i&&name[i-1]!=' '&&name[i-1]!='(')||
+           gold_club_lower(name[i])!='a'||name[i+1]!='.'||
+           gold_club_lower(name[i+2])!='s'||name[i+3]!='.'||
+           gold_club_lower(name[i+4])!='d'||
+           (i+5<length&&name[i+5]!='.'&&name[i+5]!=' '&&name[i+5]!=')'))continue;
+        /* Defer formatting until after the ordinary all-capitals pass. */
+        if(mixed){changed|=name[i]!='A'||name[i+2]!='s'||name[i+4]!='d';name[i]='A';name[i+2]='s';name[i+4]='d';}
+    }
+    if(mixed)return changed;
 
-    int first_word = 1, changed = 0;
+    int first_word = 1;
     for (size_t start = 0, end; start < length; start = end) {
         end = start + 1;
         if (gold_club_lower(name[start]) == name[start]) continue;
@@ -65,6 +78,16 @@ static inline int gold_club_title_case(unsigned char *name, size_t size)
             }
         }
         first_word = 0;
+    }
+    /* The all-caps pass may have lowered the independent A particle. */
+    for(size_t i=0;i+4<length;i++){
+        if((i&&name[i-1]!=' '&&name[i-1]!='(')||
+           gold_club_lower(name[i])!='a'||name[i+1]!='.'||
+           gold_club_lower(name[i+2])!='s'||name[i+3]!='.'||
+           gold_club_lower(name[i+4])!='d'||
+           (i+5<length&&name[i+5]!='.'&&name[i+5]!=' '&&name[i+5]!=')'))continue;
+        changed|=name[i]!='A'||name[i+2]!='s'||name[i+4]!='d';
+        name[i]='A';name[i+2]='s';name[i+4]='d';
     }
     return changed;
 }

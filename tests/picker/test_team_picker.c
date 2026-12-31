@@ -118,6 +118,9 @@ int main(void)
     check_name("CITT\xc0 DI SANT'ANGELO", "Citt\xe0 di Sant'Angelo");
     check_name("Inter Miami CF", "Inter Miami CF");
     check_name("VIRTUS BOTTEGONE ASD", "Virtus Bottegone ASD");
+    check_name("VIRTUS BOTTEGONE A.S.D.", "Virtus Bottegone A.s.d.");
+    check_name("Virtus Bottegone a.S.D", "Virtus Bottegone A.s.d");
+    check_name("A.S.D. VIRTUS", "A.s.d. Virtus");
     check_name("CAMAIORE CALCIO SSD ARL", "Camaiore Calcio SSD ARL");
     check_name("MONTAGNA PISTOIESE B", "Montagna Pistoiese B");
     check_name("OLIMPIA PISTOIESE S.S.D A", "Olimpia Pistoiese S.S.D A");

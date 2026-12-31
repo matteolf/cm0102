@@ -19,7 +19,7 @@ int main(void)
 {
  char root[]="/tmp/gold-unaffiliated-XXXXXX";assert(mkdtemp(root));snprintf(win_game_dir,sizeof win_game_dir,"%s",root);
  char dir[1100],path[1200];snprintf(dir,sizeof dir,"%s/HistoricalClubs",root);assert(!mkdir(dir,0700));snprintf(path,sizeof path,"%s/clubs.tsv",dir);
- FILE *f=fopen(path,"wb");assert(f);fputs("GOLDEXTRACLUBS1\nKnown\tKnown\tEngland\t2000\nStub\tStub\tPoland\t2000\nNew Alpha\tNew Alpha\tEngland\t2000\nNew Beta\tNew Beta\tPoland\t2000\n",f);fclose(f);
+ FILE *f=fopen(path,"wb");assert(f);fputs("GOLDEXTRACLUBS1\nKnown\tKnown\tEngland\t2000\nStub\tStub\tPoland\t2000\nNew Alpha\tNew Alpha\tEngland\t2000\nNew Beta\tNew Beta\tPoland\t2000\nNEW ALPHA\tNEW ALPHA\tEngland\t2000\nNew Beta\tNew Beta\tPoland\t2000\n",f);fclose(f);
  Db d={0};for(int t=0;t<T_IDS;t++)d.e[t].table=-1;d.staff_size=STAFF_FILE_SIZE;
  table(&d,T_CLUB,3);table(&d,T_NAT_CLUB,2);table(&d,T_NATION,2);table(&d,T_STAFF,1);table(&d,T_PREFS,1);table(&d,T_HISTORY,1);table(&d,T_COMP_HISTORY,1);table(&d,T_NATION_HISTORY,1);
  strcpy((char*)row(&d,T_NATION,0)+4,"England");strcpy((char*)row(&d,T_NATION,1)+4,"Poland");

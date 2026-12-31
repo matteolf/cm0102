@@ -545,7 +545,7 @@ static int load(uint32_t club, uint32_t fixture, uint32_t viewer, unsigned team,
         uint32_t staff = staffs[i];
         if (!staff || !rd32(g_mem, staff + PLAYER_DATA) || !player_is_visible(staff)) continue;
         if (rd32(g_mem, staff) >= rd32(g_mem, STAFF_COUNT)) continue; /* virtual */
-        int member=club_team_matches(rd32(g_mem,club),rd32(g_mem,staff),category,(int16_t)rd16(g_mem,staff+AGE));
+        int member=player_squad_matches(club,staff,category);
         if(member<0 && category<CLUB_U20){
             uint32_t q[]={staff,club};
             unsigned native=(call_this(0x4cc130u,rd32(g_mem,0xae1050u),2,q)&0xff)==2?CLUB_RESERVES:CLUB_FIRST;

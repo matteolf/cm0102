@@ -5,6 +5,7 @@
 #include <ctype.h>
 #include <string.h>
 #include <strings.h>
+#include "club_name_case.h"
 /* These two subsidiary names supply required club keys in the 3.9.68
  * executable. They must survive file preparation in both programs. */
 static inline int gold_club_required_subteam(const char *name)
@@ -50,6 +51,22 @@ static inline int gold_club_alias_base(const char *name,char out[52])
  while(start&&isspace((unsigned char)name[start-1]))start--;
  if(!start)return 0;
  memcpy(out,name,start);out[start]=0;return 1;
+}
+/* Strict spelling variants only, used for preventing duplicate catalogue rows.
+ * Unlike a parent key, this never drops club prefixes or year/age suffixes. */
+static inline void gold_club_identity_key(const char *s,char out[52])
+{
+ unsigned n=0;
+ for(;*s&&n<51;s++){
+  unsigned c=gold_club_lower((unsigned char)*s);
+  if(c=='.'||c==' '||c=='-'||c=='\''||c==0x92)continue;
+  if(c>=0xe0&&c<=0xe5)c='a';else if(c==0xe7)c='c';
+  else if(c>=0xe8&&c<=0xeb)c='e';else if(c>=0xec&&c<=0xef)c='i';
+  else if(c==0xf1)c='n';else if(c>=0xf2&&c<=0xf6)c='o';
+  else if(c>=0xf9&&c<=0xfc)c='u';
+  out[n++]=(char)c;
+ }
+ out[n]=0;
 }
 static inline void gold_club_parent_key(const char *s,char out[52])
 {
