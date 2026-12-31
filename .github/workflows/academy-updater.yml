@@ -26,6 +26,8 @@ jobs:
             docs/research
             original
             packaging/windows
+            packaging/club-organizations
+            packaging/pistoia
             packaging/lower-leagues/italy
             packaging/early-football-1900-1910/HistoricalClubs
           persist-credentials: false
