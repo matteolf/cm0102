@@ -25,21 +25,28 @@ static void test_historical_registry(const char *root)
        "RCD Espanyol\tRCD Espanyol\tSpain\t2000\n"
        "Royal Antwerp FC\tRoyal Antwerp FC\tFrance\t1900\n"
        "Wiener AC\tWiener AC\tAustria\t2000\n"
-       "Wiener SC\tWiener SC\tAustria\t2000\n",f);assert(!fclose(f));
+       "Wiener SC\tWiener SC\tAustria\t2000\n"
+       "Bayern Monaco\tBayern Monaco\tGermania\t4321\n"
+       "Bayern Munich\tBayern Munich\tGermany\t2000\n"
+       "AS Monaco\tAS Monaco\tFrance\t2000\n"
+       "Bayern Munich II\tBayern Munich II\tGermany\t2000\n",f);assert(!fclose(f));
  f=fopen(incoming,"wb");assert(f);
  fputs("GOLDEXTRACLUBS1\nRoyal Antwerp F.C.\tRoyal Antwerp F.C.\tBelgium\t2000\n"
        "Royal Standard Club Li\350ge\tRoyal Standard Club Li\350ge\tBelgium\t2000\n"
-       "R.C.D. Espanyol\tR.C.D. Espanyol\tSpain\t2000\n",f);assert(!fclose(f));
+       "R.C.D. Espanyol\tR.C.D. Espanyol\tSpain\t2000\n"
+       "FC Bayern M\303\274nchen\tFC Bayern M\303\274nchen\tGermany\t2000\n",f);assert(!fclose(f));
  for(int pass=0;pass<2;pass++){
   assert(player_import_merge_historical_clubs(incoming,local));
   HistoricalClubEntry *rows=calloc(2048,sizeof *rows);assert(rows);
   size_t count=0;f=fopen(local,"rb");assert(f);
-  assert(read_historical_clubs(f,rows,&count));assert(!fclose(f));assert(count==6);
+  assert(read_historical_clubs(f,rows,&count));assert(!fclose(f));assert(count==9);
   assert(!strcmp(rows[0].name,"Royal Antwerp F.C.")&&strstr(rows[0].line,"2345"));
   assert(!strcmp(rows[1].name,"Royal Standard Club Li\350ge"));
   assert(!strcmp(rows[2].name,"R.C.D. Espanyol"));
   assert(!strcmp(rows[3].name,"Royal Antwerp FC")&&!strcmp(rows[3].nation,"France"));
   assert(!strcmp(rows[4].name,"Wiener AC")&&!strcmp(rows[5].name,"Wiener SC"));
+  assert(!strcmp(rows[6].name,"Bayern Munich")&&!strcmp(rows[6].nation,"Germany")&&strstr(rows[6].line,"4321"));
+  assert(!strcmp(rows[7].name,"AS Monaco")&&!strcmp(rows[8].name,"Bayern Munich II"));
   free(rows);
  }
 }
