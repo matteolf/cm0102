@@ -136,15 +136,25 @@ void o_007fe4a0(void);
 RT_WRAP(007fe4a0, youth_bound_screen_push){push(1,o_007fe4a0);}
 void youth_club_open(uint32_t club,unsigned team)
 {
-    if(club_youth_only(club)&&team<CLUB_JUNIORES)team=CLUB_JUNIORES;
-    if(!club||team>=CLUB_TEAMS||!youth_category_enabled_for(club,team)||(team>=CLUB_U20&&!youth_club_accessible(club)))return;
-    if(club_youth_only(club)||(team>=CLUB_U20&&!youth_club_playable(club))){club_teams_open_group(club,team);return;}
+    if(!club)return;
+    int academy=club_youth_only(club);
+    if(academy&&team<CLUB_JUNIORES)team=CLUB_JUNIORES;
+    if(team>=CLUB_TEAMS||!youth_category_enabled_for(club,team)||(team>=CLUB_U20&&!youth_club_accessible(club)))return;
+    if(team>=CLUB_U20&&!youth_club_playable(club)){club_teams_open_group(club,team);return;}
+    uint32_t previous=top();
+    /* The native opener can query the roster before installing its build
+     * callback. Academy-only clubs have no senior/reserves squad, so scope
+     * the opening call too; if the opener declines, keep the working UI. */
+    int entered=academy&&youth_context_begin(club,0,team);
+    if(academy&&!entered){club_teams_open_group(club,team);return;}
     uint32_t old=opening_club;unsigned old_team=opening_team;
     opening_club=team>=CLUB_U20?club:0;opening_team=team;
     /* open_club_squad_screen's second argument is reserves: 0 first, 1 reserves.
      * Under screens reuse its reserves view under their isolated context. */
     uint32_t args[]={club,team==CLUB_FIRST?0u:1u,0,0,0};
     invoke(0x453d60u,5,args);opening_club=old;opening_team=old_team;
+    if(entered)youth_context_end();
+    if(academy&&!rt_unwinding&&top()==previous)club_teams_open_group(club,team);
 }
 uint32_t youth_club_heading(uint32_t original)
 {
@@ -158,13 +168,13 @@ uint32_t youth_club_heading(uint32_t original)
 void youth_club_selector_prepare(void)
 {
     if(!active||active->build!=0x454900u||rd32(g_mem,cpu.esp)!=rt_site_squad_selector_item)return;
-    static uint32_t first[2];
-    unsigned language=ui_is_italian();
-    if(!first[language]){
-        first[language]=win_static_alloc(32);
-        win_put_str(first[language],ui_squad_name(CLUB_FIRST),32);
+    static uint32_t labels[2][2];
+    unsigned language=ui_is_italian(),academy=club_youth_only(active->club);
+    if(!labels[academy][language]){
+        labels[academy][language]=win_static_alloc(32);
+        win_put_str(labels[academy][language],academy?ui_text("All squads","Tutte le rose"):ui_squad_name(CLUB_FIRST),32);
     }
-    wr32(g_mem,cpu.esp+4+13*4,first[language]);wr32(g_mem,cpu.esp+4+15*4,0x60);wr32(g_mem,cpu.esp+4+16*4,8);
+    wr32(g_mem,cpu.esp+4+13*4,labels[academy][language]);wr32(g_mem,cpu.esp+4+15*4,0x60);wr32(g_mem,cpu.esp+4+16*4,academy?5:8);
 }
 void o_005ed780(void);
 RT_WRAP(005ed780, youth_club_tabs)
