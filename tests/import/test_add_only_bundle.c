@@ -14,9 +14,38 @@ static Person make(const char *first,const char *last,const char *common,int yea
  put16(p.b+188,year);put16(p.b+190,100);put16(p.b+357,ca);put16(p.b+359,190);
  put32(p.b+432,19200101);put32(p.b+436,1920);put32(p.b+440,19200101);assert(identity(&p));return p;
 }
+static void test_historical_registry(const char *root)
+{
+ char local[1000],incoming[1000];
+ snprintf(local,sizeof local,"%s/clubs-local.tsv",root);
+ snprintf(incoming,sizeof incoming,"%s/clubs-new.tsv",root);
+ FILE *f=fopen(local,"wb");assert(f);
+ fputs("GOLDEXTRACLUBS1\nRoyal Antwerp FC\tRoyal Antwerp FC\tBelgium\t2345\n"
+       "Royal Standard Club Liege\tRoyal Standard Club Liege\tBelgium\t2000\n"
+       "RCD Espanyol\tRCD Espanyol\tSpain\t2000\n"
+       "Royal Antwerp FC\tRoyal Antwerp FC\tFrance\t1900\n"
+       "Wiener AC\tWiener AC\tAustria\t2000\n"
+       "Wiener SC\tWiener SC\tAustria\t2000\n",f);assert(!fclose(f));
+ f=fopen(incoming,"wb");assert(f);
+ fputs("GOLDEXTRACLUBS1\nRoyal Antwerp F.C.\tRoyal Antwerp F.C.\tBelgium\t2000\n"
+       "Royal Standard Club Li\350ge\tRoyal Standard Club Li\350ge\tBelgium\t2000\n"
+       "R.C.D. Espanyol\tR.C.D. Espanyol\tSpain\t2000\n",f);assert(!fclose(f));
+ for(int pass=0;pass<2;pass++){
+  assert(player_import_merge_historical_clubs(incoming,local));
+  HistoricalClubEntry *rows=calloc(2048,sizeof *rows);assert(rows);
+  size_t count=0;f=fopen(local,"rb");assert(f);
+  assert(read_historical_clubs(f,rows,&count));assert(!fclose(f));assert(count==6);
+  assert(!strcmp(rows[0].name,"Royal Antwerp F.C.")&&strstr(rows[0].line,"2345"));
+  assert(!strcmp(rows[1].name,"Royal Standard Club Li\350ge"));
+  assert(!strcmp(rows[2].name,"R.C.D. Espanyol"));
+  assert(!strcmp(rows[3].name,"Royal Antwerp FC")&&!strcmp(rows[3].nation,"France"));
+  assert(!strcmp(rows[4].name,"Wiener AC")&&!strcmp(rows[5].name,"Wiener SC"));
+  free(rows);
+ }
+}
 int main(void)
 {
- char root[]="/tmp/gold-early-bundle-XXXXXX";assert(mkdtemp(root));assert(!setenv("RECOMP_PLAYER_IMPORT_DIR",root,1));
+ char root[]="/tmp/gold-early-bundle-XXXXXX";assert(mkdtemp(root));assert(!setenv("RECOMP_PLAYER_IMPORT_DIR",root,1));test_historical_registry(root);
  char bundle[1000],report[1000],mark[1000];snprintf(bundle,sizeof bundle,"%s/EarlyFootballImports",root);assert(mkdirs(bundle));
  Person original=make("William Henry","Meredith","Billy Meredith",1874,120);
  Catalog local={0};assert(grow(&local,1));local.p[local.n++]=original;uint32_t ready;assert(save_catalog(root,&local,&ready));catalog_free(&local);

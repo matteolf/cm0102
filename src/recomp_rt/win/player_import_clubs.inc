@@ -4,6 +4,26 @@ typedef struct {
  char name[51], nation[51];
 } HistoricalClubEntry;
 
+/* The installed registry may predate the corrected shipped catalogue.
+ * Only explicitly verified same-nation spelling variants are renamed here:
+ * arbitrary similar club names and the first local reputation are preserved. */
+static void canonical_historical_club(char name[51],char short_name[26],const char *nation)
+{
+ static const struct { const char *nation,*name; } verified[]={
+  {"Belgium","Royal Antwerp F.C."},
+  {"Belgium","Royal Standard Club Li\350ge"},
+  {"Spain","R.C.D. Espanyol"}
+ };
+ char identity[52];gold_club_identity_key(name,identity);
+ for(size_t i=0;i<sizeof verified/sizeof *verified;i++){
+  char canonical[52];gold_club_identity_key(verified[i].name,canonical);
+  if(strcasecmp(nation,verified[i].nation)||strcmp(identity,canonical))continue;
+  if(!strcasecmp(name,short_name))snprintf(short_name,26,"%.25s",verified[i].name);
+  strcpy(name,verified[i].name);
+  return;
+ }
+}
+
 static int read_historical_clubs(FILE *file,HistoricalClubEntry *entries,size_t *count)
 {
  char line[512];
@@ -15,6 +35,7 @@ static int read_historical_clubs(FILE *file,HistoricalClubEntry *entries,size_t 
   if(!strchr(line,'\n')||
      sscanf(line,"%50[^\t]\t%25[^\t]\t%50[^\t]\t%u %c",name,short_name,nation,&reputation,&trailing)!=4||
      reputation>10000)return 0;
+  canonical_historical_club(name,short_name,nation);
   char parent[52];if(gold_club_subsidiary_parent(name,nation,parent))continue;
   size_t index=0;
   while(index<*count&&(strcasecmp(entries[index].name,name)||strcasecmp(entries[index].nation,nation)))index++;
