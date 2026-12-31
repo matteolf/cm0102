@@ -11,6 +11,16 @@ def key(s):
  value=norm(''.join(w for w in re.findall(r'[^\W_]+',s.casefold()) if w not in {'fc','cf','sc','sk','fk','ac','as','afc','bk','cs','ca','cd','sv','tsv','us','if','club','clube','football','futbol','futebol','calcio','klub','nogometni','de','del','du','des','f','c','s','k','a'}))
  return value.replace('wien','vienna').replace('bucuresti','bucharest')
 def render(s):return cp(s.translate(str.maketrans({'ł':'l','Ł':'L','ø':'o','Ø':'O'})))
+# Only confirmed spelling variants, scoped to the same nation. Do not remove
+# legal prefixes/suffixes from arbitrary names (different clubs may share them).
+CATALOG_ALIASES={
+ ('Royal Antwerp FC','Belgium'):'Royal Antwerp F.C.',
+ ('Royal Standard Club Liege','Belgium'):'Royal Standard Club Liège',
+ ('RCD Espanyol','Spain'):'R.C.D. Espanyol',
+}
+def canonical_catalog_club(target):
+ name,country=target
+ return (CATALOG_ALIASES.get((name,country),name),country)
 def run(source,world,out):
  data=DB(read(world));nations={txt(r[4:55]) for r in data.tables[4]};clubs=[];exact=collections.defaultdict(set)
  for c in data.tables[0]:
@@ -50,6 +60,7 @@ def run(source,world,out):
   if not target:
    country={'dfcprag':'Czechoslovakia','gradanskizagreb':'Croatia','haskzagreb':'Croatia','concordiazagreb':'Croatia'}.get(k,p['nationality']);assert country in nations
    target=(render(raw),country);reason='create_roster_domestic';assert 0<len(target[0].encode('cp1252'))<=50
+  if reason.startswith('create'):target=canonical_catalog_club(target)
   old=(p['club'],p['club_nation']);p['club'],p['club_nation']=target
   p['club_resolution']={'source_name':raw,'decision':reason,'sources':p['sources']}
   if reason.startswith('create'):
@@ -59,7 +70,7 @@ def run(source,world,out):
  out.mkdir(parents=True,exist_ok=True)
  for r in registry.values():r['source_names']=sorted(r['source_names'])
  records=sorted(registry.values(),key=lambda r:(r['nation'],r['name']))
- targets={(p['club'],p['club_nation']) for p in players if p['club']}
+ targets={canonical_catalog_club((p['club'],p['club_nation'])) for p in players if p['club']}
  text='GOLDEXTRACLUBS1\n'+''.join(f"{name}\t{name[:25]}\t{country}\t2000\n" for name,country in sorted(targets,key=lambda v:(v[1],v[0])))
  (out/'clubs.tsv').write_bytes(text.encode('cp1252'))
  (out/'clubs.json').write_text(json.dumps({'schema':1,'clubs':records,'updates':changes,'remaining_genuine_free_agents':retained},ensure_ascii=False,indent=2)+'\n')
