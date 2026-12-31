@@ -9,7 +9,7 @@
 #include "season_change.h"
 #include "player_visibility.h"
 
-typedef struct {uint32_t manager,person,club;int arrival;} Signing;
+typedef struct {uint32_t manager,person,club;int arrival,academy;} Signing;
 static int readable(uint32_t p){return p>=0x10000u&&p<0xfff00000u;}
 static uint32_t call(uint32_t fn,uint32_t manager,uint32_t person)
 {
@@ -26,7 +26,15 @@ static Signing before(int loan)
  if(!staff||!clubs||id>=rd32(g_mem,0xae2364u)||club>=rd32(g_mem,0xae235cu))return s;
  s.manager=cpu.ecx;s.person=staff+id*110u;s.club=clubs+club*581u;
  unsigned status=g_mem[terms+0x4f]>>4;
- if((status!=5&&status!=6)||!rd32(g_mem,s.person+0x61)||!player_is_visible(s.person))return (Signing){0};
+ s.academy=player_academy_locked(s.person);
+ if((!s.academy&&status!=5&&status!=6)||!rd32(g_mem,s.person+0x61)||!player_is_visible(s.person))return (Signing){0};
+ if(s.academy){
+  uint32_t previous=rd32(g_mem,s.person+0x39);unsigned old;
+  if(club_youth_only(previous)&&(!club_team_assigned(rd32(g_mem,previous),id,&old)||old<CLUB_JUNIORES)){
+   int age=player_exact_age(s.person);unsigned team=CLUB_ACADEMY_U6-(unsigned)(age-5);
+   if(!club_team_move(rd32(g_mem,previous),id,team,age))rt_fatal("cannot retain academy origin");
+  }
+ }
  uint32_t contract=call(loan?0x4cf6d0u:0x4cf5a0u,s.manager,s.person);
  if(rt_unwinding)return s;
  s.arrival=!readable(contract)||rd32(g_mem,contract+4)!=club;
@@ -39,6 +47,10 @@ static void arrived(Signing s,int loan)
  if(rt_unwinding||!readable(contract)||rd32(g_mem,contract)!=rd32(g_mem,s.person)||
     rd32(g_mem,contract+4)!=rd32(g_mem,s.club))return;
  unsigned status=g_mem[contract+0x4f]>>4;
+ if(s.academy&&rd32(g_mem,s.person+0x39)==s.club){
+  if(!player_sync_locked_team(s.club,s.person))rt_fatal("cannot retain acquired academy player");
+  return;
+ }
  if(status!=5&&status!=6)return;
  int age=(int16_t)rd16(g_mem,s.person+0x18);unsigned team=CLUB_RESERVES;
  if(age>=0&&age<20&&youth_club_playable(s.club))

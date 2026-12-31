@@ -24,7 +24,7 @@
 static uint32_t scratch,cache[ROWS],cache_club,press=UINT32_MAX;
 static const char *error;
 static int enabled(uint32_t club,unsigned t)
-{return youth_category_enabled_for(club,t) && (t<CLUB_U20 || youth_club_playable(club));}
+{return youth_category_enabled_for(club,t) && (t<CLUB_U20 || youth_club_accessible(club));}
 static uint32_t call(uint32_t fn,uint32_t self,int n,const uint32_t *args)
 {if(rt_unwinding)return 0;Cpu saved=cpu;cpu.ecx=self;uint32_t v=rt_callback(fn,n,args);if(!rt_unwinding)cpu=saved;return v;}
 static uint32_t slot(unsigned i){return call(0x7ff010u,STACK,1,&i);}
@@ -39,12 +39,12 @@ static uint32_t cell(uint32_t ar,unsigned col,const char *s,uint32_t id,uint32_t
 static unsigned legacy(uint32_t club,uint32_t staff)
 {uint32_t a[]={staff,club};return (call(0x4cc130u,rd32(g_mem,0xae1050u),2,a)&0xffu)==2?CLUB_RESERVES:CLUB_FIRST;}
 static unsigned member(uint32_t club,uint32_t staff)
-{return club_team_current(rd32(g_mem,club),rd32(g_mem,staff),legacy(club,staff),(int16_t)rd16(g_mem,staff+0x18));}
+{return player_squad_current(club,staff,legacy(club,staff));}
 static void move_popup(uint32_t button,unsigned row,int age)
 {
  uint32_t a[]={0,0,0,0,0,0,0,0,0x130,rd16(g_mem,0xae31aau),button};
  uint32_t popup=call(0x55fba0u,display(),11,a);
- for(unsigned t=0;t<CLUB_TEAMS;t++)if(enabled(cache_club,t) && club_team_eligible(t,age)){
+ for(unsigned t=0;t<CLUB_TEAMS;t++)if(enabled(cache_club,t) && club_team_eligible(t,age) && (t>=CLUB_U20||!player_academy_locked(cache[row]))){
   uint32_t w[]={2,0,0,0,0,0,0,0x10,rd16(g_mem,0xae31aau),rd16(g_mem,0xaebdecu),1,1,rd16(g_mem,0xaebdeau),text(club_team_name(t)),0,MOVE_ID,row*32+t,popup};
   call(0x55f990u,display(),18,w);
  }
@@ -193,14 +193,14 @@ void club_teams_ui_build(uint32_t club,int top)
  if(page+1<pages)cell(ar,2,"Next",PAGE_ID,page+1,1);
  if(error)cell(area(484,1,NULL),0,error,0,0,1);
  else if(!club_youth_only(club)&&!options_enum(OPT_YOUTH_TEAMS))cell(area(484,1,NULL),0,"Under teams disabled: choose 1-4 in Options.",0,0,1);
- else if(!youth_club_playable(club))cell(area(484,1,NULL),0,"This club uses reserves: its league is not playable.",0,0,1);
+ else if(!youth_club_accessible(club))cell(area(484,1,NULL),0,"This club uses reserves: its league is not playable.",0,0,1);
 }
 int club_teams_ui_input(uint32_t club,uint32_t widget)
 {
  uint32_t id=(uint16_t)rd32(g_mem,widget),v=rd32(g_mem,widget+0x40);
  if(id!=SORT_ID && id!=GROUP_ID && id!=PAGE_ID && id!=MOVE_ID && id!=0x7d78u && !(id>=0x7d80u && id<=0x7d8bu))return 0;
  uint32_t p=win_press_count();if(p==press)return 2;press=p;error=NULL;
- if(id==GROUP_ID){if(v<CLUB_TEAMS && enabled(club,v)){youth_club_open(club,v);return 3;}if(v==CLUB_TEAMS){set_slot(13,v);set_slot(14,0);set_slot(15,0);}return 1;}
+ if(id==GROUP_ID){if(v<CLUB_TEAMS && enabled(club,v)){if(club_youth_only(club)||!youth_club_playable(club)){set_slot(13,v);set_slot(14,0);set_slot(15,0);return 1;}youth_club_open(club,v);return 3;}if(v==CLUB_TEAMS){set_slot(13,v);set_slot(14,0);set_slot(15,0);}return 1;}
  if(slot(13)!=CLUB_TEAMS && !enabled(club,slot(13)))return 1;
  if(id==SORT_ID){if(v>=1 && v<=4){set_slot(DIRECTION_SLOT,slot(SORT_SLOT)==v?!slot(DIRECTION_SLOT):0);set_slot(SORT_SLOT,v);set_slot(14,0);}return 1;}
  if(id==PAGE_ID){if(v<UINT32_MAX/ROWS)set_slot(14,v);return 1;}
@@ -214,4 +214,3 @@ int club_teams_ui_input(uint32_t club,uint32_t widget)
  if(!club_team_move_guest(club,staff,v%32))error="Squad change rejected: check age eligibility.";
  return 1;
 }
-

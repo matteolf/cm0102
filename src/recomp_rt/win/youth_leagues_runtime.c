@@ -13,8 +13,9 @@ int youth_club_playable(unsigned club)
 {
  /* Background nations also have competition objects; only SELECTED (bit 1)
   * requests playable youth preparation. */
- if(!playable_club_allowed(club))return 0;
+ if(!club)return 0;
  if(club_youth_only(club))return 1;
+ if(!playable_club_allowed(club))return 0;
  uint32_t nation=rd32(g_mem,club+0x53);
  if(!nation || !(g_mem[nation+0x11c]&2u))return 0;
  uint32_t div=rd32(g_mem,club+0x57),base=rd32(g_mem,0xae23d0u);

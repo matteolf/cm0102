@@ -20,6 +20,7 @@ static void test_free(void *p);
 #include "../../src/recomp_rt/win/picker.c"
 #undef malloc
 #undef calloc
+int options_enum(OptionId id){(void)id;return 4;}
 #undef free
 
 Cpu cpu;

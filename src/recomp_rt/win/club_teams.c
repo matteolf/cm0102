@@ -24,6 +24,18 @@ int club_teams_reserve(uint32_t additional)
  Assignment *p=realloc(rows,(size_t)need*sizeof *rows);if(!p)return 0;rows=p;capacity=need;return 1;
 }
 int club_team_assigned(uint32_t c,uint32_t s,unsigned *team){uint32_t i=find(c,s);if(i==count || compare(c,s,rows+i))return 0;*team=rows[i].team;return 1;}
+int club_team_has_academy_history(uint32_t s)
+{
+ /* Rows are sorted by club then staff. Skip unrelated members of each club. */
+ if(s>=0x80000000u)return 0;
+ for(uint32_t i=0;i<count;){
+  uint32_t c=rows[i].club,j=find(c,s);
+  if(j<count&&!compare(c,s,rows+j)&&rows[j].team>=CLUB_JUNIORES)return 1;
+  if(c==UINT32_MAX)break;
+  i=find(c+1,0);
+ }
+ return 0;
+}
 int club_team_has_assignments(uint32_t c){uint32_t i=find(c,0);return i<count && rows[i].club==c;}
 int club_team_move(uint32_t c,uint32_t s,unsigned t,int age)
 {

@@ -165,7 +165,8 @@ static int extra_clubs_add(Db *db)
   }
   char requested_key[52];gold_club_parent_key(name,requested_key);
   int verified=(!strcasecmp(nation,"Italy")||!strcasecmp(nation,"Italia"))&&verified_club_by_key(requested_key);
-  int id=-1,orphan=-1,template=-1,fresh=0;
+  int id=-1,orphan=-1,template=-1,fresh=0,variant=-1,variants=0;
+  char identity[52];gold_club_identity_key(name,identity);
   for(unsigned i=0;i<original+added;i++){
    uint8_t *c=extra_row(db,T_CLUB,(int)i);int cn=gets32(c+83);
    if(cn==ni&&template<0)template=(int)i;
@@ -178,6 +179,15 @@ static int extra_clubs_add(Db *db)
     if(cn==ni){id=(int)i;break;}
     if(cn<0&&gets32(c+87)<0)orphan=(int)i;
    }
+   if(cn==ni){
+    char have[52];gold_club_identity_key((char*)c+4,have);
+    if(*identity&&!strcmp(identity,have)){variant=(int)i;variants++;}
+   }
+  }
+  if(id<0&&variants==1)id=variant;
+  if(id<0&&variants>1){
+   fprintf(stderr,"recomp: historical club %s already has %d ambiguous spelling matches in %s; no duplicate added\n",name,variants,nation);
+   skipped++;continue;
   }
   if(id<0&&orphan>=0){
    id=orphan;uint8_t *c=extra_row(db,T_CLUB,id);put32(c+83,(uint32_t)ni);
@@ -197,7 +207,7 @@ static int extra_clubs_add(Db *db)
   }
   if(verified)verified_club_identity(db,id,ni,requested_key);
   else if(fresh)researched_club_ground(db,id,ni,name);
-  extra_club_keep[id]=fresh?2:1;
+  if(fresh)extra_club_keep[id]=2;else if(!extra_club_keep[id])extra_club_keep[id]=1;
  }
  if(ferror(f)){fclose(f);rt_fatal("cannot read extra club registry");}fclose(f);
  if(added)extra_shift_national(db,(int)original,next_id(db,T_NAT_CLUB),(int)added);

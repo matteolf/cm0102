@@ -66,8 +66,9 @@ static uint32_t collect(uint32_t club, uint32_t related, uint32_t out)
             uint32_t active = rd32(g_mem, s + 0x39);
             if (active != owners[side]) continue;
             unsigned team=club_team_context(rd32(g_mem,club));
+            if(!team&&player_academy_locked(s))continue;
             if(team && (owners[side]!=club || !player_is_visible(s) ||
-               club_team_matches(rd32(g_mem,club),rd32(g_mem,s),team,(int16_t)rd16(g_mem,s+0x18))!=1))continue;
+               player_squad_matches(club,s,team)!=1))continue;
             if (out) wr32(g_mem, out + count * 5, s);
             count++;
         }

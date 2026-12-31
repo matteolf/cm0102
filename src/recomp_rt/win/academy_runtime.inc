@@ -70,7 +70,15 @@ static void academy_update_roster(uint32_t club,AcademyYear *state,int year,int 
  uint32_t sb=rd32(g_mem,STAFF),sn=rd32(g_mem,STAFF_N),manager=rd32(g_mem,0xde1f54u);
  int rolling=state->season!=(uint32_t)season;
  for(uint32_t i=0;i<sn&&!rt_unwinding;i++){
-  uint32_t s=sb+i*110u;if(g_mem[s+0x5f]!=2||rd32(g_mem,s+0x39)!=club)continue;
+  uint32_t s=sb+i*110u;if(g_mem[s+0x5f]!=2)continue;
+  uint32_t owner=rd32(g_mem,s+0x39);
+  if(owner!=club){
+   unsigned old;uint32_t cb=rd32(g_mem,0xae23b4u),nc=rd32(g_mem,0xae235cu);
+   if(cb&&owner>=cb&&(owner-cb)%581u==0&&(owner-cb)/581u<nc&&
+      club_team_assigned(state->club,i,&old)&&old>=CLUB_JUNIORES&&
+      !player_sync_locked_team(owner,s))rt_fatal("cannot retain transferred academy squad");
+   continue;
+  }
   unsigned team=academy_category(season,rd16(g_mem,s+0x12));
   /* June's new cohort is registered for the upcoming July season. */
   unsigned old;if(club_team_assigned(state->club,i,&old)&&old==CLUB_ACADEMY_U6&&m==6&&day>=doy(year,6,16))team=CLUB_ACADEMY_U6;

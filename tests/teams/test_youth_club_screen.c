@@ -23,6 +23,13 @@ static unsigned builds,inputs,calendars,mode,closed,unwind_at,competitions;
 void youth_competition_open_fixture(uint32_t c,unsigned t,uint32_t key){(void)c;(void)t;(void)key;}
 void youth_competition_open(uint32_t c,unsigned t){assert(c==CLUB&&t==CLUB_U18);competitions++;}
 static char heading[384];
+static unsigned academy_opened,native_opened;
+void f_00453d60(void);
+void o_00453d60(void){native_opened++;rt_ret_cdecl(0);}
+void o_004cc490(void){rt_ret_stdcall(0,7);}
+int academy_contract_offer(uint32_t terms){(void)terms;return 1;}
+void club_teams_open(uint32_t club){assert(club==CLUB);academy_opened++;}
+void club_teams_open_group(uint32_t club,unsigned team){assert(club==CLUB&&team>=CLUB_U20);academy_opened++;}
 void f_007fe600(void);void f_007fe4a0(void);void f_00803f30(void);void f_005ed780(void);void f_0045f380(void);void f_0045ccf0(void);
 int options_enum(OptionId id){assert(id==OPT_YOUTH_TEAMS);return categories;}
 int youth_club_playable(unsigned club){return club==CLUB;}
@@ -138,6 +145,12 @@ int main(void)
     frame(1,0);assert(cpu.eax==0xfffffffeu&&inputs==before_inputs);pop();categories=4;pop();
     youth_club_open(CLUB,CLUB_FIRST);assert(callbacks[1][0]==0x454900); /* no leaked youth wrapper */
     categories=0;unsigned before=depth;youth_club_open(CLUB,CLUB_U14);assert(depth==before);
+    /* The original native reserves opener is not valid for academy-only clubs. */
+    uint32_t nation=0x900000;wr32(g_mem,0xae23b4,CLUB);wr32(g_mem,0xae235c,1);
+    wr32(g_mem,0xae23a8,nation);wr32(g_mem,0xae2350,1);wr32(g_mem,CLUB+0x53,nation);
+    strcpy(win_str(nation+4),"Italy");strcpy(win_str(CLUB+4),"Ponte 2000");
+    cpu.esp=STACK;wr32(g_mem,STACK+4,CLUB);f_00453d60();assert(academy_opened==1&&!native_opened);
+    strcpy(win_str(CLUB+4),"Milan");cpu.esp=STACK;wr32(g_mem,STACK+4,CLUB);f_00453d60();assert(academy_opened==1&&native_opened==1);
     youth_tactics_reset();club_teams_reset();free(g_mem);
     puts("Native youth screens: distinct flagged editors, bound pushes, duplicate rejection, concurrent channel scopes, original renderers, results/table and senior isolation passed");
 }
