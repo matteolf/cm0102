@@ -1,4 +1,5 @@
 #include "win/career_corrections.h"
+#include "win/club_aliases.h"
 
 /* One offline transaction; never called by the game's load path. */
 static int repair_career_clubs(const char *root)
@@ -28,10 +29,13 @@ static int repair_career_clubs(const char *root)
    for(unsigned i=0;i<n;i++)if(!strcmp(club,rows[i].old)&&!strcmp(fields[7],rows[i].nation)){
     club=rows[i].parent;changed++;break;
    }
+   const char *translated=gold_club_translation(club,fields[7]);
+   const char *nation=translated?gold_club_federation(fields[7]):fields[7];
+   if(translated&&(strcmp(translated,club)||nation!=fields[7])){club=translated;changed++;}
    if(fix_camarda||club!=fields[6]){
     camarda+=fix_camarda;
     ok=fprintf(out,"%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n",fields[0],fields[1],fields[2],fields[3],
-               fix_camarda?CAMARDA_ACADEMY_START:fields[4],fields[5],club,fields[7])>0;
+               fix_camarda?CAMARDA_ACADEMY_START:fields[4],fields[5],club,nation)>0;
     if(!ok)break;
     continue;
    }
@@ -47,7 +51,7 @@ static int repair_career_clubs(const char *root)
   else{rewind(source);size_t bytes;while((bytes=fread(line,1,sizeof line,source)))if(fwrite(line,1,bytes,saved)!=bytes){ok=0;break;}if(ferror(source)||fflush(saved)||host_sync(saved))ok=0;if(fclose(saved))ok=0;if(!ok)host_unlink(backup);}
  }
  fclose(source);if(ok)ok=host_replace(temp,path)==0;if(!ok)host_unlink(temp);
- fprintf(stderr,"Carriere: %u club secondari, %u righe Camarda. %s\n",changed,camarda,ok?"Correzioni salvate.":"Originale conservato.");return ok;
+ fprintf(stderr,"Carriere: %u riferimenti club corretti, %u righe Camarda. %s\n",changed,camarda,ok?"Correzioni salvate.":"Originale conservato.");return ok;
 }
 
 #ifdef GOLD_REPAIR_DATABASES
