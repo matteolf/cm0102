@@ -1,0 +1,59 @@
+name: Windows academy update
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - release/academy-u12-updater
+    paths:
+      - '.github/workflows/academy-updater.yml'
+      - 'packaging/windows/academy-u12-update.nsi'
+      - 'tools/windows/build-academy-update.sh'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            include
+            tests
+            tools
+            docs/research
+            original
+            packaging/windows
+            packaging/lower-leagues/italy
+            packaging/early-football-1900-1910/HistoricalClubs
+          persist-credentials: false
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 nsis python3-venv
+          python3 -m venv "$RUNNER_TEMP/recomp-venv"
+          "$RUNNER_TEMP/recomp-venv/bin/pip" install capstone==5.0.3
+      - name: Extract SDL2 development package for MinGW
+        run: |
+          curl --fail --location --retry 3 https://github.com/libsdl-org/SDL/releases/download/release-2.30.11/SDL2-devel-2.30.11-mingw.tar.gz -o "$RUNNER_TEMP/sdl.tar.gz"
+          tar -xzf "$RUNNER_TEMP/sdl.tar.gz" -C "$RUNNER_TEMP"
+      - name: Build Windows x64 update
+        env:
+          BUILD_JOBS: "2"
+        run: |
+          export RECOMP_PYTHON="$RUNNER_TEMP/recomp-venv/bin/python"
+          bash tools/windows/build-academy-update.sh "$RUNNER_TEMP/SDL2-2.30.11/x86_64-w64-mingw32/lib/cmake/SDL2" original/cm0102.exe
+      - name: Check executable format and checksum
+        run: |
+          file build-academy-win/Gold-Update-3.3-Giovanili-x64-Setup.exe | grep -E 'PE32'
+          cd build-academy-win
+          sha256sum -c Gold-Update-3.3-Giovanili-x64-Setup.exe.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gold-Update-3.3-Giovanili-x64
+          path: |
+            build-academy-win/Gold-Update-3.3-Giovanili-x64-Setup.exe
+            build-academy-win/Gold-Update-3.3-Giovanili-x64-Setup.exe.sha256
+          if-no-files-found: error
