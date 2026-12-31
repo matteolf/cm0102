@@ -17,7 +17,7 @@ RT_WRAP(00453d60, academy_open_youth_club)
 {
  uint32_t club=rt_arg(0);
  if(club_youth_only(club)&&!youth_club_is_opening(club)){
-  club_teams_open(club);if(!rt_unwinding)rt_ret_cdecl(0);return;
+  youth_club_open(club,CLUB_JUNIORES);if(!rt_unwinding)rt_ret_cdecl(0);return;
  }
  o_00453d60();
 }
