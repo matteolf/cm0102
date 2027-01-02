@@ -11,5 +11,6 @@ void player_market_tail_write(uint8_t *out);
 int player_market_tail_split(const uint8_t *in,uint32_t n,uint32_t *base);
 int player_market_tail_read(const uint8_t *in,uint32_t n,uint32_t base);
 /* Called only at the original AI's final random loan-attempt gate. */
+int rt_market_transfer_chance(uint32_t person,uint32_t buyer,uint32_t roll,uint32_t threshold);
 int rt_market_loan_chance(uint32_t person,uint32_t buyer,uint32_t roll,uint32_t threshold);
 #endif

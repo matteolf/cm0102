@@ -4,6 +4,8 @@
 #include "player_market.h"
 #include "player_visibility.h"
 #include "tier_a.h"
+#include "season.h"
+#include "season_change.h"
 #include <stdlib.h>
 
 #define STAFF 0xae23bcu
@@ -15,6 +17,12 @@
 #include "../host.h"
 #define SLICE_CLUBS 16u
 #define QUEUE_LIMIT 2000000u
+#define MARKET_CLUB_LIMIT 100000u
+#define CONTRACT_SCAN_SLICE 4096u
+#define COMPUTER_BIDS 0x9cd1f8u
+static uint32_t scan_date,scan_cursor;
+static uint32_t bid_date[MARKET_CLUB_LIMIT],refresh_date[MARKET_CLUB_LIMIT];
+static uint8_t human_seller[MARKET_CLUB_LIMIT];
 typedef struct { uint32_t id,employer,birth,names,kind,cursor,seen,interested; } Proposal;
 static Proposal *proposals;static uint32_t proposal_count,proposal_next;
 
@@ -81,32 +89,115 @@ static uint32_t name_hash(uint32_t person)
  for(unsigned off=4;off<=12;off+=4){uint32_t name=rd32(g_mem,person+off);if(name&&name!=UINT32_MAX)for(unsigned i=0;i<51&&g_mem[name+i];i++)hash=(hash^g_mem[name+i])*16777619u;hash=(hash^0xffu)*16777619u;}
  return hash;
 }
-void player_market_reset(void){free(proposals);proposals=NULL;proposal_count=proposal_next=0;}
+void player_market_reset(void){
+ free(proposals);proposals=NULL;proposal_count=proposal_next=scan_date=scan_cursor=0;
+ memset(bid_date,0,sizeof bid_date);memset(refresh_date,0,sizeof refresh_date);memset(human_seller,0,sizeof human_seller);
+}
+static int queue_player(uint32_t p,uint32_t parent,unsigned kind)
+{
+ for(uint32_t i=0;i<proposal_count;i++)if(proposals[i].id==rd32(g_mem,p)&&proposals[i].kind==kind&&proposals[i].employer==rd32(g_mem,parent))return 1;
+ if(proposal_count>=QUEUE_LIMIT)return 0;
+ Proposal *next=realloc(proposals,(size_t)(proposal_count+1)*sizeof *next);if(!next)return 0;proposals=next;
+ proposals[proposal_count++]=(Proposal){.id=rd32(g_mem,p),.employer=rd32(g_mem,parent),.birth=rd32(g_mem,p+0x10),.names=name_hash(p),.kind=kind};
+ return 1;
+}
 int player_market_offer(uint32_t p,unsigned kind)
 {
  if(kind>PLAYER_MARKET_LOAN||!player_market_can_offer(p))return 0;
  uint32_t c=contract(p),parent=owner(c),self=manager();
  for(uint32_t i=0;i<proposal_count;i++)if(proposals[i].id==rd32(g_mem,p)&&proposals[i].kind==kind&&proposals[i].employer==rd32(g_mem,parent))return 1;
- if(proposal_count>=QUEUE_LIMIT)return 0;
- Proposal *next=realloc(proposals,(size_t)(proposal_count+1)*sizeof *next);if(!next)return 0;proposals=next;
  if(kind==PLAYER_MARKET_LOAN)call(0x8442b0u,0,1,&p);
  else if(!(g_mem[c+0x4e]&1u))call(0x842320u,self,2,(uint32_t[]){p,1});
  if(rt_unwinding)return 0;
  c=contract(p);if(!c||!(g_mem[c+0x4e]&(kind==PLAYER_MARKET_LOAN?2:1)))return 0;
- proposals[proposal_count++]=(Proposal){.id=rd32(g_mem,p),.employer=rd32(g_mem,parent),.birth=rd32(g_mem,p+0x10),.names=name_hash(p),.kind=kind};
+ if(!queue_player(p,parent,kind))return 0;
  fprintf(stderr,"recomp: player offer queued to ALL clubs: staff=%u kind=%s\n",rd32(g_mem,p),kind==PLAYER_MARKET_LOAN?"loan":"transfer");return 1;
 }
 static void finished(uint32_t index)
 {
  memmove(proposals+index,proposals+index+1,(size_t)(proposal_count-index-1)*sizeof *proposals);proposal_count--;
- if(!proposal_count){player_market_reset();return;}if(proposal_next>=proposal_count)proposal_next=0;
+ if(!proposal_count){free(proposals);proposals=NULL;proposal_next=0;return;}if(proposal_next>=proposal_count)proposal_next=0;
 }
-void player_market_poll(uint32_t ret)
+/* Native offer count: exclude closed/refused/withdrawn offers. */
+static uint32_t open_offers(uint32_t p)
+{
+ uint32_t tm=rd32(g_mem,0xde1f54u);
+ return tm?call(0x8c5cf0u,tm,3,(uint32_t[]){p,0,0}):0;
+}
+/* Discover ordinary transfer-listed players in running saves, not just
+ * players explicitly advertised through the Gold right-click menu.
+ * Scan only validated main contracts; cache ownership per club and day. */
+static void discover_listed(uint32_t base,uint32_t n,uint32_t cb,uint32_t cn,uint32_t date)
+{
+ if(scan_date!=date){scan_date=date;scan_cursor=0;memset(human_seller,0,sizeof human_seller);}
+ uint32_t cm=rd32(g_mem,CONTRACTS);if(!cm||!base||!cb)return;
+ uint32_t table=rd32(g_mem,cm),used=rd32(g_mem,cm+8),capacity=rd32(g_mem,cm+4);
+ if(!table||used>capacity||used>QUEUE_LIMIT)return;
+ uint64_t start=host_unix_time_us();
+ for(unsigned i=0;scan_cursor<used&&i<CONTRACT_SCAN_SLICE;i++,scan_cursor++){
+  uint32_t c=table+scan_cursor*80u;
+  if(!(g_mem[c+0x4e]&1u))continue;
+  uint32_t pid=rd32(g_mem,c),cid=rd32(g_mem,c+4);
+  if(pid>=n||cid>=cn||cid>=MARKET_CLUB_LIMIT)continue;
+  uint32_t p=base+pid*110u,parent=cb+cid*581u;
+  if(!club(parent))continue;
+  if(!human_seller[cid]){
+   unsigned h=call(0x600a50u,0,5,(uint32_t[]){parent,0,1,0,0});
+   if(rt_unwinding)return;
+   human_seller[cid]=h?2:1;
+  }
+  if(human_seller[cid]==2&&contract(p)==c&&rd32(g_mem,p+0x39)==parent){
+   int pending=0;for(uint32_t k=0;k<proposal_count;k++)if(proposals[k].id==pid&&proposals[k].employer==cid&&proposals[k].kind==PLAYER_MARKET_TRANSFER){pending=1;break;}
+   if(!pending){
+    uint32_t offers=open_offers(p);if(rt_unwinding)return;
+    if(!offers&&queue_player(p,parent,PLAYER_MARKET_TRANSFER))
+     fprintf(stderr,"recomp: automatic transfer-list invitation: staff=%u seller=%u\n",pid,cid);
+   }
+  }
+  if(host_unix_time_us()-start>=1500){scan_cursor++;break;}
+ }
+}
+/* The native suitability and bid loops both reject stale shortlist
+ * assessments (age >=100); refresh the same way the daily club loop does,
+ * at most once per club/day, and only for an initialized real AI club. */
+static int prepare_buyer(uint32_t self,uint32_t buyer,uint32_t date)
+{
+ uint32_t id=rd32(g_mem,buyer),slots=rd32(g_mem,self+0xdcu);
+ if(!club(buyer)||id>=MARKET_CLUB_LIMIT||!slots||!rd32(g_mem,buyer+0x53))return 0;
+ uint32_t meta=slots+id*9u;
+ if(!rd32(g_mem,meta)||(g_mem[meta+4]!=1&&g_mem[meta+4]!=2))return 0;
+ if((g_mem[meta+4]==2||g_mem[meta+8]>=100)&&refresh_date[id]!=date){
+  if(call(0x600a50u,0,5,(uint32_t[]){buyer,0,1,0,0})||rt_unwinding)return 0;
+  refresh_date[id]=date;call(0x83a730u,self,1,&buyer);
+  if(rt_unwinding)return 0;
+  slots=rd32(g_mem,self+0xdcu);if(!slots)return 0;meta=slots+id*9u;
+ }
+ return rd32(g_mem,meta)&&g_mem[meta+4]==1&&g_mem[meta+8]<100;
+}
+static void try_native_bid(uint32_t self,uint32_t buyer,uint32_t date)
+{
+ uint32_t id=rd32(g_mem,buyer);
+ if(id>=MARKET_CLUB_LIMIT||bid_date[id]==date)return;
+ if(call(0x600a50u,0,5,(uint32_t[]){buyer,0,1,0,0})||rt_unwinding)return;
+ bid_date[id]=date;
+ /* This is the real native offer-building path, including budget, wages,
+  * eligibility, existing negotiations, player willingness and inbox news. */
+ call(0x84a020u,self,1,&buyer);
+}
+static void market_poll_inner(uint32_t ret)
 {
  extern const uint32_t rt_site_main_poll;
- if(ret!=rt_site_main_poll||!proposal_count||rt_unwinding||tier_a_in_play())return;
+ if(ret!=rt_site_main_poll||rt_unwinding||tier_a_in_play()||!season_game_on()||season_change_is_creating())return;
  uint32_t self=manager(),base=rd32(g_mem,STAFF),n=rd32(g_mem,STAFF_N),cb=rd32(g_mem,CLUBS),cn=rd32(g_mem,CLUB_N),nn=rd32(g_mem,0xae2350u);
- if(!self||!base||!cb||nn>cn/2||cn>100000u)return;
+ if(!self||!base||!cb||nn>cn/2||cn>MARKET_CLUB_LIMIT)return;
+ uint32_t date=rd32(g_mem,0xae2c90u);if(!date)return;
+ /* Gold normal careers must have a functioning computer market, also on
+  * old saves. The explicit Tier A competitions-only test remains untouched. */
+ if(!rd32(g_mem,COMPUTER_BIDS)){
+  wr32(g_mem,COMPUTER_BIDS,1);
+  fprintf(stderr,"recomp: computer transfer bidding enabled for normal career\n");
+ }
+ discover_listed(base,n,cb,cn,date);if(rt_unwinding||!proposal_count)return;
  if(proposal_next>=proposal_count)proposal_next=0;
  uint32_t index=proposal_next;Proposal *q=proposals+index;
  uint32_t person=q->id<n?base+q->id*110u:0,c=person?contract(person):0;
@@ -118,16 +209,24 @@ void player_market_poll(uint32_t ret)
   /* Every other real club is offered the player, regardless of nation,
    * league selection or reputation. The native evaluator decides interest. */
   if(target!=parent&&target!=rd32(g_mem,person+0x39)){
-   uint32_t entry=call(0x849ce0u,self,4,(uint32_t[]){target,person,0,0});if(rt_unwinding)return;
-   if(!entry){uint32_t accepted=call(0x842e10u,self,3,(uint32_t[]){person,target,mask});if(rt_unwinding)return;q->interested+=!!accepted;}
+   int ready=prepare_buyer(self,target,date);if(rt_unwinding)return;
+   if(ready){
+    uint32_t entry=call(0x849ce0u,self,4,(uint32_t[]){target,person,0,0});if(rt_unwinding)return;
+    if(!entry){uint32_t accepted=call(0x842e10u,self,3,(uint32_t[]){person,target,mask});if(rt_unwinding)return;q->interested+=!!accepted;entry=accepted;}
+    if(entry){try_native_bid(self,target,date);if(rt_unwinding)return;}
+   }
    q->seen++;
   }
   q->cursor++;
   if(!(q->cursor%256u))fprintf(stderr,"recomp: player market broadcast staff=%u progress=%u/%u interested=%u\n",q->id,q->cursor,cn-2*nn,q->interested);
   if(host_unix_time_us()-start>=1500)break;
  }
- if(q->cursor>=cn-2*nn){fprintf(stderr,"recomp: player offered to ALL clubs: staff=%u kind=%s assessed=%u new_interested=%u\n",q->id,q->kind==PLAYER_MARKET_LOAN?"loan":"transfer",q->seen,q->interested);finished(index);}
+ if(q->cursor>=cn-2*nn){uint32_t offers=open_offers(person);if(rt_unwinding)return;fprintf(stderr,"recomp: player offered to ALL clubs: staff=%u kind=%s assessed=%u new_interested=%u open_offers=%u\n",q->id,q->kind==PLAYER_MARKET_LOAN?"loan":"transfer",q->seen,q->interested,offers);finished(index);}
  else proposal_next=(index+1)%proposal_count;
+}
+void player_market_poll(uint32_t ret)
+{
+ static int busy;if(busy)return;busy=1;market_poll_inner(ret);busy=0;
 }
 /* The original counter occupies four bits. Its pair arrays have no such
  * limit. Saturate that compatibility counter from the real saved AI pairs,
@@ -168,6 +267,13 @@ int rt_market_loan_chance(uint32_t p,uint32_t buyer,uint32_t roll,uint32_t thres
  return 1;
 }
 
+int rt_market_transfer_chance(uint32_t p,uint32_t buyer,uint32_t roll,uint32_t threshold)
+{
+ if(rt_unwinding||!club(buyer)||roll>INT32_MAX||threshold>INT32_MAX)return 0;
+ uint32_t c=contract(p);if(!c||!(g_mem[c+0x4e]&1u)||owner(c)==buyer)return 0;
+ return (uint64_t)roll*3u>threshold;
+}
+
 static uint32_t hash_bytes(const uint8_t *p,uint32_t n){uint32_t h=2166136261u;for(uint32_t i=0;i<n;i++)h=(h^p[i])*16777619u;return h;}
 static uint32_t get(const uint8_t *p){uint32_t v;memcpy(&v,p,4);return v;}
 static void put(uint8_t *p,uint32_t n){memcpy(p,&n,4);}
@@ -195,5 +301,5 @@ int player_market_tail_read(const uint8_t *in,uint32_t n,uint32_t base)
   const uint8_t *r=p+8+i*32u;next[i]=(Proposal){get(r),get(r+4),get(r+8),get(r+12),get(r+16),get(r+20),get(r+24),get(r+28)};
   if(next[i].kind>PLAYER_MARKET_LOAN||next[i].cursor>100000u||next[i].seen>next[i].cursor||next[i].interested>next[i].seen){free(next);return 0;}
  }
- free(proposals);proposals=next;proposal_count=count;proposal_next=0;return 1;
+ player_market_reset();proposals=next;proposal_count=count;return 1;
 }
