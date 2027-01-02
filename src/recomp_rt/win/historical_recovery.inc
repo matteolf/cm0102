@@ -6,7 +6,8 @@ static struct {
  uint8_t *data;
  size_t read,bytes;
  uint32_t n,crc,expected,validate,cursor,added,existing,failed,young;
- uint32_t index,phase,pass,without_club,reported_seen;
+ uint32_t index,phase,pass,without_club,reported_seen,resume_cursor;
+ int scan_year,scan_day;
  int requested,active,indexed,enabled;
  uint64_t check_at;
  char source[1800],checked[1800];
@@ -211,7 +212,7 @@ static void recovery_poll_inner(void)
   snprintf(recovery.checked,sizeof recovery.checked,"%s",source);
   snprintf(recovery.source,sizeof recovery.source,"%s",source);
   recovery.requested=0;recovery.cursor=recovery.added=recovery.existing=recovery.failed=recovery.young=0;
-  recovery.phase=recovery.index=recovery.pass=recovery.without_club=recovery.reported_seen=0;recovery.indexed=0;staff_cursor=0;
+  recovery.phase=recovery.index=recovery.pass=recovery.without_club=recovery.reported_seen=recovery.resume_cursor=0;recovery.scan_year=0;recovery.indexed=0;staff_cursor=0;
   if(!pack||strcmp(pack_source,source)){
    FILE *f=host_fopen(source,"rb");uint8_t h[24];
    if(!f){fprintf(stderr,"recomp: missing-player recovery: cannot open %s; saved career unchanged\n",source);return;}
@@ -225,6 +226,18 @@ static void recovery_poll_inner(void)
  int ready=recovery_pack_step();if(ready<=0){if(ready<0)recovery.active=0;return;}
  int year=rd16(g_mem,DATE+2),today=(int16_t)rd16(g_mem,DATE);
  if(year<1900||year>9987||today<0||today>=365+leap(year))return;
+ /* A large older backlog can span several in-game dates. Do not make a
+  * newly eligible birthday wait behind it. Preserve its cursor, refresh
+  * live identity indexes after simulation, and service the new date first. */
+ if(recovery.scan_year&&(recovery.scan_year!=year||recovery.scan_day!=today)){
+  if(recovery.pass==2)recovery.resume_cursor=recovery.cursor;
+  recovery.pass=recovery.cursor=recovery.reported_seen=0;
+  recovery.phase=recovery.index=0;recovery.indexed=0;staff_cursor=0;
+  intake_preference_sort_end();
+  recovery.requested=0;
+  fprintf(stderr,"recomp: missing-player recovery: new date %d/%d; birthday priority restarted, older backlog resumes at %u\n",year,today+1,recovery.resume_cursor);
+ }
+ recovery.scan_year=year;recovery.scan_day=today;
  if(recovery.phase&&!recovery.indexed){
   int result=recovery_index_step();if(result<0){fprintf(stderr,"recomp: missing-player recovery: canonical indexes unavailable; no existing person replaced\n");recovery.active=0;}else{recovery.indexed=result;if(result)intake_preference_sort_begin(rd32(g_mem,0xb74350u),rd32(g_mem,STAFF_N));}
   return;
@@ -311,7 +324,7 @@ next:
  if(recovery.cursor>=count){
   if(recovery.pass<2){
    if(!recovery.pass&&recovery.reported_seen!=3)fprintf(stderr,"recomp: reported identities in validated catalogue: Lionel Messi=%s; Luka Modric=%s (missing from catalogue cannot be recovered from a save alone)\n",(recovery.reported_seen&1)?"yes":"no",(recovery.reported_seen&2)?"yes":"no");
-   recovery.pass++;recovery.cursor=0;return;
+   recovery.pass++;recovery.cursor=recovery.pass==2?recovery.resume_cursor:0;return;
   }
   fprintf(stderr,"recomp: missing-player recovery complete: checked=%u added=%u existing=%u under12=%u deferred=%u recovered_without_club=%u; missing players checked against recorded career end dates\n",count,recovery.added,recovery.existing,recovery.young,recovery.failed,recovery.without_club);
   intake_preference_sort_end();recovery.active=0;

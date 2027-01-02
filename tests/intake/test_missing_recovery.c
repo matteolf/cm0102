@@ -113,6 +113,20 @@ int main(void)
  assert(rd16(g_mem,STAFF_BASE+newborn*110+0x18)==12&&!rd32(g_mem,STAFF_BASE+newborn*110+0x39));
  historical_intake_reset();historical_intake_loaded();polls(100);
  assert(regen_calls==(int)calls+2&&rd32(g_mem,0xae236c)==3);
+ /* A new birthday takes precedence even while the older backlog is active. */
+ game_on=0;assert(historical_intake_reload());game_on=1;intake_ledger_reset();club_teams_reset();setup();
+ const char *priority_first[]={"Late","Missing","Existing"},*priority_last[]={"July","Club","Player"};
+ names(0,priority_first,3);names(1,priority_last,3);
+ for(unsigned i=0;i<6;i++)record(rows+i*432,i+1,"Missing","Club",1980+i,1,"Unknown Historical Club");
+ record(rows+6*432,7,"Late","July",1990,31,"Unknown Historical Club");
+ write_pack(path,rows,7,0);setenv("RECOMP_INTAKE_PACK",path,1);
+ calls=regen_calls;date(2002,30);historical_intake_loaded();
+ for(unsigned i=0;i<100&&regen_calls==(int)calls;i++)polls(1);
+ assert(regen_calls==(int)calls+1&&!intake_ledger_find(rows+6*432,&newborn));
+ date(2002,31);historical_intake_day();
+ for(unsigned i=0;i<100&&regen_calls==(int)calls+1;i++)polls(1);
+ assert(regen_calls==(int)calls+2&&intake_ledger_find(rows+6*432,&newborn));
+ polls(100);assert(regen_calls==(int)calls+7&&rd32(g_mem,0xae236c)==8);
  unlink(path);unlink(second);unlink(bad);historical_intake_reset();intake_ledger_reset();club_teams_reset();free(g_mem);
  puts("PASS adult Messi/Papadopoulos and later generation recovery, loading guard, exact duplicates/homonyms, retirement ledger, corrupt pack, save roundtrip and existing attributes");
  return 0;
