@@ -21,5 +21,22 @@ int main(void)
  char key[52],other[52];gold_club_parent_key("FC Porto",key);gold_club_parent_key("Futebol Clube do Porto",other);assert(!strcmp(key,other));
  gold_club_parent_key("SC Braga",key);gold_club_parent_key("Sporting Clube de Braga",other);assert(!strcmp(key,other));
  gold_club_parent_key("Brighton & Hove Albion",key);gold_club_parent_key("Brighton and Hove Albion",other);assert(!strcmp(key,other));
+ /* Italian/English/German labels are one identity, never youth or Monaco FC. */
+ gold_club_national_identity_key("Bayern Monaco","Germany",key);
+ gold_club_national_identity_key("FC Bayern M\374nchen","Germany",other);assert(!strcmp(key,other));
+ gold_club_national_identity_key("FC Bayern Munich","Germany",other);assert(!strcmp(key,other));
+ gold_club_national_identity_key("FC Bayern M\303\274nchen","Germany",other);assert(!strcmp(key,other));
+ assert(!gold_club_translation("Bayern Monaco U19","Germany"));
+ assert(!gold_club_translation("FC Bayern Munich II","Germany"));
+ assert(!gold_club_translation("Bayern Monaco","Italy"));
+ assert(!gold_club_translation("AS Monaco","France"));
+ assert(!gold_club_translation("TSV 1860 M\374nchen","Germany"));
+ assert(!gold_club_translation("Colonia","Uruguay"));
+ gold_club_national_identity_key("Colonia","Germany",key);
+ gold_club_national_identity_key("1.FC K\366ln","Germany",other);assert(!strcmp(key,other));
+ gold_club_national_identity_key("Inter Milan","Italy",key);
+ gold_club_national_identity_key("F.C. Internazionale Milano","Italy",other);assert(!strcmp(key,other));
+ gold_club_national_identity_key("Sparta Praga","Czech Republic",key);
+ gold_club_national_identity_key("AC Sparta Praha","Czech Republic",other);assert(!strcmp(key,other));
  puts("Subsidiary suffixes: numbered reserves, U12-U23, Under/Sub; independent clubs preserved");
 }

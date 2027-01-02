@@ -58,7 +58,13 @@ static inline void gold_club_identity_key(const char *s,char out[52])
 {
  unsigned n=0;
  for(;*s&&n<51;s++){
-  unsigned c=gold_club_lower((unsigned char)*s);
+  unsigned c=(unsigned char)*s;
+  /* Shipped registries are UTF-8 while native database fields are CP1252.
+   * Fold Latin-1 UTF-8 sequences before the existing CP1252 comparison. */
+  if((c==0xc2||c==0xc3)&&((unsigned char)s[1]&0xc0)==0x80){
+   c=((c&0x1f)<<6)|((unsigned char)s[1]&0x3f);s++;
+  }
+  c=gold_club_lower(c);
   if(c=='.'||c==' '||c=='-'||c=='\''||c==0x92)continue;
   if(c>=0xe0&&c<=0xe5)c='a';else if(c==0xe7)c='c';
   else if(c>=0xe8&&c<=0xeb)c='e';else if(c>=0xec&&c<=0xef)c='i';
@@ -67,6 +73,44 @@ static inline void gold_club_identity_key(const char *s,char out[52])
   out[n++]=(char)c;
  }
  out[n]=0;
+}
+/* Closed list of full-club translations; never match a city alone or remove
+ * reserve/age suffixes. Names and nations are CP1252, as are database fields.
+ * A translated name has one canonical spelling within its federation. */
+static inline const char *gold_club_federation(const char *nation)
+{
+ static const char *const pairs[][2]={
+  {"Germania","Germany"},{"Deutschland","Germany"},{"Italia","Italy"},
+  {"Spagna","Spain"},{"Portogallo","Portugal"},{"Repubblica Ceca","Czech Republic"},
+  {"Czechia","Czech Republic"}
+ };
+ for(unsigned i=0;i<sizeof pairs/sizeof *pairs;i++)if(!strcasecmp(nation,pairs[i][0]))return pairs[i][1];
+ return nation;
+}
+static inline const char *gold_club_translation(const char *name,const char *nation)
+{
+ static const struct {const char *nation,*country_alias,*canonical,*keys[10];} clubs[]={
+  {"Germany","Germania","Bayern Munich",{"fcbayernmunchen","bayernmunchen","bayernmunich","fcbayernmunich","bayernmonaco","fcbayernmonaco","bayernmonacodibaviera","bayern"}},
+  {"Germany","Germania","1. FC Koln",{"1fckoln","fckoln","1fccologne","fccologne","cologne","colonia","fccolonia","1fccolonia"}},
+  {"Germany","Germania","Borussia Monchengladbach",{"borussiamonchengladbach","borussiamgladbach","borussiamoenchengladbach"}},
+  {"Czech Republic","Repubblica Ceca","AC Sparta Praha",{"acspartapraha","acspartaprag","spartapraha","spartaprague","spartaprag","spartapraga","acspartaprague","acspartapraga"}},
+  {"Spain","Spagna","R.C.D. Espanyol",{"rcdespanyol","espanyol","espanyolbarcelona","rcdespanyolbarcelona"}},
+  {"Italy","Italia","F.C. Internazionale Milano",{"fcinternazionalemilano","fcinternazionalemilan","internazionale","intermilan","intermilano","internazionalemilan","internazionalemilano","inter"}},
+  {"Portugal","Portogallo","Sporting CP",{"sportingcp","sportingportugal","sportinglisbon","sportinglisboa","sportinglisbona"}}
+ };
+ char k[52];gold_club_identity_key(name,k);
+ for(unsigned i=0;i<sizeof clubs/sizeof *clubs;i++){
+  if(strcasecmp(nation,clubs[i].nation)&&strcasecmp(nation,clubs[i].country_alias)&&
+     !(i<3&&!strcasecmp(nation,"Deutschland"))&&
+     !(i==3&&!strcasecmp(nation,"Czechia")))continue;
+  for(unsigned j=0;j<10&&clubs[i].keys[j];j++)if(!strcmp(k,clubs[i].keys[j]))return clubs[i].canonical;
+ }
+ return NULL;
+}
+static inline void gold_club_national_identity_key(const char *name,const char *nation,char out[52])
+{
+ const char *canonical=gold_club_translation(name,nation);
+ gold_club_identity_key(canonical?canonical:name,out);
 }
 static inline void gold_club_parent_key(const char *s,char out[52])
 {
@@ -92,7 +136,7 @@ static inline void gold_club_parent_key(const char *s,char out[52])
  }
  out[used]=0;
  /* Established language variants of the same club, never a fuzzy prefix. */
- static const char *const aliases[][2]={{"bayernmunich","bayernmunchen"},{"spartaprag","spartaprague"},{"olympiacospireaus","olympiacospiraeus"},{"athleticbilbao","athletic"},{"espanyolbarcelona","espanyol"},{"botafogoriojaneiro","botafogo"},{"palmeirassaopaulo","palmeiras"},{"atleticoriverplate","riverplate"},{"coritibafootball","coritiba"},{"hkhongkong","hk"},{"sportingportugal","sportingcp"},{"sportingbraga","braga"},{"uniaotorreense","torreense"},{"1fsvmainz05","fsvmainz05"},{"inter","internazionale"},{"intermilan","internazionale"},{"internazionalemilan","internazionale"},{"levadiatallin","levadiatallinn"},{"tallinnalevadia","levadiatallinn"},{"floratallin","floratallinn"},{"tallinnaflora","floratallinn"},{"cova piedade","covapiedade"},{"cova dapiedade","covapiedade"},{"desportivocovapiedade","covapiedade"},{"atleticoosasuna","osasuna"},{"athleticoparanaense","atleticoparanaense"},{"desportivoaves","aves"},{"alavesdeportivo","alaves"},{"deportivoalaves","alaves"},{"rbbragantino","redbullbragantino"},{"realceltavigo","celtavigo"},{"spartapraha","spartaprague"}};
+ static const char *const aliases[][2]={{"bayernmunich","bayernmunchen"},{"bayernmonaco","bayernmunchen"},{"bayernmonacodibaviera","bayernmunchen"},{"spartapraga","spartaprague"},{"sportinglisbon","sportingcp"},{"sportinglisboa","sportingcp"},{"sportinglisbona","sportingcp"},{"intermilano","internazionale"},{"internazionalemilano","internazionale"},{"spartaprag","spartaprague"},{"olympiacospireaus","olympiacospiraeus"},{"athleticbilbao","athletic"},{"espanyolbarcelona","espanyol"},{"botafogoriojaneiro","botafogo"},{"palmeirassaopaulo","palmeiras"},{"atleticoriverplate","riverplate"},{"coritibafootball","coritiba"},{"hkhongkong","hk"},{"sportingportugal","sportingcp"},{"sportingbraga","braga"},{"uniaotorreense","torreense"},{"1fsvmainz05","fsvmainz05"},{"inter","internazionale"},{"intermilan","internazionale"},{"internazionalemilan","internazionale"},{"levadiatallin","levadiatallinn"},{"tallinnalevadia","levadiatallinn"},{"floratallin","floratallinn"},{"tallinnaflora","floratallinn"},{"cova piedade","covapiedade"},{"cova dapiedade","covapiedade"},{"desportivocovapiedade","covapiedade"},{"atleticoosasuna","osasuna"},{"athleticoparanaense","atleticoparanaense"},{"desportivoaves","aves"},{"alavesdeportivo","alaves"},{"deportivoalaves","alaves"},{"rbbragantino","redbullbragantino"},{"realceltavigo","celtavigo"},{"spartapraha","spartaprague"}};
  for(unsigned i=0;i<sizeof aliases/sizeof *aliases;i++)if(!strcmp(out,aliases[i][0])){strcpy(out,aliases[i][1]);break;}
 }
 

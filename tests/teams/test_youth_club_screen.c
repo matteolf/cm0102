@@ -23,7 +23,7 @@ static unsigned builds,inputs,calendars,mode,closed,unwind_at,competitions;
 void youth_competition_open_fixture(uint32_t c,unsigned t,uint32_t key){(void)c;(void)t;(void)key;}
 void youth_competition_open(uint32_t c,unsigned t){assert(c==CLUB&&t==CLUB_U18);competitions++;}
 static char heading[384];
-static unsigned academy_opened,native_opened;
+static unsigned academy_opened,native_opened,decline_academy;
 void f_00453d60(void);
 void o_00453d60(void){native_opened++;rt_ret_cdecl(0);}
 void o_004cc490(void){rt_ret_stdcall(0,7);}
@@ -72,13 +72,17 @@ uint32_t rt_callback(uint32_t fn,int n,const uint32_t *a)
     if(fn==0x600c90)return 1;
     if(fn==0x453d60){
         assert(n==5&&a[0]==CLUB&&!a[2]&&!a[3]&&!a[4]);
+        if(decline_academy){assert(club_team_context(7)>=CLUB_JUNIORES);return 0;}
         uint32_t p[]={0x454900,0x4671f0,0,0x469da0,0};native_call(f_007fe600,5,p,0x453e3b);return 1;
     }
     if(fn==0x542100){assert(n==6 && a[0]==CLUB && a[1]==0);snprintf(win_str(a[2]),a[3],"Milan");return 1;}
     if(fn==0x454900){
         assert(club_team_context(7)>=CLUB_U20);builds++;
         Cpu old=cpu;cpu.esp=STACK+0x800;wr32(g_mem,cpu.esp,rt_site_squad_selector_item);
-        youth_club_selector_prepare();assert(rt_arg(15)==0x60&&rt_arg(16)==8&&!strcmp(win_str(rt_arg(13)),rd32(g_mem,0x9eb2dcu)==4?"Prima Squadra":"First team"));cpu=old;
+        youth_club_selector_prepare();
+        if(club_team_context(7)>=CLUB_JUNIORES)assert(rt_arg(15)==0x60&&rt_arg(16)==5&&!strcmp(win_str(rt_arg(13)),"All squads"));
+        else assert(rt_arg(15)==0x60&&rt_arg(16)==8&&!strcmp(win_str(rt_arg(13)),rd32(g_mem,0x9eb2dcu)==4?"Prima Squadra":"First team"));
+        cpu=old;
         strcpy(win_str(ITEMS+0x2000),"Milan Reserves");uint32_t h[]={0,0,ITEMS+0x2000};native_call(f_00803f30,3,h,0x454eb0);
         for(unsigned i=0;i<10;i++){wr32(g_mem,ITEMS+i*0xd4+0xcc,0x1f);wr32(g_mem,ITEMS+i*0xd4+0xd0,i+1);}
         uint32_t tabs[]={ITEMS,10,slots[depth][4],0,0,1};native_call(f_005ed780,6,tabs,0x455248);
@@ -145,11 +149,15 @@ int main(void)
     frame(1,0);assert(cpu.eax==0xfffffffeu&&inputs==before_inputs);pop();categories=4;pop();
     youth_club_open(CLUB,CLUB_FIRST);assert(callbacks[1][0]==0x454900); /* no leaked youth wrapper */
     categories=0;unsigned before=depth;youth_club_open(CLUB,CLUB_U14);assert(depth==before);
-    /* The original native reserves opener is not valid for academy-only clubs. */
+    /* Academy categories use the same existing renderer with scoped opening,
+     * and retain the auxiliary screen if the native opening call declines. */
     uint32_t nation=0x900000;wr32(g_mem,0xae23b4,CLUB);wr32(g_mem,0xae235c,1);
     wr32(g_mem,0xae23a8,nation);wr32(g_mem,0xae2350,1);wr32(g_mem,CLUB+0x53,nation);
     strcpy(win_str(nation+4),"Italy");strcpy(win_str(CLUB+4),"Ponte 2000");
-    cpu.esp=STACK;wr32(g_mem,STACK+4,CLUB);f_00453d60();assert(academy_opened==1&&!native_opened);
+    decline_academy=1;cpu.esp=STACK;wr32(g_mem,STACK+4,CLUB);f_00453d60();assert(academy_opened==1&&!native_opened&&!club_team_context(7));
+    decline_academy=0;unsigned academy_depth=depth;
+    youth_club_open(CLUB,CLUB_JUNIORES);assert(depth==academy_depth+1&&!club_team_context(7));
+    frame(0,0);pop();
     strcpy(win_str(CLUB+4),"Milan");cpu.esp=STACK;wr32(g_mem,STACK+4,CLUB);f_00453d60();assert(academy_opened==1&&native_opened==1);
     youth_tactics_reset();club_teams_reset();free(g_mem);
     puts("Native youth screens: distinct flagged editors, bound pushes, duplicate rejection, concurrent channel scopes, original renderers, results/table and senior isolation passed");

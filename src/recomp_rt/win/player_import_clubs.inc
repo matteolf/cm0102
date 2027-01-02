@@ -7,8 +7,18 @@ typedef struct {
 /* The installed registry may predate the corrected shipped catalogue.
  * Only explicitly verified same-nation spelling variants are renamed here:
  * arbitrary similar club names and the first local reputation are preserved. */
-static void canonical_historical_club(char name[51],char short_name[26],const char *nation)
+static void canonical_historical_club(char name[51],char short_name[26],char nation[51])
 {
+ const char *translated=gold_club_translation(name,nation);
+ if(translated){
+  const char *federation=gold_club_federation(nation);
+  if(federation!=nation)strcpy(nation,federation);
+  /* Registry entries retain the first local reputation, but only one name. */
+  if(!strcasecmp(name,short_name)||gold_club_translation(short_name,nation))
+   snprintf(short_name,26,"%.25s",translated);
+  strcpy(name,translated);
+  return;
+ }
  static const struct { const char *nation,*name; } verified[]={
   {"Belgium","Royal Antwerp F.C."},
   {"Belgium","Royal Standard Club Li\350ge"},

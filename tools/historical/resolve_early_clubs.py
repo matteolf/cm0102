@@ -3,7 +3,7 @@
 No competition is added. Player profiles, identities and biographies are kept.
 """
 from pathlib import Path
-import argparse,collections,csv,hashlib,json,re,struct,sys,zlib
+import argparse,collections,csv,hashlib,json,re,struct,sys,unicodedata,zlib
 from early_football import DB,read,txt,i32,norm,cp,clubkey
 ROOT=Path(__file__).resolve().parents[2]
 def key(s):
@@ -18,8 +18,26 @@ CATALOG_ALIASES={
  ('Royal Standard Club Liege','Belgium'):'Royal Standard Club Liège',
  ('RCD Espanyol','Spain'):'R.C.D. Espanyol',
 }
+# Keep these explicit federation-scoped keys aligned with club_aliases.h.
+# Unlike key(), this does not remove legal prefixes or reserve/age suffixes.
+TRANSLATIONS={
+ 'Germany':{
+  'Bayern Munich':('fcbayernmunchen','bayernmunchen','bayernmunich','fcbayernmunich','bayernmonaco','fcbayernmonaco','bayernmonacodibaviera','bayern'),
+  '1. FC Koln':('1fckoln','fckoln','1fccologne','fccologne','cologne','colonia','fccolonia','1fccolonia'),
+  'Borussia Monchengladbach':('borussiamonchengladbach','borussiamgladbach','borussiamoenchengladbach'),
+ },
+ 'Czech Republic':{'AC Sparta Praha':('acspartapraha','acspartaprag','spartapraha','spartaprague','spartaprag','spartapraga','acspartaprague','acspartapraga')},
+ 'Spain':{'R.C.D. Espanyol':('rcdespanyol','espanyol','espanyolbarcelona','rcdespanyolbarcelona')},
+ 'Italy':{'F.C. Internazionale Milano':('fcinternazionalemilano','fcinternazionalemilan','internazionale','intermilan','intermilano','internazionalemilan','internazionalemilano','inter')},
+ 'Portugal':{'Sporting CP':('sportingcp','sportingportugal','sportinglisbon','sportinglisboa','sportinglisbona')},
+}
+FEDERATIONS={'Germania':'Germany','Deutschland':'Germany','Italia':'Italy','Spagna':'Spain','Portogallo':'Portugal','Repubblica Ceca':'Czech Republic','Czechia':'Czech Republic'}
 def canonical_catalog_club(target):
  name,country=target
+ federation=FEDERATIONS.get(country,country)
+ k=''.join(c for c in unicodedata.normalize('NFD',name.lower()) if not unicodedata.combining(c) and c not in ". -'’")
+ for canonical,aliases in TRANSLATIONS.get(federation,{}).items():
+  if k in aliases:return canonical,federation
  return (CATALOG_ALIASES.get((name,country),name),country)
 def run(source,world,out):
  data=DB(read(world));nations={txt(r[4:55]) for r in data.tables[4]};clubs=[];exact=collections.defaultdict(set)

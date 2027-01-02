@@ -105,8 +105,7 @@ static void pair_key(char out[416],const char *a,const char *b){char x[208],y[20
  * supply aliases (for example after a save is loaded). */
 static void nation_key(char *out,const char *name)
 {
- normalize(out,name);
- if(!strcmp(out,"italia"))strcpy(out,"italy");
+ normalize(out,gold_club_federation(name));
 }
 static void club_pair_key(char out[416],const char *name,const char *nation)
 {
@@ -126,7 +125,8 @@ static uint32_t map_get(const Map *m,const char *key){if(!m->rows)return 0;size_
 /* Keep exact names first; a canonical alias must be unique within its nation. */
 static void club_key(char out[416],const char *name,const char *nation)
 {
- char canonical[52],label[80];gold_club_parent_key(name,canonical);
+ char canonical[52],label[80];const char *translated=gold_club_translation(name,nation);
+ gold_club_parent_key(translated?translated:name,canonical);
  snprintf(label,sizeof label,"club:%s",canonical);club_pair_key(out,label,nation);
 }
 static int club_index(const char *name,const char *nation,uint32_t club)

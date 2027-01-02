@@ -476,7 +476,14 @@ static int club(const Database *d,int32_t id,uint8_t *out,uint8_t *nation)
   }
   if(matches==1)c=found;
  }
- const uint8_t *n=canonical(d,4,i32(c+83));if(!n||!memchr(n+4,0,51))return 0;text(out,c+4,50);text(nation,n+4,50);return out[0]&&nation[0];
+ const uint8_t *n=canonical(d,4,i32(c+83));if(!n||!memchr(n+4,0,51))return 0;text(out,c+4,50);text(nation,n+4,50);
+ const char *translated=gold_club_translation((const char*)out,(const char*)nation);
+ if(translated){
+  const char *federation=gold_club_federation((const char*)nation);
+  memset(out,0,52);memcpy(out,translated,strlen(translated));
+  if(federation!=(const char*)nation){memset(nation,0,52);memcpy(nation,federation,strlen(federation));}
+ }
+ return out[0]&&nation[0];
 }
 typedef struct {int32_t club;int year,ambiguous;} First;
 typedef struct {uint8_t identity[32];uint32_t staff;} SourceIdentity;
@@ -576,7 +583,9 @@ static int add_database(Catalog *c,const Database *d,const uint8_t *source,const
   if(id<0||(uint32_t)id>=ns||year<1901||year>2100||!canonical(d,0,cid))continue;
   if(!kept(sh,(uint32_t)id))year+=sh->staff_history;
   if(year>k->season+1)continue;
-  First *f=first+id;if(f->club<0||year<f->year){f->club=cid;f->year=year;f->ambiguous=0;}else if(year==f->year&&cid!=f->club){Person a={0},b={0};club(d,cid,a.b+196,a.b+248);club(d,f->club,b.b+196,b.b+248);if(!(gold_barcelona_club(a.b)&&gold_barcelona_club(b.b)))f->ambiguous=1;}
+  First *f=first+id;if(f->club<0||year<f->year){f->club=cid;f->year=year;f->ambiguous=0;}else if(year==f->year&&cid!=f->club){Person a={0},b={0};club(d,cid,a.b+196,a.b+248);club(d,f->club,b.b+196,b.b+248);if(!(gold_barcelona_club(a.b)&&gold_barcelona_club(b.b))&&
+      !(a.b[196]&&gold_club_translation((const char*)a.b+196,(const char*)a.b+248)&&
+        !strcasecmp((const char*)a.b+196,(const char*)b.b+196)&&!strcasecmp((const char*)a.b+248,(const char*)b.b+248)))f->ambiguous=1;}
  }
  uint32_t start=c->n;
  for(uint32_t i=0;i<ns;i++){
@@ -847,7 +856,7 @@ int player_import_repair_clubs(char *report,size_t room)
  unsigned changed=normalize_catalog_clubs(&c);
  if(changed==UINT32_MAX){message(report,room,"Memoria insufficiente: catalogo invariato.");goto done;}
  if(changed&&!save_catalog_internal(dir,&c,&ready,0)){message(report,room,"Correzione non salvata: %s",save_error);goto done;}
- message(report,room,"Catalogo corretto: %u riferimenti R/U accorpati permanentemente; identita e attributi conservati.",changed);ok=1;
+ message(report,room,"Catalogo corretto: %u riferimenti tradotti o R/U normalizzati permanentemente; identita e attributi conservati.",changed);ok=1;
  done:catalog_free(&c);import_unlock(held);return ok;
 }
 
