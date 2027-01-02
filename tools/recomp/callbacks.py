@@ -24,6 +24,9 @@ CALLBACK_FILES = ("player_market.c", "prospect_arrivals.c", "shirt_numbers.c", "
 
 # address: (bytes of the first eight, name)
 CALLBACKS = {
+    0x84A020: ("558bec83e4f86aff", "native AI club transfer bid construction"),
+    0x83A730: ("56578b7c240c8bf1", "native stale club shortlist refresh"),
+    0x8C5CF0: ("518b442408535556", "native count of open transfer offers for a player"),
     0x842320: ("535556578b7c2414", "native transfer listing and listing news"),
     0x842C00: ("83ec14535556578b", "native player broadcast to club shortlists"),
     0x842E10: ("6aff68f824960064", "native club shortlist suitability and budget checks"),

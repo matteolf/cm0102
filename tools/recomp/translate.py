@@ -27,6 +27,11 @@ for address in (0x52bde8, 0x52bea8, 0x52c4a8):
         'if (cc_e(F)) { if (R32(esp + 0x7ecu) && R32(esi + 0x37u) == 0) goto L_52c649; '
         'goto L_52880d; }')
 
+# The original AI's final random transfer-attempt gate, after budget and
+# willingness checks. Increase opportunities for transfer-listed players only.
+INSNS[0x84a6bc] = ('jle 0x84ab99',
+    'if (cc_le(F) && !rt_market_transfer_chance(esi, ebx, eax, edi)) goto L_84ab99;')
+
 # The original AI's final random loan-attempt gate; all subsequent checks stay native.
 INSNS[0x84ab50] = ('jle 0x84ab99',
     'if (cc_le(F) && !rt_market_loan_chance(esi, ebx, eax, edi)) goto L_84ab99;')

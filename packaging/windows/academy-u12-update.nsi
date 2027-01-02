@@ -18,14 +18,14 @@ ManifestDPIAware true
 !define PROGRAM "CM 01-02 Gold Edition.exe"
 !define PREP "add from downloaded database.exe"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\CM0102GoldEdition"
-Name "Gold Edition 3.3 - Recupero Giocatori e Giovanili"
+Name "Gold Edition 3.3 - Mercato AI, Recupero Giocatori e Giovanili"
 OutFile "${OUT_FILE}"
 InstallDir "$PROGRAMFILES64\CM 01-02 Gold Edition"
 RequestExecutionLevel admin
-VIProductVersion "3.3.0.2"
+VIProductVersion "3.3.0.3"
 VIAddVersionKey "ProductName" "CM 01/02 Gold Edition"
-VIAddVersionKey "FileDescription" "Recupero giocatori mancanti, giovanili, trasferimenti U12 e catalogo"
-VIAddVersionKey "FileVersion" "3.3.0.2"
+VIAddVersionKey "FileDescription" "Offerte mercato AI, recupero giocatori, giovanili e catalogo"
+VIAddVersionKey "FileVersion" "3.3.0.3"
 VIAddVersionKey "LegalCopyright" "Gold Edition"
 !define MUI_ABORTWARNING
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE CheckInstallation
@@ -59,9 +59,9 @@ FunctionEnd
 ; Each backup is kept on repeated installation. No save files are touched.
 !macro BackupFile PATH
  ${If} ${FileExists} "${PATH}"
- ${AndIfNot} ${FileExists} "${PATH}.before-recovery-3.3.0.2"
+ ${AndIfNot} ${FileExists} "${PATH}.before-recovery-3.3.0.3"
   ClearErrors
-  CopyFiles /SILENT "${PATH}" "${PATH}.before-recovery-3.3.0.2"
+  CopyFiles /SILENT "${PATH}" "${PATH}.before-recovery-3.3.0.3"
   ${If} ${Errors}
    SetErrorLevel 1
    MessageBox MB_OK|MB_ICONSTOP "Backup non riuscito. Chiudi il gioco e riprova." /SD IDOK

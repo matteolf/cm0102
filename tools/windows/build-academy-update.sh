@@ -13,7 +13,7 @@ cmake -S "$root" -B "$build" -G Ninja \
   -DSDL2_DIR="$sdl" -DCM0102_EXE="$original" -DRECOMP_PYTHON="$python" \
   -DCMAKE_BUILD_TYPE=Release
 cmake --build "$build" --target cm0102_recomp gold_prepare_players --parallel "${BUILD_JOBS:-2}"
-out="$build/Gold-Update-3.3-Recupero-Giocatori-x64-Setup.exe"
+out="$build/Gold-Update-3.3-Mercato-AI-x64-Setup.exe"
 makensis -V3 -INPUTCHARSET UTF8 "-DEXE=$build/cm0102_recomp.exe" \
   "-DPREPARER=$build/add from downloaded database.exe" "-DOUT_FILE=$out" \
   "$root/packaging/windows/academy-u12-update.nsi"

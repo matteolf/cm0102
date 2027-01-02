@@ -1,4 +1,4 @@
-name: Windows player recovery and academy update
+name: Windows Gold AI market and recovery update
 on:
   workflow_dispatch:
   push:
@@ -11,6 +11,8 @@ on:
       - 'tools/windows/build-academy-update.sh'
       - 'src/recomp_rt/win/historical_recovery.inc'
       - 'src/recomp_rt/win/historical_intake.c'
+      - 'src/recomp_rt/win/player_market.c'
+      - 'tools/recomp/translate.py'
 permissions:
   contents: read
 jobs:
@@ -51,13 +53,13 @@ jobs:
           bash tools/windows/build-academy-update.sh "$RUNNER_TEMP/SDL2-2.30.11/x86_64-w64-mingw32/lib/cmake/SDL2" original/cm0102.exe
       - name: Check executable format and checksum
         run: |
-          file build-academy-win/Gold-Update-3.3-Recupero-Giocatori-x64-Setup.exe | grep -E 'PE32'
+          file build-academy-win/Gold-Update-3.3-Mercato-AI-x64-Setup.exe | grep -E 'PE32'
           cd build-academy-win
-          sha256sum -c Gold-Update-3.3-Recupero-Giocatori-x64-Setup.exe.sha256
+          sha256sum -c Gold-Update-3.3-Mercato-AI-x64-Setup.exe.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Gold-Update-3.3-Recupero-Giocatori-x64
+          name: Gold-Update-3.3-Mercato-AI-x64
           path: |
-            build-academy-win/Gold-Update-3.3-Recupero-Giocatori-x64-Setup.exe
-            build-academy-win/Gold-Update-3.3-Recupero-Giocatori-x64-Setup.exe.sha256
+            build-academy-win/Gold-Update-3.3-Mercato-AI-x64-Setup.exe
+            build-academy-win/Gold-Update-3.3-Mercato-AI-x64-Setup.exe.sha256
           if-no-files-found: error
