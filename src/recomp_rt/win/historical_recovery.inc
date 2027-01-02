@@ -6,7 +6,7 @@ static struct {
  uint8_t *data;
  size_t read,bytes;
  uint32_t n,crc,expected,validate,cursor,added,existing,failed,young;
- uint32_t index,phase;
+ uint32_t index,phase,pass,without_club,reported_seen;
  int requested,active,indexed,enabled;
  uint64_t check_at;
  char source[1800],checked[1800];
@@ -18,9 +18,16 @@ static void recovery_reset(void)
  free(recovery.data);memset(&recovery,0,sizeof recovery);
 }
 static void recovery_request(void){recovery.requested=1;recovery.enabled=1;}
+/* Reported identities get an early diagnostic, without changing matching rules. */
+static int recovery_reported_identity(const uint8_t *r)
+{
+ if(gold_messi_record(r))return 1;
+ if(get16(r+188)!=1985||get16(r+190)!=251||get32(r+192)||!gold_ascii_equal((char*)r+32,"Luka")||!gold_ascii_equal((char*)r+300,"Croatia"))return 0;
+ char name[208];normalize(name,(char*)r+84);return !strcmp(name,"modric")?2:0;
+}
 static void recovery_problem(const uint8_t *r,const char *why)
 {
- if(recovery.failed++<20)fprintf(stderr,"recomp: missing-player recovery deferred: %.51s %.51s born=%u day=%u identity=%02x%02x%02x%02x: %s; catalogue retained for retry\n",r+32,r+84,get16(r+188),get16(r+190),r[0],r[1],r[2],r[3],why);
+ if(recovery.failed++<20||recovery_reported_identity(r))fprintf(stderr,"recomp: missing-player recovery deferred: %.51s %.51s born=%u day=%u identity=%02x%02x%02x%02x: %s; catalogue retained for retry\n",r+32,r+84,get16(r+188),get16(r+190),r[0],r[1],r[2],r[3],why);
 }
 static int recovery_row_valid(const uint8_t *r,const uint8_t *previous)
 {
@@ -66,6 +73,22 @@ bad:
 }
 /* The same canonical indexes used at creation, populated a small piece at a
  * time. Never use name alone as proof that a person already exists. */
+/* Saved name banks cannot be relocated. A unique spelling-equivalent
+ * existing row is safe (e.g. accent/uppercase differences); never guess
+ * between multiple spellings or write outside the native name allocation. */
+static void recovery_name_key(char key[208],const char *name)
+{key[0]=1;normalize(key+1,name);}
+static uint32_t recovery_name(unsigned table,const char *name)
+{
+ if(!*name)return 0;
+ uint32_t found=map_get(names+table,name);if(found)return found;
+ char key[208];recovery_name_key(key,name);
+ return key[1]?map_get(names+table,key):0;
+}
+static void recovery_name_copy(uint8_t *field,uint32_t name)
+{
+ memset(field,0,52);if(name&&name!=UINT32_MAX)snprintf((char*)field,52,"%.51s",win_str(name));
+}
 static int recovery_index_step(void)
 {
  static const uint32_t bases[]={0xae23f0u,0xae23f4u,0xae23f8u},counts[]={0xae2398u,0xae239cu,0xae23a0u};
@@ -73,7 +96,7 @@ static int recovery_index_step(void)
  if(!staff||ns<16||ns>2000000u||nc>100000u||nn>2048u||natclubs>nc||(!nat&&nn)||!club)return -1;
  if(!recovery.phase){
   if(!map_init(&present,(size_t)ns+count)||!map_init(&aliases,3u*((size_t)ns+count))||!map_init(&clubs,nc*8u)||!map_init(&nations,(size_t)nn+16u))return -1;
-  for(unsigned k=0;k<3;k++)if(rd32(g_mem,counts[k])>1000000u||!map_init(names+k,(size_t)rd32(g_mem,counts[k])))return -1;
+  for(unsigned k=0;k<3;k++)if(rd32(g_mem,counts[k])>1000000u||!map_init(names+k,2u*(size_t)rd32(g_mem,counts[k])+16u))return -1;
   recovery.phase=1;recovery.index=0;
  }
  uint64_t start=host_unix_time_us();unsigned visited=0;
@@ -83,7 +106,11 @@ static int recovery_index_step(void)
    unsigned k=recovery.phase-1;uint32_t n=rd32(g_mem,counts[k]),base=rd32(g_mem,bases[k]);
    if(i>=n){recovery.phase++;recovery.index=0;continue;}
    uint32_t p=base+i*60;if(!base||!string_at(p))return -1;
-   if(*win_str(p)&&!map_get(names+k,win_str(p))&&!map_put(names+k,win_str(p),p))return -1;
+   if(*win_str(p)&&!map_get(names+k,win_str(p))){
+    if(!map_put(names+k,win_str(p),p))return -1;
+    char spelling[208];recovery_name_key(spelling,win_str(p));
+    if(spelling[1]&&!map_put(names+k,spelling,p))return -1;
+   }
   }else if(recovery.phase==4){
    if(i>=ns){recovery.phase++;recovery.index=0;continue;}
    uint32_t s=staff+i*110,a=rd32(g_mem,s+4),b=rd32(g_mem,s+8),common=rd32(g_mem,s+12),nation=rd32(g_mem,s+0x1a);
@@ -144,23 +171,23 @@ static int recovery_reported_needs_repair(const uint8_t *r,uint32_t id)
 }
 static int recovery_repair_reported(const uint8_t *r,uint32_t id,int year,int today)
 {
- if(recovery_repair_ability(r,id))return 1;
- if(!gold_messi_record(r)||!recovery_reported_needs_repair(r,id))return 0;
+ int repaired=recovery_repair_ability(r,id);
+ if(!gold_messi_record(r)||!recovery_reported_needs_repair(r,id))return repaired;
  uint32_t s=rd32(g_mem,STAFF)+id*110u,p=rd32(g_mem,s+0x61),pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N);char key[416];
  nation_key(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
  unsigned born=rd16(g_mem,s+18),day=rd16(g_mem,s+16);int m,d;
- if(born!=1987||day>=365u+(rd32(g_mem,s+20)!=0)||!nation||nation==UINT32_MAX||rd32(g_mem,s+0x1a)!=nation)return 0;
- month_day(rd32(g_mem,s+20)?2000:2001,day,&m,&d);if(m!=6||d!=24)return 0;
- uint32_t first=map_get(names,"Lionel");if(!first||first==UINT32_MAX){recovery_problem(r,"Lionel canonical name unavailable; existing identity preserved");return 0;}
- wr32(g_mem,s+4,first);uint32_t common=map_get(names+2,"Lionel Messi");wr32(g_mem,s+12,common==UINT32_MAX?0:common);
+ if(born!=1987||day>=365u+(rd32(g_mem,s+20)!=0)||!nation||nation==UINT32_MAX||rd32(g_mem,s+0x1a)!=nation)return repaired;
+ month_day(rd32(g_mem,s+20)?2000:2001,day,&m,&d);if(m!=6||d!=24)return repaired;
+ uint32_t first=map_get(names,"Lionel");if(!first||first==UINT32_MAX){recovery_problem(r,"Lionel canonical name unavailable; existing identity preserved");return repaired;}
+ repaired=1;wr32(g_mem,s+4,first);uint32_t common=map_get(names+2,"Lionel Messi");wr32(g_mem,s+12,common==UINT32_MAX?0:common);
  uint32_t manager=rd32(g_mem,0xb74350u),pid=rd32(g_mem,p),table=manager?rd32(g_mem,manager+0x30):0;
- if(free_agent(r)||rd32(g_mem,s+0x39)||!table||pid>=rd32(g_mem,manager+0x34)||rd32(g_mem,table+pid*39u+20)!=UINT32_MAX)return 0;
- uint32_t club=initial_club(r);if(!club||club==UINT32_MAX){recovery_problem(r,"reported source club still unavailable; no arbitrary placement");return 0;}
- uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding||contract)return 0;
- if(!club_teams_reserve(1)||!contracts_reserve(1)){recovery_problem(r,"contract capacity unavailable for reported initial placement");return 0;}
+ if(free_agent(r)||rd32(g_mem,s+0x39)||!table||pid>=rd32(g_mem,manager+0x34)||rd32(g_mem,table+pid*39u+20)!=UINT32_MAX)return repaired;
+ uint32_t club=initial_club(r);if(!club||club==UINT32_MAX){recovery_problem(r,"reported source club still unavailable; no arbitrary placement");return repaired;}
+ uint32_t contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding||contract)return repaired;
+ if(!club_teams_reserve(1)||!contracts_reserve(1)){recovery_problem(r,"contract capacity unavailable for reported initial placement");return repaired;}
  uint8_t *live=preserve_live_players(pn,sn);uint32_t args[]={s,club};uint32_t result=call(0x7a6f10u,rd32(g_mem,REGEN),2,args);
- if(rt_unwinding){free(live);return 0;}
- restore_live_players(live,pn,sn);contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return 0;
+ if(rt_unwinding){free(live);return repaired;}
+ restore_live_players(live,pn,sn);contract=call(0x4cf5a0u,rd32(g_mem,CONTRACTS),1,&s);if(rt_unwinding)return repaired;
  if(!(result&255u)||rd32(g_mem,s+0x39)!=club||!contract||rd32(g_mem,contract)!=id){recovery_problem(r,"native reported-player club placement incomplete; player retained");return 1;}
  int cm,cd;month_day(year,today,&cm,&cd);if(cd>month_days(year+2,cm))cd=month_days(year+2,cm);
  date_set(contract+0x25,year,today);date_set(contract+0x2d,year+2,doy(year+2,cm,cd));memcpy(g_mem+s+0x46,g_mem+contract+0x2d,8);g_mem[contract+0x35]=(uint8_t)((g_mem[contract+0x35]&0xc0u)|2u);
@@ -184,7 +211,7 @@ static void recovery_poll_inner(void)
   snprintf(recovery.checked,sizeof recovery.checked,"%s",source);
   snprintf(recovery.source,sizeof recovery.source,"%s",source);
   recovery.requested=0;recovery.cursor=recovery.added=recovery.existing=recovery.failed=recovery.young=0;
-  recovery.phase=recovery.index=0;recovery.indexed=0;staff_cursor=0;
+  recovery.phase=recovery.index=recovery.pass=recovery.without_club=recovery.reported_seen=0;recovery.indexed=0;staff_cursor=0;
   if(!pack||strcmp(pack_source,source)){
    FILE *f=host_fopen(source,"rb");uint8_t h[24];
    if(!f){fprintf(stderr,"recomp: missing-player recovery: cannot open %s; saved career unchanged\n",source);return;}
@@ -205,6 +232,16 @@ static void recovery_poll_inner(void)
  uint64_t start=host_unix_time_us();unsigned visited=0;
  while(recovery.cursor<count&&visited++<8192&&!rt_unwinding){
   const uint8_t *r=pack+recovery.cursor*ROW;uint32_t id;
+  int bd,age=born_age(r,year,today,&bd);
+  /* First check reported people, then every newly eligible 12-year-old,
+   * then the older backlog. A full catalogue scan is never a birthday gate.
+   * Keep the active scan on date changes; the next requested pass catches
+   * anyone turning 12 after their row was visited. */
+  int reported=recovery_reported_identity(r);
+  if(recovery.pass==0&&!reported)goto next;
+  if(reported)recovery.reported_seen|=(unsigned)reported;
+  if(recovery.pass==1&&(reported||age!=12))goto next;
+  if(recovery.pass==2&&(reported||age==12))goto next;
   /* A saved identity may have retired. Never resurrect/reassign its ID. */
   if(intake_ledger_find(r,&id)){
    if(recovery_reported_needs_repair(r,id)){
@@ -214,7 +251,7 @@ static void recovery_poll_inner(void)
    recovery.existing++;goto next;
   }
   if(gold_legend_retired_before(r,year))goto next;
-  int bd,age=born_age(r,year,today,&bd);if(age<12){recovery.young++;goto next;}
+  if(age<12){recovery.young++;goto next;}
   if(!recovery.indexed){recovery.phase=0;int result=recovery_index_step();if(result<0){recovery.active=0;return;}recovery.indexed=result;if(result)intake_preference_sort_begin(rd32(g_mem,0xb74350u),rd32(g_mem,STAFF_N));return;}
   char same_name[416];pair_key(same_name,(char*)r+32,(char*)r+84);
   if(get32(r+192)&&map_get(&present,same_name)){recovery_problem(r,"estimated birthday cannot safely distinguish existing namesake");goto next;}
@@ -239,20 +276,29 @@ static void recovery_poll_inner(void)
   }
   char key[416];nation_key(key,(char*)r+300);uint32_t nation=map_get(&nations,key);
   if(!nation||nation==UINT32_MAX){recovery_problem(r,"nationality unavailable/ambiguous in this career");goto next;}
-  uint32_t first=map_get(names,(char*)r+32),last=map_get(names+1,(char*)r+84);
-  if((r[32]&&!first)||!last){recovery_problem(r,"canonical name missing in saved database");goto next;}
+  uint32_t first=recovery_name(0,(char*)r+32),last=recovery_name(1,(char*)r+84);
+  if(!first&&gold_messi_record(r))first=recovery_name(0,"Leo");
+  if((r[32]&&(!first||first==UINT32_MAX))||!last||last==UINT32_MAX){recovery_problem(r,"canonical name missing in saved database");goto next;}
   uint32_t pn=rd32(g_mem,PLAYER_N),sn=rd32(g_mem,STAFF_N),players=rd32(g_mem,PLAYER);
   if(!players||pn>=rt_block_size(players)/70u||!intake_ledger_reserve(1)||!club_teams_reserve(1)||!contracts_reserve(1)){recovery_problem(r,"reserved capacity unavailable; live tables kept in place");goto next;}
-  uint32_t club=initial_club(r);if(club==UINT32_MAX||(!free_agent(r)&&!club)){recovery_problem(r,"assigned source club unavailable; not converted to a free agent");goto next;}
+  uint32_t club=initial_club(r);
+  /* An unavailable or ambiguous historical employer must not prevent a
+   * verified player from entering the saved career. Keep them searchable
+   * as a free agent, without inventing employment or changing the catalogue. */
+  int unresolved=club==UINT32_MAX||(!free_agent(r)&&!club);
+  if(unresolved)club=0;
   uint8_t seed[ROW];memcpy(seed,r,ROW);
   if(!club){memset(seed+196,0,104);seed[430]='F';seed[431]='A';}
-  if(seed[136]&&!map_get(names+2,(char*)seed+136))memset(seed+136,0,52); /* optional display alias */
+  recovery_name_copy(seed+32,first);recovery_name_copy(seed+84,last);
+  recovery_name_copy(seed+136,recovery_name(2,(char*)r+136)); /* optional display alias */
   uint8_t *live=preserve_live_players(pn,sn);
   int inserted=insert_player(seed,club,nation,age,bd);
   if(rt_unwinding){free(live);recovery.active=0;return;}
   restore_live_players(live,pn,sn);
   if(inserted){
    intake_ledger_seal();recovery.added++;
+   if(unresolved){recovery.without_club++;if(recovery.without_club<=20||reported)fprintf(stderr,"recomp: missing-player recovery: %.51s %.51s available as free agent; unresolved historical club %.51s; source retained\n",r+32,r+84,r+196);}
+   pair_key(same_name,(char*)r+32,(char*)r+84);if(intake_ledger_find(r,&id)&&!map_put(&present,same_name,id+1))recovery.indexed=0;
    char country[32];snprintf(country,sizeof country,"nation%u",rd32(g_mem,nation));
    if(intake_ledger_find(r,&id)&&!get32(r+192)&&!index_aliases((char*)r+32,(char*)r+84,(char*)r+136,get16(r+188),get16(r+190),country,gold_ae_nation((char*)r+300),id+1))recovery.indexed=0;
    fprintf(stderr,"recomp: missing-player recovered: %.51s %.51s age=%d staff=%u; existing career preserved\n",r+32,r+84,age,id);
@@ -263,7 +309,11 @@ next:
   if(!(visited%64)&&host_unix_time_us()-start>=1500)return;
  }
  if(recovery.cursor>=count){
-  fprintf(stderr,"recomp: missing-player recovery complete: checked=%u added=%u existing=%u under12=%u deferred=%u; missing players checked against recorded career end dates\n",recovery.cursor,recovery.added,recovery.existing,recovery.young,recovery.failed);
+  if(recovery.pass<2){
+   if(!recovery.pass&&recovery.reported_seen!=3)fprintf(stderr,"recomp: reported identities in validated catalogue: Lionel Messi=%s; Luka Modric=%s (missing from catalogue cannot be recovered from a save alone)\n",(recovery.reported_seen&1)?"yes":"no",(recovery.reported_seen&2)?"yes":"no");
+   recovery.pass++;recovery.cursor=0;return;
+  }
+  fprintf(stderr,"recomp: missing-player recovery complete: checked=%u added=%u existing=%u under12=%u deferred=%u recovered_without_club=%u; missing players checked against recorded career end dates\n",count,recovery.added,recovery.existing,recovery.young,recovery.failed,recovery.without_club);
   intake_preference_sort_end();recovery.active=0;
  }
 }

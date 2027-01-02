@@ -95,6 +95,24 @@ int main(void)
  uint8_t historical_attributes[70];memcpy(historical_attributes,g_mem+PLAYER_BASE+70,70);
  date(1950,201);historical_intake_day();polls(100);
  assert(rd32(g_mem,historical_staff+0x39)==CLUB&&!memcmp(historical_attributes,g_mem+PLAYER_BASE+70,70));
+ /* Missing club must not hide an eligible person. Check a running 2002
+  * career, the exact 12th birthday, and repeated scans/reloads without duplicates. */
+ game_on=0;assert(historical_intake_reload());game_on=1;intake_ledger_reset();club_teams_reset();setup();
+ const char *recovery_first[]={"Late","Luka","Existing"},*recovery_last[]={"July","MODRIC","Player"};
+ names(0,recovery_first,3);names(1,recovery_last,3);
+ strcpy((char*)g_mem+NATION+4,"Croatia");
+ record(rows,1,"Luka","Modric",1985,251,"Unknown Historical Club");strcpy((char*)rows+300,"Croatia");
+ record(rows+432,2,"Late","July",1990,31,"Unknown Historical Club");strcpy((char*)rows+432+300,"Croatia");
+ write_pack(path,rows,2,0);setenv("RECOMP_INTAKE_PACK",path,1);
+ calls=regen_calls;date(2002,30);historical_intake_loaded();polls(100);
+ uint32_t missing,newborn;
+ assert(regen_calls==(int)calls+1&&intake_ledger_find(rows,&missing)&&!intake_ledger_find(rows+432,&newborn));
+ assert(!rd32(g_mem,STAFF_BASE+missing*110+0x39)&&g_mem[STAFF_BASE+missing*110+0x5f]==2);
+ date(2002,31);historical_intake_day();polls(100);
+ assert(regen_calls==(int)calls+2&&intake_ledger_find(rows+432,&newborn)&&missing!=newborn);
+ assert(rd16(g_mem,STAFF_BASE+newborn*110+0x18)==12&&!rd32(g_mem,STAFF_BASE+newborn*110+0x39));
+ historical_intake_reset();historical_intake_loaded();polls(100);
+ assert(regen_calls==(int)calls+2&&rd32(g_mem,0xae236c)==3);
  unlink(path);unlink(second);unlink(bad);historical_intake_reset();intake_ledger_reset();club_teams_reset();free(g_mem);
  puts("PASS adult Messi/Papadopoulos and later generation recovery, loading guard, exact duplicates/homonyms, retirement ledger, corrupt pack, save roundtrip and existing attributes");
  return 0;

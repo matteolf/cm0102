@@ -534,7 +534,11 @@ static int build_maps(void)
 }
 static uint32_t initial_club(const uint8_t *r)
 {
- uint32_t dated=historical_career_club(r);if(dated)return dated;
+ uint32_t dated=historical_career_club(r);
+ /* Some old career timelines name Barcelona B/C, which has no valid nation
+  * in 3.9.68. A verified Messi source already identifies the parent club.
+  * Do not let an unresolved timeline hide him; retain ambiguity elsewhere. */
+ if(dated && (dated!=UINT32_MAX || !gold_messi_record(r) || !gold_barcelona_club(r)))return dated;
  if(free_agent(r))return 0;
  char key[416];uint32_t c=club_lookup((char*)r+196,(char*)r+248);if(c)return c;
  const char *legend_alias=gold_legend_club_alias(r);
